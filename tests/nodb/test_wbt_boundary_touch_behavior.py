@@ -112,6 +112,41 @@ class _Watershed(watershed_mixins.WatershedOperationsMixin):
         self._edge_hillslopes = sorted(set(self._wbt_test.edges))
 
 
+@pytest.mark.parametrize("edge_id", [0, 12])
+def test_topaz_build_replaces_edge_ids_before_completion(tmp_path, monkeypatch, edge_id):
+    class TopazWatershed(_Watershed):
+        delineation_backend_is_topaz = True
+        delineation_backend_is_wbt = False
+        readonly = False
+        identify_edge_hillslopes = watershed_mixins.WatershedOperationsMixin.identify_edge_hillslopes
+
+    watershed = TopazWatershed(tmp_path, "error", [])
+    watershed._edge_hillslopes = [99]
+    watershed.subwta = tmp_path / "SUBWTA.ARC"
+    expected = [edge_id] if edge_id else []
+
+    class Producer:
+        def build_subcatchments(self):
+            watershed.subwta.write_text(
+                "ncols 3\nnrows 3\nxllcorner 0\nyllcorner 0\ncellsize 1\n"
+                f"0 {edge_id} 0\n0 99 0\n0 0 0\n"
+            )
+
+    class Prep(_Prep):
+        def timestamp(self, task):
+            assert watershed._edge_hillslopes == expected
+            super().timestamp(task)
+
+    prep = Prep()
+    monkeypatch.setattr(watershed_mixins.RedisPrep, "getInstance", lambda wd: prep)
+    monkeypatch.setattr(watershed_mixins.Topaz, "getInstance", lambda wd: Producer())
+
+    watershed.build_subcatchments()
+    assert prep.written == [TaskEnum.build_subcatchments]
+    watershed.subwta.unlink()
+    assert watershed.edge_hillslopes == expected
+
+
 def test_wbt_warn_keeps_raster_replaces_edge_ids_and_completes(
     tmp_path,
     monkeypatch,
