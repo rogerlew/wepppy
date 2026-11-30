@@ -73,6 +73,15 @@ def _run_request() -> SimpleNamespace:
     return SimpleNamespace(view_args={"runid": "test-run", "config": "test-config"})
 
 
+def _render_signed_in_run_header(
+    jinja_env: Environment, *roles: str, **context: object
+) -> str:
+    user = _template_user(*roles, authenticated=True)
+    return jinja_env.get_template("header/_run_header_fixed.htm").render(
+        user=user, current_user=user, request=_run_request(), **context
+    )
+
+
 def _eu_preset_authority(root: Path):
     candidate = resolve_preset_snapshot(
         "eu-disturbed",
@@ -3656,15 +3665,7 @@ def test_interfaces_template_applies_visible_config_filter(jinja_env: Environmen
 
 
 def test_run_header_shows_team_public_readonly_for_authenticated_user(jinja_env: Environment) -> None:
-    template = jinja_env.get_template("header/_run_header_fixed.htm")
-    auth_user = _template_user(authenticated=True)
-    request = _run_request()
-
-    rendered = template.render(
-        user=auth_user,
-        current_user=auth_user,
-        request=request,
-    )
+    rendered = _render_signed_in_run_header(jinja_env)
 
     assert 'data-modal-open="teamModal"' in rendered
     assert 'id="checkbox_readonly"' in rendered
@@ -3731,14 +3732,9 @@ def test_run_header_omits_standalone_runner_toggles(jinja_env: Environment) -> N
 
 
 def test_run_header_renders_interface_maturity_badge_without_mod_dropdown_badges(jinja_env: Environment) -> None:
-    template = jinja_env.get_template("header/_run_header_fixed.htm")
-    auth_user = _template_user("Admin", authenticated=True)
-    request = _run_request()
-
-    rendered = template.render(
-        user=auth_user,
-        current_user=auth_user,
-        request=request,
+    rendered = _render_signed_in_run_header(
+        jinja_env,
+        "Admin",
         current_ron_mods=["openet_ts", "disturbed"],
         run_config_maturity_label="Stable",
         run_config_maturity_href="/mock/usersum.view_markdown#feature-maturity-labels",
@@ -4002,14 +3998,8 @@ def test_rangeland_cover_control_renders_modes_defaults_and_build(jinja_env: Env
 
 
 def test_run_header_hides_rusle_mod_when_disturbed_not_enabled(jinja_env: Environment) -> None:
-    template = jinja_env.get_template("header/_run_header_fixed.htm")
-    auth_user = _template_user(authenticated=True)
-    request = _run_request()
-
-    rendered = template.render(
-        user=auth_user,
-        current_user=auth_user,
-        request=request,
+    rendered = _render_signed_in_run_header(
+        jinja_env,
         current_ron_mods=[],
         header_mod_options=[{"id": "features_export", "label": "Features Export"}],
     )
@@ -4019,14 +4009,8 @@ def test_run_header_hides_rusle_mod_when_disturbed_not_enabled(jinja_env: Enviro
 
 
 def test_run_header_shows_rusle_mod_when_disturbed_enabled(jinja_env: Environment) -> None:
-    template = jinja_env.get_template("header/_run_header_fixed.htm")
-    auth_user = _template_user(authenticated=True)
-    request = _run_request()
-
-    rendered = template.render(
-        user=auth_user,
-        current_user=auth_user,
-        request=request,
+    rendered = _render_signed_in_run_header(
+        jinja_env,
         current_ron_mods=["disturbed", "rusle"],
         watershed=SimpleNamespace(delineation_backend_is_wbt=True),
         header_mod_options=[
@@ -4039,14 +4023,8 @@ def test_run_header_shows_rusle_mod_when_disturbed_enabled(jinja_env: Environmen
 
 
 def test_run_header_hides_rusle_mod_for_topaz_backend(jinja_env: Environment) -> None:
-    template = jinja_env.get_template("header/_run_header_fixed.htm")
-    auth_user = _template_user(authenticated=True)
-    request = _run_request()
-
-    rendered = template.render(
-        user=auth_user,
-        current_user=auth_user,
-        request=request,
+    rendered = _render_signed_in_run_header(
+        jinja_env,
         current_ron_mods=["disturbed", "rusle"],
         watershed=SimpleNamespace(delineation_backend_is_wbt=False),
     )
@@ -4521,14 +4499,8 @@ def test_debris_flow_control_renders_override_and_run_contract(jinja_env: Enviro
 
 
 def test_run_header_includes_features_export_mod_toggle(jinja_env: Environment) -> None:
-    template = jinja_env.get_template("header/_run_header_fixed.htm")
-    auth_user = _template_user(authenticated=True)
-    request = _run_request()
-
-    rendered = template.render(
-        user=auth_user,
-        current_user=auth_user,
-        request=request,
+    rendered = _render_signed_in_run_header(
+        jinja_env,
         current_ron_mods=[],
         header_mod_options=[{"id": "features_export", "label": "Features Export"}],
     )
@@ -4539,14 +4511,8 @@ def test_run_header_includes_features_export_mod_toggle(jinja_env: Environment) 
 def test_run_header_renders_unauthorized_omni_contrasts_reason_below_label(
     jinja_env: Environment,
 ) -> None:
-    template = jinja_env.get_template("header/_run_header_fixed.htm")
-    auth_user = _template_user(authenticated=True)
-    request = _run_request()
-
-    rendered = template.render(
-        user=auth_user,
-        current_user=auth_user,
-        request=request,
+    rendered = _render_signed_in_run_header(
+        jinja_env,
         current_ron_mods=[],
         header_mod_options=[
             {
@@ -4572,14 +4538,8 @@ def test_run_header_renders_unauthorized_omni_contrasts_reason_below_label(
 
 
 def test_run_header_includes_geneva_mod_toggle(jinja_env: Environment) -> None:
-    template = jinja_env.get_template("header/_run_header_fixed.htm")
-    auth_user = _template_user(authenticated=True)
-    request = _run_request()
-
-    rendered = template.render(
-        user=auth_user,
-        current_user=auth_user,
-        request=request,
+    rendered = _render_signed_in_run_header(
+        jinja_env,
         current_ron_mods=[],
         header_mod_options=[{"id": "geneva", "label": "Geneva"}],
     )

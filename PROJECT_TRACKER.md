@@ -1,5 +1,7 @@
 Completed locally — [Fork project route refactor](docs/work-packages/20261130_fork_project_route_refactor/package.md).
 
+Completed locally — [Run-header render test setup](docs/work-packages/20261130_run_header_render_test_setup/package.md).
+
 Implemented locally — [RQ catalog contention](docs/work-packages/20261130_rq_catalog_contention/package.md).
 
 Completed locally — [Roads OpenStreetMap download](docs/work-packages/20261124_roads_osm_download/package.md).
