@@ -693,6 +693,8 @@ def test_browser_preparation_registers_one_work_item_and_runs_sql(catalog_queue,
     monkeypatch.setattr(tasks, 'redis_connection_kwargs', lambda _: {
         'unix_socket_path': queue.connection.connection_pool.connection_kwargs['path'],
     })
+    # The HTTP fork-readiness check must use this test's disposable Redis too.
+    monkeypatch.setattr(access.rq_auth, 'redis_connection_kwargs', tasks.redis_connection_kwargs)
     headers = {'Sec-Fetch-Site': 'same-origin'}
     prefix = '/runs/ab-run/cfg'
     with TestClient(server.create_app()) as client:
@@ -942,3 +944,61 @@ def test_single_catalog_slot_alternates_contended_inventory_and_refresh(catalog_
     for path in paths:
         assert not core.pending_catalog_requests(path)
         assert "values.csv" in {entry["path"] for entry in json.loads((path / "_query_engine/catalog.json").read_text())["files"]}
+
+
+def test_return_period_producer_finishes_during_competing_catalog_publication(catalog_queue, monkeypatch):
+    from contextvars import Context
+    import pyarrow.parquet as pq
+    from tests.wepp.reports.test_return_periods_dataset import _prepare_run_directory
+    from wepppy.query_engine import activate_query_engine, update_catalog_entry
+    from wepppy.wepp.reports.return_periods import ReturnPeriodDataset, refresh_return_period_events
+
+    root, queue, worker = catalog_queue
+    path = _prepare_run_directory(root)
+    interchange = path / "wepp/output/interchange"
+    tot = interchange / "totalwatsed3.parquet"
+    staged = root / "staged.parquet"
+    tot.rename(staged)
+    activate_query_engine(path, run_interchange=False)
+    monkeypatch.setattr(tasks, "_catalog_queue", lambda: queue)
+    first = core.request_catalog_refresh(path, "wepp/output/interchange")
+    collect = core._updated_catalog
+    expected = set()
+
+    def producers():
+        staged.rename(tot)
+        core.request_catalog_refresh(path, str(tot))
+        events, ranks = refresh_return_period_events(path)
+        ReturnPeriodDataset(path, auto_refresh=False)
+        for artifact in (tot, events, ranks):
+            assert pq.read_table(artifact).num_rows > 0
+            expected.add(artifact.relative_to(path).as_posix())
+        (path / "competing.csv").write_text("value\n1\n")
+        update_catalog_entry(path, "competing.csv")
+
+    def overlap(*args, **kwargs):
+        candidate = collect(*args, **kwargs)
+        Context().run(producers)
+        return candidate
+
+    with monkeypatch.context() as overlap_patch:
+        overlap_patch.setattr(core, "_updated_catalog", overlap)
+        drain(queue, worker)
+    assert queue.fetch_job(first["job_id"]).get_status() == JobStatus.FINISHED
+    status = core.catalog_refresh_status(path)
+    assert status["state"] == "pending"
+    assert status["error_code"] == "catalog_revision_conflict"
+    assert {r["asset_path"] for r in core.pending_catalog_requests(path)} == expected | {first["asset_path"]}
+    catalog = path / "_query_engine/catalog.json"
+    assert "competing.csv" in {e["path"] for e in json.loads(catalog.read_text())["files"]}
+    worker.register_birth()
+    worker.set_state("idle")
+    assert tasks.enqueue_catalog_refresh(path, queue=queue)["error_code"] == "query_catalog_retry_pending"
+    # Advance only the Redis retry deadline, leaving admission and receipts intact.
+    queue.connection.hset(tasks._retry_key(first["scope_id"]), "next_attempt_at", 0)
+    tasks.reconcile_query_catalogs(queue=queue)
+    drain(queue, worker)
+    assert core.catalog_refresh_status(path)["state"] == "current"
+    assert not core.pending_catalog_requests(path)
+    published = {e["path"] for e in json.loads(catalog.read_text())["files"]}
+    assert expected | {"wepp/output/interchange/ebe_pw0.parquet", "competing.csv"} <= published

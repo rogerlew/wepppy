@@ -121,7 +121,6 @@ def test_post_watershed_interchange_accepts_gzip_outputs(
     wait_calls: list[str] = []
     interchange_calls: list[tuple[Path, int, bool, bool, bool]] = []
     deferred_cleanup_calls: list[tuple[Path, bool, bool, bool]] = []
-    activation_calls: list[tuple[str, bool, bool]] = []
 
     wd = tmp_path
     output_dir = wd / "wepp" / "output"
@@ -174,21 +173,13 @@ def test_post_watershed_interchange_accepts_gzip_outputs(
         ),
     )
     monkeypatch.setattr(stage_post, "generate_interchange_documentation", lambda _path: None)
-    monkeypatch.setattr(
-        stage_post,
-        "activate_query_engine",
-        lambda wd_path, *, run_interchange, force_refresh: activation_calls.append(
-            (wd_path, run_interchange, force_refresh)
-        ),
-    )
-
     stage_post._post_watershed_interchange_rq("run-1")
 
     assert any(call.endswith("pass_pw0.txt.gz") for call in wait_calls)
     assert any(call.endswith("soil_pw0.txt.gz") for call in wait_calls)
     assert interchange_calls == [(output_dir, 1998, True, True, False)]
     assert deferred_cleanup_calls == []
-    assert activation_calls == [(str(wd), False, True)]
+    assert all("ACTIVATED" not in message for _, message in status_messages)
     assert any(
         channel == "run-1:wepp" and "COMPLETED _post_watershed_interchange_rq(run-1)" in message
         for channel, message in status_messages
@@ -372,7 +363,6 @@ def test_post_watershed_interchange_runs_deferred_hillslope_cleanup_when_delete_
         ),
     )
     monkeypatch.setattr(stage_post, "generate_interchange_documentation", lambda *_args, **_kwargs: None)
-    monkeypatch.setattr(stage_post, "activate_query_engine", lambda *_args, **_kwargs: None)
 
     stage_post._post_watershed_interchange_rq("run-1")
 
@@ -426,7 +416,10 @@ def test_build_totalwatsed3_rebuilds_interchange_readme(
         lambda path: doc_calls.append(Path(path)),
     )
 
+    requests = []
+    monkeypatch.setattr(stage_post, "request_catalog_refresh", lambda *args: requests.append(args))
     stage_post._build_totalwatsed3_rq("run-1")
+    assert requests == [(str(wd), str(interchange_dir / "totalwatsed3.parquet"))]
 
     assert wait_for_paths_calls == [[interchange_dir / "H.pass.parquet", interchange_dir / "H.wat.parquet"]]
     assert wait_for_path_calls == [interchange_dir / "totalwatsed3.parquet"]

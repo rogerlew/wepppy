@@ -313,3 +313,16 @@ def test_return_period_dataset_rejects_invalid_output_scope(tmp_path):
 
     with pytest.raises(ValueError, match="Invalid output_scope"):
         ReturnPeriodDataset(run_dir, output_scope="invalid")
+
+
+def test_readonly_report_loads_staged_files_without_catalog(tmp_path):
+    run = _prepare_run_directory(tmp_path)
+    events, ranks = refresh_return_period_events(run)
+    shutil.rmtree(run / "_query_engine")
+    (run / "READONLY").touch()
+    saved = [p.read_bytes() for p in (events, ranks)]
+    ReturnPeriodDataset(run)
+    with pytest.raises(PermissionError, match="readonly"):
+        refresh_return_period_events(run)
+    assert [p.read_bytes() for p in (events, ranks)] == saved
+    assert not (run / "_query_engine").exists()
