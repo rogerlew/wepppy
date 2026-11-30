@@ -311,6 +311,15 @@ Configured project boundary checks for channel submissions use the existing
 error envelope. The spatial policy, HTTP statuses and error codes are defined in
 [Channel delineation map boundary](channel-delineation-map-boundary-contract.md).
 
+### Subcatchment build completion
+
+For TOPAZ and WBT, a successful subcatchment build records the sorted, unique
+positive IDs on the four raster edges in the watershed controller before
+marking the build complete. A rebuild replaces the previous list, including
+when the new list is empty. The subcatchment report can then display its
+boundary warning without opening a newly produced raster from the web process.
+Older projects without saved IDs retain on-demand calculation.
+
 ### WBT DEM-boundary controlled failure
 
 SURF-14A defines one bounded sanitized job-info failure. When WBT boundary
