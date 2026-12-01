@@ -213,3 +213,30 @@ def test_run_hillslope_missing_input_uses_defaults_when_env_non_finite(monkeypat
     msg = str(exc.value)
     assert "Required WEPP hillslope input file was not available within 0.01s" in msg
     assert f"p{wepp_id}.sol" in msg
+
+
+def test_wq_selection_is_per_invocation(monkeypatch, tmp_path):
+    module = wepp_runner_module
+    monkeypatch.setenv("WEPP_WQ_CONFIG", "another-scenario")
+    manifest = tmp_path / "p1.wq"
+    manifest.write_text("control data")
+    deck = tmp_path / "p1.run"
+    deck.write_text("m\nYes\n1 # continuous\n1 # hillslope\n")
+    binary = tmp_path / "model"
+    binary.write_bytes(b"test executable")
+    command = [str(binary)]
+    assert "WEPP_WQ_CONFIG" not in module._hillslope_environment(command, tmp_path, deck, None)
+    with pytest.raises(ValueError, match="lacks WEPP WQ support"):
+        module._hillslope_environment(command, tmp_path, deck, manifest)
+
+    digest = module._collect_binary_identity(str(binary))["binary_sha256"]
+    metadata = {"features": {"wq_supported": True}, "sha256": digest}
+    monkeypatch.setattr(module, "_load_binary_release_metadata", lambda _: metadata)
+    env = module._hillslope_environment(command, tmp_path, deck, manifest.name)
+    assert env["WEPP_WQ_CONFIG"] == str(manifest)
+    assert module.os.environ["WEPP_WQ_CONFIG"] == "another-scenario"
+    with pytest.raises(FileNotFoundError):
+        module._hillslope_environment(command, tmp_path, deck, "missing")
+    deck.write_text("m\nYes\n2\n1\n")
+    with pytest.raises(ValueError, match="continuous hillslope"):
+        module._hillslope_environment(command, tmp_path, deck, manifest)
