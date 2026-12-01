@@ -321,9 +321,11 @@ version: 1
 features:
   - id: roads
     label: Roads
-    maturity: stable
-    internal_reason: null
-    min_role: poweruser
+    maturity: internal
+    internal_reason: beta
+    access_group: roads
+    access_mode: group_only
+    min_role: dev
     requires_backend: wbt
     requires_features: []
     section_template: controls/roads_pure.htm
