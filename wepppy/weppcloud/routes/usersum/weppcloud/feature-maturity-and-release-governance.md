@@ -18,6 +18,14 @@ This creates a recurring tension:
 
 This policy defines simple governance rules for feature maturity, release state, publication priority, and documentation. The goal is not to slow development. The goal is to make release decisions explicit, auditable, and fair.
 
+## Open source and public access
+
+**Open-source software** has source code that anyone can obtain under a license that permits use, modification, and redistribution, including redistribution of modified versions.
+
+**Public access** describes what members of the public can obtain or do. Name the resource and the action when describing access. For example, anyone can view the Utility Watersheds scenario comparisons and watershed simulation outputs. Running new simulations through the hosted Batch Runner requires authorization because compute capacity is limited. Each research product has its own terms for reuse.
+
+**Feature maturity** describes how much confidence users can place in a workflow and its results. An Experimental feature can be publicly accessible. Its maturity designation and documented limitations govern how its results should be used.
+
 ## Scope
 
 This policy applies to:
