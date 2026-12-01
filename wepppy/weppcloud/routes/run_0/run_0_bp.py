@@ -13,6 +13,7 @@ from datetime import datetime
 from numbers import Real
 import re
 import uuid
+from wepppy.eu.soils.esdac.subsoil import InvalidSubsoilProfile
 from wepppy.nodb.single_input_policy import EXCLUDED_FEATURES, single_input_uploads_enabled
 from wepppy.weppcloud.utils.runid import generate_runid
 import json
@@ -2569,7 +2570,7 @@ def runs0(runid, config):
         stacktrace = render_current_exception(source_profile=current_profile(WEB))
         # Reuse exception_factory for logging + run exception log side effects.
         exception_factory(msg=exc, stacktrace=stacktrace, runid=runid, details=stacktrace)
-        response = _render_run_internal_error_page(runid, config, stacktrace)
+        response = _render_run_internal_error_page(runid, config, stacktrace, exc)
         return finish_fork_page(runid, config, fork_status, response) if fork_status is not None else response
 
 
@@ -2782,11 +2783,12 @@ def _render_run_not_found_page() -> Response:
     return make_response(render_template("browse/not_found.htm", **context), 404)
 
 
-def _render_run_internal_error_page(runid: str, config: str, stacktrace: str) -> Response:
+def _render_run_internal_error_page(runid: str, config: str, stacktrace: str, exc: Exception) -> Response:
     context = {
         "runid": runid,
         "config": config,
         "stacktrace": stacktrace,
+        "invalid_subsoil_profile": isinstance(exc, InvalidSubsoilProfile),
     }
     return make_response(render_template("errors/run_0_internal_error.htm", **context), 500)
 
