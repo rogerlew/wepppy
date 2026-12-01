@@ -67,6 +67,7 @@ requiring collaborator access. Include topaz and oxidized-rasterstats for their
 terrain delineation and raster analysis roles. List rogerlew/cligen-rs immediately
 after jimf-cligen532 as the planned Rust replacement for Fortran CLIGEN. Link the upstream devalc/WEPPcloudR
 reporting project and jackson-nakae/PATH-cost-effective treatment optimizer.
+Include rogerlew/wepppy-win-bootstrap so Windows users can find the tool for running downloaded WEPPcloud projects locally.
 Display the Stack as a two-column table with one repository per row. Stack each
 description beneath its repository on phones. Prefix every full owner/repo link
 with the decorative GitHub mark to identify the destination. Include
