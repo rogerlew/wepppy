@@ -253,6 +253,8 @@ def roads_client(
     context = SimpleNamespace(active_root=run_dir)
     monkeypatch.setattr(roads_module, "load_run_context", lambda runid, cfg: context)
     monkeypatch.setattr(roads_module, "get_wd", lambda runid: str(run_dir))
+    monkeypatch.setattr(roads_module, "require_feature", lambda *args, **kwargs: None)
+    monkeypatch.setattr(roads_module, "feature_decision", lambda *args, **kwargs: SimpleNamespace(allowed=True))
     monkeypatch.setattr(roads_module, "Roads", RoadsStub)
 
     def _fake_url_for_run(endpoint: str, **values: Any) -> str:
@@ -1213,3 +1215,25 @@ def test_parameterization_busy_get_renders_shell_without_scientific_admission(ro
     assert 'data-parameterization-seed' in response.text
     assert '"busy": true' in response.text
     assert '"parameterization": null' in response.text
+
+
+@pytest.mark.parametrize("endpoint", ["tasks/roads/upload_geojson", "tasks/roads/set_params",
+                                      "tasks/roads/prepare_segments", "tasks/roads/run", "api/roads/config"])
+def test_existing_roads_project_requires_beta_for_actions(roads_client, monkeypatch, endpoint):
+    from flask import Response, abort
+    client, *_, run_dir = roads_client
+
+    def deny(feature, *, wd):
+        assert feature == "roads" and wd == run_dir
+        abort(Response(status=403))
+
+    monkeypatch.setattr(roads_module, "require_feature", deny)
+    assert client.post(f"/runs/{RUN_ID}/{CONFIG}/{endpoint}", json={}).status_code == 403
+
+
+def test_roads_beta_nonmember_can_inspect_readonly_parameters(roads_client, monkeypatch):
+    client, *_ = roads_client
+    monkeypatch.setattr(roads_module, "feature_decision", lambda *args, **kwargs: SimpleNamespace(allowed=False))
+    response = client.get(f"/runs/{RUN_ID}/{CONFIG}/query/roads/summary")
+    assert response.status_code == 200
+    assert response.get_json()["readonly"] is True

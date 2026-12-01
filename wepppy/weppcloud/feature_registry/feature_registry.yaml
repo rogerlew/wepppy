@@ -128,14 +128,17 @@ features:
     disable_blockers: []
 
   - id: roads
+    access_group: roads
+    access_mode: group_only
     label: Roads
     nav_label: Roads
     section_id: roads
     section_class: wc-stack
     section_template: controls/roads_pure.htm
-    maturity: experimental
-    internal_reason: null
-    min_role: poweruser
+    maturity: internal
+    internal_reason: beta
+    min_role: dev
+    menu_min_role: user
     requires_backend: wbt
     requires_features: []
     enable_dependencies: []

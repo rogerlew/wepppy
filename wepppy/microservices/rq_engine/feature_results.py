@@ -1,6 +1,8 @@
 """Identify restricted execution for cancellation; retained results are shareable."""
 
 _TASK_FEATURES = {
+    "run_roads_prepare_rq": "roads",
+    "run_roads_rq": "roads",
     "fetch_and_analyze_openet_ts_rq": "openet_ts",
     "run_omni_contrasts_rq": "omni_contrasts",
     "run_omni_contrast_rq": "omni_contrasts",

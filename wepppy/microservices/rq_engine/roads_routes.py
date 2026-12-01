@@ -23,6 +23,7 @@ from wepppy.rq.roads_rq import (
 from wepppy.rq.submission_recovery import RqSubmissionConflict, rq_submission_lock
 from wepppy.weppcloud.utils.helpers import get_wd
 
+from .feature_access import require_feature_access
 from .auth import AuthError, authorize_run_access, require_jwt
 from .openapi import agent_route_responses, rq_operation_id
 from .responses import error_response, error_response_with_traceback
@@ -89,6 +90,7 @@ async def prepare_roads(runid: str, config: str, request: Request) -> JSONRespon
     try:
         claims = require_jwt(request, required_scopes=RQ_ENQUEUE_SCOPES)
         authorize_run_access(claims, runid)
+        require_feature_access(claims, "roads", runid=runid)
     except AuthError as exc:
         return error_response(exc.message, status_code=exc.status_code, code=exc.code)
     except Exception:
@@ -130,6 +132,7 @@ async def run_roads(runid: str, config: str, request: Request) -> JSONResponse:
     try:
         claims = require_jwt(request, required_scopes=RQ_ENQUEUE_SCOPES)
         authorize_run_access(claims, runid)
+        require_feature_access(claims, "roads", runid=runid)
     except AuthError as exc:
         return error_response(exc.message, status_code=exc.status_code, code=exc.code)
     except Exception:

@@ -47,6 +47,11 @@
      summary_panel_options={"panel_id": "roads_summary_panel", "summary_id": "roads_info"},
      stacktrace_panel_options={"panel_id": "roads_stacktrace_panel", "body_id": "roads_stacktrace"}
    ) %}
+  {% set beta_readonly = feature_actions is defined and not feature_actions["roads"].allowed %}
+  {% if beta_readonly %}
+  <p>Read-only access. Operating Roads requires approved beta access and an editable WBT project.</p>
+  <fieldset disabled aria-label="Read-only Roads controls">
+  {% endif %}
   <section class="wc-stack">
     <p><a class="pure-button" href="{{ url_for_run('roads.roads_parameterization', runid=runid, config=config) }}">Roads Parameterization</a>
       <span class="wc-text-muted">Inspect source values and adjust runoff and erosion drivers.</span></p>
@@ -172,6 +177,7 @@
     </p>
     {{ ui.job_hint("hint_run_roads", extra_class="wc-field__help") }}
   </section>
+  {% if beta_readonly %}</fieldset>{% endif %}
 {% endcall %}
 
 <div id="roads-results" class="wc-stack"></div>
