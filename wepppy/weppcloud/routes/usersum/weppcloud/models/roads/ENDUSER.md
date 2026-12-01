@@ -6,6 +6,8 @@ For the complete workflow, upload examples, required unrutted-road attributes,
 parameter editing, dashboard interpretation and troubleshooting, see the
 [detailed Roads user guide](../../../../../../nodb/mods/roads/ENDUSER.md).
 
+Operating Roads requires approved Roads beta access. Existing results follow normal project sharing permissions.
+
 ## What This Is For
 
 Roads is for questions such as:

@@ -28,6 +28,7 @@ from wepppy.weppcloud.utils.feature_access_schema import (
 
 pytestmark = pytest.mark.integration
 MIGRATION = importlib.import_module('wepppy.weppcloud.migrations.versions.e7a1c9d204bf_add_feature_access')
+ROADS_MIGRATION = importlib.import_module("wepppy.weppcloud.migrations.versions.da623d10b780_roads_beta_group")
 POSTGRES_URI = _build_postgres_uri()  # Capture before the autouse secret-isolation fixture.
 FEATURES = load_feature_registry()
 BY_ID = {f.id: f for f in FEATURES}
@@ -50,6 +51,7 @@ def database():
             connection.execute(roles_users.insert(), [{'user_id': 1, 'role_id': 1}, {'user_id': 2, 'role_id': 2}])
             with Operations.context(MigrationContext.configure(connection)):
                 MIGRATION.upgrade()
+                ROADS_MIGRATION.upgrade()
         yield engine
     finally:
         engine.dispose()
@@ -202,7 +204,7 @@ def test_migration_head_schema_seed_and_legacy_preservation(database, store):
     assert MIGRATION.down_revision == 'd30c91a7b802'
     store.seed_groups(FEATURES)
     store.seed_groups(FEATURES)
-    assert count(database, groups) == 6
+    assert count(database, groups) == 7
     assert count(database, memberships) == count(database, events) == count(database, acceptances) == 0
     assert count(database, roles_users) == 2
     with database.connect() as connection:
@@ -389,7 +391,7 @@ def decision(store, feature='openet_ts', operation='act', principal=None, **ctx)
 
 
 def test_group_only_no_root_bypass_and_current_membership(store):
-    for feature in ('openet_ts', 'batch_runner', 'culvert_runner'):
+    for feature in ('openet_ts', 'batch_runner', 'culvert_runner', 'roads'):
         assert not decision(store, feature, principal=VerifiedPrincipal('human', 1, frozenset({'Root'}))).allowed
     assert change(store)
     assert decision(store).reason == 'internal_acknowledgment_required'
@@ -456,7 +458,7 @@ def test_registry_fields_and_validation():
     import yaml
     root = Path(__file__).parents[2] / 'wepppy/weppcloud/feature_registry'
     payload = yaml.safe_load((root / 'feature_registry.yaml').read_text())
-    for key in ('openet_ts', 'batch_runner', 'culvert_runner'):
+    for key in ('openet_ts', 'batch_runner', 'culvert_runner', 'roads'):
         assert BY_ID[key].access_mode == 'group_only'
     for key in ('omni_contrasts', 'path_ce', 'ag_fields'):
         assert BY_ID[key].access_mode == 'role_or_group'
@@ -539,3 +541,12 @@ def test_governed_features_cannot_omit_access_metadata(feature_id, explicit_null
 def test_shared_contrast_results_preserve_existing_resource_denial():
     assert not decision(None, 'omni_contrasts', 'inspect', principal=VerifiedPrincipal(),
                         existing_access_allowed=False).allowed
+
+def test_roads_beta_requires_current_acknowledged_membership(store):
+    assert change(store, group_key="roads")
+    assert decision(store, "roads").reason == "internal_acknowledgment_required"
+    store.acknowledge_internal(2, "v1")
+    assert decision(store, "roads").allowed
+    assert change(store, "remove", group_key="roads")
+    assert decision(store, "roads").reason == "feature_membership_required"
+    assert decision(None, "roads", "inspect", principal=VerifiedPrincipal()).allowed

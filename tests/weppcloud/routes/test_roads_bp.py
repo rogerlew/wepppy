@@ -254,6 +254,8 @@ def roads_client(
     context = SimpleNamespace(active_root=run_dir)
     monkeypatch.setattr(roads_module, "load_run_context", lambda runid, cfg: context)
     monkeypatch.setattr(roads_module, "get_wd", lambda runid: str(run_dir))
+    monkeypatch.setattr(roads_module, "require_feature", lambda *args, **kwargs: None)
+    monkeypatch.setattr(roads_module, "feature_decision", lambda *args, **kwargs: SimpleNamespace(allowed=True))
     monkeypatch.setattr(roads_module, "Roads", RoadsStub)
 
     def _fake_url_for_run(endpoint: str, **values: Any) -> str:
@@ -1216,6 +1218,30 @@ def test_parameterization_busy_get_renders_shell_without_scientific_admission(ro
     assert '"parameterization": null' in response.text
 
 
+@pytest.mark.parametrize("endpoint", ["tasks/roads/upload_geojson", "tasks/roads/set_params",
+                                      "tasks/roads/prepare_segments", "tasks/roads/run", "api/roads/config"])
+def test_existing_roads_project_requires_beta_for_actions(roads_client, monkeypatch, endpoint):
+    from flask import Response, abort
+    client, *_, run_dir = roads_client
+
+    def deny(feature, *, wd):
+        assert feature == "roads" and wd == run_dir
+        abort(Response(status=403))
+
+    monkeypatch.setattr(roads_module, "feature_decision", lambda *args, **kwargs: SimpleNamespace(
+        allowed=False, reason="feature_membership_required"))
+    monkeypatch.setattr(roads_module, "require_feature", deny)
+    assert client.post(f"/runs/{RUN_ID}/{CONFIG}/{endpoint}", json={}).status_code == 403
+
+
+def test_roads_beta_nonmember_can_inspect_readonly_parameters(roads_client, monkeypatch):
+    client, *_ = roads_client
+    monkeypatch.setattr(roads_module, "feature_decision", lambda *args, **kwargs: SimpleNamespace(allowed=False))
+    response = client.get(f"/runs/{RUN_ID}/{CONFIG}/query/roads/summary")
+    assert response.status_code == 200
+    assert response.get_json()["readonly"] is True
+
+
 @pytest.fixture
 def osm_access(monkeypatch):
     from wepppy.weppcloud.utils import feature_access_flask as admission
@@ -1224,10 +1250,14 @@ def osm_access(monkeypatch):
     monkeypatch.setattr(admission, "resource_context", lambda *args, **kwargs: FeatureResourceContext(
         existing_access_allowed=True, backend="wbt", enabled_features=frozenset({"roads"})))
 
-    def select_role(role):
-        principal = VerifiedPrincipal(kind="human", user_id=1, roles=frozenset({role}))
+    monkeypatch.setattr(roads_module, "feature_decision", admission.feature_decision)
+
+    def select_member(member):
+        principal = VerifiedPrincipal(kind="human", user_id=1, roles=frozenset({"PowerUser"}))
         monkeypatch.setattr(admission, "current_principal", lambda: principal)
-    return select_role
+        monkeypatch.setattr(admission._FlaskStore, "membership", lambda *args, **kwargs: (member, member))
+
+    return select_member
 
 
 def test_osm_download_edit_then_upload(roads_client, tmp_path, monkeypatch, osm_access):
@@ -1240,7 +1270,7 @@ def test_osm_download_edit_then_upload(roads_client, tmp_path, monkeypatch, osm_
     ron_cls.getInstance(wd).extent = [-117, 46, -116.9, 46.1]
     config = "disturbed9002-wbt-mofe"
     ron_cls.getInstance(wd).config_stem = config
-    osm_access("PowerUser")
+    osm_access(True)
     tags = {"highway": "track", "surface": "dirt", "access": "private",
             "ref:USFS": "44", "DESIGN": "source value"}
     way = {"type": "way", "id": 56, "tags": tags, "geometry": [
@@ -1303,10 +1333,10 @@ def test_osm_download_edit_then_upload(roads_client, tmp_path, monkeypatch, osm_
 def test_osm_download_denial_and_absent_extent(roads_client, osm_access):
     client, _, ron_cls, _, _, wd = roads_client
     url = f"/runs/{RUN_ID}/{CONFIG}/api/roads/osm.geojson"
-    osm_access("User")
+    osm_access(False)
     assert client.post(url).status_code == 403
     assert client.get(url).status_code == 405
-    osm_access("PowerUser")
+    osm_access(True)
     ron = ron_cls.getInstance(wd)
     ron.extent = None
     assert client.post(url).status_code == 422
@@ -1334,7 +1364,7 @@ def test_download_retry_and_failure_evidence(
 
     client, _, ron_cls, _, _, wd = roads_client
     ron_cls.getInstance(wd).extent = [-117, 46, -116.9, 46.1]
-    osm_access("PowerUser")
+    osm_access(True)
     times = []
 
     class Interpreter(BaseHTTPRequestHandler):
@@ -1399,9 +1429,9 @@ def test_osm_slot_status(roads_client, osm_access, monkeypatch, status_text, sta
         thread = Thread(target=upstream.serve_forever, daemon=True)
         thread.start()
         try:
-            osm_access("User")
+            osm_access(False)
             assert client.post(url).status_code == 403
-            osm_access("PowerUser")
+            osm_access(True)
             ron = ron_cls.getInstance(wd)
             ron.extent = None
             assert client.post(url).status_code == 422

@@ -25,7 +25,6 @@ from wepppy.nodb.mods.roads._constants import ROADS_UPLOAD_GEOJSON_MAX_BYTES
 from wepppy.nodb.mods.roads.osm_download import download_osm_roads, validate_download_extent
 from wepppy.topo.osm_roads.overpass import OverpassClient
 from wepppy.topo.osm_roads.errors import OSMRoadsUpstreamError, OSMRoadsValidationError
-from wepppy.weppcloud.utils.feature_access_flask import feature_decision
 from wepppy.weppcloud.utils.feature_access_runtime import decision_status
 from wepppy.nodb.redis_prep import RedisPrep, TaskEnum
 from wepppy.rq.job_id import new_rq_job_id
@@ -38,6 +37,7 @@ from wepppy.rq.roads_rq import (
     run_roads_rq,
 )
 from wepppy.rq.submission_recovery import RqSubmissionConflict, rq_submission_lock
+from wepppy.weppcloud.utils.feature_access_flask import feature_decision, require_feature
 from wepppy.weppcloud.utils.cap_guard import requires_cap
 from wepppy.weppcloud.utils.helpers import (
     authorize_and_handle_with_exception_factory,
@@ -84,6 +84,7 @@ def _parameterization_view_state(wd: str) -> Dict[str, Any]:
     enabled = "roads" in (ron.mods or [])
     controller = Roads.tryGetInstance(wd)
     readonly = os.path.exists(os.path.join(wd, "READONLY")) or bool(getattr(ron, "readonly", False))
+    readonly = readonly or not feature_decision("roads", wd=wd).allowed
     if controller is None:
         return {"enabled": enabled, "readonly": readonly, "controller_present": False,
                 "parameterization": Roads.initial_parameterization_preview() if enabled else None,
@@ -382,12 +383,12 @@ def _roads_results_context(runid: str, config: str, controller: Roads) -> Dict[s
 def roads_upload_geojson(runid: str, config: str) -> Response:
     ctx = load_run_context(runid, config)
     wd = str(ctx.active_root)
+    decision = feature_decision("roads", wd=wd, operation="act")
+    if not decision.allowed:
+        return upload_error_factory("Uploading roads is unavailable for this project or account.",
+                                    status_code=decision_status(decision), code=decision.reason)
     controller = Roads.tryGetInstance(wd)
     if controller is None:
-        decision = feature_decision("roads", wd=wd, operation="act")
-        if not decision.allowed:
-            return upload_error_factory("Uploading roads is unavailable for this project or account.",
-                                        status_code=decision_status(decision), code=decision.reason)
         ron = Ron.getInstance(wd)
         enabled = "roads" in (ron.mods or [])
     else:
@@ -469,6 +470,7 @@ def roads_upload_geojson(runid: str, config: str) -> Response:
 def roads_set_params(runid: str, config: str) -> Response:
     ctx = load_run_context(runid, config)
     wd = str(ctx.active_root)
+    require_feature("roads", wd=wd)
     payload = parse_request_payload(request)
     if "parameterization" in payload:
         ron = Ron.getInstance(wd)
@@ -545,6 +547,7 @@ def _enqueue_roads_job(runid: str, *, func, prep_key: str) -> Dict[str, Any]:
 def roads_prepare_segments(runid: str, config: str) -> Response:
     ctx = load_run_context(runid, config)
     wd = str(ctx.active_root)
+    require_feature("roads", wd=wd)
     controller = _sync_roads_enabled_state(wd, f"{config}.cfg")
     disabled_response = _require_enabled(controller)
     if disabled_response is not None:
@@ -564,6 +567,7 @@ def roads_prepare_segments(runid: str, config: str) -> Response:
 def roads_run(runid: str, config: str) -> Response:
     ctx = load_run_context(runid, config)
     wd = str(ctx.active_root)
+    require_feature("roads", wd=wd)
     controller = _sync_roads_enabled_state(wd, f"{config}.cfg")
     disabled_response = _require_enabled(controller)
     if disabled_response is not None:
@@ -604,6 +608,7 @@ def roads_set_config(runid: str, config: str) -> Response:
         return roads_set_params.__wrapped__(runid, config)
     ctx = load_run_context(runid, config)
     wd = str(ctx.active_root)
+    require_feature("roads", wd=wd)
     controller = _sync_roads_enabled_state(wd, f"{config}.cfg")
     payload = parse_request_payload(request)
     try:

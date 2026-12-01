@@ -11,6 +11,7 @@ pytestmark = pytest.mark.microservice
 
 
 def _stub_auth(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(roads_routes, "require_feature_access", lambda claims, feature, *, runid: None)
     monkeypatch.setattr(roads_routes, "require_jwt", lambda request, required_scopes=None: {})
     monkeypatch.setattr(roads_routes, "authorize_run_access", lambda claims, runid: None)
 
@@ -120,3 +121,19 @@ def test_prepare_roads_returns_409_when_singleflight_conflict(monkeypatch: pytes
     assert response.status_code == 409
     payload = response.json()
     assert "already active" in payload["error"]["message"]
+
+
+@pytest.mark.parametrize("endpoint", ["prepare-roads", "run-roads"])
+def test_roads_beta_denies_submit_before_enqueue(monkeypatch, endpoint):
+    _stub_auth(monkeypatch)
+
+    def deny(claims, feature, *, runid):
+        assert feature == "roads" and runid == "run-1"
+        raise roads_routes.AuthError("Roads beta required", status_code=403,
+                                    code="feature_membership_required")
+
+    monkeypatch.setattr(roads_routes, "require_feature_access", deny)
+    with TestClient(rq_engine.app) as client:
+        response = client.post(f"/api/runs/run-1/cfg/{endpoint}", json={})
+    assert response.status_code == 403
+    assert response.json()["error"]["code"] == "feature_membership_required"

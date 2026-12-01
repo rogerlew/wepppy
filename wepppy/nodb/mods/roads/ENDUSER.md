@@ -5,7 +5,7 @@ runoff and sediment in a watershed with an existing WEPP simulation. Upload road
 centerlines, check how they connect to the watershed, then run a separate Roads
 scenario. Your baseline WEPP results remain available for comparison.
 
-Roads is experimental. Use its results to investigate likely source areas and
+Roads is in internal beta through June 30, 2027, with earlier review at manuscript submission. Use its results to investigate likely source areas and
 compare defensible scenarios; check priorities against field drainage, road
 condition and observations before making management decisions.
 
@@ -16,8 +16,7 @@ You need:
 - A completed baseline WEPP watershed run with suitable climate, soils and landuse.
 - A project delineated with WhiteboxTools (WBT). Roads is unavailable for other
   delineation backends.
-- Access to enable Roads. The feature currently requires PowerUser access or an
-  authorized higher role; read-only project access does not permit editing.
+- Approved Roads beta group membership and the internal-use acknowledgment on your Profile. This applies to existing projects as well.
 - Road centerlines from OpenStreetMap or your own file, with attributes identifying supported road
   designs. Surface, traffic and geometry attributes improve the interpretation.
 

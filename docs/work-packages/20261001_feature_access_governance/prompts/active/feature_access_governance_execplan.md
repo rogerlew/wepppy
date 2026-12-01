@@ -16,6 +16,8 @@ The target is faithful integration into existing workflows, not a disconnected a
 
 ## Progress
 
+- 2026-12-01: Roads beta scope added at Mariana’s request with maintainer authorization. Contract and implementation evidence are in the package tracker.
+
 - [x] (2026-10-02 UTC) Milestone three complete locally at candidate `23c2f27fe`: shared principal adapters, restricted action/data wiring, read-only views, regression and independent review.
 - [x] (2026-10-02 UTC) Added live identity/group adapters and initial direct action, grouped delivery, catalog, export and recursive polling enforcement. Isolated PostgreSQL plus signed OpenET route admission proves acknowledgment and old-token removal before mutations.
 - [x] Operator resolved the sharing policy: internal/embargo restricts feature operation; permitted users may share outputs broadly. Fork classification/refusal is no longer required for a result embargo.

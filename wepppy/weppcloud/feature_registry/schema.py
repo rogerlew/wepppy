@@ -10,7 +10,7 @@ VALID_INTERNAL_REASON = {"compute", "api_constrained", "beta", "publication_emba
 VALID_MIN_ROLE = {"user", "poweruser", "dev", "admin", "root"}
 VALID_BACKEND = {"any", "wbt", "topaz"}
 REQUIRED_ACCESS_FEATURES = frozenset({
-    "openet_ts", "batch_runner", "culvert_runner", "omni_contrasts", "path_ce", "ag_fields",
+    "openet_ts", "batch_runner", "culvert_runner", "omni_contrasts", "path_ce", "ag_fields", "roads",
 })
 
 ROLE_AUDIENCES = {
