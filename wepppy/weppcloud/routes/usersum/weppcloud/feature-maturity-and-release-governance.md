@@ -58,6 +58,23 @@ For federally funded work, this policy's governance evidence should be sufficien
 - `2 CFR 200.334` record-retention expectations for award-relevant governance records;
 - `2 CFR 200.337` oversight-access expectations for award-relevant governance records.
 
+### USDA-supported research
+
+For a release or embargo decision, identify the USDA agency, award or subaward, instrument, applicable terms and statement of work. Check which deliverables the team promised, who must receive them, and when. Forest Service agreements serve different purposes. A Forest Service user operating WEPPcloud does not by itself establish USDA funding or deployment into a USDA information system. [Forest Service agreement instruments](https://www.fs.usda.gov/sites/default/files/prc-agreement-instruments_0.pdf)
+
+For covered financial assistance, USDA adopts 2 CFR Part 200 through § 400.1. Under § 200.315(b) and (d), the government retains rights to use and authorize use of covered works and data for federal purposes. The agency can require deposit of covered works in a designated public repository. Honor those rights and any award-specific license, delivery or hosting commitments when restricting feature operation. [2 CFR § 400.1](https://www.ecfr.gov/current/title-2/subtitle-B/chapter-IV/part-400#400.1) and [2 CFR § 200.315](https://www.ecfr.gov/current/title-2/subtitle-A/chapter-II/part-200/subpart-D/subject-group-ECFR8feb98c2e3e5ad2/section-200.315)
+
+USDA revised DR 1020-006 on April 7, 2026. Section 2 covers unclassified research supported wholly or partly by USDA, including direct grants and cooperative agreements active in FY 2023 or later, contracts signed from October 1, 2022, and qualifying intramural arrangements, including in-kind support, from that date. Apply the timing rules for the relevant product and event. [USDA DR 1020-006, §§ 2–3](https://www.usda.gov/sites/default/files/documents/dr-1020-006.pdf#page=2)
+
+| Product | Release obligation under the April 7, 2026 revision |
+| --- | --- |
+| Peer-reviewed article or book chapter | Submit the accepted manuscript to PubAg promptly after acceptance, by online article publication or publication of the chapter. Include funding acknowledgments and applicable persistent identifiers. |
+| Digital scientific research data | Follow the approved data management and sharing plan. Release covered machine-readable data in a qualifying repository as soon as possible, by associated publication or the end of performance or funding, whichever occurs first. Submit metadata to Ag Data Commons by repository publication. Assess model inputs, parameters and outputs individually alongside field observations. Document applicable exclusions, including protected Tribal data, in the plan. |
+| Custom code for a USDA information system | Section 5(e) applies to qualifying code developed or revised after June 21, 2025, or initially created under contracts awarded after that date, for actual or planned deployment into a USDA system. Maintain a current copy with key technical materials in a USDA-managed repository accessible at least to federal employees, subject to the listed exceptions. Follow the plan, publication or award-end sharing deadline, and repository metadata requirements. USDA encourages broader public sharing when practicable. |
+
+The implementation provisions are in [DR 1020-006, § 5(c)–(f)](https://www.usda.gov/sites/default/files/documents/dr-1020-006.pdf#page=7). Section 5 retains transitional rules for earlier publication and data events. For a covered asset requiring a waiver or more time, follow the agency process through final USDA Office of the Chief Scientist approval. [DR 1020-006, § 7](https://www.usda.gov/sites/default/files/documents/dr-1020-006.pdf#page=17)
+
+Record how the feature decision accommodates each applicable deliverable, deadline and authorized audience. Retain the award clause or approved plan reference and evidence such as a deposit identifier, delivery receipt or approved exception with the award records. A time-limited restriction on running a hosted tool can coexist with timely delivery of source, data and papers. Manuscript submission may trigger a maturity review. USDA deadlines run independently.
 ## Core Principles
 
 ### 1. Models are not oracles
@@ -317,7 +334,7 @@ Internal status should not be used as a vague substitute for ownership, discomfo
 
 A publication embargo may be used when a major new feature was developed for a grant-funded research effort and the originating team needs a reasonable head start to prepare and submit work.
 
-Publication embargoes must include an `embargo_until` date.
+Publication embargoes must include an `embargo_until` date. For USDA-supported work, check the separate deadlines for publications, data and code before setting or renewing the feature restriction. See [USDA-supported research](#usda-supported-research).
 
 Normal expectations:
 
