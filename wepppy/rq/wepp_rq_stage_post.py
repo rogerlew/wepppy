@@ -20,7 +20,7 @@ from wepppy.io_wait import wait_for_path, wait_for_paths
 from wepppy.nodb.core import Climate, ClimateMode, Wepp
 from wepppy.nodb.redis_prep import RedisPrep, TaskEnum
 from wepppy.nodb.status_messenger import StatusMessenger
-from wepppy.query_engine.activate import activate_query_engine
+from wepppy.query_engine import request_catalog_refresh
 from wepppy.wepp.interchange import (
     cleanup_hillslope_sources_for_completed_interchange,
     generate_interchange_documentation,
@@ -234,6 +234,7 @@ def _build_totalwatsed3_rq(runid: str) -> None:
         # Refresh README after totalwatsed3 is materialized so documentation always
         # reflects the latest derived dataset set.
         generate_interchange_documentation(interchange_dir)
+        request_catalog_refresh(wd, str(totalwatsed3_path))
         StatusMessenger.publish(status_channel, f'rq:{job.id} COMPLETED {func_name}({runid})')
     except Exception:
         # Boundary catch: preserve contract behavior while logging unexpected failures.
@@ -368,8 +369,6 @@ def _post_watershed_interchange_rq(runid: str) -> None:
                 run_wat_interchange=not climate.is_single_storm,
             )
         generate_interchange_documentation(_join(wd, 'wepp/output/interchange'))
-        activate_query_engine(wd, run_interchange=False, force_refresh=True)
-        StatusMessenger.publish(status_channel, f'rq:{job.id} ACTIVATED query_engine({runid})')
         StatusMessenger.publish(status_channel, f'rq:{job.id} COMPLETED {func_name}({runid})')
     except Exception:
         # Boundary catch: preserve contract behavior while logging unexpected failures.

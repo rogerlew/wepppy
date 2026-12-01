@@ -26,7 +26,7 @@ from uuid import uuid4
 LOGGER = logging.getLogger(__name__)
 PROTOCOL = 1
 REFRESH_PATH = Path('_query_engine/refresh')
-__all__ = ['RootConfig', 'CatalogScope', 'CatalogRefreshConflict', 'configured_roots',
+__all__ = ['RootConfig', 'CatalogScope', 'CatalogRefreshConflict', 'CatalogRevisionConflict', 'configured_roots',
            'catalog_worker_configuration', 'resolve_scope', 'catalog_lifecycle_guard', 'catalog_metadata_guard', 'redisprep_snapshot_guard',
            'invalidate_catalog_incarnation', 'record_catalog_refresh', 'request_catalog_refresh',
            'pending_catalog_requests', 'refresh_catalog', 'ensure_catalog_fresh',
@@ -36,6 +36,10 @@ __all__ = ['RootConfig', 'CatalogScope', 'CatalogRefreshConflict', 'configured_r
 
 class CatalogRefreshConflict(RuntimeError):
     """The source scope or catalog changed while metadata was collected."""
+
+
+class CatalogRevisionConflict(CatalogRefreshConflict):
+    """Another publisher changed the catalog for the same project."""
 
 
 class CatalogNotReady(RuntimeError):
@@ -467,10 +471,15 @@ def _catalog_digest(base: Path) -> str | None:
         return None
 
 
-def catalog_snapshot(wd: str | Path) -> tuple[CatalogScope, str | None]:
+def catalog_snapshot(wd: str | Path, *, expected_scope: CatalogScope | None = None) -> tuple[CatalogScope, str | None]:
     if is_catalog_readonly(wd):
         raise PermissionError('Readonly project cannot publish catalog metadata')
     with catalog_metadata_guard(wd):
+        if expected_scope is not None:
+            if expected_scope.base != Path(wd).resolve():
+                raise CatalogRefreshConflict("Catalog retry belongs to a different project")
+            _validate_scope(expected_scope)
+            return expected_scope, _catalog_digest(expected_scope.base)
         return resolve_scope(wd, create=True), _catalog_digest(Path(wd).resolve())
 
 
@@ -485,19 +494,28 @@ def _validate_scope(scope: CatalogScope) -> None:
 
 def publish_catalog(wd: str | Path, catalog: dict[str, Any], *,
                     snapshot: tuple[CatalogScope, str | None] | None = None,
-                    acknowledged: Iterable[str] = ()) -> dict[str, Any]:
+                    acknowledged: Iterable[str] = (),
+                    required_paths: Iterable[str | None] | None = None) -> dict[str, Any]:
     from .access_scope import current_scope
     access = current_scope()
     if access is not None:
         access.checkpoint()
     base = Path(wd).resolve()
     with catalog_metadata_guard(base):
-        scope = resolve_scope(base, create=True)
         if snapshot:
-            _validate_scope(snapshot[0])
-            if _catalog_digest(base) != snapshot[1]:
-                raise CatalogRefreshConflict('Catalog changed during metadata collection')
-        _validate_scope(scope)
+            scope, digest = snapshot
+            if scope.base != base:
+                raise CatalogRefreshConflict("Catalog snapshot belongs to a different project")
+            _validate_scope(scope)
+            if _catalog_digest(base) != digest:
+                raise CatalogRevisionConflict('Catalog changed during metadata collection')
+        else:
+            scope = resolve_scope(base, create=True)
+            _validate_scope(scope)
+        if required_paths is not None:
+            _verify_required(base, catalog, required_paths)
+            if access is not None:
+                access.checkpoint()
         catalog = dict(catalog)
         catalog['files'] = [e for e in catalog.get('files', []) if not is_refresh_path(e['path'])]
         atomic_json(base / '_query_engine/catalog.json', catalog)
@@ -887,15 +905,21 @@ def refresh_catalog(wd: str | Path, *, expected_incarnation: str | None = None,
         candidate = _updated_catalog(
             base, catalog, paths, prefer_canonical=True, preserve_selection=preserve_selection,
         )
-        if strict:
-            _verify_required(base, candidate, paths)
         with catalog_metadata_guard(base):
-            if strict:
-                _verify_required(base, candidate, paths)
             publication = publish_catalog(base, candidate, snapshot=(scope, digest),
-                                          acknowledged=[r['request_id'] for r in requests])
+                                          acknowledged=[r['request_id'] for r in requests],
+                                          required_paths=paths if strict else None)
             _acknowledge(base, scope, requests, publication)
         return catalog_refresh_status(base)
+    except CatalogRevisionConflict:
+        # A concurrent publisher may already have acknowledged these requests.
+        # Preserve its status when there is no remaining work in this scope.
+        with catalog_metadata_guard(base):
+            _validate_scope(scope)
+            if pending_catalog_requests(base):
+                set_catalog_refresh_state(base, 'pending', expected_incarnation=scope.incarnation,
+                                          error_code='catalog_revision_conflict')
+        raise
     except (OSError, ValueError, RuntimeError) as exc:
         # Deliberate maintenance boundary: persist safe diagnostic state, then fail.
         LOGGER.exception('Catalog refresh failed scope=%s', scope.scope_id)

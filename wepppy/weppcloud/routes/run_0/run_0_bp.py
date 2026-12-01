@@ -12,6 +12,7 @@ import math
 from datetime import datetime
 from numbers import Real
 import uuid
+from wepppy.eu.soils.esdac.subsoil import InvalidSubsoilProfile
 from wepppy.nodb.single_input_policy import EXCLUDED_FEATURES, single_input_uploads_enabled
 from wepppy.weppcloud.utils.runid import generate_runid
 import json
@@ -82,6 +83,7 @@ from wepppy.nodb.mods.baer import Baer
 from wepppy.nodb.mods.disturbed import Disturbed
 from wepppy.nodb.mods.debris_flow import DebrisFlow
 from wepppy.nodb.mods.roads import Roads
+from wepppy.nodb.mods.roads._constants import ROADS_UPLOAD_GEOJSON_MAX_BYTES
 from wepppy.nodb.mods.geneva import Geneva
 from wepppy.nodb.mods.rusle import Rusle
 from wepppy.nodb.mods.swat import Swat
@@ -1306,7 +1308,7 @@ def _build_runs0_context(runid, config, playwright_load_all, fork_root=None):
         _feature_role_enabled("debris_flow", playwright_load_all=playwright_load_all)
     )
     show_debris_flow = allow_debris_flow and (debris_flow is not None or playwright_load_all)
-    show_roads = ('roads' in mods_list and roads is not None) or playwright_load_all
+    show_roads = 'roads' in mods_list or playwright_load_all
     show_geneva = ('geneva' in mods_list and geneva is not None) or playwright_load_all
     show_features_export = 'features_export' in mods_list or playwright_load_all
     show_dss_export = 'dss_export' in mods_list or playwright_load_all
@@ -1463,6 +1465,8 @@ def _build_runs0_context(runid, config, playwright_load_all, fork_root=None):
         show_openet_ts=show_openet_ts,
         openet_admin_enabled=feature_actions["openet_ts"].allowed,
         feature_actions=feature_actions,
+        roads_upload_cap_mb=ROADS_UPLOAD_GEOJSON_MAX_BYTES // (1024 * 1024),
+        roads_download_access=feature_decision("roads", wd=wd) if show_roads else None,
         show_treatments=show_treatments,
         show_ash=show_ash,
         show_omni=show_omni,
@@ -1608,7 +1612,7 @@ def runs0(runid, config):
         stacktrace = render_current_exception(source_profile=current_profile(WEB))
         # Reuse exception_factory for logging + run exception log side effects.
         exception_factory(msg=exc, stacktrace=stacktrace, runid=runid, details=stacktrace)
-        response = _render_run_internal_error_page(runid, config, stacktrace)
+        response = _render_run_internal_error_page(runid, config, stacktrace, exc)
         return finish_fork_page(runid, config, fork_status, response) if fork_status is not None else response
 
 
@@ -1821,11 +1825,12 @@ def _render_run_not_found_page() -> Response:
     return make_response(render_template("browse/not_found.htm", **context), 404)
 
 
-def _render_run_internal_error_page(runid: str, config: str, stacktrace: str) -> Response:
+def _render_run_internal_error_page(runid: str, config: str, stacktrace: str, exc: Exception) -> Response:
     context = {
         "runid": runid,
         "config": config,
         "stacktrace": stacktrace,
+        "invalid_subsoil_profile": isinstance(exc, InvalidSubsoilProfile),
     }
     return make_response(render_template("errors/run_0_internal_error.htm", **context), 500)
 

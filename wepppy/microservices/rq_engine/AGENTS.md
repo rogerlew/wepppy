@@ -106,6 +106,10 @@ this service as the canonical async interface for run-scoped operations.
 - `upload_*_routes.py` - file uploads for batch/climate/landuse inputs.
 - `run_sync_routes.py` - admin-only run sync + migrations.
 
+### Fork admission
+
+In `fork_archive_routes.py`, `fork_project` owns the admission leases through enqueue. The route checks destination access and reconciles prior work before recording the replacement plan. Inspect `_check_fork_replacement` for recovery eligibility and active-work checks, and `_prepare_requested_fork_directory` for the fenced directory mutation. Exercise the route and the retained-tree boundary with `test_rq_engine_fork_archive_routes.py`, `test_vector_archive_recovery.py`, and `test_vector_fork_retention.py`.
+
 ### Schema defaults and discovery
 
 The ten discovery GET handlers live in `schema_defaults_routes.py`. They authorize the request before loading the run snapshot in `schema_defaults_runtime.py`. Controller defaults, hints and templates live in `schema_defaults_controllers.py`, with validation schemas in `schema_defaults_controllers_schema.py`. Both controller and operation schemas use capability fields from `schema_defaults_fields.py`.

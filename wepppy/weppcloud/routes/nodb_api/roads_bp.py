@@ -21,6 +21,11 @@ from wepppy.microservices.vector_upload_normalization import (
 )
 from wepppy.nodb.core import Ron
 from wepppy.nodb.mods.roads import Roads
+from wepppy.nodb.mods.roads._constants import ROADS_UPLOAD_GEOJSON_MAX_BYTES
+from wepppy.nodb.mods.roads.osm_download import download_osm_roads, validate_download_extent
+from wepppy.topo.osm_roads.overpass import OverpassClient
+from wepppy.topo.osm_roads.errors import OSMRoadsUpstreamError, OSMRoadsValidationError
+from wepppy.weppcloud.utils.feature_access_runtime import decision_status
 from wepppy.nodb.redis_prep import RedisPrep, TaskEnum
 from wepppy.rq.job_id import new_rq_job_id
 from wepppy.rq.roads_rq import (
@@ -43,7 +48,6 @@ from wepppy.weppcloud.utils.helpers import (
 from .._common import *  # noqa: F401,F403
 
 roads_bp = Blueprint("roads", __name__)
-ROADS_UPLOAD_GEOJSON_MAX_BYTES = 10 * 1024 * 1024
 
 
 @roads_bp.after_request
@@ -96,6 +100,44 @@ def _parameterization_view_state(wd: str) -> Dict[str, Any]:
     summary.update(enabled=enabled and bool(controller.enabled), readonly=readonly,
                    controller_present=True)
     return summary
+
+
+@roads_bp.post("/runs/<string:runid>/<config>/api/roads/osm/status", defaults={"slot_check": True})
+@roads_bp.post("/runs/<string:runid>/<config>/api/roads/osm.geojson")
+@authorize_and_handle_with_exception_factory
+def roads_osm_download(runid: str, config: str, slot_check: bool = False) -> Response:
+    wd = str(load_run_context(runid, config).active_root)
+    decision = feature_decision("roads", wd=wd, operation="act")
+    if not decision.allowed:
+        return error_factory("Downloading roads is unavailable for this project or account.",
+                             code=decision.reason, status_code=decision_status(decision))
+    ron = Ron.getInstance(wd)
+    if "roads" not in (ron.mods or []):
+        return error_factory("Enable Roads before downloading.", status_code=403)
+    try:
+        if slot_check:
+            validate_download_extent(ron.extent)
+            return jsonify(OverpassClient().download_slot())
+        payload = download_osm_roads(ron.extent)
+    except OSMRoadsValidationError as exc:
+        return error_factory(str(exc), status_code=422)
+    except OSMRoadsUpstreamError as exc:
+        details = dict(exc.context)
+        reference = details.pop("reference", None)
+        status = 504 if exc.code == "upstream_timeout" else 503
+        if exc.code in {"upstream_invalid_response", "upstream_error"}:
+            status = 502
+        ron.logger.warning("Roads OSM download failed: %s; attempts=%s elapsed_s=%s upstream_status=%s reference=%s",
+                           exc.code, details.get("attempts"), details.get("elapsed_seconds"),
+                           details.get("upstream_status"), reference)
+        return error_factory(str(exc), code=exc.code, status_code=status, details=details, error_id=reference)
+    response = jsonify(payload)
+    if response.calculate_content_length() > ROADS_UPLOAD_GEOJSON_MAX_BYTES:
+        return error_factory("This road file exceeds the Roads upload size limit. Use a smaller local inventory.",
+                             status_code=422)
+    response.mimetype = "application/geo+json"
+    response.headers["Content-Disposition"] = 'attachment; filename="osm-roads.geojson"'
+    return response
 
 
 @roads_bp.route("/runs/<string:runid>/<config>/roads/parameterization", methods=["GET"])
@@ -341,9 +383,17 @@ def _roads_results_context(runid: str, config: str, controller: Roads) -> Dict[s
 def roads_upload_geojson(runid: str, config: str) -> Response:
     ctx = load_run_context(runid, config)
     wd = str(ctx.active_root)
-    require_feature("roads", wd=wd)
-    controller = _sync_roads_enabled_state(wd, f"{config}.cfg")
-    if not controller.enabled:
+    decision = feature_decision("roads", wd=wd, operation="act")
+    if not decision.allowed:
+        return upload_error_factory("Uploading roads is unavailable for this project or account.",
+                                    status_code=decision_status(decision), code=decision.reason)
+    controller = Roads.tryGetInstance(wd)
+    if controller is None:
+        ron = Ron.getInstance(wd)
+        enabled = "roads" in (ron.mods or [])
+    else:
+        enabled = _sync_roads_enabled_state(wd, f"{config}.cfg").enabled
+    if not enabled:
         return upload_error_factory(
             "Roads module is not enabled for this run.",
             status_code=400,
@@ -359,7 +409,8 @@ def roads_upload_geojson(runid: str, config: str) -> Response:
         )
 
     filename = str(uploaded.filename)
-    attempt_root = Path(controller.roads_upload_dir) / "vector_upload_attempts"
+    upload_dir = Path(controller.roads_upload_dir) if controller is not None else Path(wd) / "roads"
+    attempt_root = upload_dir / "vector_upload_attempts"
 
     def _validate_candidate(_path: Path, payload: Dict[str, object]) -> Dict[str, object]:
         return validate_feature_collection_geometries(
@@ -368,6 +419,8 @@ def roads_upload_geojson(runid: str, config: str) -> Response:
         )
 
     try:
+        if controller is None:
+            upload_dir.mkdir(exist_ok=True)
         prepared = prepare_vector_upload(
             raw_filename=filename,
             stream=uploaded.stream,
@@ -381,11 +434,17 @@ def roads_upload_geojson(runid: str, config: str) -> Response:
             actor=_roads_retention_actor(),
             validator=_validate_candidate,
         )
-        canonical_path = Path(controller.roads_upload_dir) / "roads.uploaded.geojson"
+
+        def publish(candidate, commit):
+            active = controller
+            if active is None:
+                active = _ensure_roads_controller(wd, f"{ron.config_stem}.cfg")
+                active.set_enabled(True)
+            return active.set_uploaded_geojson(str(candidate), publication_commit=commit)
+
+        canonical_path = upload_dir / "roads.uploaded.geojson"
         summary = prepared.publish_transactional(
-            mutation=lambda candidate, commit: controller.set_uploaded_geojson(
-                str(candidate), publication_commit=commit,
-            ),
+            mutation=publish,
             canonical_path=canonical_path,
             canonical_relative_path=os.fspath(canonical_path.relative_to(wd)),
         )

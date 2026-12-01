@@ -412,6 +412,7 @@ docker logs docker-postgres-backup-1  # Check recent backup status
 - Docker Desktop or a recent Docker Engine.
 - `docker compose` plugin (v2).
 - Secret files under `docker/secrets/` (gitignored) as defined in `docs/infrastructure/secrets.md`.
+- The root `.dockerignore` excludes host `.env` files and `docker/secrets/` from the common image. Compose reads configuration on the host and mounts each service’s declared secrets at runtime.
 - Optional non-secret overrides in `docker/.env` (gitignored). Defaults live in `docker/defaults.env` (committed).
 
 ```bash
@@ -755,6 +756,8 @@ For AI agents performing deployments:
 - [ ] Redis operational
 - [ ] Static assets accessible (404s resolved)
 - [ ] Monitoring established
+
+The [2026-11-24 common image](https://github.com/rogerlew/wepppy/actions/runs/45485485437) includes Authlib 1.9.10 and joserfc 1.8.0 from the application requirements. The previous CI image predated those pins and failed to import the OAuth blueprint during disposable database setup.
 
 ### CI Comrak and PRISM runtime alignment (2026-11-21)
 
