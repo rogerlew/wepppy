@@ -8,6 +8,7 @@ import logging
 import hashlib
 import json
 import os
+from dataclasses import dataclass
 from pathlib import Path
 import fcntl
 import shutil
@@ -49,6 +50,7 @@ from wepppy.rq.job_dependencies import reconcile_deferred_workflow
 from wepppy.rq.submission_recovery import (
     RqEnqueueVerificationError,
     RqSubmissionConflict,
+    SubmissionLease,
     prepare_redisprep_job_id,
     rq_submission_lock,
 )
@@ -982,6 +984,472 @@ def _verify_cap_token(request: Request, token: str) -> None:
         raise AuthError("CAPTCHA verification failed.", status_code=403, code="forbidden")
 
 
+def _requested_fork_target(
+    payload: Mapping[str, Any], runid: str, wd: str, *, anonymous: bool,
+) -> tuple[str, str] | None | JSONResponse:
+    requested_runid = payload.get("target_runid")
+    if isinstance(requested_runid, list):
+        requested_runid = requested_runid[0] if requested_runid else None
+    if requested_runid is not None and not isinstance(requested_runid, str):
+        return error_response("Invalid target_runid", status_code=400, code="validation_error")
+    if isinstance(requested_runid, str):
+        requested_runid = requested_runid.strip() or None
+    if not requested_runid:
+        return None
+    try:
+        requested_wd = get_wd(requested_runid, prefer_active=False)
+    except ValueError:
+        return error_response("Invalid target_runid", status_code=400, code="validation_error")
+    source_path = Path(wd).resolve()
+    target_path = Path(requested_wd).resolve()
+    if (
+        requested_runid == runid
+        or source_path == target_path
+        or source_path in target_path.parents
+        or target_path in source_path.parents
+    ):
+        return error_response(
+            "Fork target must differ from the source run",
+            status_code=400,
+            code="validation_error",
+        )
+    if requested_runid.startswith("profile;;") and not _is_profile_target_runid(requested_runid):
+        return error_response("Invalid target_runid", status_code=400, code="validation_error")
+    if _is_profile_target_runid(requested_runid) and anonymous:
+        return error_response("Profile fork targets require authentication", status_code=403, code="forbidden")
+    if _is_profile_target_runid(requested_runid):
+        profile_root = os.path.realpath(
+            os.path.dirname(get_wd("profile;;fork;;__root_probe__", prefer_active=False))
+        )
+        resolved_target = os.path.realpath(requested_wd)
+        if os.path.dirname(resolved_target) != profile_root:
+            return error_response("Invalid target_runid", status_code=400, code="validation_error")
+    return requested_runid, requested_wd
+
+
+@dataclass(frozen=True)
+class _ForkOptions:
+    requested_target: tuple[str, str] | None
+    undisturbify: bool
+    skip_wepp_runs_output: bool
+    skip_omni_scenarios_contrasts: bool
+
+
+async def _parse_fork_options(
+    request: Request, runid: str, wd: str, *, anonymous: bool,
+) -> _ForkOptions | JSONResponse:
+    try:
+        skip_omni_scenarios_contrasts = await _strict_request_boolean(
+            request,
+            "skip_omni_scenarios_contrasts",
+        )
+    except (ValueError, TypeError):
+        return error_response(
+            "Invalid skip_omni_scenarios_contrasts",
+            status_code=400,
+            code="validation_error",
+        )
+
+    payload = await parse_request_payload(
+        request,
+        boolean_fields={"undisturbify", "skip_wepp_runs_output"},
+        blank_false_fields={"undisturbify", "skip_wepp_runs_output"},
+    )
+    undisturbify = bool(payload.get("undisturbify", False))
+    skip_wepp_runs_output = bool(payload.get("skip_wepp_runs_output", False))
+    target = _requested_fork_target(
+        payload, runid, wd, anonymous=anonymous,
+    )
+    if isinstance(target, JSONResponse):
+        return target
+
+    if anonymous:
+        cap_token = payload.get("cap_token", "")
+        if isinstance(cap_token, list):
+            cap_token = cap_token[0] if cap_token else ""
+        _verify_cap_token(request, str(cap_token).strip())
+
+    webhook_error = await reject_unsupported_webhook(request)
+    if webhook_error is not None:
+        return webhook_error
+
+    return _ForkOptions(target, undisturbify, skip_wepp_runs_output, skip_omni_scenarios_contrasts)
+
+
+def _generate_fork_destination(
+    claims: Mapping[str, Any] | None, resolved_user: Any,
+) -> tuple[str, str]:
+    while True:
+        email = ""
+        if claims is not None:
+            email = str(claims.get("email") or "")
+        if not email and resolved_user is not None:
+            email = str(getattr(resolved_user, "email", "") or "")
+        new_runid = generate_runid(email)
+        new_wd = get_primary_wd(new_runid)
+        if not _exists(new_wd):
+            return new_runid, new_wd
+
+
+@dataclass(frozen=True)
+class _ForkRecoveryPlan:
+    source_runid: str
+    target_runid: str
+    claim_identity: str
+    token_class: str
+    recorded: Mapping[str, str]
+
+    def matches_unfinished_fork(self) -> bool:
+        return (
+            self.recorded.get("source_runid") == self.source_runid
+            and self.recorded.get("target_runid") == self.target_runid
+            and self.recorded.get("state", "planned") != "succeeded"
+        )
+
+    def matches_principal(self) -> bool:
+        return (
+            self.matches_unfinished_fork()
+            and bool(self.claim_identity)
+            and self.recorded.get("claim_identity") == self.claim_identity
+            and self.recorded.get("token_class") == self.token_class
+        )
+
+
+def _authorize_fork_destination(
+    plan: _ForkRecoveryPlan, new_wd: str, target_owners: list[Any],
+    claims: Mapping[str, Any] | None, is_anonymous_session: bool,
+) -> JSONResponse | None:
+    if not _exists(new_wd) and not target_owners:
+        return None
+    if claims is None or is_anonymous_session:
+        if not target_owners and plan.matches_unfinished_fork():
+            return None
+        return error_response(
+            "Authentication is required to replace an existing target.",
+            status_code=403,
+            code="forbidden",
+        )
+    try:
+        authorize_run_access(claims, plan.target_runid, allow_fork_preparing=True)
+    except AuthError as exc:
+        unchanged_owners = (
+            not target_owners or plan.recorded.get("owner_snapshot") == _owner_snapshot(target_owners)
+        )
+        if not (plan.matches_principal() and unchanged_owners):
+            return error_response(exc.message, status_code=exc.status_code, code=exc.code)
+    return None
+
+
+def _prior_fork_job_id(
+    redis_conn: Any, receipt_key: str, wd: str, runid: str, new_runid: str,
+) -> str | None:
+    prior_job_id = redis_conn.get(receipt_key)
+    if isinstance(prior_job_id, bytes):
+        prior_job_id = prior_job_id.decode("utf-8")
+    if not prior_job_id:
+        source_prep = RedisPrep.getInstance(wd)
+        legacy_job_id = source_prep.get_rq_job_id("fork_rq")
+        if legacy_job_id:
+            try:
+                legacy_job = Job.fetch(str(legacy_job_id), connection=redis_conn)
+            except NoSuchJobError:
+                legacy_job = None
+            if legacy_job is not None and _fork_root_belongs_to_destination(
+                legacy_job, runid, new_runid
+            ):
+                prior_job_id = str(legacy_job_id)
+                redis_conn.set(receipt_key, prior_job_id)
+        if not prior_job_id:
+            prior_job_id = _discover_legacy_fork_root(
+                redis_conn, runid, new_runid
+            )
+            if prior_job_id:
+                redis_conn.set(receipt_key, prior_job_id)
+    return prior_job_id
+
+
+def _fork_workflow_has_failed_job(redis_conn: Any, job_ids: tuple[str, ...]) -> bool:
+    for terminal_job_id in job_ids:
+        try:
+            terminal_job = Job.fetch(
+                terminal_job_id, connection=redis_conn
+            )
+        except NoSuchJobError:
+            continue
+        terminal_status = str(
+            getattr(
+                terminal_job.get_status(refresh=True),
+                "value",
+                terminal_job.get_status(refresh=False),
+            )
+        ).lower()
+        if terminal_status in {"failed", "stopped", "canceled"}:
+            return True
+    return False
+
+
+def _can_recover_fork_destination(
+    redis_conn: Any, prior_job_id: str | None, plan: _ForkRecoveryPlan, lease: SubmissionLease,
+) -> bool | JSONResponse:
+    prior_state = "missing"
+    prior_failed_terminal = False
+    if prior_job_id:
+        try:
+            recorded_root = Job.fetch(str(prior_job_id), connection=redis_conn)
+        except NoSuchJobError:
+            recorded_root = None
+        if recorded_root is not None and not _fork_root_belongs_to_destination(
+            recorded_root, plan.source_runid, plan.target_runid
+        ):
+            return error_response(
+                "Recorded fork job does not belong to this destination.",
+                status_code=409,
+                code="conflict",
+            )
+        prior_result = reconcile_deferred_workflow(
+            str(prior_job_id),
+            connection=redis_conn,
+            association=lambda candidate: _fork_job_belongs_to_lineage(
+                candidate, plan.source_runid, plan.target_runid
+            ),
+            root_association=lambda candidate: _fork_root_belongs_to_destination(
+                candidate, plan.source_runid, plan.target_runid
+            ),
+            lease_checkpoint=lease.checkpoint,
+        )
+        prior_state = prior_result.state
+        if prior_state == "terminal":
+            prior_failed_terminal = _fork_workflow_has_failed_job(redis_conn, prior_result.job_ids)
+        if prior_state in {"active", "mismatch"}:
+            return error_response(
+                "A fork to this destination is already active.",
+                status_code=409,
+                code="conflict",
+            )
+    recoverable_planned_mutation = (
+        prior_state == "missing"
+        and bool(prior_job_id)
+        and plan.recorded.get("job_id") == str(prior_job_id)
+        and plan.matches_unfinished_fork()
+    )
+    return (
+        (prior_state == "canceled" and bool(prior_job_id))
+        or prior_failed_terminal
+        or recoverable_planned_mutation
+    )
+
+
+def _acquire_profile_fork_claim(
+    new_wd: str, new_runid: str, fork_job_id: str, redis_conn: Any, lease: SubmissionLease,
+) -> JSONResponse | None:
+    parent_dir = os.path.dirname(new_wd.rstrip("/"))
+    os.makedirs(parent_dir, exist_ok=True)
+    claim_path = _profile_fork_claim_path(new_wd)
+    with _profile_fork_claim_lock(new_wd):
+        for attempt in range(2):
+            try:
+                claim_fd = os.open(
+                    claim_path,
+                    os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
+                    0o600,
+                )
+                break
+            except FileExistsError:
+                if attempt == 0 and _recover_stale_profile_fork_claim(
+                    new_wd,
+                    new_runid,
+                    redis_conn=redis_conn,
+                    lease_checkpoint=lease.checkpoint,
+                ):
+                    continue
+                return error_response(
+                    "target_runid is already being prepared",
+                    status_code=409,
+                    code="conflict",
+                )
+    with os.fdopen(claim_fd, "w", encoding="utf-8") as claim_file:
+        claim_file.write(fork_job_id)
+        claim_file.flush()
+        os.fsync(claim_file.fileno())
+    return None
+
+
+def _check_fork_replacement(
+    plan: _ForkRecoveryPlan, new_wd: str, recoverable: bool,
+    redis_conn: Any, lease: SubmissionLease,
+) -> JSONResponse | None:
+    # Every existing destination, including ownerless profile
+    # targets, requires exact failed/canceled recovery proof.
+    if not recoverable:
+        return error_response(
+            "target_runid already exists",
+            status_code=409,
+            code="conflict",
+        )
+    new_runid = plan.target_runid
+    if _is_profile_target_runid(new_runid) and not plan.matches_principal():
+        return error_response(
+            "Profile fork recovery is not authorized for this principal.",
+            status_code=403,
+            code="forbidden",
+        )
+    target_locks = [
+        name
+        for name, locked in lock_statuses(new_runid).items()
+        if locked
+    ]
+    if target_locks:
+        return error_response(
+            "Target project is currently being modified.",
+            status_code=409,
+            code="conflict",
+        )
+    target_prep = RedisPrep.getInstance(new_wd)
+    reconcile_deferred_wepp_jobs(
+        new_runid,
+        target_prep,
+        redis_conn,
+        lease_checkpoint=lease.checkpoint,
+    )
+    ensure_no_active_wepp_job(new_runid, target_prep, redis_conn)
+    if _reconcile_target_deferred_jobs(
+        redis_conn,
+        new_runid,
+        lease_checkpoint=lease.checkpoint,
+    ):
+        return error_response(
+            "Target project has queued or running work.",
+            status_code=409,
+            code="conflict",
+        )
+    return None
+
+
+async def _prepare_requested_fork_directory(
+    new_runid: str, new_wd: str, target_owners: list[Any], lease: SubmissionLease,
+    replacement_lease: Any, *, profile_claimed: bool,
+) -> None:
+    if _exists(new_wd):
+        if replacement_lease is None:
+            raise RqSubmissionConflict("Target replacement fence is missing.")
+        replacement_lease.checkpoint()
+        current_target_owners = list(get_run_owners_lazy(new_runid) or [])
+        if _owner_snapshot(current_target_owners) != _owner_snapshot(target_owners):
+            raise RqSubmissionConflict(
+                "Target ownership changed during fork recovery."
+            )
+    await run_in_threadpool(
+        _delete_fork_replacement_tree,
+        new_wd,
+        new_runid,
+        replacement_lease.checkpoint if replacement_lease is not None else lease.checkpoint,
+    )
+    lease.checkpoint()
+    if replacement_lease is not None:
+        replacement_lease.checkpoint()
+    parent_dir = os.path.dirname(new_wd.rstrip("/"))
+    if parent_dir:
+        os.makedirs(parent_dir, exist_ok=True)
+    os.makedirs(new_wd, exist_ok=True)
+    invalidate_catalog_incarnation(new_wd)
+    if replacement_lease is not None:
+        replacement_lease.checkpoint()
+    if profile_claimed:
+        with open(os.path.join(new_wd, ".redisprep-run-id"), "x", encoding="utf-8") as namespace_file:
+            namespace_file.write(new_runid)
+
+
+def _resolve_fork_user_in_session(user_model: Any, candidate: Any | None) -> Any | None:
+    if candidate is None:
+        return None
+
+    raw_user_id = getattr(candidate, "id", None)
+    if raw_user_id is not None:
+        try:
+            user_id = int(str(raw_user_id))
+        except (TypeError, ValueError):
+            user_id = None
+        if user_id is not None:
+            model = user_model.query.filter_by(id=user_id).first()
+            if model is not None:
+                return model
+
+    email_value = getattr(candidate, "email", None)
+    if email_value:
+        model = user_model.query.filter_by(email=str(email_value)).first()
+        if model is not None:
+            return model
+
+    return None
+
+
+def _register_fork_owners(
+    new_runid: str, source_config: str, owners: list[Any], token_class: str,
+    resolved_user: Any, resolved_user_datastore: Any, resolved_user_flask_app: Any,
+) -> JSONResponse | None:
+    register_run = not new_runid.startswith("profile;;")
+    is_user_token = token_class == "user"
+    is_authenticated_session_token = token_class == "session" and resolved_user is not None
+    should_register = register_run and (owners or is_user_token or is_authenticated_session_token)
+    if not should_register:
+        return None
+
+    user = None
+    user_datastore = None
+    flask_app = None
+    if is_user_token or is_authenticated_session_token:
+        user = resolved_user
+        user_datastore = resolved_user_datastore
+        flask_app = resolved_user_flask_app
+        if user is None or user_datastore is None or flask_app is None:
+            if is_user_token:
+                return error_response("Could not add run to user database", status_code=500)
+
+    if user_datastore is None or flask_app is None:
+        from wepppy.weppcloud.app import app as flask_app, user_datastore
+
+    with flask_app.app_context():
+        from wepppy.weppcloud.utils.helpers import get_user_models
+
+        Run, User, _ = get_user_models()
+
+        owner_models: list[Any] = []
+        owner_ids: set[int] = set()
+        for owner in owners:
+            owner_model = _resolve_fork_user_in_session(User, owner)
+            if owner_model is None:
+                continue
+            raw_owner_id = getattr(owner_model, "id", None)
+            if raw_owner_id is None:
+                continue
+            try:
+                owner_id = int(str(raw_owner_id))
+            except (TypeError, ValueError):
+                continue
+            if owner_id in owner_ids:
+                continue
+            owner_ids.add(owner_id)
+            owner_models.append(owner_model)
+
+        user_model = _resolve_fork_user_in_session(User, user)
+        if user is not None and user_model is None:
+            return error_response("Could not add run to user database", status_code=500)
+
+        run_record = Run.query.filter_by(runid=new_runid).first()
+        if run_record is None and user_model is not None:
+            run_record = user_datastore.create_run(new_runid, source_config, user_model)
+        elif run_record is None and owner_models:
+            run_record = user_datastore.create_run(new_runid, source_config, owner_models[0])
+
+        if run_record is not None:
+            for owner in owner_models:
+                if run_record not in owner.runs:
+                    user_datastore.add_run_to_user(owner, run_record)
+            if user_model is not None and run_record not in user_model.runs:
+                user_datastore.add_run_to_user(user_model, run_record)
+    return None
+
+
 @router.post(
     "/runs/{runid}/{config}/fork",
     summary="Fork a run",
@@ -1044,101 +1512,23 @@ async def fork_project(runid: str, config: str, request: Request) -> JSONRespons
         is_anonymous_session = token_class == "session" and resolved_user is None
         retention_actor = _fork_retention_actor(claims, resolved_user)
 
-        if claims is None or is_anonymous_session:
+        anonymous = claims is None or is_anonymous_session
+        if anonymous:
             _ensure_anonymous_access(runid, wd)
 
-        try:
-            skip_omni_scenarios_contrasts = await _strict_request_boolean(
-                request,
-                "skip_omni_scenarios_contrasts",
-            )
-        except (ValueError, TypeError):
-            return error_response(
-                "Invalid skip_omni_scenarios_contrasts",
-                status_code=400,
-                code="validation_error",
-            )
-
-        payload = await parse_request_payload(
-            request,
-            boolean_fields={"undisturbify", "skip_wepp_runs_output"},
-            blank_false_fields={"undisturbify", "skip_wepp_runs_output"},
-        )
-        undisturbify = bool(payload.get("undisturbify", False))
-        skip_wepp_runs_output = bool(payload.get("skip_wepp_runs_output", False))
-        requested_runid = payload.get("target_runid")
-        if isinstance(requested_runid, list):
-            requested_runid = requested_runid[0] if requested_runid else None
-        if requested_runid is not None and not isinstance(requested_runid, str):
-            return error_response("Invalid target_runid", status_code=400, code="validation_error")
-        if isinstance(requested_runid, str):
-            requested_runid = requested_runid.strip() or None
-        requested_wd = None
-        if requested_runid:
-            try:
-                requested_wd = get_wd(requested_runid, prefer_active=False)
-            except ValueError:
-                return error_response("Invalid target_runid", status_code=400, code="validation_error")
-            source_path = Path(wd).resolve()
-            target_path = Path(requested_wd).resolve()
-            if (
-                requested_runid == runid
-                or source_path == target_path
-                or source_path in target_path.parents
-                or target_path in source_path.parents
-            ):
-                return error_response(
-                    "Fork target must differ from the source run",
-                    status_code=400,
-                    code="validation_error",
-                )
-            if requested_runid.startswith("profile;;") and not _is_profile_target_runid(requested_runid):
-                return error_response("Invalid target_runid", status_code=400, code="validation_error")
-            if _is_profile_target_runid(requested_runid) and (claims is None or is_anonymous_session):
-                return error_response("Profile fork targets require authentication", status_code=403, code="forbidden")
-            if _is_profile_target_runid(requested_runid):
-                profile_root = os.path.realpath(
-                    os.path.dirname(get_wd("profile;;fork;;__root_probe__", prefer_active=False))
-                )
-                resolved_target = os.path.realpath(requested_wd)
-                if os.path.dirname(resolved_target) != profile_root:
-                    return error_response("Invalid target_runid", status_code=400, code="validation_error")
-
-        if claims is None or is_anonymous_session:
-            cap_token = payload.get("cap_token", "")
-            if isinstance(cap_token, list):
-                cap_token = cap_token[0] if cap_token else ""
-            _verify_cap_token(request, str(cap_token).strip())
-
-        webhook_error = await reject_unsupported_webhook(request)
-        if webhook_error is not None:
-            return webhook_error
+        options = await _parse_fork_options(request, runid, wd, anonymous=anonymous)
+        if isinstance(options, JSONResponse):
+            return options
 
         source_ron = Ron.getInstance(wd)
         source_config = source_ron.config_stem
         single_input_source = single_input_uploads_enabled(source_ron)
         owners = list(get_run_owners_lazy(runid) or [])
 
-        dir_created = False
-        while not dir_created:
-            if requested_runid:
-                new_runid = requested_runid
-                new_wd = requested_wd
-            else:
-                email = ""
-                if claims is not None:
-                    email = str(claims.get("email") or "")
-                if not email and resolved_user is not None:
-                    email = str(getattr(resolved_user, "email", "") or "")
-                new_runid = generate_runid(email)
-                new_wd = get_primary_wd(new_runid)
-
-            if requested_runid:
-                dir_created = True
-            else:
-                if _exists(new_wd):
-                    continue
-                dir_created = True
+        if options.requested_target is not None:
+            new_runid, new_wd = options.requested_target
+        else:
+            new_runid, new_wd = _generate_fork_destination(claims, resolved_user)
 
         fork_job_id = new_rq_job_id()
         conn_kwargs = redis_connection_kwargs(RedisDB.RQ)
@@ -1175,420 +1565,73 @@ async def fork_project(runid: str, config: str, request: Request) -> JSONRespons
                 or claims.get("email")
                 or ""
             )
+        plan = _ForkRecoveryPlan(runid, new_runid, claim_identity, token_class, planned_values)
         target_owners = list(get_run_owners_lazy(new_runid) or [])
-        if _exists(new_wd) or target_owners:
-            anonymous_recovery = (
-                (claims is None or is_anonymous_session)
-                and not target_owners
-                and planned_values.get("source_runid") == runid
-                and planned_values.get("target_runid") == new_runid
-                and planned_values.get("state", "planned") != "succeeded"
-            )
-            if not anonymous_recovery:
-                if claims is None or is_anonymous_session:
-                    return error_response(
-                        "Authentication is required to replace an existing target.",
-                        status_code=403,
-                        code="forbidden",
-                    )
-                try:
-                    authorize_run_access(
-                        claims, new_runid, allow_fork_preparing=True
-                    )
-                except AuthError as exc:
-                    unchanged_owner_snapshot = (
-                        bool(target_owners)
-                        and planned_values.get("owner_snapshot")
-                        == _owner_snapshot(target_owners)
-                    )
-                    principal_bound_recovery = (
-                        planned_values.get("source_runid") == runid
-                        and planned_values.get("target_runid") == new_runid
-                        and planned_values.get("state", "planned") != "succeeded"
-                        and bool(claim_identity)
-                        and planned_values.get("claim_identity") == claim_identity
-                        and planned_values.get("token_class") == token_class
-                        and (not target_owners or unchanged_owner_snapshot)
-                    )
-                    if not principal_bound_recovery:
-                        return error_response(
-                            exc.message, status_code=exc.status_code, code=exc.code
-                        )
-        prior_job_id = redis_conn.get(receipt_key)
-        if isinstance(prior_job_id, bytes):
-            prior_job_id = prior_job_id.decode("utf-8")
-        if not prior_job_id:
-            source_prep = RedisPrep.getInstance(wd)
-            legacy_job_id = source_prep.get_rq_job_id("fork_rq")
-            if legacy_job_id:
-                try:
-                    legacy_job = Job.fetch(str(legacy_job_id), connection=redis_conn)
-                except NoSuchJobError:
-                    legacy_job = None
-                if legacy_job is not None and _fork_root_belongs_to_destination(
-                    legacy_job, runid, new_runid
-                ):
-                    prior_job_id = str(legacy_job_id)
-                    redis_conn.set(receipt_key, prior_job_id)
-            if not prior_job_id:
-                prior_job_id = _discover_legacy_fork_root(
-                    redis_conn, runid, new_runid
-                )
-                if prior_job_id:
-                    redis_conn.set(receipt_key, prior_job_id)
-        prior_state = "missing"
-        prior_failed_terminal = False
-        if prior_job_id:
-            try:
-                recorded_root = Job.fetch(str(prior_job_id), connection=redis_conn)
-            except NoSuchJobError:
-                recorded_root = None
-            if recorded_root is not None and not _fork_root_belongs_to_destination(
-                recorded_root, runid, new_runid
-            ):
-                return error_response(
-                    "Recorded fork job does not belong to this destination.",
-                    status_code=409,
-                    code="conflict",
-                )
-            prior_result = reconcile_deferred_workflow(
-                str(prior_job_id),
-                connection=redis_conn,
-                association=lambda candidate: _fork_job_belongs_to_lineage(
-                    candidate, runid, new_runid
-                ),
-                root_association=lambda candidate: _fork_root_belongs_to_destination(
-                    candidate, runid, new_runid
-                ),
-                lease_checkpoint=lease.checkpoint,
-            )
-            prior_state = prior_result.state
-            if prior_state == "terminal":
-                for terminal_job_id in prior_result.job_ids:
-                    try:
-                        terminal_job = Job.fetch(
-                            terminal_job_id, connection=redis_conn
-                        )
-                    except NoSuchJobError:
-                        continue
-                    terminal_status = str(
-                        getattr(
-                            terminal_job.get_status(refresh=True),
-                            "value",
-                            terminal_job.get_status(refresh=False),
-                        )
-                    ).lower()
-                    if terminal_status in {"failed", "stopped", "canceled"}:
-                        prior_failed_terminal = True
-                        break
-            if prior_state in {"active", "mismatch"}:
-                return error_response(
-                    "A fork to this destination is already active.",
-                    status_code=409,
-                    code="conflict",
-                )
-        recoverable_planned_mutation = (
-            prior_state == "missing"
-            and bool(prior_job_id)
-            and planned_values.get("job_id") == str(prior_job_id)
-            and planned_values.get("source_runid") == runid
-            and planned_values.get("target_runid") == new_runid
-            and planned_values.get("state", "planned") != "succeeded"
+        authorization_error = _authorize_fork_destination(
+            plan, new_wd, target_owners, claims, is_anonymous_session,
         )
+        if authorization_error is not None:
+            return authorization_error
+
+        prior_job_id = _prior_fork_job_id(redis_conn, receipt_key, wd, runid, new_runid)
+        recoverable = _can_recover_fork_destination(
+            redis_conn, prior_job_id, plan, lease,
+        )
+        if isinstance(recoverable, JSONResponse):
+            return recoverable
+
         # The guard remains outside replacement/configuration guards through admission.
         fork_admission.enter_context(catalog_lifecycle_guard(new_wd, allow_missing=True))
         replacement_lease = None
-        if requested_runid:
+        if options.requested_target is not None:
             if _exists(new_wd):
                 replacement_lease = fork_admission.enter_context(
                     run_replacement_guard(new_runid)
                 )
             if _is_profile_target_runid(new_runid):
-                parent_dir = os.path.dirname(new_wd.rstrip("/"))
-                os.makedirs(parent_dir, exist_ok=True)
-                claim_path = _profile_fork_claim_path(new_wd)
-                with _profile_fork_claim_lock(new_wd):
-                    for attempt in range(2):
-                        try:
-                            claim_fd = os.open(
-                                claim_path,
-                                os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
-                                0o600,
-                            )
-                            break
-                        except FileExistsError:
-                            if attempt == 0 and _recover_stale_profile_fork_claim(
-                                new_wd,
-                                new_runid,
-                                redis_conn=redis_conn,
-                                lease_checkpoint=lease.checkpoint,
-                            ):
-                                continue
-                            return error_response(
-                                "target_runid is already being prepared",
-                                status_code=409,
-                                code="conflict",
-                            )
-                with os.fdopen(claim_fd, "w", encoding="utf-8") as claim_file:
-                    claim_file.write(fork_job_id)
-                    claim_file.flush()
-                    os.fsync(claim_file.fileno())
+                claim_error = _acquire_profile_fork_claim(
+                    new_wd, new_runid, fork_job_id, redis_conn, lease,
+                )
+                if claim_error is not None:
+                    return claim_error
                 profile_claimed = True
             if _exists(new_wd):
-                # Every existing destination, including ownerless profile
-                # targets, requires exact failed/canceled recovery proof.
-                if not (
-                    (prior_state == "canceled" and prior_job_id)
-                    or prior_failed_terminal
-                    or recoverable_planned_mutation
-                ):
-                    return error_response(
-                        "target_runid already exists",
-                        status_code=409,
-                        code="conflict",
-                    )
-                if _is_profile_target_runid(new_runid) and not (
-                    planned_values.get("source_runid") == runid
-                    and planned_values.get("target_runid") == new_runid
-                    and planned_values.get("state", "planned") != "succeeded"
-                    and bool(claim_identity)
-                    and planned_values.get("claim_identity") == claim_identity
-                    and planned_values.get("token_class") == token_class
-                ):
-                    return error_response(
-                        "Profile fork recovery is not authorized for this principal.",
-                        status_code=403,
-                        code="forbidden",
-                    )
-                    target_locks = [
-                        name
-                        for name, locked in lock_statuses(new_runid).items()
-                        if locked
-                    ]
-                    if target_locks:
-                        return error_response(
-                            "Target project is currently being modified.",
-                            status_code=409,
-                            code="conflict",
-                        )
-                    target_prep = RedisPrep.getInstance(new_wd)
-                    reconcile_deferred_wepp_jobs(
-                        new_runid,
-                        target_prep,
-                        redis_conn,
-                        lease_checkpoint=lease.checkpoint,
-                    )
-                    ensure_no_active_wepp_job(new_runid, target_prep, redis_conn)
-                    for target_job_id in target_prep.get_rq_job_ids().values():
-                        if not target_job_id:
-                            continue
-                        try:
-                            target_job = Job.fetch(
-                                str(target_job_id), connection=redis_conn
-                            )
-                        except NoSuchJobError:
-                            continue
-                        target_status = str(
-                            getattr(
-                                target_job.get_status(refresh=True),
-                                "value",
-                                target_job.get_status(refresh=False),
-                            )
-                        ).lower()
-                        if target_status in {
-                            "queued",
-                            "started",
-                            "scheduled",
-                        }:
-                            return error_response(
-                                "Target project has other active work.",
-                                status_code=409,
-                                code="conflict",
-                            )
-                    target_executable_jobs = _reconcile_target_deferred_jobs(
-                        redis_conn,
-                        new_runid,
-                        lease_checkpoint=lease.checkpoint,
-                    )
-                    if target_executable_jobs:
-                        return error_response(
-                            "Target project has queued or running work.",
-                            status_code=409,
-                            code="conflict",
-                        )
-                else:
-                    target_locks = [
-                        name
-                        for name, locked in lock_statuses(new_runid).items()
-                        if locked
-                    ]
-                    if target_locks:
-                        return error_response(
-                            "Target project is currently being modified.",
-                            status_code=409,
-                            code="conflict",
-                        )
-                    target_prep = RedisPrep.getInstance(new_wd)
-                    reconcile_deferred_wepp_jobs(
-                        new_runid,
-                        target_prep,
-                        redis_conn,
-                        lease_checkpoint=lease.checkpoint,
-                    )
-                    ensure_no_active_wepp_job(new_runid, target_prep, redis_conn)
-                    if _reconcile_target_deferred_jobs(
-                        redis_conn,
-                        new_runid,
-                        lease_checkpoint=lease.checkpoint,
-                    ):
-                        return error_response(
-                            "Target project has queued or running work.",
-                            status_code=409,
-                            code="conflict",
-                        )
-            redis_conn.hset(
-                planned_key,
-                mapping={
-                    "job_id": fork_job_id,
-                    "source_runid": runid,
-                    "target_runid": new_runid,
-                    "state": "planned",
-                    "claim_identity": claim_identity,
-                    "token_class": token_class,
-                    # Fork registration inherits this exact source-owner set.
-                    # A later ownership change revokes claim-based recovery.
-                    "owner_snapshot": _owner_snapshot(owners),
-                },
+                replacement_error = _check_fork_replacement(
+                    plan, new_wd, recoverable, redis_conn, lease,
+                )
+                if replacement_error is not None:
+                    return replacement_error
+        elif _exists(new_wd):
+            raise RuntimeError(f"Run directory already exists: {new_wd}")
+
+        redis_conn.hset(
+            planned_key,
+            mapping={
+                "job_id": fork_job_id,
+                "source_runid": runid,
+                "target_runid": new_runid,
+                "state": "planned",
+                "claim_identity": claim_identity,
+                "token_class": token_class,
+                # Fork registration inherits this exact source-owner set.
+                # A later ownership change revokes claim-based recovery.
+                "owner_snapshot": _owner_snapshot(owners),
+            },
+        )
+        redis_conn.set(receipt_key, fork_job_id)
+        lease.checkpoint()
+        if options.requested_target is not None:
+            await _prepare_requested_fork_directory(
+                new_runid, new_wd, target_owners, lease, replacement_lease,
+                profile_claimed=profile_claimed,
             )
-            redis_conn.set(receipt_key, fork_job_id)
-            lease.checkpoint()
-            if _exists(new_wd):
-                if replacement_lease is None:
-                    raise RqSubmissionConflict("Target replacement fence is missing.")
-                replacement_lease.checkpoint()
-                current_target_owners = list(get_run_owners_lazy(new_runid) or [])
-                if _owner_snapshot(current_target_owners) != _owner_snapshot(target_owners):
-                    raise RqSubmissionConflict(
-                        "Target ownership changed during fork recovery."
-                    )
-            await run_in_threadpool(
-                _delete_fork_replacement_tree,
-                new_wd,
-                new_runid,
-                replacement_lease.checkpoint if replacement_lease is not None else lease.checkpoint,
-            )
-            lease.checkpoint()
-            if replacement_lease is not None:
-                replacement_lease.checkpoint()
-            parent_dir = os.path.dirname(new_wd.rstrip("/"))
-            if parent_dir:
-                os.makedirs(parent_dir, exist_ok=True)
-            os.makedirs(new_wd, exist_ok=True)
-            invalidate_catalog_incarnation(new_wd)
-            if replacement_lease is not None:
-                replacement_lease.checkpoint()
-            if profile_claimed:
-                with open(os.path.join(new_wd, ".redisprep-run-id"), "x", encoding="utf-8") as namespace_file:
-                    namespace_file.write(new_runid)
-        else:
-            if _exists(new_wd):
-                raise RuntimeError(f"Run directory already exists: {new_wd}")
-            redis_conn.hset(
-                planned_key,
-                mapping={
-                    "job_id": fork_job_id,
-                    "source_runid": runid,
-                    "target_runid": new_runid,
-                    "state": "planned",
-                    "claim_identity": claim_identity,
-                    "token_class": token_class,
-                    "owner_snapshot": _owner_snapshot(owners),
-                },
-            )
-            redis_conn.set(receipt_key, fork_job_id)
-            lease.checkpoint()
 
-        register_run = not new_runid.startswith("profile;;")
-        is_user_token = token_class == "user"
-        is_authenticated_session_token = token_class == "session" and resolved_user is not None
-        should_register = register_run and (owners or is_user_token or is_authenticated_session_token)
-        if should_register:
-            user = None
-            user_datastore = None
-            flask_app = None
-            if is_user_token or is_authenticated_session_token:
-                user = resolved_user
-                user_datastore = resolved_user_datastore
-                flask_app = resolved_user_flask_app
-                if user is None or user_datastore is None or flask_app is None:
-                    if is_user_token:
-                        return error_response("Could not add run to user database", status_code=500)
-
-            if user_datastore is None or flask_app is None:
-                from wepppy.weppcloud.app import app as flask_app, user_datastore
-
-            with flask_app.app_context():
-                from wepppy.weppcloud.utils.helpers import get_user_models
-
-                Run, User, _ = get_user_models()
-
-                def _resolve_user_in_session(candidate: Any | None) -> Any | None:
-                    if candidate is None:
-                        return None
-
-                    raw_user_id = getattr(candidate, "id", None)
-                    if raw_user_id is not None:
-                        try:
-                            user_id = int(str(raw_user_id))
-                        except (TypeError, ValueError):
-                            user_id = None
-                        if user_id is not None:
-                            model = User.query.filter_by(id=user_id).first()
-                            if model is not None:
-                                return model
-
-                    email_value = getattr(candidate, "email", None)
-                    if email_value:
-                        model = User.query.filter_by(email=str(email_value)).first()
-                        if model is not None:
-                            return model
-
-                    return None
-
-                owner_models: list[Any] = []
-                owner_ids: set[int] = set()
-                for owner in owners:
-                    owner_model = _resolve_user_in_session(owner)
-                    if owner_model is None:
-                        continue
-                    raw_owner_id = getattr(owner_model, "id", None)
-                    if raw_owner_id is None:
-                        continue
-                    try:
-                        owner_id = int(str(raw_owner_id))
-                    except (TypeError, ValueError):
-                        continue
-                    if owner_id in owner_ids:
-                        continue
-                    owner_ids.add(owner_id)
-                    owner_models.append(owner_model)
-
-                user_model = _resolve_user_in_session(user)
-                if user is not None and user_model is None:
-                    return error_response("Could not add run to user database", status_code=500)
-
-                run_record = Run.query.filter_by(runid=new_runid).first()
-                if run_record is None and user_model is not None:
-                    run_record = user_datastore.create_run(new_runid, source_config, user_model)
-                elif run_record is None and owner_models:
-                    run_record = user_datastore.create_run(new_runid, source_config, owner_models[0])
-
-                if run_record is not None:
-                    for owner in owner_models:
-                        if run_record not in owner.runs:
-                            user_datastore.add_run_to_user(owner, run_record)
-                    if user_model is not None and run_record not in user_model.runs:
-                        user_datastore.add_run_to_user(user_model, run_record)
+        registration_error = _register_fork_owners(
+            new_runid, source_config, owners, token_class,
+            resolved_user, resolved_user_datastore, resolved_user_flask_app,
+        )
+        if registration_error is not None:
+            return registration_error
 
         prep = RedisPrep.getInstance(wd)
         q = Queue(FORK_ARCHIVE_QUEUE, connection=redis_conn)
@@ -1609,9 +1652,9 @@ async def fork_project(runid: str, config: str, request: Request) -> JSONRespons
             (
                 runid,
                 new_runid,
-                undisturbify,
-                skip_wepp_runs_output,
-                skip_omni_scenarios_contrasts,
+                options.undisturbify,
+                options.skip_wepp_runs_output,
+                options.skip_omni_scenarios_contrasts,
             ),
             timeout=RQ_TIMEOUT,
             job_id=fork_job_id,
@@ -1648,9 +1691,9 @@ async def fork_project(runid: str, config: str, request: Request) -> JSONRespons
         {
             "job_id": job.id,
             "new_runid": new_runid,
-            "undisturbify": undisturbify,
-            "skip_wepp_runs_output": skip_wepp_runs_output,
-            "skip_omni_scenarios_contrasts": skip_omni_scenarios_contrasts,
+            "undisturbify": options.undisturbify,
+            "skip_wepp_runs_output": options.skip_wepp_runs_output,
+            "skip_omni_scenarios_contrasts": options.skip_omni_scenarios_contrasts,
         }
     )
 

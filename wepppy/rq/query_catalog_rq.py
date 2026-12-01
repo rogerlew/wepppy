@@ -254,7 +254,7 @@ def refresh_query_catalog_rq(
 
     from wepppy.query_engine.access_scope import access_scope
     from wepppy.query_engine.catalog_refresh import (
-        browser_catalog_parent, refresh_catalog, resolve_scope,
+        CatalogRevisionConflict, browser_catalog_parent, refresh_catalog, resolve_scope,
     )
 
     job = get_current_job()
@@ -285,11 +285,14 @@ def refresh_query_catalog_rq(
             )
             with scope_context:
                 refresh_catalog(wd, expected_incarnation=incarnation, strict=True)
-        except (OSError, ValueError, RuntimeError):
+        except (OSError, ValueError, RuntimeError) as exc:
             # Worker boundary: retain core failure evidence/receipts and retry budget.
             attempts = connection.hincrby(_retry_key(scope_id), "attempts", 1)
             delay = min(settings.retry_max_seconds, settings.retry_seconds * 2 ** min(attempts - 1, 16))
             connection.hset(_retry_key(scope_id), mapping={"next_attempt_at": time.time() + delay})
+            if isinstance(exc, CatalogRevisionConflict):
+                LOGGER.info("Catalog publication superseded for %s; reconciliation will retry", scope_id)
+                return None
             raise
         else:
             connection.delete(_retry_key(scope_id))

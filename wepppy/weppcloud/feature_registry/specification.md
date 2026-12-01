@@ -321,9 +321,11 @@ version: 1
 features:
   - id: roads
     label: Roads
-    maturity: stable
-    internal_reason: null
-    min_role: poweruser
+    maturity: internal
+    internal_reason: beta
+    access_group: roads
+    access_mode: group_only
+    min_role: dev
     requires_backend: wbt
     requires_features: []
     section_template: controls/roads_pure.htm
@@ -437,3 +439,9 @@ the selected single source. Existing authorization, response, persistence and
 controller invariants remain in force. This explicit exception governs where
 earlier unconditional Disturbed statements conflict; no other defaults change.
 Implementation conformance is pending the SUDI-01 checkpoint and validation.
+
+## Roads internal beta
+
+Mariana requested restricted testing before management use. Roger authorized reclassification on 2026-12-01, including existing users. Roads actions on every project require current Roads beta group membership and the internal acknowledgment. Project ownership, prior use and technical roles grant no exception. Existing project checks and backend requirements still apply. Shared retained results follow ordinary project read permissions.
+
+Review by 2027-06-30 (earlier on manuscript submission). Any extension requires a recorded decision. Changing the classification after review requires an explicit registry update. The beta does not postpone award deliverables.

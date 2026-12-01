@@ -131,3 +131,9 @@ broad Python result are retained in the M5 artifacts. The first broad attempt
 encountered one unrelated stale test-only NoDb lock; the exact case passed alone,
 the two dead-owner lock keys were removed, and the clean complete rerun exited
 zero. Its PTY summary was truncated, so no numerical pass total is inferred.
+
+## Roads beta follow-up, 2026-12-01
+
+Contract checkpoints `121f738ab` and `5cd3e93ee` cover the Roads group, existing projects and the June 30, 2027 review. Rollout requires the additive group migration and explicit account grants.
+
+The focused suite passed 521 tests with one skip. The full suite stopped in the PRISM temperature ordering test because the test image has an older wepppyo3 climate API. See the [Roads beta access review](artifacts/2026-12-01_roads_security_review.md).

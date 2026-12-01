@@ -348,8 +348,8 @@ def test_run_batch_project_repairs_hillslope_interchange_before_watershed_retry(
     )
     monkeypatch.setattr(
         batch_runner_module,
-        "activate_query_engine_for_run",
-        lambda *_args, **_kwargs: events.append("activate_query_engine"),
+        "request_catalog_refresh",
+        lambda *_args, **_kwargs: events.append("request_catalog_refresh"),
     )
 
     runner.run_batch_project(_feature("retry-leaf"))
@@ -364,7 +364,7 @@ def test_run_batch_project_repairs_hillslope_interchange_before_watershed_retry(
         "run_watershed",
         "ensure_totalwatsed3",
         "ensure_watershed_interchange",
-        "activate_query_engine",
+        "request_catalog_refresh",
     ]
 
 
@@ -1675,7 +1675,7 @@ def test_batch_phases_stop_at_interchange_and_rehydrate(
     monkeypatch.setattr(batch_runner_module.Wepp, "getInstance", load)
     monkeypatch.setattr(batch_runner_module.Climate, "getInstance", lambda _: SimpleNamespace())
     for name in ("ensure_hillslope_interchange", "ensure_totalwatsed3",
-                 "ensure_watershed_interchange", "activate_query_engine_for_run"):
+                 "ensure_watershed_interchange", "request_catalog_refresh"):
         monkeypatch.setattr(batch_runner_module, name, lambda *_, _name=name, **__: events.append(_name))
     guards = []
     monkeypatch.setattr(batch_runner_module, "clear_nodb_file_cache", lambda runid, *, pup_relpath: guards.append(pup_relpath))

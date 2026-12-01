@@ -10,7 +10,7 @@ configuration and operations. See [NoDb conventions](../../AGENTS.md).
 
 `Roads` is a run-scoped NoDb controller for projects with a completed baseline
 WEPP solution and WBT delineation. The feature registry classifies Roads as
-experimental and requires PowerUser access or an authorized higher role.
+internal for restricted beta testing. Administer the Roads beta through feature group management. Record a reason for each grant. Members must acknowledge internal use on their Profile. Review access by June 30, 2027, or earlier upon manuscript submission.
 It supports both inslope and outslope designs. Baseline outputs remain under
 `wepp/output/`; Roads publishes separately under `wepp/roads/output/`.
 

@@ -99,8 +99,8 @@ def test_feature_catalog_public_complete_real_registries(
             elif entry.min_role == "user":
                 assert "Includes anonymous users; operation and launch permissions still apply." in row
     roads_row = re.search(r'<tr id="feature-roads">(.*?)</tr>', body, re.S).group(1)
-    assert "Experimental" in roads_row
-    assert "PowerUser role policy" in roads_row
+    assert "Maturity: Internal" in roads_row
+    assert "Group only: <code>roads</code>" in roads_row
     assert ('id="usersum-header-role"' in body) == (roles in (("PowerUser",), ("Root",)))
 
 

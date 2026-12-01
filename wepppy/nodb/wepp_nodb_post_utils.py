@@ -171,4 +171,4 @@ def activate_query_engine_for_run(
     wepp: Wepp, logger: Optional[logging.Logger] = None
 ) -> None:
     _log(logger, "activating query engine")
-    activate_query_engine(wepp.wd, run_interchange=False, force_refresh=True)
+    activate_query_engine(wepp.wd, run_interchange=False, force_refresh=True, retry_publication=True)

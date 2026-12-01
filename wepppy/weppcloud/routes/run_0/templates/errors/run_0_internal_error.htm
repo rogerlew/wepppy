@@ -31,6 +31,11 @@
 <div class="error-panel">
     <h3 style="color: #d9534f;">500 - Internal Server Error</h3>
     <p>Run '<b style="font-family: monospace;">{{ runid }}</b>' (config {{ config }}) failed to render.</p>
+    {% if invalid_subsoil_profile %}
+    <p>The saved ESDAC subsoil defaults need correction before this project can open.
+       Send this project’s URL to WEPPcloud support and ask them to repair the saved profile.
+       It needs values for clay, sand, silt, organic carbon and gravel (all in percent), plus bulk density (g/cm³).</p>
+    {% endif %}
     <p>Stacktrace:</p>
     <pre class="stacktrace">{{ stacktrace|e }}</pre>
 </div>

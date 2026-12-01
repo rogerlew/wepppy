@@ -212,6 +212,34 @@ def test_run_page_classifies_live_graph_failure_as_registry_503(
     assert response.headers["Retry-After"] == "5"
 
 
+@pytest.mark.parametrize("invalid_profile", [True, False])
+def test_run_error_summary_keeps_trace_and_scopes_subsoil_guidance(
+    run0_client, monkeypatch, invalid_profile,
+):
+    from wepppy.eu.soils.esdac.subsoil import validate_subsoil_profile
+
+    client, module = run0_client
+
+    def fail_context(*_args):
+        if invalid_profile:
+            validate_subsoil_profile({"clay": 25})
+        raise ValueError("Unrelated render failure")
+
+    monkeypatch.setattr(module, "authorize", lambda *_args: None)
+    monkeypatch.setattr(module, "exception_factory", lambda **_kwargs: None)
+    monkeypatch.setattr(module, "_build_runs0_context", fail_context)
+
+    response = client.get("/runs/run-1/eu-disturbed/?skip_migration_check=true")
+    body = response.get_data(as_text=True)
+    assert response.status_code == 500
+    assert "Traceback (most recent call last)" in body
+    assert "fail_context" in body
+    summary, trace = body.split('<pre class="stacktrace">')
+    assert ("ask them to repair the saved profile" in summary) == invalid_profile
+    assert ("Supply all six ESDAC subsoil defaults together." if invalid_profile
+            else "Unrelated render failure") in trace
+
+
 def test_partial_landuse_on_current_schema_leaves_run_page_accessible(
     run0_client, monkeypatch, tmp_path,
 ):

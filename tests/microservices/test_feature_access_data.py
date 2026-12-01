@@ -100,3 +100,5 @@ def test_cancellation_classifies_execution_instead_of_ancestry():
     assert restricted_job_feature({'runid': 'parent;;omni-contrast;;1', 'description': 'run_wepp_rq(...)'}) is None
     assert restricted_job_feature({'description': 'run_omni_contrasts_rq(...)'}) == 'omni_contrasts'
     assert restricted_job_feature({'description': 'run_path_cost_effective_rq(...)'}) == 'path_ce'
+    for task in ("run_roads_prepare_rq", "run_roads_rq"):
+        assert restricted_job_feature({"description": f"wepppy.rq.roads_rq.{task}(...)"}) == "roads"

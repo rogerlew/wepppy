@@ -16,6 +16,8 @@ The proposed [shared asset declaration contract](shared-project-asset-declaratio
 
 ## Migration policy and interfaces
 
+Managed WEPP post-processing records refresh intent for watershed interchange, TotWatSed and staged return-period outputs. Scientific completion may precede catalog publication. Batch finalization requests reconciliation. Roads and Culvert completion paths retain synchronous publication for discoverability. A revision conflict preserves outstanding receipts for replay against the latest catalog. Project replacement invalidates the old attempt.
+
 Introduce explicit `request_catalog_refresh(wd, asset_path=None)` for migrated producers. `asset_path=None` requests full reconciliation. The receipt describes durable intent and admission separately: scope, request identifier, `pending|queued|running|failed|current` state, optional canonical `job_id`, and safe error code. It MUST NOT claim an RQ job exists when enqueue has failed or coalesced without a known job.
 
 Retain a synchronous refresh primitive for CLI/offline operation and consumer barriers. Its existing return shape remains actual catalog/entry data, never a queue receipt. No implicit Redis requirement is added to standalone synchronous tools. All catalog publishers participate in the same publication serialization protocol.
@@ -461,3 +463,7 @@ rediscovers durable intent. Old manifests can be inspected; new execution
 requires current authority. During acceptance measure ordinary queue wait,
 fork/archive completion, NFS metadata latency and the age of the oldest pending
 receipt. Apply the same drain and rediscovery procedure before rolling back.
+
+## Post-processing contention diagnosis
+
+A completed watershed interchange, TotWatSed stage or return-period report may have pending catalog receipts. Read the run's refresh status and pending receipt count to determine indexing progress. A metadata worker can finish a superseded attempt while its receipts await retry. The error code `catalog_revision_conflict` identifies a competing same-project publication. The scheduler retries from a fresh revision after the admission deadline. Check the Parquet outputs and their catalog entries before considering scientific job replay. Roads and Culvert finalizers require actual catalog publication and permit one immediate metadata-only retry for that conflict.
