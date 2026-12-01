@@ -75,6 +75,23 @@ USDA revised DR 1020-006 on April 7, 2026. Section 2 covers unclassified researc
 The implementation provisions are in [DR 1020-006, § 5(c)–(f)](https://www.usda.gov/sites/default/files/documents/dr-1020-006.pdf#page=7). Section 5 retains transitional rules for earlier publication and data events. For a covered asset requiring a waiver or more time, follow the agency process through final USDA Office of the Chief Scientist approval. [DR 1020-006, § 7](https://www.usda.gov/sites/default/files/documents/dr-1020-006.pdf#page=17)
 
 Record how the feature decision accommodates each applicable deliverable, deadline and authorized audience. Retain the award clause or approved plan reference and evidence such as a deposit identifier, delivery receipt or approved exception with the award records. A time-limited restriction on running a hosted tool can coexist with timely delivery of source, data and papers. Manuscript submission may trigger a maturity review. USDA deadlines run independently.
+
+### NASA-supported research
+
+Identify the funding program, solicitation year and element, executed award or subaward, amendments, and approved sharing plan. NASA's agency-wide public access plan addresses data, publications, and scientific software in Parts A, B, and C. For Science Mission Directorate (SMD) research, check which version of the scientific information policy the award incorporates. ROSES began implementing SPD-41a through its 2023 solicitation. An older project can have its own open-source commitments. [NASA Public Access Plan](https://www.nasa.gov/wp-content/uploads/2025/01/nasa-public-access-plan-2024-dec20final.pdf) and [ROSES award guidance](https://science.nasa.gov/researchers/sara/faqs/osdmp/)
+
+For applicable financial assistance, NASA implements the Uniform Guidance through 2 CFR Part 1800. Section 200.315 reserves federal rights in covered works and data. Under a NASA cooperative agreement, § 1800.315 also addresses ownership of intellectual property created by NASA or its contractors. Identify who can license a jointly developed component before committing to a release. [2 CFR Part 1800](https://www.ecfr.gov/current/title-2/subtitle-B/chapter-XVIII/part-1800) and [2 CFR § 200.315](https://www.ecfr.gov/current/title-2/subtitle-A/chapter-II/part-200/subpart-D/subject-group-ECFR8feb98c2e3e5ad2/section-200.315)
+
+| Research product under SPD-41a | What the project team must account for |
+| --- | --- |
+| Peer-reviewed paper | Make the paper publicly accessible at publication without an embargo. Verify availability in NASA's STI Repository or submit the accepted manuscript through PubSpace. |
+| Research data | Share the data needed to validate the published findings at publication, including scientifically useful model and simulation outputs. Release remaining scientifically useful award data by the end of performance, subject to applicable restrictions. Follow the approved Open Science and Data Management Plan (OSDMP) for the repository, metadata, license and persistent identifier. |
+| Scientific software | Release unrestricted award-developed scientific software supporting the paper as open source by publication. Release remaining award-developed scientific software by award end to the extent practicable and legally permitted. Identify scientific enhancements to pre-existing software. Archive the released version with a persistent identifier, document the license, and report software packages to NASA as applicable. SMD recommends a permissive license where rights allow. |
+
+Sections III and VII govern these research products. SMD has separate open-development provisions for unrestricted mission software. Identify third-party, proprietary or export restrictions in the sharing plan and resolve any requested variance with NASA. A local decision to reserve first publication cannot extend a NASA deadline. [SPD-41a](https://science.nasa.gov/spd-41/) and [SMD implementation FAQ](https://science.nasa.gov/researchers/science-information-policy_faq/)
+
+For a WEPPcloud release decision, record the funded component, the software version and data underlying each paper, and the applicable repository identifiers. Assess access to hosted execution against any service or partner-access commitment in the award. A restricted hosted beta can coexist with public source and archived research outputs. Maturity labels continue to communicate scientific readiness.
+
 ## Core Principles
 
 ### 1. Models are not oracles
@@ -334,7 +351,7 @@ Internal status should not be used as a vague substitute for ownership, discomfo
 
 A publication embargo may be used when a major new feature was developed for a grant-funded research effort and the originating team needs a reasonable head start to prepare and submit work.
 
-Publication embargoes must include an `embargo_until` date. For USDA-supported work, check the separate deadlines for publications, data and code before setting or renewing the feature restriction. See [USDA-supported research](#usda-supported-research).
+Publication embargoes must include an `embargo_until` date. Check sponsor deadlines for papers, data and software before setting or renewing the restriction. See [USDA-supported research](#usda-supported-research) and [NASA-supported research](#nasa-supported-research).
 
 Normal expectations:
 
