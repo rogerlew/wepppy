@@ -437,3 +437,5 @@ the selected single source. Existing authorization, response, persistence and
 controller invariants remain in force. This explicit exception governs where
 earlier unconditional Disturbed statements conflict; no other defaults change.
 Implementation conformance is pending the SUDI-01 checkpoint and validation.
+
+WEPP-WQ is an internal beta available from Mods for developers. Its interface is embedded in the WEPP controller. Registry gating applies to the mod and its WQ inputs. Users may select a WQ-capable WEPP executable for ordinary simulations.
