@@ -94,6 +94,22 @@ For a WEPPcloud release decision, record the funded component, the software vers
 
 For the NASA ROSES Utility Watersheds project, hosted Batch Runner execution is internal because compute capacity is limited. The project makes its scenario comparisons and watershed simulation outputs publicly available. This access decision concerns the hosted service. Review source archiving and award deliverables separately.
 
+### NSF-supported research
+
+Identify the award number, instrument, applicable funding amendment, solicitation and accepted Data Management and Sharing Plan (DMSP). NSF adopts the Uniform Guidance in 2 CFR § 2500.100, including federal rights in covered works and data under § 200.315. The award notice identifies the applicable grant or cooperative agreement conditions. NSF 26-202 supplements PAPPG 24-1 for financial assistance awarded on or after January 22, 2026. For earlier awards, read the original terms and subsequent funding amendments to determine which rules govern the product. [2 CFR § 2500.100](https://www.ecfr.gov/current/title-2/subtitle-B/chapter-XXV/part-2500) · [2 CFR § 200.315](https://www.ecfr.gov/current/title-2/subtitle-A/chapter-II/part-200/subpart-D/subject-group-ECFR8feb98c2e3e5ad2/section-200.315) · [NSF award terms](https://www.nsf.gov/awards/terms-conditions)
+
+| Product under NSF 26-202 | What to document for a release decision |
+| --- | --- |
+| Peer-reviewed publication | Deposit the author's accepted manuscript for a covered journal article, juried conference paper or workshop proceeding in NSF's Public Access Repository (NSF-PAR) by publication. Include existing persistent identifiers and retain the PAR record for award reporting. |
+| Supporting data | Share the data supporting the paper at publication as specified in the DMSP. Identify the dataset version, repository record and any justified exception. Check the program's repository and metadata guidance. |
+| Award-developed software and other research materials | NSF expects public sharing within a reasonable time and charges limited to the incremental cost of sharing. Record which component the award funded, its planned release date, license and means of access. NSF normally permits recipients to retain principal intellectual property rights and recommends permissive licensing where retaining those rights provides no relevant development or dissemination incentive. |
+
+A team proposing restricted sharing to protect participants, preserve the validity of results, or accommodate investigator interests must detail the exception in the original proposal's DMSP. A later adjustment or exception that changes project objectives or scope requires prior written approval from the cognizant NSF Program Officer. Retain the relevant plan provision or approval with the release decision. [NSF 26-202, sections 1–3](https://www.nsf.gov/policies/document/pappg24-1-supplement-2) · [NSF data management and sharing guidance](https://www.nsf.gov/funding/data-management-plan)
+
+For WEPPcloud, assess who needs access to hosted execution under the award separately from when the team must share funded software and data. A compute limit can justify restricting an expensive hosted operation while the team distributes the software and research outputs through the agreed channels. Manuscript submission can trigger a maturity review. The award's publication and sharing deadlines still apply.
+
+For example, Idaho I-CREWS (OIA-2242769) is a cooperative agreement that began in August 2023. Its project guidance identifies data sovereignty, sensitive data and collaboration agreements as considerations for sharing. For an I-CREWS feature or dataset, check the signed agreement, funding amendments, accepted sharing plan and applicable partner permissions before setting a release date. [NSF award 2242769](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2242769) · [I-CREWS participant guide, data management](https://idahocrews.org/wp-content/uploads/2026/03/Welcome_Doc_20260312.pdf#page=11)
+
 ## Core Principles
 
 ### 1. Models are not oracles
@@ -353,7 +369,7 @@ Internal status should not be used as a vague substitute for ownership, discomfo
 
 A publication embargo may be used when a major new feature was developed for a grant-funded research effort and the originating team needs a reasonable head start to prepare and submit work.
 
-Publication embargoes must include an `embargo_until` date. Check sponsor deadlines for papers, data and software before setting or renewing the restriction. See [USDA-supported research](#usda-supported-research) and [NASA-supported research](#nasa-supported-research).
+Publication embargoes must include an `embargo_until` date. Check sponsor deadlines for papers, data and software before setting or renewing the restriction. See [USDA-supported research](#usda-supported-research), [NASA-supported research](#nasa-supported-research), and [NSF-supported research](#nsf-supported-research).
 
 Normal expectations:
 
