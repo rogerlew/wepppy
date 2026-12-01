@@ -92,6 +92,8 @@ Sections III and VII govern these research products. SMD has separate open-devel
 
 For a WEPPcloud release decision, record the funded component, the software version and data underlying each paper, and the applicable repository identifiers. Assess access to hosted execution against any service or partner-access commitment in the award. A restricted hosted beta can coexist with public source and archived research outputs. Maturity labels continue to communicate scientific readiness.
 
+For the NASA ROSES Utility Watersheds project, hosted Batch Runner execution is internal because compute capacity is limited. The project makes its scenario comparisons and watershed simulation outputs publicly available. This access decision concerns the hosted service. Review source archiving and award deliverables separately.
+
 ## Core Principles
 
 ### 1. Models are not oracles
