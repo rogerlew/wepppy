@@ -52,4 +52,10 @@ class WeppWq(NoDbBase):
             os.replace(name, destination)
         finally:
             Path(name).unlink(missing_ok=True)
+        # Fortran STATUS="REPLACE" follows an inherited link. Detach only
+        # the two known products before the selected scenario writes them.
+        for product in ("dailyChemicals.txt", "chemgraph.txt"):
+            output = destination.with_name(f"{destination.name}.{product}")
+            if output.is_symlink():
+                output.unlink(missing_ok=True)
         return str(destination.absolute())
