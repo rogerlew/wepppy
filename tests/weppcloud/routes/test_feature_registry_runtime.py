@@ -632,3 +632,11 @@ def test_yaml_parse_errors_are_wrapped_as_validation_errors(
     with pytest.raises(FeatureRegistryValidationError, match="Failed to load registry YAML"):
         registry_runtime.load_feature_registry()
     registry_runtime.invalidate_registry_caches()
+
+
+def test_weppwq_is_a_developer_beta_in_the_mods_menu():
+    feature = feature_registry_by_id()["weppwq"]
+    assert (feature.maturity, feature.internal_reason, feature.min_role) == ("internal", "beta", "dev")
+    for roles, visible in [(set(), False), ({"Dev"}, True)]:
+        options = build_header_mod_options(active_mods=set(), user=_User(roles), is_wbt=False)
+        assert any(item["id"] == "weppwq" for item in options) is visible

@@ -1275,6 +1275,62 @@ var Wepp = (function () {
                 return;
             }
 
+            wepp._delegates.push(dom.delegate(formElement, "change", "#wq-saved", function (event, select) {
+                var editor = select.closest("[data-wq-editor]");
+                var records = JSON.parse(editor.dataset.controls);
+                var id = editor.querySelector("#wq-hillslope");
+                id.value = select.value;
+                id.readOnly = Boolean(select.value);
+                editor.querySelector("#wq-text").value = records[select.value] || "";
+                editor.querySelector('[data-wq-action="remove"]').disabled = !select.value;
+                editor.querySelector("[data-wq-status]").textContent = "";
+            }));
+            wepp._delegates.push(dom.delegate(formElement, "click", "[data-wq-action]", function (event, button) {
+                var editor = button.closest("[data-wq-editor]");
+                var id = editor.querySelector("#wq-hillslope");
+                var select = editor.querySelector("#wq-saved");
+                var text = editor.querySelector("#wq-text");
+                var status = editor.querySelector("[data-wq-status]");
+                var action = button.dataset.wqAction;
+                if (!/^[1-9][0-9]*$/.test(id.value)) {
+                    status.textContent = "Enter a positive WEPP hillslope ID.";
+                    id.focus();
+                    return;
+                }
+                if (!select.value && Object.hasOwn(JSON.parse(editor.dataset.controls), id.value)) {
+                    status.textContent = "Select the saved hillslope to edit its input.";
+                    select.focus();
+                    return;
+                }
+                if (action === "remove" && !window.confirm("Remove the saved input for hillslope " + id.value + "?")) {
+                    return;
+                }
+                var key = id.value;
+                var inputs = Array.from(editor.querySelectorAll("input, textarea, select, button"));
+                inputs.forEach(function (item) { item.disabled = true; });
+                http.postJson(url_for_run("tasks/weppwq"), {action: action, hillslope: key, text: text.value}, {form: formElement})
+                    .then(function (result) {
+                        var body = result.body;
+                        if (!body || !body.Content || !body.Content.controls) {
+                            throw new Error("Could not update the saved input.");
+                        }
+                        var records = body.Content.controls;
+                        editor.dataset.controls = JSON.stringify(records);
+                        select.length = 1;
+                        Object.keys(records).forEach(function (k) { select.add(new Option("Hillslope " + k, k)); });
+                        select.value = action === "save" ? key : "";
+                        id.value = select.value;
+                        id.readOnly = Boolean(select.value);
+                        text.value = records[select.value] || "";
+                        status.textContent = (action === "save" ? "Saved" : "Removed") + " input for hillslope " + key + ".";
+                    }).catch(function (error) {
+                        status.textContent = "Hillslope " + key + ": " + error.message;
+                    }).finally(function () {
+                        inputs.forEach(function (item) { item.disabled = false; });
+                        editor.querySelector('[data-wq-action="remove"]').disabled = !select.value;
+                    });
+            }));
+
             wepp._delegates.push(dom.delegate(formElement, "click", '[data-wepp-action="run"]', function (event) {
                 if (event && typeof event.preventDefault === "function") {
                     event.preventDefault();

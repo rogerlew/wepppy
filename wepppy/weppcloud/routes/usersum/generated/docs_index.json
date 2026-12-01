@@ -4470,6 +4470,40 @@
     },
     {
       "audience_tags": [
+        "user"
+      ],
+      "body_text": "Prepare WEPP-WQ hillslope inputs Developers with internal-beta access can prepare water-quality inputs for continuous hillslope runs. Open **Mods \u2192 WEPP-WQ**, then open **WEPP** and find the **WEPP-WQ** section above **Run WEPP**. 1. Check the run or Omni scenario shown in the section. 2. Choose **New hillslope input**, enter the WEPP hillslope ID, and paste the prepared WQ control-file text. Use the WEPP ID assigned to the hillslope. A TOPAZ ID identifies a different numbering system. 3. Stage the referenced crop, pesticide, fertilizer, atmospheric, chemical management and soil chemistry files for the run. Each OFE's management and soil chemistry entries are followed by one line of buried-residue fractions, in surface-to-depth order. For example, 0.25 0.75 allocates 25% and 75% to two active layers. Supply one fraction per active layer summing to one. 4. Choose **Save hillslope input**. To edit an existing entry, select its ID under **Saved hillslope inputs**. **Remove saved input** clears that hillslope's selection. 5. Check the executable in **WEPP Advanced Options \u2192 WEPP Exec** before starting a simulation. Saving works before a compatible binary is installed. A run with a selected input requires a binary declaring WQ support. Other users can select that same binary for ordinary WEPP runs. The worker writes the saved input as p .wq in the scenario's runs directory. Hillslopes without entries run normally. Disabling WEPP-WQ preserves saved settings and turns off manifest selection. A contrast replays the source hillslope passes. Channel water-quality routing and single-storm chemistry are outside this beta. Example control text This example has one overland flow element (OFE) with two active soil layers. Replace the example filenames with your staged inputs. The reader uses line position, so keep the header lines and their order. For additional OFEs, increase the OFE count and repeat the final six-line block in hillslope order.",
+      "breadcrumbs": [
+        {
+          "key": "usersum.workflows",
+          "title": "Workflows and Modules"
+        },
+        {
+          "key": "usersum.weppcloud.wepp_wq",
+          "title": "Prepare WEPP-WQ hillslope inputs"
+        }
+      ],
+      "category": "weppcloud",
+      "content_hash": "450b170d17b6ea62aba486c24610e2b5359c163c8acd1f34894658203c231345",
+      "doc_id": "usersum.weppcloud.wepp_wq",
+      "headings": [
+        "Prepare WEPP-WQ hillslope inputs",
+        "Example control text"
+      ],
+      "legacy_route_path": "/usersum/view/weppcloud/wepp-wq.md",
+      "min_role": "developer",
+      "nav_key": "usersum.weppcloud.wepp_wq",
+      "rel_path": "wepppy/weppcloud/routes/usersum/weppcloud/wepp-wq.md",
+      "route_path": "/usersum/doc/usersum.weppcloud.wepp_wq",
+      "source": "local",
+      "status": "active",
+      "title": "Prepare WEPP-WQ hillslope inputs",
+      "updated_at": "2026-12-01T20:51:03.603503+00:00",
+      "vendor_id": null,
+      "vendor_route_path": null
+    },
+    {
+      "audience_tags": [
         "user",
         "operator"
       ],
@@ -4861,6 +4895,11 @@
           "collapsible": true,
           "key": "usersum.weppcloud.model_guides",
           "title": "Model Guides"
+        },
+        {
+          "doc_id": "usersum.weppcloud.wepp_wq",
+          "key": "usersum.weppcloud.wepp_wq",
+          "title": "Prepare WEPP-WQ hillslope inputs"
         },
         {
           "doc_id": "usersum.weppcloud.ag_field_mod",

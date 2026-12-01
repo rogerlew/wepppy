@@ -91,6 +91,8 @@ roots:
             doc_id: usersum.weppcloud.models.wepp_swat
           - key: usersum.weppcloud.models.hec_dss_export
             doc_id: usersum.weppcloud.models.hec_dss_export
+      - key: usersum.weppcloud.wepp_wq
+        doc_id: usersum.weppcloud.wepp_wq
       - key: usersum.weppcloud.ag_field_mod
         doc_id: usersum.weppcloud.ag_field_mod
       - key: usersum.path.quick_start

@@ -2259,6 +2259,16 @@ def _build_runs0_context(runid, config, playwright_load_all, fork_root=None):
     show_observed = _observed_visible(
         mods_list, observed, playwright_load_all=playwright_load_all,
     )
+    show_weppwq = "weppwq" in mods_list and _feature_role_enabled("weppwq", playwright_load_all=False)
+    wq_controls = {}
+    wq_supported = False
+    if show_weppwq:
+        from wepppy.nodb.mods.weppwq import WeppWq
+        from wepp_runner.wepp_runner import hillslope_supports_wq
+        wq_model = WeppWq.tryGetInstance(wd)
+        if wq_model is not None:
+            wq_controls = wq_model.controls
+        wq_supported = hillslope_supports_wq(wepp.wepp_bin)
     show_ag_fields = (
         _feature_role_enabled("ag_fields", playwright_load_all=playwright_load_all)
         and ('ag_fields' in mods_list or playwright_load_all)
@@ -2309,6 +2319,7 @@ def _build_runs0_context(runid, config, playwright_load_all, fork_root=None):
             'omni': show_omni,
             'omni_contrasts': show_omni_contrasts,
             'observed': show_observed,
+            'weppwq': show_weppwq,
             'ag_fields': show_ag_fields,
             'debris_flow': show_debris_flow,
             'roads': show_roads,
@@ -2429,6 +2440,8 @@ def _build_runs0_context(runid, config, playwright_load_all, fork_root=None):
         show_omni=show_omni,
         show_omni_contrasts=show_omni_contrasts,
         show_observed=show_observed,
+        wq_controls=wq_controls,
+        wq_supported=wq_supported,
         show_ag_fields=show_ag_fields,
         show_debris_flow=show_debris_flow,
         allow_debris_flow=allow_debris_flow,

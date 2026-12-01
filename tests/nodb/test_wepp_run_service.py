@@ -328,3 +328,39 @@ def test_run_watershed_does_not_rewrite_wepp_50k_bin(
 
     assert captured["runs_dir"] == str(runs_dir)
     assert captured["wepp_bin"] == "wepp_50k_ifx"
+
+
+def test_water_quality_manifest_selection_follows_mod_state(tmp_path, monkeypatch):
+    from wepppy.nodb.core import Ron
+    from wepppy.nodb.mods.weppwq import WeppWq
+
+    wd = str(tmp_path)
+    runs = tmp_path / "wepp" / "runs"
+    runs.mkdir(parents=True)
+    ron = Ron(wd, "canada-wbt-mofe.cfg", initialize_components=False)
+    wq = WeppWq(wd, "canada-wbt-mofe.cfg")
+    wq.set_control(7, "test inputs")
+    ids = ["7", "9"]
+    wepp = SimpleNamespace(
+        class_name="Wepp", logger=logging.getLogger(__name__), watershed_instance=_DummyWatershed(ids),
+        climate_instance=SimpleNamespace(climate_mode=ClimateMode.Observed),
+        landuse_instance=_build_landuse(ids, "forest"), runs_dir=str(runs), wd=wd, wepp_bin="wepp_test",
+    )
+    selections = {}
+
+    def run(**kwargs):
+        key = kwargs["wepp_id"]
+        selections[key] = kwargs.get("wq_config")
+        return True, key, 0.01
+
+    monkeypatch.setattr("wepppy.nodb.core.wepp_run_service.run_hillslope", run)
+    monkeypatch.setattr(wepp_module.RedisPrep, "getInstance", lambda _: (_ for _ in ()).throw(FileNotFoundError()))
+    with ron.locked():
+        ron._mods.append("weppwq")
+    WeppRunService().run_hillslopes(wepp)
+    assert selections == {7: str(runs / "p7.wq"), 9: None}
+    assert (runs / "p7.wq").read_text() == "test inputs\n"
+    with ron.locked():
+        ron._mods.remove("weppwq")
+    WeppRunService().run_hillslopes(wepp)
+    assert selections == {7: None, 9: None}

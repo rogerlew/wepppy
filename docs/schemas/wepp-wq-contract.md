@@ -7,3 +7,7 @@ The run-scoped WeppWq NoDb controller owns a mapping of positive WEPP hillslope 
 Preparing a selected continuous hillslope atomically materializes its saved text as p<ID>.wq under that scenario's runs directory. Only enabled mod state and a saved entry select a manifest. Disabling the mod preserves settings for reuse and ignores leftover files. Legacy runs have no settings. A watershed contrast consumes its selected hillslope passes without generating or selecting chemistry inputs. Single-storm chemistry remains unsupported. Standard WEPP execution and the public binary selector retain their existing access policies.
 
 Verification covers mod visibility, save/remove and persisted state, generated file contents and invocation selection, disabling, scenario-local materialization, and a rendered controller with human-factors review.
+
+## Review and implementation evidence
+
+The independent usability and human-factors reviewer approved the design and rendered implementation on December 1, 2026. Review covered placement above Run WEPP, run and hillslope identification, saved-record selection, confirmation before removal, visible labels, live status, and preservation of edits on failed saves. The WEPP controller delegates editor actions so the same controls work after dynamic Mods-menu mounting.

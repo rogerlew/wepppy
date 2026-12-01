@@ -653,6 +653,16 @@ def _select_wepp_binary_path(wepp_bin, *, prefer_hill):
     return selected_binary
 
 
+def _binary_supports_wq(binary):
+    metadata = _load_binary_release_metadata(binary) or {}
+    features = metadata.get("features")
+    return isinstance(features, dict) and features.get("wq_supported") is True
+
+
+def hillslope_supports_wq(wepp_bin):
+    return _binary_supports_wq(_select_wepp_binary_path(wepp_bin, prefer_hill=True))
+
+
 def _wepp_child_environment():
     env = os.environ.copy()
     env.pop("WEPP_WQ_CONFIG", None)
@@ -677,10 +687,9 @@ def _hillslope_environment(cmd, runs_dir, run_file, wq_config):
     if values[2:] != ["1", "1"]:
         raise ValueError("WEPP WQ requires a continuous hillslope run")
 
-    metadata = _load_binary_release_metadata(cmd[0]) or {}
-    features = metadata.get("features")
-    if not isinstance(features, dict) or features.get("wq_supported") is not True:
+    if not _binary_supports_wq(cmd[0]):
         raise ValueError(f"Selected executable lacks WEPP WQ support: {cmd[0]}")
+    metadata = _load_binary_release_metadata(cmd[0])
     identity = _collect_binary_identity(cmd[0])
     if identity["binary_identity_status"] != "ok" or metadata.get("sha256") != identity["binary_sha256"]:
         raise ValueError(f"WEPP WQ release metadata does not match executable: {cmd[0]}")

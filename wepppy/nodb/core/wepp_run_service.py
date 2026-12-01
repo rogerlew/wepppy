@@ -116,6 +116,16 @@ class WeppRunService:
         # Preserve the configured binary for the entire run; do not mutate it per hillslope.
         configured_wepp_bin = wepp.wepp_bin
 
+        from wepppy.nodb.mods.weppwq import WeppWq
+
+        wq = WeppWq.for_run(wepp.wd)
+        if wq and wq.controls and climate.climate_mode in (
+            wepp_module.ClimateMode.SingleStorm,
+            wepp_module.ClimateMode.SingleStormBatch,
+            wepp_module.ClimateMode.UserDefinedSingleStorm,
+        ):
+            raise ValueError("WEPP-WQ inputs require continuous hillslope simulations.")
+
         output_dir_raw = getattr(wepp, "output_dir", None)
         if output_dir_raw:
             _remove_stale_hillslope_outputs(
@@ -187,6 +197,7 @@ class WeppRunService:
                             slp_relpath=slp_relpath,
                             sol_relpath=sol_relpath,
                             timeout=hillslope_timeout_s,
+                            **({"wq_config": wq.materialize(wepp_id, runs_dir)} if wq else {}),
                         )
                     )
 
