@@ -558,6 +558,7 @@ class WatershedOperationsMixin:
         if self.delineation_backend_is_topaz:
             self.logger.info(f' delineation_backend_is_topaz')
             Topaz.getInstance(self.wd).build_subcatchments()
+            self.identify_edge_hillslopes()
         elif self.delineation_backend_is_wbt:
             self.logger.info(f' delineation_backend_is_wbt')
             with self.locked():

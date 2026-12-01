@@ -13,6 +13,7 @@ def activate_query_engine(
     run_interchange: bool = ...,
     force_refresh: bool = ...,
     mutation_checkpoint: Callable[[], None] | None = ...,
+    retry_publication: bool = ...,
 ) -> dict[str, object]: ...
 
 def update_catalog_entry(wd: str | Path, asset_path: str) -> dict[str, object] | None: ...

@@ -19,8 +19,10 @@ import pyarrow.parquet as pq
 from wepppy.all_your_base.stats import weibull_series
 from wepppy.climates.cligen import ClimateFile
 from wepppy.io_wait import wait_for_path
-from wepppy.query_engine import activate_query_engine, resolve_run_context, update_catalog_entry
-from wepppy.query_engine.activate import READONLY_SENTINEL
+from wepppy.query_engine import request_catalog_refresh, resolve_run_context
+from wepppy.query_engine.access_scope import current_scope
+from wepppy.query_engine.catalog_refresh import is_catalog_readonly
+from wepppy.query_engine.activate import _raise_if_retired_root_resources
 from wepppy.runtime_paths.errors import nodir_migration_required
 
 from .output_scope import normalize_output_scope, scoped_dataset_path, validate_roads_accounting
@@ -84,6 +86,17 @@ def _ensure_path(value: str | Path) -> Path:
     if not path.exists():
         raise FileNotFoundError(path)
     return path
+
+
+def _report_root(wd: str | Path) -> Path:
+    base = _ensure_path(wd)
+    scope = current_scope()
+    if scope is not None:
+        scope.checkpoint()
+        scope.require_path(base)
+        # Scoped query callers retain their admission and catalog-wait contract.
+        return resolve_run_context(str(base), auto_activate=False).base_dir
+    return base
 
 
 def _quote_identifier(identifier: str) -> str:
@@ -248,7 +261,7 @@ def _discover_climate_asset(base: Path) -> tuple[Path, Dict[str, str]] | tuple[N
 
 
 def _build_topaz_filter(topaz_ids: Optional[Sequence[int]]) -> str:
-    """Generate a SQL WHERE clause limiting events to the given Topaz IDs."""
+    """Generate a SQL WHERE clause limiting events to the given TOPAZ IDs."""
     if not topaz_ids:
         return ""
     values = sorted({int(v) for v in topaz_ids})
@@ -471,10 +484,10 @@ def refresh_return_period_events(
     """
 
     normalized_scope = normalize_output_scope(output_scope)
-    base = _ensure_path(wd)
-    activate_query_engine(base, run_interchange=False)
-    context = resolve_run_context(str(base), auto_activate=False)
-    root_dir = context.base_dir
+    root_dir = _report_root(wd)
+    if is_catalog_readonly(root_dir):
+        raise PermissionError("Cannot regenerate return-period assets for a readonly run")
+    _raise_if_retired_root_resources(root_dir)
     validate_roads_accounting(root_dir, normalized_scope)
 
     ebe_path = root_dir / scoped_dataset_path(EBE_DATASET, normalized_scope)
@@ -656,15 +669,8 @@ def refresh_return_period_events(
         pq.write_table(event_table, events_path, compression="snappy")
         pq.write_table(ranks_table, ranks_path, compression="snappy")
 
-    try:
-        update_catalog_entry(root_dir, str(events_rel_path))
-    except FileNotFoundError:  # pragma: no cover - catalog may not exist yet
-        activate_query_engine(root_dir, run_interchange=False)
-
-    try:
-        update_catalog_entry(root_dir, str(ranks_rel_path))
-    except FileNotFoundError:  # pragma: no cover
-        activate_query_engine(root_dir, run_interchange=False)
+    request_catalog_refresh(root_dir, str(events_rel_path))
+    request_catalog_refresh(root_dir, str(ranks_rel_path))
 
     return events_path, ranks_path
 
@@ -692,10 +698,8 @@ class ReturnPeriodDataset:
             wait_for_inputs: When ``True`` wait for interchange parquet inputs; when ``False`` fail fast
                 if inputs are missing (useful for UI routes that should not block).
         """
-        base = _ensure_path(wd)
         self._output_scope = normalize_output_scope(output_scope)
-        context = resolve_run_context(str(base), auto_activate=False)
-        self._root = context.base_dir
+        self._root = _report_root(wd)
         validate_roads_accounting(self._root, self._output_scope)
         events_rel_path = _events_rel_path(self._output_scope)
         ranks_rel_path = _ranks_rel_path(self._output_scope)
@@ -703,12 +707,12 @@ class ReturnPeriodDataset:
         self._events_path = self._root / events_rel_path
         self._ranks_path = self._root / ranks_rel_path
 
-        readonly = (self._root / READONLY_SENTINEL).exists()
+        readonly = is_catalog_readonly(self._root)
         missing_assets = (not self._events_path.exists() or not self._ranks_path.exists())
 
         if auto_refresh and not readonly and missing_assets:
             refresh_return_period_events(
-                base,
+                self._root,
                 max_rank=max_rank,
                 buffer=buffer,
                 wait_for_inputs=wait_for_inputs,
@@ -812,7 +816,7 @@ class ReturnPeriodDataset:
             raise ValueError("No channel events are available in the staged dataset")
         target_topaz = topaz_id if topaz_id is not None else available[0]
         if target_topaz not in available:
-            raise ValueError(f"Topaz ID {target_topaz} not present in staged events")
+            raise ValueError(f"TOPAZ ID {target_topaz} not present in staged events")
 
         events = self._events_for_topaz(target_topaz)
         ranks = self._ranks_for_topaz(target_topaz)

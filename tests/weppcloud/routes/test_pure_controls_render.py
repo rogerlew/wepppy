@@ -73,6 +73,15 @@ def _run_request() -> SimpleNamespace:
     return SimpleNamespace(view_args={"runid": "test-run", "config": "test-config"})
 
 
+def _render_signed_in_run_header(
+    jinja_env: Environment, *roles: str, **context: object
+) -> str:
+    user = _template_user(*roles, authenticated=True)
+    return jinja_env.get_template("header/_run_header_fixed.htm").render(
+        user=user, current_user=user, request=_run_request(), **context
+    )
+
+
 def _eu_preset_authority(root: Path):
     candidate = resolve_preset_snapshot(
         "eu-disturbed",
@@ -747,11 +756,9 @@ def test_soil_pure_template_renders_ssurgo_cache_checkbox(jinja_env: Environment
     assert 'id="soil_stacktrace_panel"' in rendered
 
 
-def test_climate_template_renders_catalog_station_and_build_contract(
-    jinja_env: Environment,
-) -> None:
-    template = jinja_env.get_template("controls/climate_pure.htm")
-    climate = SimpleNamespace(
+@pytest.fixture
+def climate() -> SimpleNamespace:
+    return SimpleNamespace(
         catalog_id="prism_stochastic",
         climate_mode=SimpleNamespace(value=5),
         climatestation_mode=SimpleNamespace(value=-1),
@@ -775,8 +782,15 @@ def test_climate_template_renders_catalog_station_and_build_contract(
         precip_monthly_scale_factors=None,
         precip_scale_reference=None,
         precip_scale_factor_map=None,
-        cligen_seed=24680,
     )
+
+
+def test_climate_template_renders_catalog_station_and_build_contract(
+    jinja_env: Environment,
+    climate: SimpleNamespace,
+) -> None:
+    template = jinja_env.get_template("controls/climate_pure.htm")
+    climate.cligen_seed = 24680
     catalog = [
         {
             "catalog_id": "prism_stochastic",
@@ -845,37 +859,13 @@ def test_climate_template_renders_catalog_station_and_build_contract(
 @pytest.mark.parametrize("availability", ["available", "restricted", "hidden", "disabled"])
 def test_climate_template_keeps_spatial_options_for_dataset_switching(
     jinja_env: Environment,
+    climate: SimpleNamespace,
     initial_dataset: str,
     observed_dataset: str,
     availability: str,
 ) -> None:
     from wepppy.nodb.locales import get_climate_dataset
 
-    climate = SimpleNamespace(
-        catalog_id="prism_stochastic",
-        climate_mode=SimpleNamespace(value=5),
-        climatestation_mode=SimpleNamespace(value=-1),
-        climate_spatialmode=SimpleNamespace(value=0),
-        uses_tenerife_station_catalog=False,
-        is_single_storm=False,
-        datasetMap={},
-        input_years=30,
-        observed_start_year=1981,
-        observed_end_year=2024,
-        future_start_year=2030,
-        future_end_year=2060,
-        cli_fn=None,
-        orig_cli_fn=None,
-        climate_daily_temp_ds="null",
-        use_gridmet_wind_when_applicable=True,
-        adjust_mx_pt5=False,
-        silent_pass_observed_quality_guard=False,
-        precip_scaling_mode=SimpleNamespace(value=0),
-        precip_scale_factor=None,
-        precip_monthly_scale_factors=None,
-        precip_scale_reference=None,
-        precip_scale_factor_map=None,
-    )
     climate.catalog_id = initial_dataset
     initial = get_climate_dataset(initial_dataset).to_mapping()
     observed = get_climate_dataset(observed_dataset).to_mapping()
@@ -910,37 +900,16 @@ def test_climate_template_keeps_spatial_options_for_dataset_switching(
 
 def test_schema_v1_europe_preset_renders_exact_climate_radios(
     jinja_env: Environment,
+    climate: SimpleNamespace,
     tmp_path: Path,
 ) -> None:
     from wepppy.nodb.locales import get_climate_dataset
 
     authority = _eu_preset_authority(tmp_path)
     assert authority.graph is not None
-    climate = SimpleNamespace(
-        catalog_id="vanilla_cligen",
-        climate_mode=SimpleNamespace(value=0),
-        climatestation_mode=SimpleNamespace(value=-1),
-        climate_spatialmode=SimpleNamespace(value=0),
-        uses_tenerife_station_catalog=False,
-        is_single_storm=False,
-        datasetMap={},
-        input_years=30,
-        observed_start_year=1981,
-        observed_end_year=2024,
-        future_start_year=2030,
-        future_end_year=2060,
-        cli_fn=None,
-        orig_cli_fn=None,
-        climate_daily_temp_ds="null",
-        use_gridmet_wind_when_applicable=False,
-        adjust_mx_pt5=False,
-        silent_pass_observed_quality_guard=False,
-        precip_scaling_mode=SimpleNamespace(value=0),
-        precip_scale_factor=None,
-        precip_monthly_scale_factors=None,
-        precip_scale_reference=None,
-        precip_scale_factor_map=None,
-    )
+    climate.catalog_id = "vanilla_cligen"
+    climate.climate_mode = SimpleNamespace(value=0)
+    climate.use_gridmet_wind_when_applicable = False
     catalog = [
         get_climate_dataset(catalog_id).to_mapping()
         for catalog_id in authority.graph.climate_datasets
@@ -972,6 +941,7 @@ def test_schema_v1_europe_preset_renders_exact_climate_radios(
 
 def test_run_context_renders_outside_axis_climate_with_ordinary_landcover(
     jinja_env: Environment,
+    climate: SimpleNamespace,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     run0_module = importlib.import_module(
@@ -999,31 +969,8 @@ def test_run_context_renders_outside_axis_climate_with_ordinary_landcover(
         user_defined_landcover_fn=None,
         mapping="disturbed",
     )
-    climate = SimpleNamespace(
-        catalog_id="retired-climate",
-        climate_mode=SimpleNamespace(value=5),
-        climatestation_mode=SimpleNamespace(value=5),
-        climate_spatialmode=SimpleNamespace(value=0),
-        uses_tenerife_station_catalog=False,
-        is_single_storm=False,
-        datasetMap={},
-        input_years=30,
-        observed_start_year=1981,
-        observed_end_year=2024,
-        future_start_year=2030,
-        future_end_year=2060,
-        cli_fn=None,
-        orig_cli_fn=None,
-        climate_daily_temp_ds="null",
-        use_gridmet_wind_when_applicable=True,
-        adjust_mx_pt5=False,
-        silent_pass_observed_quality_guard=False,
-        precip_scaling_mode=SimpleNamespace(value=0),
-        precip_scale_factor=None,
-        precip_monthly_scale_factors=None,
-        precip_scale_reference=None,
-        precip_scale_factor_map=None,
-    )
+    climate.catalog_id = "retired-climate"
+    climate.climatestation_mode = SimpleNamespace(value=5)
     retired_payload = {
         "catalog_id": "retired-climate",
         "label": "Retired climate",
@@ -1287,33 +1234,21 @@ def test_australia_run_control_selects_stored_builder_landcover_default(
 
 def test_climate_template_renders_upload_and_scaling_contract(
     jinja_env: Environment,
+    climate: SimpleNamespace,
 ) -> None:
     template = jinja_env.get_template("controls/climate_pure.htm")
-    climate = SimpleNamespace(
-        catalog_id="user_defined_cli",
-        climate_mode=SimpleNamespace(value=12),
-        climatestation_mode=SimpleNamespace(value=4),
-        climate_spatialmode=SimpleNamespace(value=0),
-        uses_tenerife_station_catalog=False,
-        is_single_storm=False,
-        datasetMap={},
-        input_years=30,
-        observed_start_year=1981,
-        observed_end_year=2024,
-        future_start_year=2030,
-        future_end_year=2060,
-        cli_fn="cli/custom.cli",
-        orig_cli_fn=None,
-        climate_daily_temp_ds="gridmet",
-        use_gridmet_wind_when_applicable=True,
-        adjust_mx_pt5=True,
-        silent_pass_observed_quality_guard=True,
-        precip_scaling_mode=SimpleNamespace(value=2),
-        precip_scale_factor=1.1,
-        precip_monthly_scale_factors=[1.0] * 12,
-        precip_scale_reference="prism",
-        precip_scale_factor_map="/configured/daymet_scale.tif",
-    )
+    climate.catalog_id = "user_defined_cli"
+    climate.climate_mode = SimpleNamespace(value=12)
+    climate.climatestation_mode = SimpleNamespace(value=4)
+    climate.cli_fn = "cli/custom.cli"
+    climate.climate_daily_temp_ds = "gridmet"
+    climate.adjust_mx_pt5 = True
+    climate.silent_pass_observed_quality_guard = True
+    climate.precip_scaling_mode = SimpleNamespace(value=2)
+    climate.precip_scale_factor = 1.1
+    climate.precip_monthly_scale_factors = [1.0] * 12
+    climate.precip_scale_reference = "prism"
+    climate.precip_scale_factor_map = "/configured/daymet_scale.tif"
     catalog = [{
         "catalog_id": "user_defined_cli", "label": "User CLI", "description": "",
         "help_text": "", "group": "User-Defined", "group_hint": "",
@@ -3258,7 +3193,7 @@ def test_authenticated_create_index_renders_exact_server_owned_variants(
                     "action_url": "/rq-engine/create/",
                 },
                 {
-                    "label": "disturbed9002 WhiteBoxTools",
+                    "label": "disturbed9002 WhiteboxTools",
                     "overrides": {"watershed:delineation_backend": "wbt"},
                     "config": "disturbed9002",
                     "action_url": "/rq-engine/create/",
@@ -3730,15 +3665,7 @@ def test_interfaces_template_applies_visible_config_filter(jinja_env: Environmen
 
 
 def test_run_header_shows_team_public_readonly_for_authenticated_user(jinja_env: Environment) -> None:
-    template = jinja_env.get_template("header/_run_header_fixed.htm")
-    auth_user = _template_user(authenticated=True)
-    request = _run_request()
-
-    rendered = template.render(
-        user=auth_user,
-        current_user=auth_user,
-        request=request,
-    )
+    rendered = _render_signed_in_run_header(jinja_env)
 
     assert 'data-modal-open="teamModal"' in rendered
     assert 'id="checkbox_readonly"' in rendered
@@ -3805,14 +3732,9 @@ def test_run_header_omits_standalone_runner_toggles(jinja_env: Environment) -> N
 
 
 def test_run_header_renders_interface_maturity_badge_without_mod_dropdown_badges(jinja_env: Environment) -> None:
-    template = jinja_env.get_template("header/_run_header_fixed.htm")
-    auth_user = _template_user("Admin", authenticated=True)
-    request = _run_request()
-
-    rendered = template.render(
-        user=auth_user,
-        current_user=auth_user,
-        request=request,
+    rendered = _render_signed_in_run_header(
+        jinja_env,
+        "Admin",
         current_ron_mods=["openet_ts", "disturbed"],
         run_config_maturity_label="Stable",
         run_config_maturity_href="/mock/usersum.view_markdown#feature-maturity-labels",
@@ -4076,14 +3998,8 @@ def test_rangeland_cover_control_renders_modes_defaults_and_build(jinja_env: Env
 
 
 def test_run_header_hides_rusle_mod_when_disturbed_not_enabled(jinja_env: Environment) -> None:
-    template = jinja_env.get_template("header/_run_header_fixed.htm")
-    auth_user = _template_user(authenticated=True)
-    request = _run_request()
-
-    rendered = template.render(
-        user=auth_user,
-        current_user=auth_user,
-        request=request,
+    rendered = _render_signed_in_run_header(
+        jinja_env,
         current_ron_mods=[],
         header_mod_options=[{"id": "features_export", "label": "Features Export"}],
     )
@@ -4093,14 +4009,8 @@ def test_run_header_hides_rusle_mod_when_disturbed_not_enabled(jinja_env: Enviro
 
 
 def test_run_header_shows_rusle_mod_when_disturbed_enabled(jinja_env: Environment) -> None:
-    template = jinja_env.get_template("header/_run_header_fixed.htm")
-    auth_user = _template_user(authenticated=True)
-    request = _run_request()
-
-    rendered = template.render(
-        user=auth_user,
-        current_user=auth_user,
-        request=request,
+    rendered = _render_signed_in_run_header(
+        jinja_env,
         current_ron_mods=["disturbed", "rusle"],
         watershed=SimpleNamespace(delineation_backend_is_wbt=True),
         header_mod_options=[
@@ -4113,14 +4023,8 @@ def test_run_header_shows_rusle_mod_when_disturbed_enabled(jinja_env: Environmen
 
 
 def test_run_header_hides_rusle_mod_for_topaz_backend(jinja_env: Environment) -> None:
-    template = jinja_env.get_template("header/_run_header_fixed.htm")
-    auth_user = _template_user(authenticated=True)
-    request = _run_request()
-
-    rendered = template.render(
-        user=auth_user,
-        current_user=auth_user,
-        request=request,
+    rendered = _render_signed_in_run_header(
+        jinja_env,
         current_ron_mods=["disturbed", "rusle"],
         watershed=SimpleNamespace(delineation_backend_is_wbt=False),
     )
@@ -4595,14 +4499,8 @@ def test_debris_flow_control_renders_override_and_run_contract(jinja_env: Enviro
 
 
 def test_run_header_includes_features_export_mod_toggle(jinja_env: Environment) -> None:
-    template = jinja_env.get_template("header/_run_header_fixed.htm")
-    auth_user = _template_user(authenticated=True)
-    request = _run_request()
-
-    rendered = template.render(
-        user=auth_user,
-        current_user=auth_user,
-        request=request,
+    rendered = _render_signed_in_run_header(
+        jinja_env,
         current_ron_mods=[],
         header_mod_options=[{"id": "features_export", "label": "Features Export"}],
     )
@@ -4613,14 +4511,8 @@ def test_run_header_includes_features_export_mod_toggle(jinja_env: Environment) 
 def test_run_header_renders_unauthorized_omni_contrasts_reason_below_label(
     jinja_env: Environment,
 ) -> None:
-    template = jinja_env.get_template("header/_run_header_fixed.htm")
-    auth_user = _template_user(authenticated=True)
-    request = _run_request()
-
-    rendered = template.render(
-        user=auth_user,
-        current_user=auth_user,
-        request=request,
+    rendered = _render_signed_in_run_header(
+        jinja_env,
         current_ron_mods=[],
         header_mod_options=[
             {
@@ -4646,14 +4538,8 @@ def test_run_header_renders_unauthorized_omni_contrasts_reason_below_label(
 
 
 def test_run_header_includes_geneva_mod_toggle(jinja_env: Environment) -> None:
-    template = jinja_env.get_template("header/_run_header_fixed.htm")
-    auth_user = _template_user(authenticated=True)
-    request = _run_request()
-
-    rendered = template.render(
-        user=auth_user,
-        current_user=auth_user,
-        request=request,
+    rendered = _render_signed_in_run_header(
+        jinja_env,
         current_ron_mods=[],
         header_mod_options=[{"id": "geneva", "label": "Geneva"}],
     )

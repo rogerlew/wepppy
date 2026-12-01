@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import asyncio
 import os
 import time
+from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any, Mapping, Protocol, Sequence
 
@@ -11,7 +13,9 @@ import requests
 from shapely.geometry import LineString
 
 from .cache import normalize_highway_filter
+from .contracts import VEHICULAR_HIGHWAYS
 from .errors import OSMRoadsUpstreamError
+from ._foreground import fetch_slot, fetch_ways
 
 
 @dataclass(frozen=True)
@@ -51,6 +55,18 @@ class OverpassClient(OverpassClientProtocol):
 
     def __init__(self, config: OverpassConfig | None = None) -> None:
         self.config = config or OverpassConfig.from_env()
+
+    def download_slot(self) -> dict:
+        return asyncio.run(fetch_slot(self.config.base_url))
+
+    def fetch_download_ways(self, bbox: tuple[float, float, float, float], *,
+                            process: Callable[[list], list] = list) -> list:
+        """Fetch foreground GIS geometry within the interactive retry budget."""
+        timeout = min(60, self.config.timeout_sec)
+        query = build_overpass_query(bbox_wgs84=bbox, highway_filter=VEHICULAR_HIGHWAYS,
+                                     timeout_sec=timeout, inline_geometry=True)
+
+        return asyncio.run(fetch_ways(self.config.base_url, query, timeout, process))
 
     def fetch_roads(
         self,
@@ -119,6 +135,7 @@ def build_overpass_query(
     bbox_wgs84: tuple[float, float, float, float],
     highway_filter: Sequence[str],
     timeout_sec: int,
+    inline_geometry: bool = False,
 ) -> str:
     """Build Overpass QL query for roads inside ``bbox_wgs84``."""
 
@@ -127,14 +144,13 @@ def build_overpass_query(
     normalized = normalize_highway_filter(highway_filter)
     regex = "|".join(normalized)
 
+    output = "out geom;" if inline_geometry else "out body;>;out skel qt;"
     return (
         f"[out:json][timeout:{timeout_sec}];"
         "("
-        f'way["highway"~"^({regex})$"]({south},{west},{north},{east});'
+        f'way["highway"~"^({regex})$"]["area"!="yes"]({south},{west},{north},{east});'
         ");"
-        "out body;"
-        ">;"
-        "out skel qt;"
+        f"{output}"
     )
 
 

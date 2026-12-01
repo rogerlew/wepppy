@@ -1038,6 +1038,35 @@ def test_fork_target_runid_refuses_overwrite_for_non_profile_run(
     assert payload["error"]["code"] == "conflict"
 
 
+@pytest.mark.parametrize("changed_field", [
+    None, "source_runid", "target_runid", "claim_identity", "token_class", "owner_snapshot", "state",
+])
+def test_fork_recovery_rechecks_recorded_principal_and_owners(monkeypatch, tmp_path, changed_field):
+    owner = SimpleNamespace(id=7, email="owner@example.com")
+    recorded = {
+        "source_runid": "source", "target_runid": "target",
+        "claim_identity": "copier", "token_class": "service",
+        "owner_snapshot": fork_archive_routes._owner_snapshot([owner]),
+    }
+    if changed_field is not None:
+        recorded[changed_field] = "succeeded" if changed_field == "state" else "different"
+    plan = fork_archive_routes._ForkRecoveryPlan("source", "target", "copier", "service", recorded)
+
+    def deny_target_access(claims, runid, *, allow_fork_preparing):
+        assert runid == "target" and allow_fork_preparing
+        raise fork_archive_routes.AuthError("Target access denied", status_code=403, code="forbidden")
+
+    monkeypatch.setattr(fork_archive_routes, "authorize_run_access", deny_target_access)
+    response = fork_archive_routes._authorize_fork_destination(
+        plan, str(tmp_path), [owner], {"sub": "copier", "token_class": "service"}, False,
+    )
+    if changed_field is None:
+        assert response is None
+    else:
+        assert response.status_code == 403
+        assert json.loads(response.body)["error"]["code"] == "forbidden"
+
+
 def test_profile_fork_target_has_exclusive_job_claim_and_redis_namespace(
     monkeypatch: pytest.MonkeyPatch, tmp_path
 ) -> None:
