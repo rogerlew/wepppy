@@ -11,3 +11,5 @@ Verification covers mod visibility, save/remove and persisted state, generated f
 ## Review and implementation evidence
 
 The independent usability and human-factors reviewer approved the design and rendered implementation on December 1, 2026. Review covered placement above Run WEPP, run and hillslope identification, saved-record selection, confirmation before removal, visible labels, live status, and preservation of edits on failed saves. The WEPP controller delegates editor actions so the same controls work after dynamic Mods-menu mounting.
+
+The beta native writer opens two run-scoped siblings of the materialized manifest, `p<ID>.wq.dailyChemicals.txt` and `p<ID>.wq.chemgraph.txt`. Scenario preparation detaches inherited symbolic links at those two output names. The model can then replace its own files without changing source-scenario results.
