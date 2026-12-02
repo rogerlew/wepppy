@@ -1,22 +1,23 @@
-# Windows WEPP User Summary 2024
+# WEPP-Forest user summary
 
-Cleaned Markdown reference for the Water Erosion Prediction Project (WEPP)
-user summary distributed with legacy and current WEPP model/interface
-materials.
+Use this reference to interpret the runoff and sediment reported by WEPPcloud and to compare a project with one run in the official USDA Agricultural Research Service WEPP model. The **2024** in the filename identifies the edition of the Windows WEPP user summary adapted here. Forest executable versions have their own release dates.
 
-## Document Status
+## Which model produced my results?
 
-- This page is a cleaned, scan-friendly Markdown version of a PDF-derived
-  WEPP user summary.
-- The source material spans legacy WEPP versions `95.7` and `98.4`, plus
-  2024 Windows release materials.
-- The goal of this copy is readability and machine parsing, not exact
-  page-for-page reproduction of the source PDF.
-- Some figure-heavy or table-heavy source sections are abbreviated or omitted
-  where the converted Markdown did not preserve them cleanly.
-- Treat this page as a historical and technical reference. For current
-  line-by-line file formats in Usersum, prefer the separate plant, soil, and
-  climate specification pages linked below.
+WEPPcloud prepares climate, slope, soil and management files. For a WEPP-Forest run, the selected Forest executable reads those inputs, estimates how much water and sediment leave each hillslope, and routes them through the channel network. The University of Idaho maintains this version of WEPP. Its first tracked source was Anurag Srivastava’s WEPP model with baseflow. The USDA National Soil Erosion Research Laboratory (NSERL) maintains the official WEPP releases. Both models use WEPP hillslope and watershed processes.
+
+| When you compare runs | Why the choice of model matters |
+| --- | --- |
+| Streamflow between storms | Forest can store water in groundwater and release part of it to channels as baseflow. The initial storage, baseflow and deep seepage settings affect the modeled recession. |
+| Runoff and erosion after fire | WEPPcloud uses land cover, soil texture and burn severity to prepare inputs. With the Forest disturbed-soil adjustment enabled, effective conductivity can be low on a dry, severely burned surface and rise as it wets. Even with the same rain and slope, changing that assumption can change infiltration and sediment delivery. |
+| Peak discharge and channel sediment | Some Forest releases changed how returned soil water contributes to an event peak and how channels carry sediment already in transport. Similar annual water volumes can coexist with different event peaks or outlet sediment loads. |
+| Management and optional inputs | NSERL’s 2024 release includes management and residue options, a Soil Conditioning Index report, and optional particle and CO₂ inputs. Check the selected model’s support before transferring a project. |
+
+To reproduce a WEPPcloud result, record the **WEPP binary version** shown under **WEPP Advanced Options → WEPP Exec**, along with the climate, soils, management, burn severity and hydrology settings. Keep the same executable for a treatment and its control. If you change versions, rerun the contributing hillslopes and the watershed together so routing reads pass files produced by the selected build. [WEPP controls](models/wepp/ENDUSER.md) · [Model change history and NSERL comparison](../vendor/wepp-forest-history/docs/nserl-model-change-history.md)
+
+## About the technical reference
+
+The hillslope, watershed, plant, irrigation, impoundment and example-file material below draws on the *WEPP User Summary*, NSERL Report No. 11, edited by Dennis C. Flanagan and Stanley J. Livingston (1995), and the 2024 Windows release materials. The file examples use the version numbers of their source decks. Use the specification for the file version you are preparing and the release history for capabilities of your Forest build. [Official USDA WEPP materials](https://www.ars.usda.gov/midwest-area/west-lafayette-in/national-soil-erosion-research/docs/wepp/wepp-downloads/) · [WEPPcloud quick start](quick-start.md)
 
 ## Related File Specifications
 
@@ -27,137 +28,6 @@ on this legacy summary alone:
 - [Soil File Specification](../input-file-specifications/soil-file.spec.md)
 - [Climate Input File Specification](../input-file-specifications/climate-file.spec.md)
 - [CLIGEN Station Statistics Input File Format](../input-file-specifications/cligenparms.md)
-
-## How To Use This Page
-
-- Start with [Quick Start](#quick-start) if you need installation context for
-  the Windows interface.
-- Use [Model Description](#model-description) to understand hillslope versus
-  watershed scope, required inputs, and output types.
-- Use [Plant and Irrigation Inputs](#plant-and-irrigation-inputs) for crop
-  parameters and irrigation file formats.
-- Use [Impoundment File](#impoundment-file) and
-  [Supplemental WEPP Input Files](#supplemental-wepp-input-files) for
-  specialized inputs.
-- Use [Appendix](#appendix) for sample values and example plant/management
-  files.
-- Use [Related File Specifications](#related-file-specifications) when you need
-  the current canonical input-file formats used in Usersum.
-
-## Publication Metadata
-
-- Report family: NSERL Report No. 11.
-- Original publication date named in the source material: July 1995.
-- Release packet years named in the source material: 1995, 2012, and 2024.
-- Agencies named in the source material: USDA Agricultural Research Service,
-  USDA Natural Resources Conservation Service, USDA Forest Service, and USDI
-  Bureau of Land Management.
-- The original cover illustration contrasts hillslope erosion processes with
-  watershed routing elements such as OFEs, channels, impoundments, and the
-  watershed outlet.
-
-## Support and Credits
-
-This user summary document is part of a packet of material released with the
-WEPP erosion prediction model, interface, file builders, graphics plotting
-programs, and sample data sets.
-
-**WEPP Technical Support**
-
-- USDA-ARS National Soil Erosion Research Laboratory
-- 275 South Russell St.
-- West Lafayette, IN 47907
-- Phone: `(765) 494-8673`
-- Fax: `(765) 494-5948`
-- Email: <wepp@ecn.purdue.edu>
-- Web:
-  <https://www.ars.usda.gov/midwest-area/west-lafayette-in/national-soil-erosion-research/docs/wepp/research/>
-
-**Editors:** Dennis C. Flanagan and Stanley J. Livingston
-
-**Contributors**
-
-- James C. Ascough
-- Claire Baffaut
-- Billy Barfield
-- Lois A. Deer-Ascough
-- Dennis C. Flanagan
-- Mary R. Kidwell
-- Eugene R. Kottwitz
-- John M. Laflen
-- Mark Lindley
-- Stanley J. Livingston
-- Mark A. Nearing
-- Arlin D. Nicks
-- M. Reza Savabi
-- Anda Singher
-- Diane E. Stott
-- Mark A. Weltz
-- David A. Whittemore
-- Jim Frankenberger
-- Joan Wu
-- Shuhui Dun
-- Anurag Srivastava
-
-**Disclaimer:** All information, computer software, and databases contained in
-the accompanying install package are believed to be accurate and reliable. The
-United States Department of Agriculture and the Agricultural Research Service
-accept no liability or responsibility of any kind to any user, other person, or
-entity as a result of installation or operation of this software. The software
-is provided "AS IS," and the user assumes all risks when using it.
-
-The WEPP programs, databases, and other information were developed with funds
-from agencies of the United States Government and may not be copyrighted.
-
-## Quick Start
-
-### System Requirements
-
-This version of the Water Erosion Prediction Project (WEPP) model is designed
-to run on Microsoft Windows 10 and 11 PCs. The WEPP model is also available for
-Ubuntu Linux systems. The model is compatible with both 32-bit and 64-bit
-systems.
-
-### Installation
-
-Download the WEPP model and interface from:
-
-<https://www.ars.usda.gov/midwest-area/west-lafayette-in/national-soil-erosion-research/docs/wepp/wepp-downloads/>
-
-The Windows installer is typically named `weppwin-2024-installer.exe`.
-
-The recommended WEPP install package requires administrator privileges. In
-addition to the WEPP model software, the WEPP user interface requires the
-Microsoft Visual C++ redistributable. This Microsoft package is installed
-automatically when needed.
-
-If you do not have administrator privileges, the non-admin WEPP install package
-can be used. It will attempt to use whatever compatible Microsoft Visual C++
-redistributable is already installed on the system. If no compatible Microsoft
-package is installed, the full WEPP installation must be done as an
-administrator.
-
-## Introduction
-
-The objective of the Water Erosion Prediction Project is "to develop new
-generation water erosion prediction technology for use by the USDA-Soil
-Conservation Service, USDA-Forest Service, and USDI-Bureau of Land Management,
-and other organizations involved in soil and water conservation and
-environmental planning and assessment" (Foster and Lane, 1987).
-
-The computer programs in the install package are a major step toward meeting
-that objective. The WEPP erosion model represents prediction technology based
-on fundamental hydrologic and erosion mechanics science. WEPP allows both
-spatial and temporal estimates of erosion and deposition on watersheds
-consisting of hillslopes, channels, and impoundments. These watersheds may
-range from very simple and uniform to very complex and nonuniform.
-
-The satellite programs accompanying WEPP include a user interface, file
-builders, and graphics programs. The interface is intended to make it easier to
-organize WEPP runs and input/output files. The file builders allow rapid
-creation or modification of model input files. The graphics programs allow the
-user to view predicted detachment and deposition on the profile, along with
-other variables through time.
 
 ## Model Description
 
@@ -195,9 +65,9 @@ gullies up to about 1 to 2 meters (3 to 6 ft) wide and about 1 meter (3 ft)
 deep.
 
 The hillslope routines of WEPP are used for the overland-flow portion of the
-area, and the watershed routines are used for channels and impoundments. The
-procedure does not apply to areas having permanent channels such as classical
-gullies and perennial streams.
+area, and the watershed routines are used for channels and impoundments.
+The original summary describes applications to ephemeral channels. In Forest,
+groundwater can also contribute baseflow between storms when enabled.
 
 A watershed is defined as one or more hillslopes draining into one or more
 channels and/or impoundments. The smallest possible watershed includes one
@@ -300,33 +170,6 @@ For each hillslope, spatial detachment/deposition information may also be
 written to a plotting output file. When used with the plotting program, this
 allows the user to view the hillslope profile shape and the predicted locations
 of detachment and deposition.
-
-## WEPP Interface Program
-
-### Purpose
-
-The purpose of the WEPP interface program is to give users an easier way to
-interact with the WEPP erosion model. The interface provides tools to:
-
-- create and modify model inputs,
-- organize sets of model simulation runs,
-- view and interpret model outputs quickly.
-
-### Hardware and Setup Requirements
-
-This version of the Water Erosion Prediction Project (WEPP) model is designed
-to run on Microsoft Windows personal computers. The source material describes
-support for 32-bit and 64-bit Windows 7, Windows 10, and Windows 11 systems.
-
-### Windows Interface Installation
-
-For installation instructions and examples, see the WEPP Windows Interface
-Tutorials:
-
-- 2013 version:
-  <https://www.ars.usda.gov/ARSUserFiles/50201000/WEPP/wepp-tutorial-2013.pdf>
-- 2024 version:
-  <https://www.ars.usda.gov/ARSUserFiles/50201000/WEPP/wepp-tutorial-2024.pdf>
 
 ## Plant and Irrigation Inputs
 
@@ -752,37 +595,7 @@ source material describes three output files:
 
 ## Supplemental WEPP Input Files
 
-If these optional files are present, they supply extra inputs to the WEPP model
-to further customize simulation behavior. The source material states that these
-files should be placed in the same directory as the `.run` file.
-
-### `partsize.dat`
-
-This file allows a custom particle-size distribution for detached sediment to
-be supplied to WEPP instead of the default five classes built into the model.
-Up to 10 particle-size classes can be specified, and each OFE must also be
-defined in the file. This file is mainly used for mining applications where the
-default agricultural assumptions are not appropriate.
-
-The source material notes that this model version should function properly for
-single-OFE hillslopes, but had not been well tested for multiple-OFE
-hillslopes.
-
-Format summary:
-
-- **Line 1**: number of particle-size classes for an OFE (`npart`)
-- **Line 2**: particle-class information
-  - `frac`: fraction of detached sediment in this size class at point of
-    detachment
-  - `dia`: diameter of this size class (`mm`)
-  - `spg`: specific gravity of this size class (`g/cc`)
-  - `frcly`: fraction of primary clay in this size fraction (`g/g`)
-  - `frslt`: fraction of primary silt in this size fraction (`g/g`)
-  - `frsnd`: fraction of primary sand in this size fraction (`g/g`)
-  - `frorg`: fraction of organic matter in this size fraction (`g/g`)
-
-Line 2 repeats for the number of size classes given on Line 1. Lines 1 and 2
-then repeat for the number of OFEs in the simulation.
+WEPPcloud writes optional files according to the run settings. For Forest, `gwcoeff.txt` supplies groundwater and baseflow parameters, and `tcr.txt` can supply the channel slope–critical shear relationship. The following historical formats are drawn from the official user summary. Whether a file is read depends on the executable. For example, the 2024 NSERL release accepts detached sediment particle classes from `partsize.dat`; the November 2026 Forest release uses its model-calculated classes. [Forest advanced options](wepp-advanced-options.md) · [Comparison of supported inputs](../vendor/wepp-forest-history/docs/nserl-model-change-history.md)
 
 ### `wepp_ui.txt`
 
@@ -861,36 +674,9 @@ Improving Frost-Simulation Subroutines of the Water Erosion Prediction Project
 (WEPP) Model. _Transactions of the ASABE_, 53.
 <https://doi.org/10.13031/2013.34896>
 
-### `wepp-co2.txt`
+### `wepp-co2.txt` in NSERL WEPP
 
-This file reads CO2-specific parameters for each crop defined in the management
-file. The source material describes this feature as optional, experimental, and
-still in progress. It also notes that it does not correctly handle multiple
-OFEs.
-
-Format summary:
-
-- **Line 1**: current atmospheric CO2 level for the simulation (`ppm`)
-- **Line 2**
-  - `vpth`: threshold vapor pressure deficit (`vpd`)
-  - `vpda`: `vpd` above `vpth`
-  - `vpdb`: fraction of maximum leaf conductance at a given `vpd`
-  - `gsi`: maximum stomatal conductance (`m s^-1`)
-  - `xptbe`: biomass energy ratio at elevated CO2 concentration
-  - `xptco2`: elevated CO2 concentration corresponding to `xptbe`
-  - `wavp`: parameter relating `vpd` to biomass energy ratio at `330 ppm`
-
-Related citations preserved from the source material:
-
-- Kimball, B.A. (1983). Carbon Dioxide and Agricultural Yield: An Assemblage
-  and Analysis of 430 Prior Observations. _Agronomy Journal_, 75(5), 779-788.
-  <https://doi.org/10.2134/agronj1983.00021962007500050014x>
-- Korner, C., Scheel, J.A., and Bauer, H. (1979). Maximum leaf diffusive
-  conductance in vascular plants. _Photosynthetica_, 13(1), 45-82.
-- Stockle, C.O., and Kiniry, J.R. (1990). Variability in crop radiation-use
-  efficiency associated with vapor-pressure deficit. _Field Crops Research_,
-  25(3-4), 171-181.
-  <https://doi.org/10.1016/0378-4290(90)90001-R>
+The 2024 NSERL executable can use this file to adjust crop growth and evapotranspiration for atmospheric CO₂. The November 2026 Forest executable lacks this option. Adding the file to a Forest run therefore cannot reproduce an NSERL CO₂ scenario.
 
 ### `tc.txt`
 

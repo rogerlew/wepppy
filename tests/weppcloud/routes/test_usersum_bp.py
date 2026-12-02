@@ -55,6 +55,23 @@ def set_usersum_current_user(monkeypatch: pytest.MonkeyPatch):
     return _set
 
 
+def test_forest_summary_bookmark_and_model_history(usersum_client) -> None:
+    summary_url = "/usersum/doc/usersum.weppcloud.wepp_usersum_2024"
+    history_url = "/usersum/doc/usersum.weppcloud.wepp_forest_model_history"
+    bookmark = usersum_client.get("/usersum/view/weppcloud/wepp-usersum-2024.md")
+    assert bookmark.status_code == 308
+    assert bookmark.headers["Location"].endswith(summary_url)
+
+    summary = usersum_client.get(summary_url)
+    assert summary.status_code == 200
+    assert b"Which model produced my results?" in summary.data
+    assert f'href="{history_url}"' in summary.get_data(as_text=True)
+
+    history = usersum_client.get(history_url)
+    assert history.status_code == 200
+    assert b"Lines changed from the same baseline" in history.data
+
+
 def test_usersum_view_rewrites_repo_markdown_links(usersum_client) -> None:
     response = usersum_client.get("/usersum/view/weppcloud/mods-overview.md")
     assert response.status_code == 200

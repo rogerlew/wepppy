@@ -1,5 +1,17 @@
 # WEPPcloud FAQ
 
+## Does WEPPcloud run the same WEPP model as the USDA desktop application?
+
+Most WEPPcloud watershed projects run WEPP-Forest, a University of Idaho development of USDA’s Water Erosion Prediction Project model. Both versions calculate runoff and sediment on hillslopes and route them through a watershed. Forest adds options for groundwater baseflow and burned soils. Some Forest releases also calculate storm peaks and channel sediment delivery differently. The official 2024 NSERL release has capabilities of its own, including a Soil Conditioning Index report.
+
+If you compare a WEPPcloud run with a desktop run, record the executable version for each, then compare climate, soils, management and enabled processes. In WEPPcloud the selection is under **WEPP Advanced Options → WEPP Exec → WEPP binary version**. [WEPP-Forest user summary](wepp-forest-usersum-2024.md) · [Documented differences from NSERL WEPP](../vendor/wepp-forest-history/docs/nserl-model-change-history.md)
+
+## Why aren’t the WEPP-Forest and WEPP-Forest-Revegetation source repositories public?
+
+WEPP-Forest grew out of a research collaboration with USDA’s National Soil Erosion Research Laboratory (NSERL). NSERL shared the WEPP source with its research partners so they could develop and test extensions. We shared those changes back with NSERL, with the expectation that they would be incorporated into the official model as time and resources allowed.
+
+Over the past decade, the models have continued to develop along separate paths. Our team continues to honor the original understanding about how the shared source would be used. That is why we keep the WEPP-Forest and WEPP-Forest-Revegetation source repositories private. For users comparing results, the [WEPP-Forest model history](../vendor/wepp-forest-history/docs/nserl-model-change-history.md) describes the changes and how they affect runoff, erosion, and sediment delivery.
+
 ## How do you calibrate the WEPP model?
 
 The WEPP model is a process-based model where most of the key parameters can be directly measured, estimated, or acquired from common spatially explicit data sources (for example, STATSGO and SSURGO). Many improvements to the web interface have focused on providing the model with high-resolution spatial weather data using publicly available mapping datasets, since a key issue in hydrologic models is capturing variability in precipitation and temperature across a landscape. Soil parameters are extracted directly from the soil survey and do not rely on statistical decay coefficients or exponents that can only be fixed using historic observed data.

@@ -30,6 +30,16 @@ vendors:
       - "**/.git/**"
     target_root: wepppy/weppcloud/routes/usersum/vendor/wepp-forest
     route_prefix: /usersum/vendor/wepp-forest
+  - vendor_id: wepp-forest-history
+    source_repo_path: /workdir/wepp-forest
+    source_ref: 3382e381ef50a848f2865d7d21b941c7938f28f2
+    archive_ref: 2f65506d239b449bbb73c6820ff9cb949fa55158
+    archive_paths:
+      - docs/jimf-wepp-2023-diff-audit.md
+    include_globs:
+      - docs/nserl-model-change-history.md
+    target_root: wepppy/weppcloud/routes/usersum/vendor/wepp-forest-history
+    route_prefix: /usersum/vendor/wepp-forest-history
   - vendor_id: wepppy-roads
     source_repo_path: /workdir/wepppy
     source_is_usersum_repo: true
