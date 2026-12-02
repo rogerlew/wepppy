@@ -71,3 +71,5 @@ The legacy map assigns corn/soybean to class 82. The existing map also tags past
 The contract and independent implementation slices are recorded in the tracker. Source inventory and native crop-calendar trials are complete. The class-82 tillage and fertilizer treatment, runtime wiring, generated inputs, native comparisons and independent release reviews remain open.
 
 The original Hangman wheat phase plants immediately before harvest on day 288. A phased candidate using regional harvest day 227 produced three positive wheat harvests after autumn sowing. The wheat–lentil N comparison remains open.
+
+The owner authorized a local native correction. Forest candidate `eb6f3db88` restored crop N and P exports on each verified harvest. WEPPpy still selects beta 2. [Candidate comparison](../../artifacts/20261202_candidate_harvest_budget.csv)
