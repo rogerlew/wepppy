@@ -2,11 +2,21 @@
 
 WEPP-WQ is a selectable internal beta using the registry's existing developer-role policy. WQ-capable binaries remain available through the ordinary executable selector. A release declares its executable support with the boolean feature `wq_supported`. Missing declarations mean false.
 
+## Existing manual beta projects
+
 The run-scoped WeppWq NoDb controller owns a mapping of positive WEPP hillslope IDs to WQ control-file text. In the WEPP controller a dedicated WEPP-WQ section lets a beta operator enter the WEPP hillslope ID and prepared WQ control text and save or remove the input. Identify the current run or scenario, show saved IDs, provide feedback, and explain that referenced chemistry inputs must already be staged. Saving settings does not launch a simulation. Link to end-user instructions and describe current binary availability.
 
 Preparing a selected continuous hillslope atomically materializes its saved text as p<ID>.wq under that scenario's runs directory. Only enabled mod state and a saved entry select a manifest. Disabling the mod preserves settings for reuse and ignores leftover files. Legacy runs have no settings. A watershed contrast consumes its selected hillslope passes without generating or selecting chemistry inputs. Single-storm chemistry remains unsupported. Standard WEPP execution and the public binary selector retain their existing access policies.
 
 Verification covers mod visibility, save/remove and persisted state, generated file contents and invocation selection, disabling, scenario-local materialization, and a rendered controller with human-factors review.
+
+## Management-driven Palouse projects
+
+Draft contract for the Palouse Agriculture Internal Beta. The effective preset selects the input workflow for the parent and its Omni children. In Palouse, each landuse management assignment is the sole user choice that drives WEPP-WQ. Its stable catalog key supplies the dated nutrient program. Preparation combines that program with the project calendar, crop lookup, modeled soil layers and documented chemistry inputs to generate the native files. Soil chemistry and deposition still need independent parameter sources.
+
+Omit the dedicated WEPP-WQ editor, navigation entry and Mods toggle for this preset. Keep WEPP-WQ enabled. Direct manual save, remove and disable requests must leave generated settings intact and explain that Palouse inputs come from landuse management. Use the existing WEPP status for a missing program or input and the run browser for generated artifacts. Keep the same executable for every hillslope and supply a manifest only for effective agricultural management, including rotations with a zero-application phase.
+
+The existing manual beta workflow above remains available for projects that supply custom chemistry. Its saved control text can describe arbitrary file references and has no reliable mapping back to a catalog treatment. [Palouse execution and acceptance criteria](palouse-agriculture-mvp.md#required-wepp-wq-execution)
 
 ## Native input format
 
