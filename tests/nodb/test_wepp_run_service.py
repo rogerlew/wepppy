@@ -364,3 +364,16 @@ def test_water_quality_manifest_selection_follows_mod_state(tmp_path, monkeypatc
         ron._mods.remove("weppwq")
     WeppRunService().run_hillslopes(wepp)
     assert selections == {7: None, 9: None}
+
+
+@pytest.mark.parametrize("text", ["manual control", None])
+def test_management_owned_wq_refuses_manual_edit(tmp_path, text):
+    from wepppy.nodb.mods.weppwq import WeppWq
+    from wepppy.weppcloud.routes.nodb_api.project_bp import _disable_mod_for_run
+
+    model = WeppWq(str(tmp_path), "palouse.cfg?weppwq:input_source=management")
+    with pytest.raises(ValueError, match="Landuse management supplies"):
+        model.set_control(7, text)
+    assert model.controls == {}
+    with pytest.raises(ValueError, match="Landuse management requires"):
+        _disable_mod_for_run(model, str(tmp_path), "weppwq")

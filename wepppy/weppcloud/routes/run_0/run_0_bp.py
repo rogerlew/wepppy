@@ -1,5 +1,6 @@
 """Routes for wepp blueprint extracted from app.py."""
 
+from wepppy.nodb.mods.weppwq import management_owns_wq
 from wepppy.observability.safe_traceback import render_current_exception, safe_text
 from wepppy.observability.safe_logging import current_profile
 from wepppy.observability.secret_profiles import WEB
@@ -1300,7 +1301,8 @@ def _build_runs0_context(runid, config, playwright_load_all, fork_root=None):
     show_observed = _observed_visible(
         mods_list, observed, playwright_load_all=playwright_load_all,
     )
-    show_weppwq = "weppwq" in mods_list and _feature_role_enabled("weppwq", playwright_load_all=False)
+    management_wq = "weppwq" in mods_list and management_owns_wq(ron)
+    show_weppwq = "weppwq" in mods_list and not management_wq and _feature_role_enabled("weppwq", playwright_load_all=False)
     wq_controls = {}
     wq_supported = False
     if show_weppwq:
@@ -1380,7 +1382,8 @@ def _build_runs0_context(runid, config, playwright_load_all, fork_root=None):
         user=current_user,
         is_wbt=rusle_backend_supported,
         include_all=bool(playwright_load_all),
-        excluded_features=EXCLUDED_FEATURES if single_input_uploads else frozenset(),
+        excluded_features=(EXCLUDED_FEATURES if single_input_uploads else frozenset())
+        | ({"weppwq"} if management_wq else set()),
         feature_decisions=feature_actions,
     )
     maturity_definition_href = (

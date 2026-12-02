@@ -7,7 +7,8 @@ Starting at `add6ddd54`, deliver a developer-role Internal Beta for comparing ro
 ## Progress
 
 - [x] 2026-12-02 22:00 UTC — Locate existing boundary, management sources, beta 2 pair and canonical soil behavior. Register implementation package.
-- [ ] Resolve launch catalog and record the contract checkpoint.
+- [x] Commit the reviewed interface contract at `6bd1c2620`.
+- [ ] Resolve the launch catalog and the winter wheat calendar.
 - [ ] Wire and validate the preset, entitlement, boundary and exact map.
 - [ ] Persist landcover provenance and verify both landuse edit paths.
 - [ ] Prepare and execute a mixed parent with management-owned WEPP-WQ.
@@ -59,4 +60,4 @@ The legacy map assigns corn/soybean to class 82. The existing map also tags past
 
 ## Outcomes & Retrospective
 
-The implementation scaffold is ready. The class-82 selection, runtime wiring, generated inputs, native comparisons and independent release reviews remain open.
+The contract and independent implementation slices are recorded in the tracker. Source inventory and native crop-calendar trials are complete. The class-82 selection, runtime wiring, generated inputs, native comparisons and independent release reviews remain open.

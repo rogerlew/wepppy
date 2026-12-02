@@ -1239,7 +1239,53 @@ class Landuse(NoDbBase):
 
         subwta_fn = self.watershed_instance.subwta
 
-        self.domlc_d = self._classify_hillslope_landcover(lc_fn, subwta_fn)
+        classes = self._classify_hillslope_landcover(lc_fn, subwta_fn)
+        if self.config_get_str("landuse", "mapping") == "palouse-agriculture":
+            catalog = self._palouse_catalog()
+            unknown = set(classes.values()).difference(catalog)
+            if unknown:
+                raise ValueError(f"Unmapped palouse-agriculture landcover codes: {sorted(unknown)}")
+            self._palouse_source = {
+                "identity": self._palouse_source_identity(catalog),
+                "classes": dict(classes),
+            }
+        self.domlc_d = classes
+
+    def _palouse_catalog(self) -> dict:
+        if self.source_mapping != "palouse-agriculture" or self.custom_mapping_relpath:
+            raise ValueError("Palouse Agriculture requires the palouse-agriculture mapping.")
+        return self.get_mapping_dict()
+
+    def _palouse_source_identity(self, catalog: dict) -> dict:
+        from wepppy.all_your_base.file_digest import sha256_file
+
+        source = self.user_defined_landcover_fn if self.mode == LanduseMode.UserDefined else self.nlcd_db
+        return {
+            "mode": int(self.mode),
+            "source": source,
+            "landcover_sha256": sha256_file(self.lc_fn),
+            "delineation_sha256": sha256_file(self.watershed_instance.subwta),
+            "catalog_sha256": hashlib.sha256(json.dumps(catalog, sort_keys=True).encode()).hexdigest(),
+        }
+
+    def agriculture_source_hillslopes(self) -> set[str]:
+        """Return the original crop footprint for Omni after verifying the source build."""
+        catalog = self._palouse_catalog()
+        saved = getattr(self, "_palouse_source", None)
+        rebuild = "Build Landuse to refresh the Palouse Agriculture source footprint."
+        if not saved:
+            raise ValueError(rebuild)
+        try:
+            identity = self._palouse_source_identity(catalog)
+        except FileNotFoundError as exc:
+            raise ValueError(rebuild) from exc
+        if saved["identity"] != identity:
+            raise ValueError(rebuild)
+        return {
+            hill for hill, key in saved["classes"].items()
+            if catalog[key].get("DisturbedClass") == "agriculture crops"
+            and catalog[key].get("FertilizerProgram") is not None
+        }
 
     def user_defined_raster_destination(self) -> Path:
         destination = Path(self.lc_dir)

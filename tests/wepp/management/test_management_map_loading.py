@@ -106,3 +106,18 @@ def test_european_grass_fire_classes_match_default_disturbed_templates(map_name)
         assert row["ManagementFile"] == default[key]["ManagementFile"]
         assert row["Description"] == default[key]["Description"]
         assert lookup[row["DisturbedClass"].replace(" ", "_")] == key
+
+
+def test_palouse_agriculture_requires_its_own_catalog(tmp_path, monkeypatch):
+    from wepppy.wepp.management import managements
+
+    monkeypatch.setattr(managements, "_management_dir", str(tmp_path))
+    with pytest.raises(ManagementMapLoadError, match="palouse-agriculture") as missing:
+        load_map("palouse-agriculture")
+    assert missing.value.code == "management_map_missing"
+
+    catalog = tmp_path / "palouse_agriculture_map.json"
+    treatment = {"82": {"Key": 82, "ManagementFile": "wheat.man"}}
+    catalog.write_text(json.dumps(treatment))
+    assert load_map("palouse-agriculture") == treatment
+    assert load_map("palouse")["82"]["ManagementFile"] != "wheat.man"

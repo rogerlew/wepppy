@@ -3193,6 +3193,16 @@ def load_map(_map: Optional[str] = None) -> Dict[str, Dict[str, Any]]:
     elif 'rred' in _map.lower():
         with open(_rred_map_fn) as fp:
             d = json.load(fp)
+    elif _map.strip().lower() == 'palouse-agriculture':
+        catalog = Path(_management_dir) / "palouse_agriculture_map.json"
+        if not catalog.is_file():
+            raise ManagementMapLoadError(
+                f"Required palouse-agriculture catalog is missing: {catalog}",
+                code="management_map_missing",
+                map_path=str(catalog),
+            )
+        with catalog.open(encoding="utf-8") as fp:
+            d = json.load(fp)
     elif 'palouse' in _map.lower():
         with open(_palouse_map_fn) as fp:
             d = json.load(fp)

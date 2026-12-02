@@ -1,5 +1,6 @@
 """Routes for project blueprint extracted from app.py."""
 
+from wepppy.nodb.mods.weppwq import management_owns_wq
 from wepppy.observability.safe_traceback import render_current_exception
 from wepppy.observability.safe_logging import current_profile
 from wepppy.observability.secret_profiles import WEB
@@ -226,6 +227,8 @@ def _enable_mod_for_run(ron: Ron, wd: str, cfg_fn: str, mod_name: str) -> bool:
 
 def _disable_mod_for_run(ron: Ron, wd: str, mod_name: str) -> bool:
     """Remove a mod when doing so will not violate dependency guards."""
+    if mod_name == "weppwq" and management_owns_wq(ron):
+        raise ValueError("Landuse management requires WEPP-WQ for this project.")
     with roads_lifecycle.operation(wd) if mod_name == "roads" else nullcontext():
         spec = _feature_spec(mod_name)
         if spec is None:

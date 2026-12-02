@@ -1,6 +1,6 @@
 # Implement the Palouse Agriculture Internal Beta
 
-**Status** — Scaffolded 2026-12-02 22:00 UTC. Implementation is queued. Starting revision is `add6ddd54` on `docs/palouse-agriculture-mvp`.
+**Status** — Implementation in progress. The contract checkpoint passed. Catalog publication awaits selection of the class-82 default and validation of its crop and chemistry inputs. Starting revision is `add6ddd54` on `docs/palouse-agriculture-mvp`.
 
 A beta tester should be able to delineate a Palouse watershed with WBT, choose a rotation, tillage and fertilizer treatment in the existing landuse selectors, and compare erosion and hillslope chemistry between a parent and two Omni Agriculture children. The draft specification owns the detailed behavior and acceptance cases. [MVP specification](../../schemas/palouse-agriculture-mvp.md) · [ExecPlan](prompts/active/implementation.md) · [Tracker](tracker.md)
 
