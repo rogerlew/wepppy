@@ -11,6 +11,11 @@ from wepppy.nodb.locales.capability_graph import (
 
 pytestmark = pytest.mark.integration
 
+MOFE_BINARIES = (
+    'wepp_260430', 'wepp_260803', 'wepp_261010', 'wepp_261021', 'wepp_261026',
+    'wepp_261029', 'wepp_261118', 'wepp_261121', 'wepp_261201_wqbeta', 'wepp_261201_wqbeta2',
+)
+
 
 @pytest.fixture
 def old_project(tmp_path, monkeypatch):
@@ -37,11 +42,11 @@ def old_project(tmp_path, monkeypatch):
     return Wepp(str(tmp_path), 'config.cfg')
 
 
-@pytest.mark.parametrize('binary', ['wepp_260430', 'wepp_261010', 'wepp_261021', 'wepp_261026', 'wepp_261029', 'wepp_261118', 'wepp_261121'])
+@pytest.mark.parametrize('binary', [binary for binary in MOFE_BINARIES if binary != 'wepp_260803'])
 def test_old_builder_project_can_persist_new_release_without_config_migration(old_project, tmp_path, binary):
     from wepppy.nodb.core import Wepp
     before = {name: (tmp_path / name).read_bytes() for name in ('config.cfg', 'config-manifest.json')}
-    assert project_wepp_binary_options(old_project) == ('wepp_260430', 'wepp_260803', 'wepp_261010', 'wepp_261021', 'wepp_261026', 'wepp_261029', 'wepp_261118', 'wepp_261121')
+    assert project_wepp_binary_options(old_project) == MOFE_BINARIES
     old_project.parse_inputs({'wepp_bin': binary})
     assert Wepp.load_detached(str(tmp_path)).wepp_bin == binary
     if binary == 'wepp_260430':
@@ -98,7 +103,7 @@ class V1Config:
 
 def test_v1_choices_expand_only_binary_axis_and_preserve_geometry():
     config = V1Config()
-    assert project_wepp_binary_options(config) == ('wepp_260430', 'wepp_260803', 'wepp_261010', 'wepp_261021', 'wepp_261026', 'wepp_261029', 'wepp_261118', 'wepp_261121')
+    assert project_wepp_binary_options(config) == MOFE_BINARIES
     validate_project_wepp_binary_selection(config, 'wepp_261010')
     assert project_wepp_binary_options(config, backend='topaz') == project_wepp_binary_options(config, backend='wbt')
 
@@ -138,7 +143,7 @@ def test_explicit_v1_saved_config_persists_new_binary(old_project, tmp_path):
     manifest_path.write_text(json.dumps(manifest))
     before = (serialized, manifest_path.read_bytes())
     reloaded = Wepp.load_detached(str(tmp_path))
-    assert project_wepp_binary_options(reloaded) == ('wepp_260430', 'wepp_260803', 'wepp_261010', 'wepp_261021', 'wepp_261026', 'wepp_261029', 'wepp_261118', 'wepp_261121')
+    assert project_wepp_binary_options(reloaded) == MOFE_BINARIES
     reloaded.parse_inputs({'wepp_bin': 'wepp_261010'})
     assert Wepp.load_detached(str(tmp_path)).wepp_bin == 'wepp_261010'
     assert ((tmp_path / 'config.cfg').read_bytes(), manifest_path.read_bytes()) == before
@@ -152,9 +157,8 @@ def test_legacy_mofe_choices_do_not_depend_on_backend(flattened):
         config_get_list=lambda section, option, default=None: default,
         config_get_bool=lambda section, option, default=None: flattened if (section, option) == ('config', 'flattened') else default,
     )
-    expected = ('wepp_260430', 'wepp_260803', 'wepp_261010', 'wepp_261021', 'wepp_261026', 'wepp_261029', 'wepp_261118', 'wepp_261121')
     for backend in ('topaz', 'wbt'):
-        assert project_wepp_binary_options(config, backend=backend) == expected
+        assert project_wepp_binary_options(config, backend=backend) == MOFE_BINARIES
         validate_project_wepp_binary_selection(config, 'wepp_261010', backend=backend)
         with pytest.raises(ValueError):
             validate_project_wepp_binary_selection(config, '/tmp/solver', backend=backend)

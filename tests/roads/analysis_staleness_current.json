@@ -38,7 +38,7 @@
     },
     "wepp_runner/wepp_runner.py": {
       "recorded": "d87f0615b6ba9201ce70ae17256924555d391bd7e6c294e8dc0500eb1346d718",
-      "current": "bbf1ddc6ac3e3c0cd2326208d324ff21c46a2df8a4b1c88497f3be38e49aa441"
+      "current": "84ff989ea7e44e44d3600bb9bf5c2761fe00f3c68de3739c929d6e5017de2f99"
     },
     "wepppy/nodb/mods/roads/_constants.py": {
       "recorded": null,
@@ -649,6 +649,24 @@
         }
       },
       "evidence": "docs/work-packages/20261124_roads_retry_recovery/artifacts/20261124_osmnx_revision.md"
+    },
+    {
+      "date": "2026-12-02",
+      "scope": "Roads invokes the hillslope runner without a WQ manifest. Full-project routing evidence remains stale.",
+      "changes": {
+        "wepp_runner/wepp_runner.py": {
+          "previous_reviewed": {
+            "recorded": "d87f0615b6ba9201ce70ae17256924555d391bd7e6c294e8dc0500eb1346d718",
+            "current": "bbf1ddc6ac3e3c0cd2326208d324ff21c46a2df8a4b1c88497f3be38e49aa441"
+          },
+          "current_review": {
+            "recorded": "d87f0615b6ba9201ce70ae17256924555d391bd7e6c294e8dc0500eb1346d718",
+            "current": "84ff989ea7e44e44d3600bb9bf5c2761fe00f3c68de3739c929d6e5017de2f99"
+          },
+          "scope": "The runner clears inherited WQ settings and enables WQ only for an explicitly configured hillslope run."
+        }
+      },
+      "evidence": "https://github.com/rogerlew/wepppy/pull/755"
     }
   ]
 }

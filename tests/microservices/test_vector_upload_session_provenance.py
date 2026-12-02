@@ -19,7 +19,7 @@ import pytest
 import redis
 from fastapi.testclient import TestClient
 from flask import Flask
-from flask_login import LoginManager, UserMixin
+from flask_login import LoginManager, UserMixin, current_user
 from itsdangerous import Signer
 
 import wepppy.microservices.rq_engine as rq_engine
@@ -279,8 +279,15 @@ def test_roads_signed_flask_session_receipt_and_real_principal_ledger(
     monkeypatch.setattr(roads, "_invalidate_roads_timestamp", lambda wd: None)
     monkeypatch.setattr(submission_recovery, "_LIFECYCLE_LOCK_DIR", str(tmp_path / "lifecycle"))
     monkeypatch.setattr(helpers, "redis", SimpleNamespace(Redis=lambda **kwargs: retained_ledger.connection))
+    def owner_feature_decision(feature_id, *, wd, operation):
+        assert (feature_id, wd, operation) == ("roads", str(root), "act")
+        assert current_user.get_id() == "77"
+        return SimpleNamespace(allowed=True)
+
+    monkeypatch.setattr(roads, "feature_decision", owner_feature_decision)
     controller = RoadsStub(str(root), "cfg")
     controller.set_enabled(True)
+    monkeypatch.setattr(roads.Roads, "tryGetInstance", lambda wd: controller)
     monkeypatch.setattr(roads, "Roads", RoadsStub)
     monkeypatch.setattr(roads, "_sync_roads_enabled_state", lambda wd, cfg: controller)
     monkeypatch.setattr(Ron, "ispublic", lambda wd: False)
