@@ -37,3 +37,9 @@ do not infer support from an execution path that happens to accept the inputs.
 This decision does not disable MOFE projects or supported Omni treatment
 scenarios, change soil coefficients, or certify the existing treatment execution
 paths. It adds no automatic rejection, cleanup, or recovery behavior.
+
+## Palouse Agriculture baseline
+
+Implementation pending. The Agriculture scenario accepts a Palouse Agriculture parent with ordinary rotation, tillage and fertilizer assignments. Target its original crop footprint, inherit other current assignments and prepare child-owned inputs. Enforce the existing restrictions on fire and forestry treatments. Agriculture dispatch must run without initializing Disturbed. [Palouse MVP](palouse-agriculture-mvp.md)
+
+For a valid empty source crop footprint, report that there are no target hillslopes before creating a child. For missing or stale provenance, request Build Landuse.

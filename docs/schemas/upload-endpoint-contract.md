@@ -255,3 +255,7 @@ and receipt available and never overwrite a potentially newer tracked job refere
 Climate panel's existing verified-job rule handles unconfirmed status.
 Rollback after an upload passes file validation and generated-build retention
 remain separate publication obligations.
+
+## Palouse Agriculture landcover
+
+Implementation pending. Use the exact palouse-agriculture catalog for corrected thematic rasters. Validate codes and coverage before publishing the new source identity, delineation identity and dominant classes together. A failed replacement preserves the prior successful build. [Palouse MVP](palouse-agriculture-mvp.md)
