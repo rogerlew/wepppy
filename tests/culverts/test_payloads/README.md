@@ -88,13 +88,13 @@ The Hubbard Brook payload contains 11 watersheds specifically selected for edge 
 
 ```bash
 # Submit to test server
-WEPPCLOUD_HOST=wc.bearhive.duckdns.org python \
+WEPPCLOUD_HOST=forest.tail305ec9.ts.net python \
   docs/culvert-at-risk-integration/dev-package/scripts/submit_payload.py \
   --payload tests/culverts/test_payloads/santee_10m_no_hydroenforcement/payload.zip
 
 # Or copy to a temp location first
 cp tests/culverts/test_payloads/santee_10m_no_hydroenforcement/payload.zip /tmp/
-WEPPCLOUD_HOST=wc.bearhive.duckdns.org python \
+WEPPCLOUD_HOST=forest.tail305ec9.ts.net python \
   docs/culvert-at-risk-integration/dev-package/scripts/submit_payload.py \
   --payload /tmp/payload.zip
 ```

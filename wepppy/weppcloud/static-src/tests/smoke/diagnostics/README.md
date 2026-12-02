@@ -4,7 +4,7 @@ They are skipped by default.
 
 Run a single spec:
 ```bash
-SMOKE_DIAGNOSTICS=1 MAP_GL_URL="https://wc.bearhive.duckdns.org/weppcloud/runs/<runid>/<config>/" \
+SMOKE_DIAGNOSTICS=1 MAP_GL_URL="https://forest.tail305ec9.ts.net/weppcloud/runs/<runid>/<config>/" \
   wctl run-npm smoke -- diagnostics/check-layer-identity.spec.js
 ```
 

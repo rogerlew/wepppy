@@ -85,8 +85,8 @@ Deck.gl can reuse geometry. See the [operator and contract guide](../../../../..
 ## Troubleshooting + Testing
 - Syntax check: `node --check wepppy/weppcloud/static/js/gl-dashboard.js`.
 - Playwright smoke (run from `wepppy/weppcloud/static-src`):
-  - `GL_DASHBOARD_URL="https://wc.bearhive.duckdns.org/weppcloud/runs/minus-farce/disturbed9002_wbt/gl-dashboard" npm run smoke -- tests/smoke/gl-dashboard-*.spec.js`
-  - `GL_DASHBOARD_URL="https://wc.bearhive.duckdns.org/weppcloud/runs/walk-in-obsessive-compulsive/disturbed9002_wbt/gl-dashboard" npm run smoke -- tests/smoke/gl-dashboard-*.spec.js`
+  - `GL_DASHBOARD_URL="https://forest.tail305ec9.ts.net/weppcloud/runs/minus-farce/disturbed9002_wbt/gl-dashboard" npm run smoke -- tests/smoke/gl-dashboard-*.spec.js`
+  - `GL_DASHBOARD_URL="https://forest.tail305ec9.ts.net/weppcloud/runs/walk-in-obsessive-compulsive/disturbed9002_wbt/gl-dashboard" npm run smoke -- tests/smoke/gl-dashboard-*.spec.js`
 - Targeted checks: graph-modes (layout/slider), layers (subcatchment labels toggle, rasters detected), diverging legend in comparison runs.
 ## Querying Omni Scenario Data
 

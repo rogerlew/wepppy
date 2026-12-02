@@ -1412,7 +1412,8 @@ Before constructing complex queries, inspect the catalog to see available datase
 
 **Using curl:**
 ```bash
-curl -X POST "https://wc-prod.bearhive.duckdns.org/query-engine/runs/batch;;nasa-roses-2025;;wa-72/query" \
+# From the tailnet, query the Forest1 test-production server.
+curl -X POST "https://forest1.tail305ec9.ts.net/query-engine/runs/batch;;nasa-roses-2025;;wa-72/query" \
   -H "Content-Type: application/json" \
   -d '{"datasets": ["landuse/landuse.parquet"], "limit": 1, "include_schema": true}'
 ```

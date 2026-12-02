@@ -66,8 +66,8 @@ See `docs/weppcloud-bootstrap-spec.md` for implementation and deployment details
 ## Operational Notes
 
 - Caddy proxies `/weppcloud/*` with default upstream timeouts and `/upload/*` with a 20-minute timeout for file uploads; clients should use `/upload` for multipart uploads.
-- On forest (`wc.bearhive.duckdns.org`) behind pfSense/HAProxy, wait for HAProxy health checks to go green after Caddy reloads to avoid transient 502s.
-- See `docs/dev-notes/wc-forest-bearhive-duck-dns-flask-security-installation.md` for forest-specific reverse proxy and auth details.
+- Connect to the tailnet to open [Forest (development)](https://forest.tail305ec9.ts.net/weppcloud/) or [Forest1 (test production)](https://forest1.tail305ec9.ts.net/weppcloud/). Their former hostnames, `wc.bearhive.duckdns.org` and `wc-prod.bearhive.duckdns.org`, are deprecated.
+- For deployment checks, use the [homelab access and health-check guide](docs/infrastructure/homelab-tailscale.md).
 
 ## Architecture
 

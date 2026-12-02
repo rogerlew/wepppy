@@ -79,7 +79,7 @@ Reviewed the enhanced `playwright.SPEC.md` incorporating Codex's suggestions for
 - [ ] Implement `_build_overrides_json()` with validation
 - [ ] Add `SUITE_PATTERNS` dict with `full`, `smoke`, `controllers`
 - [ ] Use `TYPE_CHECKING` guard for `Literal` types
-- [ ] Test against dev domain (wc.bearhive.duckdns.org)
+- [ ] Test against dev domain (forest.tail305ec9.ts.net)
 - [ ] Write unit tests in `tools/wctl2/tests/test_playwright.py`
 - [ ] Update `tools/wctl2/commands/__init__.py` to register command
 - [ ] Update `tests/README.smoke_tests.md` with wctl2 examples
