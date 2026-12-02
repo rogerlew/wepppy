@@ -6,7 +6,7 @@
 
 WEPPcloud is an open-source, online platform that predicts how water and soil move through a watershed — how much soil erodes, where sediment goes, and how runoff responds to fires, land management, and climate. It runs entirely in a web browser with no software to install.
 
-**From an extent on a map to model-based estimates in minutes.** You zoom to a location, draw a watershed boundary, and WEPPcloud does the rest: it acquires elevation data, delineates the channel network and hillslopes, pulls soils and land cover from federal databases, retrieves climate records, and runs the USDA's peer-reviewed WEPP erosion model — a process that traditionally required weeks of GIS preparation and manual model setup.
+After you outline a watershed, WEPPcloud prepares the elevation, soils, land cover and climate inputs. Most watershed projects run **WEPP-Forest**, the University of Idaho version of the Water Erosion Prediction Project (WEPP) model. Its groundwater storage can sustain streamflow between storms, and its disturbed-soil options change how rain infiltrates after severe fire. If you are comparing results with the official USDA National Soil Erosion Research Laboratory (NSERL) model, record the executable selected in your project. [Which WEPP model am I running?](models/wepp/ENDUSER.md) · [WEPP-Forest user summary](wepp-forest-usersum-2024.md)
 
 **Compare management options with evidence.** WEPPcloud's scenario engine lets you model alternative treatments — mulching, thinning, prescribed fire, revegetation — and compare their effects side by side against a control. The results estimate where and by how much each treatment reduces erosion, supporting defensible comparisons for management recommendations and BAER reporting.
 
@@ -28,7 +28,7 @@ WEPPcloud is an open-source, online platform that predicts how water and soil mo
 
 WEPPcloud supports a mix of core models, optional modules, interface-specific workflows, and API-backed integrations:
 
-- **[WEPP](models/wepp/ENDUSER.md)** — the core hydrology and erosion model used to simulate runoff, hillslope erosion, channel processes, and sediment delivery.
+- **[WEPP-Forest](models/wepp/ENDUSER.md)** — the WEPP model used in most projects to estimate hillslope runoff and erosion, then route water and sediment to the watershed outlet.
 - **[Ash Transport (WATAR)](models/ash-transport/ENDUSER.md)** — post-fire ash and contaminant transport modeling for watershed-scale ash and water-quality assessment after wildfire.
 - **[Debris Flow (Cannon)](models/debris-flow/ENDUSER.md)** — post-fire debris-flow probability and volume estimation using watershed properties, burn severity, soils, slope, and precipitation inputs.
 - **[Post-fire Debris Flow (Staley)](../../../../nodb/mods/postfire_debris_flow/ENDUSER.md)** — estimates debris-flow likelihood and the rainfall intensity corresponding to 50% likelihood using Staley et al. (2017) M1 and M3 models; does not estimate volume or runout. Available as a preview workflow.
@@ -48,7 +48,9 @@ WEPPcloud was developed primarily for forestry applications as a joint effort be
 
 ### Open Source and User Access
 
-WEPPcloud is open-source and built around transparency. Users have full access to their runs, can browse project files, and can download their work at any time. The platform is free to use, with no subscription fees, usage limits, or premium tiers, and it is publicly funded through federal research grants and university support.
+The WEPPcloud platform is open source. The WEPP-Forest and WEPP-Forest-Revegetation model source repositories remain private under the research collaboration described in the [FAQ](faq.md#why-arent-the-wepp-forest-and-wepp-forest-revegetation-source-repositories-public).
+
+Users have full access to their runs, can browse project files, and can download their work at any time. The platform is free to use, with no subscription fees, usage limits, or premium tiers, and it is publicly funded through federal research grants and university support.
 
 ---
 

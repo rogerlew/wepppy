@@ -1,6 +1,12 @@
-# WEPP
+# Running WEPP-Forest in WEPPcloud
 
-WEPP is the main runoff and erosion model used by most WEPPcloud watershed projects. In WEPPcloud, it turns your delineated watershed, soils, land cover, disturbance inputs, and climate into modeled hillslope runoff, sediment production, channel routing, and watershed-outlet summaries.
+Most WEPPcloud watershed projects use WEPP-Forest, the University of Idaho version of USDA’s Water Erosion Prediction Project model. WEPPcloud prepares your inputs and displays the results. The selected executable calculates hillslope runoff and erosion and routes water and sediment through the channels to the outlet.
+
+## Why might my results differ from official WEPP?
+
+WEPP-Forest grew from Anurag Srivastava’s WEPP model with baseflow. With groundwater routing enabled, part of the water draining from the soil can reach the stream after a storm. For a severely burned forest, the disturbed-soil option can reduce infiltration when the surface is dry. Later Forest builds also changed how water returning from the soil contributes to peak flow and how sediment moves through channels. These differences can affect low flows, flood peaks and outlet loads even when two projects receive the same rainfall.
+
+For a repeat run or a treatment comparison, check **WEPP Advanced Options → WEPP Exec → WEPP binary version**. Record that selection alongside the input files and settings. If you switch builds, rerun the hillslopes as well as the watershed. [WEPP-Forest user summary](../../wepp-forest-usersum-2024.md) · [Release-by-release comparison with NSERL WEPP](../../../vendor/wepp-forest-history/docs/nserl-model-change-history.md)
 
 ## What This Is For
 

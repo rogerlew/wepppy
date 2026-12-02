@@ -1,5 +1,7 @@
 # The WEPP Model
 
+For an overview of how the University of Idaho model differs from the official USDA National Soil Erosion Research Laboratory releases, start with the [WEPP-Forest user summary](wepp-forest-usersum-2024.md). For specific changes to soils, baseflow, event peaks and sediment transport, see the [WEPP-Forest and NSERL model history](../vendor/wepp-forest-history/docs/nserl-model-change-history.md).
+
 ## WEPP Forest Release Notes and Investigations
 
 The University of Idaho maintains the `wepp-forest` fork of WEPP. These reports

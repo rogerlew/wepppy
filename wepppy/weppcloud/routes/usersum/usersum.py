@@ -111,7 +111,8 @@ _INDEX_DOC_DESCRIPTIONS: Dict[str, str] = {
     "usersum.weppcloud.wepp_forest_compiler_fragility_brief": "Summarizes compiler/toolchain fragility risks, stakeholder impacts, and the operational policy for stable, observable WEPP releases.",
     "usersum.weppcloud.wepp_interchange": "Explains where WEPP interchange Parquet outputs live, what the main tables represent, and which files are most useful for common hillslope, watershed, and event questions.",
     "usersum.weppcloud.wepp_model": "Introduces the WEPP model, what it simulates, and how its outputs should be interpreted.",
-    "usersum.weppcloud.wepp_usersum_2024": "Preserves the Windows WEPP user summary as a cleaned technical reference with historical context and links to the current plant, soil, and climate file specifications.",
+    "usersum.weppcloud.wepp_usersum_2024": "Use the WEPP-Forest model and file reference to interpret a watershed run or compare it with official USDA WEPP.",
+    "usersum.weppcloud.wepp_forest_model_history": "Compare Forest and NSERL releases, including differences in post-fire infiltration, baseflow, peak discharge and outlet sediment.",
     "usersum.weppcloud.weppcloud_runs_directory_structure": "Shows where WEPPcloud stores key `.nodb`, geometry, landuse, soil, WEPP input, and interchange output files within a run directory.",
     "usersum.source.nodb": "Introduces the NoDb run-state system that underpins WEPPcloud project configuration and persistence.",
     "usersum.source.ash_transport": "Describes the ash transport module, its assumptions, and how ash-related outputs are managed.",
@@ -643,6 +644,8 @@ def view_doc(doc_id: str):
 
 @usersum_bp.route("/usersum/view/<category>/<path:filename>")
 def view_markdown(category: str, filename: str):
+    if category == "weppcloud" and filename == "wepp-usersum-2024.md":
+        return redirect(url_for_run("usersum.view_doc", doc_id="usersum.weppcloud.wepp_usersum_2024"), code=308)
     caller_max_role = _caller_max_role()
     doc = _doc_for_view_alias(category, filename)
     if doc is None:
