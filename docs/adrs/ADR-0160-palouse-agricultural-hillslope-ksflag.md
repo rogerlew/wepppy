@@ -5,15 +5,17 @@ Date: 2026-12-02
 
 ## Decision and rationale
 
-Set the WEPP soil-header `ksflag` to 1 on each prepared Palouse hillslope assigned an agricultural rotation, including its fallow and zero-fertilizer phases. Use the effective assignment after defaults, landuse edits or Omni scenario changes. The plain preset inherits a project soil default of false. A watershed-wide override would also affect noncrop hillslopes. Applying the override while writing each final hillslope soil supports mixed landuse even when two hillslopes share one source soil. [MVP specification](../schemas/palouse-agriculture-mvp.md#agricultural-hillslope-soils) · [WEPP soil preparation](../../wepppy/nodb/core/wepp_prep_service.py)
+The Palouse `Soils.build()` workflow assigns a soil with `ksflag = 1` to each hillslope whose current management is an agricultural rotation. Resolve this after source soil selection and substitution, while building the effective hillslope assignments. If crop and pasture share a source soil with flag 0, retain that source for pasture and point crop at a reusable variant with flag 1. This keeps Build Soils, its summaries and downstream WEPP preparation consistent. A global flag would affect pasture too. A mutation during final WEPP preparation would leave the soil produced by Build Soils with the wrong flag. [MVP specification](../schemas/palouse-agriculture-mvp.md#agricultural-hillslope-soils) · [Soils build](../../wepppy/nodb/core/soils.py)
+
+Standalone SSURGO generation defaults to `ksflag=True` and soil format 7778. WEPPcloud’s gridded build explicitly passes `soils.ksflag`, which the plain Palouse preset inherits as false. On three fixture map units the standalone writer produced single-OFE headers of `1 1`. Passing the project default produced `1 0` on all three. [SSURGO writer](../../wepppy/soils/ssurgo/ssurgo.py) · [Project defaults](../../wepppy/nodb/configs/_defaults.cfg)
 
 ## Decision provenance
 
-The interface owner requested this setting in the Palouse Agriculture design session on December 2, 2026 (Pacific time). The owner and Codex participated. Codex traced the existing paths, tested the native flag, and recorded the decision. Preset implementation is pending.
+The interface owner requested this setting in the Palouse Agriculture design session on December 2, 2026 (Pacific time). The owner specified the canonical soil build as the mutation point on the same date, superseding the initial final-preparation proposal. Codex traced the existing paths, tested the native flag, and recorded the decision. Preset implementation is pending.
 
 ## Disturbed precedent
 
-For generated single-OFE soils, Disturbed selects a replacement row by soil texture and management class. Its base table specifies 1 for all four `agriculture crops` textures. The 9002 conversion applies the replacement to the soil header. The 7778 conversion discards the lookup’s `ksflag` replacement and retains the source flag. Palouse can set the flag when it prepares the final hillslope file independently of either conversion. [Disturbed lookup](../../wepppy/nodb/mods/disturbed/data/disturbed_land_soil_lookup.csv) · [Disturbed soil preparation](../../wepppy/nodb/mods/disturbed/disturbed.py) · [Soil format conversions](../../wepppy/wepp/soils/utils/wepp_soil_util.py)
+For generated single-OFE soils, Disturbed selects a replacement row by soil texture and management class. Its base table specifies 1 for all four `agriculture crops` textures. The 9002 conversion applies the replacement to the soil header. The 7778 conversion discards the lookup’s `ksflag` replacement and retains the source flag. The plain Palouse soil build applies its scoped rule directly. [Disturbed lookup](../../wepppy/nodb/mods/disturbed/data/disturbed_land_soil_lookup.csv) · [Disturbed soil preparation](../../wepppy/nodb/mods/disturbed/disturbed.py) · [Soil format conversions](../../wepppy/wepp/soils/utils/wepp_soil_util.py)
 
 ## Evidence
 
@@ -23,4 +25,4 @@ A paired native run used the first climate year (2008) of the archived Hangman C
 
 ## Consequences and rollback
 
-Internal conductivity adjustments can also alter runoff and erosion. When comparing treatments, retain the executable, management, climate and prepared soil header with the results. If preparation assigns the flag to the wrong hillslopes, correct the scoped override and regenerate affected inputs, passes and results from the original soils.
+Internal conductivity adjustments can also alter runoff and erosion. When comparing treatments, retain the executable, management, climate and prepared soil header with the results. If the soil build assigns the flag to the wrong hillslopes, correct the assignment rule, rebuild soils from the original sources, and regenerate affected WEPP inputs, passes and results.
