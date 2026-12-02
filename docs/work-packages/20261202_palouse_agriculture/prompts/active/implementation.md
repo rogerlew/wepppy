@@ -58,6 +58,8 @@ The legacy map assigns corn/soybean to class 82. The existing map also tags past
 
 ## Decision Log
 
+2026-12-02 — Use the literature-guided wheat–lentil calendar in the next paired N trial. Day 237 places pulse harvest before the September harrow. The native run completed three crop cycles. [Proposed dates and rationale](../../../../adrs/ADR-0162-palouse-wheat-lentil-calendar.md)
+
 2026-12-02 — The owner approved winter wheat → spring barley → summer fallow for class 82 after reviewing the native harvests. [ADR-0161](../../../../adrs/ADR-0161-palouse-class-82-rotation.md)
 
 2026-12-02 — The existing tools assign a complete treatment key. Source class controls scenario membership, current management controls chemistry, and the project soil setting controls the generated soil header. This allows an individual edit or a corrected raster without duplicating shared soils.

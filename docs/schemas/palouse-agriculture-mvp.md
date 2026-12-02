@@ -53,7 +53,7 @@ The following groups are candidates. Publish a crop option in any of the three s
 | Rotation family | Candidate treatments and source |
 | --- | --- |
 | Winter wheat → spring barley → summer fallow | Start with the checked-in conventional, mulch-till, and no-till files. Existing Palouse map keys 201–203 reference these three full rotations. |
-| Winter wheat → lentils | Use the repeating wheat–lentil sequence as a Hangman Creek example. Document the wheat and pulse treatments separately. |
+| Winter wheat → lentils | Use the repeating wheat–lentil sequence as a Hangman Creek example. Use the proposed two-year crop calendar for the paired N comparison. [Dates and field trials](../adrs/ADR-0162-palouse-wheat-lentil-calendar.md) |
 | Winter wheat → spring cereal → spring pulse | Include regional barley or spring wheat sequences with field pea, lentil, or chickpea where the source supports the label. Winter wheat → barley → pea also has a published WEPP benchmark. |
 | Winter wheat → summer fallow | Cover the drier part of the region. Identify how fallow is managed, including tillage and residue retention, in each offered variant. |
 

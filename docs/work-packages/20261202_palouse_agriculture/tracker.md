@@ -27,3 +27,5 @@ Contract checkpoint `6bd1c2620` received two independent reviews. The exact cata
 The broad worktree run stopped at the existing PRISM historic dewpoint regression after 341 passes and 27 skips. The same test failed during the preceding soil package. The worktree receipt is `.wctl-test-runs/e10ac0d4aca54a9f9a54855bc8f7de6e/receipt.json`. No Palouse launch or native chemistry acceptance is claimed.
 
 The six-year physical trial isolated the Hangman day-288 planting/harvest collision and verified the corrected winter crop across three cycles. The candidate uses a regional harvest-date proxy. Its fertilizer treatment and mixed-watershed acceptance remain open. [Native diagnosis and candidate](artifacts/20261202_wheat_lentil.md)
+
+The proposed regional calendar retains both Hangman drilling dates and sets lentil and wheat harvests to August 25 and August 15 respectively. The six-year physical trial reproduced the intended crop order in each cycle. [Calendar proposal](../../adrs/ADR-0162-palouse-wheat-lentil-calendar.md)
