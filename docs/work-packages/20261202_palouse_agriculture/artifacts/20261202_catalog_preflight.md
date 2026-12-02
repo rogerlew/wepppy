@@ -24,3 +24,17 @@ The interface owner selects the class-82 default. The two-year evidence supports
 The SWAT project's ArcSWAT database distribution contains `QSWATRef2012.mdb`. The downloaded archive SHA-256 is `8efbbb7edd02b354d143c536e031682fa809c4d6e0ada55bf448ff0d4a8a8170`. Exporting its `crop` table with `mdb-export` gives ICNUM 28 for winter wheat, 31 for spring barley, 60 for lentils and 62 for field peas. Select the reference for each emitted WEPP plant name and record the proxy where the physical source reuses another crop. Verify the selection with the native reader. [Official database distribution](https://swat.tamu.edu/software/swat/arcswat/) · [SWAT2012 file definitions](https://swat.tamu.edu/docs/)
 
 In the `fert` table, IFNUM 4 (urea) and IFNUM 5 (46-00-00) both have FMINN near 0.46. Their FNH3N values are 1 and 0 respectively. IFNUM 6 (33-00-00) has FMINN near 0.33 and FNH3N 0. A grade alone cannot identify the modeled nitrogen form in the Pullman ammonium nitrate trial. The initial soil pools, atmospheric deposition and placement fraction are separate inputs.
+
+## Approved rotation over two cycles
+
+Repeated the Hangman p962 test with six climate years, the single-OFE beta 2 hillslope executable and yield output enabled. All three managements produced the following harvests on model day 227. Yields are kg/m². The second wheat harvest exercises the autumn seeding at the end of the preceding fallow year.
+
+| Tillage | First wheat | First barley | Second wheat | Second barley |
+| --- | ---: | ---: | ---: | ---: |
+| Conventional | 0.729 | 0.612 | 0.501 | 0.474 |
+| Mulch | 0.729 | 0.616 | 0.656 | 0.499 |
+| No-till | 0.729 | 0.716 | 0.706 | 0.588 |
+
+The native yield file reports wheat as `Whe_2706` and barley as `Bar_9949`. The physical management spells the wheat name `Whe_27068`. Verify the eight-character name against the chemistry lookup when mapping to SWAT IDs 28 and 31.
+
+For region-specific N programs, Oregon State FG 82 covers wheat after fallow at 12–18 inches of precipitation and calculates fertilizer N from yield goal and soil-test N. Idaho CIS 920 table 1 estimates total feed-barley N demand at 0.040 times expected grain mass (both lb/ac) for 21 inches or less, then credits available N. Both require assumptions about field conditions to derive a fixed scenario dose. [Winter wheat after fallow](https://extension.oregonstate.edu/catalog/fg-82-fertilizer-guide-winter-wheat-summer-fallow-systems) · [Spring barley](https://www.uidaho.edu/extension/publications/cis-0920)

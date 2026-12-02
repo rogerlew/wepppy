@@ -938,7 +938,7 @@ When resuming Kubernetes work:
 
 ### Palouse Agriculture Internal Beta
 
-Implementation is in progress. The reviewed contract, exact catalog resolver and landcover provenance are in place. Class-82 selection and a verified crop calendar are pending. [Work package](docs/work-packages/20261202_palouse_agriculture/package.md) · [ExecPlan](docs/work-packages/20261202_palouse_agriculture/prompts/active/implementation.md)
+Implementation is in progress. The reviewed contract, exact catalog resolver and landcover provenance are in place. Winter wheat–spring barley–summer fallow is the approved class-82 rotation. The fertilizer program and native chemistry checks are pending. [Work package](docs/work-packages/20261202_palouse_agriculture/package.md) · [ExecPlan](docs/work-packages/20261202_palouse_agriculture/prompts/active/implementation.md)
 
 ### Pure CSS landing migration
 

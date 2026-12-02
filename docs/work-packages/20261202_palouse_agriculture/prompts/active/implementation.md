@@ -8,7 +8,8 @@ Starting at `add6ddd54`, deliver a developer-role Internal Beta for comparing ro
 
 - [x] 2026-12-02 22:00 UTC — Locate existing boundary, management sources, beta 2 pair and canonical soil behavior. Register implementation package.
 - [x] Commit the reviewed interface contract at `6bd1c2620`.
-- [ ] Resolve the launch catalog and the winter wheat calendar.
+- [x] Record the approved class-82 wheat–barley–fallow rotation.
+- [ ] Resolve the launch treatment and the separate Hangman wheat–lentil calendar.
 - [ ] Wire and validate the preset, entitlement, boundary and exact map.
 - [ ] Persist landcover provenance and verify both landuse edit paths.
 - [ ] Prepare and execute a mixed parent with management-owned WEPP-WQ.
@@ -18,7 +19,7 @@ Starting at `add6ddd54`, deliver a developer-role Internal Beta for comparing ro
 
 ### 1. Settle the catalog and contracts
 
-Inventory the checked-in Palouse rotations and Dobre/Brooks’s crop lookup, field histories and management files from `mdobre-undimmed-cellulite/ag_fields/` on wepp1. Use the retained run as a read-only source. Compare actual operation sequences, identify shared parameterizations, and record the agronomic source and rainfall setting for each supported choice. Choose the class-82 default with the interface owner. Start the dose comparison with winter wheat–lentil at 45 and 90 lb N/ac on wheat and zero on lentil. Record the product, placement and receiving crop so an autumn wheat application after lentil harvest is attributed correctly. A publishable entry must have a complete rotation and a dated program.
+Inventory the checked-in Palouse rotations and Dobre/Brooks’s crop lookup, field histories and management files from `mdobre-undimmed-cellulite/ag_fields/` on wepp1. Use the retained run as a read-only source. Compare actual operation sequences, identify shared parameterizations, and record the agronomic source and rainfall setting for each supported choice. Use the owner-approved winter wheat → spring barley → summer fallow rotation for class 82. Start the dose comparison with winter wheat–lentil at 45 and 90 lb N/ac on wheat and zero on lentil. Record the product, placement and receiving crop so an autumn wheat application after lentil harvest is attributed correctly. A publishable entry must have a complete rotation and a dated program.
 
 Before runtime edits, checkpoint the scope against the landuse edit, upload, WEPP-WQ and Omni contracts. Write the compatibility plan for older Landuse records, manual WQ projects and invalidated source rasters. Record approval, obtain two independent read-only contract reviews and commit the amended canonical contracts and dispositions as an ancestor of implementation. Record the commit in the tracker. [Contract-first standard](../../../../standards/contract-first-change-standard.md) · [Parameterization standard](../../../../standards/parameterization-adr-standard.md)
 
@@ -56,8 +57,10 @@ The legacy map assigns corn/soybean to class 82. The existing map also tags past
 
 ## Decision Log
 
+2026-12-02 — The owner approved winter wheat → spring barley → summer fallow for class 82 after reviewing the native harvests. [ADR-0161](../../../../adrs/ADR-0161-palouse-class-82-rotation.md)
+
 2026-12-02 — The existing tools assign a complete treatment key. Source class controls scenario membership, current management controls chemistry, and the project soil setting controls the generated soil header. This allows an individual edit or a corrected raster without duplicating shared soils.
 
 ## Outcomes & Retrospective
 
-The contract and independent implementation slices are recorded in the tracker. Source inventory and native crop-calendar trials are complete. The class-82 selection, runtime wiring, generated inputs, native comparisons and independent release reviews remain open.
+The contract and independent implementation slices are recorded in the tracker. Source inventory and native crop-calendar trials are complete. The class-82 tillage and fertilizer treatment, runtime wiring, generated inputs, native comparisons and independent release reviews remain open.
