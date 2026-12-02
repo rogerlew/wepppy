@@ -253,7 +253,7 @@ class Soils(NoDbBase):
             self._chns_summary = None
             
             self._initial_sat = 0.75
-            self._ksflag = self.config_get_bool('soils', 'ksflag')
+            self._ksflag = self.config_get_bool('soils', 'ksflag', 'disturbed' not in (self.mods or ()))
             self._clip_soils = self.config_get_bool('soils', 'clip_soils', False)
             self._clip_soils_depth = self.config_get_float('soils', 'clip_soils_depth', 1000)
             self._clip_soils_minimum = self.config_get_bool('soils', 'clip_soils_minimum', False)
@@ -1657,7 +1657,7 @@ class Soils(NoDbBase):
     def _build_single(
         self, 
         initial_sat: Optional[float] = None, 
-        ksflag: bool = True
+        ksflag: Optional[bool] = None
     ) -> None:
         func_name = inspect.currentframe().f_code.co_name
         self.logger.info(f'{self.class_name}.{func_name}()')
@@ -1669,7 +1669,7 @@ class Soils(NoDbBase):
             if initial_sat is not None:
                 self._initial_sat = initial_sat
             if ksflag is not None:
-                self._ksflag = None
+                self._ksflag = bool(ksflag)
 
             watershed = self.watershed_instance
             mukey = self.single_selection

@@ -1,6 +1,6 @@
 # ADR-0160: Default generated soils to ksflag 1 in projects without Disturbed
 
-Status: Accepted. General runtime integration pending.
+Status: Accepted and implemented.
 Date: 2026-12-02
 
 ## Decision and rationale
@@ -31,4 +31,4 @@ The new default also enables internal conductivity adjustments and frost calcula
 
 ## Acceptance and rollback
 
-Read the built and prepared soil headers for gridded and single-map-unit SSURGO. Cover the fresh project defaults, explicit values and a saved zero on rebuild. For single-OFE Disturbed builds, use crop and forest on one source map unit and verify the published 7778 and 9002 headers against their respective rules, then verify the prepared run inputs. A Disturbed multi-OFE file has one combined header, with its existing default of 0. On a non-Disturbed project, an operator can restore previous generated-soil behavior by clearing **Enable ksflag**, rebuilding soils and rerunning WEPP. Retain the effective soil header, management, climate and executable for scientific comparisons.
+Read the built and prepared soil headers for gridded and single-map-unit SSURGO. Cover the fresh project defaults, explicit values and a saved zero on rebuild. For single-OFE Disturbed builds, use crop and forest on one source map unit and verify the published 7778 and 9002 headers against their respective rules, then verify the prepared run inputs. A Disturbed multi-OFE file has one combined header, with its existing default of 0. On a non-Disturbed project, an operator can restore previous generated-soil behavior by clearing **Enable ksflag**, rebuilding soils and rerunning WEPP. Retain the effective soil header, management, climate and executable for scientific comparisons. [SSURGO build regression tests](../../tests/soils/test_ssurgo_reclaimed_fairpoint.py) · [Disturbed artifact regression tests](../../tests/nodb/mods/disturbed/test_treatment_soil_artifacts.py)

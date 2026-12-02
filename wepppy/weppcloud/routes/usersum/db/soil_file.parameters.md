@@ -17,6 +17,7 @@ Derived from `soil-file.spec.md` and `wepppy/wepp/soils/utils/wepp_soil_util.py`
 #### `ksflag` — Internal hydraulic conductivity adjustment flag (integer)
 - **Context**: header
 - **Extended**:
+  - New WEPPcloud projects generate SSURGO soils with `1` by default. Projects using Disturbed start with `0` and can apply a class-specific value during conversion. The **Enable ksflag** control in Soils applies when you rebuild.
   - `0` keeps conductivity fixed.
   - `1` allows WEPP to apply internal conductivity adjustments during simulation.
   - In current WEPP-Forest builds used by WEPPcloud, this flag also gates frost/freeze-thaw routine execution (`0` suppresses frost routines, `1` allows them).

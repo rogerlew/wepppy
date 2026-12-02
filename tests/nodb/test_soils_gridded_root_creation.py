@@ -1012,6 +1012,7 @@ def test_init_reads_depth_config_keys_with_expected_names(
         group_name: str | None = None,
     ) -> None:
         self.wd = wd_arg
+        self._mods = []
         self.logger = logging.getLogger("tests.nodb.soils_config")
         self._logger = self.logger
 

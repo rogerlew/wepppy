@@ -89,6 +89,48 @@ def _generate(soil_case, monkeypatch, treatment, version, mofe):
     return intermediate, prepared
 
 
+@pytest.mark.parametrize("version", [7778, 9002, 9005])
+@pytest.mark.parametrize("source_flag", [0, 1])
+def test_disturbed_shared_map_unit_ksflag(soil_case, monkeypatch, version, source_flag):
+    disturbed, root, soils, _ = soil_case
+    disturbed._sol_ver = version
+    source = root / "soils/base.sol"
+    original = SOURCE.replace("1 0\n", f"1 {source_flag}\n", 1)
+    source.write_text(original)
+    soils.domsoil_d["102"] = soils.ssurgo_domsoil_d["102"] = "base"
+    classes = {"101": "agriculture crops", "102": "forest"}
+    landuse = SimpleNamespace(
+        domlc_d=classes,
+        managements={name: SimpleNamespace(disturbed_class=name, sol_path=None)
+                     for name in classes.values()},
+    )
+    monkeypatch.setattr(Disturbed, "landuse_instance", property(lambda self: landuse))
+
+    disturbed.modify_soils()
+
+    expected = {"101": source_flag, "102": source_flag} if version == 7778 else {"101": 1, "102": 0}
+    assert soils.ssurgo_domsoil_d == {"101": "base", "102": "base"}
+    assert source.read_text() == original
+    for topaz_id, flag in expected.items():
+        soil = soils.soils[soils.domsoil_d[topaz_id]]
+        built = root / "soils" / soil.fname
+        prepared = root / "wepp/runs" / f"p{topaz_id}.sol"
+        prep_soil((topaz_id, str(built), str(prepared), None, None, 0.75, False, None, False, None))
+        for path in (built, prepared):
+            header = WeppSoilUtil(str(path)).obj
+            assert header["datver"] == version
+            assert header["ksflag"] == flag
+
+
+def test_disturbed_crop_mofe_ksflag(soil_case, monkeypatch):
+    built, prepared = _generate(soil_case, monkeypatch, "agriculture crops", 9002, mofe=True)
+    component = built.parent / "base-loam-agriculture crops.sol"
+    assert WeppSoilUtil(str(component)).obj["ksflag"] == 1
+    for path in (built, prepared):
+        header = WeppSoilUtil(str(path)).obj
+        assert (header["ntemp"], header["ksflag"]) == (5, 0)
+
+
 @pytest.mark.parametrize("mofe", [False, True], ids=["single", "mofe"])
 @pytest.mark.parametrize("version", [9002, 9005])
 @pytest.mark.parametrize("treatment,base_class", CASES)

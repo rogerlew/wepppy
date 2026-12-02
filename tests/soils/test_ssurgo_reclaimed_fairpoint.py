@@ -1,11 +1,15 @@
 from __future__ import annotations
 
+from contextlib import nullcontext
 from pathlib import Path
+from types import SimpleNamespace
 
+import jsonpickle
 import pytest
 
 import wepppy.soils.ssurgo.ssurgo as ssurgo_module
 from wepppy.soils.ssurgo import SurgoSoilCollection
+from wepppy.wepp.soils.utils import WeppSoilUtil
 
 pytestmark = pytest.mark.unit
 
@@ -237,8 +241,69 @@ def test_reclaimed_fairpoint_mukeys_build_valid_wepp_soils(
     assert set(collection.getValidWeppSoils()) == FAIRPOINT_MUKEYS
     assert set(summaries) == FAIRPOINT_MUKEYS
     for mukey in FAIRPOINT_MUKEYS:
-        assert (soils_dir / f"{mukey}.sol").is_file()
+        assert WeppSoilUtil(str(soils_dir / f"{mukey}.sol")).obj["ksflag"] == 1
         assert "Fairpoint reclaimed mine land" in summaries[mukey].desc
+
+
+@pytest.mark.parametrize("mode_name", ["Gridded", "Single"])
+@pytest.mark.parametrize(("preset", "build_flag", "expected"), [
+    ("palouse.cfg", None, 1),
+    ("palouse.cfg", False, 0),
+    ("palouse.cfg?soils:ksflag=false", None, 0),
+    ("palouse9002.cfg", None, 0),
+    ("palouse9002.cfg?soils:ksflag=true", None, 1),
+    ("palouse9002.cfg", True, 1),
+])
+def test_project_ssurgo_ksflag(tmp_path, monkeypatch, mode_name, preset, build_flag, expected):
+    from wepppy.nodb.core import soils as soils_module
+    from wepppy.nodb.core.soils import Soils, SoilsMode
+    from wepppy.nodb.core.wepp import prep_soil
+    from wepppy.soils.ssurgo.source import SoilDataSource
+
+    _install_reclaimed_fairpoint_fixture(monkeypatch)
+    monkeypatch.setattr(ssurgo_module.os, "cpu_count", lambda: 1)
+    mukey = min(FAIRPOINT_MUKEYS)
+    assignments = {"101": str(mukey), "102": str(mukey)}
+    grid = SimpleNamespace(mukeys=[mukey], build_soilgrid=lambda path: dict(assignments))
+    watershed = SimpleNamespace(is_abstracted=True, subwta="unused", sub_area=2.0,
+                                _subs_summary=assignments, hillslope_area=lambda topaz_id: 1.0)
+    monkeypatch.setattr(soils_module, "SurgoMap", lambda path: grid)
+    monkeypatch.setattr(soils_module, "wepppyo3", None)
+    monkeypatch.setattr(soils_module, "deployment_default", lambda: (SoilDataSource().identity(), "explicit"))
+    monkeypatch.setattr(Soils, "watershed_instance", property(lambda self: watershed))
+    monkeypatch.setattr(Soils, "ron_instance", property(lambda self: SimpleNamespace(map=None)))
+    monkeypatch.setattr(Soils, "soil_input_capacity", property(lambda self: 10))
+    monkeypatch.setattr(Soils, "locked", lambda self: nullcontext())
+    monkeypatch.setattr(Soils, "trigger", lambda self, event: None)  # Exercise the base SSURGO build.
+    monkeypatch.setattr("wepppy.nodb.base.redis_nodb_cache_client", None)
+
+    soils = Soils(str(tmp_path), preset)
+    soils._mode = SoilsMode[mode_name]
+    soils._single_selection = mukey
+    Path(soils.soils_dir).mkdir(exist_ok=True)
+    Path(soils.ssurgo_fn).touch()
+    reload_soils = Soils.getInstance
+    monkeypatch.setattr(Soils, "getInstance", classmethod(lambda cls, wd: soils))
+    soils.build(ksflag=build_flag, retrieve_gridded_ssurgo=False, max_workers=1)
+
+    def check_artifacts(controller):
+        assert controller.ksflag is bool(expected)
+        assert controller.domsoil_d == assignments
+        for topaz_id, key in assignments.items():
+            built = Path(controller.soils_dir) / controller.soils[key].fname
+            prepared = tmp_path / f"p{topaz_id}.sol"
+            prep_soil((topaz_id, str(built), str(prepared), None, None, 0.75, False, None, False, None))
+            for path in (built, prepared):
+                header = WeppSoilUtil(str(path)).obj
+                assert header["datver"] == 7778
+                assert header["ksflag"] == expected
+
+    check_artifacts(soils)
+    if build_flag is not None:
+        (tmp_path / Soils.filename).write_text(jsonpickle.encode(soils))
+        soils = reload_soils(str(tmp_path), ignore_lock=True)
+        soils.build(retrieve_gridded_ssurgo=False, max_workers=1)
+        check_artifacts(soils)
 
 
 def test_first_restrictive_fairpoint_horizon_is_retained_as_wepp_layer(
