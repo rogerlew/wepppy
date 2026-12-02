@@ -10,6 +10,8 @@ Developers with internal-beta access can prepare water-quality inputs for contin
 
 The worker writes the saved input as `p<ID>.wq` in the scenario's runs directory. Hillslopes without entries run normally. Disabling WEPP-WQ preserves saved settings and turns off manifest selection. A contrast replays the source hillslope passes. Channel water-quality routing and single-storm chemistry are outside this beta.
 
+[WEPP-WQ beta 2 release notes, revision 2.4 (PDF)](/weppcloud/static/reports/wepp/release-notes/wepp_261201_wqbeta2/wepp_261201_wqbeta2_release-notes-r2.4.pdf) describes the coupling, validation evidence and limits for interpreting a hillslope load. [Publication manifest](/weppcloud/static/reports/wepp/release-notes/wepp_261201_wqbeta2/publication-manifest-r2.4.json).
+
 ## Results and supported inputs
 
 The beta2 release prints large sediment yields and supports constant, interpolated, and explicitly listed annual wet deposition. Its uncalibrated plot reconstructions overpredicted several nutrient losses. Treat beta results as experimental.
