@@ -1325,3 +1325,12 @@ def test_i_crews_create_rejects_unowned_inputs_before_allocation(
     assert response.status_code == 400
     assert response.json()["error"]["code"] == "project_config_validation_failed"
     assert captured == {}
+
+
+def test_palouse_captcha_cannot_create_project(create_client, monkeypatch):
+    client, captured = create_client
+    monkeypatch.setattr(project_routes, "_verify_cap_token", lambda request, token: {"success": True})
+    response = client.post("/create/", data={"config": "palouse-agriculture", "cap_token": "good-token"})
+    assert response.status_code == 403
+    assert response.json()["error"]["code"] == "forbidden"
+    assert "cfg" not in captured

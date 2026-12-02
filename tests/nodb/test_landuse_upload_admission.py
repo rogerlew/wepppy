@@ -197,3 +197,15 @@ def test_palouse_source_footprint_survives_edits_and_rejects_stale_grid(tmp_path
     grid.unlink()
     with pytest.raises(ValueError, match="Build Landuse"):
         landuse.agriculture_source_hillslopes()
+
+
+def test_palouse_rejects_unmapped_minority_pixel(landuse_with_geometry, tmp_path, monkeypatch):
+    from wepppy.wepp.management import load_map
+
+    monkeypatch.setattr(Landuse, "mods", property(lambda self: ()))
+    raster = _raster(tmp_path / "cover.tif", [[82, 82, 999], [81, 81, 81]], -1)
+    monkeypatch.setattr(landuse_with_geometry, "get_mapping_dict", lambda **kwargs: load_map("palouse-agriculture"))
+    with pytest.raises(UserDefinedLanduseIncompatible, match="999"):
+        landuse_with_geometry.inspect_user_defined_raster(
+            raster, mapping="palouse-agriculture", dataset=None, buffer_code=None
+        )

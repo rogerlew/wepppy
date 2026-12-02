@@ -337,7 +337,7 @@ def _extract_scopes(claims: Mapping[str, Any]) -> set[str]:
     return _normalize_scopes(claims.get("scope"), get_jwt_config().scope_separator)
 
 
-def _normalize_landuse_mapping_selection(value: Any) -> str | None:
+def _normalize_landuse_mapping_selection(value: Any, *, palouse_ag: bool = False) -> str | None:
     if value is None:
         return None
     token = str(value).strip()
@@ -345,6 +345,10 @@ def _normalize_landuse_mapping_selection(value: Any) -> str | None:
         return None
     if token.lower().endswith(".json") or "/" in token or "\\" in token:
         raise ValueError("landuse_management_mapping_selection must be one of the supported mapping keys")
+    if palouse_ag:
+        if token != "palouse-agriculture":
+            raise ValueError("Palouse Agriculture requires its project mapping.")
+        return token
     if token not in LANDUSE_ALLOWED_MAPPING_SELECTIONS:
         raise ValueError(f"Unknown landuse_management_mapping_selection '{token}'")
     return token
@@ -670,7 +674,8 @@ async def build_landuse(runid: str, config: str, request: Request) -> JSONRespon
 
             try:
                 mapping = _normalize_landuse_mapping_selection(
-                    _first(payload.get("landuse_management_mapping_selection"))
+                    _first(payload.get("landuse_management_mapping_selection")),
+                    palouse_ag=getattr(landuse, "source_mapping", None) == "palouse-agriculture",
                 )
             except ValueError as exc:
                 return error_response(

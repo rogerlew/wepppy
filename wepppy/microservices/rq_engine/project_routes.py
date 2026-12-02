@@ -47,7 +47,7 @@ from wepppy.weppcloud.user_preferences import (
     validate_creation_values,
 )
 
-from .auth import AuthError, _check_revocation, _check_session_revocation, require_jwt
+from .auth import AuthError, _normalize_roles, _check_revocation, _check_session_revocation, require_jwt
 from .creation_idempotency import (
     CreationIdempotencyError,
     CreationReservation,
@@ -531,6 +531,15 @@ async def _create(request: Request) -> Response:
             code="anonymous_creation_disabled",
         )
 
+    selected_preset = Path(config.partition("?")[0]).name.removesuffix(".cfg")
+    palouse_ag = selected_preset == "palouse-agriculture"
+    if palouse_ag:
+        if not claims or not _normalize_roles(claims.get("roles")).intersection({"dev", "admin", "root"}):
+            return error_response("Palouse Agriculture requires developer access.", status_code=403, code="forbidden")
+        if config != selected_preset:
+            return error_response("Use the canonical Palouse Agriculture preset name.",
+                                  status_code=400, code="project_config_validation_failed")
+
     merged_values = _merge_creation_values(payload, request.query_params)
     if any(
         str(key).strip().casefold() in {"general:locales", "general.locales"}
@@ -582,7 +591,6 @@ async def _create(request: Request) -> Response:
         idempotency_client = None
         reservation = None
         cfg = f"{config}.cfg"
-        selected_preset = Path(config.partition("?")[0]).name.removesuffix(".cfg")
         icrews_preset = selected_preset in _ICREWS_PRESETS
         if icrews_preset and config != selected_preset:
             return error_response(
@@ -591,7 +599,7 @@ async def _create(request: Request) -> Response:
                 code="project_config_validation_failed",
             )
         source_revision = str(os.getenv("RQ_ENGINE_DEPLOYMENT_REVISION") or "dev").strip() or "dev"
-        if writer_enabled or icrews_preset:
+        if writer_enabled or icrews_preset or palouse_ag:
             try:
                 candidate = resolve_preset_snapshot(
                     config,

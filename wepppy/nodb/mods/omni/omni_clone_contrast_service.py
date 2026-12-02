@@ -373,6 +373,11 @@ class OmniCloneContrastService:
 
         os.makedirs(new_wd)
 
+        if str(scenario_def.get("type")) in {"agriculture", "11"}:
+            # Child controllers read the parent's sealed run configuration locally.
+            for name in ("palouse-agriculture.cfg", "config-manifest.json"):
+                shutil.copyfile(_join(wd, name), _join(new_wd, name))
+
         for dirname in ("climate", "watershed"):
             src_dir = _join(wd, dirname)
             if not os.path.isdir(src_dir):

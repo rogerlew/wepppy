@@ -28,8 +28,14 @@ class WeppWq(NoDbBase):
         from wepppy.nodb.core import Ron
 
         ron = Ron.tryGetInstance(wd)
-        if ron is not None and "weppwq" in (ron.mods or ()):
-            return cls.getInstance(wd)
+        if ron is not None:
+            if "weppwq" in (ron.mods or ()):
+                controller = cls.tryGetInstance(wd)
+                if controller is None and management_owns_wq(ron):
+                    raise ValueError("Management-owned WEPP-WQ controller is missing.")
+                return controller if controller is not None else cls.getInstance(wd)
+            if management_owns_wq(ron):
+                raise ValueError("Management-owned inputs require the WEPP-WQ module.")
         return None
 
     @property

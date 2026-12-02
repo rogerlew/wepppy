@@ -1450,6 +1450,7 @@ def _build_runs0_context(runid, config, playwright_load_all, fork_root=None):
         rq_job_ids=rq_job_ids,
         climate_job_id=climate_job_id,
         climate_job_unavailable=climate_job_unavailable,
+        agriculture_treatments=landuse.agriculture_treatments() if management_wq else {},
         landuseoptions=landuseoptions,
         landcover_datasets=landcover_datasets,
         disabled_landcover_datasets=disabled_landcover_datasets,
@@ -1459,7 +1460,10 @@ def _build_runs0_context(runid, config, playwright_load_all, fork_root=None):
         landuse_method_modes=landuse_method_modes,
         disabled_wepp_bin_options=disabled_wepp_bin_options,
         landuse_coverage_percentages=landuse_report_context['coverage_percentages'],
-        landuse_management_mapping_options=landuse_management_mapping_options,
+        landuse_management_mapping_options=(
+            [{"Key": "palouse-agriculture", "Description": "Palouse Agriculture"}]
+            if management_wq else landuse_management_mapping_options
+        ),
         soildboptions=soildboptions,
         critical_shear_options=critical_shear_options,
         reveg_cover_transform_options=reveg_cover_transform_options,

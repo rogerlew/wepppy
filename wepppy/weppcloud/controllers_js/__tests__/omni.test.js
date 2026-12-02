@@ -269,6 +269,16 @@ describe("Omni controller", () => {
         expect(document.querySelector("#omni_form #status").textContent).toContain("Queue unavailable");
     });
 
+    test("Agriculture serializes the selected treatment key from the project catalog", () => {
+        const container = document.getElementById("scenario-container");
+        container.dataset.agricultureOptions = JSON.stringify({82: "Reference N", 212: "Reduced N"});
+        const item = addScenarioAndSelect("agriculture");
+        const field = item.querySelector("[data-omni-field='treatment_key']");
+        expect(Array.from(field.options, option => option.value)).toEqual(["82", "212"]);
+        field.value = "212";
+        expect(omni.serializeScenarios().scenarios).toEqual([{type: "agriculture", treatment_key: "212"}]);
+    });
+
     test("new thinning rows preserve defaults with expanded canopy choices", () => {
         const item = addScenarioAndSelect("thinning");
         const canopy = item.querySelector("[data-omni-field='canopy_cover']");

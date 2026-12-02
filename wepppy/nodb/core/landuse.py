@@ -1268,6 +1268,13 @@ class Landuse(NoDbBase):
             "catalog_sha256": hashlib.sha256(json.dumps(catalog, sort_keys=True).encode()).hexdigest(),
         }
 
+    def agriculture_treatments(self) -> dict[str, str]:
+        """Return the original catalog's selectable agriculture keys and descriptions."""
+        if self.config_get_str("landuse", "mapping") != "palouse-agriculture":
+            raise ValueError("Agriculture scenarios require the Palouse Agriculture preset.")
+        return {k: entry["Description"] for k, entry in self._palouse_catalog().items()
+                if entry.get("DisturbedClass") == "agriculture crops" and entry.get("FertilizerProgram")}
+
     def agriculture_source_hillslopes(self) -> set[str]:
         """Return the original crop footprint for Omni after verifying the source build."""
         catalog = self._palouse_catalog()
@@ -1360,6 +1367,8 @@ class Landuse(NoDbBase):
                 f"({len(hillslope_ids - classified_ids)} missing, {len(classified_ids - hillslope_ids)} extra)."
             )
         codes = {assignments[key] for key in hillslope_ids}
+        if mapping == "palouse-agriculture":
+            codes.update(str(code) for hill in hillslope_ids for code in coverage[hill])
 
         if self.multi_ofe:
             model_segments = watershed.mofe_nsegments or {}

@@ -4,15 +4,15 @@
 
 | Milestone | State | Evidence to retain |
 | --- | --- | --- |
-| 1. Catalog decisions and contract checkpoint | Checkpoint approved; catalog pending | Approved class-82 key, publishable treatment list, source and proxy record, migration plan and reviewed contract commit |
-| 2. Preset, access and catalog loading | Exact resolver implemented; launch pending | Authorized launch, refused direct creation, WBT extent checks, exact map resolution and complete treatment entries |
+| 1. Catalog decisions and contract checkpoint | Checkpoint approved; eight treatments implemented | Approved class-82 key, publishable treatment list, source and proxy record, migration plan and reviewed contract commit |
+| 2. Preset, access and catalog loading | Preset and entitlement implemented; live launch pending | Authorized launch, refused direct creation, WBT extent checks, exact map resolution and complete treatment entries |
 | 3. Landuse builds and edits | Source footprint implemented; full workflow pending | NLCD and corrected-upload classes before edits, current keys after edits and reload, source identity after rebuild |
-| 4. Management-owned WQ and shared soils | Manual edit and toggle guards implemented; generation pending | Mixed parent run, dated N schedules, shared-map-unit soil headers, native outputs and manual-beta regression |
-| 5. Omni Agriculture and beta acceptance | Queued after 4 | Parent and two child comparisons, direct and queued reruns, independent review dispositions and tester instructions |
+| 4. Management-owned WQ and shared soils | Dated inputs and native ledgers verified; beta 2 harvest export failed | Mixed parent run, dated N schedules, shared-map-unit soil headers, native outputs and manual-beta regression |
+| 5. Omni Agriculture and beta acceptance | Agriculture dispatch implemented; mixed-workflow validation pending | Parent and two child comparisons, direct and queued reruns, independent review dispositions and tester instructions |
 
 ## Decisions still needed
 
-- The owner approved winter wheat → spring barley → summer fallow for class 82. Settle its tillage and fertilizer level. Identify the supporting management file and receiving crop for each application.
+- The owner approved winter wheat → spring barley → summer fallow for class 82. The implementation uses mulch till and Reference N as working defaults.
 - For each proposed release option, resolve product analysis, placement, initial conditions, crop reference names and shared crop proxies. Resolve barley and fallow rates for their rainfall zones before publishing those choices. The wheat–lentil pair is the first comparison case.
 - Record the evidence for adopted parameterizations under the repository ADR standard. Record deferred catalog entries and the missing source for each. [Catalog and class-82 rotation](../../schemas/palouse-agriculture-mvp.md#management-catalog) · [Fertilizer programs](../../schemas/palouse-agriculture-mvp.md#fertilizer-programs)
 
@@ -22,7 +22,7 @@ Attach the reviewed contract revision, changed paths, test commands and receipts
 
 ## Implementation checkpoint
 
-Contract checkpoint `6bd1c2620` received two independent reviews. The exact catalog resolver, original landcover footprint and management-mode editor/disable guards are implemented. Focused runs passed 10 management-map tests, 9 landcover-upload tests and 3 selected WQ tests. The actual launch catalog, preset, native chemistry generation, Omni execution and beta acceptance remain outstanding. See the [catalog preflight](artifacts/20261202_catalog_preflight.md) for the zero-yield winter wheat and the successful regional physical rotation checks. The owner approved the three-year rotation after reviewing these trials.
+Contract checkpoint `6bd1c2620` received two independent reviews. The exact catalog resolver, original landcover footprint and management-mode editor/disable guards are implemented. Focused runs passed 10 management-map tests, 9 landcover-upload tests and 3 selected WQ tests. At this checkpoint the launch catalog, preset and chemistry generation were still pending. Subsequent work is recorded below. See the [catalog preflight](artifacts/20261202_catalog_preflight.md) for the zero-yield winter wheat and the successful regional physical rotation checks. The owner approved the three-year rotation after reviewing these trials.
 
 The broad worktree run stopped at the existing PRISM historic dewpoint regression after 341 passes and 27 skips. The same test failed during the preceding soil package. The worktree receipt is `.wctl-test-runs/e10ac0d4aca54a9f9a54855bc8f7de6e/receipt.json`. No Palouse launch or native chemistry acceptance is claimed.
 

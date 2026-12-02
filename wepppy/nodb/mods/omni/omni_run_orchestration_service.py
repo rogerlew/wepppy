@@ -252,6 +252,16 @@ class OmniRunOrchestrationService:
                 omni_base_scenario_name = "undisturbed"
                 omni.logger.info(f"  {scenario_name}: omni_base_scenario_name:{omni_base_scenario_name}")
 
+        crop_targets = None
+        if str(scenario) == "agriculture":
+            parent = Landuse.getInstance(wd)
+            key = str(scenario_def.get("treatment_key", ""))
+            if key not in parent.agriculture_treatments() or omni_base_scenario_name is not None:
+                raise ValueError(f"Invalid baseline or Agriculture treatment {key!r}.")
+            crop_targets = parent.agriculture_source_hillslopes()
+            if not crop_targets:
+                raise ValueError("The source landcover has no agricultural hillslopes.")
+
         os.chdir(wd)
 
         if not isinstance(scenario, OmniScenario):
@@ -275,22 +285,31 @@ class OmniRunOrchestrationService:
                 ):
                     _omni_clone_sibling(new_wd, omni_base_scenario_name, omni.runid, omni.wd)
 
-        disturbed = Disturbed.getInstance(new_wd)
         landuse = Landuse.getInstance(new_wd)
         soils = Soils.getInstance(new_wd)
 
-        _OMNI_MODE_BUILD_SERVICES.apply_scenario_mode(
-            omni,
-            scenario_name=scenario_name,
-            scenario=scenario,
-            scenario_def=scenario_def,
-            new_wd=new_wd,
-            disturbed=disturbed,
-            landuse=landuse,
-            soils=soils,
-            omni_base_scenario_name=omni_base_scenario_name,
-            **({'_sbs_execution': _sbs_execution} if _sbs_execution is not None else {}),
-        )
+        if crop_targets is not None:
+            from .omni_mode_build_services import _run_with_directory_roots_lock
+
+            def apply_crop_treatment():
+                landuse.modify(sorted(crop_targets), key)
+                soils.build(max_workers=omni.rq_job_pool_max_worker_per_scenario_task)
+
+            _run_with_directory_roots_lock(new_wd, ("landuse", "soils"), apply_crop_treatment,
+                                           purpose="omni-agriculture-landuse-soils")
+        else:
+            _OMNI_MODE_BUILD_SERVICES.apply_scenario_mode(
+                omni,
+                scenario_name=scenario_name,
+                scenario=scenario,
+                scenario_def=scenario_def,
+                new_wd=new_wd,
+                disturbed=Disturbed.getInstance(new_wd),
+                landuse=landuse,
+                soils=soils,
+                omni_base_scenario_name=omni_base_scenario_name,
+                **({'_sbs_execution': _sbs_execution} if _sbs_execution is not None else {}),
+            )
 
         landuse.build_managements()
         wepp = Wepp.getInstance(new_wd)
@@ -396,6 +415,7 @@ class OmniRunOrchestrationService:
             )
             prev_entry = dependency_tree.get(scenario_name)
             up_to_date = (
+                str(scenario_enum) != "agriculture" and
                 prev_entry is not None and
                 prev_entry.get("dependency_sha1") == dependency_hash and
                 prev_entry.get("signature") == signature

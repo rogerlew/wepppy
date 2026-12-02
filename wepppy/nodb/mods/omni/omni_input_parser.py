@@ -29,7 +29,12 @@ class OmniInputParsingService:
                 scenario_type = params.get("type")
                 scenario_key = str(scenario_enum)
 
-                if scenario_key == "thinning":
+                if scenario_key == "agriculture":
+                    key = str(params.get("treatment_key", ""))
+                    if key not in omni.landuse_instance.agriculture_treatments():
+                        raise ValueError(f"Unknown Palouse Agriculture treatment {key!r}.")
+                    omni._scenarios.append({"type": scenario_type, "treatment_key": key})
+                elif scenario_key == "thinning":
                     canopy_cover = params.get("canopy_cover")
                     ground_cover = params.get("ground_cover")
                     if not canopy_cover or not ground_cover:
