@@ -45,8 +45,8 @@ from wepppy.nodb.core.climate import ClimateStationMode
 from wepppy.nodb.mods.openet.openet_ts import OpenET_TS
 from wepppy.nodb.mods.rap.rap_ts import RAP_TS
 from wepppy.nodb.mods.ash_transport import Ash
+from wepppy.query_engine import request_catalog_refresh
 from wepppy.nodb.wepp_nodb_post_utils import (
-    activate_query_engine_for_run,
     ensure_hillslope_interchange,
     ensure_totalwatsed3,
     ensure_watershed_interchange,
@@ -826,7 +826,7 @@ class BatchRunner(NoDbBase):
                 logger,
                 cleanup_deferred_hillslope_sources=True,
             )
-            activate_query_engine_for_run(wepp, logger)
+            request_catalog_refresh(runid_wd)
 
         clear_nodb_file_cache(runid, pup_relpath="ash.nodb")
         ash = Ash.tryGetInstance(runid_wd)

@@ -18,6 +18,14 @@ This creates a recurring tension:
 
 This policy defines simple governance rules for feature maturity, release state, publication priority, and documentation. The goal is not to slow development. The goal is to make release decisions explicit, auditable, and fair.
 
+## Open source and public access
+
+**Open-source software** has source code that anyone can obtain under a license that permits use, modification, and redistribution, including redistribution of modified versions.
+
+**Public access** describes what members of the public can obtain or do. Name the resource and the action when describing access. For example, anyone can view the Utility Watersheds scenario comparisons and watershed simulation outputs. Running new simulations through the hosted Batch Runner requires authorization because compute capacity is limited. Each research product has its own terms for reuse.
+
+**Feature maturity** describes how much confidence users can place in a workflow and its results. An Experimental feature can be publicly accessible. Its maturity designation and documented limitations govern how its results should be used.
+
 ## Scope
 
 This policy applies to:
@@ -57,6 +65,58 @@ For federally funded work, this policy's governance evidence should be sufficien
 - `2 CFR 200.303` internal-controls expectations for documented controls, compliance monitoring, and corrective action in release/access governance paths;
 - `2 CFR 200.334` record-retention expectations for award-relevant governance records;
 - `2 CFR 200.337` oversight-access expectations for award-relevant governance records.
+
+### USDA-supported research
+
+For a release or embargo decision, identify the USDA agency, award or subaward, instrument, applicable terms and statement of work. Check which deliverables the team promised, who must receive them, and when. Forest Service agreements serve different purposes. A Forest Service user operating WEPPcloud does not by itself establish USDA funding or deployment into a USDA information system. [Forest Service agreement instruments](https://www.fs.usda.gov/sites/default/files/prc-agreement-instruments_0.pdf)
+
+For covered financial assistance, USDA adopts 2 CFR Part 200 through § 400.1. Under § 200.315(b) and (d), the government retains rights to use and authorize use of covered works and data for federal purposes. The agency can require deposit of covered works in a designated public repository. Honor those rights and any award-specific license, delivery or hosting commitments when restricting feature operation. [2 CFR § 400.1](https://www.ecfr.gov/current/title-2/subtitle-B/chapter-IV/part-400#400.1) and [2 CFR § 200.315](https://www.ecfr.gov/current/title-2/subtitle-A/chapter-II/part-200/subpart-D/subject-group-ECFR8feb98c2e3e5ad2/section-200.315)
+
+USDA revised DR 1020-006 on April 7, 2026. Section 2 covers unclassified research supported wholly or partly by USDA, including direct grants and cooperative agreements active in FY 2023 or later, contracts signed from October 1, 2022, and qualifying intramural arrangements, including in-kind support, from that date. Apply the timing rules for the relevant product and event. [USDA DR 1020-006, §§ 2–3](https://www.usda.gov/sites/default/files/documents/dr-1020-006.pdf#page=2)
+
+| Product | Release obligation under the April 7, 2026 revision |
+| --- | --- |
+| Peer-reviewed article or book chapter | Submit the accepted manuscript to PubAg promptly after acceptance, by online article publication or publication of the chapter. Include funding acknowledgments and applicable persistent identifiers. |
+| Digital scientific research data | Follow the approved data management and sharing plan. Release covered machine-readable data in a qualifying repository as soon as possible, by associated publication or the end of performance or funding, whichever occurs first. Submit metadata to Ag Data Commons by repository publication. Assess model inputs, parameters and outputs individually alongside field observations. Document applicable exclusions, including protected Tribal data, in the plan. |
+| Custom code for a USDA information system | Section 5(e) applies to qualifying code developed or revised after June 21, 2025, or initially created under contracts awarded after that date, for actual or planned deployment into a USDA system. Maintain a current copy with key technical materials in a USDA-managed repository accessible at least to federal employees, subject to the listed exceptions. Follow the plan, publication or award-end sharing deadline, and repository metadata requirements. USDA encourages broader public sharing when practicable. |
+
+The implementation provisions are in [DR 1020-006, § 5(c)–(f)](https://www.usda.gov/sites/default/files/documents/dr-1020-006.pdf#page=7). Section 5 retains transitional rules for earlier publication and data events. For a covered asset requiring a waiver or more time, follow the agency process through final USDA Office of the Chief Scientist approval. [DR 1020-006, § 7](https://www.usda.gov/sites/default/files/documents/dr-1020-006.pdf#page=17)
+
+Record how the feature decision accommodates each applicable deliverable, deadline and authorized audience. Retain the award clause or approved plan reference and evidence such as a deposit identifier, delivery receipt or approved exception with the award records. A time-limited restriction on running a hosted tool can coexist with timely delivery of source, data and papers. Manuscript submission may trigger a maturity review. USDA deadlines run independently.
+
+### NASA-supported research
+
+Identify the funding program, solicitation year and element, executed award or subaward, amendments, and approved sharing plan. NASA's agency-wide public access plan addresses data, publications, and scientific software in Parts A, B, and C. For Science Mission Directorate (SMD) research, check which version of the scientific information policy the award incorporates. ROSES began implementing SPD-41a through its 2023 solicitation. An older project can have its own open-source commitments. [NASA Public Access Plan](https://www.nasa.gov/wp-content/uploads/2025/01/nasa-public-access-plan-2024-dec20final.pdf) and [ROSES award guidance](https://science.nasa.gov/researchers/sara/faqs/osdmp/)
+
+For applicable financial assistance, NASA implements the Uniform Guidance through 2 CFR Part 1800. Section 200.315 reserves federal rights in covered works and data. Under a NASA cooperative agreement, § 1800.315 also addresses ownership of intellectual property created by NASA or its contractors. Identify who can license a jointly developed component before committing to a release. [2 CFR Part 1800](https://www.ecfr.gov/current/title-2/subtitle-B/chapter-XVIII/part-1800) and [2 CFR § 200.315](https://www.ecfr.gov/current/title-2/subtitle-A/chapter-II/part-200/subpart-D/subject-group-ECFR8feb98c2e3e5ad2/section-200.315)
+
+| Research product under SPD-41a | What the project team must account for |
+| --- | --- |
+| Peer-reviewed paper | Make the paper publicly accessible at publication without an embargo. Verify availability in NASA's STI Repository or submit the accepted manuscript through PubSpace. |
+| Research data | Share the data needed to validate the published findings at publication, including scientifically useful model and simulation outputs. Release remaining scientifically useful award data by the end of performance, subject to applicable restrictions. Follow the approved Open Science and Data Management Plan (OSDMP) for the repository, metadata, license and persistent identifier. |
+| Scientific software | Release unrestricted award-developed scientific software supporting the paper as open source by publication. Release remaining award-developed scientific software by award end to the extent practicable and legally permitted. Identify scientific enhancements to pre-existing software. Archive the released version with a persistent identifier, document the license, and report software packages to NASA as applicable. SMD recommends a permissive license where rights allow. |
+
+Sections III and VII govern these research products. SMD has separate open-development provisions for unrestricted mission software. Identify third-party, proprietary or export restrictions in the sharing plan and resolve any requested variance with NASA. A local decision to reserve first publication cannot extend a NASA deadline. [SPD-41a](https://science.nasa.gov/spd-41/) and [SMD implementation FAQ](https://science.nasa.gov/researchers/science-information-policy_faq/)
+
+For a WEPPcloud release decision, record the funded component, the software version and data underlying each paper, and the applicable repository identifiers. Assess access to hosted execution against any service or partner-access commitment in the award. A restricted hosted beta can coexist with public source and archived research outputs. Maturity labels continue to communicate scientific readiness.
+
+For the NASA ROSES Utility Watersheds project, hosted Batch Runner execution is internal because compute capacity is limited. The project makes its scenario comparisons and watershed simulation outputs publicly available. This access decision concerns the hosted service. Review source archiving and award deliverables separately.
+
+### NSF-supported research
+
+Identify the award number, instrument, applicable funding amendment, solicitation and accepted Data Management and Sharing Plan (DMSP). NSF adopts the Uniform Guidance in 2 CFR § 2500.100, including federal rights in covered works and data under § 200.315. The award notice identifies the applicable grant or cooperative agreement conditions. NSF 26-202 supplements PAPPG 24-1 for financial assistance awarded on or after January 22, 2026. For earlier awards, read the original terms and subsequent funding amendments to determine which rules govern the product. [2 CFR § 2500.100](https://www.ecfr.gov/current/title-2/subtitle-B/chapter-XXV/part-2500) · [2 CFR § 200.315](https://www.ecfr.gov/current/title-2/subtitle-A/chapter-II/part-200/subpart-D/subject-group-ECFR8feb98c2e3e5ad2/section-200.315) · [NSF award terms](https://www.nsf.gov/awards/terms-conditions)
+
+| Product under NSF 26-202 | What to document for a release decision |
+| --- | --- |
+| Peer-reviewed publication | Deposit the author's accepted manuscript for a covered journal article, juried conference paper or workshop proceeding in NSF's Public Access Repository (NSF-PAR) by publication. Include existing persistent identifiers and retain the PAR record for award reporting. |
+| Supporting data | Share the data supporting the paper at publication as specified in the DMSP. Identify the dataset version, repository record and any justified exception. Check the program's repository and metadata guidance. |
+| Award-developed software and other research materials | NSF expects public sharing within a reasonable time and charges limited to the incremental cost of sharing. Record which component the award funded, its planned release date, license and means of access. NSF normally permits recipients to retain principal intellectual property rights and recommends permissive licensing where retaining those rights provides no relevant development or dissemination incentive. |
+
+A team proposing restricted sharing to protect participants, preserve the validity of results, or accommodate investigator interests must detail the exception in the original proposal's DMSP. A later adjustment or exception that changes project objectives or scope requires prior written approval from the cognizant NSF Program Officer. Retain the relevant plan provision or approval with the release decision. [NSF 26-202, sections 1–3](https://www.nsf.gov/policies/document/pappg24-1-supplement-2) · [NSF data management and sharing guidance](https://www.nsf.gov/funding/data-management-plan)
+
+For WEPPcloud, assess who needs access to hosted execution under the award separately from when the team must share funded software and data. A compute limit can justify restricting an expensive hosted operation while the team distributes the software and research outputs through the agreed channels. Manuscript submission can trigger a maturity review. The award's publication and sharing deadlines still apply.
+
+For example, Idaho I-CREWS (OIA-2242769) is a cooperative agreement that began in August 2023. Its project guidance identifies data sovereignty, sensitive data and collaboration agreements as considerations for sharing. For an I-CREWS feature or dataset, check the signed agreement, funding amendments, accepted sharing plan and applicable partner permissions before setting a release date. [NSF award 2242769](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2242769) · [I-CREWS participant guide, data management](https://idahocrews.org/wp-content/uploads/2026/03/Welcome_Doc_20260312.pdf#page=11)
 
 ## Core Principles
 
@@ -317,7 +377,7 @@ Internal status should not be used as a vague substitute for ownership, discomfo
 
 A publication embargo may be used when a major new feature was developed for a grant-funded research effort and the originating team needs a reasonable head start to prepare and submit work.
 
-Publication embargoes must include an `embargo_until` date.
+Publication embargoes must include an `embargo_until` date. Check sponsor deadlines for papers, data and software before setting or renewing the restriction. See [USDA-supported research](#usda-supported-research), [NASA-supported research](#nasa-supported-research), and [NSF-supported research](#nsf-supported-research).
 
 Normal expectations:
 

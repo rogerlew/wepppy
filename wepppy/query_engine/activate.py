@@ -9,8 +9,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from collections.abc import Callable, Iterable
 
+from wepppy.project_assets import WATERSHED_HILLSLOPES
 from wepppy.runtime_paths.parquet_sidecars import list_existing_retired_root_resources
-from .catalog_refresh import catalog_snapshot, publish_catalog, is_refresh_path
+from .catalog_refresh import CatalogRevisionConflict, catalog_snapshot, is_refresh_path, publish_catalog
 
 from .access_scope import current_scope, check_source
 
@@ -60,7 +61,9 @@ def _collect_nodir_parquet_targets(base: Path) -> dict[str, Path]:
             return False
         return _is_allowed_target(base, resolved)
 
+    hillslopes = WATERSHED_HILLSLOPES.relative_path()
     canonical_targets = {
+        hillslopes: base / hillslopes,
         "landuse/landuse.parquet": base / "landuse" / "landuse.parquet",
         "soils/soils.parquet": base / "soils" / "soils.parquet",
     }
@@ -77,7 +80,7 @@ def _collect_nodir_parquet_targets(base: Path) -> dict[str, Path]:
     watershed_dir = base / "watershed"
     if watershed_dir.is_dir():
         for candidate in sorted(watershed_dir.glob("*.parquet")):
-            if _allowed_file(candidate):
+            if candidate != canonical_targets[hillslopes] and _allowed_file(candidate):
                 targets[f"watershed/{candidate.name}"] = candidate
 
     return targets
@@ -132,6 +135,7 @@ def activate_query_engine(
     run_interchange: bool = True,
     force_refresh: bool = False,
     mutation_checkpoint: Callable[[], None] | None = None,
+    retry_publication: bool = False,
 ) -> dict[str, object]:
     """Scan a working directory and build the query-engine catalog.
 
@@ -139,6 +143,7 @@ def activate_query_engine(
         wd: Working directory for a WEPPcloud run (parent of `wepp/`, `landuse/`, etc.).
         run_interchange: When True, generate missing WEPP interchange outputs.
         force_refresh: When True, rebuild the catalog even if one already exists.
+        retry_publication: Allow a finalizer one metadata-only retry after a competing publish.
 
     Returns:
         Catalog dictionary persisted under `<wd>/_query_engine/catalog.json`.
@@ -218,22 +223,25 @@ def activate_query_engine(
         )
         checkpoint()
 
-    publication_snapshot = catalog_snapshot(base)
-    catalog_entries = _build_catalog(base)
-    checkpoint()
-
-    catalog: dict[str, object] = {
-        "version": 1,
-        "generated_at": datetime.now(timezone.utc).isoformat(),
-        "root": str(base),
-        "files": catalog_entries,
-    }
-
-    catalog_path = query_engine_dir / "catalog.json"
-    checkpoint()
-    publish_catalog(base, catalog, snapshot=publication_snapshot)
-
-    return catalog
+    snapshot = catalog_snapshot(base)
+    while True:
+        catalog: dict[str, object] = {
+            "version": 1,
+            "root": str(base),
+            "files": _build_catalog(base),
+            "generated_at": datetime.now(timezone.utc).isoformat(),
+        }
+        checkpoint()
+        try:
+            publish_catalog(base, catalog, snapshot=snapshot)
+        except CatalogRevisionConflict:
+            if not retry_publication:
+                raise
+            retry_publication = False
+            checkpoint()
+            snapshot = catalog_snapshot(base, expected_scope=snapshot[0])
+        else:
+            return catalog
 
 
 def update_catalog_entry(

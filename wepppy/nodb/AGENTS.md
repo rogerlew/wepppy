@@ -5,6 +5,9 @@ harnesses) stay consistent across agents.
 
 Canonical behavioral contract:
 
+* TOPAZ and WBT edge ID readiness follows “Subcatchment build completion” in
+  `docs/schemas/rq-response-contract.md`.
+
 * Soil transport selection and source tracking follow
   `docs/schemas/soil-data-source-provenance-contract.md`; preserve legacy XML and
   isolate explicit JSON caches by endpoint/profile/release.

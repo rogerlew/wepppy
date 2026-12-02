@@ -333,6 +333,9 @@ Keep this document updated when the bundling flow or controller contract changes
 - **Testing**: Jest coverage lives in `controllers_js/__tests__/debris_flow.test.js` (delegated wiring, lifecycle events, error handling). Backend assertions sit in `tests/weppcloud/routes/test_rq_api_debris_flow.py` (route parsing and queue wiring) and `tests/rq/test_project_rq_debris_flow.py` (task payload handling). Run them alongside `wctl run-npm test -- debris_flow`, `python wepppy/weppcloud/controllers_js/build_controllers_js.py`, and the targeted pytest commands when you revisit this control.
 
 ### Roads Controller Reference (2026 helper migration)
+
+The secondary OpenStreetMap download uses the run-scoped, CSRF-protected POST at `api/roads/osm.geojson`. The controller downloads the returned FeatureCollection in the browser. Empty results and recoverable errors appear next to the action. An enabled project without a Roads controller can download before its first upload. See the [download contract](../../../docs/schemas/roads-osm-download-contract.md).
+
 - **DOM contract**: `roads_pure.htm` renders a helper-first upload + queue workflow under `#roads_form`: file input `#roads_geojson_file`, progress shell `#roads_geojson_file-progress`, upload action `data-roads-action="upload"`, queue actions `data-roads-action="prepare-segments|run"`, status `#roads_status_panel`, stacktrace `#roads_stacktrace_panel`, and job hint `#hint_run_roads`. Keep these IDs/hooks stable so dynamic mod toggles and status telemetry continue to work.
 - **Event surface**: `Roads.getInstance().events = WCEvents.useEventMap(['roads:upload:started', 'roads:upload:completed', 'roads:upload:error', 'roads:prepare:started', 'roads:prepare:completed', 'roads:prepare:error', 'roads:run:started', 'roads:run:completed', 'roads:run:error', 'job:started', 'job:completed', 'job:error'])`. Queue completion must remain idempotent for both websocket triggers and poll fallback (`ROADS_PREPARE_TASK_COMPLETED`, `ROADS_RUN_TASK_COMPLETED`).
 - **Transport**: upload posts multipart payloads to `url_for_run("tasks/roads/upload_geojson")` with CSRF header support from `WCHttp.getCsrfToken(form)`. Prepare/run posts use `WCHttp.request(url_for_run("tasks/roads/prepare_segments|run"), { method: "POST", form })`, then set `poll_completion_event` before `set_rq_job_id` so `controlBase` poll fallback mirrors status-stream triggers.
@@ -562,13 +565,12 @@ run-sync pages. See the [canonical contract](../../../docs/schemas/weppcloud-web
 `map_gl.js` keeps Terrain as default and delegates the `forestService` background
 to `static/js/forest-service-basemap.js`. Deck remains the input/view/overlay
 owner; its render callback synchronizes the passive MapLibre camera. The adapter
-lazily loads the locked renderer exported by `weppcloud-ui-lab`, releases it on
+lazily loads the locked renderer from `static/vendor/maplibre/`, releases it on
 switching away, and owns provider credit/loading/error text. Unknown keys retain
 Terrain fallback; existing Terrain/Satellite aliases remain supported.
 
 Follow [FSBASE-01](../../../docs/ui-docs/contracts/forest-service-basemap-contract.md).
-Run the normal controller build plus `npm run export:landing` in the UI lab;
-the latter exports the local renderer and license as well as landing assets.
+Run the normal controller build. The renderer and its license are checked in.
 Validate actual served labels/symbols and overlay interactions, including rapid
 switching, before claiming conformance. Do not feed vector resources through the
 raster tile path or add MapLibre attribution controls/remote HTML.

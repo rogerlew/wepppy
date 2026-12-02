@@ -674,3 +674,37 @@ def test_browser_prepare_refuses_replaced_observed_scope(managed):
     managed.mkdir()
     assert refresh.prepare_catalog_intent(managed, observed_scope=observed) == 'busy'
     assert not (managed / refresh.REFRESH_PATH).exists()
+
+
+@pytest.mark.parametrize('replace', [False, True])
+def test_finalizer_rebuilds_once_only_for_same_incarnation(managed, monkeypatch, replace):
+    from wepppy.query_engine import activate as module
+    from types import SimpleNamespace
+    from wepppy.nodb.wepp_nodb_post_utils import activate_query_engine_for_run
+
+    _parquet(managed / 'soils/a.parquet')
+    original = module.publish_catalog
+    attempts = []
+
+    def publish(base, catalog, *, snapshot):
+        attempts.append(snapshot)
+        if len(attempts) == 1:
+            _parquet(base / 'soils/b.parquet')
+            original(base, dict(catalog, generated_at='competing'), snapshot=snapshot)
+        try:
+            return original(base, catalog, snapshot=snapshot)
+        except refresh.CatalogRevisionConflict:
+            if replace:
+                refresh.invalidate_catalog_incarnation(base)
+            raise
+
+    monkeypatch.setattr(module, 'publish_catalog', publish)
+    if replace:
+        with pytest.raises(refresh.CatalogRefreshConflict, match='Project was replaced'):
+            activate_query_engine_for_run(SimpleNamespace(wd=str(managed)))
+        assert len(attempts) == 1
+    else:
+        activate_query_engine_for_run(SimpleNamespace(wd=str(managed)))
+        assert len(attempts) == 2
+        files = json.loads((managed / '_query_engine/catalog.json').read_text())['files']
+        assert 'soils/b.parquet' in {entry['path'] for entry in files}

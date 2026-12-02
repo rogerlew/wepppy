@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import io
+import logging
 import json
 import os
 from pathlib import Path
@@ -253,6 +254,8 @@ def roads_client(
     context = SimpleNamespace(active_root=run_dir)
     monkeypatch.setattr(roads_module, "load_run_context", lambda runid, cfg: context)
     monkeypatch.setattr(roads_module, "get_wd", lambda runid: str(run_dir))
+    monkeypatch.setattr(roads_module, "require_feature", lambda *args, **kwargs: None)
+    monkeypatch.setattr(roads_module, "feature_decision", lambda *args, **kwargs: SimpleNamespace(allowed=True))
     monkeypatch.setattr(roads_module, "Roads", RoadsStub)
 
     def _fake_url_for_run(endpoint: str, **values: Any) -> str:
@@ -285,7 +288,7 @@ def roads_client(
 
     monkeypatch.setattr(roads_module, "url_for_run", _fake_url_for_run)
 
-    RonStub = singleton_factory("RonStub", attrs={"mods": ["roads"]}, mixins=(LockedMixin,))
+    RonStub = singleton_factory("RonStub", attrs={"mods": ["roads"], "logger": logging.getLogger("test.roads.ron")}, mixins=(LockedMixin,))
     monkeypatch.setattr(roads_module, "Ron", RonStub)
 
     conn_factory = rq_environment.redis_conn_factory(label="roads-redis")
@@ -1213,3 +1216,230 @@ def test_parameterization_busy_get_renders_shell_without_scientific_admission(ro
     assert 'data-parameterization-seed' in response.text
     assert '"busy": true' in response.text
     assert '"parameterization": null' in response.text
+
+
+@pytest.mark.parametrize("endpoint", ["tasks/roads/upload_geojson", "tasks/roads/set_params",
+                                      "tasks/roads/prepare_segments", "tasks/roads/run", "api/roads/config"])
+def test_existing_roads_project_requires_beta_for_actions(roads_client, monkeypatch, endpoint):
+    from flask import Response, abort
+    client, *_, run_dir = roads_client
+
+    def deny(feature, *, wd):
+        assert feature == "roads" and wd == run_dir
+        abort(Response(status=403))
+
+    monkeypatch.setattr(roads_module, "feature_decision", lambda *args, **kwargs: SimpleNamespace(
+        allowed=False, reason="feature_membership_required"))
+    monkeypatch.setattr(roads_module, "require_feature", deny)
+    assert client.post(f"/runs/{RUN_ID}/{CONFIG}/{endpoint}", json={}).status_code == 403
+
+
+def test_roads_beta_nonmember_can_inspect_readonly_parameters(roads_client, monkeypatch):
+    client, *_ = roads_client
+    monkeypatch.setattr(roads_module, "feature_decision", lambda *args, **kwargs: SimpleNamespace(allowed=False))
+    response = client.get(f"/runs/{RUN_ID}/{CONFIG}/query/roads/summary")
+    assert response.status_code == 200
+    assert response.get_json()["readonly"] is True
+
+
+@pytest.fixture
+def osm_access(monkeypatch):
+    from wepppy.weppcloud.utils import feature_access_flask as admission
+    from wepppy.weppcloud.utils.feature_access import FeatureResourceContext, VerifiedPrincipal
+
+    monkeypatch.setattr(admission, "resource_context", lambda *args, **kwargs: FeatureResourceContext(
+        existing_access_allowed=True, backend="wbt", enabled_features=frozenset({"roads"})))
+
+    monkeypatch.setattr(roads_module, "feature_decision", admission.feature_decision)
+
+    def select_member(member):
+        principal = VerifiedPrincipal(kind="human", user_id=1, roles=frozenset({"PowerUser"}))
+        monkeypatch.setattr(admission, "current_principal", lambda: principal)
+        monkeypatch.setattr(admission._FlaskStore, "membership", lambda *args, **kwargs: (member, member))
+
+    return select_member
+
+
+def test_osm_download_edit_then_upload(roads_client, tmp_path, monkeypatch, osm_access):
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+    from threading import Thread
+    from wepppy.nodb.mods.roads.roads import Roads as RealRoads
+    from urllib.parse import parse_qs
+
+    client, _, ron_cls, _, _, wd = roads_client
+    ron_cls.getInstance(wd).extent = [-117, 46, -116.9, 46.1]
+    config = "disturbed9002-wbt-mofe"
+    ron_cls.getInstance(wd).config_stem = config
+    osm_access(True)
+    tags = {"highway": "track", "surface": "dirt", "access": "private",
+            "ref:USFS": "44", "DESIGN": "source value"}
+    way = {"type": "way", "id": 56, "tags": tags, "geometry": [
+        {"lon": -117.1, "lat": 46.05}, {"lon": -116.95, "lat": 46.05}]}
+    queries = []
+
+    class Interpreter(BaseHTTPRequestHandler):
+        def do_POST(self):
+            queries.append(parse_qs(self.rfile.read(int(self.headers["Content-Length"])).decode())["data"][0])
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(json.dumps({"elements": [way]}).encode())
+
+    with HTTPServer(("127.0.0.1", 0), Interpreter) as server:
+        monkeypatch.setenv("WEPPPY_OSM_ROADS_OVERPASS_BASE_URL", f"http://127.0.0.1:{server.server_port}/")
+        thread = Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            response = client.post(f"/runs/{RUN_ID}/{config}/api/roads/osm.geojson")
+        finally:
+            server.shutdown()
+            thread.join()
+    assert response.status_code == 200
+    assert response.mimetype == "application/geo+json"
+    assert response.headers["Content-Disposition"].endswith('filename="osm-roads.geojson"')
+    assert len(queries) == 1 and "service" in queries[0] and "out geom;" in queries[0]
+    assert "(46,-117,46.1,-116.9)" in queries[0]
+    assert not (Path(wd) / "roads.nodb").exists()
+    data = response.get_json()
+    feature, = data["features"]
+    assert feature["geometry"]["coordinates"][0] == [-117, 46.05]
+    props = feature["properties"]
+    assert json.loads(props["osm_tags"]) == tags
+    assert (props["DESIGN"], props["SURFACE"], props["TRAFFIC"]) == (None, "gravel", None)
+    props.update(DESIGN="Inslope_bd", SURFACE="paved", TRAFFIC="low")
+    edited = tmp_path / "edited.geojson"
+    edited.write_text(json.dumps(data))
+    from wepppy.nodb.core import Watershed
+    (Path(wd) / "dem").mkdir()
+    Watershed(wd, f"{config}.cfg")
+    monkeypatch.setattr(roads_module, "Roads", RealRoads)
+    uploaded = client.post(f"/runs/{RUN_ID}/{config}/tasks/roads/upload_geojson", data={
+        "file": (io.BytesIO(edited.read_bytes()), "edited.geojson")})
+    assert uploaded.status_code == 200, uploaded.get_json()
+    summary = RealRoads.load_detached(wd).query_inputs()
+    staged_bytes = (Path(wd) / summary["uploaded_geojson_relpath"]).read_bytes()
+    staged = json.loads(staged_bytes)
+    assert staged["features"][0]["properties"] == props
+    assert summary["attribute_field_map"] == {"design": "DESIGN", "surface": "SURFACE", "traffic": "TRAFFIC"}
+
+    # An empty download on a project with an edited upload preserves the active input.
+    from wepppy.topo.osm_roads.overpass import OverpassClient
+    monkeypatch.setattr(OverpassClient, "fetch_download_ways", lambda self, extent, *, process: process([]))
+    repeat = client.post(f"/runs/{RUN_ID}/{config}/api/roads/osm.geojson")
+    assert repeat.status_code == 200 and repeat.get_json()["features"] == []
+    persisted = RealRoads.load_detached(wd).query_inputs()
+    assert (Path(wd) / persisted["uploaded_geojson_relpath"]).read_bytes() == staged_bytes
+
+
+def test_osm_download_denial_and_absent_extent(roads_client, osm_access):
+    client, _, ron_cls, _, _, wd = roads_client
+    url = f"/runs/{RUN_ID}/{CONFIG}/api/roads/osm.geojson"
+    osm_access(False)
+    assert client.post(url).status_code == 403
+    assert client.get(url).status_code == 405
+    osm_access(True)
+    ron = ron_cls.getInstance(wd)
+    ron.extent = None
+    assert client.post(url).status_code == 422
+    ron.mods = []
+    assert client.post(url).status_code == 403
+
+
+@pytest.mark.parametrize(("statuses", "remark", "retry_after", "expected_status", "expected_code"), [
+    ([200], None, None, 200, None),
+    ([502], None, None, 503, "upstream_http_error"),
+    ([200], "runtime error: Query timed out", None, 504, "upstream_timeout"),
+    ([429], None, "90", 503, "upstream_http_error"),
+    ([503], None, None, 503, "upstream_http_error"),
+    ([504], None, None, 504, "upstream_timeout"),
+    ([400], None, None, 503, "upstream_http_error"),
+    ([200], "malformed-way", None, 502, "upstream_invalid_response"),
+])
+def test_download_retry_and_failure_evidence(
+    roads_client, osm_access, monkeypatch, statuses, remark, retry_after, expected_status, expected_code
+):
+    import json
+    import time
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+    from threading import Thread
+
+    client, _, ron_cls, _, _, wd = roads_client
+    ron_cls.getInstance(wd).extent = [-117, 46, -116.9, 46.1]
+    osm_access(True)
+    times = []
+
+    class Interpreter(BaseHTTPRequestHandler):
+        def do_POST(self):
+            status = statuses[len(times)]
+            times.append(time.monotonic())
+            self.send_response(status)
+            if retry_after:
+                self.send_header("Retry-After", retry_after)
+            self.end_headers()
+            payload = {"elements": [{}]} if remark == "malformed-way" else {"elements": [], "remark": remark}
+            self.wfile.write(json.dumps(payload).encode())
+
+    with HTTPServer(("127.0.0.1", 0), Interpreter) as upstream:
+        monkeypatch.setenv("WEPPPY_OSM_ROADS_OVERPASS_BASE_URL", f"http://127.0.0.1:{upstream.server_port}/")
+        thread = Thread(target=upstream.serve_forever, daemon=True)
+        thread.start()
+        try:
+            response = client.post(f"/runs/{RUN_ID}/{CONFIG}/api/roads/osm.geojson")
+        finally:
+            upstream.shutdown()
+            thread.join()
+    assert len(times) == len(statuses)
+    assert response.status_code == expected_status
+    if expected_code:
+        error = response.json["error"]
+        assert response.json["error_id"]
+        assert error["code"] == expected_code
+        assert error["details"]["retryable"] is (statuses[-1] in (429, 502, 504))
+        assert error["details"]["attempts"] == len(times)
+        assert error["details"]["upstream_status"] == statuses[-1]
+        if retry_after:
+            assert error["details"]["retry_after_seconds"] == 90
+    else:
+        assert response.json["type"] == "FeatureCollection"
+
+
+@pytest.mark.parametrize(("status_text", "state", "seconds"), [
+    ("2 slots available now.", "available", 0),
+    ("Slot available after: 2020-01-01T00:00:00Z, in 1 seconds.", "scheduled", 1),
+    ("Currently running queries (pid, space limit, time limit, start time):", "running", 5),
+    ("unrecognized", "unknown", 60),
+    ("x" * 16385 + "\n2 slots available now.", "unknown", 60),
+])
+def test_osm_slot_status(roads_client, osm_access, monkeypatch, status_text, state, seconds):
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+    from threading import Thread
+
+    client, _, ron_cls, _, _, wd = roads_client
+    url = f"/runs/{RUN_ID}/{CONFIG}/api/roads/osm/status"
+    requested = []
+
+    class Interpreter(BaseHTTPRequestHandler):
+        def do_GET(self):
+            requested.append(self.path)
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(status_text.encode())
+
+    with HTTPServer(("127.0.0.1", 0), Interpreter) as upstream:
+        monkeypatch.setenv("WEPPPY_OSM_ROADS_OVERPASS_BASE_URL", f"http://127.0.0.1:{upstream.server_port}/api/interpreter")
+        thread = Thread(target=upstream.serve_forever, daemon=True)
+        thread.start()
+        try:
+            osm_access(False)
+            assert client.post(url).status_code == 403
+            osm_access(True)
+            ron = ron_cls.getInstance(wd)
+            ron.extent = None
+            assert client.post(url).status_code == 422
+            ron.extent = [-117, 46, -116.9, 46.1]
+            response = client.post(url)
+        finally:
+            upstream.shutdown()
+            thread.join()
+    assert requested == ["/api/status"]
+    assert response.status_code == 200
+    assert response.json == {"state": state, "wait_seconds": seconds, "check_again": state == "running"}
