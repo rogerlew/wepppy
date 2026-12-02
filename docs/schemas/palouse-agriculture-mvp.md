@@ -109,11 +109,11 @@ Select the verified beta 2 release pair (`wepp_261201_wqbeta2`) by default, or a
 
 ## Agricultural hillslope soils
 
-**Build Soils owns the flag.** In the Palouse parent and each Agriculture child, apply the rule inside the canonical `Soils.build()` workflow after resolving the source soil for each hillslope (including any SSURGO substitution) and before publishing the effective hillslope soils and summaries. Select by **current management**. An agricultural catalog treatment gets `ksflag = 1` throughout its rotation, including pulse, fallow and zero-fertilizer phases. Other managements use the ordinary source soil flag.
+The Palouse parent and each Agriculture child follow the shared agricultural soil rule in ADR-0160. Build Soils identifies agricultural hillslopes using the **current Palouse management assignment**. An agricultural catalog treatment gets `ksflag = 1` throughout its rotation, including pulse, fallow and zero-fertilizer phases. Other managements use the ordinary source soil flag.
 
 When crop and pasture share a map unit whose flag is 0, retain the source soil and write one agricultural variant under `soils/`. Point each hillslope at the appropriate soil and retain its source map-unit identity. A source already at 1 can be reused. Rebuilding after a landuse change must resolve assignments from the source again. Standard WEPP preparation consumes the selected soil file and carries its flag into `wepp/runs/p<ID>.sol`. For the single-OFE MVP, the agricultural header record is `1 1` (OFE count, then `ksflag`). [Canonical soil build](../../wepppy/nodb/core/soils.py) · [Hillslope soil preparation](../../wepppy/nodb/core/wepp_prep_service.py)
 
-The beta 2 winter routine uses `ksflag = 1` to allow hourly frost calculations when temperature or existing soil frost/ice calls for them. The flag also enables internal hydraulic conductivity adjustments. The separate WEPP frost option writes optional `frost.txt` parameters. [Agricultural soil flag decision and native comparison](../adrs/ADR-0160-palouse-agricultural-hillslope-ksflag.md)
+The beta 2 winter routine uses `ksflag = 1` to allow hourly frost calculations when temperature or existing soil frost/ice calls for them. The flag also enables internal hydraulic conductivity adjustments. The separate WEPP frost option writes optional `frost.txt` parameters. [Agricultural soil flag decision and native comparison](../adrs/ADR-0160-agricultural-hillslope-ksflag.md)
 
 ## Comparing results
 
