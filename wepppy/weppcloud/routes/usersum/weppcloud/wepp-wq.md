@@ -16,6 +16,12 @@ The beta2 release prints large sediment yields and supports constant, interpolat
 
 After a successful run, open `wepp/runs/p<ID>.wq.dailyChemicals.txt` in the run browser for the daily records by OFE and active layer. The companion `.chemgraph.txt` is an empty legacy interface file. Scheduled fertilizer and pesticide inputs are supported. Automatic fertilizer operation 11, changing layer layouts, and different active layer counts between OFEs require further model work. Surface and sediment-bound exports are reported per OFE; watershed outlet chemistry is outside this beta.
 
+## What goes in a hillslope input?
+
+Think of the saved input as a list of files for one hillslope. The crop, pesticide and fertilizer databases describe available materials. The atmospheric file supplies nutrients from wet and dry deposition. For each slope segment (overland flow element, or OFE), its chemical management file specifies applications and its soil chemistry file supplies starting pools and transport parameters. Forest gets rainfall, land management and physical soil from the ordinary WEPP inputs. Stage the chemistry files alongside the saved manifest, or enter paths relative to that directory.
+
+For each OFE, assign the buried residue to the active soil layers in order from the surface down. For example, if tillage incorporates 100 kg/ha of residue into two layers and you enter `0.25 0.75`, they receive 25 and 75 kg/ha respectively. A three-layer OFE with the same burial pattern needs `0.25 0.75 0`. Use your modeled mixing depth to choose these numbers. The declared OFE count and the number of fractions must agree with the hillslope. The run validates those values and opens the referenced files after you select **Run WEPP**. [Complete working input bundle](https://github.com/wepp-in-the-woods/wepp-forest/tree/66313bb90/tests/fixtures/wepp_wq_hillslope) · [Exact record layout](https://github.com/wepp-in-the-woods/wepp-forest/blob/66313bb90/docs/contracts/wepp-wq-input.md)
+
 ## Example control text
 
 This example has one overland flow element (OFE) with two active soil layers. Replace the example filenames with your staged inputs. The reader uses line position, so keep the header lines and their order. For additional OFEs, increase the OFE count and repeat the final six-line block in hillslope order.

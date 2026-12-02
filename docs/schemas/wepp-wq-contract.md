@@ -8,6 +8,12 @@ Preparing a selected continuous hillslope atomically materializes its saved text
 
 Verification covers mod visibility, save/remove and persisted state, generated file contents and invocation selection, disabling, scenario-local materialization, and a rendered controller with human-factors review.
 
+## Native input format
+
+The beta 2 native reader takes a positional text manifest. Emit six introductory lines, then the crop, pesticide and fertilizer database paths in that order. Three label lines precede the atmosphere path, and three more precede the integer OFE count. Each OFE contributes six records: three label lines, a chemical management path, a soil chemistry path, and one residue-fraction line. Thus a one-OFE file has 23 records. File path fields have a native width of 100 characters. Relative paths resolve from the manifest directory, which also contains the fixed crop-name map.
+
+NoDb stores nonempty control text. Saving it checks the hillslope identifier and stores the selection. The runner checks the continuous mode, selected file and executable capability; Forest reads the chemistry files and checks the OFE and layer layout when it runs. The Forest specification owns record positions, fraction validation, upstream-format differences and native examples. [Forest beta 2 developer contract](https://github.com/wepp-in-the-woods/wepp-forest/blob/66313bb90/docs/contracts/wepp-wq-input.md) · [End-user instructions](../../wepppy/weppcloud/routes/usersum/weppcloud/wepp-wq.md)
+
 ## Review and implementation evidence
 
 The independent usability and human-factors reviewer approved the design and rendered implementation on December 1, 2026. Review covered placement above Run WEPP, run and hillslope identification, saved-record selection, confirmation before removal, visible labels, live status, and preservation of edits on failed saves. The WEPP controller delegates editor actions so the same controls work after dynamic Mods-menu mounting.
