@@ -1,3 +1,5 @@
+Review completed — [Palouse Agriculture MVP specification](docs/work-packages/20261202_palouse_spec_review/package.md).
+
 Completed locally — [Fork project route refactor](docs/work-packages/20261130_fork_project_route_refactor/package.md).
 
 Completed locally — [Run-header render test setup](docs/work-packages/20261130_run_header_render_test_setup/package.md).
