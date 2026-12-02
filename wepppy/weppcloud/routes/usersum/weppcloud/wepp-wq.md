@@ -1,0 +1,55 @@
+# Prepare WEPP-WQ hillslope inputs
+
+Developers with internal-beta access can prepare water-quality inputs for continuous hillslope runs. Open **Mods → WEPP-WQ**, then open **WEPP** and find the **WEPP-WQ** section above **Run WEPP**.
+
+1. Check the run or Omni scenario shown in the section.
+2. Choose **New hillslope input**, enter the WEPP hillslope ID, and paste the prepared WQ control-file text. Use the WEPP ID assigned to the hillslope. A TOPAZ ID identifies a different numbering system.
+3. Place `cropReferenceNumbers.dat` in the manifest directory; it maps the crop names read by Forest to crop database IDs. Stage the referenced crop, pesticide, fertilizer, atmospheric, chemical management and soil chemistry files for the run. Each OFE's management and soil chemistry entries are followed by one line of buried-residue fractions, in surface-to-depth order. For example, `0.25 0.75` allocates 25% and 75% to two active layers. Supply one fraction per active layer summing to one.
+4. Choose **Save hillslope input**. To edit an existing entry, select its ID under **Saved hillslope inputs**. **Remove saved input** clears that hillslope's selection.
+5. Check the executable in **WEPP Advanced Options → WEPP Exec** before starting a simulation. Saving works before a compatible binary is installed. For this beta, select **wepp_261201_wqbeta2**. The runner picks the companion hillslope executable. Other users can select that same binary for ordinary WEPP runs.
+
+The worker writes the saved input as `p<ID>.wq` in the scenario's runs directory. Hillslopes without entries run normally. Disabling WEPP-WQ preserves saved settings and turns off manifest selection. A contrast replays the source hillslope passes. Channel water-quality routing and single-storm chemistry are outside this beta.
+
+[WEPP-WQ beta 2 release notes, revision 2.4 (PDF)](/weppcloud/static/reports/wepp/release-notes/wepp_261201_wqbeta2/wepp_261201_wqbeta2_release-notes-r2.4.pdf) describes the coupling, validation evidence and limits for interpreting a hillslope load. [Publication manifest](/weppcloud/static/reports/wepp/release-notes/wepp_261201_wqbeta2/publication-manifest-r2.4.json).
+
+## Results and supported inputs
+
+The beta2 release prints large sediment yields and supports constant, interpolated, and explicitly listed annual wet deposition. Its uncalibrated plot reconstructions overpredicted several nutrient losses. Treat beta results as experimental.
+
+After a successful run, open `wepp/runs/p<ID>.wq.dailyChemicals.txt` in the run browser for the daily records by OFE and active layer. The companion `.chemgraph.txt` is an empty legacy interface file. Scheduled fertilizer and pesticide inputs are supported. Automatic fertilizer operation 11, changing layer layouts, and different active layer counts between OFEs require further model work. Surface and sediment-bound exports are reported per OFE; watershed outlet chemistry is outside this beta.
+
+## What goes in a hillslope input?
+
+Think of the saved input as a list of files for one hillslope. The crop, pesticide and fertilizer databases describe available materials. The atmospheric file supplies nutrients from wet and dry deposition. For each slope segment (overland flow element, or OFE), its chemical management file specifies applications and its soil chemistry file supplies starting pools and transport parameters. Forest gets rainfall, land management and physical soil from the ordinary WEPP inputs. Stage the chemistry files alongside the saved manifest, or enter paths relative to that directory.
+
+For each OFE, assign the buried residue to the active soil layers in order from the surface down. For example, if tillage incorporates 100 kg/ha of residue into two layers and you enter `0.25 0.75`, they receive 25 and 75 kg/ha respectively. A three-layer OFE with the same burial pattern needs `0.25 0.75 0`. Use your modeled mixing depth to choose these numbers. The declared OFE count and the number of fractions must agree with the hillslope. The run validates those values and opens the referenced files after you select **Run WEPP**. [Developer input contract](https://github.com/rogerlew/wepppy/blob/master/docs/schemas/wepp-wq-contract.md)
+
+## Example control text
+
+This example has one overland flow element (OFE) with two active soil layers. Replace the example filenames with your staged inputs. The reader uses line position, so keep the header lines and their order. For additional OFEs, increase the OFE count and repeat the final six-line block in hillslope order.
+
+```text
+WEPP-WQ
+Continuous hillslope
+Chemical input files
+Crop, pesticide and fertilizer databases
+One filename per line
+Database filenames follow
+crop.dat
+pest.dat
+fert.dat
+Atmospheric deposition
+One filename
+Atmospheric filename follows
+atmosphere.dat
+Hillslope configuration
+Number of OFEs
+OFE count follows
+1
+OFE 1
+Management, soil chemistry and residue fractions
+OFE inputs follow
+management-1.dat
+soil-chemistry-1.dat
+0.25 0.75
+```

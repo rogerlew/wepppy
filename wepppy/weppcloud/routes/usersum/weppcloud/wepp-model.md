@@ -5,6 +5,8 @@
 The University of Idaho maintains the `wepp-forest` fork of WEPP. These reports
 describe that fork, not an upstream USDA WEPP release:
 
+- [WEPP-WQ beta 2 release notes, revision 2.4 (PDF)](/weppcloud/static/reports/wepp/release-notes/wepp_261201_wqbeta2/wepp_261201_wqbeta2_release-notes-r2.4.pdf). Daily hillslope chemistry, input contract, mass accounting, rainfall-qualified runoff and field limits for nutrient export. [Publication manifest](/weppcloud/static/reports/wepp/release-notes/wepp_261201_wqbeta2/publication-manifest-r2.4.json).
+
 - [WEPP 261029 consolidated release report (PDF)](/weppcloud/static/reports/wepp/release-notes/wepp_261029/wepp_261029_release-notes-consolidated-ed1.pdf): the single account of changes through revision 7, with eight figures and comparison tables. Pages 5–9 explain the repaired artificial channel sinks and the historical Cedar sediment-delivery increase of 187.456% in revision 2. Revision 6 fixes layer/OFE FC/HK ownership; revision 7 restores specialized 9005 soil and RAP revegetation support. [Publication manifest](/weppcloud/static/reports/wepp/release-notes/wepp_261029/publication-manifest-consolidated-ed1.json).
 
   The historical Roads magnitude screen remains unmet (744/840); field calibration, thermal validity and universal budget closure are not established. Keep hillslope, PASS and watershed outputs on the same exact binary revision. No default switch or production deployment is included. Earlier reports remain archival evidence and are linked inside the consolidated report.

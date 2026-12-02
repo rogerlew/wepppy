@@ -187,6 +187,27 @@ describe("Wepp controller", () => {
         }
     });
 
+    test("mounts a WQ input editor after a Mods toggle and saves the selected hillslope", async () => {
+        const form = document.querySelector("#wepp_form");
+        form.insertAdjacentHTML("beforeend", `<div data-wq-editor data-controls='{"7":"previous"}'>
+            <select id="wq-saved"><option value=""></option><option value="7">7</option></select>
+            <input id="wq-hillslope"><textarea id="wq-text"></textarea>
+            <button type="button" data-wq-action="save"></button>
+            <button type="button" data-wq-action="remove"></button><span data-wq-status></span></div>`);
+        const saved = form.querySelector("#wq-saved");
+        saved.value = "7";
+        saved.dispatchEvent(new Event("change", {bubbles: true}));
+        const editor = form.querySelector("#wq-text");
+        expect(editor.value).toBe("previous");
+        editor.value = "updated";
+        postJsonMock.mockResolvedValueOnce({body: {Content: {controls: {"7": "updated"}}}});
+        form.querySelector("[data-wq-action=save]").click();
+        await new Promise(resolve => setTimeout(resolve, 0));
+        expect(postJsonMock).toHaveBeenCalledWith("tasks/weppwq",
+            {action: "save", hillslope: "7", text: "updated"}, {form});
+        expect(form.querySelector("[data-wq-status]").textContent).toContain("Saved input for hillslope 7");
+    });
+
     test("run submits JSON payload and sets job id", async () => {
         const pollCompletionValues = [];
         controlBaseInstance.set_rq_job_id.mockImplementationOnce((self) => {

@@ -112,6 +112,12 @@
   {% endcall %}
   {% endif %}
 
+  <div data-mod-section="weppwq" {% if not (mod_visibility | default({})).get("weppwq") %}hidden{% endif %}>
+    {% if (mod_visibility | default({})).get("weppwq") %}
+      <section id="wepp-wq" class="wc-stack">{% include "controls/wepp_wq_pure.htm" %}</section>
+    {% endif %}
+  </div>
+
   <div class="wc-stack">
     {% call button_row() %}
       <button

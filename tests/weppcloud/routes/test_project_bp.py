@@ -1214,3 +1214,40 @@ def test_malformed_payload_route_matrix(project_client, tmp_path, monkeypatch):
         g.identity = Identity('test-user-id')
         g.identity.provides.update({RoleNeed('Admin'), RoleNeed('Root'), RoleNeed('PowerUser')})
     assert_malformed_routes(project_client[0], RUN_ID, CONFIG, tmp_path)
+
+
+def test_water_quality_inputs_follow_beta_mod_and_persist(project_client):
+    from wepppy.nodb.mods.weppwq import WeppWq
+
+    client, RonStub, dispatched, wd, _ = project_client
+    model = WeppWq(wd, "canada-wbt-mofe.cfg")
+    url = f"/runs/{RUN_ID}/{CONFIG}/tasks/weppwq"
+    payload = {"action": "save", "hillslope": 7, "text": "chemistry inputs"}
+    assert client.post(url, json=payload).status_code == 403
+    dispatched["current_user"].roles = {"Dev"}
+    assert client.post(url, json=payload).status_code == 403
+    RonStub.getInstance(wd)._mods = ["weppwq"]
+    assert client.post(url, json=payload).status_code == 200
+    saved = WeppWq.load_detached(wd)
+    assert saved.controls == {"7": "chemistry inputs\n"}
+    base = Path(wd) / "p7.wq"
+    base.write_text("base")
+    scenario = Path(wd) / "scenario"
+    scenario.mkdir()
+    (scenario / "p7.wq").symlink_to(base)
+    inherited_outputs = []
+    for product in ("dailyChemicals.txt", "chemgraph.txt"):
+        source = Path(wd) / f"p7.wq.{product}"
+        source.write_text("base result")
+        link = scenario / source.name
+        link.symlink_to(source)
+        inherited_outputs.append((source, link))
+    assert Path(saved.materialize(7, scenario)).read_text() == "chemistry inputs\n"
+    assert base.read_text() == "base"
+    for source, link in inherited_outputs:
+        assert not link.is_symlink()
+        link.write_text("scenario result")
+        assert source.read_text() == "base result"
+    assert saved.materialize(8, scenario) is None
+    assert client.post(url, json={"action": "remove", "hillslope": 7}).status_code == 200
+    assert model.load_detached(wd).controls == {}

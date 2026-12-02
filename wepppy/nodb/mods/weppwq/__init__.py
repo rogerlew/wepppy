@@ -1,0 +1,61 @@
+"""Run-scoped WEPP hillslope water-quality inputs."""
+import os
+import tempfile
+from pathlib import Path
+
+from wepppy.nodb.base import NoDbBase
+
+
+class WeppWq(NoDbBase):
+    filename = "weppwq.nodb"
+
+    def __init__(self, wd, cfg_fn, **kwargs):
+        super().__init__(wd, cfg_fn, **kwargs)
+        with self.locked():
+            self._controls = {}
+
+    @classmethod
+    def for_run(cls, wd):
+        """Use the project mod list as the sole selector, including for Omni clones."""
+        from wepppy.nodb.core import Ron
+
+        ron = Ron.tryGetInstance(wd)
+        if ron is not None and "weppwq" in (ron.mods or ()):
+            return cls.getInstance(wd)
+        return None
+
+    @property
+    def controls(self):
+        return dict(self._controls)
+
+    def set_control(self, hillslope, text):
+        key = str(hillslope)
+        if not key.isascii() or not key.isdecimal() or int(key) < 1:
+            raise ValueError("Enter a positive WEPP hillslope ID.")
+        if text is not None and (not isinstance(text, str) or not text.strip()):
+            raise ValueError("Enter WQ control text before saving.")
+        with self.locked():
+            if text is None:
+                self._controls.pop(str(int(key)), None)
+            else:
+                self._controls[str(int(key))] = text.rstrip("\r\n") + "\n"
+
+    def materialize(self, hillslope, runs_dir):
+        text = self._controls.get(str(int(hillslope)))
+        if text is None:
+            return None
+        destination = Path(runs_dir) / f"p{int(hillslope)}.wq"
+        fd, name = tempfile.mkstemp(dir=runs_dir, suffix=".wq.tmp")
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as out:
+                out.write(text)
+            os.replace(name, destination)
+        finally:
+            Path(name).unlink(missing_ok=True)
+        # Fortran STATUS="REPLACE" follows an inherited link. Detach only
+        # the two known products before the selected scenario writes them.
+        for product in ("dailyChemicals.txt", "chemgraph.txt"):
+            output = destination.with_name(f"{destination.name}.{product}")
+            if output.is_symlink():
+                output.unlink(missing_ok=True)
+        return str(destination.absolute())

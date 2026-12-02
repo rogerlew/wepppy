@@ -653,6 +653,51 @@ def _select_wepp_binary_path(wepp_bin, *, prefer_hill):
     return selected_binary
 
 
+def _binary_supports_wq(binary):
+    metadata = _load_binary_release_metadata(binary) or {}
+    features = metadata.get("features")
+    return isinstance(features, dict) and features.get("wq_supported") is True
+
+
+def hillslope_supports_wq(wepp_bin):
+    return _binary_supports_wq(_select_wepp_binary_path(wepp_bin, prefer_hill=True))
+
+
+def _wepp_child_environment():
+    env = os.environ.copy()
+    env.pop("WEPP_WQ_CONFIG", None)
+    env.pop("WEPP_WQ_BUDGET_FILE", None)
+    return env
+
+
+def _hillslope_environment(cmd, runs_dir, run_file, wq_config):
+    env = _wepp_child_environment()
+    if wq_config is None:
+        return env
+
+    if not os.fspath(wq_config):
+        raise ValueError("WEPP WQ manifest path is empty")
+    manifest = os.path.abspath(os.path.join(runs_dir, wq_config))
+    with open(manifest, "rb") as stream:
+        if not stream.read(1):
+            raise ValueError(f"WEPP WQ manifest is empty: {manifest}")
+
+    with open(run_file, encoding="utf-8") as stream:
+        prompts = (line.partition("#")[0].strip() for line in stream)
+        values = [next(prompts, "") for _ in range(4)]
+    if values[2:] != ["1", "1"]:
+        raise ValueError("WEPP WQ requires a continuous hillslope run")
+
+    if not _binary_supports_wq(cmd[0]):
+        raise ValueError(f"Selected executable lacks WEPP WQ support: {cmd[0]}")
+    metadata = _load_binary_release_metadata(cmd[0])
+    identity = _collect_binary_identity(cmd[0])
+    if identity["binary_identity_status"] != "ok" or metadata.get("sha256") != identity["binary_sha256"]:
+        raise ValueError(f"WEPP WQ release metadata does not match executable: {cmd[0]}")
+    env["WEPP_WQ_CONFIG"] = manifest
+    return env
+
+
 def _env_float_or_default(name, default, *, min_value=None):
     raw = os.getenv(name)
     if raw in (None, ""):
@@ -1165,6 +1210,7 @@ def run_ss_batch_hillslope(wepp_id, runs_dir, wepp_bin=None, ss_batch_id=None, s
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
             cwd=runs_dir,
+            env=_wepp_child_environment(),
             universal_newlines=True,
         )
 
@@ -1196,7 +1242,7 @@ def run_ss_batch_hillslope(wepp_id, runs_dir, wepp_bin=None, ss_batch_id=None, s
 
 def run_hillslope(wepp_id, runs_dir, wepp_bin=None, status_channel=None,
                   man_relpath='', cli_relpath='', slp_relpath='', sol_relpath='',
-                  no_file_checks=False, timeout=60, timeout_retries=3):
+                  no_file_checks=False, timeout=60, timeout_retries=3, *, wq_config=None):
     
     if man_relpath != '':
         assert man_relpath.endswith('/'), man_relpath
@@ -1244,6 +1290,7 @@ def run_hillslope(wepp_id, runs_dir, wepp_bin=None, status_channel=None,
     _stderr_fn = _join(runs_dir, f'p{wepp_id}.err')
     _run_fn = _join(runs_dir, f'p{wepp_id}.run')
     _validate_run_soil_capacity(_run_fn, runs_dir, wepp_bin)
+    child_env = _hillslope_environment(cmd, runs_dir, _run_fn, wq_config)
     _log = open(_stderr_fn, 'w')
     success = False
     total_attempts = timeout_retries + 1
@@ -1294,6 +1341,7 @@ def run_hillslope(wepp_id, runs_dir, wepp_bin=None, status_channel=None,
                     stdout=subprocess.PIPE,
                     stderr=subprocess.STDOUT,
                     cwd=runs_dir,
+                    env=child_env,
                     universal_newlines=True,
                 )
 
@@ -1435,6 +1483,7 @@ def run_flowpath(fp_id, wepp_id, runs_dir, fp_runs_dir, wepp_bin=None, status_ch
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
             cwd=fp_runs_dir,
+            env=_wepp_child_environment(),
             universal_newlines=True,
         )
 
@@ -1675,7 +1724,7 @@ def run_watershed(runs_dir, wepp_bin=None, status_channel=None):
 
         # for python3.7+ universal_newlines=True -> text=True
         p = subprocess.Popen(cmd, stdin=_run, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                             cwd=runs_dir, universal_newlines=True)
+                             cwd=runs_dir, env=_wepp_child_environment(), universal_newlines=True)
         watchdog = _start_dstate_watchdog(
             "run_watershed",
             p,
@@ -1776,6 +1825,7 @@ def run_ss_batch_watershed(runs_dir, wepp_bin=None, ss_batch_id=None, status_cha
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
             cwd=runs_dir,
+            env=_wepp_child_environment(),
             universal_newlines=True,
         )
 

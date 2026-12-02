@@ -285,3 +285,18 @@ features:
     requires_features: []
     enable_dependencies: []
     disable_blockers: []
+
+  - id: weppwq
+    label: WEPP-WQ
+    nav_label: WEPP-WQ
+    section_id: wepp-wq
+    section_class: wc-stack
+    section_template: controls/wepp_wq_pure.htm
+    maturity: internal
+    internal_reason: beta
+    embargo_until: null
+    min_role: dev
+    requires_backend: any
+    requires_features: []
+    enable_dependencies: []
+    disable_blockers: []

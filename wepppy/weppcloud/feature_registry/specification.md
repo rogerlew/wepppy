@@ -440,6 +440,10 @@ controller invariants remain in force. This explicit exception governs where
 earlier unconditional Disturbed statements conflict; no other defaults change.
 Implementation conformance is pending the SUDI-01 checkpoint and validation.
 
+## WEPP-WQ internal beta
+
+WEPP-WQ is an internal beta available from Mods for developers. Its interface is embedded in the WEPP controller. Registry gating applies to the mod and its WQ inputs. Users may select a WQ-capable WEPP executable for ordinary simulations.
+
 ## Roads internal beta
 
 Mariana requested restricted testing before management use. Roger authorized reclassification on 2026-12-01, including existing users. Roads actions on every project require current Roads beta group membership and the internal acknowledgment. Project ownership, prior use and technical roles grant no exception. Existing project checks and backend requirements still apply. Shared retained results follow ordinary project read permissions.

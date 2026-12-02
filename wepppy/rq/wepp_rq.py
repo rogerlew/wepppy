@@ -81,6 +81,7 @@ from wepppy.nodb.core import (
     Watershed,
     Wepp,
 )
+from wepppy.nodb.mods.weppwq import WeppWq
 from wepppy.nodb.mods.disturbed import Disturbed
 from wepppy.nodb.redis_prep import RedisPrep, TaskEnum
 
@@ -582,6 +583,9 @@ def run_ss_batch_hillslope_rq(
         wd = get_wd(runid)
         runs_dir = _join(wd, "wepp/runs")
         StatusMessenger.publish(status_channel, f"rq:{job_id} STARTED {operation}")
+        wq = WeppWq.for_run(wd)
+        if wq and str(wepp_id) in wq.controls:
+            raise ValueError("WEPP-WQ inputs require continuous hillslope simulations.")
         status, _, duration = run_ss_batch_hillslope(
             wepp_id,
             runs_dir,
@@ -625,11 +629,13 @@ def run_hillslope_rq(runid: str, wepp_id: int, wepp_bin: str | None = None) -> t
         wd = get_wd(runid)
         runs_dir = _join(wd, "wepp/runs")
         StatusMessenger.publish(status_channel, f"rq:{job_id} STARTED {operation}")
+        wq = WeppWq.for_run(wd)
         status, _, duration = run_hillslope(
             wepp_id,
             runs_dir,
             wepp_bin=wepp_bin,
             status_channel=status_channel,
+            **({"wq_config": wq.materialize(wepp_id, runs_dir)} if wq else {}),
         )
         StatusMessenger.publish(status_channel, f"rq:{job_id} COMPLETED {operation} -> ({status}, {duration})")
         return status, duration

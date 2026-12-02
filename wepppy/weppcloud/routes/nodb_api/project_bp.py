@@ -804,3 +804,25 @@ def task_set_mod(runid, config):
         )
 
     return success_factory(state)
+
+
+@project_bp.post('/runs/<string:runid>/<config>/tasks/weppwq')
+@authorize_and_handle_with_exception_factory
+def save_weppwq_input(runid, config):
+    from wepppy.nodb.mods.weppwq import WeppWq
+
+    wd = str(load_run_context(runid, config).active_root)
+    ron = Ron.getInstance(wd)
+    if not _feature_role_enabled("weppwq") or "weppwq" not in (ron.mods or ()) or ron.readonly:
+        return error_factory("Enable WEPP-WQ in an editable beta project.", status_code=403)
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict) or data.get("action") not in ("save", "remove"):
+        return error_factory("Select Save or Remove.", status_code=400)
+    if data["action"] == "save" and not isinstance(data.get("text"), str):
+        return error_factory("Enter WQ control text before saving.", status_code=400)
+    model = WeppWq.getInstance(wd)
+    try:
+        model.set_control(data.get("hillslope"), data.get("text") if data["action"] == "save" else None)
+    except ValueError as exc:
+        return error_factory(str(exc), status_code=400)
+    return success_factory({"controls": model.controls})

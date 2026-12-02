@@ -81,6 +81,15 @@ docs:
     audience_tags: [user]
     status: active
     nav_key: usersum.weppcloud.accessibility_statement
+  - doc_id: usersum.weppcloud.wepp_wq
+    source: local
+    rel_path: wepppy/weppcloud/routes/usersum/weppcloud/wepp-wq.md
+    title: Prepare WEPP-WQ hillslope inputs
+    min_role: developer
+    category: weppcloud
+    audience_tags: [user]
+    status: active
+    nav_key: usersum.weppcloud.wepp_wq
   - doc_id: usersum.weppcloud.ag_field_mod
     source: local
     rel_path: wepppy/weppcloud/routes/usersum/weppcloud/ag_field-mod.md
