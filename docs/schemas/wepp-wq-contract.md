@@ -12,7 +12,16 @@ Verification covers mod visibility, save/remove and persisted state, generated f
 
 ## Management-driven Palouse projects
 
-Draft contract for the Palouse Agriculture Internal Beta. The effective preset selects the input workflow for the parent and its Omni children. In Palouse, each landuse management assignment is the sole user choice that drives WEPP-WQ. Its stable catalog key supplies the dated nutrient program. Preparation combines that program with the project calendar, crop lookup, modeled soil layers and documented chemistry inputs to generate the native files. Soil chemistry and deposition still need independent parameter sources.
+Proposed config for the Palouse Agriculture Internal Beta. The project’s effective `.cfg` declares who supplies the hillslope inputs.
+
+```ini
+[weppwq]
+input_source = "management"
+```
+
+Supported values are `manual` and `management`. An absent setting defaults to `manual` for existing projects. An unrecognized value is a configuration error. The Palouse preset also includes `weppwq` in `[nodb] mods`. Its Omni children inherit the same input source. Resolve this setting consistently for the initial page render, dynamic section loading, Mods menu, manual mutation endpoints and run preparation.
+
+In Palouse, each landuse management assignment is the sole user choice that drives WEPP-WQ. Its stable catalog key supplies the dated nutrient program. Preparation combines that program with the project calendar, crop lookup, modeled soil layers and documented chemistry inputs to generate the native files. Soil chemistry and deposition still need independent parameter sources.
 
 Omit the dedicated WEPP-WQ editor, navigation entry and Mods toggle for this preset. Keep WEPP-WQ enabled. Direct manual save, remove and disable requests must leave generated settings intact and explain that Palouse inputs come from landuse management. Use the existing WEPP status for a missing program or input and the run browser for generated artifacts. Keep the same executable for every hillslope and supply a manifest only for effective agricultural management, including rotations with a zero-application phase.
 
