@@ -7,6 +7,8 @@ The homelab WEPPcloud deployments use private Tailscale Serve HTTPS:
 - forest: https://forest.tail305ec9.ts.net/weppcloud/
 - forest1: https://forest1.tail305ec9.ts.net/weppcloud/
 
+Both homelab sites require tailnet access. Replace the deprecated Forest hostname `wc.bearhive.duckdns.org` with `forest.tail305ec9.ts.net` and the deprecated Forest1 hostname `wc-prod.bearhive.duckdns.org` with `forest1.tail305ec9.ts.net` in bookmarks, deployment settings and health checks. Keep the `/weppcloud/` prefix for application pages. Use `/health` for the service check and expect the response body `OK`.
+
 The operator selected local username/password login only on 2026-10-29. Disable
 all OAuth providers while preserving accounts and password hashes. This avoids
 external OAuth callback registration for private deployments. These are homelab

@@ -287,7 +287,7 @@ Phases should be staffed by fresh agents with targeted prompts. Reuse agents onl
 ### Phase 0 Handoff (2026-01-02)
 Superseded by **Phase 0b Handoff (2026-01-02)** for interchange normalization; retained for historical context.
 **Test target**
-- URL: `https://wc.bearhive.duckdns.org/weppcloud/runs/chinless-half-hour/disturbed9002/storm-event-analyzer`
+- URL: `https://forest.tail305ec9.ts.net/weppcloud/runs/chinless-half-hour/disturbed9002/storm-event-analyzer`
 - Run root: `/wc1/runs/ch/chinless-half-hour/`
 
 **Route check**
@@ -562,8 +562,8 @@ Phase 9 is split into 9a/9b/9c to keep scope clear.
 
 **Tests run**
 - `wctl run-npm test -- storm-event-analyzer`
-- `SMOKE_RUN_PATH="https://wc.bearhive.duckdns.org/weppcloud/runs/multiplicative-lath/disturbed9002/storm-event-analyzer" wctl run-npm smoke -- tests/smoke/storm-event-analyzer.spec.js`
-- `SMOKE_RUN_PATH="https://wc.bearhive.duckdns.org/weppcloud/runs/chinless-half-hour/disturbed9002/storm-event-analyzer" wctl run-npm smoke -- tests/smoke/storm-event-analyzer.spec.js`
+- `SMOKE_RUN_PATH="https://forest.tail305ec9.ts.net/weppcloud/runs/multiplicative-lath/disturbed9002/storm-event-analyzer" wctl run-npm smoke -- tests/smoke/storm-event-analyzer.spec.js`
+- `SMOKE_RUN_PATH="https://forest.tail305ec9.ts.net/weppcloud/runs/chinless-half-hour/disturbed9002/storm-event-analyzer" wctl run-npm smoke -- tests/smoke/storm-event-analyzer.spec.js`
 
 #### Phase 9b: Omni compare scenario column
 - If the project has the Omni mod, add a "Compare to Omni Scenario" select to the Hydrology Characteristics panel.

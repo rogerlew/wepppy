@@ -800,8 +800,8 @@ reads if any adapter is uninitialized or source compatibility is unexplained.
 
 ### 11.3 Forest1 — production-compose rehearsal
 
-Target the test-production web stack at `wc-prod.bearhive.duckdns.org`, not the
-`forest1-batch` companion project. Use the installed production `wctl` preset
+From the tailnet, target the test-production web stack at `forest1.tail305ec9.ts.net`.
+The `forest1-batch` companion project runs separately. Use the installed production `wctl` preset
 and `/workdir/wepppy/scripts/deploy-production.sh`. `docker/README.md` requires
 the exact no-argument deploy twice for forest1 release evidence, with existing
 CAPTCHA/login/session and real RQ/DEVAL artifact checks between runs. Preserve

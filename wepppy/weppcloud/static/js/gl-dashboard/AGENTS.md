@@ -7,15 +7,15 @@ Developer quick-reference for the GL Dashboard modules. Full contracts and conve
 Refactor complete; main file is thin wiring. See [`REFACTOR_PLAN.md`](./REFACTOR_PLAN.md) for history, and `README.md` here for current module contracts.
 
 ### Test URLs for Regression Validation
-- **Primary:** `https://wc.bearhive.duckdns.org/weppcloud/runs/minus-farce/disturbed9002_wbt/gl-dashboard`
-- **Secondary:** `https://wc.bearhive.duckdns.org/weppcloud/runs/walk-in-obsessive-compulsive/disturbed9002_wbt/gl-dashboard`
+- **Primary:** `https://forest.tail305ec9.ts.net/weppcloud/runs/minus-farce/disturbed9002_wbt/gl-dashboard`
+- **Secondary:** `https://forest.tail305ec9.ts.net/weppcloud/runs/walk-in-obsessive-compulsive/disturbed9002_wbt/gl-dashboard`
 
 ### Quick Test Commands
 ```bash
 cd wepppy/weppcloud/static-src
-GL_DASHBOARD_URL="https://wc.bearhive.duckdns.org/weppcloud/runs/minus-farce/disturbed9002_wbt/gl-dashboard" \
+GL_DASHBOARD_URL="https://forest.tail305ec9.ts.net/weppcloud/runs/minus-farce/disturbed9002_wbt/gl-dashboard" \
   npm run smoke -- tests/smoke/gl-dashboard-*.spec.js
-GL_DASHBOARD_URL="https://wc.bearhive.duckdns.org/weppcloud/runs/walk-in-obsessive-compulsive/disturbed9002_wbt/gl-dashboard" \
+GL_DASHBOARD_URL="https://forest.tail305ec9.ts.net/weppcloud/runs/walk-in-obsessive-compulsive/disturbed9002_wbt/gl-dashboard" \
   npm run smoke -- tests/smoke/gl-dashboard-*.spec.js
 ```
 

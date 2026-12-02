@@ -7,7 +7,7 @@ Use HTTPS and a 20-minute timeout.
 
 ### Environment
 - Repo: `/workdir/wepppy`
-- Host: `wc.bearhive.duckdns.org` (HTTPS required)
+- Host: `forest.tail305ec9.ts.net` (HTTPS required)
 - Script: `docs/culvert-at-risk-integration/dev-package/scripts/submit_payload.py`
 - Payload: `tests/culverts/test_payloads/santee_mini_4culverts/payload.zip`
 - Timeout: 1200 seconds (20 minutes)
@@ -22,7 +22,7 @@ wctl ps
 2) Submit payload (inside weppcloud container + venv)
 ```
 wctl exec weppcloud bash -lc "source /opt/venv/bin/activate && \
-  WEPPCLOUD_HOST=wc.bearhive.duckdns.org \
+  WEPPCLOUD_HOST=forest.tail305ec9.ts.net \
   python docs/culvert-at-risk-integration/dev-package/scripts/submit_payload.py \
   --payload tests/culverts/test_payloads/santee_mini_4culverts/payload.zip \
   --timeout-seconds 1200 --poll-seconds 5"

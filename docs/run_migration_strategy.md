@@ -52,7 +52,7 @@
 - Admin-only panel to import runs from a source host (default `wepp.cloud`) using the wget script or HTTP. Inputs: host, runid, config, target path (defaults to standard root), source run token (optional) for private-run sources.
 - Focus action: “Sync + register” → uses `run_sync_rq` to download via aria2c inside the container, write `.provenance.json`, and register the run in the migrations table if not already present. Include an owner email field so an admin can assign/run ownership on import.
 - Backed by an `run_sync_rq` job emitting to `<runid>:run_sync` channel: steps include aria2c download, checksum/size verification, provenance write, and registration; trait scans/migrations remain separate follow-up actions.
-- Dev → prod: admins can point the host to `wc.bearhive.duckdns.org` to push a dev run upstream; keep this guarded by an explicit “allow push” flag.
+- Dev → prod: admins with tailnet access can select `forest.tail305ec9.ts.net` as the source of a dev run. Keep this guarded by an explicit “allow push” flag.
 
 ## Admin run-sync dashboard implementation plan (agent-ready)
 - **Scope:** Add a new admin-only dashboard to sync/import runs from remote WEPPcloud hosts, register provenance, and show job status. No migrations run here.
@@ -77,7 +77,7 @@
   - Mirror archive dashboard pattern: reuse StatusMessenger; channel `<runid>:run_sync`; events: `ENQUEUED`, `DOWNLOADING`, `CHECKSUM_OK`, `REGISTERED`, `COMPLETE`, `EXCEPTION`.
 - **Validation/guards:**
   - Require admin auth; refuse overwrite if `.nodb` lock active; allow overwrite of existing run with explicit checkbox.
-  - When `allow_push` true and host is `wc.bearhive.duckdns.org`, ensure auth token present.
+  - When `allow_push` is true and the host is `forest.tail305ec9.ts.net`, require an auth token.
 - **Testing:**
   - Unit: stub aria2c call; assert provenance write and DB upsert.
   - Routes: verify admin-only access; API enqueues job with expected payload.

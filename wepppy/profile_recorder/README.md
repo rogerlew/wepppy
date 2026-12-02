@@ -222,7 +222,7 @@ Playback expects `capture/events.jsonl` and optionally `run/` for complete works
 | `PROFILE_PLAYBACK_RUN_ROOT` | `$BASE/runs` | Clean workspace destination for replays (UUID-named sandboxes) |
 | `PROFILE_PLAYBACK_FORK_ROOT` | `$BASE/fork` | Fork artifact storage (UUID suffix from generated run id) |
 | `PROFILE_PLAYBACK_ARCHIVE_ROOT` | `$BASE/archive` | Archive output storage (per-archive UUID) |
-| `PROFILE_PLAYBACK_BASE_URL` | `https://wc.bearhive.duckdns.org/weppcloud` | Target WEPPcloud instance |
+| `PROFILE_PLAYBACK_BASE_URL` | Set explicitly on Forest | Target WEPPcloud instance. Use `https://forest.tail305ec9.ts.net/weppcloud` from the tailnet. |
 | `ADMIN_EMAIL` | *(required)* | Admin credentials for automated login |
 | `ADMIN_PASSWORD` | *(required)* | Admin credentials for automated login |
 | `PROFILE_PLAYBACK_COLOR` | `auto` | ANSI color toggle (`0`/`false` to disable) |
@@ -436,7 +436,7 @@ profile-playback:
   environment:
     ADMIN_EMAIL: admin@example.org
     ADMIN_PASSWORD: "${ADMIN_PASSWORD}"
-    PROFILE_PLAYBACK_BASE_URL: https://wc.bearhive.duckdns.org/weppcloud
+    PROFILE_PLAYBACK_BASE_URL: https://forest.tail305ec9.ts.net/weppcloud
 ```
 
 Ensure `wepppy-test-engine-data` volume is writable and `ADMIN_*` credentials match a PowerUser account in the target WEPPcloud instance.

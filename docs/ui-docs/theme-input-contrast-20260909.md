@@ -40,6 +40,6 @@ The full report retains 59 unrelated contrast failures in optional preference th
 
 Run the canonical browser check with:
 
-    wctl run-playwright --suite theme-metrics --base-url https://wc.bearhive.duckdns.org/weppcloud --no-create-run
+    wctl run-playwright --suite theme-metrics --base-url https://forest.tail305ec9.ts.net/weppcloud --no-create-run
 
 Full machine-readable and Markdown reports are generated at `wepppy/weppcloud/static-src/test-results/theme-metrics/theme-contrast.{json,md}`. CSS is served directly; no generated theme or controller bundle needed rebuilding. Forest web was restarted to load updated gallery metadata; production was not deployed. Existing browser sessions may require a hard refresh for cached CSS.

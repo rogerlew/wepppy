@@ -51,7 +51,7 @@ Times depend on cache state and machine I/O; use `observed.log` for per-step tim
 
 ## Test Data & Reference Run
 - Observed CSV fixture: `tests/data/observed/CedarRv_WA.csv`.
-- Reference run: `https://wc.bearhive.duckdns.org/weppcloud/runs/unpresidential-shabbiness/disturbed9002/`
+- Reference run: `https://forest.tail305ec9.ts.net/weppcloud/runs/unpresidential-shabbiness/disturbed9002/`
   - Run directory: `/wc1/runs/un/unpresidential-shabbiness`
   - Config: `disturbed9002`
 - Note: running the observed regression test overwrites `<run>/observed/` outputs and updates `observed.nodb`.

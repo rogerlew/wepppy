@@ -110,7 +110,7 @@ Playback also looks for `capture/seed/uploads/<type>` when rebuilding multipart 
 - Environment knobs:
   - `PROFILE_PLAYBACK_ROOT` – profile library root (defaults to `/workdir/wepppy-test-engine-data/profiles`).
   - `PROFILE_PLAYBACK_RUN_ROOT`, `PROFILE_PLAYBACK_FORK_ROOT`, `PROFILE_PLAYBACK_ARCHIVE_ROOT` – sandbox destinations for run, fork, and archive artifacts.
-  - `PROFILE_PLAYBACK_BASE_URL` – default WEPPcloud origin (`https://wc.bearhive.duckdns.org/weppcloud`).
+  - `PROFILE_PLAYBACK_BASE_URL` – set the Forest playback origin explicitly (`https://forest.tail305ec9.ts.net/weppcloud`).
   - `PROFILE_PLAYBACK_COLOR` / `NO_COLOR` – toggle ANSI color output (`True` by default unless `NO_COLOR` is set).
   - `ADMIN_EMAIL` / `ADMIN_PASSWORD` – required for automated authentication when a raw cookie is not supplied.
 - Streaming output arrives via an asyncio queue; each log line is formatted with ANSI colors:

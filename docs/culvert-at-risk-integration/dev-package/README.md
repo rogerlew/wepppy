@@ -562,10 +562,10 @@ python scripts/submit_payload.py --payload payload.zip
 WEPPCLOUD_TOKEN=token-value python scripts/submit_payload.py --payload payload.zip
 
 # Submit to test server (development)
-WEPPCLOUD_HOST=wc.bearhive.duckdns.org python scripts/submit_payload.py --payload payload.zip
+WEPPCLOUD_HOST=forest.tail305ec9.ts.net python scripts/submit_payload.py --payload payload.zip
 
 # Or use --host flag
-python scripts/submit_payload.py --payload payload.zip --host wc.bearhive.duckdns.org
+python scripts/submit_payload.py --payload payload.zip --host forest.tail305ec9.ts.net
 
 # With pre-computed hash/size (skips local computation)
 python scripts/submit_payload.py --payload payload.zip \
@@ -610,12 +610,12 @@ python scripts/submit_payload.py --payload payload.zip --token-file /path/to/tok
 python scripts/build_payload.py "MyProject" --output payload.zip
 
 # 2. Submit to test server and wait for completion
-WEPPCLOUD_HOST=wc.bearhive.duckdns.org \
+WEPPCLOUD_HOST=forest.tail305ec9.ts.net \
 WEPPCLOUD_TOKEN=$MY_TOKEN \
 python scripts/submit_payload.py --payload payload.zip
 
 # 3. Results will be available at:
-#    https://wc.bearhive.duckdns.org/weppcloud/culverts/<batch_uuid>/browse/
+#    https://forest.tail305ec9.ts.net/weppcloud/culverts/<batch_uuid>/browse/
 ```
 
 ### Observability Output

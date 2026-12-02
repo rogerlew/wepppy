@@ -10,7 +10,7 @@ tests/culverts/test_payloads/santee_10m_no_hydroenforcement/payload.zip  (~1.5 M
 Quick submit to test server:
 ```bash
 # Either export WEPPCLOUD_TOKEN, or set it in scripts/.env (submit_payload.py auto-loads it).
-WEPPCLOUD_HOST=wc.bearhive.duckdns.org \
+WEPPCLOUD_HOST=forest.tail305ec9.ts.net \
 WEPPCLOUD_TOKEN=$MY_RQ_ENGINE_TOKEN \
 python submit_payload.py \
   --payload /workdir/wepppy/tests/culverts/test_payloads/santee_10m_no_hydroenforcement/payload.zip
@@ -211,10 +211,10 @@ python submit_payload.py --payload /path/to/payload.zip
 WEPPCLOUD_TOKEN=token-value python submit_payload.py --payload payload.zip
 
 # Submit to test server
-WEPPCLOUD_HOST=wc.bearhive.duckdns.org python submit_payload.py --payload payload.zip
+WEPPCLOUD_HOST=forest.tail305ec9.ts.net python submit_payload.py --payload payload.zip
 
 # Or use --host flag
-python submit_payload.py --payload payload.zip --host wc.bearhive.duckdns.org
+python submit_payload.py --payload payload.zip --host forest.tail305ec9.ts.net
 
 # With pre-computed hash/size (skips local computation)
 python submit_payload.py --payload payload.zip \
@@ -262,21 +262,21 @@ python /workdir/wepppy/docs/culvert-at-risk-integration/dev-package/scripts/buil
 
 # 2. Submit to test server and wait for completion
 #    NOTE: This uses the rq-engine bearer token (WEPPCLOUD_TOKEN).
-WEPPCLOUD_HOST=wc.bearhive.duckdns.org \
+WEPPCLOUD_HOST=forest.tail305ec9.ts.net \
 WEPPCLOUD_TOKEN=$MY_RQ_ENGINE_TOKEN \
 python /workdir/wepppy/docs/culvert-at-risk-integration/dev-package/scripts/submit_payload.py \
     --payload santee_payload.zip
 
 # 3. Download the skeleton archive
 #    NOTE: This uses the batch-scoped browse/download token (browse_token).
-WEPPCLOUD_HOST=wc.bearhive.duckdns.org \
+WEPPCLOUD_HOST=forest.tail305ec9.ts.net \
 WEPPCLOUD_BROWSE_TOKEN=$MY_BROWSE_TOKEN \
 python /workdir/wepppy/docs/culvert-at-risk-integration/dev-package/scripts/download_skeletons.py \
     --batch-uuid <batch_uuid> \
     --out /tmp/weppcloud_run_skeletons.zip
 
 # 4. Results will be available at:
-#    https://wc.bearhive.duckdns.org/weppcloud/culverts/<batch_uuid>/browse/   (interactive)
+#    https://forest.tail305ec9.ts.net/weppcloud/culverts/<batch_uuid>/browse/   (interactive)
 ```
 
 ### Observability
