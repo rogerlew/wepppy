@@ -17,6 +17,22 @@ The plain Palouse preset already declares an empty module list. It currently dis
 
 The interface card and run header take their maturity label from the configuration registry. WEPP-WQ currently uses the developer-role internal beta policy. [Feature and configuration registry specification](../../wepppy/weppcloud/feature_registry/specification.md)
 
+## Geographic boundary
+
+Use EPA Level IV ecoregion **10h, Palouse Hills**, as the regional boundary for the Internal Beta. It covers the core Palouse hills of eastern Washington and adjacent Idaho. Farms farther into the surrounding dryland wheat region may fall outside this footprint. NLCD and the management catalog still determine the hillslope assignments within an admitted project. [EPA ecoregion description](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=94000JSW.TXT)
+
+The new Palouse Agriculture preset uses these map settings.
+
+```ini
+[map]
+boundary = "static/mods/palouse/palouse-hills.geojson"
+boundary_check = "intersects"
+```
+
+The WBT channel workflow checks the requested processing extent, including the bounds of an uploaded DEM. Any overlap or edge contact qualifies, and the workflow processes the entire accepted extent. The DEM for Hangman Creek example `mdobre-undimmed-cellulite` intersects the boundary. About 62% of its delineated watershed lies inside 10h, measured from `dem/wbt/bound.WGS.geojson` in CONUS Albers equal-area coordinates. [Channel delineation map boundary contract](channel-delineation-map-boundary-contract.md)
+
+**Asset provenance.** Select `US_L4CODE = '10h'` from EPA’s national `us_eco_l4_no_st` shapefile without state boundaries. Export the single polygon to RFC 7946 longitude/latitude in WGS 84 at seven decimal places, preserving all 1,605 ring coordinates. The polygon covers approximately 5,516 km². Source archive SHA-256 is `7d01a1a5802af0da0f7afbb0a8cd04d1e1756ac4d143f1a3efe73ab694051acd`. [Boundary GeoJSON](../../wepppy/weppcloud/static/mods/palouse/palouse-hills.geojson) · [EPA GIS downloads](https://www.epa.gov/eco-research/level-iii-and-iv-ecoregions-continental-united-states) · [Source shapefile archive](https://dmap-prod-oms-edc.s3.us-east-1.amazonaws.com/ORD/Ecoregions/us/us_eco_l4.zip)
+
 ## Hillslope assignment
 
 1. **Build Landuse.** After WBT delineation, use the dominant National Land Cover Database (NLCD) class for each hillslope. The Palouse map entry for class 82 (Cultivated Crops) supplies one complete default treatment. Other classes, including class 81 (Pasture/Hay), retain their landcover-specific managements.
@@ -86,6 +102,7 @@ Require an executable declaring `wq_supported: true`. If an agricultural assignm
 ## MVP acceptance
 
 - Create a Palouse Agriculture run with beta access. Verify the Internal Beta label, WBT delineation, selectable hillslopes, required WEPP-WQ module, and absence of Disturbed. Confirm a caller without beta access cannot launch the preset through the UI or a direct creation request.
+- Verify channel delineation admits the Hangman Creek example DEM and a processing extent touching the boundary. A disjoint extent near Boise must return `channel_extent_outside_boundary`.
 - Build landuse in a watershed with cropland and noncropland. Verify class 82 receives the documented rotation, tillage, and fertilizer key and a pasture or forest hillslope receives its own management. Verify both selectors offer the same treatment keys and descriptions, including distinct fertilizer levels that share a management file.
 - Use Apply Mapping Edits to change the default cropland row. Verify every default cropland hillslope gets the replacement key and the noncropland row retains its key. Use Modify Landuse to give one of those cropland hillslopes a different tillage treatment. After reload, verify that override, the remaining bulk assignments, and their summary areas. Repeat the last edit to confirm it is stable.
 - Prepare and run WEPP. Trace the selected hillslope IDs to their generated `wepp/runs/p*.man` inputs. Check the crop sequence across a rotation boundary and the operations that distinguish the two tillage treatments. Confirm normal WEPP outputs exist for the run. This verifies delivery of the chosen treatments. Evaluating their erosion accuracy requires field observations.
