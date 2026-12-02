@@ -6,11 +6,13 @@ Developers with internal-beta access can prepare water-quality inputs for contin
 2. Choose **New hillslope input**, enter the WEPP hillslope ID, and paste the prepared WQ control-file text. Use the WEPP ID assigned to the hillslope. A TOPAZ ID identifies a different numbering system.
 3. Place `cropReferenceNumbers.dat` in the manifest directory; it maps the crop names read by Forest to crop database IDs. Stage the referenced crop, pesticide, fertilizer, atmospheric, chemical management and soil chemistry files for the run. Each OFE's management and soil chemistry entries are followed by one line of buried-residue fractions, in surface-to-depth order. For example, `0.25 0.75` allocates 25% and 75% to two active layers. Supply one fraction per active layer summing to one.
 4. Choose **Save hillslope input**. To edit an existing entry, select its ID under **Saved hillslope inputs**. **Remove saved input** clears that hillslope's selection.
-5. Check the executable in **WEPP Advanced Options → WEPP Exec** before starting a simulation. Saving works before a compatible binary is installed. For this beta, select **wepp_261201_wqbeta**. The runner picks the companion hillslope executable. Other users can select that same binary for ordinary WEPP runs.
+5. Check the executable in **WEPP Advanced Options → WEPP Exec** before starting a simulation. Saving works before a compatible binary is installed. For this beta, select **wepp_261201_wqbeta2**. The runner picks the companion hillslope executable. Other users can select that same binary for ordinary WEPP runs.
 
 The worker writes the saved input as `p<ID>.wq` in the scenario's runs directory. Hillslopes without entries run normally. Disabling WEPP-WQ preserves saved settings and turns off manifest selection. A contrast replays the source hillslope passes. Channel water-quality routing and single-storm chemistry are outside this beta.
 
 ## Results and supported inputs
+
+The beta2 release prints large sediment yields and supports constant, interpolated, and explicitly listed annual wet deposition. Its uncalibrated plot reconstructions overpredicted several nutrient losses. Treat beta results as experimental.
 
 After a successful run, open `wepp/runs/p<ID>.wq.dailyChemicals.txt` in the run browser for the daily records by OFE and active layer. The companion `.chemgraph.txt` is an empty legacy interface file. Scheduled fertilizer and pesticide inputs are supported. Automatic fertilizer operation 11, changing layer layouts, and different active layer counts between OFEs require further model work. Surface and sediment-bound exports are reported per OFE; watershed outlet chemistry is outside this beta.
 

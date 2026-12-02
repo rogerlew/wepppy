@@ -666,6 +666,7 @@ def hillslope_supports_wq(wepp_bin):
 def _wepp_child_environment():
     env = os.environ.copy()
     env.pop("WEPP_WQ_CONFIG", None)
+    env.pop("WEPP_WQ_BUDGET_FILE", None)
     return env
 
 

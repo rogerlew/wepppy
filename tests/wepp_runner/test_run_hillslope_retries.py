@@ -218,6 +218,8 @@ def test_run_hillslope_missing_input_uses_defaults_when_env_non_finite(monkeypat
 def test_wq_selection_is_per_invocation(monkeypatch, tmp_path):
     module = wepp_runner_module
     monkeypatch.setenv("WEPP_WQ_CONFIG", "another-scenario")
+    monkeypatch.setenv("WEPP_WQ_BUDGET_FILE", "another-budget")
+    assert "WEPP_WQ_BUDGET_FILE" not in module._wepp_child_environment()
     manifest = tmp_path / "p1.wq"
     manifest.write_text("control data")
     deck = tmp_path / "p1.run"
@@ -234,6 +236,7 @@ def test_wq_selection_is_per_invocation(monkeypatch, tmp_path):
     monkeypatch.setattr(module, "_load_binary_release_metadata", lambda _: metadata)
     env = module._hillslope_environment(command, tmp_path, deck, manifest.name)
     assert env["WEPP_WQ_CONFIG"] == str(manifest)
+    assert "WEPP_WQ_BUDGET_FILE" not in env
     assert module.os.environ["WEPP_WQ_CONFIG"] == "another-scenario"
     with pytest.raises(FileNotFoundError):
         module._hillslope_environment(command, tmp_path, deck, "missing")
