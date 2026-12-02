@@ -29,3 +29,5 @@ The broad worktree run stopped at the existing PRISM historic dewpoint regressio
 The six-year physical trial isolated the Hangman day-288 planting/harvest collision and verified the corrected winter crop across three cycles. The candidate uses a regional harvest-date proxy. Its fertilizer treatment and mixed-watershed acceptance remain open. [Native diagnosis and candidate](artifacts/20261202_wheat_lentil.md)
 
 The owner-approved regional calendar retains both Hangman drilling dates and sets lentil and wheat harvests to August 25 and August 15 respectively. The six-year physical trial reproduced the intended crop order in each cycle. [Accepted calendar](../../adrs/ADR-0162-palouse-wheat-lentil-calendar.md)
+
+The six-year wheat–lentil fertilizer comparison passed dated N-input and ledger closure checks at 45 and 90 lb N/ac. Beta 2 emitted zero harvest N and P despite positive grain yields. Mixed-watershed and Omni acceptance remain open. [Native coupling finding and evidence](../../adrs/ADR-0162-palouse-wheat-lentil-calendar.md#fertilizer-comparison-and-beta-2-limitation)

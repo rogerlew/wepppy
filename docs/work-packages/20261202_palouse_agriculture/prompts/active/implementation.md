@@ -54,6 +54,8 @@ Run focused tests via `wctl run-pytest` as each milestone lands. From the implem
 
 ## Surprises & Discoveries
 
+The prepared wheat–lentil pair delivered the expected N masses on all three autumn planting dates. Grain nutrients were absent from both ledgers at harvest. Validate an upstream harvest fix before accepting nutrient-loss outputs. [Coupling evidence](../../../../adrs/ADR-0162-palouse-wheat-lentil-calendar.md#fertilizer-comparison-and-beta-2-limitation)
+
 The legacy map assigns corn/soybean to class 82. The existing map also tags pasture as agriculture, so a tag alone cannot identify a publishable treatment. Omni currently initializes Disturbed before dispatch by scenario type. Each behavior has a regression case above.
 
 ## Decision Log
