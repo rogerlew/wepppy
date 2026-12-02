@@ -1,19 +1,21 @@
-# Experimental Palouse Agriculture interface
+# Palouse Agriculture interface
 
-**Status** — Draft specification, December 2, 2026.
+**Status** — Draft specification, December 2, 2026. Proposed interface maturity is **Internal Beta**, matching WEPP-WQ.
 
-A user can delineate a Palouse watershed and assign a crop rotation, tillage treatment, and fertilizer program to one or more hillslopes in one **Modify Landuse** action. The catalog supplies the field operations for WEPP and the dated nutrient applications for an enabled WEPP-WQ hillslope run.
+A user can delineate a Palouse watershed and assign a crop rotation, tillage treatment, and fertilizer program to one or more hillslopes in one **Modify Landuse** action. The catalog supplies the field operations for WEPP and the dated nutrient applications for WEPP-WQ. Two fertilizer levels can share the same physical field operations, so a fertilizer comparison requires hillslope chemistry to distinguish the treatments.
 
 ## Project configuration
 
 | Setting | MVP behavior |
 | --- | --- |
-| Interface | Offer **Palouse Agriculture** under **Experimental**. Start with the plain `palouse` configuration. |
+| Interface | Base the new **Palouse Agriculture** preset on the plain `palouse` configuration. Register it as Internal Beta using `maturity: internal`, `internal_reason: beta`, `min_role: dev`, and `requires_backend: wbt`. Apply the WEPP-WQ beta access policy to project launch, including direct creation requests. |
 | Delineation | Set `watershed.delineation_backend = "wbt"`. Use the normal WEPPcloud WhiteboxTools (WBT) workflow to build the watershed and its selectable hillslopes. |
-| Modules | Exclude `disturbed` from the effective modules. Creating a run, building landuse and soils, assigning treatments, and running WEPP must work without Disturbed or soil burn severity inputs. |
+| Modules | Enable `weppwq` at project creation and require it for the life of this preset. Exclude `disturbed` from the effective modules. Creating a run, building landuse and soils, assigning treatments, and running WEPP must work without Disturbed or soil burn severity inputs. |
 | Landuse | Enable `landuse.enable_landuse_change` and select a Palouse-specific JSON management map. The landuse build and Modify Landuse must resolve entries from the same map. |
 
 The plain Palouse preset already declares an empty module list. It currently disables landuse editing and inherits the TOPAZ delineation default. The existing `0-wbt` preset provides a WBT configuration example with an empty module list. [Palouse preset](../../wepppy/nodb/configs/palouse.cfg) · [WBT preset](../../wepppy/nodb/configs/0-wbt.cfg)
+
+The interface card and run header take their maturity label from the configuration registry. WEPP-WQ currently uses the developer-role internal beta policy. [Feature and configuration registry specification](../../wepppy/weppcloud/feature_registry/specification.md)
 
 ## Hillslope assignment
 
@@ -55,12 +57,19 @@ For barley and the intermediate- and low-rainfall fallow rotations, select rates
 
 **WEPP-WQ inputs.** Record the source, crop phase, application date relative to seeding, product analysis, nutrient rate and units, and placement for each scheduled event. Document the P basis (elemental P or P₂O₅) when P is applied. A Hangman Creek implement date can anchor timing, but its `FERT_A` label supplies neither product analysis nor dose. An unknown application remains unresolved. A documented zero produces no fertilizer event for that phase.
 
-For a continuous hillslope with WEPP-WQ enabled, resolve its map ID to its WEPP hillslope ID, expand the program into actual simulation dates, and write scheduled fertilizer operations (code 3) in the chemical management input for each applicable overland flow element. Its `p<ID>.wq` manifest references that input. Convert nutrient rates to kg of **product** per hectare using the documented analysis and supply the surface placement fraction. Use the existing beta access, executable, shared chemistry inputs, and soil-layer contract. Ordinary erosion runs use the selected physical management. [WEPP-WQ hillslope input contract](wepp-wq-contract.md)
+## Required WEPP-WQ execution
+
+Run continuous WEPP-WQ on every hillslope assigned a Palouse agricultural catalog entry, including the initial cropland assignment. A pulse phase with zero applied N still has soil and residue chemistry and must produce daily chemistry results. Noncropland hillslopes can use standard WEPP. The beta reports hillslope chemistry. Watershed outlet nutrient loads are outside the MVP.
+
+During preparation, resolve the map ID to the WEPP hillslope ID and generate its `p<ID>.wq` manifest and referenced inputs from the selected catalog entry. Expand the rotation into simulation dates and write scheduled fertilizer operations (code 3) in each applicable overland flow element’s chemical management file. Convert nutrient rates to kg of **product** per hectare using the documented analysis and supply the surface placement fraction. Users assign a treatment once in Modify Landuse. The catalog and preparation step supply the manifest, shared chemistry files, and soil-layer inputs.
+
+Require an executable declaring `wq_supported: true`. If an agricultural assignment lacks its expected manifest or referenced inputs, stop the run and identify the hillslope and missing input. If the executable lacks WQ support, identify the incompatible executable. The shared WEPP-WQ runner uses saved per-hillslope settings to select chemistry, so the preset must check coverage against the assignments before execution. [WEPP-WQ hillslope input contract](wepp-wq-contract.md)
 
 ## MVP acceptance
 
-- Create an Experimental Palouse Agriculture run. Verify its effective backend is WBT, its effective modules exclude Disturbed, and delineation yields hillslopes selectable in Modify Landuse.
+- Create a Palouse Agriculture run with beta access. Verify the Internal Beta label, WBT delineation, selectable hillslopes, required WEPP-WQ module, and absence of Disturbed. Confirm a caller without beta access cannot launch the preset through the UI or a direct creation request.
 - Build landuse in a watershed with cropland and noncropland. Verify class 82 receives the documented initial assignment and each offered treatment resolves to a readable management file.
 - Apply one treatment to two hillslopes, then change one to a different tillage treatment. After reload, verify both assignments, their areas, and an untouched hillslope. Repeat the last edit to confirm it is stable.
 - Prepare and run WEPP. Trace the selected hillslope IDs to their generated `wepp/runs/p*.man` inputs. Check the crop sequence across a rotation boundary and the operations that distinguish the two tillage treatments. Confirm normal WEPP outputs exist for the run. This verifies delivery of the chosen treatments. Evaluating their erosion accuracy requires field observations.
-- On the same wheat–lentil rotation and tillage, switch one of two hillslopes from Reference N to Reduced N. Reload and verify both keys. Prepare an enabled WEPP-WQ run and follow both manifests to their chemistry schedules. Reconstruct applied N from product mass and composition. Verify 90 versus 45 lb N/ac in the winter wheat phase, the autumn application date across the year boundary, zero fertilizer events in the modeled lentil phase, and matching physical crop and tillage operations. Confirm the run produces the hillslope daily chemistry output.
+- On the same wheat–lentil rotation and tillage, switch one of two hillslopes from Reference N to Reduced N. Reload and verify both keys. Prepare the Palouse run and follow both manifests to their chemistry schedules. Reconstruct applied N from product mass and composition. Verify 90 versus 45 lb N/ac in the winter wheat phase, the autumn application date across the year boundary, zero fertilizer events in the modeled lentil phase, and matching physical crop and tillage operations. Verify a fresh `p<ID>.wq.dailyChemicals.txt` for each agricultural hillslope, including daily records in the lentil phase.
+- Exercise an unsupported executable and a missing required agricultural chemistry input separately. Check that each prevents a successful run and reports the cause. In the mixed cropland/noncropland case, verify the noncropland hillslope still produces its ordinary erosion output.
