@@ -587,6 +587,10 @@ Feedback mechanisms:
 
 ## 📋 Backlog
 
+### Palouse Agriculture Internal Beta
+
+Implementation is queued. First select the class-82 default and verify the launch catalog against the Hangman Creek managements and fertilizer sources. [Work package](docs/work-packages/20261202_palouse_agriculture/package.md) · [ExecPlan](docs/work-packages/20261202_palouse_agriculture/prompts/active/implementation.md)
+
 ### Features Export standalone GeoJSON compatibility
 
 **Status**: Backlog; existing format limitation observed during MOFE validation.
