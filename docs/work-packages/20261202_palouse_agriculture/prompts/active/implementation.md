@@ -9,7 +9,8 @@ Starting at `add6ddd54`, deliver a developer-role Internal Beta for comparing ro
 - [x] 2026-12-02 22:00 UTC — Locate existing boundary, management sources, beta 2 pair and canonical soil behavior. Register implementation package.
 - [x] Commit the reviewed interface contract at `6bd1c2620`.
 - [x] Record the approved class-82 wheat–barley–fallow rotation.
-- [ ] Resolve the launch treatment and the separate Hangman wheat–lentil calendar.
+- [x] Diagnose the zero-yield Hangman calendar and verify a corrected physical candidate over three cycles. [Native diagnosis](../../artifacts/20261202_wheat_lentil.md)
+- [ ] Validate the wheat–lentil fertilizer comparison and launch treatment in the application.
 - [ ] Wire and validate the preset, entitlement, boundary and exact map.
 - [ ] Persist landcover provenance and verify both landuse edit paths.
 - [ ] Prepare and execute a mixed parent with management-owned WEPP-WQ.
@@ -64,3 +65,5 @@ The legacy map assigns corn/soybean to class 82. The existing map also tags past
 ## Outcomes & Retrospective
 
 The contract and independent implementation slices are recorded in the tracker. Source inventory and native crop-calendar trials are complete. The class-82 tillage and fertilizer treatment, runtime wiring, generated inputs, native comparisons and independent release reviews remain open.
+
+The original Hangman wheat phase plants immediately before harvest on day 288. A phased candidate using regional harvest day 227 produced three positive wheat harvests after autumn sowing. The wheat–lentil N comparison remains open.

@@ -1,0 +1,19 @@
+calendar,climate_year,crop,harvest_day,yield_kg_m2
+original,2008,lentil proxy,258,0.107
+original,2009,winter wheat,288,0.000
+original,2010,lentil proxy,258,0.091
+original,2011,winter wheat,288,0.000
+original,2012,lentil proxy,258,0.133
+original,2013,winter wheat,288,0.000
+date-only,2008,lentil proxy,258,0.107
+date-only,2009,winter wheat,227,1.008
+date-only,2010,lentil proxy,258,0.092
+date-only,2011,winter wheat,227,0.564
+date-only,2012,lentil proxy,258,0.132
+date-only,2013,winter wheat,227,0.829
+phased,2008,lentil proxy,258,0.107
+phased,2009,winter wheat,227,1.049
+phased,2010,lentil proxy,258,0.092
+phased,2011,winter wheat,227,0.659
+phased,2012,lentil proxy,258,0.131
+phased,2013,winter wheat,227,0.845
