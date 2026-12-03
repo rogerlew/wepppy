@@ -16,6 +16,8 @@ The worker writes the saved input as `p<ID>.wq` in the scenario's runs directory
 
 Ask a Root administrator for the **Palouse Agriculture** feature group and acknowledge Internal access on your Profile. Then open **Interfaces** and scroll to the end of **Site Specific Resources**. Under **WEPP-WQ for Palouse Agriculture**, choose **Start Palouse Agriculture run**.
 
+The run map opens with the **Palouse Hills boundary** outlined. Choose a processing extent that overlaps this region.
+
 Select a rotation, tillage and nitrogen program in Landuse. New Palouse projects use **wepp_261202_wqbeta4**. Each agricultural hillslope gets its assigned fertilizer schedule. Pasture and other noncropland use the same executable without chemistry. Compare the same hillslope across Agriculture scenarios to see treatment differences.
 
 For projects run with beta 2 or beta 3, select **wepp_261202_wqbeta4** in **WEPP Advanced Options → WEPP Exec**. Rerun the parent from the hillslope step, regenerate its Agriculture scenarios and rerun the comparisons. Beta 3 could route runoff on the wrong date after a non-leap year. The older daily PASS table can also include a month 13 row with duplicated groundwater flow. Rebuilding only the reports leaves the routed results stale.
