@@ -1,6 +1,8 @@
 # WEPP-WQ output interchange
 
-**Status** — Queued, 2026-12-03 UTC. The Palouse timing release retains raw chemistry outputs. This follow-up will make those outputs queryable across treatments.
+**Status** — Locally qualified, 2026-12-03 UTC. The mixed parent and all eight Agriculture children publish daily chemistry in their own query catalogs. See the [tracker](tracker.md) for the all-cell comparison, fertilizer response, retry checks and release identities.
+
+**Security impact** — High for run-scoped file handling. The [security review](artifacts/20261203_security_review.md) and [correctness review](artifacts/20261203_correctness_review.md) cover selection and publication.
 
 ## Deliverable
 
@@ -14,4 +16,4 @@ Produce a typed Parquet dataset from native `wepp/runs/p<ID>.wq.dailyChemicals.t
 - Verify output against decoded raw values and native print precision. Reject corrupt or incomplete selected files with the hillslope, file and record in the diagnostic. On rerun, prevent stale rows and partial publication. Check catalog refresh after both success and failure.
 - In the six-year mixed Palouse trial, each selected single-OFE, ten-layer hillslope has 21,920 rows over 2,192 physical dates from 2008 through 2013. Confirm unique date/OFE/layer keys, leap days, surface/deep field placement and no rows for the unselected pasture. Demonstrate a dated fertilizer response query across a matched treatment pair. Preserve hillslope units and areas when reporting totals.
 
-The scope covers model output interchange. New watershed chemistry routing and calibration would require their own model evidence. [Palouse specification](../../schemas/palouse-agriculture-mvp.md) · [Tracker](tracker.md) · [Implementation plan](prompts/active/implementation.md)
+The scope covers model output interchange. New watershed chemistry routing and calibration would require their own model evidence. [Palouse specification](../../schemas/palouse-agriculture-mvp.md) · [Tracker](tracker.md) · [Implementation plan](prompts/completed/implementation.md)
