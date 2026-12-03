@@ -388,7 +388,7 @@ def test_segmented_multiple_ofe_drops_duplicate_rounded_distances(tmp_path: Path
     assert second_ofe[0] == (0.0, 0.1)
 
 
-def test_segmented_multiple_ofe_uses_rounded_tail_point_without_appending_duplicate_endpoint(tmp_path: Path) -> None:
+def test_segmented_multiple_ofe_preserves_exact_endpoint_when_preceding_point_rounds_to_it(tmp_path: Path) -> None:
     src = tmp_path / "hill_14.slp"
     dst = tmp_path / "hill_14.mofe.slp"
     _write_single_ofe_slope(
@@ -409,7 +409,8 @@ def test_segmented_multiple_ofe_uses_rounded_tail_point_without_appending_duplic
 
     ofe_profiles = _parse_mofe_slope_profiles(dst)
     second_ofe = ofe_profiles[1]
-    assert second_ofe == [(0.0, 0.8), (1.0, 0.1)]
+    # Both downstream distances serialize to 1.0000. Retain the slope at 0.5.
+    assert second_ofe == [(0.0, 0.8), (1.0, 0.7)]
 
 
 def test_segmented_multiple_ofe_with_buffer_keeps_monotonic_distances(tmp_path: Path) -> None:
