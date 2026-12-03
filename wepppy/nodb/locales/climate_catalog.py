@@ -11,7 +11,7 @@ from types import MappingProxyType
 from typing import Iterable, Mapping, MutableMapping, Optional, Tuple, List
 
 
-DAYMET_LAST_AVAILABLE_YEAR = 2024
+DAYMET_LAST_AVAILABLE_YEAR = 2025
 _GHCN_ONLY_LOCALES: Tuple[str, ...] = ("au", "alaska", "hawaii", "nigeria")
 
 CLIMATE_STATION_METHOD_RUNTIME: Mapping[str, int] = MappingProxyType(
