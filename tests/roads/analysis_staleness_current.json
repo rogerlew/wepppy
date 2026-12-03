@@ -154,11 +154,15 @@
     },
     "wepppy/wepp/management/managements.py": {
       "recorded": null,
-      "current": "f76b05cec4acab2de131b8404bdc869f85cfd9d19945d224b5a248a46fb3e459"
+      "current": "663e91f3f6ffe647fb0003747e90c03a9bde866b19e935f3f68fd083eb520874"
     },
     "wepppy/wepp/soils/horizon_boundary.py": {
       "recorded": null,
       "current": "2ea8581117f960b80c3180a531c03e66bb8f91132e346d889b32d323ddebf684"
+    },
+    "wepppy/wepp/interchange/_rust_interchange.py": {
+      "recorded": "9323a9b0ed15ef8def683b012aa8e4aa9658c8626272ca36de14f0a2b10a2c59",
+      "current": "d8704c00d61beb07b274feadea798e21bb42b9f140fbf0c75e2831371791a358"
     }
   },
   "rationale": "Native WBT tracing and selected-binary forwarding change full-project coverage, not the isolated profile parameterization. Report numbers and execution source hashes remain historical. Test change enforces explicit stale status and exact reviewed source drift; subsequent unreviewed drift fails. Reviewed 2026-10-29: commit 2fff37a75 adds only query_inputs for saved-form rendering without result admission; no model execution, soil parameterization, or output assembly changes. Historical full-project routing results remain stale. The generated-soil boundary change adds the shared normalizer to execution-source hashing; historical reports remain unchanged and explicitly stale.",
@@ -667,6 +671,32 @@
         }
       },
       "evidence": "https://github.com/rogerlew/wepppy/pull/755"
+    },
+    {
+      "date": "2026-12-03",
+      "scope": "All 516 native Roads profiles passed on the Palouse beta 4 CI candidate. The five external full-project controls skipped and the historical routing evidence remains stale.",
+      "changes": {
+        "wepppy/wepp/interchange/_rust_interchange.py": {
+          "previous_reviewed": null,
+          "current_review": {
+            "recorded": "9323a9b0ed15ef8def683b012aa8e4aa9658c8626272ca36de14f0a2b10a2c59",
+            "current": "d8704c00d61beb07b274feadea798e21bb42b9f140fbf0c75e2831371791a358"
+          },
+          "scope": "Adds the required physical-day calendar symbol to the binding inventory. Roads matrix analysis calls the existing PASS and WAT converters."
+        },
+        "wepppy/wepp/management/managements.py": {
+          "previous_reviewed": {
+            "recorded": null,
+            "current": "f76b05cec4acab2de131b8404bdc869f85cfd9d19945d224b5a248a46fb3e459"
+          },
+          "current_review": {
+            "recorded": null,
+            "current": "663e91f3f6ffe647fb0003747e90c03a9bde866b19e935f3f68fd083eb520874"
+          },
+          "scope": "The catalog branch and treatment checks are conditional on the palouse-agriculture management map. Roads matrix profiles use their existing management templates."
+        }
+      },
+      "evidence": "https://github.com/rogerlew/wepppy/actions/runs/47026161952/job/143981032145"
     }
   ]
 }
