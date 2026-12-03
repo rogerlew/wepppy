@@ -1,6 +1,6 @@
 # WEPP-WQ hillslope inputs
 
-WEPP-WQ is a selectable internal beta using the registry's existing developer-role policy. WQ-capable binaries remain available through the ordinary executable selector. A release declares its executable support with the boolean feature `wq_supported`. Missing declarations mean false.
+WEPP-WQ is a selectable internal beta using the standalone WEPP-WQ group and current Internal acknowledgment. WQ-capable binaries remain available through the ordinary executable selector. A release declares its executable support with the boolean feature `wq_supported`. Missing declarations mean false.
 
 ## Existing manual beta projects
 

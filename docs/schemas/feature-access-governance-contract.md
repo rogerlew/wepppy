@@ -115,7 +115,7 @@ PATH-CE action permission remains required to run PATH-CE. A composed operation 
 
 ## Registry representation
 
-Retain `min_role` as the legacy role audience for compatibility. Add internal-feature metadata `access_group` (stable group key) and `access_mode` (`role_or_group` or `group_only`). Omission preserves the existing role behavior for entries outside the changed internal inventory. Reject unsupported modes, empty group keys, and group mode without an explicit group key. The static registry loader does not query the account database.
+Retain `min_role` as the legacy role audience for compatibility. Add internal-feature metadata `access_group` (stable group key) and `access_mode` (`role_or_group` or `group_only`). Every Internal feature and Internal interface configuration must declare its group, provision it through an account migration, and include it in the auditable administration scope. New Internal entries use `group_only`. The Palouse interface and standalone WEPP-WQ editor have separate groups. Technical roles alone cannot authorize either. Reject unsupported modes, empty group keys, and group mode without an explicit group key. The static registry loader does not query the account database.
 
 Initial mapping: `openet_ts`, `batch_runner`, and `culvert_runner` use matching group keys and `group_only`; `omni_contrasts`, `path_ce`, and `ag_fields` use matching group keys and `role_or_group`. Initially only the designated maintainer belongs to OpenET and Batch groups. Other memberships require an explicit recorded decision; do not infer membership from role, project affiliation or JWT `groups` claims. The existing Culvert service integration is admitted separately.
 
