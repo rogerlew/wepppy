@@ -8,6 +8,8 @@ Two read-only contract reviews completed and their findings were incorporated. T
 
 2026-12-03 UTC. Two additional agents reviewed query feasibility, provenance, dashboard wiring, numeric precision and output scope. All findings were accepted and assigned to implementation evidence in the review disposition. No operator decision is open.
 
+The standalone approved contract checkpoint is `3cbd2c68923329a4d3f230f8bbf5405214a81e1a`. Staged documentation lint scanned ten files with zero errors and zero warnings. The root onboarding size gate passed at 160 lines.
+
 ## Native references for the query and browser checks
 
 The data reviewer independently decoded the fixed-width daily output for hillslope 1, calendar year 2009, one OFE and ten layers. Values are annual mass per hectare of N or P. The bottom P values are printed zeros.
