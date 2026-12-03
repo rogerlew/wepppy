@@ -23,6 +23,7 @@ from wepppy.weppcloud.feature_registry.runtime import (
     load_config_registry,
     user_meets_min_role,
 )
+from wepppy.weppcloud.utils.feature_access_flask import feature_decision
 from wepppy.weppcloud.utils import auth_tokens
 from wepppy.weppcloud.utils.helpers import exception_factory, handle_with_exception_factory
 from wepppy.weppcloud.utils.rq_engine_token import issue_user_rq_engine_token
@@ -917,7 +918,8 @@ def interfaces():
         visible_config_ids = {
             entry.id
             for entry in load_config_registry()
-            if user_meets_min_role(current_user, entry.min_role)
+            if (feature_decision(entry.id, check_capabilities=False).allowed
+                if entry.access_group else user_meets_min_role(current_user, entry.min_role))
         }
         return render_template(
             'interfaces.htm',

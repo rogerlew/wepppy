@@ -4,6 +4,7 @@ from wepppy.query_engine.catalog_refresh import (
     catalog_lifecycle_guard, invalidate_catalog_incarnation,
 )
 
+import ast
 import asyncio
 import errno
 import json
@@ -47,7 +48,9 @@ from wepppy.weppcloud.user_preferences import (
     validate_creation_values,
 )
 
-from .auth import AuthError, _normalize_roles, _check_revocation, _check_session_revocation, require_jwt
+from wepppy.weppcloud.feature_registry.runtime import config_registry_by_id
+from .feature_access import require_feature_access
+from .auth import AuthError, _check_revocation, _check_session_revocation, require_jwt
 from .creation_idempotency import (
     CreationIdempotencyError,
     CreationReservation,
@@ -306,6 +309,23 @@ def _collect_overrides(data: Mapping[str, Any]) -> str:
     return "&".join(overrides)
 
 
+def _overrides_select_water_quality(config_token: str) -> bool:
+    """Keep beta module activation on the governed entry points in legacy writer mode."""
+    for override in config_token.partition("?")[2].split("&"):
+        key, _, value = override.partition("=")
+        key = key.strip().casefold()
+        if key in {"weppwq:input_source", "default:input_source"}:
+            return True
+        if key in {"nodb:mods", "default:mods"}:
+            try:
+                mods = ast.literal_eval(value)
+            except (ValueError, SyntaxError):
+                return True
+            if not isinstance(mods, (tuple, list)) or "weppwq" in mods:
+                return True
+    return False
+
+
 def _durable_override_values(data: Mapping[str, Any]) -> dict[str, Any]:
     return {
         key: value
@@ -533,11 +553,19 @@ async def _create(request: Request) -> Response:
 
     selected_preset = Path(config.partition("?")[0]).name.removesuffix(".cfg")
     palouse_ag = selected_preset == "palouse-agriculture"
-    if palouse_ag:
-        if not claims or not _normalize_roles(claims.get("roles")).intersection({"dev", "admin", "root"}):
-            return error_response("Palouse Agriculture requires developer access.", status_code=403, code="forbidden")
+    preset = config_registry_by_id().get(selected_preset)
+    if palouse_ag and (
+        preset is None or preset.access_group != selected_preset or preset.access_mode != "group_only"
+    ):
+        return error_response("Palouse Agriculture access is unavailable.", status_code=503,
+                              code="feature_access_configuration_error")
+    if preset and preset.access_group:
+        try:
+            await asyncio.to_thread(require_feature_access, claims, preset.id, check_capabilities=False)
+        except AuthError as exc:
+            return error_response(exc.message, status_code=exc.status_code, code=exc.code)
         if config != selected_preset:
-            return error_response("Use the canonical Palouse Agriculture preset name.",
+            return error_response("Use the canonical interface preset name.",
                                   status_code=400, code="project_config_validation_failed")
 
     merged_values = _merge_creation_values(payload, request.query_params)
@@ -687,6 +715,10 @@ async def _create(request: Request) -> Response:
                 overrides = _collect_overrides(creation_values)
             if overrides:
                 cfg = f"{cfg}?{overrides}"
+
+        if candidate is None and _overrides_select_water_quality(cfg):
+            return error_response("Select the Palouse interface or enable WEPP-WQ from Mods.",
+                                  status_code=400, code="project_config_validation_failed")
 
         try:
             runid, wd = _create_run_dir(actor.email if actor else None)

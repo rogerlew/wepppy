@@ -30,6 +30,15 @@ _TASK_FEATURES = {
 def restricted_job_feature(node):
     """Classify the task name, never arguments or contrast-child ancestry."""
     task = str(node.get("description") or "").partition("(")[0].strip().rsplit(".", 1)[-1]
+    if task in {"run_omni_scenarios_rq", "run_omni_scenario_rq", "_compile_hillslope_summaries_rq",
+                "_finalize_omni_scenarios_rq"}:
+        from wepppy.nodb.core import Ron
+        from wepppy.nodb.mods.weppwq import management_owns_wq
+        from wepppy.weppcloud.utils.helpers import get_wd
+
+        ron = Ron.getInstance(get_wd(node["runid"]))
+        if "weppwq" in (ron.mods or ()) and management_owns_wq(ron):
+            return "palouse-agriculture"
     return _TASK_FEATURES.get(task)
 
 

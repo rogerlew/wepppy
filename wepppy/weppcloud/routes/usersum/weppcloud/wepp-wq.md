@@ -1,6 +1,6 @@
 # Prepare WEPP-WQ hillslope inputs
 
-Developers with internal-beta access can prepare water-quality inputs for continuous hillslope runs. Open **Mods → WEPP-WQ**, then open **WEPP** and find the **WEPP-WQ** section above **Run WEPP**.
+Members of the WEPP-WQ group who have acknowledged Internal access on their Profile can prepare water-quality inputs for continuous hillslope runs. Open **Mods → WEPP-WQ**, then open **WEPP** and find the **WEPP-WQ** section above **Run WEPP**.
 
 1. Check the run or Omni scenario shown in the section.
 2. Choose **New hillslope input**, enter the WEPP hillslope ID, and paste the prepared WQ control-file text. Use the WEPP ID assigned to the hillslope. A TOPAZ ID identifies a different numbering system.
@@ -14,7 +14,7 @@ The worker writes the saved input as `p<ID>.wq` in the scenario's runs directory
 
 ## Palouse Agriculture
 
-If you have Internal Beta access for Palouse Agriculture, open **Interfaces** and scroll to the end of **Site Specific Resources**. Under **WEPP-WQ for Palouse Agriculture**, choose **Start Palouse Agriculture run**.
+Ask a Root administrator for the **Palouse Agriculture** feature group and acknowledge Internal access on your Profile. Then open **Interfaces** and scroll to the end of **Site Specific Resources**. Under **WEPP-WQ for Palouse Agriculture**, choose **Start Palouse Agriculture run**.
 
 Select a rotation, tillage and nitrogen program in Landuse. New Palouse projects use **wepp_261202_wqbeta4**. Each agricultural hillslope gets its assigned fertilizer schedule. Pasture and other noncropland use the same executable without chemistry. Compare the same hillslope across Agriculture scenarios to see treatment differences.
 

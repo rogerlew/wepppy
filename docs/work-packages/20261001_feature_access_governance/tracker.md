@@ -18,6 +18,8 @@ test boundary closed the isolation defect; production code was unchanged.
 
 ## Progress
 
+- [x] 2026-12-03. Implemented explicit groups for all Internal interfaces and features, including separate Palouse Agriculture and manual WEPP-WQ grants. Independent [security](artifacts/2026-12-03_internal_group_security_review.md) and [correctness](artifacts/2026-12-03_internal_group_correctness_review.md) reviews closed their findings.
+
 - [x] Assessed baseline `45a39a8337d37c7f7d30087ff4d23c03610072b3`; 275 existing tests passed during the original assessment, not rerun as implementation evidence.
 - [x] Prepared amendment/plan committed as `4cd85e2d5`; independent review fixes committed as `36f35b6f0`.
 - [x] Operator clarified feature-only read-only behavior; ordinary anonymous creation/functionality unchanged. Broader writer/creator proposals withdrawn.

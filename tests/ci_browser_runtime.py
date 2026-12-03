@@ -161,10 +161,10 @@ def main() -> int:
                 db.session.add(role)
             user.roles.append(role)
         db.session.commit()
-        from wepppy.weppcloud.feature_registry.runtime import feature_registry_by_id
+        from wepppy.weppcloud.feature_registry.runtime import access_registry_by_id
         from wepppy.weppcloud.utils.feature_access_store import FeatureAccessStore
         from wepppy.weppcloud.utils.feature_access_identity import INTERNAL_STATEMENT_VERSION
-        features = tuple(feature_registry_by_id().values())
+        features = tuple(access_registry_by_id().values())
         store = FeatureAccessStore(db.engine)
         store.seed_groups(features)
         store.change_membership(

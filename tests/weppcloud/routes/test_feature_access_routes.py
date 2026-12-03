@@ -13,7 +13,7 @@ from flask_wtf.csrf import CSRFError, CSRFProtect, generate_csrf
 
 from wepppy.weppcloud.account_security import account_email, mailbox_verified, account_security_bp
 from wepppy.weppcloud.configuration import _build_postgres_uri
-from wepppy.weppcloud.feature_registry import load_feature_registry
+from wepppy.weppcloud.feature_registry.runtime import access_registry_by_id
 from wepppy.weppcloud.utils.feature_access import VerifiedPrincipal, FeatureResourceContext, evaluate_feature_access
 from wepppy.weppcloud.utils.feature_access_schema import (
     acceptances,
@@ -36,7 +36,7 @@ TEMPLATES = Path(__file__).resolve().parents[3] / 'wepppy/weppcloud/templates'
 ADMIN_URL = '/admin/feature-access/memberships'
 ACK_URL = '/profile/internal-access/acknowledge'
 POWERUSER_URL = '/profile/poweruser'
-FEATURES = load_feature_registry()
+FEATURES = tuple(access_registry_by_id().values())
 
 
 @pytest.fixture
@@ -169,23 +169,25 @@ def counts(fixture):
         return tuple(connection.scalar(sa.select(sa.func.count()).select_from(t)) for t in (memberships, events, acceptances))
 
 
-def decision(fixture):
+def decision(fixture, group_key="openet_ts"):
     return evaluate_feature_access(
-        VerifiedPrincipal(kind='human', user_id=2), next(f for f in FEATURES if f.id == 'openet_ts'), 'act',
-        FeatureResourceContext(existing_access_allowed=True, backend='wepp',
+        VerifiedPrincipal(kind='human', user_id=2), next(f for f in FEATURES if f.id == group_key), 'act',
+        FeatureResourceContext(existing_access_allowed=True, backend='wbt',
                                internal_statement_version=INTERNAL_STATEMENT_VERSION), fixture[3],
     )
 
 
-def test_grant_ack_remove_real_transport_and_admission(access_client):
+@pytest.mark.parametrize("group_key", ["openet_ts", "palouse-agriculture", "weppwq"])
+def test_grant_ack_remove_real_transport_and_admission(access_client, group_key):
     login(access_client)
     assert access_client[1].get('/admin/feature-access').status_code == 200
-    assert not decision(access_client).allowed
-    response = post(access_client, payload=grant())
+    assert not decision(access_client, group_key).allowed
+    payload = {**grant(), 'group_key': group_key}
+    response = post(access_client, payload=payload)
     assert response.status_code == 200
-    assert response.json['result'] == dict(user_id=2, group_key='openet_ts', member=True, changed=True)
-    assert post(access_client, payload=grant()).json['result']['changed'] is False
-    assert not decision(access_client).allowed
+    assert response.json['result'] == dict(user_id=2, group_key=group_key, member=True, changed=True)
+    assert post(access_client, payload=payload).json['result']['changed'] is False
+    assert not decision(access_client, group_key).allowed
     login(access_client, 2)
     profile = access_client[1].get('/profile')
     assert profile.status_code == 200
@@ -194,14 +196,14 @@ def test_grant_ack_remove_real_transport_and_admission(access_client):
     payload = dict(accepts_training=True, statement_version=INTERNAL_STATEMENT_VERSION)
     assert post(access_client, ACK_URL, payload).json['result']['changed'] is True
     assert post(access_client, ACK_URL, payload).json['result']['changed'] is False
-    assert decision(access_client).allowed
+    assert decision(access_client, group_key).allowed
     login(access_client)
-    assert post(access_client, payload={**grant(), 'operation': 'remove'}).json['result']['member'] is False
-    assert not decision(access_client).allowed
+    assert post(access_client, payload={**grant(), 'group_key': group_key, 'operation': 'remove'}).json['result']['member'] is False
+    assert not decision(access_client, group_key).allowed
     assert counts(access_client) == (0, 2, 1)
     history = access_client[1].get('/admin/feature-access').text
     assert 'Approved limited collaboration' in history
-    assert 'openet_ts' in history
+    assert group_key in history
 
 
 @pytest.mark.parametrize('patch', [

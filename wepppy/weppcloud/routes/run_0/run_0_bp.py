@@ -277,7 +277,7 @@ def _feature_role_enabled(mod_name: str, *, playwright_load_all: bool) -> bool:
         return False
     if spec.access_group:
         from wepppy.weppcloud.utils.feature_access_flask import feature_decision
-        return feature_decision(mod_name, operation="inspect").allowed
+        return feature_decision(mod_name, operation="inspect", protected_read=mod_name == "weppwq").allowed
     if bool(playwright_load_all):
         return True
     return user_meets_min_role(current_user, spec.min_role)
@@ -1352,6 +1352,8 @@ def _build_runs0_context(runid, config, playwright_load_all, fork_root=None):
     from wepppy.weppcloud.utils.feature_access_flask import feature_decision
     feature_actions = {entry.id: feature_decision(entry.id, wd=wd)
                        for entry in feature_registry_entries if entry.access_group}
+    if management_wq:
+        feature_actions["palouse-agriculture"] = feature_decision("palouse-agriculture", wd=wd)
     mod_visibility = {entry.id: False for entry in feature_registry_entries}
     mod_visibility.update(
         {

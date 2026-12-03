@@ -1216,7 +1216,7 @@ def test_malformed_payload_route_matrix(project_client, tmp_path, monkeypatch):
     assert_malformed_routes(project_client[0], RUN_ID, CONFIG, tmp_path)
 
 
-def test_water_quality_inputs_follow_beta_mod_and_persist(project_client):
+def test_water_quality_inputs_follow_beta_mod_and_persist(project_client, monkeypatch):
     from wepppy.nodb.mods.weppwq import WeppWq
 
     client, RonStub, dispatched, wd, _ = project_client
@@ -1224,7 +1224,10 @@ def test_water_quality_inputs_follow_beta_mod_and_persist(project_client):
     url = f"/runs/{RUN_ID}/{CONFIG}/tasks/weppwq"
     payload = {"action": "save", "hillslope": 7, "text": "chemistry inputs"}
     assert client.post(url, json=payload).status_code == 403
-    dispatched["current_user"].roles = {"Dev"}
+    def allow_wq(feature, *, wd):
+        assert feature == "weppwq"
+
+    monkeypatch.setattr(project_module, "require_feature", allow_wq)
     assert client.post(url, json=payload).status_code == 403
     RonStub.getInstance(wd)._mods = ["weppwq"]
     assert client.post(url, json=payload).status_code == 200

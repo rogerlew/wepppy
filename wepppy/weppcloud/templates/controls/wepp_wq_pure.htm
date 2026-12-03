@@ -2,7 +2,11 @@
 {% call ui.card("WEPP-WQ", attrs={"data-wq-editor": "", "data-controls": (wq_controls | default({}) | tojson | forceescape)}) %}
   <p>Run or scenario <strong>{{ runid }}{% if pup_relpath %} / {{ pup_relpath }}{% endif %}</strong>. Save inputs for individual hillslopes in a continuous simulation.</p>
   <p>{% if wq_supported %}The selected executable declares water-quality support.{% else %}The selected executable lacks water-quality support. You can prepare inputs now. Select a WQ-capable executable before running with saved inputs.{% endif %}</p>
-  <fieldset {% if ron is defined and ron.readonly %}disabled{% endif %}>
+  {% set wq_access = feature_actions.get("weppwq") if feature_actions is defined else none %}
+  {% if wq_access and not wq_access.allowed %}
+  <p>Water-quality inputs are read-only. {{ wq_access.reason | replace("_", " ") | capitalize }}. Review your Internal access on your Profile.</p>
+  {% endif %}
+  <fieldset {% if (wq_access and not wq_access.allowed) or (ron is defined and ron.readonly) %}disabled{% endif %}>
   <legend>Hillslope water-quality input</legend>
   <label for="wq-saved">Saved hillslope inputs</label>
   <select id="wq-saved"><option value="">New hillslope input</option>

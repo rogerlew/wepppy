@@ -103,6 +103,8 @@ def _apply_config_attribute_overrides(
             # Multiple OFEs describe representation, not scientific readiness.
             # Preserve experimental, internal, and deprecated declarations.
             continue
+        if rule.set_maturity == "internal" and not effective.access_group:
+            raise FeatureRegistryValidationError(f"Internal config {entry.id} requires a feature group")
         effective = replace(
             effective,
             maturity=rule.set_maturity,
@@ -137,6 +139,16 @@ def feature_registry_by_id() -> Mapping[str, FeatureSpec]:
 @lru_cache(maxsize=1)
 def config_registry_by_id() -> Mapping[str, ConfigSpec]:
     return MappingProxyType({entry.id: entry for entry in load_config_registry()})
+
+
+def access_registry_by_id() -> Mapping[str, FeatureSpec | ConfigSpec]:
+    entries = dict(feature_registry_by_id())
+    for config in load_config_registry():
+        if config.access_group:
+            if config.id in entries:
+                raise FeatureRegistryValidationError(f"Ambiguous feature/config access ID: {config.id}")
+            entries[config.id] = config
+    return entries
 
 
 def feature_maturity_badge(entry: FeatureSpec) -> str:
@@ -211,7 +223,8 @@ def build_header_mod_options(
         if entry.id in excluded_features or entry.id in {"culvert_runner", "batch_runner"}:
             continue
         decision = feature_decisions.get(entry.id) if feature_decisions is not None else None
-        authorized = decision.allowed if decision is not None else (include_all or user_meets_min_role(user, entry.min_role))
+        role_visible = include_all or user_meets_min_role(user, entry.min_role)
+        authorized = decision.allowed if decision is not None else (entry.access_mode != "group_only" and role_visible)
         backend_available = include_all or backend_matches_requirement(
             entry.requires_backend,
             is_wbt=is_wbt,
@@ -231,12 +244,12 @@ def build_header_mod_options(
                 and backend_available
             )
         else:
-            visible = authorized and backend_available and not missing_prerequisites
+            visible = role_visible and backend_available and not missing_prerequisites
         if not visible:
             continue
 
         active = entry.id in active_mods
-        toggle_enabled = (include_all and decision is None) or (
+        toggle_enabled = (include_all and decision is None and entry.access_mode != "group_only") or (
             authorized
             and backend_available
             and (active or not missing_prerequisites)

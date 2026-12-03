@@ -25,7 +25,7 @@ When changing feature/config metadata, these are the main consumers:
 - `wepppy/weppcloud/routes/nodb_api/project_bp.py`
   - Uses registry roles/backend/dependencies to gate `set_mod`.
 - `wepppy/weppcloud/routes/weppcloud_site.py`
-  - Uses `load_config_registry()` + `user_meets_min_role()` for `/interfaces/` visibility.
+  - Uses the live group action decision for Internal interface cards.
 - `wepppy/weppcloud/routes/run_0/templates/runs0_pure.htm`
   - TOC and section layout are still hand-wired per feature id.
 - `wepppy/weppcloud/templates/header/_run_header_fixed.htm`
@@ -42,7 +42,7 @@ When changing feature/config metadata, these are the main consumers:
 - Valid enums for maturity, internal reason, backend, and min role.
 - `internal_reason` required only when `maturity=internal`.
 - `embargo_until` required for `internal_reason=publication_embargo`, and must be ISO `YYYY-MM-DD`.
-- `min_role` must be `dev` when `maturity=internal`.
+- Every Internal feature and interface needs an explicit group, an account migration registering it without memberships, and grant/acknowledgment/revocation coverage. New entries use `group_only`. Retain `min_role: dev` as legacy metadata.
 - `adr_reference` optional, but when set must point to an existing `docs/adrs/*.md` file.
 - Unique ids, existing template/config paths, and dependency/blocker references.
 - Config attribute overrides from YAML `overrides` (for example, `multi_ofe -> preview`).

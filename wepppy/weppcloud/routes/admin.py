@@ -139,7 +139,7 @@ def feature_access():
                            group_options=[('', 'Select a group')] + [
                                (g.key, f'{g.label} ({g.key})') for g in inventory['groups'] if g.active],
                            account_names={u.id: u.email for u in accounts},
-                           features=feature_access_web.load_feature_registry())
+                           features=feature_access_web.access_registry_by_id().values())
 
 
 @admin_bp.route('/admin/feature-access/memberships', methods=['POST'])
@@ -161,7 +161,7 @@ def initialize_feature_access(email, reason):
         raise click.ClickException('Expected one active designated Root account in this deployment.')
     try:
         changed = feature_access_web.access_store().initialize_maintainer(
-            account.id, features=feature_access_web.load_feature_registry(), reason=reason,
+            account.id, features=feature_access_web.access_registry_by_id().values(), reason=reason,
         )
     except (feature_access_web.FeatureAccessValidationError, PermissionError) as exc:
         raise click.ClickException(str(exc)) from exc

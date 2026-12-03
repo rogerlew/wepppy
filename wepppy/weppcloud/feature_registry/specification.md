@@ -3,7 +3,7 @@
 Status: Draft v1-mvp (2026-05-22)  
 Scope: User-facing WEPPcloud metadata for both run features and interface configs.
 
-FA-01 amendment prepared 2026-10-01: [feature access contract](../../../docs/schemas/feature-access-governance-contract.md). The independent-review checkpoint is `d3639f970`. Milestones one through three implement the six group mappings and their action/private-resource consumers. Milestone four implements the conservative multi-OFE rule and PowerUser onboarding. Both access fields are required for the six governed features, including when both are omitted or explicitly null; omission remains valid outside that inventory. Shared account/evaluator support is described in [feature access records](../../../docs/dev-notes/feature-access-records.md).
+FA-01 amendment prepared 2026-10-01: [feature access contract](../../../docs/schemas/feature-access-governance-contract.md). The independent-review checkpoint is `d3639f970`. Milestones one through three implement the six group mappings and their action/private-resource consumers. Milestone four implements the conservative multi-OFE rule and PowerUser onboarding. All Internal features and interface configurations now require both access fields. Shared account/evaluator support is described in [feature access records](../../../docs/dev-notes/feature-access-records.md).
 
 ## Purpose
 
@@ -62,8 +62,8 @@ locale/capability authority separately.
 - `menu_min_role`: optional `user | poweruser | dev | admin | root`; defaults
   to `min_role` and may only broaden disabled menu discoverability
 - `requires_backend`: `any | wbt | topaz`
-- Feature `access_group`: optional stable account-group key.
-- Feature `access_mode`: `role_or_group | group_only` when a group is declared.
+- Internal feature or interface `access_group`: required stable account-group key.
+- Internal feature or interface `access_mode`: `role_or_group | group_only` when a group is declared.
 
 `internal_reason` must be present only when `maturity=internal`.
 `embargo_until` is required only when `internal_reason=publication_embargo`.
@@ -115,12 +115,12 @@ Required fields per feature entry:
 - `requires_features`: list of prerequisite feature ids
 - `section_template`: template path for feature section rendering
 
-Optional fields:
+Conditional and optional fields:
 
 - `access_group` and `access_mode`: FA-01 internal-feature action policy. Initial
   group keys match the feature IDs. OpenET, Batch and human Culvert access use
   `group_only`; Omni Contrasts, PATH-CE and AgFields use `role_or_group`.
-  Omission preserves legacy role behavior outside this changed inventory.
+  Every Internal entry requires both fields.
 - `nav_label`: run-page navigation label when different from `label`
 - `section_id`: section anchor id for async section rendering and nav wiring
 - `section_class`: section wrapper class (defaults to `wc-stack`)
@@ -266,8 +266,7 @@ not feature removal or disabling; other feature visibility rules are unchanged.
 - `internal_reason` is non-null only when `maturity=internal`.
 - `embargo_until` must be null unless `internal_reason=publication_embargo`, and must be an ISO date (`YYYY-MM-DD`) when set.
 - `min_role` must be `dev` when `maturity=internal`.
-- FA-01 group metadata is accepted only for explicitly registered internal
-  features. Require a non-empty `access_group` with `access_mode`; reject an
+- FA-01 group metadata is required on Internal features and interface configurations. Require a non-empty `access_group` with `access_mode`; reject an
   unknown mode. Resolve membership at request time, not in schema validation.
 - `menu_min_role`, when present, must be a valid role whose authorized audience
   is a superset of the `min_role` audience. Role names are not a linear rank:
@@ -442,7 +441,7 @@ Implementation conformance is pending the SUDI-01 checkpoint and validation.
 
 ## WEPP-WQ internal beta
 
-WEPP-WQ is an internal beta available from Mods for developers. Its interface is embedded in the WEPP controller. Registry gating applies to the mod and its WQ inputs. Users may select a WQ-capable WEPP executable for ordinary simulations.
+WEPP-WQ is an Internal Beta with its own group (`weppwq`) for the standalone editor. Its interface is embedded in the WEPP controller. Registry gating applies to the mod and its WQ inputs. Users may select a WQ-capable WEPP executable for ordinary simulations.
 
 The proposed Palouse Agriculture preset requires WEPP-WQ and derives its inputs from landuse management. Its parent and scenario children omit the WEPP-WQ editor, navigation entry and module toggle while retaining the beta action policy. [Management-driven project contract](../../../docs/schemas/wepp-wq-contract.md#management-driven-palouse-projects)
 
@@ -452,4 +451,8 @@ Mariana requested restricted testing before management use. Roger authorized rec
 
 Review by 2027-06-30 (earlier on manuscript submission). Any extension requires a recorded decision. Changing the classification after review requires an explicit registry update. The beta does not postpone award deliverables.
 
-Palouse Agriculture is a WBT Internal Beta. Launch requires the developer role or higher, including direct project creation. [Interface contract](../../../docs/schemas/palouse-agriculture-mvp.md)
+## Internal feature and interface groups
+
+Every Internal feature or interface requires an explicit access group, an access mode and an active database group provisioned by migration. Include the entry in the admin grant scope and cover grant, acknowledgment and revocation. Technical roles predate group governance. New Internal entries use group-only access. The documented legacy role-or-group exceptions retain their existing policy.
+
+Palouse Agriculture is a WBT Internal Beta with its own group (`palouse-agriculture`). The card, direct project creation and management-driven Agriculture scenarios use effective membership and the current Internal acknowledgment. This allows administrators to grant the preset independently of the standalone WEPP-WQ editor. Neither group confers the other. No users receive automatic grants. [Interface contract](../../../docs/schemas/palouse-agriculture-mvp.md)

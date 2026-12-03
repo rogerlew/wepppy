@@ -12,6 +12,8 @@ from wepppy.nodb.single_input_policy import single_input_uploads_enabled
 from wepppy.weppcloud.utils.helpers import run_lifecycle_mutation
 
 from wepppy.nodb.core import Ron
+from wepppy.nodb.mods.weppwq import management_owns_wq
+from wepppy.weppcloud.utils.feature_access_flask import require_feature
 from wepppy.nodb.mods.omni import Omni
 from wepppy.nodb.mods.treatments import Treatments
 from wepppy.nodb.core import Watershed
@@ -177,9 +179,12 @@ def get_scenario_run_state(runid, config):
 @authorize_and_handle_with_exception_factory
 def delete_scenarios(runid, config):
     authorize(runid, config)
+    wd = get_wd(runid)
+    ron = Ron.getInstance(wd)
+    if "weppwq" in (getattr(ron, "mods", None) or ()) and management_owns_wq(ron):
+        require_feature("palouse-agriculture", wd=wd)
     try:
-        wd = get_wd(runid)
-        if single_input_uploads_enabled(Ron.getInstance(wd)):
+        if single_input_uploads_enabled(ron):
             return jsonify({"error": {"message": "omni is unavailable for single-input upload projects.", "code": "unsupported_capability"}}), 400
         payload = parse_request_payload(request)
         scenario_names = payload.get('scenario_names') or payload.get('scenarios') or []

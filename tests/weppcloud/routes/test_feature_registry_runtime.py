@@ -634,9 +634,24 @@ def test_yaml_parse_errors_are_wrapped_as_validation_errors(
     registry_runtime.invalidate_registry_caches()
 
 
-def test_weppwq_is_a_developer_beta_in_the_mods_menu():
-    feature = feature_registry_by_id()["weppwq"]
-    assert (feature.maturity, feature.internal_reason, feature.min_role) == ("internal", "beta", "dev")
-    for roles, visible in [(set(), False), ({"Dev"}, True)]:
-        options = build_header_mod_options(active_mods=set(), user=_User(roles), is_wbt=False)
-        assert any(item["id"] == "weppwq" for item in options) is visible
+def test_weppwq_menu_requires_a_live_group_decision():
+    from wepppy.weppcloud.utils.feature_access import FeatureAccessDecision
+
+    options = build_header_mod_options(active_mods=set(), user=_User({"Dev"}), is_wbt=False)
+    assert not next(item for item in options if item["id"] == "weppwq")["toggle_enabled"]
+    options = build_header_mod_options(active_mods=set(), user=_User(set()), is_wbt=False,
+                                       feature_decisions={"weppwq": FeatureAccessDecision(True, "allowed", "group")})
+    assert next(item for item in options if item["id"] == "weppwq")["toggle_enabled"]
+
+
+@pytest.mark.parametrize("registry", ["feature", "config"])
+def test_new_internal_entries_require_a_group(registry):
+    registry_dir = Path(__file__).parents[3] / "wepppy/weppcloud/feature_registry"
+    payload = yaml.safe_load((registry_dir / f"{registry}_registry.yaml").read_text())
+    entries = payload[f"{registry}s"]
+    entry = next(item for item in entries if item["maturity"] == "internal")
+    entry["id"] = "new-internal-test"
+    del entry["access_group"]
+    validate = validate_feature_registry_payload if registry == "feature" else validate_config_registry_payload
+    with pytest.raises(FeatureRegistryValidationError, match="access_group"):
+        validate(payload, registry_dir=registry_dir)

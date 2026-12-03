@@ -16,6 +16,8 @@ The target is faithful integration into existing workflows, not a disconnected a
 
 ## Progress
 
+- [x] 2026-12-03. Implemented separate groups and tested migration, grants, acknowledgments and revocation in disposable PostgreSQL. Verify the forest admin dropdown after deployment.
+
 - 2026-12-01: Roads beta scope added at Mariana’s request with maintainer authorization. Contract and implementation evidence are in the package tracker.
 
 - [x] (2026-10-02 UTC) Milestone three complete locally at candidate `23c2f27fe`: shared principal adapters, restricted action/data wiring, read-only views, regression and independent review.
@@ -58,6 +60,8 @@ The target is faithful integration into existing workflows, not a disconnected a
 - [x] (2026-10-03 UTC) Complete the repository-wide Python gate: one stale test-only NoDb lock failed the first attempt, the exact case passed alone, dead-owner keys were removed, and the clean rerun exited zero.
 
 ## Surprises & Discoveries
+
+2026-12-03. Palouse discovery and creation still used technical roles and bypassed group administration.
 
 Historical M3 discovery under FA-01 (reassess under FA-02): checking declared query datasets does not constrain file reads inside SQL expressions. Installed DuckDB 1.1.1 rejects `allowed_paths`; disabling external access also prevents ordinary prebound Parquet views from scanning. No dependency was changed. D-Tale's launch guard does not protect its separately served cached datasets; the existing in-process service needs a live downstream admission design and service/browser acceptance. Contrast-child forks lose their protected path and lack durable archive-surviving lineage; FA-01 currently forbids a new artifact schema. FA-02 removes the feature-derived result embargo and therefore the fork-lineage requirement. SQL/D-Tale access to genuinely private resources still requires reassessment; do not retain contrast-only mitigations or declare actual privacy defects fixed by changing policy.
 
@@ -113,6 +117,8 @@ There is no persisted user group model even though profile token issuance has a 
 Source investigation found no durable anonymous creator proof, but the operator explicitly rejected a new public-writer/creator boundary: only limited-feature access changes. Preserve anonymous creation and functionality. Account identity is deployment-specific (local 1, production 12 for the designated email). Culvert's configured submit-only token signature matches production but expired September 1; do not rotate or bypass expiry as part of governance implementation.
 
 ## Decision Log
+
+2026-12-03. The operator requires a group for every Internal entry. Give Palouse and manual WEPP-WQ separate groups and seed no members.
 
 2026-10-02 UTC, M3 service acceptance: user JWT `sub` is the positive numeric
 account ID used by the live account principal adapter; `fs_uniquifier` remains a
@@ -190,6 +196,8 @@ regular nested Omni NoDb files only through retained no-follow descriptors and
 binds each preflight/read/publication/rollback to device/inode identity.
 
 ## Outcomes & Retrospective
+
+2026-12-03. The migration adds group definitions without memberships. Independent reviews confirmed the access boundary and corrected the public catalog, scenario mutation controls, cancellation classification and direct creation policy. See the tracker for review records.
 
 M5 is complete at the authorized forest boundary. The final candidate ran a
 real Omni contrast workflow, rendered generated reports, preserved anonymous

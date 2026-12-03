@@ -1,6 +1,8 @@
 version: 1
 configs:
   - id: palouse-agriculture
+    access_group: palouse-agriculture
+    access_mode: group_only
     label: Palouse Agriculture
     cfg_path: wepppy/nodb/configs/palouse-agriculture.cfg
     maturity: internal

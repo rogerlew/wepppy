@@ -287,6 +287,8 @@ features:
     disable_blockers: []
 
   - id: weppwq
+    access_group: weppwq
+    access_mode: group_only
     label: WEPP-WQ
     nav_label: WEPP-WQ
     section_id: wepp-wq

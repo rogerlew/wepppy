@@ -41,10 +41,10 @@ def verified_principal(claims):
 
 
 def require_feature_access(claims, feature_id, *, runid=None, operation="act",
-                           protected_read=False):
+                           protected_read=False, check_capabilities=True):
     from wepppy.weppcloud.utils.helpers import get_wd
     context = resource_context(get_wd(runid) if runid is not None else None,
-                               protected_read=protected_read)
+                               protected_read=protected_read, check_capabilities=check_capabilities)
     public_inspection = operation == "inspect" and not protected_read
     principal = VerifiedPrincipal() if public_inspection else verified_principal(claims)
     decision = decide(principal, feature_id, operation, context)

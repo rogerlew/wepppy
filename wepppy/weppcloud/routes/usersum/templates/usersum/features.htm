@@ -28,16 +28,16 @@
           {% if entry.embargo_until %}<div>Embargo until: {{ entry.embargo_until }}</div>{% endif %}
         </td>
         <td>
-          {% if kind == 'features' and entry.access_mode == 'group_only' %}
+          {% if entry.access_mode == 'group_only' %}
           Group only: <code>{{ entry.access_group }}</code>
           <div>Roles alone do not grant access.</div>
-          {% elif entry.min_role == 'user' and (kind != 'features' or not entry.access_mode) %}
+          {% elif entry.min_role == 'user' and not entry.access_mode %}
           User policy: no elevated role required
           <div>Includes anonymous users; operation and launch permissions still apply.</div>
           {% else %}
           {{ role_labels[entry.min_role] }} role policy
           <div>Roles: {{ role_audiences[entry.min_role]|join(', ') }}</div>
-          {% if kind == 'features' and entry.access_mode == 'role_or_group' %}
+          {% if entry.access_mode == 'role_or_group' %}
           <div>Or membership in <code>{{ entry.access_group }}</code></div>
           {% endif %}
           {% endif %}
