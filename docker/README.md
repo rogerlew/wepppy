@@ -335,6 +335,8 @@ lacked the required Roads geometry/water APIs. Native commit
 anisotropy policy, with interchange SHA256
 `7f67d3a8e56066d43b2fdb1ffc5360d357d61f2fcc963190c67fe288373702ad`.
 
+The isolated CI image also pins `WEPPPYO3_REF` in `docker/Dockerfile.test` so the baseline exercises the same interchange release as publication. Update both pins together.
+
 The Gregorian HBP and large-watershed interchange require the paired wepppyo3 revision `4b2828d4649bcbb048f167384ffbeff6e19b1e39` with preflight SHA-256 `ca0d9d4d72b5c3a80890bef1dd0c6a7b24a5e1488b641ff7b7c8186a8a4ecdde`.
 
 ## Redis durability policy + RQ DB9 deploy flush policy
