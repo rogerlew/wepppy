@@ -74,7 +74,7 @@ SHIPPED_MOD_IDS = frozenset({
     "ag_fields", "ash", "baer", "debris_flow", "disturbed", "general", "lt",
     "omni", "portland", "rangeland_cover", "rap", "rap_ts", "revegetation",
     "rhem", "rred", "seattle", "shrubland", "swat", "treatments", "treecanopy",
-    "turkey",
+    "turkey", "weppwq",
 })
 
 _C3S_LANDUSE_IDS = tuple(f"c3s-landcover-{year}" for year in range(2020, 1991, -1))

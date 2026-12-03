@@ -50,4 +50,8 @@ COPY --from=parquet-csv-builder /src/shape_parser_cli/target/release/shape_parse
 COPY --from=parquet-csv-builder /src/geoparquet_parser_cli/target/release/geoparquet_parser_cli /usr/local/bin/geoparquet_parser_cli
 COPY --from=parquet-csv-builder /src/geoparquet_parser_cli/target/release/geoparquet_parser_cli.json /usr/local/bin/geoparquet_parser_cli.json
 
+# Exercise the same immutable interchange release as the published runtime.
+ARG WEPPPYO3_REF=44dbe7e7204a626cfacbda6f427d4b8f71e0410e
+ADD https://github.com/wepp-in-the-woods/wepppyo3.git#${WEPPPYO3_REF}:release/linux/py312/wepppyo3/wepp_interchange/ /opt/vendor/wepppyo3/release/linux/py312/wepppyo3/wepp_interchange/
+
 USER roger
