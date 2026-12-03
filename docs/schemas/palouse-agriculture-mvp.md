@@ -29,6 +29,8 @@ boundary = "static/mods/palouse/palouse-hills.geojson"
 boundary_check = "intersects"
 ```
 
+Projects saved with the `palouse-agriculture` preset show the **Palouse Hills boundary** outline when the run map opens so users can see the eligible region before choosing a processing extent.
+
 The WBT channel workflow checks the requested processing extent, including the bounds of an uploaded DEM. Any overlap or edge contact qualifies, and the workflow processes the entire accepted extent. The DEM for Hangman Creek example `mdobre-undimmed-cellulite` intersects the boundary. About 62% of its delineated watershed lies inside 10h, measured from `dem/wbt/bound.WGS.geojson` in CONUS Albers equal-area coordinates. [Channel delineation map boundary contract](channel-delineation-map-boundary-contract.md)
 
 **Asset provenance.** Select `US_L4CODE = '10h'` from EPA’s national `us_eco_l4_no_st` shapefile without state boundaries. Export the single polygon to RFC 7946 longitude/latitude in WGS 84 at seven decimal places, preserving all 1,605 ring coordinates. The polygon covers approximately 5,516 km². Source archive SHA-256 is `7d01a1a5802af0da0f7afbb0a8cd04d1e1756ac4d143f1a3efe73ab694051acd`. [Boundary GeoJSON](../../wepppy/weppcloud/static/mods/palouse/palouse-hills.geojson) · [EPA GIS downloads](https://www.epa.gov/eco-research/level-iii-and-iv-ecoregions-continental-united-states) · [Source shapefile archive](https://dmap-prod-oms-edc.s3.us-east-1.amazonaws.com/ORD/Ecoregions/us/us_eco_l4.zip)

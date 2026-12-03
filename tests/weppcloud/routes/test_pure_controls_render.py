@@ -5029,13 +5029,14 @@ def test_interfaces_creation_policy_renders_all_launch_surfaces(jinja_env, authe
         assert '/cap/assets/floating.js' not in rendered
 
 
-@pytest.mark.parametrize("preset, boundary_path, icrews", [
-    ("i-crews", "static/mods/i-crews/idaho-boundary.geojson", True),
-    ("i-crews-mofe", "static/mods/i-crews/idaho-boundary.geojson", True),
-    ("lt-fire-snow", "static/mods/lt/lt_basin.json", False),
+@pytest.mark.parametrize("preset, boundary_path, initial_layer_name, icrews", [
+    ("i-crews", "static/mods/i-crews/idaho-boundary.geojson", "Idaho boundary", True),
+    ("i-crews-mofe", "static/mods/i-crews/idaho-boundary.geojson", "Idaho boundary", True),
+    ("palouse-agriculture", "static/mods/palouse/palouse-hills.geojson", "Palouse Hills boundary", False),
+    ("lt-fire-snow", "static/mods/lt/lt_basin.json", None, False),
 ])
-def test_run_bootstrap_uses_saved_preset_for_i_crews_outline_and_credit(
-    jinja_env, preset, boundary_path, icrews,
+def test_run_bootstrap_uses_saved_preset_for_boundary_and_credit(
+    jinja_env, preset, boundary_path, initial_layer_name, icrews,
 ):
     from jinja2 import ChoiceLoader, DictLoader
 
@@ -5067,9 +5068,9 @@ def test_run_bootstrap_uses_saved_preset_for_i_crews_outline_and_credit(
     assert ("OIA-2242769" in rendered) is icrews
     context = json.loads(rendered.split("var runContext = ", 1)[1].split(";", 1)[0])
     assert context["run"]["config"] == preset
-    assert context["map"]["boundary"]["showOnLoad"] is icrews
+    assert context["map"]["boundary"]["showOnLoad"] is (initial_layer_name is not None)
     assert context["map"]["boundary"]["url"] == f"/weppcloud/{boundary_path}"
-    assert context["map"]["boundary"]["layerName"] == ("Idaho boundary" if icrews else "boundary")
+    assert context["map"]["boundary"]["layerName"] == (initial_layer_name or ron.boundary_name)
 
 
 def test_postfire_model_header_and_conditional_upload_group(jinja_env: Environment):
