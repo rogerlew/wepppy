@@ -23,6 +23,8 @@
 
 ## Overview
 
+The [approved WEPP-WQ hillslope results contract](contracts/gl-dashboard-wepp-wq.md) defines planned baseline chemistry maps and Omni comparisons. Implementation is pending.
+
 Roads display and scope semantics:
 [Roads soil-detachment layer and Baseline/Roads scope switch](../schemas/roads-gl-dashboard-contract.md).
 Read-only feasibility and artifact findings are in the [static evaluation](../dev-notes/roads-gl-dashboard-static-evaluation.md).
