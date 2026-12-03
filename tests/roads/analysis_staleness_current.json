@@ -154,11 +154,27 @@
     },
     "wepppy/wepp/management/managements.py": {
       "recorded": null,
-      "current": "f76b05cec4acab2de131b8404bdc869f85cfd9d19945d224b5a248a46fb3e459"
+      "current": "663e91f3f6ffe647fb0003747e90c03a9bde866b19e935f3f68fd083eb520874"
     },
     "wepppy/wepp/soils/horizon_boundary.py": {
       "recorded": null,
       "current": "2ea8581117f960b80c3180a531c03e66bb8f91132e346d889b32d323ddebf684"
+    },
+    "wepppy/wepp/interchange/_rust_interchange.py": {
+      "recorded": "9323a9b0ed15ef8def683b012aa8e4aa9658c8626272ca36de14f0a2b10a2c59",
+      "current": "611b395d1c9909b3eca54f89b307719d5dcb406c75962ca2eaf4ec6d4c7ecbb8"
+    },
+    "wepppy/wepp/interchange/hill_chemistry.py": {
+      "recorded": null,
+      "current": "a9b08d89489b2b0a99d62e3bdb234e6f719749613003b6d175505ef96ffaf553"
+    },
+    "wepppy/wepp/interchange/hill_interchange.py": {
+      "recorded": "90532e628cdb5bfb12c7c103b6ef4cb898a5517467527406addf3a770ec3d8e0",
+      "current": "261a993e1abf174e6ce4e200dee1b9c50032f16aea256bbcb39c81d2126ba382"
+    },
+    "wepppy/wepp/interchange/interchange_documentation.py": {
+      "recorded": "59504e01c8024339facc901ea39b7e82e8263a5e596ffcd96cab9a35f01f6cce",
+      "current": "3cd4446dcaaeaebec59287f2d2bb523ddd1e71af31a9375684640d99026f429e"
     }
   },
   "rationale": "Native WBT tracing and selected-binary forwarding change full-project coverage, not the isolated profile parameterization. Report numbers and execution source hashes remain historical. Test change enforces explicit stale status and exact reviewed source drift; subsequent unreviewed drift fails. Reviewed 2026-10-29: commit 2fff37a75 adds only query_inputs for saved-form rendering without result admission; no model execution, soil parameterization, or output assembly changes. Historical full-project routing results remain stale. The generated-soil boundary change adds the shared normalizer to execution-source hashing; historical reports remain unchanged and explicitly stale.",
@@ -667,6 +683,74 @@
         }
       },
       "evidence": "https://github.com/rogerlew/wepppy/pull/755"
+    },
+    {
+      "date": "2026-12-03",
+      "scope": "All 516 native Roads profiles passed on the Palouse beta 4 CI candidate. The five external full-project controls skipped and the historical routing evidence remains stale.",
+      "changes": {
+        "wepppy/wepp/interchange/_rust_interchange.py": {
+          "previous_reviewed": null,
+          "current_review": {
+            "recorded": "9323a9b0ed15ef8def683b012aa8e4aa9658c8626272ca36de14f0a2b10a2c59",
+            "current": "d8704c00d61beb07b274feadea798e21bb42b9f140fbf0c75e2831371791a358"
+          },
+          "scope": "Adds the required physical-day calendar symbol to the binding inventory. Roads matrix analysis calls the existing PASS and WAT converters."
+        },
+        "wepppy/wepp/management/managements.py": {
+          "previous_reviewed": {
+            "recorded": null,
+            "current": "f76b05cec4acab2de131b8404bdc869f85cfd9d19945d224b5a248a46fb3e459"
+          },
+          "current_review": {
+            "recorded": null,
+            "current": "663e91f3f6ffe647fb0003747e90c03a9bde866b19e935f3f68fd083eb520874"
+          },
+          "scope": "The catalog branch and treatment checks are conditional on the palouse-agriculture management map. Roads matrix profiles use their existing management templates."
+        }
+      },
+      "evidence": "https://github.com/rogerlew/wepppy/actions/runs/47026161952/job/143981032145"
+    },
+    {
+      "date": "2026-12-03",
+      "scope": "Daily chemistry publication is restricted to the normal WEPP output directory. Historical full-project routing evidence remains stale.",
+      "changes": {
+        "wepppy/wepp/interchange/_rust_interchange.py": {
+          "previous_reviewed": {
+            "recorded": "9323a9b0ed15ef8def683b012aa8e4aa9658c8626272ca36de14f0a2b10a2c59",
+            "current": "d8704c00d61beb07b274feadea798e21bb42b9f140fbf0c75e2831371791a358"
+          },
+          "current_review": {
+            "recorded": "9323a9b0ed15ef8def683b012aa8e4aa9658c8626272ca36de14f0a2b10a2c59",
+            "current": "611b395d1c9909b3eca54f89b307719d5dcb406c75962ca2eaf4ec6d4c7ecbb8"
+          },
+          "scope": "Adds the required daily chemistry symbol to the paired extension API inventory."
+        },
+        "wepppy/wepp/interchange/hill_chemistry.py": {
+          "previous_reviewed": null,
+          "current_review": {
+            "recorded": null,
+            "current": "a9b08d89489b2b0a99d62e3bdb234e6f719749613003b6d175505ef96ffaf553"
+          },
+          "scope": "Implements selected continuous WEPP-WQ output publication. The Roads PASS and WAT readers have no chemistry input."
+        },
+        "wepppy/wepp/interchange/hill_interchange.py": {
+          "previous_reviewed": null,
+          "current_review": {
+            "recorded": "90532e628cdb5bfb12c7c103b6ef4cb898a5517467527406addf3a770ec3d8e0",
+            "current": "261a993e1abf174e6ce4e200dee1b9c50032f16aea256bbcb39c81d2126ba382"
+          },
+          "scope": "Dispatches chemistry for wepp/output. The Roads-specific output directory falls outside that condition."
+        },
+        "wepppy/wepp/interchange/interchange_documentation.py": {
+          "previous_reviewed": null,
+          "current_review": {
+            "recorded": "59504e01c8024339facc901ea39b7e82e8263a5e596ffcd96cab9a35f01f6cce",
+            "current": "3cd4446dcaaeaebec59287f2d2bb523ddd1e71af31a9375684640d99026f429e"
+          },
+          "scope": "Adds the optional chemistry dataset description to the documentation order."
+        }
+      },
+      "evidence": "docs/work-packages/20261202_wepp_wq_output_interchange/tracker.md"
     }
   ]
 }
