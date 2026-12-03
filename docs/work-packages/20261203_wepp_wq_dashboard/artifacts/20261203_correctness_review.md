@@ -25,4 +25,10 @@ Read the native p1 fixed-width rows for 2024, using the native header positions,
 | Base | 0 | 0 | 0.029 | 0 | 0 | 0 |
 | Agriculture 201 | 0.017 | 0 | 0.029 | 0.007 | 0 | 0 |
 
-Hillslope 1 showed −0.017 kg N/ha in base-minus-201 mode. The 2024 runoff N graph matched 144 hillslopes. The base minimum, quartiles, median and maximum were 0, 0, 0, 0 and 0.008 kg N/ha. Agriculture 201 gave 0, 0.014, 0.017, 0.019 and 0.052 kg N/ha. Switching the graph to 201 and 203 removed the base and retained 144 matched hillslopes. The candidate browser replay passed in 51.7 seconds. An earlier run experienced a transient fetch failure; repeating the same requests succeeded. [Browser test](../../../../wepppy/weppcloud/static-src/tests/smoke/gl-dashboard-water-quality.spec.js)
+Hillslope 1 showed −0.017 kg N/ha in base-minus-201 mode. The 2024 runoff N graph matched 144 hillslopes. The base minimum, quartiles, median and maximum were 0, 0, 0, 0 and 0.008 kg N/ha. Agriculture 201 gave 0, 0.014, 0.017, 0.019 and 0.052 kg N/ha. Switching the graph to 201 and 203 removed the base and retained 144 matched hillslopes. The final candidate browser replay passed in 52.5 seconds. An earlier run experienced a transient fetch failure. Repeating the requests succeeded, and a Retry control now lets readers recover from ordinary query errors. [Browser test](../../../../wepppy/weppcloud/static-src/tests/smoke/gl-dashboard-water-quality.spec.js)
+
+Both supported direct-child URL forms returned 0.017 kg N/ha for hillslope 1 in Agriculture 201 and a 144-hillslope single-scenario graph. Independently scanning the 2024 Parquet reproduced the five-number summaries above. Agriculture 203 had zero for all five summary statistics.
+
+In a separate Chromium component replay with retained geometry and the actual Query Engine executor, hillslope 1 showed 0.029 and 0.031 kg N/ha for Agriculture 221 and 222 in 2009. Its parent showed no data. Both children shared two hillslopes, with median runoff N values of 0.0305 and 0.0315 kg N/ha.
+
+A keyboard replay exposed a late landuse response selecting a second fill. Commit `d8364d4ed` preserves the selected chemistry fill when landuse discovery finishes. A delayed-response regression and Chromium replay verified that the landuse legend stays hidden. Keyboard selection of sediment N, 2023 and hillslope 2 displayed 0.103 kg N/ha.

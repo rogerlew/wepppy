@@ -8,7 +8,7 @@ A project reader can open GL Dashboard, select a nutrient pathway, inspect a hil
 - [x] 2026-12-03 UTC. Operator approved the measure set and comparison. The contract decision records both independent contract review dispositions. Two further agents reviewed implementation readiness. See the [package review disposition](../../artifacts/20261203_package_review.md).
 - [x] 2026-12-03 UTC. Implemented read-only QE summaries. Replayed the six approved measures, unequal/equal areas and incomplete data through the dashboard payload.
 - [x] 2026-12-03 UTC. Wired spatial controls, signed map differences, matched Omni boxplots and keyboard inspection.
-- [ ] Exercise project read paths and verify user-visible values against retained artifacts. Record review and validation receipts.
+- [x] 2026-12-03 UTC. Verified public and team read paths, native annual values, map differences, keyboard inspection and graph statistics. See the [validation tracker](../../tracker.md).
 
 ## Surprises & Discoveries
 
@@ -20,7 +20,7 @@ The retained mixed parent has no result for hillslope 1. Both wheat–lentil chi
 
 ## Outcomes & Retrospective
 
-The approved specification defines the implementation scope. Numeric readbacks establish reference values. The candidate dashboard rendered 144 matched base and Agriculture 201 hillslopes against the live fractious-injustice Query Engine. Review fixes and remaining gates are tracked below.
+The approved specification defines the implementation scope. Numeric readbacks establish reference values. The candidate dashboard rendered 144 matched base and Agriculture 201 hillslopes against the live fractious-injustice Query Engine. The [correctness review](../../artifacts/20261203_correctness_review.md) records the direct-child checks, retained fixture replay and keyboard selection race fix.
 
 ## Context and orientation
 
