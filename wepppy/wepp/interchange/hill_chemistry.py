@@ -46,12 +46,14 @@ def _source(control: Path) -> tuple[int, str, int, int, list[int]]:
         if source.suffix.lower() != ".cli" or not _is_allowed_target(runs.parents[1].resolve(), source.resolve()):
             raise ValueError("climate input is outside the project climate scope")
         with source.open() as stream:
-            for line in stream:
-                if "Beginning year" in line:
-                    start = int(next(stream).split()[4])
-                    break
-            else:
-                raise ValueError("missing climate beginning year")
+            # Forest infile.for skips the descriptive headings. Both supported
+            # CLIGEN layouts place the simulation start on the fifth record.
+            version = float(next(stream).split()[0])
+            next(stream)
+            next(stream)
+            next(stream)
+            station = next(stream)
+            start = int(station[20:23] if 0 < version <= 2 else station.split()[4])
     except (IndexError, OSError, StopIteration, ValueError) as exc:
         raise ValueError(f"Hillslope {hill}, {source}, invalid run or control record: {exc}") from exc
     return hill, str(daily), start, years, layers

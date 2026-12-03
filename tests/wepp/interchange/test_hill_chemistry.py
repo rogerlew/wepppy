@@ -55,3 +55,18 @@ def test_selected_child_needs_local_daily_output(tmp_path: Path, monkeypatch):
         chemistry.finalize_chemistry(child / "output")
     assert parent_daily.read_text() == "parent daily data"
     assert refreshed[0][0] == child.parent
+
+
+@pytest.mark.parametrize(
+    ("version", "station", "year"),
+    [("5.323", "46.7 -117.0 801 40 2008 6", 2008),
+     ("1 0", " " * 20 + "  1" + " " * 30 + "  3", 1)],
+)
+def test_physical_start_year_uses_native_records(tmp_path, version, station, year):
+    runs = tmp_path / "wepp/runs"
+    runs.mkdir(parents=True)
+    control = runs / "p7.wq"
+    control.write_text("\n".join(["header"] * 16 + ["1"] + ["label"] * 5 + ["1 0"]))
+    control.with_suffix(".run").write_text("p7.cli\np7.sol\n0\n3\n0\n")
+    control.with_suffix(".cli").write_text(f"{version}\nflags\nstation\nheading\n{station}\n")
+    assert chemistry._source(control) == (7, str(control) + ".dailyChemicals.txt", year, 3, [2])
