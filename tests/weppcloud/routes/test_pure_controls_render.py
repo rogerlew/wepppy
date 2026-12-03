@@ -3630,6 +3630,15 @@ def test_interfaces_template_renders_registry_maturity_badges(jinja_env: Environ
     assert legacy_section.group(0).count('aria-label="Interface maturity:') == 2
 
 
+@pytest.mark.parametrize("visibility", [{}, {"visible_config_ids": set()}], ids=["absent", "empty"])
+def test_interfaces_template_omits_palouse_without_visibility(jinja_env, visibility):
+    user = _template_user(authenticated=True)
+    rendered = jinja_env.get_template("interfaces.htm").render(current_user=user, user=user, **visibility)
+    assert "Palouse Agriculture" not in rendered
+    assert "palouse-interface.jpg" not in rendered
+    assert "palouse-agriculture" not in rendered
+
+
 def test_interfaces_template_applies_visible_config_filter(jinja_env: Environment) -> None:
     template = jinja_env.get_template("interfaces.htm")
     auth_user = _template_user(authenticated=True)

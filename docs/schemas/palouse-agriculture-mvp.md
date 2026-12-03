@@ -15,7 +15,7 @@ Build Landuse uses NLCD by default or a user’s uploaded landcover raster. The 
 
 The plain Palouse preset already declares an empty module list. It currently disables landuse editing and inherits the TOPAZ delineation default. The existing `0-wbt` preset provides a WBT configuration example with an empty module list. [Palouse preset](../../wepppy/nodb/configs/palouse.cfg) · [WBT preset](../../wepppy/nodb/configs/0-wbt.cfg)
 
-The interface card and run header take their maturity label from the configuration registry. WEPP-WQ currently uses the developer-role internal beta policy. [Feature and configuration registry specification](../../wepppy/weppcloud/feature_registry/specification.md)
+On the Interfaces page, **WEPP-WQ for Palouse Agriculture** is the last entry under **Site Specific Resources**. The page renders the entire card only when the registry includes `palouse-agriculture` among the visitor’s visible configurations. This keeps discovery aligned with Internal Beta launch access. The interface card and run header take their maturity label from the configuration registry. WEPP-WQ currently uses the developer-role internal beta policy. [Feature and configuration registry specification](../../wepppy/weppcloud/feature_registry/specification.md)
 
 ## Geographic boundary
 
