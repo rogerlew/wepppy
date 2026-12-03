@@ -10,11 +10,12 @@ Starting at `add6ddd54`, deliver a developer-role Internal Beta for comparing ro
 - [x] Commit the reviewed interface contract at `6bd1c2620`.
 - [x] Record the approved class-82 wheat–barley–fallow rotation.
 - [x] Diagnose the zero-yield Hangman calendar and verify a corrected physical candidate over three cycles. [Native diagnosis](../../artifacts/20261202_wheat_lentil.md)
-- [ ] Validate the wheat–lentil fertilizer comparison and launch treatment in the application.
+- [x] Validate the wheat–lentil fertilizer comparison and launch treatment in the application.
 - [ ] Wire and validate the preset, entitlement, boundary and exact map.
-- [ ] Persist landcover provenance and verify both landuse edit paths.
-- [ ] Prepare and execute a mixed parent with management-owned WEPP-WQ.
-- [ ] Implement and compare two Agriculture children, then complete beta acceptance.
+- [x] Persist landcover provenance and verify both landuse edit paths.
+- [x] Prepare and execute a mixed parent with management-owned WEPP-WQ.
+- [x] Execute and compare all eight Agriculture children on the mixed watershed.
+- [ ] Complete launch-access and browser acceptance.
 
 ## Plan of work
 
@@ -72,4 +73,10 @@ The contract and independent implementation slices are recorded in the tracker. 
 
 The original Hangman wheat phase plants immediately before harvest on day 288. A phased candidate using regional harvest day 227 produced three positive wheat harvests after autumn sowing. The wheat–lentil N comparison remains open.
 
-The owner authorized a local native correction. Forest candidate `eb6f3db88` restored crop N and P exports on each verified harvest. WEPPpy still selects beta 2. [Candidate comparison](../../artifacts/20261202_candidate_harvest_budget.csv)
+The owner authorized a local native correction. Forest candidate `eb6f3db88` restored crop N and P exports on each verified harvest. The initial application trials used beta 2. [Candidate comparison](../../artifacts/20261202_candidate_harvest_budget.csv)
+
+All eight Agriculture RQ jobs completed on the mixed watershed. The lower and higher wheat–lentil programs had distinct input and export totals. The soil depth, PMET name and child config repairs are documented in the [mixed-watershed replay](../../artifacts/20261202_mixed_watershed.md).
+
+The final coordinator summary uncovered a shared Forest HBP area-index defect. Beta 2 and the harvest candidate report 12.1, 16.6 and 0.0 ha for hillslopes of 2.9, 12.1 and 16.6 ha. The owner approved correcting and qualifying the shared reader. The corrected pair passed both Disturbed geometries, all eight Agriculture scenarios and the coordinator rerun.
+
+The Palouse preset now selects the locally qualified, vendored `wepp_261202_wqbeta3` pair (Forest model `24a069700`, release package `58f267edf`). Final pooled execution completed all eight jobs plus compilation and finalization. Native pytest passed 225 tests with two skipped, the hillslope watchlist passed 19/19, and post-vendor focused WEPPpy tests passed 51/51. The broad PRISM and aggregate Fortran fixture failures and remaining browser acceptance are recorded in the [qualification evidence](../../artifacts/20261202_mixed_watershed.md).

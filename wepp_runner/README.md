@@ -64,3 +64,7 @@ Implementation note:
 - this is implemented with one watershed template plus conditional placeholders
   in `wepp_runner.py`; do not split into separate static templates unless a new
   contract divergence requires it.
+
+### Palouse Agriculture beta 3
+
+The Palouse preset selects the matched `wepp_261202_wqbeta3` executables. Forest carries annual grain harvest into the daily nutrient budget and assigns HBP areas to their original hillslope IDs when routing the watershed. The executable sidecars record Forest and upstream chemistry revisions and binary hashes. [Mixed-watershed qualification](../docs/work-packages/20261202_palouse_agriculture/artifacts/20261202_mixed_watershed.md)

@@ -1,4 +1,5 @@
 """The beta preset and generated project snapshot agree at NoDb initialization."""
+import json
 from pathlib import Path
 from importlib import import_module
 from unittest.mock import Mock
@@ -23,9 +24,36 @@ def test_palouse_snapshot_initializes_required_controllers(tmp_path, monkeypatch
     assert management_owns_wq(WeppWq.for_run(wd))
     assert str(Watershed.getInstance(wd).delineation_backend.name).lower() == "wbt"
     assert Landuse.getInstance(wd).agriculture_treatments()["82"].endswith("Reference N")
-    assert Wepp.getInstance(wd).wepp_bin == "wepp_261201_wqbeta2"
+    assert Wepp.getInstance(wd).wepp_bin == "wepp_261202_wqbeta3"
     assert Soils.getInstance(wd).ksflag == 1
     with ron.locked():
         ron._mods = [mod for mod in ron.mods if mod != "weppwq"]
     with pytest.raises(ValueError, match="require the WEPP-WQ module"):
         WeppWq.for_run(wd)
+
+
+@pytest.mark.parametrize("depth,expected", [(200, 3), (1399, 8), (1600, 10), (1800, 10)])
+def test_chemistry_layers_include_forest_bottom_extension(tmp_path, depth, expected):
+    from wepppy.nodb.mods.weppwq.palouse import _soil_layers
+
+    soil = tmp_path / "p1.sol"
+    soil.write_text(
+        "7778\nAny comments:\n1 1\n'Test' 'SIL' 1 0.16 0.75 5061660 0.0106 3.5\n"
+        f"{depth} 1.2 9.72 10.0 0.296 0.148 9.0 18.0 5.5 16.1 0.0\n1 10000 0.01\n"
+    )
+    assert _soil_layers(soil) == expected
+
+
+def test_wheat_lentil_crop_references_follow_prepared_plant_names(tmp_path):
+    from wepppy.nodb.mods.weppwq.palouse import _crop_references
+    from wepppy.wepp.management.managements import get_management_summary
+    from wepppy.wepp.management.pmetpara import pmetpara_prep
+
+    management = get_management_summary(222, "palouse-agriculture").get_management()
+    deck = tmp_path / "p2.man"
+    deck.write_text(str(management.build_multiple_year_man(6)))
+    pmetpara_prep(str(tmp_path), 0.95, 0.8)
+    header = next(line for line in deck.read_text().splitlines() if line.startswith("# MIPA-01"))
+    identities = json.loads(header.split(": ", 1)[1])
+    wheat = next(alias for alias, row in identities.items() if row["original"] == "SEG2_L166_Whea")
+    assert f"'{wheat}' 28" in _crop_references(tmp_path, [2]).splitlines()

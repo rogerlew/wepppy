@@ -1,8 +1,9 @@
-"""Prepare the Palouse single-OFE chemistry files consumed by the beta 2 reader."""
+"""Prepare the Palouse single-OFE chemistry files consumed by the Forest WEPP-WQ reader."""
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 from wepppy.wepp.management.managements import WEPPPY_MAN_DIR
+from wepppy.wepp.management.pmetpara import _read_prepared_management
 from wepppy.wepp.soils.utils import WeppSoilUtil
 
 from .fertilizer import chemical_management
@@ -41,8 +42,9 @@ def _soil_layers(path: Path) -> int:
     depth = ofes[0]["horizons"][-1]["solthk"]
     if depth < 200:
         raise ValueError(f"Unsupported Palouse soil profile below 200 mm: {path.name}")
-    # Forest input.for creates up to nine 200 mm layers. tilage.for splits the first.
-    return min(9, int(depth + 0.5) // 200) + 1
+    # input.for extends the bottom by 200 mm before capping it at 1800 mm.
+    # tilage.for splits the first model layer for these Palouse treatments.
+    return min(9, int(depth + 200.5) // 200) + 1
 
 
 def _soil_chemistry(layers: int) -> str:
@@ -55,11 +57,28 @@ def _soil_chemistry(layers: int) -> str:
     return "\n".join(records) + "\n"
 
 
+def _crop_references(runs, selected):
+    references = {}
+    for row in (_DATA / "cropReferenceNumbers.dat").read_text().splitlines():
+        name, crop_id = row.split()
+        references[name.strip("'")] = int(crop_id)
+    prepared = dict(references)
+    for hill_id in selected:
+        _, originals = _read_prepared_management(runs / f"p{hill_id}.man")
+        for alias, original in originals.items():
+            crop_id = references.get(original[:8])
+            if crop_id is None:  # Residue-only plant definitions have no WQ crop.
+                continue
+            if prepared.setdefault(alias, crop_id) != crop_id:
+                raise ValueError(f"Conflicting WEPP-WQ crop reference for {alias}.")
+    return "".join(f"'{name}' {crop_id}\n" for name, crop_id in prepared.items())
+
+
 def prepare_inputs(wepp, landuse, watershed, translator, runs: Path, soil_prefix: str, climate) -> dict:
     if wepp.multi_ofe or landuse.source_mapping != "palouse-agriculture" or landuse.custom_mapping_relpath:
         raise ValueError("Management-owned WEPP-WQ requires single-OFE Palouse Agriculture assignments.")
-    if wepp.wepp_bin != "wepp_261201_wqbeta2":
-        raise ValueError("Palouse Agriculture requires the verified wepp_261201_wqbeta2 release.")
+    if wepp.wepp_bin != "wepp_261202_wqbeta3":
+        raise ValueError("Palouse Agriculture requires the verified wepp_261202_wqbeta3 release.")
     catalog = landuse.get_mapping_dict()
     selected = {}
     for hill in watershed._subs_summary:
@@ -74,7 +93,8 @@ def prepare_inputs(wepp, landuse, watershed, translator, runs: Path, soil_prefix
         start, years = climate.year0, climate.input_years
         if not start or years < 1:
             raise ValueError("Palouse Agriculture needs the climate start year and simulation length.")
-        for name in ("crop", "fert", "pest", "cropReferenceNumbers.dat"):
+        _replace(runs / "cropReferenceNumbers.dat", _crop_references(runs, selected))
+        for name in ("crop", "fert", "pest"):
             _replace(runs / name, (_DATA / name).read_text(encoding="utf-8"))
         _replace(runs / "palouse.air", _atmosphere(years))
         fractions = {int(row.split()[0]): float(row.split()[2])

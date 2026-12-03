@@ -6,9 +6,9 @@
 | --- | --- | --- |
 | 1. Catalog decisions and contract checkpoint | Checkpoint approved; eight treatments implemented | Approved class-82 key, publishable treatment list, source and proxy record, migration plan and reviewed contract commit |
 | 2. Preset, access and catalog loading | Preset and entitlement implemented; live launch pending | Authorized launch, refused direct creation, WBT extent checks, exact map resolution and complete treatment entries |
-| 3. Landuse builds and edits | Source footprint implemented; full workflow pending | NLCD and corrected-upload classes before edits, current keys after edits and reload, source identity after rebuild |
-| 4. Management-owned WQ and shared soils | Dated inputs and native ledgers verified; beta 2 harvest export failed | Mixed parent run, dated N schedules, shared-map-unit soil headers, native outputs and manual-beta regression |
-| 5. Omni Agriculture and beta acceptance | Agriculture dispatch implemented; mixed-workflow validation pending | Parent and two child comparisons, direct and queued reruns, independent review dispositions and tester instructions |
+| 3. Landuse builds and edits | NLCD, corrected raster and bulk and individual edits verified | NLCD and corrected-upload classes before edits, current keys after edits and reload, source identity after rebuild |
+| 4. Management-owned WQ and shared soils | Mixed soils, dated inputs and six-year harvest ledgers verified with beta 3 | Mixed parent run, dated N schedules, shared-map-unit soil headers, native outputs and manual-beta regression |
+| 5. Omni Agriculture and beta acceptance | All eight Agriculture children and coordinator retry passed. Browser acceptance remains open | Parent and two child comparisons, direct and queued reruns, independent review dispositions and tester instructions |
 
 ## Decisions still needed
 
@@ -33,3 +33,11 @@ The owner-approved regional calendar retains both Hangman drilling dates and set
 The six-year wheat–lentil fertilizer comparison passed dated N-input and ledger closure checks at 45 and 90 lb N/ac. Beta 2 emitted zero harvest N and P despite positive grain yields. Mixed-watershed and Omni acceptance remain open. [Native coupling finding and evidence](../../adrs/ADR-0162-palouse-wheat-lentil-calendar.md#fertilizer-comparison-and-beta-2-limitation)
 
 Local Forest candidate `eb6f3db88` corrected annual grain export on every expected harvest date across all eight treatments. Each six-year N/P budget passed. The unchanged beta 2 run with chemistry disabled and the candidate produced identical physical outputs with chemistry disabled. Native tests passed (20), focused application tests passed (337, two skipped), and frontend lint and tests passed (1,124 Jest and nine Node tests). Candidate executable SHA-256 is `9bb5d938a569311c0a4599f0b5148d77939a1cef21004a54bfaa8d73a9812117`. Candidate release qualification and mixed-watershed/Omni acceptance remain open. [Candidate budget evidence](artifacts/20261202_candidate_harvest_budget.csv)
+
+## Mixed-watershed qualification
+
+Forest beta 3 completed the mixed parent and all eight queued Agriculture children. The per-treatment ledgers passed and the unchanged hillslope reproduced the parent daily file in each child. [Mixed-watershed replay and repairs](artifacts/20261202_mixed_watershed.md)
+
+The final coordinator summary uncovered a shared Forest HBP area-index defect. Beta 2 and the harvest candidate report 12.1, 16.6 and 0.0 ha for hillslopes of 2.9, 12.1 and 16.6 ha. After the owner authorized the shared fix, Forest `24a069700` restored all three areas. Both Disturbed regressions passed. The parent, eight children and coordinator retry completed with corrected routing.
+
+The Palouse preset now selects the locally qualified, vendored `wepp_261202_wqbeta3` pair (Forest model `24a069700`, release package `58f267edf`). Final pooled execution completed all eight jobs plus compilation and finalization. Native pytest passed 225 tests with two skipped, the hillslope watchlist passed 19/19, and post-vendor focused WEPPpy tests passed 51/51. The broad PRISM and aggregate Fortran fixture failures and remaining browser acceptance are recorded in the [qualification evidence](artifacts/20261202_mixed_watershed.md).

@@ -24,6 +24,7 @@ burned-event peak/sediment consequences remain disclosed; see the release notes.
 
 | Date | Commit Hash | Compiler | Version | Notes |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 | `24a069700` | GNU Fortran | `wepp_261202_wqbeta3` | Internal beta for Palouse. Carries annual grain mass and its crop phase into chemistry and preserves hillslope areas in binary-pass watershed routing. The mixed-watershed trial covers eight treatments over six years. [Release notes](release/wepp_261202_wqbeta3_release_notes.md) |
 | 2026-12-02 | `a74428608` | Documentation only | `wepp_261201_wqbeta2` | Reviewed scientific and engineering report for the internal-beta Linux hillslope release. [WEPP-WQ beta 2 release notes, revision 2.4 (PDF)](/weppcloud/static/reports/wepp/release-notes/wepp_261201_wqbeta2/wepp_261201_wqbeta2_release-notes-r2.4.pdf). [Publication manifest](/weppcloud/static/reports/wepp/release-notes/wepp_261201_wqbeta2/publication-manifest-r2.4.json). |
 | 12/01/2026 | `a74428608` | GNU Fortran | `wepp_261201_wqbeta2` | Corrects crop nutrient accounting, annual deposition and high sediment loads; adds a full-period constituent ledger. [WEPP-WQ beta 2 release notes, revision 2.4 (PDF)](/weppcloud/static/reports/wepp/release-notes/wepp_261201_wqbeta2/wepp_261201_wqbeta2_release-notes-r2.4.pdf). |
 | 12/01/2026 | `15cc7b461` | GNU Fortran | `wepp_261201_wqbeta` | First opt-in Linux continuous-hillslope chemistry pair. Select the matched executable and supply per-hillslope inputs. |

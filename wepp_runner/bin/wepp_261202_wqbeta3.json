@@ -1,0 +1,39 @@
+{
+  "binary_name": "wepp_261202_wqbeta3",
+  "binary_role": "watershed",
+  "built_utc": "2026-12-02T23:51:23Z",
+  "features": {
+    "hbp_pass_family": "H*.hbp",
+    "hbp_schema_major": 1,
+    "hbp_schema_minor": 0,
+    "hbp_supported": true,
+    "legacy_ascii_pass_family": "H*.pass.dat",
+    "mode2_direct_hbp_reader": true,
+    "mode2_master_pass_prompt_required": false,
+    "mode3_process_pass_reload": false,
+    "mofe_supported": true,
+    "process_mode_pass_pw0_required": false,
+    "wq_supported": true
+  },
+  "release_tag": "261202_wqbeta3",
+  "schema": "wepp-binary-release-metadata-v1",
+  "sha256": "0f796512715c657cee630676272abb56cac9cfc89e46a441142fa1da88ffd3b4",
+  "source_branch": "fix/palouse-harvest-coupling",
+  "source_commit": "24a06970064f49bb48e10e98455660cfd8912321",
+  "source_repo": "wepp-in-the-woods/wepp-forest",
+  "validation": {
+    "ablation_artifact_policy": "passed",
+    "binary_pass_reader": "PS-05 passed; routed 2- and 3-hillslope area regressions passed",
+    "elf_interpreter": "/lib64/ld-linux-x86-64.so.2",
+    "hillslope_watchlist": "19/19",
+    "host_smoke": "passed",
+    "palouse": "eight six-year treatments, daily files and N/P budgets passed",
+    "pytest": "225 passed, 2 skipped",
+    "wq_smoke": "on/off, N, P and pesticide response passed"
+  },
+  "water_quality_upstream": {
+    "commit": "d9f50977140e1f66618529a193024da3014ca085",
+    "repository": "https://github.com/rogerlew/WEPP-WQ"
+  },
+  "wepp_banner_version": "2020.500"
+}
