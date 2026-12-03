@@ -24,7 +24,7 @@ def test_palouse_snapshot_initializes_required_controllers(tmp_path, monkeypatch
     assert management_owns_wq(WeppWq.for_run(wd))
     assert str(Watershed.getInstance(wd).delineation_backend.name).lower() == "wbt"
     assert Landuse.getInstance(wd).agriculture_treatments()["82"].endswith("Reference N")
-    assert Wepp.getInstance(wd).wepp_bin == "wepp_261202_wqbeta3"
+    assert Wepp.getInstance(wd).wepp_bin == "wepp_261202_wqbeta4"
     assert Soils.getInstance(wd).ksflag == 1
     with ron.locked():
         ron._mods = [mod for mod in ron.mods if mod != "weppwq"]
@@ -57,3 +57,25 @@ def test_wheat_lentil_crop_references_follow_prepared_plant_names(tmp_path):
     identities = json.loads(header.split(": ", 1)[1])
     wheat = next(alias for alias, row in identities.items() if row["original"] == "SEG2_L166_Whea")
     assert f"'{wheat}' 28" in _crop_references(tmp_path, [2]).splitlines()
+
+
+def test_saved_palouse_beta3_requires_a_paired_rerun(tmp_path):
+    from types import SimpleNamespace
+    from wepppy.nodb.mods.weppwq.palouse import prepare_inputs
+
+    with pytest.raises(ValueError, match="rerun the parent and its Agriculture scenarios"):
+        prepare_inputs(SimpleNamespace(multi_ofe=False, wepp_bin="wepp_261202_wqbeta3"),
+                       SimpleNamespace(source_mapping="palouse-agriculture", custom_mapping_relpath=None),
+                       None, None, tmp_path, "", None)
+
+
+def test_palouse_rejects_an_interchange_without_gregorian_exports(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    from wepppy.nodb.mods.weppwq.palouse import prepare_inputs
+    from wepppy.wepp.interchange import _rust_interchange as native
+
+    monkeypatch.setattr(native, "_import_wepppyo3_interchange", lambda: SimpleNamespace())
+    with pytest.raises(native.WeppInterchangeUnavailableError, match="hbp_physical_day_calendar"):
+        prepare_inputs(SimpleNamespace(multi_ofe=False, wepp_bin="wepp_261202_wqbeta4"),
+                       SimpleNamespace(source_mapping="palouse-agriculture", custom_mapping_relpath=None),
+                       None, None, tmp_path, "", None)

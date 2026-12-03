@@ -6,6 +6,8 @@ Starting at `add6ddd54`, deliver a developer-role Internal Beta for comparing ro
 
 ## Progress
 
+- [x] Qualify a replacement matched Linux pair against physical daily routing keys and the canonical Rust export. Follow ADR-0100. Preserve historical inputs and rerun the parent and each scenario from hillslopes through reports.
+
 - [x] 2026-12-02 22:00 UTC — Locate existing boundary, management sources, beta 2 pair and canonical soil behavior. Register implementation package.
 - [x] Commit the reviewed interface contract at `6bd1c2620`.
 - [x] Record the approved class-82 wheat–barley–fallow rotation.
@@ -55,11 +57,15 @@ Run focused tests via `wctl run-pytest` as each milestone lands. From the implem
 
 ## Surprises & Discoveries
 
+Beta 3 routed the wrong upstream day after common-year padding. Its historical PASS export also exposed synthetic day 366 as month 13. The daily audit distinguishes these two errors. [Timing comparison](../../artifacts/20261202_timing_review.md)
+
 The prepared wheat–lentil pair delivered the expected N masses on all three autumn planting dates. Grain nutrients were absent from both ledgers at harvest. Validate an upstream harvest fix before accepting nutrient-loss outputs. [Coupling evidence](../../../../adrs/ADR-0162-palouse-wheat-lentil-calendar.md#fertilizer-comparison-and-beta-2-limitation)
 
 The legacy map assigns corn/soybean to class 82. The existing map also tags pasture as agriculture, so a tag alone cannot identify a publishable treatment. Omni currently initializes Disturbed before dispatch by scenario type. Each behavior has a regression case above.
 
 ## Decision Log
+
+2026-12-03 UTC — Pair the Forest Gregorian calendar with the shared wepppyo3 release under ADR-0100. Rebuild from hillslopes to regenerate the physical routing inputs. The owner requested a [separate package for chemistry interchange](../../../20261202_wepp_wq_output_interchange/package.md).
 
 2026-12-02 — The owner approved the literature-guided wheat–lentil calendar for use in the next paired N trial. Day 237 places pulse harvest before the September harrow. The native run completed three crop cycles. [Accepted dates and rationale](../../../../adrs/ADR-0162-palouse-wheat-lentil-calendar.md)
 
@@ -80,3 +86,5 @@ All eight Agriculture RQ jobs completed on the mixed watershed. The lower and hi
 The final coordinator summary uncovered a shared Forest HBP area-index defect. Beta 2 and the harvest candidate report 12.1, 16.6 and 0.0 ha for hillslopes of 2.9, 12.1 and 16.6 ha. The owner approved correcting and qualifying the shared reader. The corrected pair passed both Disturbed geometries, all eight Agriculture scenarios and the coordinator rerun.
 
 The Palouse preset now selects the locally qualified, vendored `wepp_261202_wqbeta3` pair (Forest model `24a069700`, release package `58f267edf`). Final pooled execution completed all eight jobs plus compilation and finalization. Native pytest passed 225 tests with two skipped, the hillslope watchlist passed 19/19, and post-vendor focused WEPPpy tests passed 51/51. The broad PRISM and aggregate Fortran fixture failures and remaining browser acceptance are recorded in the [qualification evidence](../../artifacts/20261202_mixed_watershed.md).
+
+Beta 4 supersedes the beta 3 timing results. The matched release passed daily comparisons for the mixed parent and all eight Agriculture scenarios, including final RQ reports. Raw WQ output interchange is queued in its own package. [Final timing review and release identities](../../artifacts/20261202_timing_review.md)

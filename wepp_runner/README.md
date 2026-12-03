@@ -65,6 +65,6 @@ Implementation note:
   in `wepp_runner.py`; do not split into separate static templates unless a new
   contract divergence requires it.
 
-### Palouse Agriculture beta 3
+### Palouse Agriculture beta 4
 
-The Palouse preset selects the matched `wepp_261202_wqbeta3` executables. Forest carries annual grain harvest into the daily nutrient budget and assigns HBP areas to their original hillslope IDs when routing the watershed. The executable sidecars record Forest and upstream chemistry revisions and binary hashes. [Mixed-watershed qualification](../docs/work-packages/20261202_palouse_agriculture/artifacts/20261202_mixed_watershed.md)
+The Palouse preset selects the matched `wepp_261202_wqbeta4` pair. Its hillslope files carry the Gregorian calendar identifier. The watershed checks the physical date, and the paired wepppyo3 converter writes one PASS row per physical day. Rebuild the parent, children and their reports together after upgrading from beta 3. [Timing review](../docs/work-packages/20261202_palouse_agriculture/artifacts/20261202_timing_review.md)

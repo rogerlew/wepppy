@@ -2,6 +2,7 @@
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
+from wepppy.wepp.interchange._rust_interchange import require_wepppyo3_interchange
 from wepppy.wepp.management.managements import WEPPPY_MAN_DIR
 from wepppy.wepp.management.pmetpara import _read_prepared_management
 from wepppy.wepp.soils.utils import WeppSoilUtil
@@ -77,8 +78,14 @@ def _crop_references(runs, selected):
 def prepare_inputs(wepp, landuse, watershed, translator, runs: Path, soil_prefix: str, climate) -> dict:
     if wepp.multi_ofe or landuse.source_mapping != "palouse-agriculture" or landuse.custom_mapping_relpath:
         raise ValueError("Management-owned WEPP-WQ requires single-OFE Palouse Agriculture assignments.")
-    if wepp.wepp_bin != "wepp_261202_wqbeta3":
-        raise ValueError("Palouse Agriculture requires the verified wepp_261202_wqbeta3 release.")
+    if wepp.wepp_bin != "wepp_261202_wqbeta4":
+        raise ValueError(
+            "Select wepp_261202_wqbeta4 in WEPP Advanced Options "
+            "and rerun the parent and its Agriculture scenarios."
+        )
+    interchange = require_wepppyo3_interchange("Palouse Gregorian HBP export", "hbp_physical_day_calendar")
+    if interchange.hbp_physical_day_calendar() != "wepp-gregorian-v1":
+        raise ValueError("Palouse Agriculture requires Gregorian HBP support in wepppyo3.")
     catalog = landuse.get_mapping_dict()
     selected = {}
     for hill in watershed._subs_summary:
