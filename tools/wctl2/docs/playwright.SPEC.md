@@ -45,7 +45,7 @@ Pre-configured environment presets for common testing targets:
 
 | Env Name | Base URL | Purpose |
 |----------|----------|---------|
-| `dev` (default) | `https://wc.bearhive.duckdns.org/weppcloud` | Dev server (pfSense/HAProxy, TLS) |
+| `dev` (default preset) | Set `PLAYWRIGHT_DEV_URL=https://forest.tail305ec9.ts.net/weppcloud` | Forest via Tailscale Serve. Set the override before using the dev preset. |
 | `local` | `http://localhost:8080` | Local docker-compose dev stack via Caddy |
 | `local-direct` | `http://localhost:8000/weppcloud` | Direct Flask app (no Caddy proxy) |
 | `staging` | _(from env var `PLAYWRIGHT_STAGING_URL`)_ | Staging environment |
@@ -232,7 +232,7 @@ Environment-specific URLs can be pre-configured in `docker/.env` or host `.env`:
 
 ```bash
 # docker/.env or host override
-PLAYWRIGHT_DEV_URL=https://wc.bearhive.duckdns.org/weppcloud
+PLAYWRIGHT_DEV_URL=https://forest.tail305ec9.ts.net/weppcloud
 PLAYWRIGHT_STAGING_URL=https://staging.weppcloud.example.com/weppcloud
 PLAYWRIGHT_PROD_URL=https://weppcloud.example.com/weppcloud
 PLAYWRIGHT_DEV_PROJECT=runs0
@@ -377,9 +377,10 @@ import urllib.error
 from unittest.mock import MagicMock, patch
 
 def test_resolve_base_url_dev(mock_context):
-    """Test default dev URL resolution."""
+    """Test the configured Forest dev URL."""
+    mock_context.env_value.side_effect = {"PLAYWRIGHT_DEV_URL": "https://forest.tail305ec9.ts.net/weppcloud"}.get
     url = _resolve_base_url(mock_context, "dev", None)
-    assert url == "https://wc.bearhive.duckdns.org/weppcloud"
+    assert url == "https://forest.tail305ec9.ts.net/weppcloud"
 
 def test_resolve_base_url_override(mock_context):
     """Test explicit base URL override."""
@@ -438,7 +439,7 @@ wctl2 run-playwright --dry-run --env dev --config test123
 Expected output:
 [wctl2] DRY RUN: Would execute:
 cd /workdir/wepppy/wepppy/weppcloud/static-src
-SMOKE_BASE_URL=https://wc.bearhive.duckdns.org/weppcloud
+SMOKE_BASE_URL=https://forest.tail305ec9.ts.net/weppcloud
 SMOKE_CREATE_RUN=true
 SMOKE_RUN_CONFIG=test123
 SMOKE_HEADLESS=true
@@ -448,7 +449,7 @@ npm run test:playwright -- --project runs0 --workers 1
 ### Acceptance Criteria
 
 - [ ] Command runs successfully against local dev stack
-- [ ] Command runs successfully against dev domain (wc.bearhive.duckdns.org)
+- [ ] Command runs successfully against dev domain (forest.tail305ec9.ts.net)
 - [ ] Environment presets resolve correct URLs
 - [ ] `--base-url` override works correctly
 - [ ] All environment variables are properly set
@@ -473,7 +474,7 @@ npm run test:playwright -- --project runs0 --workers 1
 ### Before (Manual Invocation)
 ```bash
 cd /workdir/wepppy/wepppy/weppcloud/static-src && \
-  SMOKE_BASE_URL=https://wc.bearhive.duckdns.org/weppcloud \
+  SMOKE_BASE_URL=https://forest.tail305ec9.ts.net/weppcloud \
   SMOKE_CREATE_RUN=true \
   SMOKE_RUN_CONFIG=disturbed9002_wbt \
   npm run test:playwright -- --project=runs0 --workers=1

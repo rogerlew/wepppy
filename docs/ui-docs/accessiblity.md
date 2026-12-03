@@ -425,7 +425,7 @@ Recommended steps:
 6. upload `test-results/theme-metrics/*` and `test-results/a11y/*` artifacts
 
 Recommended smoke target configuration for shared dev host:
-- `SMOKE_BASE_URL=https://wc.bearhive.duckdns.org`
+- `SMOKE_BASE_URL=https://forest.tail305ec9.ts.net`
 - `SMOKE_SITE_PREFIX=/weppcloud`
 - `SMOKE_RUN_CONFIG=disturbed9002_wbt`
 

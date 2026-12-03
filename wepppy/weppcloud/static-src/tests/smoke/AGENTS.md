@@ -114,7 +114,7 @@ PY
 
 Example:
 ```bash
-SMOKE_BASE_URL=https://wc.bearhive.duckdns.org \
+SMOKE_BASE_URL=https://forest.tail305ec9.ts.net \
 SMOKE_SITE_PREFIX=/weppcloud \
 SMOKE_AGENT_ACCOUNT_LABEL=dev-agent \
 SMOKE_AGENT_REQUIRED=true \
@@ -153,7 +153,7 @@ import re
 from pathlib import Path
 import requests
 
-host = "https://wc.bearhive.duckdns.org"
+host = "https://forest.tail305ec9.ts.net"
 base = f"{host}/weppcloud"
 rq_base = f"{host}/rq-engine"
 

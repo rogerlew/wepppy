@@ -282,7 +282,7 @@ Assumptions (historical; Phase 13 flips defaults):
 - Events: `map:layer:refreshed` / `map:layer:error` emitted on SBS refresh; `map:layer:toggled` on overlay toggle.
 - State sync: listens for `disturbed:has_sbs_changed` to add/remove overlay and clear the legend when SBS is removed.
 - Tests: Jest validates SBS refresh success/error + legend visibility; Playwright covers toggle + opacity slider updates.
-- Empty-run URL for missing SBS smoke coverage: `https://wc.bearhive.duckdns.org/weppcloud/runs/unpaved-neophyte/disturbed9002/`.
+- Empty-run URL for missing SBS smoke coverage: `https://forest.tail305ec9.ts.net/weppcloud/runs/unpaved-neophyte/disturbed9002/`.
 
 ### Phase 4: legends framework
 - Scope: reuse existing legend targets (`#sub_legend`, `#sbs_legend`) and lock in show/hide behavior.
@@ -522,7 +522,7 @@ wctl run-npm test -- map_gl.test.js
 
 Run the Playwright GL smoke with the configured test project:
 ```bash
-MAP_GL_URL="https://wc.bearhive.duckdns.org/weppcloud/runs/rlew-appreciated-tremolite/disturbed9002/" \
+MAP_GL_URL="https://forest.tail305ec9.ts.net/weppcloud/runs/rlew-appreciated-tremolite/disturbed9002/" \
   wctl run-npm smoke -- --project=runs0 map-gl.spec.js
 ```
 
@@ -588,7 +588,7 @@ Overlay order reference (bottom -> top):
 ```bash
 wctl restart weppcloud
 ```
-TLS termination runs through pfSense and HAProxy in front of Caddy. Wait ~5 seconds after restart before hitting `https://wc.bearhive.duckdns.org/` to avoid transient HAProxy 502s.
+Forest uses Tailscale Serve for HTTPS in front of Caddy. Verify that `curl -fsS https://forest.tail305ec9.ts.net/health` returns `OK` before running browser checks.
 
 ## Additional concerns and risk reducers
 - Compatibility: provide a `MapController` adapter that preserves event names and method signatures; avoid touching legacy controllers until deck equivalents exist.

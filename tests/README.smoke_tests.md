@@ -56,7 +56,10 @@ Until `wctl run-smoke` lands, you can export the env vars manually (below) to mi
 ### `wctl2 run-playwright` (recommended)
 `wctl2 run-playwright` wraps all environment setup, ping validation, and Playwright CLI args:
 ```bash
-# Default: dev environment, provisions disturbed9002_wbt, runs full suite
+# Connect to the tailnet and override the legacy dev URL for Forest.
+export PLAYWRIGHT_DEV_URL=https://forest.tail305ec9.ts.net/weppcloud
+
+# Dev environment, provisions disturbed9002_wbt, runs full suite
 wctl2 run-playwright
 
 # Local stack with existing run (skip provisioning)
@@ -73,7 +76,7 @@ wctl2 run-playwright \
 # GL dashboard regressions (uses run path to auto-derive GL_DASHBOARD_URL)
 wctl2 run-playwright \
   --suite gl-dashboard-state-transitions \
-  --run-path https://wc.bearhive.duckdns.org/weppcloud/runs/minus-farce/disturbed9002_wbt/ \
+  --run-path https://forest.tail305ec9.ts.net/weppcloud/runs/minus-farce/disturbed9002_wbt/ \
   --workers 1
 ```
 `--run-path` now auto-appends `/gl-dashboard` for that suite; you can also pass `--gl-dashboard-url` or `--gl-dashboard-path` directly. The wrapper defaults `PLAYWRIGHT_BROWSERS_PATH` to `./.playwright-browsers` (override via `--browsers-path` when sharing a cache).

@@ -1,5 +1,7 @@
 # WEPPcloud Auth Stack on forest.bearhive.internal (deprecated)
 
+Historical setup for the deprecated `wc.bearhive.duckdns.org` endpoint. For current Forest access, authentication and verification steps, use the [Tailscale deployment guide](../infrastructure/homelab-tailscale.md).
+
 Environment: `forest.bearhive.internal` behind pfSense/HAProxy terminating TLS and path-prefixing all application traffic at `/weppcloud`. Flask runs in the `wepppy310-env` conda environment (Python 3.10) with Gunicorn. Sessions backed by Redis, database in PostgreSQL.
 
 ## Flask-Security + Flask-Session configuration

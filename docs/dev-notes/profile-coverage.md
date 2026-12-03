@@ -39,7 +39,7 @@ wctl run-test-profile legacy-palouse \
     --trace-code \
     --coverage-dir /tmp/profile-coverage \
     --service-url http://127.0.0.1:8070 \
-    --base-url https://wc.bearhive.duckdns.org/weppcloud
+    --base-url https://forest.tail305ec9.ts.net/weppcloud
 ```
 
 Key expectations:
@@ -54,7 +54,7 @@ If you need to run every profile back-to-back, the helper command does the globb
 wctl run-profile-coverage-batch \
     --include legacy-palouse us-small-wbt-daymet-rap-wepp \
     --service-url http://127.0.0.1:8070 \
-    --base-url https://wc.bearhive.duckdns.org/weppcloud \
+    --base-url https://forest.tail305ec9.ts.net/weppcloud \
     --dry-run  # drop this flag to execute for real
 ```
 

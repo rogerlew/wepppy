@@ -57,11 +57,13 @@ extended by this setting; supported host overrides inherit the main Compose file
 
 | Environment | Host | Domain | Compose File | Notes |
 |-------------|------|--------|--------------|-------|
-| **Test Production** | `forest1.local` | `wc-prod.bearhive.duckdns.org` | `docker-compose.prod.yml` | Primary test production server |
-| **Development** | `forest.local` | `wc.bearhive.duckdns.org` | `docker-compose.dev.yml` | Development with bind mounts |
+| **Test Production** | `forest1.local` | `forest1.tail305ec9.ts.net` | `docker-compose.prod.yml` | Production rehearsal on the private tailnet |
+| **Development** | `forest.local` | `forest.tail305ec9.ts.net` | `docker-compose.dev.yml` | Development with bind mounts; Tailscale access |
 | **WEPPcloud Production** | `wepp1`, `wepp2`, `wepp3` | `wepp.cloud` | Production Compose files selected by `wctl` | Host-local builds through `scripts/deploy-production.sh`; no registry dependency |
 | **Prod Worker Pool** | (separate worker host) | — | `docker-compose.prod.worker.yml` | Dedicated RQ workers connected to an external Redis (no Redis/Postgres services). |
 | **OpenWEPP** | Kubernetes cluster | `openwepp.org` | Kubernetes manifests | Registry-published images; separate deployment system from `wepp.cloud` |
+
+Forest uses Tailscale Serve for HTTPS. Its former hostname, `wc.bearhive.duckdns.org`, is deprecated. On Forest, set the host overrides in `docker/.env` and check `https://forest.tail305ec9.ts.net/health` for an `OK` response after a restart. [Homelab access and configuration](../docs/infrastructure/homelab-tailscale.md)
 
 The deployment boundary is strict: `wepp.cloud` is Docker Compose and uses
 `scripts/deploy-production.sh`; `openwepp.org` is Kubernetes and may use the
@@ -136,7 +138,9 @@ exact prior image map before dequeue resumes. See
 
 ### Test Production (forest1.local)
 
-The test production server at `forest1.local` (accessible via `wc-prod.bearhive.duckdns.org`) should **always** use the production compose file:
+Connect to the tailnet to open [WEPPcloud on Forest1](https://forest1.tail305ec9.ts.net/weppcloud/). Its former hostname, `wc-prod.bearhive.duckdns.org`, is deprecated. For a service check, request `https://forest1.tail305ec9.ts.net/health` and verify that the body is `OK`.
+
+The test production server at `forest1.local` should **always** use the production compose file:
 
 ```bash
 cd /workdir/wepppy
@@ -424,7 +428,7 @@ WC1_DIR=/wc1
 GEODATA_DIR=/wc1/geodata
 PRISM_CACHE_DIR=/wc1/cache/prism
 CADDY_FILE=./caddy/Caddyfile
-EXTERNAL_HOST=wc.bearhive.duckdns.org
+EXTERNAL_HOST=forest.tail305ec9.ts.net
 EXTERNAL_HOST_DESCRIPTION=forest.local
 CAP_SITE_KEY=your-public-site-key
 EOF
