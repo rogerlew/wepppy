@@ -20,3 +20,12 @@ The data reviewer independently decoded the fixed-width daily output for hillslo
 | Agriculture 222 | 0.031 | 0.298 | 0.011 | 0.044 | 0.184 | 0.000 |
 
 Sediment P comprises 0.146 + 0.037 for 221 and 0.148 + 0.036 for 222. Use these numeric references to verify the eventual query and render.
+
+
+## Implementation evidence, 2026-12-03 UTC
+
+The candidate renders annual chemistry in the Baseline map and Omni Scenarios graph. Source discovery runs inside ordinary project authorization. Catalog queries use the selected child and enforce its physical source. Map and graph share the six definitions. Matched hillslopes, coverage counts, text statistics, keyboard inspection, zero and no-data styling are included.
+
+[Correctness and browser evidence](artifacts/20261203_correctness_review.md) · [Security review](artifacts/20261203_security_review.md) · [Annual reporting ADR](../../adrs/ADR-0163-annual-hillslope-nutrient-flux.md)
+
+To replay the retained numeric cases from the checkout, run `PYTHONPATH=. .venv/bin/python docs/work-packages/20261203_wepp_wq_dashboard/artifacts/verify_annual.py`. The candidate passed all six Agriculture 221 and 222 comparisons, the H11 leap-year case and unequal-area/mixed-layer regressions. The anonymous Chromium smoke compared a parent and two children on fractious-injustice against live Query Engine responses. The native evidence and exact UI values are in the correctness review.

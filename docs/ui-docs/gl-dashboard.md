@@ -23,7 +23,7 @@
 
 ## Overview
 
-The [approved WEPP-WQ hillslope results contract](contracts/gl-dashboard-wepp-wq.md) defines planned baseline chemistry maps and Omni comparisons. Implementation is pending.
+Baseline dashboards with published daily chemistry offer an annual Water quality map and a matched-hillslope graph under Omni Scenarios. Both use the same grouped nutrient measure select. [WEPP-WQ hillslope results contract](contracts/gl-dashboard-wepp-wq.md)
 
 Roads display and scope semantics:
 [Roads soil-detachment layer and Baseline/Roads scope switch](../schemas/roads-gl-dashboard-contract.md).

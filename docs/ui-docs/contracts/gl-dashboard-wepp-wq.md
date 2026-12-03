@@ -1,6 +1,6 @@
 # WEPP-WQ hillslope results in GL Dashboard
 
-Operator approved the six measures, annual aggregation and matched scenario comparison on 2026-12-03. Implementation pending.
+Operator approved the six measures, annual aggregation and matched scenario comparison on 2026-12-03. Implemented on the dashboard work-package branch.
 
 ## Discovery and access
 

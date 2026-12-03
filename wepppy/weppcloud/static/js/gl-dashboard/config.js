@@ -290,6 +290,7 @@ export const GRAPH_DEFS = [
     key: 'omni',
     title: 'Omni Scenarios',
     items: [
+      { key: 'omni-water-quality', label: 'Water quality', type: 'boxplot' },
       { key: 'omni-soil-loss-hill', label: 'Soil Loss (hillslopes, tonne/ha)', type: 'boxplot' },
       { key: 'omni-soil-loss-chn', label: 'Soil Loss (channels, tonne)', type: 'boxplot' },
       { key: 'omni-runoff-hill', label: 'Runoff (hillslopes, mm)', type: 'boxplot' },

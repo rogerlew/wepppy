@@ -182,6 +182,10 @@ are capped at 16 MiB and 100,000 rows with explicit rejection, never truncation.
 No model-fit computation or query-catalog refresh is required. Reload after
 uploads change. No run files are written by this feature.
 
+## Water quality
+
+The baseline dashboard discovers run-local daily chemistry after ordinary project authorization. The map and Omni graph share the measure definitions and year-scoped Query Engine reads in `data/water-quality.js`. It reads the validated full-period OFE shape before selecting surface or deepest-layer rows, then combines complete OFEs by modeled area. `ui/water-quality.js` owns the two views, matched scenario population and keyboard inspection. [Display contract](../../../../../docs/ui-docs/contracts/gl-dashboard-wepp-wq.md)
+
 ## Physical MOFE event water
 
 Selected and comparison event P/ET use local OFE area weighting. Event Q selects

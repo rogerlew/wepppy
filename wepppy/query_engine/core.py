@@ -175,6 +175,8 @@ def _dataset_source_sql(
     dataset_path = _resolve_dataset_path(root, fs_path, spec.path)
     from wepppy.wepp.interchange import _roads_lifecycle as roads_lifecycle
 
+    if spec.path == "wepp/output/interchange/H.wq.daily.parquet" and dataset_path != root.resolve() / spec.path:
+        raise ValueError("Daily chemistry must belong to the selected run")
     if roads_lifecycle.current_path(spec.path):
         expected = root.resolve() / spec.path
         if dataset_path != expected:

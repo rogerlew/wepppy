@@ -147,7 +147,7 @@ export function createTimeseriesGraph(options = {}) {
       }
       
       // Only show for boxplot graphs
-      if (!data || data.type !== 'boxplot') {
+      if (!data || data.type !== 'boxplot' || data.linearOnly) {
         return;
       }
       
@@ -521,7 +521,7 @@ export function createTimeseriesGraph(options = {}) {
 
       // Determine if using log scale
       const graphKey = getState().activeGraphKey;
-      const useLog = this._getLogScaleForGraph(graphKey, this._data.defaultLogScale);
+      const useLog = !this._data.linearOnly && this._getLogScaleForGraph(graphKey, this._data.defaultLogScale);
 
       let yMin = Infinity;
       let yMax = -Infinity;
@@ -552,8 +552,9 @@ export function createTimeseriesGraph(options = {}) {
         };
         yTicks = this._computeLogTicks(yMin, yMax, 5);
       } else {
-        const yPad = (yMax - yMin) * 0.1 || 5;
-        yMin = yMin - yPad;
+        const constantPad = this._data.linearOnly ? Math.abs(yMax) * 0.1 || 0.001 : 5;
+        const yPad = (yMax - yMin) * 0.1 || constantPad;
+        yMin = this._data.linearOnly && yMin >= 0 ? Math.max(0, yMin - yPad) : yMin - yPad;
         yMax = yMax + yPad;
         const yRange = yMax - yMin || 1;
         yScale = (v) => pad.top + plotHeight - ((v - yMin) / yRange) * plotHeight;
@@ -587,7 +588,7 @@ export function createTimeseriesGraph(options = {}) {
             tickLabel = tick.toPrecision(2);
           }
         } else {
-          tickLabel = tick.toFixed(1);
+          tickLabel = this._data.tickFormat ? this._data.tickFormat(tick) : tick.toFixed(1);
         }
         ctx.fillText(tickLabel, pad.left - 6, y);
         ctx.strokeStyle = theme.grid;

@@ -712,3 +712,17 @@ def test_run_query_timeseries_reshape(tmp_path: Path) -> None:
     assert runoff_series["units"] == "mm"
     assert runoff_series["description"] == "Daily runoff depth"
     assert formatted["excluded_years"] == [2000]
+
+
+def test_chemistry_catalog_cannot_alias_another_source(tmp_path: Path) -> None:
+    logical = "wepp/output/interchange/H.wq.daily.parquet"
+    child = tmp_path / "_pups/omni/scenarios/wheat"
+    _write_parquet(child / logical)
+    _write_catalog(child, logical)
+    catalog_path = child / "_query_engine/catalog.json"
+    body = json.loads(catalog_path.read_text())
+    _write_parquet(tmp_path / logical)
+    body["files"][0]["fs_path"] = str(tmp_path / logical)
+    catalog_path.write_text(json.dumps(body))
+    with pytest.raises(ValueError, match="Daily chemistry must belong"):
+        build_query_plan(QueryRequest(datasets=[logical]), DatasetCatalog.load(catalog_path))

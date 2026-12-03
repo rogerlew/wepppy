@@ -65,3 +65,11 @@ soil-chemistry-1.dat
 ```
 
 After daily chemistry interchange, open `wepp/output/interchange/H.wq.daily.parquet` in the parent or scenario run browser. Filter on `wepp_id`, `date`, `ofe_id` and `soil_layer`. Read units from the column metadata. Surface-only quantities are empty on deeper rows. For treatment comparisons join both scenario tables on all four keys and compare the same physical date. The original daily text remains in `wepp/runs`.
+
+## View results on the map
+
+Open **More → GL Dashboard** and choose **Water quality** under Layers. Choose a measure and a calendar year. **Inspect hillslope** gives the same numeric value as the map tooltip. Gray identifies hillslopes without chemistry. A displayed zero means the model reported zero for that measure. The six choices cover runoff, sediment transport and movement below the soil profile for nitrogen and phosphorus. Values are annual kilograms of the selected nutrient per modeled hillslope hectare.
+
+Use the dashboard's scenario selector to view a treatment. **Compare to Base Scenario** shows base minus treatment. A positive value means less of the selected nutrient flux under that treatment.
+
+Under **Graphs → Omni Scenarios**, choose **Water quality** to compare scenario distributions. Select the scenarios to include. The summary gives the number of hillslopes with data in each scenario and the number shared by all selections. Only the shared hillslopes contribute to the boxes. Anyone with project read access can view these results.
