@@ -683,21 +683,6 @@
 
   <section class="wc-panel wc-stack" aria-labelledby="section-site-resources">
     <h2 id="section-site-resources">Site Specific Resources</h2>
-    {% if visible_config_ids and 'palouse-agriculture' in visible_config_ids %}
-    <article class="wc-card">
-      <div class="wc-card__body wc-stack">
-        <h3>Palouse Agriculture {{ maturity_badge('palouse-agriculture') }}</h3>
-        <p>Compare erosion and hillslope nutrients across crop rotations, tillage practices and fertilizer rates in the Palouse Hills.</p>
-        {% if can_create_project %}
-        <form class="wc-run-form" method="post" action="{{ create_action }}">
-          <input type="hidden" name="config" value="palouse-agriculture">
-          <input type="hidden" name="unitizer:is_english" value="" data-unitizer-input>
-          <button type="submit" class="pure-button wc-run-button" data-run-menu data-run-action="{{ create_action }}">Start Palouse Agriculture run</button>
-        </form>
-        {% endif %}
-      </div>
-    </article>
-    {% endif %}
     {% set icrews_launches = [
       ('i-crews', 'Start I-CREWS WBT Run'),
       ('i-crews-mofe', 'Start I-CREWS Multiple OFE Run')
@@ -773,6 +758,28 @@
         </div>
       </div>
     </article>
+    {% if visible_config_ids and 'palouse-agriculture' in visible_config_ids %}
+    <article class="wc-feature" aria-labelledby="section-palouse-agriculture">
+      <div class="wc-feature__media">
+        <img src="{{ url_for('static', filename='images/interfaces/palouse-interface.jpg') }}"
+             alt="" width="960" height="960" loading="lazy">
+      </div>
+      <div class="wc-feature__body">
+        <div class="wc-feature__heading-row">
+          <h3 id="section-palouse-agriculture">WEPP-WQ for Palouse Agriculture</h3>
+          {{ maturity_badge('palouse-agriculture') }}
+        </div>
+        <p>Compare erosion and hillslope nutrients across crop rotations, tillage practices and fertilizer rates in the Palouse Hills.</p>
+        {% if can_create_project %}
+        <form class="wc-run-form" method="post" action="{{ create_action }}">
+          <input type="hidden" name="config" value="palouse-agriculture">
+          <input type="hidden" name="unitizer:is_english" value="" data-unitizer-input>
+          <button type="submit" class="pure-button wc-run-button" data-run-menu data-run-action="{{ create_action }}">Start Palouse Agriculture run</button>
+        </form>
+        {% endif %}
+      </div>
+    </article>
+    {% endif %}
   </section>
 
   {% set show_legacy_section = (

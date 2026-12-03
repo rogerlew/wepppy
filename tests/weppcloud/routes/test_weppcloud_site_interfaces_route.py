@@ -1,11 +1,15 @@
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
+from bs4 import BeautifulSoup
 
 pytest.importorskip("flask")
-from flask import Flask
+from flask import Flask, url_for
 
 import wepppy.weppcloud.routes.weppcloud_site as site_module
+from wepppy.weppcloud._jinja_filters import usersum_doc_link
 from wepppy.weppcloud.feature_registry.schema import ConfigSpec
 
 pytestmark = [pytest.mark.routes, pytest.mark.unit]
@@ -123,3 +127,48 @@ def test_interfaces_creation_availability(interfaces_client, authenticated, allo
     client.application.config["WEPPCLOUD_ALLOW_ANONYMOUS_PROJECT_CREATION"] = allow
     assert client.get("/interfaces/").status_code == 200
     assert captured["context"]["can_create_project"] is expected
+
+
+@pytest.mark.parametrize("authenticated,roles", [(True, {"Dev"}), (True, set()), (False, set())],
+                         ids=["internal-beta", "signed-in", "anonymous"])
+def test_interfaces_renders_palouse_for_beta_users(monkeypatch, authenticated, roles):
+    web_root = Path(site_module.__file__).resolve().parents[1]
+    app = Flask(__name__, template_folder=web_root / "templates", static_folder=web_root / "static")
+    app.config["TESTING"] = True
+    app.register_blueprint(site_module.weppcloud_site_bp)
+    for endpoint in ("user.runs", "user.profile", "security.login", "security.logout", "admin.runid_query"):
+        app.add_url_rule(f"/{endpoint}", endpoint)
+    app.add_url_rule("/usersum/<category>/<path:filename>", "usersum.view_markdown")
+
+    user = _User(roles)
+    user.is_authenticated = authenticated
+    monkeypatch.setattr(site_module, "current_user", user)
+    app.jinja_env.globals.update(
+        current_user=user,
+        static_url=lambda path: url_for("static", filename=path),
+        usersum_doc_link=usersum_doc_link,
+    )
+
+    client = app.test_client()
+    response = client.get("/interfaces/")
+    assert response.status_code == 200
+    if "Dev" not in roles:
+        assert "Palouse Agriculture" not in response.text
+        assert "palouse-interface.jpg" not in response.text
+        assert "palouse-agriculture" not in response.text
+        return
+
+    page = BeautifulSoup(response.text, "html.parser")
+    [card] = [article for article in page.select("article") if "Palouse Agriculture" in article.get_text()]
+    assert card is page.select('section[aria-labelledby="section-site-resources"] article')[-1]
+    assert card.h3.get_text(strip=True) == "WEPP-WQ for Palouse Agriculture"
+    assert card.select_one(".wc-maturity-pill").get_text(strip=True) == "Internal"
+    image_url = card.select_one(".wc-feature__media img")["src"]
+    assert image_url == "/static/images/interfaces/palouse-interface.jpg"
+    image = client.get(image_url)
+    assert image.status_code == 200
+    assert image.mimetype == "image/jpeg"
+    form = card.select_one('form[method="post"][action="/rq-engine/create/"]')
+    assert form.select_one('input[name="config"]')["value"] == "palouse-agriculture"
+    assert form.select_one('input[name="unitizer:is_english"][data-unitizer-input]')
+    assert form.select_one('button[data-run-menu][data-run-action="/rq-engine/create/"]')
