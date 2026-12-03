@@ -18,13 +18,7 @@ Validated user tokens and browser identities continue through existing active-us
 
 ## Interfaces
 
-FA-01 [feature access governance](feature-access-governance-contract.md) separates
-informational inspection from launch authorization; implementation/checkpoint
-pending. This does not add internal presets or change anonymous creation
-defaults or ordinary anonymous functionality. No creator credential, legacy-owner recovery or general public-writer gate is added by FA-01. Before a restricted preset is introduced, both its launch UI and
-creation API must enforce its effective entitlement. Existing named presets,
-Builder locale/capability ownership and creation-token rules remain unchanged.
-
+Internal interfaces use the group's current action decision for both the card and direct project creation. Palouse requires the Palouse Agriculture group and the Internal acknowledgment. Missing Palouse policy fails closed before project allocation. Legacy creation overrides cannot enable WEPP-WQ or select its input source. Choose the registered preset for management-driven chemistry or enable the standalone editor through Mods. [Feature access governance](feature-access-governance-contract.md)
 
 For anonymous visitors with false, server-rendered `/interfaces/` omits creation forms/buttons, creation context-menu actions, CAPTCHA prompts, and creation-only CAPTCHA scripts. It remains readable and includes a sign-in link. Logged-in visitors retain role-authorized launch actions without CAPTCHA. True retains current UI behavior. Information and feature maturity visibility remain governed by the feature registry; this access policy is an additional launch gate, never a grant of role permission. Stale pages cannot bypass API enforcement.
 

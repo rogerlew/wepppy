@@ -1332,5 +1332,60 @@ def test_palouse_captcha_cannot_create_project(create_client, monkeypatch):
     monkeypatch.setattr(project_routes, "_verify_cap_token", lambda request, token: {"success": True})
     response = client.post("/create/", data={"config": "palouse-agriculture", "cap_token": "good-token"})
     assert response.status_code == 403
-    assert response.json()["error"]["code"] == "forbidden"
+    assert response.json()["error"]["code"] == "human_identity_required"
     assert "cfg" not in captured
+
+
+def test_palouse_direct_creation_uses_current_group_and_acknowledgment(create_client, monkeypatch):
+    from wepppy.microservices.rq_engine import feature_access
+    from wepppy.weppcloud.utils import feature_access_runtime
+    from wepppy.weppcloud.utils.feature_access import VerifiedPrincipal
+    from wepppy.weppcloud.utils.feature_access_identity import INTERNAL_STATEMENT_VERSION
+
+    client, captured = create_client
+    claims = {"token_class": "user", "sub": "42", "roles": ["Root"]}
+    monkeypatch.setattr(project_routes, "_require_rq_token", lambda *a, **kw: claims)
+    monkeypatch.setattr(feature_access, "verified_principal", lambda claims: VerifiedPrincipal("human", 42, frozenset({"Root"})))
+    monkeypatch.setattr(project_routes, "resolve_creation_actor", lambda claims: _creation_actor())
+    monkeypatch.setattr(project_routes, "register_owned_run", lambda *args: None)
+    state = (False, False)
+
+    def membership(store, user_id, group, *, statement_version):
+        assert (user_id, group, statement_version) == (42, "palouse-agriculture", INTERNAL_STATEMENT_VERSION)
+        return state
+
+    monkeypatch.setattr(feature_access_runtime._LazyStore, "membership", membership)
+    def submit():
+        return client.post("/create/", data={"config": "palouse-agriculture", "rq_token": "verified"},
+                           follow_redirects=False)
+
+    assert submit().json()["error"]["code"] == "feature_membership_required"
+    state = (True, False)
+    assert submit().json()["error"]["code"] == "internal_acknowledgment_required"
+    assert not captured
+    state = (True, True)
+    assert submit().status_code == 303
+    assert captured["cfg"] == "palouse-agriculture.cfg"
+    captured.clear()
+    state = (False, True)
+    assert submit().status_code == 403
+    assert not captured
+
+
+def test_palouse_creation_with_missing_registry_policy_fails_closed(create_client, monkeypatch):
+    client, captured = create_client
+    monkeypatch.setattr(project_routes, "_verify_cap_token", lambda *args: {"success": True})
+    monkeypatch.setattr(project_routes, "config_registry_by_id", lambda: {})
+    response = client.post("/create/", data={"config": "palouse-agriculture", "cap_token": "valid"})
+    assert response.status_code == 503
+    assert response.json()["error"]["code"] == "feature_access_configuration_error"
+    assert not captured
+
+
+@pytest.mark.parametrize("overrides", [{"nodb:mods": '["weppwq"]'}, {"weppwq:input_source": "management"}])
+def test_legacy_create_uses_governed_entry_points_for_water_quality(create_client, monkeypatch, overrides):
+    client, captured = create_client
+    monkeypatch.setattr(project_routes, "_verify_cap_token", lambda *args: {"success": True})
+    response = client.post("/create/", data={"config": CONFIG, "cap_token": "valid", **overrides})
+    assert response.status_code == 400
+    assert not captured

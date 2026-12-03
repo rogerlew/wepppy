@@ -10,7 +10,7 @@ import logging
 
 from sqlalchemy.exc import SQLAlchemyError
 
-from wepppy.weppcloud.feature_registry.schema import FeatureSpec, ROLE_AUDIENCES, REQUIRED_ACCESS_FEATURES
+from wepppy.weppcloud.feature_registry.schema import ConfigSpec, FeatureSpec, ROLE_AUDIENCES, REQUIRED_ACCESS_FEATURES
 from .feature_access_store import FeatureAccessValidationError
 
 logger = logging.getLogger(__name__)
@@ -47,7 +47,7 @@ class FeatureAccessDecision:
 
 def _valid_access_configuration(feature):
     if feature.access_mode is None and feature.access_group is None:
-        return feature.id not in REQUIRED_ACCESS_FEATURES
+        return feature.maturity != "internal" and feature.id not in REQUIRED_ACCESS_FEATURES
     return (
         feature.access_mode in {"group_only", "role_or_group"}
         and isinstance(feature.access_group, str) and bool(feature.access_group.strip())
@@ -85,7 +85,7 @@ def _entitlement(principal, feature, operation, context, store):
     return FeatureAccessDecision(True, "allowed", "group")
 
 
-def evaluate_feature_access(principal: VerifiedPrincipal, feature: FeatureSpec,
+def evaluate_feature_access(principal: VerifiedPrincipal, feature: FeatureSpec | ConfigSpec,
                             operation: str, context: FeatureResourceContext,
                             store):
     """Conjoin feature admission with the endpoint's existing resource decision."""
@@ -102,7 +102,7 @@ def evaluate_feature_access(principal: VerifiedPrincipal, feature: FeatureSpec,
             return FeatureAccessDecision(False, "readonly")
         if context.check_capabilities and feature.requires_backend != "any" and feature.requires_backend != context.backend:
             return FeatureAccessDecision(False, "backend_required")
-        if context.check_capabilities and not set(feature.requires_features).issubset(context.enabled_features):
+        if context.check_capabilities and isinstance(feature, FeatureSpec) and not set(feature.requires_features).issubset(context.enabled_features):
             return FeatureAccessDecision(False, "prerequisite_required")
     # Omitted group metadata preserves ordinary role/anonymous behavior.
     if feature.access_mode is None and feature.min_role == "user":

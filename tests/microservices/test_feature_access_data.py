@@ -102,3 +102,18 @@ def test_cancellation_classifies_execution_instead_of_ancestry():
     assert restricted_job_feature({'description': 'run_path_cost_effective_rq(...)'}) == 'path_ce'
     for task in ("run_roads_prepare_rq", "run_roads_rq"):
         assert restricted_job_feature({"description": f"wepppy.rq.roads_rq.{task}(...)"}) == "roads"
+
+
+@pytest.mark.parametrize("source,expected", [("management", "palouse-agriculture"), ("manual", None)])
+def test_omni_cancellation_uses_project_chemistry_source(monkeypatch, source, expected):
+    from types import SimpleNamespace
+    from wepppy.microservices.rq_engine.feature_results import restricted_job_feature
+    from wepppy.nodb.core import Ron
+    from wepppy.weppcloud.utils import helpers
+
+    monkeypatch.setattr(helpers, "get_wd", lambda runid: "/project")
+    ron = SimpleNamespace(mods=["weppwq"], config_get_str=lambda *args: source)
+    monkeypatch.setattr(Ron, "getInstance", lambda wd: ron)
+    for task in ("run_omni_scenarios_rq", "run_omni_scenario_rq", "_compile_hillslope_summaries_rq",
+                 "_finalize_omni_scenarios_rq"):
+        assert restricted_job_feature({"description": f"{task}(...)", "runid": "project"}) == expected

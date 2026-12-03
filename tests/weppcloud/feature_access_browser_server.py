@@ -31,7 +31,7 @@ def main():
         from flask_security import current_user, login_required
         from flask_security.utils import login_user
         from wepppy.weppcloud.app import app, db, user_datastore
-        from wepppy.weppcloud.feature_registry import load_feature_registry
+        from wepppy.weppcloud.feature_registry.runtime import access_registry_by_id
         from wepppy.weppcloud.utils.feature_access import VerifiedPrincipal, FeatureResourceContext, evaluate_feature_access
         from wepppy.weppcloud.utils.feature_access_store import FeatureAccessStore
         from wepppy.weppcloud.utils.feature_access_web import INTERNAL_STATEMENT_VERSION
@@ -39,7 +39,7 @@ def main():
         from wepppy.weppcloud.utils.feature_access_identity import principal_from_verified_claims
         from wepppy.weppcloud.utils.feature_access_runtime import decide, resource_context
         from werkzeug.serving import make_server
-        features = load_feature_registry()
+        features = tuple(access_registry_by_id().values())
         app.config['SERVER_NAME'] = None
         app.config['SESSION_KEY_PREFIX'] = schema + ':'
         app.session_interface.key_prefix = schema + ':'

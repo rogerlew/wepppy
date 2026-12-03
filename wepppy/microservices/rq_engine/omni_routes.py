@@ -905,7 +905,7 @@ async def _run_omni(
         if palouse_ag:
             try:
                 claims = require_jwt(request, required_scopes=RQ_ENQUEUE_SCOPES)
-                require_feature_access(claims, "weppwq", runid=runid)
+                require_feature_access(claims, "palouse-agriculture", runid=runid)
             except AuthError as exc:
                 return error_response(exc.message, status_code=exc.status_code, code=exc.code)
     if single_input_uploads_enabled(ron):

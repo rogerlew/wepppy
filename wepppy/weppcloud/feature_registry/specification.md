@@ -3,7 +3,7 @@
 Status: Draft v1-mvp (2026-05-22)  
 Scope: User-facing WEPPcloud metadata for both run features and interface configs.
 
-FA-01 amendment prepared 2026-10-01: [feature access contract](../../../docs/schemas/feature-access-governance-contract.md). The independent-review checkpoint is `d3639f970`. Milestones one through three implement the six group mappings and their action/private-resource consumers. Milestone four implements the conservative multi-OFE rule and PowerUser onboarding. Both access fields are required for the six governed features, including when both are omitted or explicitly null; omission remains valid outside that inventory. Shared account/evaluator support is described in [feature access records](../../../docs/dev-notes/feature-access-records.md).
+FA-01 amendment prepared 2026-10-01: [feature access contract](../../../docs/schemas/feature-access-governance-contract.md). The independent-review checkpoint is `d3639f970`. Milestones one through three implement the six group mappings and their action/private-resource consumers. Milestone four implements the conservative multi-OFE rule and PowerUser onboarding. All Internal features and interface configurations now require both access fields. Shared account/evaluator support is described in [feature access records](../../../docs/dev-notes/feature-access-records.md).
 
 ## Purpose
 
@@ -62,8 +62,8 @@ locale/capability authority separately.
 - `menu_min_role`: optional `user | poweruser | dev | admin | root`; defaults
   to `min_role` and may only broaden disabled menu discoverability
 - `requires_backend`: `any | wbt | topaz`
-- Feature `access_group`: optional stable account-group key.
-- Feature `access_mode`: `role_or_group | group_only` when a group is declared.
+- Internal feature or interface `access_group`: required stable account-group key.
+- Internal feature or interface `access_mode`: `role_or_group | group_only` when a group is declared.
 
 `internal_reason` must be present only when `maturity=internal`.
 `embargo_until` is required only when `internal_reason=publication_embargo`.
@@ -115,12 +115,12 @@ Required fields per feature entry:
 - `requires_features`: list of prerequisite feature ids
 - `section_template`: template path for feature section rendering
 
-Optional fields:
+Conditional and optional fields:
 
 - `access_group` and `access_mode`: FA-01 internal-feature action policy. Initial
   group keys match the feature IDs. OpenET, Batch and human Culvert access use
   `group_only`; Omni Contrasts, PATH-CE and AgFields use `role_or_group`.
-  Omission preserves legacy role behavior outside this changed inventory.
+  Every Internal entry requires both fields.
 - `nav_label`: run-page navigation label when different from `label`
 - `section_id`: section anchor id for async section rendering and nav wiring
 - `section_class`: section wrapper class (defaults to `wc-stack`)
@@ -266,8 +266,7 @@ not feature removal or disabling; other feature visibility rules are unchanged.
 - `internal_reason` is non-null only when `maturity=internal`.
 - `embargo_until` must be null unless `internal_reason=publication_embargo`, and must be an ISO date (`YYYY-MM-DD`) when set.
 - `min_role` must be `dev` when `maturity=internal`.
-- FA-01 group metadata is accepted only for explicitly registered internal
-  features. Require a non-empty `access_group` with `access_mode`; reject an
+- FA-01 group metadata is required on Internal features and interface configurations. Require a non-empty `access_group` with `access_mode`; reject an
   unknown mode. Resolve membership at request time, not in schema validation.
 - `menu_min_role`, when present, must be a valid role whose authorized audience
   is a superset of the `min_role` audience. Role names are not a linear rank:

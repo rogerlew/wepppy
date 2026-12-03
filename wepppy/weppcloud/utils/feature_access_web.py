@@ -12,7 +12,8 @@ import flask_security
 from flask_security.utils import get_request_attr
 from sqlalchemy.exc import SQLAlchemyError
 
-from wepppy.weppcloud.feature_registry import FeatureRegistryValidationError, load_feature_registry
+from wepppy.weppcloud.feature_registry import FeatureRegistryValidationError
+from wepppy.weppcloud.feature_registry.runtime import access_registry_by_id
 from .feature_access_store import (
     FeatureAccessConflict,
     FeatureAccessStore,
@@ -167,7 +168,7 @@ def membership_change():
         raise FeatureAccessValidationError("Remove does not accept date fields.")
     result = access_store().change_membership_status(
         actor_id=flask_security.current_user.id, user_id=payload["user_id"], group_key=payload["group_key"],
-        operation=payload["operation"], reason=payload["reason"], features=load_feature_registry(),
+        operation=payload["operation"], reason=payload["reason"], features=access_registry_by_id().values(),
         review_at=utc_timestamp(payload.get("review_at")), expires_at=utc_timestamp(payload.get("expires_at")),
     )
     # Do not perform fallible DB work after commit and report an error for a saved decision.

@@ -201,6 +201,27 @@ def test_get_scenario_run_state_returns_all_expected_sections(
     assert payload["run_markers"] == {"uniform_low": True, "undisturbed": False}
 
 
+def test_palouse_delete_requires_group_before_removing_results(omni_bp_client, monkeypatch):
+    from types import SimpleNamespace
+
+    ron = SimpleNamespace(mods=["weppwq"], config_get_str=lambda *args, **kwargs: "management")
+    monkeypatch.setattr(omni_bp_module.Ron, "getInstance", lambda wd: ron)
+    from wepppy.weppcloud.utils import feature_access_flask
+    from wepppy.weppcloud.utils.feature_access import FeatureAccessDecision
+
+    def deny(feature, *, wd):
+        assert feature == "palouse-agriculture"
+        return FeatureAccessDecision(False, "feature_membership_required")
+
+    monkeypatch.setattr(feature_access_flask, "feature_decision", deny)
+    stub = _OmniStub()
+    monkeypatch.setattr(omni_bp_module.Omni, "getInstance", lambda wd: stub)
+    response = omni_bp_client.post(f"/runs/{RUN_ID}/{CFG}/api/omni/delete_scenarios",
+                                   json={"scenario_names": ["treatment"]})
+    assert response.status_code == 403
+    assert stub.deleted_payloads == []
+
+
 def test_delete_scenarios_normalizes_string_payload_to_list(
     omni_bp_client,
     monkeypatch: pytest.MonkeyPatch,

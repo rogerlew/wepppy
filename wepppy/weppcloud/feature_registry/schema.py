@@ -59,6 +59,8 @@ class ConfigSpec:
     min_role: str
     requires_backend: str
     replaced_by: str | None
+    access_group: str | None = None
+    access_mode: str | None = None
 
 
 @dataclass(frozen=True)
@@ -76,6 +78,19 @@ class ConfigOverrideRule:
 class ConfigRegistrySpec:
     configs: tuple[ConfigSpec, ...]
     overrides: tuple[ConfigOverrideRule, ...]
+
+
+def _access_policy(item, context, maturity, entry_id):
+    group = item.get("access_group")
+    mode = item.get("access_mode")
+    if maturity == "internal":
+        group = _require_string(group, f"{context}.access_group")
+        mode = _require_enum(mode, f"{context}.access_mode", {"group_only", "role_or_group"})
+        if mode == "role_or_group" and entry_id not in {"ag_fields", "path_ce", "omni_contrasts"}:
+            raise FeatureRegistryValidationError(f"{context}: new Internal entries require group_only")
+    elif group is not None or mode is not None or entry_id in REQUIRED_ACCESS_FEATURES:
+        raise FeatureRegistryValidationError(f"{context}: group access requires internal maturity")
+    return group, mode
 
 
 def _normalize_repo_relative_path(raw_path: str, context: str) -> Path:
@@ -364,15 +379,7 @@ def validate_feature_registry_payload(
             f"{context}.disable_blockers",
         )
 
-        access_group = item.get("access_group")
-        access_mode = item.get("access_mode")
-        if feature_id in REQUIRED_ACCESS_FEATURES or access_group is not None or access_mode is not None:
-            access_group = _require_string(access_group, f"{context}.access_group")
-            access_mode = _require_enum(
-                access_mode, f"{context}.access_mode", {"role_or_group", "group_only"}
-            )
-            if maturity != "internal":
-                raise FeatureRegistryValidationError(f"{context}: group access requires internal maturity")
+        access_group, access_mode = _access_policy(item, context, maturity, feature_id)
 
         entries.append(
             FeatureSpec(
@@ -474,6 +481,9 @@ def validate_config_registry_payload(
             VALID_BACKEND,
         )
 
+        access_group, access_mode = _access_policy(item, context, maturity, config_id)
+        if access_group and (access_group != config_id or Path(cfg_path).stem != config_id):
+            raise FeatureRegistryValidationError(f"{context}: Internal config ID, filename and group must match")
         replaced_by_raw = item.get("replaced_by")
         replaced_by = None
         if replaced_by_raw is not None:
@@ -490,6 +500,8 @@ def validate_config_registry_payload(
                 min_role=min_role,
                 requires_backend=requires_backend,
                 replaced_by=replaced_by,
+                access_group=access_group,
+                access_mode=access_mode,
             )
         )
 

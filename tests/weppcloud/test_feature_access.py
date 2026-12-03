@@ -14,7 +14,7 @@ from alembic.script import ScriptDirectory
 from sqlalchemy.exc import IntegrityError
 
 from wepppy.weppcloud.configuration import _build_postgres_uri
-from wepppy.weppcloud.feature_registry.runtime import load_feature_registry
+from wepppy.weppcloud.feature_registry.runtime import access_registry_by_id
 from wepppy.weppcloud.feature_registry.schema import validate_feature_registry_payload, FeatureRegistryValidationError
 from wepppy.weppcloud.utils.feature_access import (
     VerifiedPrincipal, FeatureResourceContext, evaluate_feature_access,
@@ -30,7 +30,7 @@ pytestmark = pytest.mark.integration
 MIGRATION = importlib.import_module('wepppy.weppcloud.migrations.versions.e7a1c9d204bf_add_feature_access')
 ROADS_MIGRATION = importlib.import_module("wepppy.weppcloud.migrations.versions.da623d10b780_roads_beta_group")
 POSTGRES_URI = _build_postgres_uri()  # Capture before the autouse secret-isolation fixture.
-FEATURES = load_feature_registry()
+FEATURES = tuple(access_registry_by_id().values())
 BY_ID = {f.id: f for f in FEATURES}
 
 
@@ -52,6 +52,7 @@ def database():
             with Operations.context(MigrationContext.configure(connection)):
                 MIGRATION.upgrade()
                 ROADS_MIGRATION.upgrade()
+                importlib.import_module("wepppy.weppcloud.migrations.versions.b730d48ae926_internal_wq_groups").upgrade()
         yield engine
     finally:
         engine.dispose()
@@ -202,9 +203,11 @@ def test_migration_head_schema_seed_and_legacy_preservation(database, store):
     assert MIGRATION.revision in {revision.revision for revision in
                                  scripts.iterate_revisions(heads[0], MIGRATION.down_revision)}
     assert MIGRATION.down_revision == 'd30c91a7b802'
+    with database.connect() as connection:
+        registered = set(connection.scalars(sa.select(groups.c.key).where(groups.c.active)))
+    assert registered == {entry.access_group for entry in FEATURES if entry.maturity == "internal"}
     store.seed_groups(FEATURES)
-    store.seed_groups(FEATURES)
-    assert count(database, groups) == 7
+    assert count(database, groups) == len(registered)
     assert count(database, memberships) == count(database, events) == count(database, acceptances) == 0
     assert count(database, roles_users) == 2
     with database.connect() as connection:
@@ -391,7 +394,7 @@ def decision(store, feature='openet_ts', operation='act', principal=None, **ctx)
 
 
 def test_group_only_no_root_bypass_and_current_membership(store):
-    for feature in ('openet_ts', 'batch_runner', 'culvert_runner', 'roads'):
+    for feature in ('openet_ts', 'batch_runner', 'culvert_runner', 'roads', 'palouse-agriculture', 'weppwq'):
         assert not decision(store, feature, principal=VerifiedPrincipal('human', 1, frozenset({'Root'}))).allowed
     assert change(store)
     assert decision(store).reason == 'internal_acknowledgment_required'
@@ -458,7 +461,7 @@ def test_registry_fields_and_validation():
     import yaml
     root = Path(__file__).parents[2] / 'wepppy/weppcloud/feature_registry'
     payload = yaml.safe_load((root / 'feature_registry.yaml').read_text())
-    for key in ('openet_ts', 'batch_runner', 'culvert_runner', 'roads'):
+    for key in ('openet_ts', 'batch_runner', 'culvert_runner', 'roads', 'palouse-agriculture', 'weppwq'):
         assert BY_ID[key].access_mode == 'group_only'
     for key in ('omni_contrasts', 'path_ce', 'ag_fields'):
         assert BY_ID[key].access_mode == 'role_or_group'

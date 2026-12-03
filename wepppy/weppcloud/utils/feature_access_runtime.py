@@ -5,7 +5,7 @@ import logging
 from sqlalchemy.exc import SQLAlchemyError
 
 from wepppy.weppcloud.feature_registry import FeatureRegistryValidationError
-from wepppy.weppcloud.feature_registry.runtime import feature_registry_by_id
+from wepppy.weppcloud.feature_registry.runtime import access_registry_by_id
 from .feature_access import FeatureAccessDecision, FeatureResourceContext, evaluate_feature_access
 from .feature_access_identity import INTERNAL_STATEMENT_VERSION, FeatureIdentityConfigurationError, feature_store
 
@@ -32,7 +32,7 @@ def resource_context(wd=None, *, protected_read=False, check_capabilities=True):
 
 def decide(principal, feature_id, operation, context, *, store=None):
     try:
-        features = feature_registry_by_id()
+        features = access_registry_by_id()
         feature = features[feature_id]
         # Public inspection does not require a database engine.
         return evaluate_feature_access(

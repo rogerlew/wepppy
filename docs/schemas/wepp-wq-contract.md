@@ -44,3 +44,5 @@ Full-period chemistry ledgers are offline validation diagnostics. The native exe
 ## Daily chemistry output
 
 Normal parent and Omni hillslope finalization publish daily chemistry for the completed native selection in each run's own interchange directory. A run in progress marks its selection pending. A successful all-disabled run withdraws the previous dataset. The run browser retains the native daily file for selected hillslopes. [Schema, units and treatment comparison](wepp-wq-daily-chemistry.md)
+
+Standard Run WEPP on an existing project retains its ordinary run authorization, including simulations using configured hillslope chemistry. A Palouse grant governs preset creation and Agriculture scenario management, execution and cancellation. The standalone WEPP-WQ grant governs enabling the editor and editing its inputs. Revocation takes effect on the next protected action. Retained results follow existing project read permissions.

@@ -16,7 +16,7 @@ The target is faithful integration into existing workflows, not a disconnected a
 
 ## Progress
 
-- [ ] 2026-12-03. Provision separate Palouse Agriculture and WEPP-WQ groups, wire live entitlement checks, and validate migration, grant, revocation and forest admin discovery.
+- [x] 2026-12-03. Implemented separate groups and tested migration, grants, acknowledgments and revocation in disposable PostgreSQL. Verify the forest admin dropdown after deployment.
 
 - 2026-12-01: Roads beta scope added at Mariana’s request with maintainer authorization. Contract and implementation evidence are in the package tracker.
 
@@ -197,7 +197,7 @@ binds each preflight/read/publication/rollback to device/inode identity.
 
 ## Outcomes & Retrospective
 
-2026-12-03. The Palouse follow-up is in progress. Existing grants and audit records must survive migration.
+2026-12-03. The migration adds group definitions without memberships. Independent reviews confirmed the access boundary and corrected the public catalog, scenario mutation controls, cancellation classification and direct creation policy. See the tracker for review records.
 
 M5 is complete at the authorized forest boundary. The final candidate ran a
 real Omni contrast workflow, rendered generated reports, preserved anonymous

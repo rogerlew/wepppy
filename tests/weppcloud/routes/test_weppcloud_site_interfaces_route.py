@@ -129,9 +129,10 @@ def test_interfaces_creation_availability(interfaces_client, authenticated, allo
     assert captured["context"]["can_create_project"] is expected
 
 
-@pytest.mark.parametrize("authenticated,roles", [(True, {"Dev"}), (True, set()), (False, set())],
-                         ids=["internal-beta", "signed-in", "anonymous"])
-def test_interfaces_renders_palouse_for_beta_users(monkeypatch, authenticated, roles):
+@pytest.mark.parametrize("authenticated,roles,member", [
+    (True, set(), True), (True, {"Dev"}, False), (True, set(), False), (False, set(), False),
+], ids=["member", "ungranted-dev", "signed-in", "anonymous"])
+def test_interfaces_renders_palouse_for_beta_users(monkeypatch, authenticated, roles, member):
     web_root = Path(site_module.__file__).resolve().parents[1]
     app = Flask(__name__, template_folder=web_root / "templates", static_folder=web_root / "static")
     app.config["TESTING"] = True
@@ -140,6 +141,13 @@ def test_interfaces_renders_palouse_for_beta_users(monkeypatch, authenticated, r
         app.add_url_rule(f"/{endpoint}", endpoint)
     app.add_url_rule("/usersum/<category>/<path:filename>", "usersum.view_markdown")
 
+    from wepppy.weppcloud.utils import feature_access_flask as access
+    from wepppy.weppcloud.utils.feature_access import VerifiedPrincipal
+
+    principal = VerifiedPrincipal("human", 1, frozenset(roles)) if authenticated else VerifiedPrincipal()
+    monkeypatch.setattr(access, "current_principal", lambda: principal)
+    monkeypatch.setattr(access._FlaskStore, "membership",
+                        lambda self, user_id, group, **kw: (member and group == "palouse-agriculture", True))
     user = _User(roles)
     user.is_authenticated = authenticated
     monkeypatch.setattr(site_module, "current_user", user)
@@ -152,7 +160,7 @@ def test_interfaces_renders_palouse_for_beta_users(monkeypatch, authenticated, r
     client = app.test_client()
     response = client.get("/interfaces/")
     assert response.status_code == 200
-    if "Dev" not in roles:
+    if not member:
         assert "Palouse Agriculture" not in response.text
         assert "palouse-interface.jpg" not in response.text
         assert "palouse-agriculture" not in response.text

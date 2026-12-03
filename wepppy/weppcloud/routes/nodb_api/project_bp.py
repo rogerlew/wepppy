@@ -816,7 +816,8 @@ def save_weppwq_input(runid, config):
 
     wd = str(load_run_context(runid, config).active_root)
     ron = Ron.getInstance(wd)
-    if not _feature_role_enabled("weppwq") or "weppwq" not in (ron.mods or ()) or ron.readonly:
+    require_feature("weppwq", wd=wd)
+    if "weppwq" not in (ron.mods or ()) or ron.readonly:
         return error_factory("Enable WEPP-WQ in an editable beta project.", status_code=403)
     data = request.get_json(silent=True)
     if not isinstance(data, dict) or data.get("action") not in ("save", "remove"):

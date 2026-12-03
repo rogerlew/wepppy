@@ -1,3 +1,8 @@
+{% set palouse_access = feature_actions.get("palouse-agriculture") if feature_actions is defined else none %}
+{% if palouse_access and not palouse_access.allowed %}
+<p class="wc-text-muted">Agriculture scenarios are read-only. {{ palouse_access.reason | replace("_", " ") | capitalize }}. Review your Internal access on your Profile.</p>
+<fieldset disabled aria-label="Read-only Agriculture scenarios">
+{% endif %}
 {# Doc: controllers_js/README.md — Omni Controller Reference (2024 helper migration) #}
 {% import "controls/_pure_macros.html" as ui with context %}
 {% from "shared/console_macros.htm" import button_row %}
@@ -94,3 +99,4 @@
   </div>
 
 {% endcall %}
+{% if palouse_access and not palouse_access.allowed %}</fieldset>{% endif %}
