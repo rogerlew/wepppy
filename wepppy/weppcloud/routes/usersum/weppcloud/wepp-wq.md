@@ -59,3 +59,5 @@ management-1.dat
 soil-chemistry-1.dat
 0.25 0.75
 ```
+
+After daily chemistry interchange, open `wepp/output/interchange/H.wq.daily.parquet` in the parent or scenario run browser. Filter on `wepp_id`, `date`, `ofe_id` and `soil_layer`. Read units from the column metadata. Surface-only quantities are empty on deeper rows. For treatment comparisons join both scenario tables on all four keys and compare the same physical date. The original daily text remains in `wepp/runs`.

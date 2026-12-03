@@ -335,7 +335,7 @@ lacked the required Roads geometry/water APIs. Native commit
 anisotropy policy, with interchange SHA256
 `7f67d3a8e56066d43b2fdb1ffc5360d357d61f2fcc963190c67fe288373702ad`.
 
-The Gregorian HBP and large-watershed interchange require the paired wepppyo3 revision `4b2828d4649bcbb048f167384ffbeff6e19b1e39` with preflight SHA-256 `ca0d9d4d72b5c3a80890bef1dd0c6a7b24a5e1488b641ff7b7c8186a8a4ecdde`.
+Daily chemistry, Gregorian HBP and large-watershed interchange use wepppyo3 revision `44dbe7e7204a626cfacbda6f427d4b8f71e0410e` with preflight SHA-256 `94da623c1a9747a73606f1cccd05de2ab5cc41dffca50327ecd63bbe86833164`.
 
 ## Redis durability policy + RQ DB9 deploy flush policy
 

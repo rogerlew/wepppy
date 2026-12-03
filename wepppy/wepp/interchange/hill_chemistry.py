@@ -1,0 +1,97 @@
+"""Publish the selected continuous-run chemistry as a run-local dataset."""
+from pathlib import Path
+import re
+from uuid import uuid4
+
+from wepppy.query_engine import request_catalog_refresh
+from ._rust_interchange import call_wepppyo3_interchange, version_args
+
+DATASET = "H.wq.daily.parquet"
+SELECTION = "wq-selected-hillslopes.txt"
+
+
+def write_chemistry_selection(receipt: Path, ids: list[int] | None) -> None:
+    """Publish the IDs used by a completed native run, or mark execution pending."""
+    stage = receipt.with_suffix(f".{uuid4().hex}.tmp")
+    try:
+        data = "pending\n" if ids is None else "".join(f"{hill}\n" for hill in sorted(ids))
+        stage.write_text(data, encoding="ascii")
+        stage.replace(receipt)
+    finally:
+        stage.unlink(missing_ok=True)
+
+
+def _source(control: Path) -> tuple[int, str, int, int, list[int]]:
+    hill = int(control.stem[1:])
+    runs = control.parent
+    daily = control.with_suffix(".wq.dailyChemicals.txt")
+    if control.is_symlink() or daily.is_symlink():
+        raise ValueError(f"Hillslope {hill}, {daily}, record 1: selected chemistry must be run-local")
+    source = control
+    try:
+        # Forest skips three heading records for each management/soil/fractions block.
+        lines = control.read_text().splitlines()
+        ofes = int(lines[16].split()[0])
+        layers = [len(lines[22 + 6 * i].split()) for i in range(ofes)]
+        if ofes <= 0 or min(layers) < 1:
+            raise ValueError("empty OFE or layer block")
+        # Both continuous runner templates end in climate, soil, irrigation, years, routing.
+        source = control.with_suffix(".run")
+        records = [line.partition("#")[0].strip() for line in source.read_text().splitlines()]
+        records = [line for line in records if line]
+        years = int(records[-2])
+        source = runs / records[-5]
+        # A child may consume its parent's climate via the run deck.
+        from wepppy.query_engine.activate import _is_allowed_target
+        if source.suffix.lower() != ".cli" or not _is_allowed_target(runs.parents[1].resolve(), source.resolve()):
+            raise ValueError("climate input is outside the project climate scope")
+        with source.open() as stream:
+            for line in stream:
+                if "Beginning year" in line:
+                    start = int(next(stream).split()[4])
+                    break
+            else:
+                raise ValueError("missing climate beginning year")
+    except (IndexError, OSError, StopIteration, ValueError) as exc:
+        raise ValueError(f"Hillslope {hill}, {source}, invalid run or control record: {exc}") from exc
+    return hill, str(daily), start, years, layers
+
+
+def withdraw_chemistry(output: Path | str, *, refresh_missing: bool = False) -> None:
+    target = Path(output).absolute() / "interchange" / DATASET
+    if target.exists() or target.is_symlink():
+        target.unlink()
+    elif not refresh_missing:
+        return
+    request_catalog_refresh(target.parents[3], str(target))
+
+
+def finalize_chemistry(output: Path) -> None:
+    runs = output.parent / "runs"
+    target = output / "interchange" / DATASET
+    receipt = runs / SELECTION
+    try:
+        if receipt.is_file() and not receipt.is_symlink():
+            selected = receipt.read_text().split()
+            if selected == ["pending"]:
+                raise ValueError(f"Native hillslope run is incomplete: {receipt}")
+            ids = [int(key) for key in selected]
+            if len(ids) != len(set(ids)) or any(i < 1 for i in ids):
+                raise ValueError(f"Invalid hillslope selection in {receipt}")
+            controls = [runs / f"p{i}.wq" for i in sorted(ids)]
+        else:
+            # Older clones may link parent controls. Selected native runs materialize local copies.
+            controls = sorted(p for p in runs.glob("p*.wq")
+                              if re.fullmatch(r"p[1-9][0-9]*", p.stem) and not p.is_symlink())
+        if not controls:
+            withdraw_chemistry(output)
+            return
+        sources = [_source(control) for control in controls]
+        if target.is_symlink():
+            target.unlink()  # Detach an inherited scenario link before publication.
+        call_wepppyo3_interchange(
+            "daily hillslope chemistry", "hillslope_chemistry_to_parquet", sources, str(target), *version_args()
+        )
+    except (OSError, RuntimeError, ValueError):
+        withdraw_chemistry(output, refresh_missing=True)
+        raise

@@ -359,11 +359,14 @@ def test_water_quality_manifest_selection_follows_mod_state(tmp_path, monkeypatc
         ron._mods.append("weppwq")
     WeppRunService().run_hillslopes(wepp)
     assert selections == {7: str(runs / "p7.wq"), 9: None}
+    assert (runs / "wq-selected-hillslopes.txt").read_text() == "7\n"
     assert (runs / "p7.wq").read_text() == "test inputs\n"
     with ron.locked():
         ron._mods.remove("weppwq")
     WeppRunService().run_hillslopes(wepp)
     assert selections == {7: None, 9: None}
+    assert (runs / "wq-selected-hillslopes.txt").read_text() == ""
+    assert (runs / "p7.wq").is_file()
 
 
 @pytest.mark.parametrize("text", ["manual control", None])

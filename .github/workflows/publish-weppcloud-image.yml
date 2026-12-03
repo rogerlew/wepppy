@@ -152,7 +152,7 @@ jobs:
             ROSETTA_REF=1c22335ee0e4055f45adb3e597e5bf49cd9a2c88
             WEPPCLOUD2_REF=7c92e33cd6c6b8d33732edd943f9840834d88b34
             WBT_REF=92dc068e2414de20d7688b00cb2c710677b9d2a3
-            WEPPPYO3_REF=4b2828d4649bcbb048f167384ffbeff6e19b1e39
+            WEPPPYO3_REF=44dbe7e7204a626cfacbda6f427d4b8f71e0410e
             APP_USER=roger
             APP_GROUP=docker
             APP_UID=1000

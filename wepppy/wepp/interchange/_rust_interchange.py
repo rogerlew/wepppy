@@ -26,6 +26,7 @@ REQUIRED_WEPPPYO3_INTERCHANGE_API = frozenset(
         "roads_wat_geometry",
         "roads_water_to_parquet",
         "hbp_physical_day_calendar",
+        "hillslope_chemistry_to_parquet",
         "hillslope_watbal_wepp_ids",
         "hillslope_watbal_to_parquet",
         "hillslope_ebe_files_to_parquet",

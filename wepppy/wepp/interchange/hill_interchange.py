@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from ._rust_interchange import require_wepppyo3_interchange
+from .hill_chemistry import finalize_chemistry
 from .hill_ebe_interchange import run_wepp_hillslope_ebe_interchange
 from .hill_element_interchange import run_wepp_hillslope_element_interchange
 from .hill_loss_interchange import run_wepp_hillslope_loss_interchange
@@ -175,6 +176,9 @@ def run_wepp_hillslope_interchange(
         "hillslope_ebe_files_to_parquet",
         "hillslope_element_files_to_parquet",
     ]
+    chemistry_output = base.name == "output" and base.parent.name == "wepp"
+    if chemistry_output and any((base.parent / "runs").glob("p[0-9]*.wq")):
+        required_symbols.append("hillslope_chemistry_to_parquet")
     if run_loss_interchange:
         required_symbols.append("hillslope_loss_files_to_parquet")
     if run_soil_interchange:
@@ -235,6 +239,9 @@ def run_wepp_hillslope_interchange(
     if missing:
         missing_paths = {name: str(results.get(name)) for name in missing}
         raise FileNotFoundError(f"Hillslope interchange outputs missing: {missing_paths}")
+
+    if chemistry_output:
+        finalize_chemistry(base)
 
     write_version_manifest(interchange_dir)
 

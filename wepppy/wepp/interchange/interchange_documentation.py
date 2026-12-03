@@ -12,6 +12,7 @@ from .versioning import INTERCHANGE_VERSION, read_version_manifest
 HILLSLOPE_DOC_ORDER: List[Tuple[str, str]] = [
     ("H.element.parquet", "Daily hillslope element hydrology and sediment metrics."),
     ("H.wat.parquet", "Daily water fields per native hillslope/OFE, including hourly-model runs; local and cumulative depths require different aggregation."),
+    ("H.wq.daily.parquet", "Selected hillslope chemistry by physical date, OFE and soil layer. Field metadata gives native units. Blank deep-layer fields are null."),
     ("H.pass.parquet", "Event/subevent sediment and runoff delivery by hillslope (PASS)."),
     ("H.loss.parquet", "Average annual particle class fractions at the hillslope outlet."),
     ("H.soil.parquet", "Daily soil state variables per OFE from soil.dat."),

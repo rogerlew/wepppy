@@ -50,7 +50,7 @@ The paired release must export callable implementations of all of these names:
 
 | Area | Required symbols |
 | --- | --- |
-| Hillslope bulk writers | `hillslope_pass_files_to_parquet`, `hillslope_ebe_files_to_parquet`, `hillslope_element_files_to_parquet`, `hillslope_loss_files_to_parquet`, `hillslope_soil_files_to_parquet`, `hillslope_wat_files_to_parquet` |
+| Hillslope bulk writers | `hillslope_pass_files_to_parquet`, `hillslope_ebe_files_to_parquet`, `hillslope_element_files_to_parquet`, `hillslope_loss_files_to_parquet`, `hillslope_soil_files_to_parquet`, `hillslope_wat_files_to_parquet`, `hillslope_chemistry_to_parquet` |
 | Watershed writers | `watershed_pass_to_parquet`, `watershed_ebe_to_parquet`, `watershed_loss_to_parquet`, `watershed_soil_to_parquet`, `watershed_chan_peak_to_parquet`, `watershed_chanwb_to_parquet`, `watershed_chnwb_to_parquet`, `watershed_tc_out_to_parquet` |
 | Supporting native operations | `watershed_pass_cli_hint`, `catalog_scan` |
 
@@ -175,3 +175,7 @@ Release provenance: native revision `0ba67a55f35c7193c6313fb5487d6874dc42e198`,
 py312 interchange SHA-256
 `fe5b2c156b361181fe52004399a6ce131b3b43f92797ae744350d6e9f5713917`.
 The image-build source pin and startup preflight enforce this release.
+
+### Daily hillslope chemistry
+
+`hillslope_chemistry_to_parquet(sources, output, major, minor)` reads the beta 4 fixed-width writer. Each source tuple gives the WEPP hillslope ID, daily text path, first physical year, number of simulated years and active layer count for each OFE. The PyO3 writer validates the complete ordered key sequence and both header lines, then commits one versioned dataset with native field units. Malformed records raise an exception naming the hill, path and record. WEPPpy manages selection, withdrawal and catalog refresh. [Schema and query example](../../../docs/schemas/wepp-wq-daily-chemistry.md)

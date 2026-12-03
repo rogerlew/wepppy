@@ -40,3 +40,7 @@ The independent usability and human-factors reviewer approved the design and ren
 The beta native writer opens two run-scoped siblings of the materialized manifest, `p<ID>.wq.dailyChemicals.txt` and `p<ID>.wq.chemgraph.txt`. Scenario preparation detaches inherited symbolic links at those two output names. The model can then replace its own files without changing source-scenario results.
 
 Full-period chemistry ledgers are offline validation diagnostics. The native executable accepts a fresh output pathname through `WEPP_WQ_BUDGET_FILE`. Runner child processes clear any inherited budget pathname so retries and concurrent scenario jobs cannot select a shared diagnostic output.
+
+## Daily chemistry output
+
+Normal parent and Omni hillslope finalization publish daily chemistry for the completed native selection in each run's own interchange directory. A run in progress marks its selection pending. A successful all-disabled run withdraws the previous dataset. The run browser retains the native daily file for selected hillslopes. [Schema, units and treatment comparison](wepp-wq-daily-chemistry.md)

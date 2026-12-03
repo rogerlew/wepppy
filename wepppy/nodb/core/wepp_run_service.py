@@ -127,6 +127,15 @@ class WeppRunService:
         ):
             raise ValueError("WEPP-WQ inputs require continuous hillslope simulations.")
 
+        from wepppy.wepp.interchange.hill_chemistry import SELECTION, withdraw_chemistry, write_chemistry_selection
+
+        receipt = Path(runs_dir) / SELECTION
+        track_selection = bool(wq or receipt.exists() or any(Path(runs_dir).glob("p[0-9]*.wq")))
+        if track_selection:
+            write_chemistry_selection(receipt, None)
+        if getattr(wepp, "output_dir", None):
+            withdraw_chemistry(wepp.output_dir)
+        selected_ids = []
         managed_controls = {}
         if managed:
             from wepppy.nodb.mods.weppwq.palouse import prepare_inputs
@@ -200,6 +209,8 @@ class WeppRunService:
                         wq_options["wq_config"] = managed_controls.get(int(wepp_id))
                     elif wq:
                         wq_options["wq_config"] = wq.materialize(wepp_id, runs_dir)
+                    if wq_options.get("wq_config"):
+                        selected_ids.append(int(wepp_id))
                     futures.append(
                         pool.submit(
                             run_hillslope,
@@ -244,6 +255,9 @@ class WeppRunService:
             daily = Path(manifest + ".dailyChemicals.txt")
             if not daily.is_file() or daily.stat().st_size == 0:
                 raise ValueError(f"Hillslope {hill_id} is missing fresh WEPP-WQ daily chemistry output.")
+
+        if track_selection:
+            write_chemistry_selection(receipt, selected_ids)
 
         try:
             prep = wepp_module.RedisPrep.getInstance(wepp.wd)

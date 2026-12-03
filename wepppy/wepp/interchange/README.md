@@ -49,6 +49,7 @@ Hillslope writers combine sorted per-hillslope sources into one table. A large w
 | `H*.loss.dat` | `H.loss.parquet` |
 | `H*.soil.dat` | `H.soil.parquet` |
 | `H*.wat.dat` | `H.wat.parquet` |
+| `../runs/p<ID>.wq.dailyChemicals.txt` (selected hillslopes) | [`H.wq.daily.parquet`](../../../docs/schemas/wepp-wq-daily-chemistry.md) |
 
 Watershed writers produce:
 
