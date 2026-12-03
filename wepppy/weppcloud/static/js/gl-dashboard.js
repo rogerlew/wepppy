@@ -1045,6 +1045,7 @@
     baseLayerDefs: BASE_LAYER_DEFS,
     rapBandLabels: RAP_BAND_LABELS,
     monthLabels: MONTH_LABELS,
+    isWaterQualityMapSelected: () => waterQuality?.isMapSelected(),
     onBaseScenarioDetected: (label) => setBaseScenarioLabel(label),
   });
 

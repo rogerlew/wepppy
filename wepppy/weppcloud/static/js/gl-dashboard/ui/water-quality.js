@@ -244,5 +244,6 @@ export function createWaterQuality({ ctx, getState, subscribe, query, applyLayer
   toggle.disabled = !paths.includes(getState().currentScenarioPath || '');
   graph.root.hidden = true;
   return { layer, deselect, refreshMap, graphData, graphControls: graph.root,
+    isMapSelected: () => toggle.checked && !toggle.disabled,
     tooltip: info => info?.layer?.id?.startsWith('wepp-wq') && info.object ? { text: describe(featureId(info.object)) } : null };
 }
