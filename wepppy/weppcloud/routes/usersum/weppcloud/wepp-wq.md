@@ -12,6 +12,10 @@ The worker writes the saved input as `p<ID>.wq` in the scenario's runs directory
 
 [WEPP-WQ beta 2 release notes, revision 2.4 (PDF)](/weppcloud/static/reports/wepp/release-notes/wepp_261201_wqbeta2/wepp_261201_wqbeta2_release-notes-r2.4.pdf) describes the coupling, validation evidence and limits for interpreting a hillslope load. [Publication manifest](/weppcloud/static/reports/wepp/release-notes/wepp_261201_wqbeta2/publication-manifest-r2.4.json).
 
+## Palouse Agriculture
+
+Select a rotation, tillage and nitrogen program in Landuse. The Palouse preset selects **wepp_261202_wqbeta3** and writes the fertilizer schedule for each assigned agricultural hillslope. Pasture and other noncropland use the same executable without a chemistry manifest. Compare the same hillslope across Agriculture scenarios to see the effects of changing treatment. Beta 3 carries annual grain nitrogen and phosphorus out at harvest and corrects contributing areas during binary-pass watershed routing. For a saved Palouse trial pinned to beta 2, select **wepp_261202_wqbeta3** in **WEPP Advanced Options → WEPP Exec** and rerun the parent and its Agriculture scenarios before comparing harvest exports or area-dependent results.
+
 ## Results and supported inputs
 
 The beta2 release prints large sediment yields and supports constant, interpolated, and explicitly listed annual wet deposition. Its uncalibrated plot reconstructions overpredicted several nutrient losses. Treat beta results as experimental.

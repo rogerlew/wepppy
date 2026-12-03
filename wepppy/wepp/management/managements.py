@@ -3159,6 +3159,35 @@ def _looks_like_map_path(value: str) -> bool:
     return "/" in token or "\\" in token
 
 
+def _valid_palouse_treatment(key: str, record: dict) -> bool:
+    program = record.get("FertilizerProgram")
+    if record.get("DisturbedClass") != "agriculture crops":
+        return key != "82" and program is None
+    if not isinstance(program, dict) or program.get("level") not in ("Reference", "Reduced"):
+        return False
+    phases = program.get("phases")
+    if not isinstance(phases, list) or not phases:
+        return False
+    for phase in phases:
+        if not isinstance(phase, dict) or not phase.get("crop") or not isinstance(phase.get("applications"), list):
+            return False
+        for app in phase["applications"]:
+            if not isinstance(app, dict) or app.get("operation") != "seeding" or not app.get("source"):
+                return False
+            if type(app.get("year_offset")) is not int or app["year_offset"] not in (-1, 0):
+                return False
+            if type(app.get("model_day")) is not int or not 1 <= app["model_day"] <= 365:
+                return False
+            if type(app.get("product_id")) is not int or app["product_id"] < 1:
+                return False
+            for field in ("surface_fraction", "n_lb_ac"):
+                if type(app.get(field)) not in (float, int) or not math.isfinite(app[field]):
+                    return False
+            if not 0 <= app["surface_fraction"] <= 1 or app["n_lb_ac"] <= 0:
+                return False
+    return True
+
+
 def load_map(_map: Optional[str] = None) -> Dict[str, Dict[str, Any]]:
     """Load the management mapping table identified by ``_map``."""
 
@@ -3192,6 +3221,16 @@ def load_map(_map: Optional[str] = None) -> Dict[str, Dict[str, Any]]:
         map_label = str(explicit_map_path)
     elif 'rred' in _map.lower():
         with open(_rred_map_fn) as fp:
+            d = json.load(fp)
+    elif _map.strip().lower() == 'palouse-agriculture':
+        catalog = Path(_management_dir) / "palouse_agriculture_map.json"
+        if not catalog.is_file():
+            raise ManagementMapLoadError(
+                f"Required palouse-agriculture catalog is missing: {catalog}",
+                code="management_map_missing",
+                map_path=str(catalog),
+            )
+        with catalog.open(encoding="utf-8") as fp:
             d = json.load(fp)
     elif 'palouse' in _map.lower():
         with open(_palouse_map_fn) as fp:
@@ -3289,6 +3328,20 @@ def load_map(_map: Optional[str] = None) -> Dict[str, Dict[str, Any]]:
                 code="management_map_invalid_shape",
                 map_path=map_label,
             )
+
+        if map_label.strip().lower() == "palouse-agriculture" and not _valid_palouse_treatment(key, record):
+            raise ManagementMapLoadError(
+                f"Invalid palouse-agriculture crop treatment for key '{key}'",
+                code="management_map_invalid_shape",
+                map_path=map_label,
+            )
+
+    if map_label.strip().lower() == "palouse-agriculture" and "82" not in d:
+        raise ManagementMapLoadError(
+            "Missing palouse-agriculture default treatment for key '82'",
+            code="management_map_invalid_shape",
+            map_path=map_label,
+        )
 
     return d
 

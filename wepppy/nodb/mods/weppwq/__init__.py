@@ -6,6 +6,14 @@ from pathlib import Path
 from wepppy.nodb.base import NoDbBase
 
 
+def management_owns_wq(config: NoDbBase) -> bool:
+    """Read the effective project config, including scenario inheritance."""
+    source = config.config_get_str("weppwq", "input_source", "manual")
+    if source not in ("manual", "management"):
+        raise ValueError(f"Unsupported WEPP-WQ input source: {source}")
+    return source == "management"
+
+
 class WeppWq(NoDbBase):
     filename = "weppwq.nodb"
 
@@ -20,8 +28,14 @@ class WeppWq(NoDbBase):
         from wepppy.nodb.core import Ron
 
         ron = Ron.tryGetInstance(wd)
-        if ron is not None and "weppwq" in (ron.mods or ()):
-            return cls.getInstance(wd)
+        if ron is not None:
+            if "weppwq" in (ron.mods or ()):
+                controller = cls.tryGetInstance(wd)
+                if controller is None and management_owns_wq(ron):
+                    raise ValueError("Management-owned WEPP-WQ controller is missing.")
+                return controller if controller is not None else cls.getInstance(wd)
+            if management_owns_wq(ron):
+                raise ValueError("Management-owned inputs require the WEPP-WQ module.")
         return None
 
     @property
@@ -29,6 +43,8 @@ class WeppWq(NoDbBase):
         return dict(self._controls)
 
     def set_control(self, hillslope, text):
+        if management_owns_wq(self):
+            raise ValueError("Landuse management supplies the WEPP-WQ inputs for this project.")
         key = str(hillslope)
         if not key.isascii() or not key.isdecimal() or int(key) < 1:
             raise ValueError("Enter a positive WEPP hillslope ID.")

@@ -9,6 +9,7 @@ var Omni = (function () {
     var MAX_SBS_FILE_BYTES = 100 * 1024 * 1024;
     var ALLOWED_SBS_FILE_EXTENSIONS = new Set(["tif", "tiff", "img"]);
     var SCENARIO_ORDER = [
+        "agriculture",
         "sbs_map",
         "uniform_low",
         "uniform_moderate",
@@ -48,6 +49,10 @@ var Omni = (function () {
     var SCENARIO_FILTER_BURN_FIELD = "filter_burn_severities";
 
     var SCENARIO_CATALOG = {
+        agriculture: {
+            label: "Agriculture",
+            controls: [{name: "treatment_key", label: "Rotation / tillage / fertilizer", type: "select"}]
+        },
         uniform_low: {
             label: "Uniform Low Severity Fire",
             controls: []
@@ -411,6 +416,12 @@ var Omni = (function () {
     }
 
     function scenarioIsAvailable(key, container) {
+        if (container && container.dataset && container.dataset.agricultureOptions) {
+            return key === "agriculture";
+        }
+        if (key === "agriculture") {
+            return false;
+        }
         var config = SCENARIO_CATALOG[key];
         if (!config) {
             return false;
@@ -502,7 +513,14 @@ var Omni = (function () {
             select.id = name + "_" + scenarioIndex;
             select.dataset.omniField = name;
 
-            (control.options || []).forEach(function (option) {
+            var options = control.options || [];
+            if (control.name === "treatment_key") {
+                var treatments = JSON.parse(document.getElementById("scenario-container").dataset.agricultureOptions);
+                options = Object.keys(treatments).map(function (key) {
+                    return {value: key, label: treatments[key]};
+                });
+            }
+            options.forEach(function (option) {
                 var optValue = option && typeof option === "object" ? option.value : option;
             var optLabel = option && typeof option === "object" ? option.label : option;
                 ensureOption(select, optValue, optLabel);
@@ -665,7 +683,8 @@ var Omni = (function () {
             "5": "mulch",
             "8": "sbs_map",
             "9": "undisturbed",
-            "10": "prescribed_fire"
+            "10": "prescribed_fire",
+            "11": "agriculture"
         };
         if (typeAlias[token]) {
             return typeAlias[token];
@@ -804,6 +823,9 @@ var Omni = (function () {
         }
         var normalizedType = normalizeScenarioTypeToken(definition.type);
 
+        if (normalizedType === "agriculture") {
+            return definition.treatment_key ? "agriculture_" + definition.treatment_key : null;
+        }
         if (normalizedType === "thinning") {
             var canopy = String(definition.canopy_cover || "").replace(/%/g, "");
             var ground = String(definition.ground_cover || "").replace(/%/g, "");

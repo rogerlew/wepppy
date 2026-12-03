@@ -129,7 +129,7 @@
   {% call ui.collapsible_card(title="Advanced options") %}
     <div class="wc-stack">
       <h4 class="wc-heading wc-heading--sm">Use internal hydraulic conductivity adjustments (ksflag)</h4>
-      <p class="wc-text-muted">Should be off for 7778 datasets. Does not affect 9001 and 9002 soils. Experimental option primarily for agriculture runs.</p>
+      <p class="wc-text-muted">New projects without Disturbed enable this setting by default. Rebuild soils after changing it. For SSURGO soils, it affects every hillslope using the map unit. Disturbed can set the final flag from its soil lookup.</p>
       {{ ui.checkbox_field(
            "checkbox_ksflag",
            "Enable ksflag",

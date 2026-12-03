@@ -897,7 +897,18 @@ async def _run_omni(
 ) -> JSONResponse:
     payload = await parse_request_payload(request, allow_list=True)
     wd = get_wd(runid)
-    if single_input_uploads_enabled(Ron.getInstance(wd)):
+    ron = Ron.getInstance(wd)
+    palouse_ag = False
+    if "weppwq" in (getattr(ron, "mods", None) or ()):
+        from wepppy.nodb.mods.weppwq import management_owns_wq
+        palouse_ag = management_owns_wq(ron)
+        if palouse_ag:
+            try:
+                claims = require_jwt(request, required_scopes=RQ_ENQUEUE_SCOPES)
+                require_feature_access(claims, "weppwq", runid=runid)
+            except AuthError as exc:
+                return error_response(exc.message, status_code=exc.status_code, code=exc.code)
+    if single_input_uploads_enabled(ron):
         return error_response("omni is unavailable for single-input upload projects.", status_code=400, code="unsupported_capability")
     _preflight_omni_roots(wd)
     omni = Omni.getInstance(wd)
@@ -921,6 +932,11 @@ async def _run_omni(
         return JSONResponse({"message": "Set omni inputs for batch processing"})
 
     try:
+        if palouse_ag:
+            definitions = _coerce_omni_scenario_list(payload, raw_json) or []
+            if any(not isinstance(row, dict) or str(OmniScenario.parse(row.get("type"))) != "agriculture"
+                   for row in definitions):
+                raise ValueError("Palouse Agriculture supports Agriculture scenarios.")
         saved_scenarios = copy.deepcopy(omni.scenarios)
         reuse_receipts = _prevalidate_omni_sbs_inputs(
             payload, raw_json, form, wd=wd, saved_scenarios=saved_scenarios

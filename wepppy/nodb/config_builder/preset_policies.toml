@@ -381,6 +381,10 @@ id = "oregon"
 overrides = ["general.dem_db", "unitizer.is_english", "watershed.delineation_backend", "nodb.apply_nodir"]
 
 [[presets]]
+id = "palouse-agriculture"
+overrides = ["general.dem_db", "unitizer.is_english", "nodb.apply_nodir"]
+
+[[presets]]
 id = "palouse"
 overrides = ["general.dem_db", "unitizer.is_english", "watershed.delineation_backend", "nodb.apply_nodir"]
 

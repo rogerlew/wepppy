@@ -569,6 +569,7 @@ def run_omni_scenarios_rq(runid: str) -> Optional[Job]:
             signature_value = omni._scenario_signature(scenario_def)
             previous = dependency_tree.get(scenario_name)
             up_to_date = (
+                str(scenario_enum) != "agriculture" and
                 previous is not None
                 and previous.get('dependency_sha1') == dependency_hash
                 and previous.get('signature') == signature_value

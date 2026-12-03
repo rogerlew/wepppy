@@ -106,3 +106,58 @@ def test_european_grass_fire_classes_match_default_disturbed_templates(map_name)
         assert row["ManagementFile"] == default[key]["ManagementFile"]
         assert row["Description"] == default[key]["Description"]
         assert lookup[row["DisturbedClass"].replace(" ", "_")] == key
+
+
+def test_palouse_agriculture_requires_its_own_catalog(tmp_path, monkeypatch):
+    from wepppy.wepp.management import managements
+
+    monkeypatch.setattr(managements, "_management_dir", str(tmp_path))
+    with pytest.raises(ManagementMapLoadError, match="palouse-agriculture") as missing:
+        load_map("palouse-agriculture")
+    assert missing.value.code == "management_map_missing"
+
+    catalog = tmp_path / "palouse_agriculture_map.json"
+    treatment = {"82": {"Key": 82, "ManagementFile": "wheat.man"}}
+    catalog.write_text(json.dumps(treatment))
+    with pytest.raises(ManagementMapLoadError, match="key '82'"):
+        load_map("palouse-agriculture")
+    assert load_map("palouse")["82"]["ManagementFile"] != "wheat.man"
+
+
+def test_palouse_catalog_assigns_complete_rotations_and_dated_n():
+    from wepppy.nodb.mods.weppwq.fertilizer import chemical_management
+    from wepppy.wepp.management.managements import get_management_summary
+
+    catalog = load_map("palouse-agriculture")
+    crops = {k: v for k, v in catalog.items() if v.get("DisturbedClass") == "agriculture crops"}
+    assert set(crops) == {"82", "201", "203", "211", "212", "213", "221", "222"}
+    assert "FertilizerProgram" not in catalog["81"]
+    for key in catalog:
+        summary = get_management_summary(int(key), "palouse-agriculture")
+        assert (Path(summary.man_dir) / summary.man_fn).is_file()
+    for key in ("82", "201", "203", "211", "212", "213"):
+        entry = crops[key]
+        program = entry["FertilizerProgram"]
+        schedule = chemical_management(program, 2008, 6, {4: 0.46000001}).splitlines()
+        assert int(schedule[6]) == 4
+        events = [row.split() for row in schedule[10:]]
+        assert [row[:3] for row in events] == [
+            ["2009", "4", "25"], ["2010", "10", "1"], ["2012", "4", "24"], ["2013", "10", "1"]
+        ]
+        doses = [float(row[7]) * 0.46000001 / 1.120851156 for row in events]
+        expected = [60, 65] if program["level"] == "Reference" else [30, 32.5]
+        assert doses == pytest.approx(expected * 2)
+    assert crops["82"]["ManagementFile"] == crops["212"]["ManagementFile"]
+
+    assert crops["221"]["ManagementFile"] == crops["222"]["ManagementFile"]
+    for key, expected_n in (("221", 45), ("222", 90)):
+        program = crops[key]["FertilizerProgram"]
+        assert program["phases"][0] == {"crop": "spring lentil", "applications": []}
+        rows = chemical_management(program, 2008, 6, {5: 0.34}).splitlines()
+        assert int(rows[6]) == 3
+        events = [row.split() for row in rows[10:]]
+        assert [row[:3] for row in events] == [
+            ["2008", "10", "14"], ["2010", "10", "15"], ["2012", "10", "14"]
+        ]
+        assert all(row[6] == "5" for row in events)
+        assert [float(row[7]) * 0.34 / 1.120851156 for row in events] == pytest.approx([expected_n] * 3)

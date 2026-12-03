@@ -165,3 +165,47 @@ def test_compact_receipt_can_retry_from_verified_applied_inputs(tmp_path):
     with pytest.raises(ValueError, match="staged land-use raster changed"):
         with attempt.snapshot(receipt_hash, applied=applied):
             pytest.fail("a different applied source reached publication")
+
+
+def test_palouse_source_footprint_survives_edits_and_rejects_stale_grid(tmp_path, monkeypatch):
+    from wepppy.nodb.core.landuse import LanduseMode
+
+    landuse = object.__new__(Landuse)
+    landuse.logger = logging.getLogger(__name__)
+    landuse._mode = LanduseMode.UserDefined
+    landuse._mapping = "palouse-agriculture"
+    raster = _raster(tmp_path / "landcover.tif", [[82, 81]], -1)
+    grid = _raster(tmp_path / "grid.tif", [[11, 12]], -1)
+    monkeypatch.setattr(Landuse, "lc_fn", property(lambda self: str(raster)))
+    monkeypatch.setattr(Landuse, "ron_instance", property(lambda self: SimpleNamespace(map=None)))
+    monkeypatch.setattr(Landuse, "watershed_instance", property(lambda self: SimpleNamespace(subwta=str(grid))))
+    monkeypatch.setattr(landuse, "config_get_str", lambda *args: "palouse-agriculture")
+    catalog = {"81": {}, "82": {"DisturbedClass": "agriculture crops", "FertilizerProgram": {"phases": []}}}
+    monkeypatch.setattr(landuse, "get_mapping_dict", lambda: catalog)
+    landuse._build_NLCD(retrieve_nlcd=False)
+    landuse.domlc_d = {"11": "81", "12": "82"}
+    assert landuse.agriculture_source_hillslopes() == {"11"}
+
+    _raster(raster, [[81, 81]], -1)
+    with pytest.raises(ValueError, match="Build Landuse"):
+        landuse.agriculture_source_hillslopes()
+    landuse._build_NLCD(retrieve_nlcd=False)
+    assert landuse.agriculture_source_hillslopes() == set()
+    _raster(grid, [[21, 22]], -1)
+    with pytest.raises(ValueError, match="Build Landuse"):
+        landuse.agriculture_source_hillslopes()
+    grid.unlink()
+    with pytest.raises(ValueError, match="Build Landuse"):
+        landuse.agriculture_source_hillslopes()
+
+
+def test_palouse_rejects_unmapped_minority_pixel(landuse_with_geometry, tmp_path, monkeypatch):
+    from wepppy.wepp.management import load_map
+
+    monkeypatch.setattr(Landuse, "mods", property(lambda self: ()))
+    raster = _raster(tmp_path / "cover.tif", [[82, 82, 999], [81, 81, 81]], -1)
+    monkeypatch.setattr(landuse_with_geometry, "get_mapping_dict", lambda **kwargs: load_map("palouse-agriculture"))
+    with pytest.raises(UserDefinedLanduseIncompatible, match="999"):
+        landuse_with_geometry.inspect_user_defined_raster(
+            raster, mapping="palouse-agriculture", dataset=None, buffer_code=None
+        )

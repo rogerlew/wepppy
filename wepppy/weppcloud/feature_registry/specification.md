@@ -444,8 +444,12 @@ Implementation conformance is pending the SUDI-01 checkpoint and validation.
 
 WEPP-WQ is an internal beta available from Mods for developers. Its interface is embedded in the WEPP controller. Registry gating applies to the mod and its WQ inputs. Users may select a WQ-capable WEPP executable for ordinary simulations.
 
+The proposed Palouse Agriculture preset requires WEPP-WQ and derives its inputs from landuse management. Its parent and scenario children omit the WEPP-WQ editor, navigation entry and module toggle while retaining the beta action policy. [Management-driven project contract](../../../docs/schemas/wepp-wq-contract.md#management-driven-palouse-projects)
+
 ## Roads internal beta
 
 Mariana requested restricted testing before management use. Roger authorized reclassification on 2026-12-01, including existing users. Roads actions on every project require current Roads beta group membership and the internal acknowledgment. Project ownership, prior use and technical roles grant no exception. Existing project checks and backend requirements still apply. Shared retained results follow ordinary project read permissions.
 
 Review by 2027-06-30 (earlier on manuscript submission). Any extension requires a recorded decision. Changing the classification after review requires an explicit registry update. The beta does not postpone award deliverables.
+
+Palouse Agriculture is a WBT Internal Beta. Launch requires the developer role or higher, including direct project creation. [Interface contract](../../../docs/schemas/palouse-agriculture-mvp.md)

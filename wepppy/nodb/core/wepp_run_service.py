@@ -116,15 +116,24 @@ class WeppRunService:
         # Preserve the configured binary for the entire run; do not mutate it per hillslope.
         configured_wepp_bin = wepp.wepp_bin
 
-        from wepppy.nodb.mods.weppwq import WeppWq
+        from wepppy.nodb.mods.weppwq import WeppWq, management_owns_wq
 
         wq = WeppWq.for_run(wepp.wd)
-        if wq and wq.controls and climate.climate_mode in (
+        managed = wq is not None and management_owns_wq(wq)
+        if wq and (managed or wq.controls) and climate.climate_mode in (
             wepp_module.ClimateMode.SingleStorm,
             wepp_module.ClimateMode.SingleStormBatch,
             wepp_module.ClimateMode.UserDefinedSingleStorm,
         ):
             raise ValueError("WEPP-WQ inputs require continuous hillslope simulations.")
+
+        managed_controls = {}
+        if managed:
+            from wepppy.nodb.mods.weppwq.palouse import prepare_inputs
+
+            managed_controls = prepare_inputs(
+                wepp, landuse, watershed, translator, Path(runs_dir), sol_relpath, climate
+            )
 
         output_dir_raw = getattr(wepp, "output_dir", None)
         if output_dir_raw:
@@ -186,6 +195,11 @@ class WeppRunService:
                     )
 
                     wepp_id = translator.wepp(top=int(topaz_id))
+                    wq_options = {}
+                    if managed:
+                        wq_options["wq_config"] = managed_controls.get(int(wepp_id))
+                    elif wq:
+                        wq_options["wq_config"] = wq.materialize(wepp_id, runs_dir)
                     futures.append(
                         pool.submit(
                             run_hillslope,
@@ -197,7 +211,7 @@ class WeppRunService:
                             slp_relpath=slp_relpath,
                             sol_relpath=sol_relpath,
                             timeout=hillslope_timeout_s,
-                            **({"wq_config": wq.materialize(wepp_id, runs_dir)} if wq else {}),
+                            **wq_options,
                         )
                     )
 
@@ -225,6 +239,11 @@ class WeppRunService:
                             remaining.cancel()
                         wepp.logger.error(f"  Hillslope simulation failed with an error: {exc}")
                         raise
+
+        for hill_id, manifest in managed_controls.items():
+            daily = Path(manifest + ".dailyChemicals.txt")
+            if not daily.is_file() or daily.stat().st_size == 0:
+                raise ValueError(f"Hillslope {hill_id} is missing fresh WEPP-WQ daily chemistry output.")
 
         try:
             prep = wepp_module.RedisPrep.getInstance(wepp.wd)

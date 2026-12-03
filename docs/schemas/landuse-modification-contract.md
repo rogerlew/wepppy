@@ -110,3 +110,7 @@ do not initialize Disturbed or apply its lookup transforms. Existing authorizati
 controller invariants remain in force. This explicit exception governs where
 earlier unconditional Disturbed statements conflict; no other defaults change.
 Implementation conformance is pending the SUDI-01 checkpoint and validation.
+
+## Palouse Agriculture assignments
+
+Implementation pending. In the Palouse Agriculture preset both landuse selectors submit a complete catalog key. An edit updates current assignments and preserves the original raster-derived dominant classes. Bulk edits select the current management row. [Palouse MVP](palouse-agriculture-mvp.md)

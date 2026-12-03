@@ -1,3 +1,5 @@
+Review completed — [Palouse Agriculture MVP specification](docs/work-packages/20261202_palouse_spec_review/package.md).
+
 Completed locally — [Fork project route refactor](docs/work-packages/20261130_fork_project_route_refactor/package.md).
 
 Completed locally — [Run-header render test setup](docs/work-packages/20261130_run_header_render_test_setup/package.md).
@@ -933,6 +935,10 @@ When resuming Kubernetes work:
 ---
 
 ## 🚧 In Progress
+
+### Palouse Agriculture Internal Beta
+
+Implementation is in progress. The reviewed contract, exact catalog resolver and landcover provenance are in place. Winter wheat–spring barley–summer fallow is the approved class-82 rotation. The fertilizer program and native chemistry checks are pending. [Work package](docs/work-packages/20261202_palouse_agriculture/package.md) · [ExecPlan](docs/work-packages/20261202_palouse_agriculture/prompts/active/implementation.md)
 
 ### Pure CSS landing migration
 

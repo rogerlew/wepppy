@@ -26,7 +26,10 @@
   <div class="wc-stack">
     <div class="wc-card">
       <div class="wc-card__body wc-stack">
-        <div id="scenario-container" class="wc-stack"></div>
+        {% if agriculture_treatments %}
+        <p>Apply a treatment to the hillslopes identified as cropland when Landuse was built.</p>
+        {% endif %}
+        <div id="scenario-container" class="wc-stack"{% if agriculture_treatments %} data-agriculture-options='{{ agriculture_treatments|tojson }}'{% endif %}></div>
         <div class="omni-scenario-actions">
           <div class="omni-scenario-actions__buttons">
             <button id="add-omni-scenario"

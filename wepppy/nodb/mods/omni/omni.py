@@ -327,12 +327,15 @@ class OmniScenario(IntEnum):
     SBSmap = 8
     Undisturbed = 9
     PrescribedFire = 10
+    Agriculture = 11
 
     # TODO: search for references to mulching30 and mulching60
     @staticmethod
     def parse(value: int | str | OmniScenario) -> OmniScenario:
         if isinstance(value, OmniScenario):
             return value
+        if value == "agriculture" or value == 11:
+            return OmniScenario.Agriculture
         if value == 'uniform_low' or value == OmniScenario.UniformLow.value:
             return OmniScenario.UniformLow
         elif value == 'uniform_moderate' or value == OmniScenario.UniformModerate.value:
@@ -355,6 +358,8 @@ class OmniScenario(IntEnum):
         """
         the string representations match the distubed_class names
         """
+        if self == OmniScenario.Agriculture:
+            return "agriculture"
         if self == OmniScenario.UniformLow:
             return 'uniform_low'
         elif self == OmniScenario.UniformModerate:
@@ -713,6 +718,12 @@ def _scenario_name_from_scenario_definition(scenario_def: Dict[str, Any]) -> str
     except (TypeError, ValueError, KeyError):
         scenario_enum = None
 
+    if scenario_enum == OmniScenario.Agriculture:
+        key = str(scenario_def.get("treatment_key", ""))
+        if not key.isascii() or not key.isdecimal():
+            raise ValueError("Agriculture requires a numeric treatment key.")
+        return f"agriculture_{key}"
+
     if scenario_enum == OmniScenario.Thinning:
         canopy_cover = scenario_def.get('canopy_cover')
         ground_cover = scenario_def.get('ground_cover')
@@ -1050,6 +1061,8 @@ class Omni(OmniStateContrastMixin, NoDbBase):
 
     @property
     def base_scenario(self) -> OmniScenario:
+        if self.config_get_str("landuse", "mapping") == "palouse-agriculture":
+            return OmniScenario.Undisturbed
         if self.has_sbs:
             return OmniScenario.SBSmap
         return OmniScenario.Undisturbed

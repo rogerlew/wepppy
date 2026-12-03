@@ -1,5 +1,13 @@
 version: 1
 configs:
+  - id: palouse-agriculture
+    label: Palouse Agriculture
+    cfg_path: wepppy/nodb/configs/palouse-agriculture.cfg
+    maturity: internal
+    internal_reason: beta
+    min_role: dev
+    requires_backend: wbt
+
   - id: disturbed9002
     label: Disturbed (CONUS)
     cfg_path: wepppy/nodb/configs/disturbed9002.cfg

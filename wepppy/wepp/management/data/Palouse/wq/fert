@@ -1,0 +1,15 @@
+SWAT2012 QSWATRef2012.mdb
+Palouse Agriculture
+Source table fert
+Active native database subset
+IDs 1-4 SWAT2012; ID 5 regional product
+See ADR-0161 and ADR-0162
+WEPP-WQ beta 2
+Data in native column order
+One record per ID
+Records follow
+1 Elem-N 1 0 0 0 0 0 0 0
+2 Elem-P 0 1 0 0 0 0 0 0
+3 ANH-NH3 0.81999999 0 0 0 1 0 0 0
+4 UREA 0.46000001 0 0 0 1 0 0 0
+5 AN34 0.34 0 0 0 0.5 0 0 0
