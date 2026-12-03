@@ -16,7 +16,7 @@ The target is faithful integration into existing workflows, not a disconnected a
 
 ## Progress
 
-- [x] 2026-12-03. Implemented separate groups and tested migration, grants, acknowledgments and revocation in disposable PostgreSQL. Verify the forest admin dropdown after deployment.
+- [x] 2026-12-03. Implemented separate groups and tested migration, grants, acknowledgments and revocation in disposable PostgreSQL. Verified both groups in the forest admin dropdown after deployment of PR #764. An ungranted Root smoke account received no Palouse card.
 
 - 2026-12-01: Roads beta scope added at Mariana’s request with maintainer authorization. Contract and implementation evidence are in the package tracker.
 
