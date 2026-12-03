@@ -1,3 +1,5 @@
+Queued — [WEPP-WQ output interchange](docs/work-packages/20261202_wepp_wq_output_interchange/package.md).
+
 Review completed — [Palouse Agriculture MVP specification](docs/work-packages/20261202_palouse_spec_review/package.md).
 
 Completed locally — [Fork project route refactor](docs/work-packages/20261130_fork_project_route_refactor/package.md).
