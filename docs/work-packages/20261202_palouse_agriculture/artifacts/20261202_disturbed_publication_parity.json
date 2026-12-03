@@ -1,0 +1,20 @@
+{
+  "cases": 96,
+  "report_sha256": "31cbd80b8996db905a9bdb4b20666132af8a124c93abbbeebb75a98ba770b947",
+  "matched": {
+    "output .dat": 768,
+    "runs .cli": 96,
+    "runs .inp": 1,
+    "runs .man": 96,
+    "runs .run": 96,
+    "runs .slp": 96,
+    "runs .sol": 96,
+    "runs .txt": 5
+  },
+  "tests_passed": 99,
+  "source_sha256": "663e91f3f6ffe647fb0003747e90c03a9bde866b19e935f3f68fd083eb520874",
+  "reference_matrix": "/home/workdir/wepppy-eu-run-recovery/.wctl-test-runs/retained-esdac-reconciled-final/disturbed_matrix0",
+  "replay_matrix": "/home/workdir/wepppy-wq-timing/.wctl-test-runs/palouse-disturbed-parity/disturbed_matrix0",
+  "soil_comparison": "Exclude only the generated #   Build Date: comment.",
+  "stderr_comparison": "Runtime diagnostics excluded from model inputs and outputs."
+}
