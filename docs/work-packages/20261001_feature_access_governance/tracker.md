@@ -18,6 +18,8 @@ test boundary closed the isolation defect; production code was unchanged.
 
 ## Progress
 
+- [x] 2026-12-03. Verified forest at `5917e94e3460d566d5c8db16979316a7c036df17`, migration `b730d48ae926`. Both groups appeared once on the Root admin page with zero members. The catalog showed the Palouse group-only policy and the anonymous and ungranted Root Interfaces responses omitted the card. Focused wctl regression passed 1,158 tests with two skips.
+
 - [x] 2026-12-03. Implemented explicit groups for all Internal interfaces and features, including separate Palouse Agriculture and manual WEPP-WQ grants. Independent [security](artifacts/2026-12-03_internal_group_security_review.md) and [correctness](artifacts/2026-12-03_internal_group_correctness_review.md) reviews closed their findings.
 
 - [x] Assessed baseline `45a39a8337d37c7f7d30087ff4d23c03610072b3`; 275 existing tests passed during the original assessment, not rerun as implementation evidence.

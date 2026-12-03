@@ -84,7 +84,7 @@ WEPPcloud uses the following maturity labels for user-facing features and interf
 | `preview` | Use for near-production capability still collecting validation/feedback or pending final interface/contract stabilization. | Usable, but behavior/details may still change. |
 | `experimental` | Use for research-stage capability with limited validation, narrower transferability, or active method development. | Try with caution; validate independently before operational decisions. |
 | `deprecated` | Use for capability planned for removal or replacement; no new investment except maintenance and migration support. | Avoid new use; migrate to replacement path. |
-| `internal` | Use for constrained capability not intended for general public workflows. Mark an `internal_reason` (`compute`, `api_constrained`, `beta`, or `publication_embargo`). | Not a general release feature; availability is intentionally limited to users with the `Dev` role. |
+| `internal` | Use for constrained capability not intended for general public workflows. Mark an `internal_reason` (`compute`, `api_constrained`, `beta`, or `publication_embargo`). | Every Internal feature and interface has a feature group. Ask a Root administrator for the group, then acknowledge Internal access on your Profile. The Feature catalog lists any legacy role access for each entry. |
 
 ### Accessibility Warning
 

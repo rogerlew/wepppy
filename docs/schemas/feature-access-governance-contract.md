@@ -301,4 +301,6 @@ Mariana requested restricted testing before management use. Roger authorized rec
 
 Review by 2027-06-30 (earlier on manuscript submission). Any extension requires a recorded decision. Changing the classification after review requires an explicit registry update. The beta does not postpone award deliverables.
 
+## Palouse Agriculture and standalone WEPP-WQ
+
 Standard Run WEPP on an existing project retains its ordinary run authorization, including simulations using configured hillslope chemistry. A Palouse grant governs preset creation and Agriculture scenario management, execution and cancellation. The standalone WEPP-WQ grant governs enabling the editor and editing its inputs. Revocation takes effect on the next protected action. Retained results follow existing project read permissions.
