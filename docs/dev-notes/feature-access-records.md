@@ -1,7 +1,7 @@
 # Feature access account records
 
 Milestones one through four implement the FA-01 account substrate, shared
-evaluator, Root group administration, Profile acknowledgment, protected feature
+evaluator, Admin group administration, Profile acknowledgment, protected feature
 endpoint wiring, private-resource containment, and PowerUser self-service.
 The normative owner is [FA-01](../schemas/feature-access-governance-contract.md).
 Production rollout and service-token compatibility still need their later gates.
@@ -22,7 +22,7 @@ membership/acknowledgment writes, including when no membership row exists.
 Membership and event insertion commit or roll back together. Reads query current
 membership every time; no token group claims or process cache confer membership.
 
-Group administration checks a current active Root account. Membership changes
+Group administration checks a current active Admin account. Membership changes
 require a registered group, real user, nonblank reason, and aware timestamps.
 A review date alone does not expire access. Identical grants/removals are no-ops;
 conflicting active grant metadata requires an explicit remove/add. Expired grants
@@ -127,8 +127,7 @@ for rollout evidence and remaining environment gates.
 
 ## Group administration and Profile
 
-Root users reach **Feature groups and decision history** from User Management
-or **Manage feature groups and decision history** from Profile. Select a person,
+Open **Interfaces → Admin → Feature Access** to manage memberships. Users with both Admin and Root can also open **Feature groups and decision history** from User Management. Select a person,
 feature group and add/remove decision; supply the purpose and reason. For adds,
 review and expiration accept UTC ISO timestamps (for example
 `2027-01-01T00:00:00Z`) or blank for no date. Document continuing access in the
@@ -174,7 +173,7 @@ wctl exec -T weppcloud flask --app wepppy.weppcloud.app admin initialize-feature
 ```
 
 The command resolves the exact email in the current database and requires an
-active Root account. Both OpenET and Batch memberships and their scope/reason
+active Admin account. Both OpenET and Batch memberships and their scope/reason
 snapshots commit in one transaction. Repeating the same initialization is a
 no-op. Existing other members or dated grants cause an explicit conflict rather
 than pruning someone or silently renewing a grant. This command never changes

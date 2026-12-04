@@ -106,7 +106,7 @@ def usermod_client(monkeypatch: pytest.MonkeyPatch):
             last_name="Operator",
             password=hash_password("password"),
             fs_uniquifier=uuid.uuid4().hex,
-            roles=[user_role, root_role],
+            roles=[user_role, admin_role, root_role],
             last_login_at=datetime(2026, 7, 28, 12, 30),
             login_count=5,
         )
@@ -126,8 +126,9 @@ def usermod_client(monkeypatch: pytest.MonkeyPatch):
             fs_uniquifier=uuid.uuid4().hex,
             roles=[user_role, power_role],
         )
+        root_only = datastore.create_user(email="only-root@example.test", roles=[root_role], fs_uniquifier=uuid.uuid4().hex)
         datastore.commit()
-        ids = {"root": root.id, "admin": admin.id, "target": target.id}
+        ids = {"root": root.id, "admin": admin.id, "target": target.id, "root_only": root_only.id}
 
     admin_module = importlib.reload(
         importlib.import_module("wepppy.weppcloud.routes.admin")
@@ -152,6 +153,11 @@ def usermod_client(monkeypatch: pytest.MonkeyPatch):
         }
 
     app.register_blueprint(admin_module.admin_bp)
+    sync = importlib.import_module("wepppy.weppcloud.routes.run_sync_dashboard.run_sync_dashboard")
+    monkeypatch.setattr(sync, "_issue_rq_engine_token", lambda: "fixture-token")
+    monkeypatch.setattr(sync, "render_template", lambda *args, **kwargs: "Run Sync")
+    app.register_blueprint(sync.run_sync_dashboard_bp)
+    monkeypatch.setattr(admin_module, "glob", lambda path: [])
     CSRFProtect(app)
 
     with app.test_client() as client:
@@ -189,11 +195,23 @@ def _post(usermod_client, payload: object, *, csrf: bool = True):
     )
 
 
-def test_usermod_get_is_root_only_and_renders_contract(usermod_client) -> None:
+@pytest.mark.parametrize("identity,query,sync", [
+    ("admin", 200, 403), ("root_only", 403, 403), ("root", 200, 200), ("target", 403, 403),
+])
+def test_direct_query_and_sync_roles(usermod_client, identity, query, sync):
+    _login(usermod_client, identity)
+    client = usermod_client["client"]
+    assert client.get("/dev/runid_query").status_code == query
+    assert client.get("/rq/run-sync").status_code == sync
+
+
+def test_usermod_get_requires_both_roles_and_renders_contract(usermod_client) -> None:
     client = usermod_client["client"]
     _login(usermod_client, "admin")
     assert client.get("/usermod").status_code == 403
 
+    _login(usermod_client, "root_only")
+    assert client.get("/usermod").status_code == 403
     _login(usermod_client, "root")
     response = client.get("/usermod")
     assert response.status_code == 200
@@ -237,8 +255,9 @@ def test_usermod_template_renders_empty_inventory(usermod_client) -> None:
     assert "No users found." in rendered
 
 
-def test_usermod_post_requires_root_and_csrf_before_role_gate(usermod_client) -> None:
-    _login(usermod_client, "admin")
+@pytest.mark.parametrize("identity", ["admin", "root_only"])
+def test_usermod_post_requires_both_roles_and_csrf(usermod_client, identity) -> None:
+    _login(usermod_client, identity)
     payload = {
         "user_id": usermod_client["ids"]["target"],
         "role": "Dev",

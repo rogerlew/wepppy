@@ -338,7 +338,7 @@ policy `error` rejects a delineation:
   expected failure, and its RQ traceback fields contain only sanitized text.
 
 No new operator HTTP endpoint is added. Diagnostics use the structured server
-log keyed by `error_id` plus the existing login- and Admin/Root-protected
+log keyed by `error_id` plus the existing login- and Admin-protected
 `/weppcloud/rq/info-details` identity/status page. Host log access is outside
 HTTP and requires authenticated SSH plus Docker permission. This exception
 does not change traceback behavior for unrelated unexpected job failures.

@@ -410,7 +410,7 @@ browser's wait budget.
 
 ## Admin admission and health snapshot
 
-The Admin/Root page at `/rq/info-details` shows two read-only catalog panels on
+The Admin page at `/rq/info-details` shows two read-only catalog panels on
 each manual refresh, independent of the selected job queues. Catalog admission
 shows the enable flag, observed pause owner and remaining TTL (including no
 expiry), worker compatibility and suspension, ordinary default backlog,

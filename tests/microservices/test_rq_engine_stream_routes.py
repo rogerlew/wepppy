@@ -81,8 +81,8 @@ def test_invalid_cookie_never_public_fallback(harness, monkeypatch):
     assert harness[1] == []
 
 
-@pytest.mark.parametrize('roles', [['Root'], ['Admin']])
-def test_run_sync_current_privileged_role_and_bound_arguments(monkeypatch, roles):
+def test_run_sync_current_privileged_role_and_bound_arguments(monkeypatch):
+    roles = ['Admin', 'Root']
     class Conn:
         def __enter__(self): return self
         def __exit__(self, *args): pass
@@ -101,8 +101,9 @@ def test_run_sync_current_privileged_role_and_bound_arguments(monkeypatch, roles
         stream._run_sync_config('job', 'other', 'cfg', roles)
     with pytest.raises(stream.AuthError):
         stream._run_sync_config('job', 'example', 'other', roles)
-    with pytest.raises(stream.AuthError):
-        stream._run_sync_config('job', 'example', 'cfg', ['User'])
+    for single_role in ['User', 'Root', 'Admin']:
+        with pytest.raises(stream.AuthError):
+            stream._run_sync_config('job', 'example', 'cfg', [single_role])
 
 
 def test_resolve_config_requires_real_identity_and_matches(monkeypatch, tmp_path):

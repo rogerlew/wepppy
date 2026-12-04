@@ -80,15 +80,18 @@ def _stub_queue(monkeypatch: pytest.MonkeyPatch) -> list[dict[str, object]]:
     return enqueue_calls
 
 
-def test_run_sync_requires_admin(monkeypatch: pytest.MonkeyPatch) -> None:
+@pytest.mark.parametrize("role", ["User", "Admin", "Root"])
+def test_run_sync_requires_both_roles(monkeypatch: pytest.MonkeyPatch, role) -> None:
     monkeypatch.setattr(
         run_sync_routes,
         "require_jwt",
-        lambda request, required_scopes=None: {"roles": ["User"]},
+        lambda request, required_scopes=None: {"roles": [role]},
     )
 
     with TestClient(rq_engine.app) as client:
         response = client.post("/api/run-sync", json={"runid": "run-1"})
+
+        assert client.get("/api/run-sync/status").status_code == 403
 
     assert response.status_code == 403
     payload = response.json()
@@ -99,7 +102,7 @@ def test_run_sync_enqueues_jobs(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(
         run_sync_routes,
         "require_jwt",
-        lambda request, required_scopes=None: {"roles": ["Admin"]},
+        lambda request, required_scopes=None: {"roles": ["Admin", "Root"]},
     )
     enqueue_calls = _stub_queue(monkeypatch)
     monkeypatch.setattr(run_sync_routes.StatusMessenger, "publish", lambda *args, **kwargs: None)
@@ -122,7 +125,7 @@ def test_run_sync_passes_source_run_token_to_worker(monkeypatch: pytest.MonkeyPa
     monkeypatch.setattr(
         run_sync_routes,
         "require_jwt",
-        lambda request, required_scopes=None: {"roles": ["Admin"]},
+        lambda request, required_scopes=None: {"roles": ["Admin", "Root"]},
     )
 
     enqueue_calls: list[tuple] = []
@@ -227,7 +230,7 @@ def test_serialize_job_uses_source_host_from_args_position_one() -> None:
 
 
 def test_run_sync_status_returns_payload(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(run_sync_routes, "require_jwt", lambda request: {"roles": ["Admin"]})
+    monkeypatch.setattr(run_sync_routes, "require_jwt", lambda request: {"roles": ["Admin", "Root"]})
     monkeypatch.setattr(run_sync_routes, "_collect_run_sync_jobs", lambda redis_conn: [{"id": "job-1"}])
     monkeypatch.setattr(run_sync_routes, "_load_migrations", lambda: [{"id": 1}])
 

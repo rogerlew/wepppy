@@ -28,7 +28,7 @@
 - **Unified runner:** `wepppy/tools/migrations/runner.py` provides idempotent migrations for a single working directory via `run_all_migrations(wd)`.
 - **CLI tool:** `python -m wepppy.tools.migrations.run_migrations <wd>` runs all migrations with optional `--archive-before` and `--dry-run` flags.
 - **RQ task:** `wepppy/rq/migrations_rq.py::migrations_rq` runs migrations as a background job, optionally chained after sync.
-- **Run Sync Dashboard:** `/rq/run-sync` (admin-only) includes checkboxes for "Run migrations after sync" (default: checked) and "Archive before migrations" (default: unchecked).
+- **Run Sync Dashboard:** `/rq/run-sync` (requires Admin and Root) includes checkboxes for "Run migrations after sync" (default: checked) and "Archive before migrations" (default: unchecked).
 - Archive/restore flow: `wepppy/rq/project_rq.py` + `wepppy/weppcloud/routes/archive_dashboard` is the rollback mechanism we should reuse for migrations.
 
 ## Trait-based detection and upgrade plan
@@ -49,13 +49,13 @@
 - Scripts and dashboards read the marker for on-disk provenance and the Flask table for fleet-wide reporting/filtering; runtime loaders ignore both.
 
 ## Admin run-sync dashboard + RQ job
-- Admin-only panel to import runs from a source host (default `wepp.cloud`) using the wget script or HTTP. Inputs: host, runid, config, target path (defaults to standard root), source run token (optional) for private-run sources.
+- Panel for users with both Admin and Root to import runs from a source host (default `wepp.cloud`) using the wget script or HTTP. Inputs: host, runid, config, target path (defaults to standard root), source run token (optional) for private-run sources.
 - Focus action: “Sync + register” → uses `run_sync_rq` to download via aria2c inside the container, write `.provenance.json`, and register the run in the migrations table if not already present. Include an owner email field so an admin can assign/run ownership on import.
 - Backed by an `run_sync_rq` job emitting to `<runid>:run_sync` channel: steps include aria2c download, checksum/size verification, provenance write, and registration; trait scans/migrations remain separate follow-up actions.
 - Dev → prod: admins with tailnet access can select `forest.tail305ec9.ts.net` as the source of a dev run. Keep this guarded by an explicit “allow push” flag.
 
 ## Admin run-sync dashboard implementation plan (agent-ready)
-- **Scope:** Add a new admin-only dashboard to sync/import runs from remote WEPPcloud hosts, register provenance, and show job status. No migrations run here.
+- **Scope:** Add a new dashboard for users with both Admin and Root to sync/import runs from remote WEPPcloud hosts, register provenance, and show job status. No migrations run here.
 - **Data model:** New Flask DB table (migration) with columns listed in “Provenance tracking” above; add Alembic migration. Seed `owner_email` nullable string; `traits_detected` JSON; `last_status` enum/string.
 - **RQ job (`run_sync_rq`):**
   - Location: `wepppy/rq/run_sync_rq.py` (+ stub `.pyi`).
@@ -80,10 +80,10 @@
   - When `allow_push` is true and the host is `forest.tail305ec9.ts.net`, require an auth token.
 - **Testing:**
   - Unit: stub aria2c call; assert provenance write and DB upsert.
-  - Routes: verify admin-only access; API enqueues job with expected payload.
+  - Routes: verify both roles are required; API enqueues job with expected payload.
   - RQ job: temp dir harness to simulate download via a dummy file; ensure `.provenance.json` + DB record.
 - **Rollout:**
-  - Add Alembic migration, register blueprint in `wepppy/weppcloud/app.py`, add menu link under admin-only navigation.
+  - Add Alembic migration, register blueprint in `wepppy/weppcloud/app.py`, add menu link under Interfaces → Admin → Admin + Root.
   - Update docs/README if needed and hook into existing websocket client utilities.
 
 ## RQ migration dashboard sketch

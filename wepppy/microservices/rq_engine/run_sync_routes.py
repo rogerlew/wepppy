@@ -185,7 +185,7 @@ def _cleanup_source_run_token(redis_conn: redis.Redis, source_run_token_key: str
 async def run_sync(request: Request) -> JSONResponse:
     try:
         claims = require_jwt(request, required_scopes=RQ_ENQUEUE_SCOPES)
-        require_roles(claims, ["Admin"])
+        require_roles(claims, ["Admin", "Root"])
     except AuthError as exc:
         return error_response(exc.message, status_code=exc.status_code, code=exc.code)
     except Exception:
@@ -377,7 +377,7 @@ async def run_sync(request: Request) -> JSONResponse:
 def run_sync_status(request: Request) -> JSONResponse:
     try:
         claims = require_jwt(request)
-        require_roles(claims, ["Admin"])
+        require_roles(claims, ["Admin", "Root"])
     except AuthError as exc:
         return error_response(exc.message, status_code=exc.status_code, code=exc.code)
     except Exception:

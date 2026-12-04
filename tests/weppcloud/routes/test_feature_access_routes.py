@@ -129,13 +129,15 @@ def access_client(monkeypatch):
     CSRFProtect(app)
     with app.app_context():
         db.create_all()
-        role = datastore.create_role(name='Root')
+        admin_role = datastore.create_role(name='Admin')
+        root_role = datastore.create_role(name='Root')
         poweruser_role = datastore.create_role(name='PowerUser')
         user_role = datastore.create_role(name='User')
-        for n in [1, 2, 3]:
+        roles_by_user = {1: [admin_role], 2: [user_role], 3: [user_role], 4: [root_role], 5: [admin_role, root_role]}
+        for n, granted_roles in roles_by_user.items():
             datastore.create_user(id=n, email='rogerlew@gmail.com' if n == 1 else f'user{n}@example.test',
                                   fs_uniquifier=uuid4().hex,
-                                  roles=[role] if n == 1 else [user_role])
+                                  roles=granted_roles)
         db.session.commit()
         engine = db.engine
         store = FeatureAccessStore(engine)
@@ -376,6 +378,30 @@ def test_database_failure_is_correlated_and_rolls_back(access_client, caplog):
     assert response.status_code == 503
     assert response.json['error_id'] in caplog.text
     assert 'CHECK' not in response.text and 'Traceback' not in response.text
+    assert counts(access_client) == (0, 0, 0)
+
+
+@pytest.mark.parametrize("user_id,allowed", [(1, True), (2, False), (4, False), (5, True)])
+def test_membership_editor_role_matrix(access_client, user_id, allowed):
+    login(access_client, user_id)
+    client = access_client[1]
+    profile = client.get("/profile")
+    assert profile.status_code == 200
+    assert 'data-internal-access' in profile.text
+    assert 'href="/admin/feature-access"' not in profile.text
+    page = client.get("/admin/feature-access")
+    assert page.status_code == (200 if allowed else 403)
+    if allowed:
+        assert ('href="/usermod"' in page.text) == (user_id == 5)
+    for operation in ["add", "remove"]:
+        response = post(access_client, payload={**grant(), "operation": operation})
+        assert response.status_code == (200 if allowed else 403)
+    assert counts(access_client) == (0, 2 if allowed else 0, 0)
+
+
+def test_root_alone_cannot_write_at_database_boundary(access_client):
+    with pytest.raises(PermissionError, match="Admin"):
+        access_client[3].change_membership(actor_id=4, features=FEATURES, **grant())
     assert counts(access_client) == (0, 0, 0)
 
 

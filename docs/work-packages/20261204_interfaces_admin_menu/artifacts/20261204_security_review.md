@@ -1,0 +1,5 @@
+# Security review
+
+The independent security reviewer checked the Flask page guards and mutations, actual membership transaction, initializer, RQ enqueue/status, stream mint, receiver and dashboard client against the approved checkpoint. Admin grants membership authority. A direct database write from a Root-only actor is rejected. The RQ role helper requires both listed roles. The stream mint uses database-derived roles and a job bound to the destination. The Go receiver requires an operation-specific credential on the Run Sync channel. Ordinary status-channel checks continue to pass.
+
+The Go streamauth package passed with Go 1.25.8. The reviewer separately reran TestStrictClaimsRotationAndOperation, including ordinary channel admission, scoped Run Sync admission and generic credential denial. RQ route tests substitute decoded JWT claims at the role boundary. The browser workflow used the full local application and a disposable PostgreSQL schema. This is local acceptance. No unresolved security review findings.

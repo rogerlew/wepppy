@@ -127,8 +127,8 @@ def _has_session_cookie(request: Request) -> bool:
 
 
 def _run_sync_config(job_id: str, runid: str, requested: str, roles: list[str]) -> str:
-    if not {'admin', 'root'}.intersection(role.lower() for role in roles):
-        raise AuthError("Run sync inspection requires administrator access", status_code=403, code="forbidden")
+    if not {'admin', 'root'}.issubset(role.lower() for role in roles):
+        raise AuthError("Run sync inspection requires Admin and Root", status_code=403, code="forbidden")
     with redis.Redis(**redis_connection_kwargs(RedisDB.RQ)) as conn:
         try:
             job = Job.fetch(job_id, connection=conn)

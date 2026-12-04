@@ -300,6 +300,7 @@ def rq_info_auth_client(monkeypatch: pytest.MonkeyPatch):
                 fs_uniquifier=uuid.uuid4().hex,
                 roles=[admin_role],
             ),
+            "both": datastore.create_user(email="both@example.test", roles=[admin_role, root_role], fs_uniquifier=uuid.uuid4().hex),
             "root": datastore.create_user(
                 email="root@example.com",
                 password="password",
@@ -340,9 +341,9 @@ def test_rq_info_details_requires_login(rq_info_auth_client) -> None:
 
 @pytest.mark.parametrize(
     ("role_name", "expected_status"),
-    [("user", 403), ("admin", 200), ("root", 200)],
+    [("user", 403), ("admin", 200), ("root", 403), ("both", 200)],
 )
-def test_rq_info_details_requires_admin_or_root(
+def test_rq_info_details_requires_admin(
     rq_info_auth_client,
     role_name: str,
     expected_status: int,

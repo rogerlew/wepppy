@@ -87,13 +87,13 @@ def access_errors(view):
         except FeatureAccessValidationError as exc:
             return access_error("validation_error", str(exc), 400)
         except PermissionError:
-            return access_error("forbidden", "Root access is required.", 403)
+            return access_error("forbidden", "Admin access is required.", 403)
         except (SQLAlchemyError, FeatureRegistryValidationError, FeatureAccessUnavailableError):
             return access_unavailable()
     return wrapped
 
 
-def access_boundary(*, root=False):
+def access_boundary(*, admin=False):
     """Browser session boundary; CSRF remains owned by the global middleware."""
     def decorate(view):
         @wraps(view)
@@ -105,8 +105,8 @@ def access_boundary(*, root=False):
                     or get_request_attr("fs_authn_via") != "session"
                     or flask.session.get("_user_id") != flask_security.current_user.get_id()):
                 return access_error("unauthorized", "Sign in to continue.", 401)
-            if root and not flask_security.current_user.has_role("Root"):
-                return access_error("forbidden", "Root access is required.", 403)
+            if admin and not flask_security.current_user.has_role("Admin"):
+                return access_error("forbidden", "Admin access is required.", 403)
             return view(*args, **kwargs)
         return wrapped
     return decorate

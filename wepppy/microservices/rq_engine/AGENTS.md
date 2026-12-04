@@ -54,7 +54,7 @@ this service as the canonical async interface for run-scoped operations.
 - Cookie-backed session-token issuance resolves Admin/Root roles from the
   current user record; optional role fields cached in the Flask session are not
   authorization authority.
-- Admin-only endpoints use `require_roles(..., ["Admin"])` (ex: run sync).
+- Admin-only endpoints use `require_roles(..., ["Admin"])`. Run Sync requires both roles via `require_roles(..., ["Admin", "Root"])`.
 - `require_jwt()` sets the auth actor; `install_rq_auth_actor_hook()` writes that
   payload into `job.meta["auth_actor"]` for auditing.
 
@@ -104,7 +104,7 @@ this service as the canonical async interface for run-scoped operations.
 - `climate_routes.py`, `watershed_routes.py`, `wepp_routes.py` - core run flow.
 - `landuse_routes.py`, `soils_routes.py`, `treatments_routes.py` - inputs.
 - `upload_*_routes.py` - file uploads for batch/climate/landuse inputs.
-- `run_sync_routes.py` - admin-only run sync + migrations.
+- `run_sync_routes.py` - dual-role (Admin and Root) run sync + migrations.
 
 ### Fork admission
 

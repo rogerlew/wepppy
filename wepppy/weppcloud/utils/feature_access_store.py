@@ -82,7 +82,7 @@ class FeatureAccessStore:
 
     def change_membership(self, *, actor_id, user_id, group_key, operation, reason,
                           features, review_at=None, expires_at=None):
-        """Root-only add/remove plus immutable scope snapshot, committed atomically."""
+        """Admin-only add/remove plus immutable scope snapshot, committed atomically."""
         return self.change_membership_status(
             actor_id=actor_id, user_id=user_id, group_key=group_key, operation=operation,
             reason=reason, features=features, review_at=review_at, expires_at=expires_at,
@@ -120,12 +120,12 @@ class FeatureAccessStore:
         )
         if not scope:
             raise FeatureAccessValidationError("Group is not registered to a feature")
-        actor_root = connection.execute(sa.select(users.c.id).select_from(
+        actor_admin = connection.execute(sa.select(users.c.id).select_from(
             users.join(roles_users, users.c.id == roles_users.c.user_id)
             .join(roles, roles.c.id == roles_users.c.role_id)
-        ).where(users.c.id == actor_id, users.c.active.is_(True), roles.c.name == "Root")).first()
-        if actor_root is None:
-            raise PermissionError("Only an active Root account can manage feature membership")
+        ).where(users.c.id == actor_id, users.c.active.is_(True), roles.c.name == "Admin")).first()
+        if actor_admin is None:
+            raise PermissionError("Only an active Admin account can manage feature membership")
         target = connection.execute(sa.select(users.c.id).where(users.c.id == user_id).with_for_update()).first()
         if target is None:
             raise FeatureAccessValidationError("Unknown user")
@@ -284,7 +284,7 @@ class FeatureAccessStore:
         return {"acknowledged": acknowledged, "memberships": rows, "poweruser": poweruser}
 
     def administration(self, *, before_event_id=None):
-        """Root adapter's inventory; page retained history without dropping old events."""
+        """Admin adapter's inventory; page retained history without dropping old events."""
         if before_event_id is not None:
             _identifier(before_event_id)
         with self.engine.connect() as connection:

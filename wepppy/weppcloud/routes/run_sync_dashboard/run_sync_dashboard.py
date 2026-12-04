@@ -48,7 +48,7 @@ def _issue_rq_engine_token() -> str:
 
 @run_sync_dashboard_bp.route('/rq/run-sync', strict_slashes=False)
 @login_required
-@roles_required('Admin')
+@roles_required('Admin', 'Root')
 def run_sync_dashboard():
     try:
         rq_engine_token = _issue_rq_engine_token()

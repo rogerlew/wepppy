@@ -1,0 +1,28 @@
+{
+  "started_utc": "2026-12-04T16:45:49.632466+00:00",
+  "head": "0d2979038afc42627206a1418fa453702370334e",
+  "profile": "python",
+  "pytest_args": [
+    "tests/weppcloud/routes/test_weppcloud_site_interfaces_route.py",
+    "tests/weppcloud/routes/test_feature_access_routes.py",
+    "tests/weppcloud/routes/test_rq_info_details.py",
+    "tests/weppcloud/routes/test_admin_usermod_contract.py",
+    "tests/weppcloud/routes/test_run_sync_dashboard_route.py",
+    "tests/weppcloud/routes/test_user_profile_contract.py",
+    "tests/weppcloud/routes/test_pure_controls_render.py::test_interfaces_menu_role_matrix",
+    "tests/weppcloud/routes/test_pure_controls_render.py::test_interfaces_template_links_diagnostics_from_more_menu_for_all_users",
+    "tests/weppcloud/routes/test_pure_controls_render.py::test_run_sync_console_renders_exact_admin_contract_and_escaped_config",
+    "tests/weppcloud/test_feature_access.py",
+    "tests/microservices/test_rq_engine_run_sync_routes.py",
+    "tests/microservices/test_rq_engine_stream_routes.py",
+    "-q",
+    "--tb=short"
+  ],
+  "status": "passed",
+  "tests_started": true,
+  "pytest_exitstatus": 0,
+  "source_changes": [],
+  "runtime_changes": [],
+  "source_receipt_sha256": "1be57949c6212fed5450a3bed91a74afa77f0c43f929a9b273675e3d773c55ef",
+  "result": "200 passed, 6 warnings in 51.67s"
+}
