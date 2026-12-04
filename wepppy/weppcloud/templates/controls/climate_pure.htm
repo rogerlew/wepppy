@@ -525,6 +525,15 @@
          ) }}
     </section>
 
+    {% set reference_enabled = ns.selected == "user_defined_cli" and spatial_mode == 1 %}
+    <section id="climate_reference_section"{% if not reference_enabled %} hidden{% endif %}>
+      {{ ui.select_field("multiple_scaling_reference_location", "Multiple Scaling Reference Location",
+           [("watershed_centroid", "Watershed Centroid"), ("climate_file_location", "Climate File Location")],
+           selected=climate.multiple_scaling_reference_location | default("watershed_centroid"),
+           extra_control_class="disable-readonly", attrs={} if reference_enabled else {"disabled": "disabled"},
+           help=usersum_doc_link("weppcloud", "climate-options.md", "How scaling works and when to use the climate file location", section="Multiple Scaling Reference Location")) }}
+    </section>
+
     {% set precip_mode = climate.precip_scaling_mode.value %}
     {% set precip_options = [
       {

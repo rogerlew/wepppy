@@ -811,6 +811,12 @@ def cli_revision(
     hill_tmins = get_monthlies(tmin_fn, hill_lng, hill_lat)
     hill_tmaxs = get_monthlies(tmax_fn, hill_lng, hill_lat)
 
+    return revise_with_normals(cli_fn, is_breakpoint, ws_ppts, ws_tmaxs, ws_tmins,
+                               hill_ppts, hill_tmaxs, hill_tmins, new_cli_path, raw_tdmean_c=raw_tdmean_c)
+
+
+def revise_with_normals(cli_fn, is_breakpoint, ws_ppts, ws_tmaxs, ws_tmins,
+                        hill_ppts, hill_tmaxs, hill_tmins, new_cli_path, *, raw_tdmean_c=None):
     if not is_breakpoint:
         options = {} if raw_tdmean_c is None else {"raw_tdmean_c": raw_tdmean_c}
         pyo3_cli_revision(

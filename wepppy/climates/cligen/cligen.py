@@ -1197,6 +1197,9 @@ class ClimateFile(object):
                     x = self.lines[data0line + i + nbrkpt].split()
                     timem, pptcum = x
                     pptcum = float(pptcum)
+                    if pptcum == 0 and value == 0:
+                        # Dry records may explicitly list zero cumulative breakpoints.
+                        continue
                     ratio = value / pptcum
 
                     for j in range(nbrkpt):

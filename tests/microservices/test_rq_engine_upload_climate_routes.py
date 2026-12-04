@@ -486,3 +486,19 @@ def test_upload_cli_500_logs_traceback_with_response_error_id(
     ]
     assert correlated_records
     assert any("RuntimeError: disk write exploded" in record.getMessage() for record in correlated_records)
+
+
+@pytest.mark.parametrize("references,submitted_mode", [([""], "1"), (["other"], "1"),
+                                                      (["watershed_centroid"] * 2, "1"),
+                                                      (["climate_file_location"], "0")])
+def test_upload_rejects_invalid_or_stale_reference_before_staging(monkeypatch, tmp_path, references, submitted_mode):
+    _stub_auth(monkeypatch)
+    monkeypatch.setattr(upload_climate_routes, "get_wd", lambda _: str(tmp_path))
+    monkeypatch.setattr(upload_climate_routes.Ron, "getInstance", lambda _: object())
+    monkeypatch.setattr(upload_climate_routes.Climate, "getInstance", lambda _: SimpleNamespace(climate_spatialmode=1))
+    with TestClient(rq_engine.app) as client:
+        fields = [("input_upload_cli", ("demo.cli", b"climate")), ("climate_spatialmode", (None, submitted_mode))]
+        fields.extend(("multiple_scaling_reference_location", (None, ref)) for ref in references)
+        response = client.post("/api/runs/reference/cfg/tasks/upload-cli/", files=fields)
+    assert response.status_code == 400
+    assert not (tmp_path / "climate_artifacts").exists()

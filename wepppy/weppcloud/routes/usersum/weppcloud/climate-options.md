@@ -442,11 +442,13 @@ station-catalog workflows.
 
 ## Multiple Scaling Reference Location
 
-WEPPcloud currently uses **Watershed Centroid** as the reference for a user-defined climate in **Multiple** spatial mode. A planned Advanced Option adds **Climate File Location**, using the latitude and longitude in the uploaded climate file. Watershed Centroid will remain the default. Choose the reference before uploading, because the upload creates the hillslope climates.
+For a user-defined upload in **Multiple** spatial mode, choose **Watershed Centroid** (default) or **Climate File Location** before uploading. Climate File Location uses the latitude and longitude in the uploaded file. Uploading creates the hillslope climates. To apply a different reference, select it and upload again.
 
 For each month, WEPPcloud multiplies each daily precipitation depth by the hillslope PRISM normal divided by the reference PRISM normal. For example, if January normally receives 20 mm at the station and 60 mm at a hillslope, a 10 mm storm in the file becomes 30 mm on that hillslope. It adjusts daily maximum and minimum temperatures separately by adding the difference between the corresponding hillslope and reference normals. A hillslope whose January maximum is normally 4 °C colder receives a 4 °C reduction in daily maximum temperature.
 
 Climate File Location is intended for a file representing weather at its header coordinates. Check those coordinates and whether the record has already been adjusted to the watershed. A station outside the watershed may be a valid reference. A very dry reference month at either location can amplify every storm. A wet reference can shrink storms enough for light precipitation to round to zero. The daily revision carries over storm timing and duration, so larger depths can mean much higher intensities, while dry days still receive no rain. Strong temperature offsets can move storms across freezing or leave the uploaded dewpoint above the revised temperature. Compare large storms, near-freezing days and seasonal totals before interpreting runoff, snow or erosion results.
+
+The climate report shows the range of precipitation factors and links to monthly values for every hillslope. The details include monthly temperature offsets, the largest revised daily depth, and, for daily files, the highest mean storm intensity. Check for very dry reference months, wet days rounded to zero, repaired temperature inversions and dewpoint above the daily maximum. If the station lacks PRISM coverage or the resulting file cannot be read, check the coordinates and normals before retrying.
 
 ## CLIGEN seed
 
