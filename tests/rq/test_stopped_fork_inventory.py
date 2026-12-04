@@ -101,3 +101,37 @@ def test_stopped_fork_reconciles_its_verified_bytes_only(tmp_path, fork_retentio
     assert (original / "normalization.json").read_bytes() == raw_receipt
     assert int(env.connection.hget(env.prefix + ":totals", "committed")) == _size(original) + copied_size
     assert int(env.connection.hget(env.principal("human:77"), "committed") or 0) == copied_size
+
+
+def test_stopped_fork_keeps_obligation_on_wrong_provenance(tmp_path, monkeypatch, fork_retention):
+    env = fork_retention
+    source, target = tmp_path / "source", tmp_path / "target"
+    _evidence(source)
+    env.rebuild()
+    write_raw = lifecycle._write_raw
+    monkeypatch.setattr(lifecycle, "_write_raw", lambda path, _raw: write_raw(path, b"wrong receipt"))
+    with pytest.raises(retention.VectorUploadError, match="provenance readback failed"):
+        with _copy_operation(target, source, env):
+            shutil.copytree(source, target)
+            raise lifecycle.StoppedForkCopy("stopped")
+    _assert_marker(tmp_path, env, pending=True)
+
+
+def test_stopped_fork_requires_original_lease_after_ledger_readback(tmp_path, monkeypatch, fork_retention):
+    env = fork_retention
+    source, target = tmp_path / "source", tmp_path / "target"
+    _evidence(source)
+    env.rebuild()
+    reconcile = retention.reconcile_retention
+
+    def expire_after_rebuild(root, **kwargs):
+        result = reconcile(root, **kwargs)
+        env.connection.delete(kwargs["maintenance_lease"].key)
+        return result
+
+    monkeypatch.setattr(retention, "reconcile_retention", expire_after_rebuild)
+    with pytest.raises(retention.VectorUploadError, match="ownership was lost"):
+        with _copy_operation(target, source, env):
+            shutil.copytree(source, target)
+            raise lifecycle.StoppedForkCopy("stopped")
+    _assert_marker(tmp_path, env, pending=True)

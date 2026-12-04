@@ -141,7 +141,8 @@ def _inventory(tree: Path, *, complete: bool = False) -> tuple[int, list[Path]]:
     for root in _roots(tree, complete=complete):
         root_bytes = retention._regular_tree_size(root, complete=complete)
         accounted = 0
-        for receipt in _strict_receipts(root) if complete else root.rglob("normalization.json"):
+        candidates = _strict_receipts(root) if complete else root.rglob("normalization.json")
+        for receipt in candidates:
             if len(receipts) >= 10_000:
                 raise _error("Retained evidence inventory exceeds the recovery bound.")
             _read_receipt(receipt)
@@ -279,6 +280,24 @@ def _write_raw(path: Path, raw: bytes) -> None:
         temporary.unlink(missing_ok=True)
 
 
+def _verify_stopped_attempt(source: Path, target: Path) -> None:
+    """Compare each directory's membership and each file's bytes before attribution."""
+    for directory, children, files in retention._retention_walk(source, complete=True):
+        copied = target / directory.relative_to(source)
+        copied_dirs, copied_files = set(), set()
+        with os.scandir(copied) as entries:
+            for entry in entries:
+                if entry.is_dir(follow_symlinks=False):
+                    copied_dirs.add(entry.name)
+                else:
+                    copied_files.add(entry.name)
+        if copied_dirs != set(children) or copied_files != set(files):
+            raise _error("Stopped fork retained evidence is incomplete; repair is required.")
+        for name in files:
+            if retention._hash_regular(directory / name) != retention._hash_regular(copied / name):
+                raise _error("Copied evidence bytes do not match the source.")
+
+
 def _publish_copy_provenance(
     source: Path, target: Path, receipts: list[Path], actor: retention.RetentionActor,
     state: TreeOperation, *, complete: bool = False,
@@ -295,24 +314,21 @@ def _publish_copy_provenance(
             raise _error("Copied evidence receipt must not be a symbolic link.")
         # Verify copied evidence, rather than treating copy exit status as truth.
         if complete:
-            expected = {
-                path.relative_to(receipt.parent)
-                for path in retention._retention_entries(receipt.parent, complete=True)
-            }
-            actual = {
-                path.relative_to(destination.parent)
-                for path in retention._retention_entries(destination.parent, complete=True)
-            }
-            if actual != expected:
-                raise _error("Stopped fork retained evidence is incomplete; repair is required.")
-        for original in retention._retention_entries(receipt.parent, complete=complete):
-            if original.is_file():
-                copied = destination.parent / original.relative_to(receipt.parent)
-                if retention._hash_regular(original) != retention._hash_regular(copied):
-                    raise _error("Copied evidence bytes do not match the source.")
+            _verify_stopped_attempt(receipt.parent, destination.parent)
+        else:
+            for original in receipt.parent.rglob("*"):
+                if original.is_file():
+                    copied = destination.parent / original.relative_to(receipt.parent)
+                    if retention._hash_regular(original) != retention._hash_regular(copied):
+                        raise _error("Copied evidence bytes do not match the source.")
         raw, updated = _copy_payload(receipt, actor)
-        _write_raw(destination.parent / _COPY_RECEIPT, raw)
+        provenance = destination.parent / _COPY_RECEIPT
+        _write_raw(provenance, raw)
         retention._atomic_json(destination, updated)
+        if complete:
+            _, recorded = _read_receipt(destination)
+            if recorded != updated or retention._hash_regular(provenance) != (len(raw), hashlib.sha256(raw).hexdigest()):
+                raise _error("Stopped fork copy provenance readback failed; repair is required.")
 
 
 def _sync_evidence(target: Path, *, complete: bool = False) -> None:

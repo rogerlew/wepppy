@@ -1241,25 +1241,34 @@ def _ensure_attempt_root(attempt_root: Path, filesystem_root: Path) -> None:
     os.chmod(attempt_root, 0o700)
 
 
-def _raise_walk_error(exc: OSError) -> None:
-    raise exc
+def _retention_walk(root: Path, *, complete: bool) -> Iterable[tuple[Path, list[str], list[str]]]:
+    """Preserve directory pruning, propagating discovery errors for stopped forks."""
+    if not complete:
+        for directory, children, files in os.walk(root, followlinks=False):
+            yield Path(directory), children, files
+        return
+
+    # os.walk can suppress DirEntry.is_dir() errors even with onerror set.
+    # Read each directory once and keep pruning/symlink behavior explicit.
+    pending = [root]
+    while pending:
+        directory = pending.pop()
+        if directory.is_symlink():
+            raise OSError("Retained evidence directory changed to a symbolic link")
+        children, files, links = [], [], set()
+        with os.scandir(directory) as entries:
+            for entry in entries:
+                if entry.is_dir():
+                    children.append(entry.name)
+                    if entry.is_symlink():
+                        links.add(entry.name)
+                else:
+                    files.append(entry.name)
+        yield directory, children, files
+        pending.extend(directory / child for child in reversed(children) if child not in links)
 
 
-def _retention_walk(root: Path, *, complete: bool):
-    """Opt in to strict discovery when reconciling after an NFS write failure."""
-    for directory, children, files in os.walk(
-        root, followlinks=False, onerror=_raise_walk_error if complete else None,
-    ):
-        if complete:
-            # os.walk treats a failed DirEntry.is_dir() as a nondirectory.
-            # A known directory among the files would skip a whole subtree.
-            for name in files:
-                if stat.S_ISDIR((Path(directory) / name).lstat().st_mode):
-                    raise OSError("Retained evidence directory type changed during inventory")
-        yield Path(directory), children, files
-
-
-def _retention_entries(root: Path, *, complete: bool):
+def _retention_entries(root: Path, *, complete: bool) -> Iterable[Path]:
     if complete:
         for directory, children, files in _retention_walk(root, complete=True):
             for name in children:
