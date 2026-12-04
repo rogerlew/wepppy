@@ -8,7 +8,7 @@ Enable growers and advisers to compare purchased nitrogen cost with erosion and 
 - [x] 2026-12-04 01:31 UTC. Confirmed executed fertilizer grades, per-crop calendar, annual physical fields and chemistry on Forest. Reconciled area precision in ADR-0164.
 - [x] 2026-12-04 01:38 UTC. Verified editable parent price, legacy reads, Unitizer and cross-session zero in the browser.
 - [x] 2026-12-04 01:39 UTC. Wired the report into the ordinary Omni parent control and verified its base-only link and actual seven-target comparison.
-- [ ] Browser, numerical and security evidence recorded. Focused and frontend gates passed. Full repository pytest in progress.
+- [x] 2026-12-04 UTC. Browser, numerical, security and regression evidence recorded. The broad pass identified a malformed JSON ordering regression, repaired in `d6be0f0db`. Replayed all WEPPcloud tests successfully after the fix.
 
 ## Milestone 1 — Reconcile inputs
 
@@ -40,4 +40,4 @@ The qualification project contains both 221 and 222, but the base is agricultura
 
 ## Outcomes & Retrospective
 
-Three independent reviews completed and were dispositioned in artifacts/20261204_scaffold_review.md. The WIP checkpoint is `a753c1e12`; application changes are in `24a6298b1`. The linked correctness and security reviews retain direct model, browser and persistence evidence. Full-suite result pending.
+Three independent reviews completed and were dispositioned in artifacts/20261204_scaffold_review.md. The WIP checkpoint is `a753c1e12`; application changes are in `24a6298b1`. The linked correctness and security reviews retain direct model, browser and persistence evidence. Broad-suite coverage completed in two stages as documented in the tracker.

@@ -1,6 +1,6 @@
 # Agriculture report correctness and UX review
 
-Implementation revision `24a6298b1`, reviewed 2026-12-04 UTC against the [report contract](../../../schemas/agriculture-scenario-report.md). Independent reviewer wq_correctness identified the following cases. The implementation team repaired each and retained regressions.
+Implementation revisions `24a6298b1` and `d6be0f0db`, reviewed 2026-12-04 UTC against the [report contract](../../../schemas/agriculture-scenario-report.md). Independent reviewer wq_correctness identified the following cases. The implementation team repaired each and retained regressions.
 
 | Finding | Resolution and evidence |
 | --- | --- |
@@ -30,5 +30,7 @@ The independent 221/222 qualification pair included one hillslope retaining Refe
 On a disposable base-only project the normal run page returned 200 and contained exactly one report link outside the disabled scenario-editing controls. Following it returned 200 and only the base target.
 
 The 357 focused backend, route, NoDb and template tests passed (WCTL receipt `22d22039cf0e4a95babb8e91a309ffce`). Frontend lint, 129 Jest suites (1,129 tests), nine Node tests, the Chromium two-child smoke, NoDb version stubtest, test-stub hygiene and changed-file broad exception enforcement passed.
+
+The full-suite malformed-request route matrix found a controller lookup before JSON decoding. The repair preserves project authorization, rejects malformed JSON before project hydration, and passed the full WEPPcloud replay. See the [tracker](../tracker.md#final-regression-results) for the two test receipts.
 
 Implementation is validated locally against actual Forest inputs and outputs. Deployment is a separate operation.

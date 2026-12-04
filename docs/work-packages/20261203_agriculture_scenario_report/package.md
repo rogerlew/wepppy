@@ -1,6 +1,6 @@
 # Agriculture scenario comparison report
 
-Scaffolded 2026-12-04 UTC. Implementation pending. The audience is a grower or adviser comparing completed Palouse Agriculture scenarios. The project owner sets a shared nitrogen price and project readers can compare fertilizer savings alongside modeled runoff, sediment and six nutrient pathways. The [report specification](../../schemas/agriculture-scenario-report.md) governs the user-visible behavior.
+Closed locally 2026-12-04 UTC. Implemented in `24a6298b1` with malformed-request handling completed in `d6be0f0db`. The audience is a grower or adviser comparing completed Palouse Agriculture scenarios. The project owner sets a shared nitrogen price and project readers can compare fertilizer savings alongside modeled runoff, sediment and six nutrient pathways. The [report specification](../../schemas/agriculture-scenario-report.md) governs the user-visible behavior.
 
 ## Deliverables and limits
 
@@ -8,4 +8,4 @@ Implement the report in existing Omni results, the additive parent WEPP-WQ NoDb 
 
 ## Acceptance and review
 
-Require independent numerical reconciliation with executed schedules, modeled areas and annual outputs, a round trip through the actual parent NoDb, and browser and print checks on real Palouse results. Verify the 45/90 wheat example separately if the supplied Forest run has different treatments. Capture implementation evidence in the [correctness review](artifacts/20261204_correctness_review.md). Security impact is high because a public-readable report introduces a parent project write. Require a [dedicated security review](artifacts/20261204_security_review.md) of authorization, child scope and protected writes. Close medium and high findings before implementation closeout. The implementation owner maintains the [ExecPlan](prompts/active/implementation.md) and [tracker](tracker.md).
+Require independent numerical reconciliation with executed schedules, modeled areas and annual outputs, a round trip through the actual parent NoDb, and browser and print checks on real Palouse results. Verify the 45/90 wheat example separately if the supplied Forest run has different treatments. Capture implementation evidence in the [correctness review](artifacts/20261204_correctness_review.md). Security impact is high because a public-readable report introduces a parent project write. Require a [dedicated security review](artifacts/20261204_security_review.md) of authorization, child scope and protected writes. Close medium and high findings before implementation closeout. The implementation owner maintains the [ExecPlan](prompts/completed/implementation.md) and [tracker](tracker.md).

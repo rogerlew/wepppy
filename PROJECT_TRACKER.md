@@ -938,10 +938,6 @@ When resuming Kubernetes work:
 
 ## 🚧 In Progress
 
-### Agriculture scenario comparison report
-
-Scaffold and contract review for the Palouse report. Implementation pending. [Work package](docs/work-packages/20261203_agriculture_scenario_report/package.md)
-
 ### Palouse Agriculture Internal Beta
 
 Implementation is in progress. The reviewed contract, exact catalog resolver and landcover provenance are in place. Winter wheat–spring barley–summer fallow is the approved class-82 rotation. The fertilizer program and native chemistry checks are pending. [Work package](docs/work-packages/20261202_palouse_agriculture/package.md) · [ExecPlan](docs/work-packages/20261202_palouse_agriculture/prompts/active/implementation.md)
@@ -1916,6 +1912,10 @@ the remaining-run controller plan has no next controller milestone.
 ---
 
 ## ✅ Done
+
+### Agriculture scenario comparison report
+
+Implemented locally and validated against the public Forest project. Includes persisted nitrogen pricing and matched fertilizer, runoff, sediment and nutrient comparisons. [Work package](docs/work-packages/20261203_agriculture_scenario_report/package.md)
 
 ### WEPP-WQ dashboard results (2026-12-03)
 
