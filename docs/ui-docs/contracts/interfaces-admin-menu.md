@@ -26,6 +26,8 @@ Admin membership suffices for the first three links even when the account also h
 
 Apply the dual-role requirement to Usermod submissions and to the Run Sync workflow, including enqueue, status and Run Sync stream access. Enforce the role checks before changing roles, issuing dashboard credentials or enqueueing work. [Usermod handler](../../../wepppy/weppcloud/routes/admin.py) · [Run Sync API](../../../wepppy/microservices/rq_engine/run_sync_routes.py) · [Run Sync stream authorization](../../../wepppy/microservices/rq_engine/stream_routes.py)
 
+Usermod allows operators to remove their own Admin role and prevents removal of their own Root role. An operator who removes their own Admin role loses access to Usermod. The operator chose to retain this existing self-removal policy.
+
 Any active Admin can open Feature Access and add or remove feature-group members, including an Admin who also holds Root. The membership POST and the database write must each enforce Admin membership. A Root-only account cannot perform either operation. Show the User management shortcut on that page only to viewers who can open Usermod. [Feature access governance](../../schemas/feature-access-governance-contract.md)
 
 ## Other destinations considered
