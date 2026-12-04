@@ -4,7 +4,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import pytest
 
-from wepppy.wepp.reports.agriculture import build_report, _summarize, _identity
+from wepppy.wepp.reports.agriculture import build_report, project_treatment_label, _summarize, _identity
 
 
 def _write(root, path, records):
@@ -23,6 +23,18 @@ def _land(root, ids):
     return _write(root, "landuse/landuse.parquet",
                   [{"wepp_id": hill, "topaz_id": hill * 10 + 1, "_map": "palouse-agriculture",
                     "key": 82} for hill in ids])
+
+
+def test_project_label_describes_each_assigned_agricultural_treatment(tmp_path):
+    assert "management unavailable" in project_treatment_label(tmp_path)
+    _write(tmp_path, "landuse/landuse.parquet", [
+        {"wepp_id": i, "topaz_id": i * 10, "key": key, "_map": "palouse-agriculture"}
+        for i, key in enumerate(("82", "212", "82", "11"), start=1)
+    ])
+    assert project_treatment_label(tmp_path).split("; ") == [
+        "Wheat/barley/fallow · Mulch till · Reduced N",
+        "Wheat/barley/fallow · Mulch till · Reference N",
+    ]
 
 
 def test_real_physical_tables_fix_the_matched_area_and_reject_parent_links(tmp_path):

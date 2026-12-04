@@ -37,7 +37,7 @@ For a burned-versus-unburned comparison, prefer adding an Omni `undisturbed` sce
 
 ## Compare Agriculture scenarios
 
-On the parent Palouse Agriculture project, open **Omni Scenarios → Agriculture scenario comparison**. Use **Scenarios to compare** to select the treatments, then choose the reference. Positive savings mean the alternative uses less fertilizer money than the reference. A positive nutrient reduction means the alternative loses less of that nutrient through the named pathway. Open **GL Dashboard** to see where the hillslope results differ.
+On the parent Palouse Agriculture project, open **Omni Scenarios → Agriculture scenario comparison**. The report is in the **Omni Scenario Results** card. Each figure uses the GL Dashboard scenario colors, with exact values in the table below. The project run is labeled with its assigned rotation, tillage and fertilizer program. Use **Scenarios to compare** to select the treatments, then choose the reference. Positive savings mean the alternative uses less fertilizer money than the reference. A positive nutrient reduction means the alternative loses less of that nutrient through the named pathway. Open **GL Dashboard** to see where the hillslope results differ.
 
 The shared price is in dollars per pound or kilogram of actual nitrogen. The starting price uses Pacific Northwest urea prices for the week ending November 27, 2026. To use a local 34-0-0 ammonium nitrate quote, divide its price per US short ton by 680 to get dollars per pound of N. An editor can enter a price, preview its effect and choose **Save price**. Saving updates the assumption for everyone comparing this project's scenarios. Freight, application costs and crop revenue are separate.
 

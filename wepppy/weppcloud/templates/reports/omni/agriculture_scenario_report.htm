@@ -4,13 +4,21 @@
 {% block report_unitizer_bootstrap %}{% endblock %}
 {% block head_extras %}
 {{ super() }}
-<script src="{{ static_url('js/agriculture_scenario_report.js') }}" defer></script>
+<script src="{{ static_url('js/agriculture_scenario_report.js') }}" type="module"></script>
 <style>
   #ag-report .ag-print { display: none; }
   #ag-report th small, #ag-report td small { display: block; font-weight: normal; }
+  #ag-report, #ag-results, #ag-results > section { min-width: 0; }
+  #ag-report, #ag-results { grid-template-columns: minmax(0, 1fr); }
+  #ag-report figure { margin: 0; min-width: 0; break-inside: avoid; }
+  .ag-plot { overflow-x: auto; }
+  .ag-plot canvas:not([hidden]) { display: block; }
+  .ag-legend { display: flex; flex-wrap: wrap; gap: .25rem 1rem; list-style: none; padding: 0; }
+  .ag-legend li::before { content: ""; display: inline-block; width: .75em; height: .75em; margin-right: .4em; background: var(--series-color); print-color-adjust: exact; }
   @media print {
     body:has(#ag-report) .wc-run-header, #ag-report .ag-screen { display: none !important; }
     #ag-report .ag-print { display: block; }
+    .ag-plot canvas { max-width: 100%; height: auto !important; }
     #ag-report .wc-table-wrapper { overflow: visible; }
     #ag-report table { width: 100%; min-width: 0; table-layout: fixed; }
     #ag-report th, #ag-report td { white-space: normal; overflow-wrap: anywhere; }
@@ -20,7 +28,16 @@
 </style>
 {% endblock %}
 
-{% macro measure_table(title, measures) %}
+{% macro figure(key, title) %}
+  <figure data-chart="{{ key }}">
+    <figcaption class="wc-heading wc-heading--sm">{{ title }}</figcaption>
+    <div class="ag-plot"></div>
+    <ul class="ag-legend" aria-label="Scenarios in bar order"></ul>
+  </figure>
+{% endmacro %}
+
+{% macro measure_table(title, measures, key) %}
+  {{ figure(key, title) }}
   <div class="wc-table-wrapper">
     <table class="wc-table wc-table--dense wc-table--striped">
       <caption>{{ title }}</caption>
@@ -46,7 +63,7 @@
 
 {% block report_content %}
 <article class="wc-stack" id="ag-report" data-price-read="{{ read_price_url }}" data-price-save="{{ save_price_url }}">
-  <script type="application/json" id="ag-report-data">{{ {'report': report, 'price': price, 'default_price': default_price}|tojson }}</script>
+  <script type="application/json" id="ag-report-data">{{ {'report': report, 'price': price, 'default_price': default_price, 'scenario_order': available_targets|map(attribute=0)|list}|tojson }}</script>
   <h1>Agriculture scenario comparison</h1>
   <p class="ag-print">Project {{ runid }}{% if ron and ron.name %} · {{ ron.name }}{% endif %}</p>
   <p class="ag-screen"><a href="{{ url_for_run('gl_dashboard.gl_dashboard', runid=runid, config=config) }}">GL Dashboard</a>
@@ -98,6 +115,7 @@
         <p class="wc-text-muted" id="ag-benchmark">Default based on Pacific Northwest urea for the week ending Nov. 27, 2026. Costs cover fertilizer material only.</p>
         <p role="status" id="ag-price-status" class="ag-screen"></p>
         {% endif %}
+        {{ figure('annual', 'Annual fertilizer material cost') }}
         <div class="wc-table-wrapper">
           <table class="wc-table wc-table--dense wc-table--striped">
             <caption>Annual average per matched agricultural area</caption>
@@ -108,7 +126,7 @@
                 <td data-unit="$/ha" data-category="currency-area"></td>{% if report.targets|length > 1 %}<td data-unit="$/ha" data-category="currency-area"></td>{% endif %}</tr>
               {% for t in report.targets %}
               <tr><th scope="row">{{ t.label }}
-                {% if t.treatment != t.label %}<small>{{ t.treatment or 'Treatment unavailable' }}</small>{% endif %}
+                {% if t.id != 'base' and t.treatment != t.label %}<small>{{ t.treatment or 'Treatment unavailable' }}</small>{% endif %}
                 <small data-comparison="{{ t.id }}"></small></th>
                 <td data-metric="applied_n" data-target="{{ t.id }}" data-unit="kg/ha/yr" data-category="sm-surface-density-annual"></td>
                 <td data-metric="cost" data-target="{{ t.id }}" data-unit="$/ha" data-category="currency-area"></td>
@@ -119,6 +137,7 @@
         </div>
         <p data-coverage="applied_n" class="wc-text-muted"></p>
         {% if report.phase_coverage %}
+        {{ figure('phase', 'Applied nitrogen per crop occurrence') }}
         <div class="wc-table-wrapper">
           <table class="wc-table wc-table--dense wc-table--striped">
             <caption>Fertilizer per crop occurrence and area growing that crop</caption>
@@ -147,7 +166,7 @@
         <h2 id="ag-runoff-heading">Runoff and erosion</h2>
         {{ measure_table('Modeled hillslope runoff and sediment delivered from hillslopes', [
           ('runoff','Runoff depth','mm/yr','xs-distance-annual'),
-          ('sediment','Sediment yield','kg/ha/yr','sm-surface-density-annual')]) }}
+          ('sediment','Sediment yield','kg/ha/yr','sm-surface-density-annual')], 'physical') }}
       </section>
       <section class="wc-stack-sm" aria-labelledby="ag-wq-heading">
         <h2 id="ag-wq-heading">Water quality</h2>
@@ -155,11 +174,11 @@
         {{ measure_table('Nitrogen losses as N', [
           ('runoff_n','Nitrate-N in surface runoff','kg/ha/yr','sm-surface-density-annual'),
           ('sediment_n','Organic N carried by sediment','kg/ha/yr','sm-surface-density-annual'),
-          ('vertical_n','Nitrate-N below the soil profile','kg/ha/yr','sm-surface-density-annual')]) }}
+          ('vertical_n','Nitrate-N below the soil profile','kg/ha/yr','sm-surface-density-annual')], 'nitrogen') }}
         {{ measure_table('Phosphorus losses as P', [
           ('runoff_p','Labile P in surface runoff','kg/ha/yr','sm-surface-density-annual'),
           ('sediment_p','P carried by sediment','kg/ha/yr','sm-surface-density-annual'),
-          ('vertical_p','Labile P below the soil profile','kg/ha/yr','sm-surface-density-annual')]) }}
+          ('vertical_p','Labile P below the soil profile','kg/ha/yr','sm-surface-density-annual')], 'phosphorus') }}
       </section>
     </div>
   {% endif %}

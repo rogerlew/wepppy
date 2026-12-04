@@ -94,7 +94,9 @@ def _has_local_results(root):
 
 def agriculture_targets(root):
     """Enumerate declared completed Agriculture children in the parent's Omni order."""
-    targets = [("base", "Base", root)] if _has_local_results(root) else []
+    from wepppy.wepp.reports.agriculture import project_treatment_label
+
+    targets = [("base", project_treatment_label(root), root)] if _has_local_results(root) else []
     omni = Omni.tryGetInstance(str(root), allow_nonexistent=False)
     if omni is None:
         return targets
@@ -111,6 +113,10 @@ def agriculture_targets(root):
         if child.resolve() != child or not _has_local_results(child):
             continue
         targets.append((key, labels.get(str(definition["treatment_key"]), key), child))
+    if targets and targets[0][0] == "base":
+        key, label, path = targets[0]
+        if any(child_label == label for _, child_label, _ in targets[1:]):
+            targets[0] = (key, f"{label} (project run)", path)
     return targets
 
 

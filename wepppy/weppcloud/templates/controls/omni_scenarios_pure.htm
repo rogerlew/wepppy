@@ -102,6 +102,11 @@
 {% if palouse_access and not palouse_access.allowed %}</fieldset>{% endif %}
 
 {% if agriculture_treatments and not is_omni_child and not pup_relpath %}
-  <p><a href="{{ url_for_run('omni.agriculture_report', runid=runid, config=config) }}"
-        target="_blank" rel="noopener" data-open-tab-pref>Agriculture scenario comparison</a></p>
+  {% call ui.card_shell("Omni Scenario Results", collapsible=True) %}
+    <section class="wc-stack">
+      <h4 class="wc-heading wc-heading--sm">Agriculture</h4>
+      <a class="wc-link wc-link--file" href="{{ url_for_run('omni.agriculture_report', runid=runid, config=config) }}"
+         target="_blank" rel="noopener" data-open-tab-pref>Agriculture scenario comparison</a>
+    </section>
+  {% endcall %}
 {% endif %}

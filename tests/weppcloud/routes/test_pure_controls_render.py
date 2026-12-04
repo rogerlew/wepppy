@@ -1936,6 +1936,16 @@ def test_omni_scenarios_control_renders_actions_lifecycle_and_delete_modal(
         assert marker in rendered
 
 
+def test_omni_agriculture_report_uses_results_card(jinja_env: Environment) -> None:
+    template = jinja_env.get_template("controls/omni_scenarios_pure.htm")
+    context = dict(agriculture_treatments={"82": "Wheat"}, url_for_run=lambda *a, **kw: "/report")
+    rendered = template.render(**context)
+    card = rendered.split("Omni Scenario Results", 1)[1].split("</details>", 1)[0]
+    assert 'class="wc-link wc-link--file" href="/report"' in card
+    assert "Agriculture scenario comparison</a>" in card
+    assert "Omni Scenario Results" not in template.render(**context, is_omni_child=True)
+
+
 def test_rhem_control_renders_run_and_lifecycle_targets(jinja_env: Environment) -> None:
     rendered = jinja_env.get_template("controls/rhem_pure.htm").render()
 
