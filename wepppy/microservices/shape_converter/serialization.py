@@ -8,6 +8,7 @@ import os
 from dataclasses import dataclass
 
 from pyproj import CRS
+from shapely import to_wkb
 from shapely.geometry import mapping
 from shapely.geometry.base import BaseGeometry
 
@@ -125,14 +126,19 @@ def serialize_geoparquet(
     try:
         property_columns = _normalize_property_columns(properties)
         property_arrays = {name: pa.array(values) for name, values in property_columns.items()}
-        geometry_wkb = [geometry.wkb if geometry is not None else None for geometry in geometries]
+        geometry_wkb = [to_wkb(geometry, flavor="iso") if geometry is not None else None for geometry in geometries]
         geometry_array = pa.array(geometry_wkb, type=pa.binary())
 
         table_columns = dict(property_arrays)
-        table_columns["geometry"] = geometry_array
+        geometry_name = "geometry"
+        suffix = 0
+        while geometry_name in table_columns:
+            suffix += 1
+            geometry_name = f"geometry_{suffix}"
+        table_columns[geometry_name] = geometry_array
         table = pa.table(table_columns)
 
-        geo_metadata = _build_geo_metadata(geometries=geometries, target_crs=target_crs)
+        geo_metadata = _build_geo_metadata(geometry_name=geometry_name, geometries=geometries, target_crs=target_crs)
         existing_metadata = dict(table.schema.metadata or {})
         existing_metadata[b"geo"] = json.dumps(
             geo_metadata,
@@ -145,7 +151,7 @@ def serialize_geoparquet(
         output_warnings = list(warnings)
         if target_crs is None:
             output_warnings.append(
-                "GeoParquet CRS metadata was omitted because source CRS is unknown."
+                "GeoParquet source CRS is unknown. Identify the source CRS before converting to WGS84."
             )
 
         output_buffer = io.BytesIO()
@@ -189,8 +195,8 @@ def _normalize_property_columns(properties: tuple[dict[str, object], ...]) -> di
     return normalized
 
 
-def _build_geo_metadata(*, geometries: tuple[BaseGeometry | None, ...], target_crs: CRS | None) -> dict[str, object]:
-    geometry_types = sorted({geometry.geom_type for geometry in geometries if geometry is not None})
+def _build_geo_metadata(*, geometry_name: str, geometries: tuple[BaseGeometry | None, ...], target_crs: CRS | None) -> dict[str, object]:
+    geometry_types = sorted({geometry.geom_type + (" Z" if geometry.has_z else "") for geometry in geometries if geometry is not None})
     bbox = _geometry_bounds(geometries)
 
     geometry_column: dict[str, object] = {
@@ -200,14 +206,13 @@ def _build_geo_metadata(*, geometries: tuple[BaseGeometry | None, ...], target_c
     if bbox is not None:
         geometry_column["bbox"] = list(bbox)
 
-    if target_crs is not None:
-        geometry_column["crs"] = target_crs.to_json_dict()
+    geometry_column["crs"] = target_crs.to_json_dict() if target_crs is not None else None
 
     return {
         "version": "1.1.0",
-        "primary_column": "geometry",
+        "primary_column": geometry_name,
         "columns": {
-            "geometry": geometry_column,
+            geometry_name: geometry_column,
         },
     }
 

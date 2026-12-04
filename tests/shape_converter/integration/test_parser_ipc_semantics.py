@@ -158,11 +158,11 @@ def test_real_worker_output_semantics_and_cleanup(tmp_path, output_format, datas
         source.mkdir()
         with fiona.open(source / 'a.shp', 'w', driver='ESRI Shapefile', crs='EPSG:4326',
                         schema={'geometry': '3D Point', 'properties': {
-                            'NAME': 'str', 'COUNT': 'int', 'VALUE': 'float', 'DATE': 'date'}}) as sink:
+                            'geometry': 'str', 'geometry_1': 'str', 'COUNT': 'int', 'VALUE': 'float', 'DATE': 'date'}}) as sink:
             sink.write({'geometry': {'type': 'Point', 'coordinates': (10, 20, 3)},
-                        'properties': {'NAME': 'demo', 'COUNT': 7, 'VALUE': 1.25, 'DATE': '2026-01-02'}})
+                        'properties': {'geometry': 'literal field', 'geometry_1': 'second field', 'COUNT': 7, 'VALUE': 1.25, 'DATE': '2026-01-02'}})
             sink.write({'geometry': None,
-                        'properties': {'NAME': None, 'COUNT': None, 'VALUE': None, 'DATE': None}})
+                        'properties': {'geometry': None, 'geometry_1': None, 'COUNT': None, 'VALUE': None, 'DATE': None}})
         entries = {path.name: path.read_bytes() for path in source.iterdir()}
     elif dataset == 'multipatch':
         entries = _multipatch_entries()
@@ -177,6 +177,12 @@ def test_real_worker_output_semantics_and_cleanup(tmp_path, output_format, datas
         assert response.status_code == 200, response.text
         assert 'attachment' in response.headers['content-disposition']
         metadata = client.get(response.headers['x-shape-converter-metadata-path']).json()
+        if dataset == 'point_null' and output_format == 'geoparquet':
+            restored = client.post('/v1/convert',
+                files={'archive': ('actual-download.geoparquet', response.content, response.headers['content-type'])},
+                data={'output_format': 'geojson', 'target_crs': 'wgs84'})
+            assert restored.status_code == 200, restored.text
+            restored_features = restored.json()['features']
     assert not scratch.exists() or list(scratch.iterdir()) == []
     assert metadata['feature_count'] == (2 if dataset == 'point_null' else 1)
     if output_format == 'geojson':
@@ -195,12 +201,21 @@ def test_real_worker_output_semantics_and_cleanup(tmp_path, output_format, datas
                       for record in records]
     if dataset == 'point_null':
         assert len(properties) == 2
-        assert properties[0] == {'NAME': 'demo', 'COUNT': 7, 'VALUE': 1.25, 'DATE': '2026-01-02'}
+        assert properties[0] == {'geometry': 'literal field', 'geometry_1': 'second field', 'COUNT': 7, 'VALUE': 1.25, 'DATE': '2026-01-02'}
         assert type(properties[0]['COUNT']) is int
         assert all(value is None for value in properties[1].values())
         assert geometries[0]['type'] == 'Point'
         assert list(geometries[0]['coordinates']) == [10, 20, 3]
         assert geometries[1] is None
+        if output_format == 'geoparquet':
+            assert column not in properties[0]
+            assert geo_metadata['columns'][column]['geometry_types'] == ['Point Z']
+            # ISO Point Z is type 1001, encoded in the byte order in the WKB prefix.
+            wkb = records[0][column]
+            assert struct.unpack_from('<I' if wkb[0] == 1 else '>I', wkb, 1)[0] == 1001
+            assert [feature['properties'] for feature in restored_features] == properties
+            assert restored_features[0]['geometry']['coordinates'] == [10, 20, 3]
+            assert restored_features[1]['geometry'] is None
         assert metadata['bbox'] == [10, 20, 10, 20]
     elif dataset == 'multipatch':
         assert properties == [{'NAME': 'demo'}]

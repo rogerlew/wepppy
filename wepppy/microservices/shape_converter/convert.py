@@ -842,7 +842,7 @@ async def _run_geoparquet_parser_worker(
         _remove_parser_outputs(output_path)
         raise ShapeConverterError(
             code="invalid_vector",
-            message="GeoParquet content is invalid or unsupported.",
+            message="GeoParquet content is invalid or unsupported. WGS84 conversion requires an identified source CRS.",
             details="The bounded GeoParquet parser rejected the input.",
         )
     if process.returncode == -signal.SIGXCPU:
@@ -963,7 +963,7 @@ def _loaded_geoparquet_from_payload(payload: dict[str, object]) -> LoadedShapefi
         or len(declared_bounds) != 4
         or not all(_finite_coordinate_number(value) for value in declared_bounds)
         or not isinstance(raw_geometries, list)
-        or not all(_geometry_coordinates_are_finite(value) for value in raw_geometries)
+        or not all(value is None or _geometry_coordinates_are_finite(value) for value in raw_geometries)
     ):
         raise ShapeConverterError(
             code="vector_converter_unavailable",
