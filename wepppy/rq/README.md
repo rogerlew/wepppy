@@ -27,10 +27,10 @@
   overlapping submission.
 - **Timeouts & observability.** Most jobs share a 12-hour timeout (43 200 s) to accommodate large WEPP runs. Modules fall back to deterministic logging (`cligen.log`, `render_deval_*.stderr`, etc.) so operators can debug failures outside of Redis.
 
-Continuous watershed jobs receive an allowance of 0.05 seconds per simulation
-year per hillslope, rounded up to whole hours, with a 12-hour minimum. Any larger
+Continuous watershed jobs receive an allowance of 0.05 seconds per hillslope-year through
+1,908 hillslopes and 0.08 above that count, rounded up to whole hours, with a 12-hour minimum. Any larger
 existing pipeline allowance is preserved. For example, 1,000 years over 1,908
-hillslopes receives 27 hours; this is an allowance, not a runtime prediction.
+hillslopes receives 27 hours. A 45-year run over 47,582 hillslopes receives 48 hours.
 The full and watershed-only workflows both apply this policy. No-preparation
 workflows read workload from the checked-out `wepp/runs/pw0.run`, so newer saved
 settings cannot shorten that artifact's budget. Invalid workload fails before
