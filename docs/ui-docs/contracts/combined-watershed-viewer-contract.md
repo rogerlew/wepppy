@@ -4,6 +4,10 @@
 
 Prepared 2026-10-12 for the operator-authorized forest repair. Implementation follows accepted checkpoint `d75460acc`; forest validation and separately authorized production rollout are tracked in the Portland work package. The operator requires existing PortlandGroup members to see the Portland collections and authorized forest execution, stack restarts, and dev-agent permission changes. Production deployment and production data writes remain outside this execution authorization.
 
+## Portland municipal location page
+
+The PortlandGroup location page lists each catalog project in a run table grouped by scenario. Each link opens the project's saved configuration with `?skip_migration_check=true`. Direct links let members inspect legacy runs when combined watershed generation fails. The listed projects on wepp1 carry the standard `READONLY` marker.
+
 ## Collection admission
 
 The existing `PortlandGroup` Flask-Security role grants collection read access to exactly the 63 run IDs registered in the server-owned Portland collection catalog extracted from the nine existing Portland interface links. The catalog is version controlled; maintenance adds/removes explicit IDs and is reviewed as a resource-access change. No prefix, submitted config, feature-mod flag, or JWT group string establishes that association. Membership is evaluated from the current authenticated account on each collection request. No new feature-action group is introduced.
@@ -51,7 +55,7 @@ Stationary pointer releases may select a hillslope for up to five seconds; movem
 
 ## Acceptance
 
-Verify all nine real Portland links on forest with a non-admin PortlandGroup member, revoked member, anonymous/nonmember and existing independent grants. Verify unrelated private/mixed lists fail, special-character titles are safe, all variables/units/ranges and share/reload work, composite identifiers do not collide, original files remain unchanged, and query values agree with legacy outputs. Test absent, empty, populated, supported legacy and hostile states separately from request combinations. Retain direct writer/query/browser evidence and independent correctness/security reviews. Forest readiness and production repair are separate claims.
+Verify all nine explicit Portland collections on forest with a non-admin PortlandGroup member, revoked member, anonymous/nonmember and existing independent grants. Verify unrelated private/mixed lists fail, special-character titles are safe, all variables/units/ranges and share/reload work, composite identifiers do not collide, original files remain unchanged, and query values agree with legacy outputs. Test absent, empty, populated, supported legacy and hostile states separately from request combinations. Retain direct writer/query/browser evidence and independent correctness/security reviews. Forest readiness and production repair are separate claims.
 
 Offline maintenance may prepare derived outputs for READONLY legacy runs without removing their READONLY marker: run the native writer against a visible staging copy, validate it, then publish only the manifest-owned derived files and a catalog built with the existing catalog-entry builder. This is explicit operator-invoked preparation, not ordinary activation or a request-time bypass. Refuse to overwrite an existing catalog/output of unknown provenance; preserve the marker and original files byte-for-byte. Retain staging/failure evidence through normal project inspection and document rollback.
 

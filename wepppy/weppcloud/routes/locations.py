@@ -61,7 +61,7 @@ def joh_map():
 @locations_bp.route('/locations/portland-municipal/')
 @roles_required('PortlandGroup')
 def portland_index():
-    from wepppy.weppcloud.utils.portland_collections import collection_urls
+    from wepppy.weppcloud.utils.portland_collections import collections
     try:
         rq_engine_token = _issue_rq_engine_token()
         cap_base_url = (current_app.config.get("CAP_BASE_URL") or os.getenv("CAP_BASE_URL", "/cap")).rstrip("/")
@@ -72,7 +72,7 @@ def portland_index():
         cap_site_key = current_app.config.get("CAP_SITE_KEY") or os.getenv("CAP_SITE_KEY", "")
         return render_template(
             'locations/portland/index.htm',
-            portland_collection_urls=collection_urls(url_for('combined_watershed_viewer.combined_ws_viewer')),
+            portland_collections=collections(),
             user=current_user,
             rq_engine_token=rq_engine_token,
             cap_base_url=cap_base_url,
