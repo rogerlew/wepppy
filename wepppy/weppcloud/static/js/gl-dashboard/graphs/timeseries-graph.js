@@ -1,3 +1,4 @@
+import { graphTheme, renderGroupedBars } from './grouped-bars.js';
 import { clearFlowDuration, renderFlowDuration, hoverFlowDuration } from './flow-duration-renderer.js';
 import { DEFAULT_GRAPH_PADDING, GRAPH_MODES } from '../config.js';
 import { getState, setValue } from '../state.js';
@@ -670,121 +671,7 @@ export function createTimeseriesGraph(options = {}) {
     },
 
     _renderBars() {
-      if (
-        !this.ctx2d ||
-        !this._data ||
-        !Array.isArray(this._data.categories) ||
-        !Array.isArray(this._data.series)
-      )
-        return;
-      const categories = this._data.categories;
-      const series = this._data.series;
-      if (!categories.length || !series.length) return;
-
-      const theme = this._getTheme();
-      const ctx = this.ctx2d;
-      const dpr = window.devicePixelRatio || 1;
-      const width = this.canvas.width / dpr;
-      const height = this.canvas.height / dpr;
-      const pad = this._padding;
-      const plotWidth = width - pad.left - pad.right - 80;
-      const plotHeight = height - pad.top - pad.bottom;
-
-      ctx.clearRect(0, 0, width, height);
-
-      let yMax = 0;
-      for (const s of series) {
-        for (const v of s.values) {
-          if (v != null && isFinite(v)) {
-            if (v > yMax) yMax = v;
-          }
-        }
-      }
-      yMax = yMax || 1;
-      const yPad = yMax * 0.1;
-      const yScale = (v) => pad.top + plotHeight - (v / (yMax + yPad)) * plotHeight;
-
-      ctx.strokeStyle = theme.axis;
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(pad.left, pad.top);
-      ctx.lineTo(pad.left, height - pad.bottom);
-      ctx.lineTo(pad.left + plotWidth, height - pad.bottom);
-      ctx.stroke();
-
-      ctx.textAlign = 'right';
-      ctx.textBaseline = 'middle';
-      ctx.fillStyle = theme.muted;
-      ctx.font = '13px sans-serif';
-      const yTicks = this._computeTicks(0, yMax, 5, false);
-      for (const tick of yTicks) {
-        const y = yScale(tick);
-        ctx.beginPath();
-        ctx.moveTo(pad.left - 4, y);
-        ctx.lineTo(pad.left, y);
-        ctx.stroke();
-        ctx.fillText(tick.toFixed(1), pad.left - 6, y);
-        ctx.strokeStyle = theme.grid;
-        ctx.beginPath();
-        ctx.moveTo(pad.left, y);
-        ctx.lineTo(pad.left + plotWidth, y);
-        ctx.stroke();
-        ctx.strokeStyle = theme.axis;
-      }
-
-      const groupWidth = plotWidth / Math.max(categories.length, 1);
-      const barWidth = Math.max(6, Math.min(24, groupWidth / Math.max(series.length, 1) - 4));
-
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'top';
-      ctx.fillStyle = theme.text;
-      ctx.font = '13px sans-serif';
-
-      categories.forEach((cat, idx) => {
-        const groupStart = pad.left + groupWidth * idx + groupWidth * 0.1;
-        series.forEach((s, sIdx) => {
-          const val = s.values[idx];
-          if (val == null || !isFinite(val)) return;
-          const color = s.color || [99, 179, 237];
-          const x = groupStart + sIdx * (barWidth + 4);
-          const y = yScale(val);
-          const h = height - pad.bottom - y;
-          ctx.fillStyle = `rgba(${color[0]}, ${color[1]}, ${color[2]}, 0.8)`;
-          ctx.fillRect(x, y, barWidth, h);
-        });
-        ctx.fillStyle = theme.text;
-        ctx.fillText(
-          String(cat),
-          groupStart + ((barWidth + 4) * series.length) / 2,
-          height - pad.bottom + 6
-        );
-      });
-
-      const legendX = pad.left + plotWidth + 10;
-      let legendY = pad.top;
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'middle';
-      ctx.font = '13px sans-serif';
-      series.forEach((s) => {
-        const color = s.color || [99, 179, 237];
-        ctx.fillStyle = `rgba(${color[0]}, ${color[1]}, ${color[2]}, 0.9)`;
-        ctx.fillRect(legendX, legendY, 14, 14);
-        ctx.fillStyle = theme.text;
-        ctx.fillText(s.label || 'Series', legendX + 18, legendY + 7);
-        legendY += 18;
-      });
-
-      if (this._data.yLabel) {
-        ctx.save();
-        ctx.translate(12, pad.top + plotHeight / 2);
-        ctx.rotate(-Math.PI / 2);
-        ctx.fillStyle = theme.muted;
-        ctx.font = '14px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'top';
-        ctx.fillText(this._data.yLabel, 0, 0);
-        ctx.restore();
-      }
+      renderGroupedBars(this.ctx2d, this._data, this._padding, this._getTheme());
     },
 
     _renderClimateYearly() {
@@ -1072,16 +959,7 @@ export function createTimeseriesGraph(options = {}) {
       return [...new Set(ticks)];
     },
 
-    _getTheme() {
-      const root = getComputedStyle(document.documentElement);
-      const text = root.getPropertyValue('--wc-color-text').trim() || '#e5e7eb';
-      const muted = root.getPropertyValue('--wc-color-text-muted').trim() || '#94a3b8';
-      const axis = root.getPropertyValue('--wc-color-border').trim() || '#334155';
-      const grid =
-        root.getPropertyValue('--wc-color-border-muted').trim() || 'rgba(148, 163, 184, 0.35)';
-      const highlight = root.getPropertyValue('--wc-color-accent').trim() || '#ffcc00';
-      return { text, muted, axis, grid, highlight };
-    },
+    _getTheme: graphTheme,
 
     _onCanvasHover(e) {
       if (!this._data) return;

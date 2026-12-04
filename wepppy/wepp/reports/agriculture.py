@@ -81,6 +81,13 @@ def _assignments(root, catalog):
     return result, mapping
 
 
+def project_treatment_label(root):
+    """Describe the completed project's own agricultural landuse assignments."""
+    assignments, _ = _assignments(root, load_map("palouse-agriculture"))
+    labels = sorted({treatment["Description"] for treatment in assignments.values()})
+    return "; ".join(labels) or "Project run (management unavailable)"
+
+
 def _physical(target, root):
     fields = ["wepp_id", "year", "Hillslope Area", "Runoff Volume", "Sediment Yield"]
     path = _artifact(root, "wepp/output/interchange/loss_pw0.all_years.hill.parquet")

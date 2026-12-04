@@ -1,3 +1,5 @@
+import {createReportFigures} from './agriculture_report_figures.js';
+
 /* Report values are canonical SI. Display units and the chosen reference are local to this view. */
 (function () {
     "use strict";
@@ -137,6 +139,8 @@
             return target.values[key];
         }
 
+        const renderFigures = createReportFigures(root, report, seed.scenario_order, client, metric);
+
         function renderCells() {
             const prefs = client.getPreferencePayload();
             for (const el of root.querySelectorAll("[data-unit]")) {
@@ -181,6 +185,7 @@
                 cell.textContent = description ? " " + description : "";
             }
             renderCells();
+            renderFigures();
             displayBasis();
             renderBreakEven();
             const text = byId("ag-price-text");
@@ -260,8 +265,8 @@
             render();
         });
         syncPriceField();
-        render();
         byId("ag-results").hidden = false;
+        render();
         byId("ag-load").hidden = true;
     }
 
