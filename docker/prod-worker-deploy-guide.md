@@ -75,6 +75,8 @@ and exclusive registrations. A failed activation restores the prior images and
 removes a first-install service that was previously absent. Check the catalog
 consumer's configuration against a producer after the shared fence is released.
 
+Default and batch worker pools register asynchronously. During activation the deploy script checks both current containers up to 60 times, two seconds apart, under the dequeue fence. A missing registration after the last check triggers rollback.
+
 The deploy script re-resolves the effective Compose services after `git pull`.
 If the pull changes the deployment script itself, the running process re-execs
 the updated script with `--skip-pull` before building. Unknown or incomplete

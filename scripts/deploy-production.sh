@@ -2215,7 +2215,9 @@ echo "✓ Recreated services remained stable"
 if printf "%s\n" "${COMPOSE_SERVICES}" | grep -qx "rq-worker"; then
     DEFAULT_WORKER_HOSTNAME="$(wctl docker compose exec -T rq-worker hostname)"
     BATCH_WORKER_HOSTNAME="$(wctl docker compose exec -T rq-worker-batch hostname)"
-    RQ_REGISTRATION="$(wctl docker compose exec -T rq-worker /opt/venv/bin/python -c '
+    # Both pools start asynchronously after their containers are running.
+    for attempt in $(seq 1 60); do
+        RQ_REGISTRATION="$(run_with_timeout "${WCTL_COMPOSE_TIMEOUT_SECONDS}" wctl docker compose exec -T rq-worker /opt/venv/bin/python -c '
 import redis
 import sys
 from rq import Worker
@@ -2227,13 +2229,16 @@ print("{}:{}".format(
     sum(worker.hostname == sys.argv[2] and "batch" in worker.queue_names() for worker in workers),
 ))
 ' "${DEFAULT_WORKER_HOSTNAME}" "${BATCH_WORKER_HOSTNAME}")"
-    DEFAULT_WORKERS="${RQ_REGISTRATION%%:*}"
-    BATCH_WORKERS="${RQ_REGISTRATION##*:}"
-    [[ "${DEFAULT_WORKERS}" =~ ^[0-9]+$ && "${BATCH_WORKERS}" =~ ^[0-9]+$ ]] \
-        && [ "${DEFAULT_WORKERS}" -gt 0 ] && [ "${BATCH_WORKERS}" -gt 0 ] || {
-        echo "✗ RQ default/batch worker registration is incomplete: ${RQ_REGISTRATION}" >&2
-        false
-    }
+        if [[ "${RQ_REGISTRATION}" =~ ^[1-9][0-9]*:[1-9][0-9]*$ ]]; then
+            break
+        fi
+        if [ "${attempt}" -eq 60 ]; then
+            echo "✗ RQ default/batch worker registration is incomplete: ${RQ_REGISTRATION}" >&2
+            false
+        fi
+        assert_rq_fence
+        sleep 2
+    done
     echo "✓ RQ default/batch workers are registered"
     assert_rq_fence
 fi
