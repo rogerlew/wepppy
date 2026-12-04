@@ -69,7 +69,7 @@ stream token, and a stream token cannot authorize unrelated RQ operations.
 | Working/failed/completed run | Same run inspection authority; failure does not remove progress visibility |
 | Archived/restoring run | Resolve canonical archived identity without requiring an active tree; no implicit restoration |
 | Deleted/missing ordinary run or config mismatch | Deny; an unknown run must not become public by having no owners |
-| Admin run-sync before destination registration | Allow only the job/channel-bound operation authority below |
+| Admin + Root run-sync before destination registration | Allow only the job/channel-bound operation authority below |
 | Diagnostics synthetic `diag-*` identity | Use selected accessible project below; never treat as a public run |
 | Revoked SID/JTI, missing marker or auth-store failure | Deny before upgrade or run Redis access |
 
@@ -166,14 +166,12 @@ cannot be claimed free of sensitive values merely because one path regex passes.
 
 ## Ratified lifecycle policies
 
-Run-sync policy: only a current Admin/Root with a live browser
+Under the proposed [Interfaces Admin menu](../ui-docs/contracts/interfaces-admin-menu.md) policy, only a user holding both Admin and Root with a live browser
 session may mint a status-only credential for an existing canonical run-sync job
 whose canonical server-side job arguments bind the destination run/config and `run_sync`
 channel. No preflight or arbitrary channel authority; no grant for arbitrary
 missing run IDs. The mint request adds optional `job_id` only when `service=status`.
-Require current database-backed Admin OR Root role for stream inspection,
-including Root-only users. This does not alter the existing Admin-only enqueue
-policy. Resolve
+Require both current database-backed roles for Run Sync stream inspection. Implementation pending. Resolve
 that job in canonical RQ DB 9, require the default queue and exact
 `wepppy.rq.run_sync_rq.run_sync_rq` function, and read run/config from its bound
 arguments (not metadata populated only after worker start). Missing config uses
