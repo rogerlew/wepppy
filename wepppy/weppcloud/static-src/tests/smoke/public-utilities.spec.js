@@ -16,7 +16,10 @@ const captureDir = process.env.UTILITIES_CAPTURES;
 async function capture(page, name, fullPage = false) {
   if (!captureDir) return;
   await mkdir(captureDir, {recursive: true});
-  await page.screenshot({path: path.join(captureDir, name + ".png"), fullPage, animations: "disabled"});
+  await page.screenshot({path: path.join(captureDir, name + ".png"), animations: "disabled"});
+  if (fullPage) {
+    await page.screenshot({path: path.join(captureDir, name + "-full.png"), fullPage: true, animations: "disabled"});
+  }
 }
 
 for (const viewport of [{width: 1440, height: 900}, {width: 390, height: 844}, {width: 320, height: 844}]) {
