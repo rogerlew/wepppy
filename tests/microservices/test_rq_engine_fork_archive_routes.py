@@ -1776,15 +1776,17 @@ def test_delete_archive_reconciles_before_destructive_mutation(
         assert events == ["reconcile"]
 
 
-@pytest.mark.parametrize(('incoming_mode', 'retention_denied'), [
-    (True, False), (False, False), (None, False), (True, True),
+@pytest.mark.parametrize(('incoming_mode', 'blocker'), [
+    (True, None), (False, None), (None, None), (True, "retention"), (True, "live-writer"),
 ])
 def test_fork_existing_target_reconciles_and_records_before_replacement(
     monkeypatch: pytest.MonkeyPatch,
-    tmp_path, incoming_mode, retention_denied,
+    tmp_path, incoming_mode, blocker, request,
 ) -> None:
-    source_dir = tmp_path / "source"
-    target_dir = tmp_path / "target"
+    runs = tmp_path / "runs"
+    runs.mkdir()
+    source_dir = runs / "source"
+    target_dir = runs / "target"
     source_dir.mkdir()
     target_dir.mkdir()
     (target_dir / "old.txt").write_text("old", encoding="utf-8")
@@ -1802,12 +1804,16 @@ def test_fork_existing_target_reconciles_and_records_before_replacement(
         f"{fork_archive_routes.FORK_DESTINATION_RECEIPT_KEY_PREFIX}:target-run"
     )
 
-    monkeypatch.setattr(
-        fork_archive_routes,
-        "_resolve_bearer_claims",
-        lambda _request: {"token_class": "service", "sub": "operator"},
-    )
-    monkeypatch.setattr(fork_archive_routes, "authorize_run_access", lambda *_args, **_kwargs: None)
+    from wepppy.microservices.rq_engine import auth as rq_auth
+    from wepppy.weppcloud.utils import auth_tokens
+
+    monkeypatch.setenv("WEPP_AUTH_JWT_SECRET", "unit-test-secret")
+    auth_tokens.get_jwt_config.cache_clear()
+    request.addfinalizer(auth_tokens.get_jwt_config.cache_clear)
+    bearer = auth_tokens.issue_token(
+        "operator", scopes=["rq:enqueue"], audience="rq-engine",
+        runs=["source-run", "target-run"], extra_claims={"token_class": "service"},
+    )["token"]
     monkeypatch.setattr(
         fork_archive_routes,
         "get_wd",
@@ -1843,6 +1849,7 @@ def test_fork_existing_target_reconciles_and_records_before_replacement(
         def __enter__(self): return self
         def __exit__(self, *_args): return False
         def get(self, key): return self.values.get(key)
+        def hget(self, key, field): return self.hashes.get(key, {}).get(field)
         def set(self, key, value, **_kwargs):
             self.values[key] = value
             if key == receipt_key and value == "replacement-fork": events.append("receipt")
@@ -1854,6 +1861,7 @@ def test_fork_existing_target_reconciles_and_records_before_replacement(
             return len(mapping)
 
     redis_conn = Redis()
+    monkeypatch.setattr(rq_auth, "_AUTH_REDIS_CLIENT", lambda **_kwargs: redis_conn)
     monkeypatch.setattr(fork_archive_routes.redis, "Redis", lambda **_kwargs: redis_conn)
     old_root = SimpleNamespace(
         func_name=f"{fork_archive_routes.fork_rq.__module__}.{fork_archive_routes.fork_rq.__qualname__}",
@@ -1905,20 +1913,48 @@ def test_fork_existing_target_reconciles_and_records_before_replacement(
             return SimpleNamespace(id=kwargs["job_id"])
 
     monkeypatch.setattr(fork_archive_routes, "Queue", Queue)
-    if retention_denied:
+    if blocker == "retention":
         def deny_replacement(*_args):
             raise VectorUploadError("vector_retention_quota_exceeded", "Retention unavailable", status_code=507)
 
         monkeypatch.setattr(fork_archive_routes, "_delete_fork_replacement_tree", deny_replacement)
 
-    with TestClient(rq_engine.app) as client:
+    with contextlib.ExitStack() as cleanup:
+        if blocker == "live-writer":
+            import subprocess
+            import sys
+            from wepppy.query_engine.catalog_refresh import catalog_lifecycle_guard, fork_copy_writer_guard
+
+            monkeypatch.setenv("QUERY_CATALOG_ROOTS_JSON", json.dumps([{
+                "path": str(runs), "namespace": "qa:fork", "layout": "flat",
+                "coordination": str(tmp_path / "locks"),
+            }]))
+            with catalog_lifecycle_guard(target_dir), fork_copy_writer_guard(target_dir) as fd:
+                assert fd is not None
+                # The original launcher releases both of its guards; only this
+                # live child can now prevent the authenticated replacement.
+                writer = cleanup.enter_context(subprocess.Popen(
+                    [sys.executable, "-c", "import sys; sys.stdin.buffer.read()"],
+                    stdin=subprocess.PIPE, pass_fds=(fd,),
+                ))
+        client = cleanup.enter_context(TestClient(rq_engine.app))
         response = client.post(
             "/api/runs/source-run/cfg/fork",
-            headers={"Authorization": "Bearer token"},
+            headers={"Authorization": f"Bearer {bearer}"},
             json={"target_runid": "target-run", "undisturbify": False},
         )
 
-    if retention_denied:
+        if blocker == "live-writer":
+            assert writer.poll() is None
+            assert response.status_code == 409
+            assert response.json()["error"]["code"] == "conflict"
+            assert "fork copy" in response.json()["error"]["message"]
+            assert (target_dir / "old.txt").read_bytes() == b"old"
+            assert redis_conn.values[receipt_key] == "old-fork"
+            assert "planned" not in events and "replace" not in events and "enqueue" not in events
+            return
+
+    if blocker == "retention":
         assert response.status_code == 507
         assert response.json()["error"]["code"] == "vector_retention_quota_exceeded"
         assert (target_dir / "old.txt").read_text() == "old"
@@ -1932,3 +1968,24 @@ def test_fork_existing_target_reconciles_and_records_before_replacement(
     assert not (target_dir / "old.txt").exists()
     assert (target_dir / 'ron.nodb').read_bytes() == expected_ron
     assert Ron.load_detached(str(target_dir)).developer_mode is (incoming_mode is True)
+
+
+@pytest.mark.parametrize("prior,expected", [("other-job", False), ("old-job", True)])
+def test_profile_stall_claim_requires_exact_recovery(
+    monkeypatch: pytest.MonkeyPatch, tmp_path, prior, expected,
+) -> None:
+    target = "profile;;fork;;leaf"
+    job = SimpleNamespace(
+        args=("source", target, False), origin="fork-archive",
+        func_name=f"{fork_archive_routes.fork_rq.__module__}.{fork_archive_routes.fork_rq.__qualname__}",
+        meta={"fork_stall": {"code": "fork_copy_stalled", "state": "stopped"}},
+        get_status=lambda: "stopped",
+    )
+    monkeypatch.setattr(fork_archive_routes.Job, "fetch", lambda *a, **kw: job)
+    claim = tmp_path / ".leaf.fork-claim"
+    claim.write_text("old-job")
+    assert fork_archive_routes._recover_stale_profile_fork_claim(
+        str(tmp_path / "leaf"), target, redis_conn=None, lease_checkpoint=lambda: None,
+        recoverable_root=(prior, "source"),
+    ) is expected
+    assert claim.exists() is not expected

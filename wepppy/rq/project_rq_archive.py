@@ -424,7 +424,7 @@ def archive_rq(
 
         authority_wd = runtime.project_config_authority_wd(runid)
         roads_guard = roads_lifecycle.operation(wd_path, shared=True, create=True)
-        with catalog_lifecycle_guard(wd_path), runtime.project_config_lifecycle_guard(authority_wd), roads_guard:
+        with catalog_lifecycle_guard(wd_path, reject_active_fork_writer=True), runtime.project_config_lifecycle_guard(authority_wd), roads_guard:
             from wepppy.declarative.policy import require_settled
             require_settled(wd_path)
             locked = [name for name, state in runtime.lock_statuses(runid).items() if name.endswith(".nodb") and state]
@@ -718,12 +718,14 @@ def restore_archive_rq(runid: str, archive_name: str, *, runtime: ArchiveRuntime
         # Ensure the archive resides inside the archives directory.
         if archives_dir not in archive_path.parents:
             raise ValueError("Invalid archive path")
-        _verify_private_archive(archive_path, wd)
 
         runtime.publish_status(status_channel, f"Preparing to restore from {archive_name}")
 
         authority_wd = runtime.project_config_authority_wd(runid)
-        with runtime.zip_file_cls(archive_path, mode="r") as zf, ExitStack() as restore_guards:
+        with ExitStack() as restore_guards:
+            restore_guards.enter_context(catalog_lifecycle_guard(wd, reject_active_fork_writer=True))
+            _verify_private_archive(archive_path, wd)
+            zf = restore_guards.enter_context(runtime.zip_file_cls(archive_path, mode="r"))
             failed_member = zf.testzip()
             if failed_member:
                 raise zipfile.BadZipFile(
@@ -739,7 +741,6 @@ def restore_archive_rq(runid: str, archive_name: str, *, runtime: ArchiveRuntime
                 retention_identity_failed = True
                 raise RuntimeError("Vector evidence retention identity is not configured")
             prep = runtime.get_prep_from_runid(runid)
-            restore_guards.enter_context(catalog_lifecycle_guard(wd))
             restore_guards.enter_context(runtime.project_config_lifecycle_guard(authority_wd))
             if retention_configured:
                 # Include reserved child uploads even before their attempt

@@ -589,6 +589,7 @@ Feedback mechanisms:
 
 ## 📋 Backlog
 
+
 ### Features Export standalone GeoJSON compatibility
 
 **Status**: Backlog; existing format limitation observed during MOFE validation.
@@ -937,6 +938,11 @@ When resuming Kubernetes work:
 ---
 
 ## 🚧 In Progress
+
+### Fork copy stall detection
+
+Implemented and exercised per-task stops on Forest. Production NFSv3 calibration is open. [Work package](docs/work-packages/20261203_fork_stall_detection/package.md)
+
 
 ### Palouse Agriculture Internal Beta
 

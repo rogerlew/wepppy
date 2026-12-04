@@ -395,3 +395,35 @@ def test_authorized_replacement_recovers_interrupted_worker_copy(tmp_path, monke
     assert (original / "payload.upload").exists()
     _prepare(source, target, env, retention.RetentionActor("human", 77))
     assert int(env.connection.hget(env.principal("human:77"), "committed")) == _size(target / original.relative_to(source))
+
+
+@pytest.mark.parametrize("partial", [False, True], ids=["verified", "partial"])
+def test_supervisor_stopped_fork_obligation_follows_copied_evidence(tmp_path, monkeypatch, fork_retention, partial):
+    from wepppy.microservices.vector_retention_lifecycle import StoppedForkCopy
+
+    env = fork_retention
+    source, target = tmp_path / "source", tmp_path / "target"
+    evidence = _evidence(source)
+    env.rebuild()
+    before = env.connection.hget(env.prefix + ":totals", "committed")
+
+    def stop_after_evidence(**_kwargs):
+        copied = target / evidence.relative_to(source)
+        shutil.copytree(evidence, copied)
+        if partial:
+            (copied / "payload.upload").write_bytes(b"partial")
+        raise StoppedForkCopy("controlled stop after receiver exit")
+
+    monkeypatch.setattr(fork_helpers, "_run_rsync_with_bounded_output", stop_after_evidence)
+    if partial:
+        with pytest.raises(retention.VectorUploadError, match="do not match"):
+            _prepare(source, target, env, None)
+        assert routes.retained_tree_repair_pending(target, "fork_copy")
+        assert env.connection.smembers(env.prefix + ":rebuild-pending")
+        assert env.connection.hget(env.prefix + ":totals", "committed") == before
+    else:
+        with pytest.raises(StoppedForkCopy):
+            _prepare(source, target, env, None)
+        assert not routes.retained_tree_repair_pending(target, "fork_copy")
+        assert not env.connection.smembers(env.prefix + ":rebuild-pending")
+        assert int(env.connection.hget(env.prefix + ":totals", "committed")) > int(before)
