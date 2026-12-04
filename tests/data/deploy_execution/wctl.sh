@@ -153,6 +153,9 @@ elif [[ "${args}" == *"Worker.all"* ]]; then
         printf '0:0\n'
     elif [[ "${FAKE_CATALOG_REGISTRATION_FAILURE:-0}" = 1 && "${args}" == *"exec -T rq-worker-query-catalog "* ]]; then
         printf '1:0\n'
+    elif [ "${FAKE_LATE_BATCH_REGISTRATION:-0}" = 1 ] && [ ! -e "${DEPLOY_STATE_DIR}/batch-starting" ]; then
+        touch "${DEPLOY_STATE_DIR}/batch-starting"
+        printf '6:0\n'
     elif [ "${FAKE_LOCAL_WORKER_REGISTRATION_FAILURE:-0}" = 1 ]; then
         printf '0:1\n'
     else

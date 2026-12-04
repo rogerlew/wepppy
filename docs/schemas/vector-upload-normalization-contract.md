@@ -499,3 +499,5 @@ uncharged storage.
 Format details are checked against the [GeoParquet 1.1 specification](https://geoparquet.org/releases/v1.1.0/)
 and [Apache Parquet file format](https://parquet.apache.org/docs/file-format/).
 The bounded profile above is intentionally narrower than the full formats.
+
+A supervisor-stopped fork may finish its own new copy obligation while its original leases remain held if the receiver group has relinquished destination ownership. Apply the normal byte, provenance, sync and ledger checks to the retained data actually copied. The fork remains failed. Incomplete or unverifiable evidence, a surviving writer, or a previous repair obligation retains the existing exact-target recovery requirement.

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from wepppy.query_engine.catalog_refresh import (
-    catalog_lifecycle_guard, invalidate_catalog_incarnation,
+    ForkCopyWriterConflict, catalog_lifecycle_guard, invalidate_catalog_incarnation,
 )
 
 import logging
@@ -534,6 +534,7 @@ def _recover_stale_profile_fork_claim(
     *,
     redis_conn: Any,
     lease_checkpoint: Callable[[], None],
+    recoverable_root: tuple[str, str] | None = None,
 ) -> bool:
     claim_path = _profile_fork_claim_path(target_wd)
     try:
@@ -549,6 +550,17 @@ def _recover_stale_profile_fork_claim(
             return True
         args = tuple(finalizer.args or ())
         source_runid = str(args[0]) if args else ""
+        if recoverable_root == (job_id, source_runid) and _fork_root_belongs_to_destination(
+            finalizer, source_runid, target_runid
+        ):
+            stall = finalizer.meta.get("fork_stall") or {}
+            if (
+                stall.get("code") == "fork_copy_stalled" and stall.get("state") == "stopped"
+                and finalizer.get_status() == "stopped"
+            ):
+                lease_checkpoint()
+                os.unlink(claim_path)
+                return True
         if (
             str(finalizer.func_name)
             != f"{_finish_fork_rq.__module__}.{_finish_fork_rq.__qualname__}"
@@ -1241,6 +1253,7 @@ def _can_recover_fork_destination(
 
 def _acquire_profile_fork_claim(
     new_wd: str, new_runid: str, fork_job_id: str, redis_conn: Any, lease: SubmissionLease,
+    recoverable_root: tuple[str, str] | None = None,
 ) -> JSONResponse | None:
     parent_dir = os.path.dirname(new_wd.rstrip("/"))
     os.makedirs(parent_dir, exist_ok=True)
@@ -1260,6 +1273,7 @@ def _acquire_profile_fork_claim(
                     new_runid,
                     redis_conn=redis_conn,
                     lease_checkpoint=lease.checkpoint,
+                    recoverable_root=recoverable_root,
                 ):
                     continue
                 return error_response(
@@ -1581,7 +1595,9 @@ async def fork_project(runid: str, config: str, request: Request) -> JSONRespons
             return recoverable
 
         # The guard remains outside replacement/configuration guards through admission.
-        fork_admission.enter_context(catalog_lifecycle_guard(new_wd, allow_missing=True))
+        fork_admission.enter_context(catalog_lifecycle_guard(
+            new_wd, allow_missing=True, reject_active_fork_writer=True,
+        ))
         replacement_lease = None
         if options.requested_target is not None:
             if _exists(new_wd):
@@ -1591,6 +1607,10 @@ async def fork_project(runid: str, config: str, request: Request) -> JSONRespons
             if _is_profile_target_runid(new_runid):
                 claim_error = _acquire_profile_fork_claim(
                     new_wd, new_runid, fork_job_id, redis_conn, lease,
+                    recoverable_root=(prior_job_id, runid) if (
+                        prior_job_id and recoverable and plan.matches_principal()
+                        and plan.recorded.get("job_id") == prior_job_id
+                    ) else None,
                 )
                 if claim_error is not None:
                     return claim_error
@@ -1666,7 +1686,7 @@ async def fork_project(runid: str, config: str, request: Request) -> JSONRespons
         profile_claim_handed_off = profile_claimed
     except AuthError as exc:
         return error_response(exc.message, status_code=exc.status_code, code=exc.code)
-    except (RqSubmissionConflict, WeppSingleFlightConflict) as exc:
+    except (ForkCopyWriterConflict, RqSubmissionConflict, WeppSingleFlightConflict) as exc:
         return error_response(str(exc), status_code=409, code="conflict")
     except VectorUploadError as exc:
         if profile_claimed and not profile_claim_handed_off:

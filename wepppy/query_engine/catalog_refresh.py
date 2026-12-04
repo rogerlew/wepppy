@@ -7,6 +7,8 @@ operations. Scientific artifacts are read, never regenerated, by this module.
 from __future__ import annotations
 
 import base64
+import ctypes
+import errno
 import fcntl
 import hashlib
 import json
@@ -27,7 +29,7 @@ LOGGER = logging.getLogger(__name__)
 PROTOCOL = 1
 REFRESH_PATH = Path('_query_engine/refresh')
 __all__ = ['RootConfig', 'CatalogScope', 'CatalogRefreshConflict', 'CatalogRevisionConflict', 'configured_roots',
-           'catalog_worker_configuration', 'resolve_scope', 'catalog_lifecycle_guard', 'catalog_metadata_guard', 'redisprep_snapshot_guard',
+           'catalog_worker_configuration', 'fork_copy_writer_guard', 'ForkCopyWriterConflict', 'resolve_scope', 'catalog_lifecycle_guard', 'catalog_metadata_guard', 'redisprep_snapshot_guard',
            'invalidate_catalog_incarnation', 'record_catalog_refresh', 'request_catalog_refresh',
            'pending_catalog_requests', 'refresh_catalog', 'ensure_catalog_fresh',
            'catalog_refresh_status', 'catalog_snapshot', 'publish_catalog', 'atomic_json',
@@ -36,6 +38,10 @@ __all__ = ['RootConfig', 'CatalogScope', 'CatalogRefreshConflict', 'CatalogRevis
 
 class CatalogRefreshConflict(RuntimeError):
     """The source scope or catalog changed while metadata was collected."""
+
+
+class ForkCopyWriterConflict(CatalogRefreshConflict):
+    """A fork process still holds this project for writing."""
 
 
 class CatalogRevisionConflict(CatalogRefreshConflict):
@@ -248,6 +254,74 @@ def resolve_scope(wd: str | Path, *, create: bool = False) -> CatalogScope:
     return scope
 
 
+def _managed_owner_key(root: RootConfig, base: Path) -> str:
+    owner = _owner(root, base).relative_to(root.path.resolve()).as_posix()
+    return _hash(root.namespace + '\0' + owner)
+
+
+class _LinuxFlock(ctypes.Structure):
+    """Native Linux struct flock on the supported 64-bit worker platforms."""
+
+    _fields_ = [
+        ('type', ctypes.c_short), ('whence', ctypes.c_short),
+        ('start', ctypes.c_int64), ('length', ctypes.c_int64), ('pid', ctypes.c_int),
+    ]
+
+
+@contextmanager
+def fork_copy_writer_guard(wd: str | Path) -> Iterator[int | None]:
+    """Hold a destination lease through the last rsync descendant's fd close.
+
+    Call inside the destination lifecycle guard and pass the yielded fd in
+    Popen.pass_fds. Coordination is outside the replaceable destination tree.
+    Standalone destinations cannot establish cross-worker ownership.
+    """
+    base = Path(wd).expanduser().resolve()
+    root = _root_for(base)
+    if root is None:
+        yield None
+        return
+    key = _managed_owner_key(root, base)
+    if root.namespace + '\0' + key not in getattr(_held, 'locks', {}):
+        raise RuntimeError('Fork copy requires the destination lifecycle guard')
+    path = root.coordination / (key + '.fork-writer.lock')
+    fd = os.open(path, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW | os.O_NONBLOCK, 0o660)
+    try:
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            raise ValueError('Fork writer lock must be a regular file')
+        # An open-file-description lock is shared by fork/exec and conflicts
+        # with ordinary POSIX record locks on the same inode and byte range.
+        lock = _LinuxFlock(type=fcntl.F_WRLCK, whence=os.SEEK_SET)
+        try:
+            fcntl.fcntl(fd, fcntl.F_OFD_SETLK, bytes(lock))
+        except OSError as exc:
+            if exc.errno not in (errno.EACCES, errno.EAGAIN):
+                raise
+            raise ForkCopyWriterConflict('A fork copy still owns this destination') from exc
+        yield fd
+    finally:
+        # Explicit F_UNLCK would also unlock surviving rsync children.
+        os.close(fd)
+
+
+def _check_fork_writer(path: Path) -> None:
+    # Every participant opens the stable inode. A cached negative pathname
+    # lookup on another NFS client cannot establish absence of a writer.
+    fd = os.open(path, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW | os.O_NONBLOCK, 0o660)
+    try:
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            raise ValueError('Fork writer lock must be a regular file')
+        # F_GETLK observes kernel ownership without becoming a reader that
+        # could race the real writer's nonblocking exclusive acquisition.
+        query = _LinuxFlock(type=fcntl.F_RDLCK, whence=os.SEEK_SET)
+        reply = fcntl.fcntl(fd, fcntl.F_GETLK, bytes(query))
+        if _LinuxFlock.from_buffer_copy(reply).type != fcntl.F_UNLCK:
+            # The publication retry loop only catches ordinary BlockingIOError.
+            raise ForkCopyWriterConflict('A fork copy still owns this destination')
+    finally:
+        os.close(fd)
+
+
 def catalog_guard_identity(wd: str | Path) -> tuple[str, str]:
     """Canonical owner identity for ordering multiple lifecycle guards."""
     base = Path(wd).expanduser().resolve()
@@ -289,8 +363,7 @@ def _filesystem_guard(wd: str | Path, *, allow_missing: bool = False, blocking: 
     if not base.exists() and not allow_missing:
         raise FileNotFoundError(base)
     if root:
-        owner = _owner(root, base)
-        key = _hash(root.namespace + '\0' + owner.relative_to(root.path.resolve()).as_posix())
+        key = _managed_owner_key(root, base)
         lock_path = root.coordination / (key + ('.redisprep.lock' if snapshot_only else '.lock'))
         registry_key = root.namespace + '\0' + key + ('\0redisprep' if snapshot_only else '')
     else:
@@ -319,6 +392,8 @@ def _filesystem_guard(wd: str | Path, *, allow_missing: bool = False, blocking: 
         fd = os.open(lock_path, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o660)
         try:
             fcntl.lockf(fd, fcntl.LOCK_EX | (0 if blocking else fcntl.LOCK_NB))
+            if root and not snapshot_only:
+                _check_fork_writer(lock_path.with_suffix('.fork-writer.lock'))
             held[key] = fd
             _held.locks = held
             yield
@@ -333,8 +408,33 @@ def _filesystem_guard(wd: str | Path, *, allow_missing: bool = False, blocking: 
 
 
 @contextmanager
-def catalog_lifecycle_guard(wd: str | Path, *, allow_missing: bool = False, blocking: bool = True) -> Iterator[None]:
-    """Serialize catalog publication and project lifecycle replacement."""
+def catalog_lifecycle_guard(
+    wd: str | Path, *, allow_missing: bool = False, blocking: bool = True,
+    reject_active_fork_writer: bool = False,
+) -> Iterator[None]:
+    """Serialize catalog publication and project lifecycle replacement.
+
+    A queued fork/archive operation and explicit target replacement can reject
+    a surviving copy while its workhorse still holds the lifecycle lock. Other
+    callers preserve their normal wait for healthy copies.
+    """
+    if reject_active_fork_writer:
+        base = Path(wd).expanduser().resolve()
+        root = _root_for(base)
+        if root:
+            writer_lock = root.coordination / (_managed_owner_key(root, base) + '.fork-writer.lock')
+            with ExitStack() as locks:
+                while True:
+                    try:
+                        locks.enter_context(_filesystem_guard(wd, allow_missing=allow_missing, blocking=False))
+                        break
+                    except (BlockingIOError, PermissionError) as exc:
+                        _check_fork_writer(writer_lock)
+                        if not blocking or isinstance(exc, PermissionError):
+                            raise
+                        time.sleep(0.1)
+                yield
+            return
     with _filesystem_guard(wd, allow_missing=allow_missing, blocking=blocking):
         yield
 

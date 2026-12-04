@@ -395,6 +395,16 @@ actually exits, then reconcile RQ state and partial output before dispatch
 resumes. Avoid stack-wide restarts: they do not diagnose the blocked RPC and
 can strand additional work.
 
+### Automatic fork-copy stall handling
+
+The fork worker accepts `WEPP_FORK_STALL_MODE=observe|enforce|off` in its service environment. Observe is the default. On the existing RQ heartbeat cadence the supervisor samples its local rsync family. A warning identifies a sustained NFS commit wait; DEBUG logs distinguish observable copy activity, unavailable samples, and time since observed progress. The heuristic covers the destination receiver in the three-process local rsync topology. Restricted procfs visibility, an unknown wait or an unmanaged copy cannot authorize a stop.
+
+Before selecting enforcement, qualify on a disposable project under the worker's actual UID, mount and NFS options. Confirm the service can read the receiver's wait channel and I/O, and that the write lock held by rsync excludes a replacement from every client. Measure healthy large-file, small-file and final flush intervals. Set `WEPP_FORK_STALL_SECONDS` explicitly to the qualified duration (minimum 60). Review the first week of observed and enforced events. [Threshold decision](../adrs/ADR-0166-fork-copy-stall-detection.md)
+
+An automatic stop records `fork_copy_stalled`, signals the receiver, then escalates to the job process group if the task cannot unwind. Each task has one attempt. Inspect job metadata for the execution ID, phase, sample count, stationary duration and confirmed stop. Independent jobs dequeue automatically. An overlapping fork/archive operation may encounter a writer conflict. A forced stop can also leave a retention lease or repair obligation; retain the exact-target accounting and authorized replacement path. Record the sequence in [issue 778](https://github.com/rogerlew/wepppy/issues/778).
+
+To rollback enforcement, configure observe or off for newly started workers. Keep guard-aware admission and worker code on every participant while a residual writer may exist. Never unlink the coordination lock files. The manual procedure below covers an operator-led intervention on a troubled host.
+
 ### D-State Recovery and Mitigation Options
 
 RQ timeout, ordinary cancellation, `SIGTERM`, and container restart are not

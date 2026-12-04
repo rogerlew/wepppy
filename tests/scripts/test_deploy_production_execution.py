@@ -862,6 +862,21 @@ def test_both_rq_resume_paths_failing_returns_87_without_false_success(tmp_path:
     assert "Deployment complete!" not in result.stdout
 
 
+def test_worker_waits_for_late_batch_registration(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("FAKE_LATE_BATCH_REGISTRATION", "1")
+    services = {
+        "rq-worker": _service("wepppy:test"),
+        "rq-worker-batch": _service("wepppy:test"),
+        "weppcloudr": _service("weppcloudr:test", build=False),
+    }
+    result, commands = _run_deploy(tmp_path, services)
+    assert result.returncode == 0, result.stdout + result.stderr
+    checks = _positions(commands, "Worker.all")
+    assert len(checks) == 2
+    assert checks[-1] < _position(commands, _RQ_RESUME)
+    assert "retained|record-activation" in commands
+
+
 def test_worker_rejects_missing_current_host_registration_before_prune_or_success(tmp_path: Path) -> None:
     services = {
         "rq-worker": _service("wepppy:test"),

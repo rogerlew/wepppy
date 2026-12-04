@@ -75,3 +75,5 @@ The embedded project map serves independent project data. Its current
 Deck.gl controller has no query-backed WEPP result selectors. Keeping the
 catalog wait in GL Dashboard preserves the live route behavior and keeps
 catalog preparation off project page entry.
+
+A confirmed storage stall during copying is a failed fork. Keep its partial destination unavailable as a completed project. Job diagnostics identify the stalled copy; an explicit, authorized recovery can replace the target once the old writer exits. The worker does not retry the task or pause the queue.

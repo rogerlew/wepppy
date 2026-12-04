@@ -48,7 +48,7 @@ def test_permission_denied_retains_locks(monkeypatch):
         heartbeat=lambda: None, job_monitoring_interval=1,
     )
     monkeypatch.setattr(directory_locks, "record_cleanup", lambda *_a, **_k: None)
-    def denied(*_args):
+    def denied(*_args, **_kwargs):
         raise PermissionError("injected denied process inspection")
     monkeypatch.setattr(directory_locks, "terminate_adopted_writers", denied)
     monkeypatch.setattr(directory_locks, "release_execution_locks",
@@ -90,7 +90,7 @@ def test_diagnostic_failure_does_not_skip_termination(monkeypatch, caplog, error
         heartbeat=lambda: None, job_monitoring_interval=1,
     )
     actions = []
-    monkeypatch.setattr(directory_locks, "terminate_adopted_writers", lambda *_: actions.append("terminate"))
+    monkeypatch.setattr(directory_locks, "terminate_adopted_writers", lambda *_, **_kw: actions.append("terminate"))
     monkeypatch.setattr(directory_locks, "release_execution_locks", lambda *_: actions.append("release") or [])
     directory_locks.cleanup_stopped_execution(worker, job)
     assert actions == ["terminate", "release"]
@@ -125,7 +125,7 @@ def test_lock_redis_failure_records_pending_not_complete(monkeypatch):
     worker.job_monitoring_interval = 1
     states = []
     monkeypatch.setattr(directory_locks, "record_cleanup", lambda _j, _e, state, **_k: states.append(state))
-    monkeypatch.setattr(directory_locks, "terminate_adopted_writers", lambda *_: None)
+    monkeypatch.setattr(directory_locks, "terminate_adopted_writers", lambda *_, **_kw: None)
     def unavailable(*_args):
         raise RuntimeError("could not release directory lock climate: injected Redis failure")
     monkeypatch.setattr(directory_locks, "release_execution_locks", unavailable)
@@ -159,3 +159,20 @@ def test_real_redis_cancellation(scenario):
         capture_output=True, text=True, timeout=60, env=env,
     )
     assert result.returncode == 0, result.stdout + result.stderr
+
+
+@pytest.mark.unit
+def test_stalled_fork_cleanup_retains_locks_when_deadline_expires(monkeypatch):
+    monkeypatch.setattr(directory_locks, "_child_pids", lambda: {200})
+    monkeypatch.setattr(directory_locks, "_verify_protected_children", lambda _p: None)
+    monkeypatch.setattr(directory_locks.time, "monotonic", lambda: 12.0)
+    monkeypatch.setattr(directory_locks, "record_cleanup", lambda *_a, **_k: None)
+    monkeypatch.setattr(directory_locks, "release_execution_locks",
+                        lambda *_: pytest.fail("a surviving writer's locks were released"))
+    worker = SimpleNamespace(
+        _directory_lock_execution_id="attempt", _directory_lock_containment_error=None,
+        horse_pid=0, _directory_lock_protected_children={}, _fork_stall_deadline=11.0,
+        heartbeat=lambda: None, job_monitoring_interval=2,
+    )
+    with pytest.raises(TimeoutError, match="exit is unconfirmed"):
+        directory_locks.cleanup_stopped_execution(worker, SimpleNamespace())

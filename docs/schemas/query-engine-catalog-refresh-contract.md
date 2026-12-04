@@ -467,3 +467,5 @@ receipt. Apply the same drain and rediscovery procedure before rolling back.
 ## Post-processing contention diagnosis
 
 A completed watershed interchange, TotWatSed stage or return-period report may have pending catalog receipts. Read the run's refresh status and pending receipt count to determine indexing progress. A metadata worker can finish a superseded attempt while its receipts await retry. The error code `catalog_revision_conflict` identifies a competing same-project publication. The scheduler retries from a fresh revision after the admission deadline. Check the Parquet outputs and their catalog entries before considering scientific job replay. Roads and Culvert finalizers require actual catalog publication and permit one immediate metadata-only retry for that conflict.
+
+For a managed fork destination that participates in automatic stall termination, the copy receiver must retain exclusion over its catalog owner until process exit. Lifecycle entry must reject a residual writer before reading or mutating the protected tree. Unrelated owners remain independently available.

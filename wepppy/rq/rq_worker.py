@@ -15,6 +15,7 @@ from os.path import split as _split
 from os.path import exists as _exists
 
 import signal
+import select
 
 import logging
 
@@ -37,8 +38,10 @@ from wepppy.observability.correlation import (
 
 import rq
 from rq import Worker, Queue
+from rq.command import handle_stop_job_command
 from rq.defaults import DEFAULT_LOGGING_DATE_FORMAT, DEFAULT_LOGGING_FORMAT
 from rq.job import Job
+from rq.utils import now
 from rq.registry import StartedJobRegistry
 from rq.exceptions import NoSuchJobError
 
@@ -118,6 +121,39 @@ def _extract_runid(job: Job) -> str | None:
     return None
 
 
+_FORK_STALL_MESSAGE = "Fork stopped because the file copy made no progress while waiting on storage."
+
+
+class _ForkHorseStillRunning(Exception):
+    """The signaled horse still exists after the automatic cleanup deadline."""
+
+
+def _record_fork_stall(
+    job: Job, execution_id: str, evidence: dict[str, Any], *, stopped: bool = False,
+) -> bool:
+    """Persist the decision on the exact active execution before signaling."""
+    with job.connection.pipeline() as pipe:
+        pipe.watch(job.key)
+        raw_meta, status = pipe.hmget(job.key, ("meta", "status"))
+        if not raw_meta or status != b"started":
+            return False
+        meta = job.serializer.loads(raw_meta)
+        if meta.get("directory_lock_execution_id") != execution_id:
+            return False
+        meta["fork_stall"] = {
+            "execution_id": execution_id, "code": "fork_copy_stalled", "phase": "rsync_copy",
+            "samples": evidence["samples"], "stationary_seconds": evidence["stationary_seconds"],
+            "state": "stopped" if stopped else "detected",
+        }
+        if stopped:
+            meta["exc_string"] = _FORK_STALL_MESSAGE
+        pipe.multi()
+        pipe.hset(job.key, "meta", job.serializer.dumps(meta))
+        pipe.execute()
+        job.meta = meta
+        return True
+
+
 class WepppyRqWorker(Worker):
     """RQ worker that attaches run-scoped logs and supports SIGUSR1 cancellations."""
 
@@ -125,6 +161,12 @@ class WepppyRqWorker(Worker):
         from wepppy.nodb.persistence_events import initialize_project_commits
         initialize_project_commits()
         super().__init__(*args, **kwargs)
+        self._fork_stall_policy = ("off", 0)
+        if "fork-archive" in self.queue_names():
+            from wepppy.rq.fork_stall import monitor_policy
+
+            # Invalid enforcement settings must fail before the first dequeue.
+            self._fork_stall_policy = monitor_policy()
         # Set the signal handler for SIGUSR1
         signal.signal(signal.SIGUSR1, self.handle_cancel_signal)
 
@@ -267,7 +309,16 @@ class WepppyRqWorker(Worker):
             if wd is not None:
                 from wepppy.declarative.policy import require_queued_job
                 require_queued_job(wd, job)
-            return original_perform()
+            try:
+                return original_perform()
+            finally:
+                if getattr(self, "_fork_stall_monitor", None) is not None:
+                    from wepppy.rq.fork_stall import copy_stop_requested
+
+                    if copy_stop_requested():
+                        # The task has unwound its retention and filesystem
+                        # guards. Give its RQ supervisor the terminal stop.
+                        os._exit(1)
 
         # RQ catches execution errors here and owns failed registry/result handling.
         job.perform = protected_perform
@@ -295,8 +346,19 @@ class WepppyRqWorker(Worker):
         exc_string: str = '',
     ) -> None:
         """Publish job failure events while preserving the superclass behavior."""
-        exc_string = safe_text(exc_string, source_profile=current_profile(WORKER))
         job_was_stopped = getattr(self, "_stopped_job_id", None) == job.id
+        stalled = job_was_stopped and getattr(self, "_fork_stall_deadline", None) is not None
+        if stalled:
+            job.ended_at = now()
+            exc_string = _FORK_STALL_MESSAGE
+            try:
+                _record_fork_stall(job, self._directory_lock_execution_id, self._fork_stall_evidence, stopped=True)
+            except redis.RedisError:
+                # RQ's result still carries the fixed stall reason if a parallel
+                # metadata write wins before RQ records the terminal state.
+                LOGGER.exception("Fork stop metadata unavailable job_id=%s", job.id)
+        else:
+            exc_string = safe_text(exc_string, source_profile=current_profile(WORKER))
         controlled_error = (
             job.meta.get("error")
             if isinstance(job.meta, dict)
@@ -319,6 +381,19 @@ class WepppyRqWorker(Worker):
                 started_job_registry,
                 exc_string=exc_string,
             )
+        if stalled:
+            # The stopped horse skips fork_rq's exception/finally path. The
+            # receipt update checks the destination still belongs to this job.
+            from wepppy.rq.project_rq import _set_fork_destination_outcome
+
+            runid = job.args[0] if job.args else job.kwargs["runid"]
+            target = job.args[1] if len(job.args) > 1 else job.kwargs["new_runid"]
+            try:
+                _set_fork_destination_outcome(job.connection, runid, target, job.id, "failed")
+                StatusMessenger.publish(f"{runid}:fork", f"rq:{job.id} EXCEPTION {_FORK_STALL_MESSAGE}")
+                StatusMessenger.publish(f"{runid}:fork", f"rq:{job.id} TRIGGER   fork FORK_FAILED")
+            except redis.RedisError:
+                LOGGER.exception("Fork stop destination notification unavailable job_id=%s", job.id)
         from wepppy.rq.batch_outcome import observe_failure, BatchReconciliationUnavailable
         try:
             observe_failure(job)
@@ -473,9 +548,20 @@ class WepppyRqWorker(Worker):
                     webhook_hooks.begin_attempt(job, pipeline=pipeline)
                     pipeline.execute()
             webhook_hooks.prepare_handoff(job)
+            self._fork_stall_monitor = None
+            self._fork_stall_deadline = None
+            if (
+                self._fork_stall_policy[0] != "off" and job.origin == "fork-archive"
+                and job.func_name == "wepppy.rq.project_rq.fork_rq"
+            ):
+                from wepppy.rq.fork_stall import ForkStallMonitor
+
+                self._fork_stall_monitor = ForkStallMonitor(self._fork_stall_policy)
             try:
                 super().fork_work_horse(job, queue)
             except OSError:
+                if self._fork_stall_monitor is not None:
+                    self._fork_stall_monitor.close()
                 webhook_hooks.close_handoff(job)
                 raise
             webhook_hooks.parent_handoff(job)
@@ -485,12 +571,69 @@ class WepppyRqWorker(Worker):
             self._directory_lock_cancel_requested = True
         super().kill_horse(sig)
 
+    def maintain_heartbeats(self, job: Job) -> None:
+        super().maintain_heartbeats(job)
+        monitor = getattr(self, "_fork_stall_monitor", None)
+        if monitor is None or self._stopped_job_id or self._directory_lock_containment_error:
+            return
+        decision = monitor.check(self.horse_pid)
+        if decision == "observed":
+            evidence = monitor.evidence()
+            LOGGER.warning("Observed a stalled fork copy job_id=%s phase=rsync_copy samples=%d stationary_seconds=%s",
+                           job.id, evidence["samples"], evidence["stationary_seconds"])
+        if decision != "stop":
+            return
+
+        # The monitor holds the copy-phase lock until the receiver signal or
+        # abort. Pin the workhorse so both grace periods follow this execution.
+        horse_fd = None
+        try:
+            try:
+                horse_fd = os.pidfd_open(self.horse_pid)
+                if self._stopped_job_id or self.get_current_job_id() != job.id:
+                    return
+                evidence = monitor.evidence()
+                if not _record_fork_stall(job, self._directory_lock_execution_id, evidence):
+                    return
+                if not monitor.stop_receiver():
+                    return
+                self._stopped_job_id = job.id
+                self._fork_stall_evidence = evidence
+                self._directory_lock_cancel_requested = True
+                self._fork_stall_deadline = time.monotonic() + self.job_monitoring_interval
+            except (OSError, redis.RedisError):
+                LOGGER.exception("Cannot confirm fork stall stop job_id=%s", job.id)
+                return
+            finally:
+                monitor.release_decision()
+
+            # Let the workhorse unwind project/retention leases. If it stays
+            # blocked, RQ's job-scoped group stop also covers the rsync family.
+            if select.select([horse_fd], [], [], self.job_monitoring_interval)[0]:
+                return
+            super().maintain_heartbeats(job)
+            handle_stop_job_command(self, {"job_id": job.id})
+            self._fork_stall_deadline = time.monotonic() + self.job_monitoring_interval
+            if not select.select([horse_fd], [], [], self.job_monitoring_interval)[0]:
+                raise _ForkHorseStillRunning()
+        finally:
+            if horse_fd is not None:
+                os.close(horse_fd)
+
     def monitor_work_horse(self, job: Job, queue: Queue) -> None:
         webhook_exited = False
         webhook_supervisor_token = webhook_hooks.execution_started(job)
         try:
             super().monitor_work_horse(job, queue)
             webhook_exited = True
+        except _ForkHorseStillRunning:
+            # The destination remains fenced by the live writer. Preserve this
+            # horse PID for cleanup, retire its parent, and let the pool refill.
+            self._stop_requested = True
+            if job.stopped_callback:
+                job.execute_stopped_callback(self.death_penalty_class)
+            self.handle_job_failure(job, queue, exc_string=_FORK_STALL_MESSAGE)
+            LOGGER.error("Retiring worker after fork copy stop deadline job_id=%s", job.id)
         finally:
             try:
                 try:
@@ -523,6 +666,10 @@ class WepppyRqWorker(Worker):
             finally:
                 webhook_hooks.close_handoff(job)
                 webhook_hooks.supervisor_finished(webhook_supervisor_token)
+                monitor = getattr(self, "_fork_stall_monitor", None)
+                if monitor is not None:
+                    monitor.close()
+                    self._fork_stall_monitor = None
 
     def _cleanup_canceled_directory_locks(self, job: Job) -> None:
         if getattr(self, "_directory_lock_cancel_requested", False):

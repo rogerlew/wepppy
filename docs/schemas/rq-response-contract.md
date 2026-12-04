@@ -760,3 +760,7 @@ unchanged. This proposal does not establish deployed behavior.
 
 BATCH-OUTCOME-01 ratification: operator approved the concrete proposal and
 checkpoint/implementation on 2026-11-16. Implementation conformance remains pending.
+
+### Fork copy stall outcome
+
+A configured fork/archive worker may stop the exact active fork execution when its rsync receiver shows sustained absence of progress in a confirmed NFS commit wait. A stopped copy uses the existing stopped-job registry and failed fork destination outcome. It is never automatically retried. Subsequent jobs proceed automatically. An authorized request to replace a destination with a surviving copy writer returns the existing conflict response (HTTP 409). Missing or ambiguous observations cannot authorize a stop. No additional browser cancellation privileges are granted.

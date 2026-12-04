@@ -2788,7 +2788,9 @@ def fork_rq(
         with ExitStack() as catalog_guards:
             owners = {catalog_guard_identity(path): path for path in (get_wd(runid), new_wd)}
             for owner in sorted(owners):
-                catalog_guards.enter_context(catalog_lifecycle_guard(owners[owner], allow_missing=True))
+                catalog_guards.enter_context(catalog_lifecycle_guard(
+                    owners[owner], allow_missing=True, reject_active_fork_writer=True,
+                ))
             catalog_guards.enter_context(project_config_lifecycle_guard(_project_config_authority_wd(runid)))
             new_wd = _fork_helpers.prepare_fork_run(
                 runid,
@@ -2907,6 +2909,10 @@ def fork_rq(
     except Exception:  # broad-except: worker boundary contract
         # Boundary catch: preserve contract behavior while logging unexpected failures.
         __import__("logging").getLogger(__name__).exception("Boundary exception at wepppy/rq/project_rq.py:1173", extra={"runid": locals().get("runid"), "config": locals().get("config"), "job_id": locals().get("job_id")})
+        from wepppy.rq.fork_stall import copy_stop_requested
+        if copy_stop_requested():
+            # Supervisor records the terminal receipt and sends the failure event.
+            raise
         StatusMessenger.publish(status_channel, f'rq:{job.id} EXCEPTION {func_name}({runid})')
         StatusMessenger.publish(status_channel, f'rq:{job.id} TRIGGER   fork FORK_FAILED')
         _set_fork_destination_outcome(
