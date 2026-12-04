@@ -10,7 +10,7 @@ Visitors can open Utilities on Interfaces and complete a task without signing in
 - [x] Verify shared exporter output and mounted service integration.
 - [x] Complete screenshot iteration, scoped regression checks and implementation reviews.
 
-- [ ] Verify a paste into Microsoft Word with source formatting. This host has LibreOffice Writer and no connected Word session.
+- [x] Operator verified paste into Microsoft Word on Forest on December 4, 2026.
 
 ## Surprises & Discoveries
 
@@ -48,4 +48,4 @@ Work on the task branch. Use fresh synthetic inputs on each retry. Roll back app
 
 ## Outcomes & Retrospective
 
-The four tools and shared writer are implemented on this branch. The mounted checks include direct and round-trip downloads, offline browser processing, real parser outage recovery and clipboard readback. Scoped tests passed 51 converter cases, 12 Utilities route cases, 28 Interfaces regressions and six browser cases in each of three sessions. Both independent reviews recorded fixes and verified their dispositions. Word paste remains the outstanding acceptance check. See the [tracker](../../tracker.md) for the reviews, generated files, screenshots and commands.
+The four tools and shared writer are implemented on this branch. The mounted checks include direct and round-trip downloads, offline browser processing, real parser outage recovery and clipboard readback. Scoped tests passed 51 converter cases, 12 Utilities route cases, 28 Interfaces regressions and six browser cases in each of three sessions. Both independent reviews recorded fixes and verified their dispositions. The operator confirmed Word paste. The subsequent Forest review restored Admin and verified the shared result tabs and symmetric menu spacing. See the [tracker](../../tracker.md) for the reviews, generated files, screenshots and commands.
