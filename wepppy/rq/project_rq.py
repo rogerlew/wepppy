@@ -2237,7 +2237,7 @@ def build_climate_rq(runid: str) -> None:
 
 
 @with_exception_logging
-def upload_cli_rq(runid: str, cli_filename: str, *, staged: bool = False) -> None:
+def upload_cli_rq(runid: str, cli_filename: str, *, staged: bool = False, reference_location: str | None = None, expected_spatial_mode: int | None = None) -> None:
     """Apply a user-uploaded CLI file to the run climate state."""
     try:
         job = get_current_job()
@@ -2273,7 +2273,10 @@ def upload_cli_rq(runid: str, cli_filename: str, *, staged: bool = False) -> Non
             completed = False
             try:
                 with attempt.snapshot(digest) as source:
-                    climate.set_user_defined_cli(cli_filename, staged_path=source)
+                    options = {} if reference_location is None else {
+                        "reference_location": reference_location, "expected_spatial_mode": expected_spatial_mode,
+                    }
+                    climate.set_user_defined_cli(cli_filename, staged_path=source, **options)
                     completed = True
             finally:
                 # Cleanup and telemetry follow the applied artifact.

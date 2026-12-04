@@ -1242,6 +1242,7 @@ def test_climate_template_renders_upload_and_scaling_contract(
     climate.climate_mode = SimpleNamespace(value=12)
     climate.climatestation_mode = SimpleNamespace(value=4)
     climate.cli_fn = "cli/custom.cli"
+    climate.multiple_scaling_reference_location = "climate_file_location"
     climate.climate_daily_temp_ds = "gridmet"
     climate.adjust_mx_pt5 = True
     climate.silent_pass_observed_quality_guard = True
@@ -1257,6 +1258,9 @@ def test_climate_template_renders_upload_and_scaling_contract(
     }]
     rendered = template.render(climate=climate, climate_catalog=catalog)
 
+    assert 'name="multiple_scaling_reference_location"' in rendered
+    assert 'value="climate_file_location" selected' in rendered
+    assert 'How scaling works and when to use the climate file location' in rendered
     assert 'id="input_upload_cli"' in rendered
     assert 'name="input_upload_cli"' in rendered
     assert 'id="btn_upload_cli"' in rendered

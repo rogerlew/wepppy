@@ -408,7 +408,7 @@ This pattern is used across observed DAYMET, observed GRIDMET, PRISM-observed st
 
 **What PRISM revision does (plain language)**
 - Retrieves PRISM `ppt`, `tmin`, and `tmax` rasters for the watershed extent.
-- Computes watershed-level monthly values and hillslope-level monthly values.
+- Samples monthly normals at the watershed centroid and each hillslope centroid.
 - Revises the base climate to hillslope-specific climates using monthly precipitation scaling plus monthly temperature offsets.
 
 ## Multiple climates (Interpolated) (2)
@@ -439,6 +439,16 @@ Select an available observed DAYMET, GRIDMET or PRISM 800 m dataset to enable th
 The CLIGEN seed is available for every station catalog, including Tenerife.
 The remaining advanced controls are visible only for non-Tenerife
 station-catalog workflows.
+
+## Multiple Scaling Reference Location
+
+For a user-defined upload in **Multiple** spatial mode, choose **Watershed Centroid** (default) or **Climate File Location** before uploading. Climate File Location uses the latitude and longitude in the uploaded file. Uploading creates the hillslope climates using the PRISM adjustment. The separate scalar multiplier applies to climate builds and is skipped by this upload workflow. To apply a different reference, select it and upload again.
+
+For each month, WEPPcloud multiplies each daily precipitation depth by the hillslope PRISM normal divided by the reference PRISM normal. For example, if January normally receives 20 mm at the station and 60 mm at a hillslope, a 10 mm storm in the file becomes 30 mm on that hillslope. It adjusts daily maximum and minimum temperatures separately by adding the difference between the corresponding hillslope and reference normals. A hillslope whose January maximum is normally 4 °C colder receives a 4 °C reduction in daily maximum temperature.
+
+Climate File Location is intended for a file representing weather at its header coordinates. Check those coordinates and whether the record has already been adjusted to the watershed. A station outside the watershed may be a valid reference. A very dry reference month at either location can amplify every storm. A wet reference can shrink storms enough for light precipitation to round to zero. The daily revision carries over storm timing and duration, so larger depths can mean much higher intensities, while dry days still receive no rain. Strong temperature offsets can move storms across freezing or leave the uploaded dewpoint above the revised temperature. Compare large storms, near-freezing days and seasonal totals before interpreting runoff, snow or erosion results.
+
+The climate report shows the range of precipitation factors and links to monthly values for every hillslope. The details include monthly temperature offsets, the largest revised daily depth, and, for daily files, the highest mean storm intensity. Check for very dry reference months, wet days rounded to zero, repaired temperature inversions and dewpoint above the daily maximum. If the station lacks PRISM coverage or the resulting file cannot be read, check the coordinates and normals before retrying.
 
 ## CLIGEN seed
 

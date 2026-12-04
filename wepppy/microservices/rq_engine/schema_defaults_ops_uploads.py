@@ -126,6 +126,12 @@ def upload_cli(runtime: RuntimeState) -> dict[str, Any]:
         request={
             "type": "object",
             "properties": {
+                "multiple_scaling_reference_location": {
+                    "type": "string",
+                    "enum": ["watershed_centroid", "climate_file_location"],
+                    "default": "watershed_centroid",
+                    "constraint_mode": "static",
+                },
                 "input_upload_cli": {
                     "type": "string",
                     "format": "binary",

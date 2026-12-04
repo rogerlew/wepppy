@@ -2059,3 +2059,7 @@ attempt does not replace the report or indicate that a build completed.
 Batch input configuration without delineation returns a settings-only
 acknowledgement, which Landuse Options shows in its status area. An older
 submission rejection cannot replace a newer submission's feedback. Apply the [European land cover and mapping contract](european-landuse-mapping-contract.md#uploaded-raster-compatibility).
+
+## User-defined Multiple climate upload reference
+
+The optional multipart `multiple_scaling_reference_location` enum is bound to the accepted upload attempt. The [Multiple Scaling Reference Location contract](climate-precipitation-scaling-contract.md#multiple-scaling-reference-location) governs missing values, eligibility, validation, worker publication and reload. Existing project capability and run authorization checks precede applying the selection.

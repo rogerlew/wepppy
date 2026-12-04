@@ -3,6 +3,7 @@
  */
 
 describe("Climate controller", () => {
+    const BrowserFormData = window.FormData;
     let controlBaseInstance;
     let postJsonMock;
     let requestMock;
@@ -51,7 +52,7 @@ describe("Climate controller", () => {
                             "climate_mode": 12,
                             "inputs": ["upload"],
                             "station_modes": [4],
-                            "spatial_modes": [0],
+                            "spatial_modes": [0, 1],
                             "rap_compatible": false
                         }
                     ]
@@ -149,6 +150,7 @@ describe("Climate controller", () => {
                     <option value="STA-1">Station 1</option>
                 </select>
 
+                <section id="climate_reference_section"><select id="multiple_scaling_reference_location" name="multiple_scaling_reference_location"><option value="climate_file_location">Climate File Location</option></select></section>
                 <div id="climate_monthlies"></div>
                 <button id="btn_upload_cli" type="button" data-climate-action="upload-cli">Upload</button>
                 <button id="btn_build_climate" type="button" data-climate-action="build">Build</button>
@@ -493,6 +495,18 @@ describe("Climate controller", () => {
         const jobErrorCalls = controlBaseInstance.triggerEvent.mock.calls.filter((call) => call[0] === "job:error");
         expect(jobErrorCalls).toHaveLength(1);
         expect(jobErrorCalls[0][1]).toEqual(expect.objectContaining({ job_id: "job-123", status: "failed", source: "poll" }));
+    });
+
+    test("only a Multiple user-defined upload submits its reference", () => {
+        const form = document.querySelector("#climate_form");
+        const field = "multiple_scaling_reference_location";
+        climate.applyDataset("user_defined_cli");
+        climate.setSpatialMode(1, { silent: true });
+        expect(new BrowserFormData(form).get(field)).toBe("climate_file_location");
+        climate.setSpatialMode(0, { silent: true });
+        expect(new BrowserFormData(form).has(field)).toBe(false);
+        climate.applyDataset("dataset_a");
+        expect(new BrowserFormData(form).has(field)).toBe(false);
     });
 
     test("upload posts FormData and emits completion event", async () => {
