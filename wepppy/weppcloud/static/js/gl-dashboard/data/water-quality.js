@@ -34,10 +34,13 @@ function byShape(shapes, expression) {
 }
 
 export function annualPayload(shapes, year, measure) {
-  if (!Number.isInteger(year) || year < 1 || year > 9999 || !measures.includes(measure) || !shapes.size) {
+  const allYears = year === 'all';
+  if ((!allYears && (!Number.isInteger(year) || year < 1 || year > 9999)) || !measures.includes(measure) || !shapes.size) {
     throw new Error('Invalid WEPP-WQ selection.');
   }
-  const days = daysIn(year);
+  const days = allYears
+    ? '(CASE WHEN year(date) % 4 = 0 AND (year(date) % 100 != 0 OR year(date) % 400 = 0) THEN 366 ELSE 365 END)'
+    : daysIn(year);
   const expected = byShape(shapes, layers => layers.length);
   const layer = measure.bottom ? byShape(shapes, layers =>
     layers.every(n => n === layers[0]) ? layers[0] : 'list_extract([' + layers.join(',') + '], ofe_id)') : 1;
@@ -57,14 +60,35 @@ export function annualPayload(shapes, year, measure) {
     'min(ofe_width)' + selected + ' > 0',
   ].join(' AND ');
   const area = 'min(ofe_length * ofe_width)' + selected;
-  const hill = ' OVER (PARTITION BY wepp_id)';
+  const hill = allYears ? ' OVER (PARTITION BY wepp_id, year(date))' : ' OVER (PARTITION BY wepp_id)';
   const sql = 'CASE WHEN bool_and(' + valid + ')' + hill + ' AND count(*)' + hill + ' = ' + expected +
     ' AND min(ofe_id)' + hill + ' = 1 AND max(ofe_id)' + hill + ' = ' + expected +
     ' THEN sum((' + value + ') * (' + area + '))' + hill + ' / sum(' + area + ')' + hill + ' END';
-  const filters = [{ column: 'date', op: 'BETWEEN', value: [year + '-01-01', year + '-12-31'] }];
+  const filters = allYears ? [] : [{ column: 'date', op: 'BETWEEN', value: [year + '-01-01', year + '-12-31'] }];
   if (!measure.bottom) filters.push({ column: 'soil_layer', op: '=', value: 1 });
-  return { datasets: [dataset], columns: ['DISTINCT wepp_id'], group_by: ['wepp_id', 'ofe_id'],
+  return { datasets: [dataset], columns: allYears ? ['DISTINCT wepp_id', 'year(date) AS yr'] : ['DISTINCT wepp_id'],
+    group_by: allYears ? ['wepp_id', 'ofe_id', 'year(date)'] : ['wepp_id', 'ofe_id'],
     filters, aggregations: [{ sql, alias: 'flux' }] };
+}
+
+// Match WEPP's DuckDB quantile (discrete), stddev_samp and percent CV.
+export function summarizeYears(annual, years, statistic) {
+  const results = new Map();
+  for (const [hill, byYear] of annual) {
+    const values = years.map(year => byYear.get(year));
+    if (!values.length || !values.every(Number.isFinite)) continue;
+    const mean = values.reduce((sum, value) => sum + value, 0) / values.length;
+    if (statistic === 'mean') results.set(hill, mean);
+    else if (statistic === 'p90') {
+      values.sort((a, b) => a - b);
+      results.set(hill, values[Math.ceil(0.9 * values.length) - 1]);
+    } else if (values.length > 1) {
+      const sd = Math.sqrt(values.reduce((sum, x) => sum + (x - mean) ** 2, 0) / (values.length - 1));
+      if (statistic === 'sd') results.set(hill, sd);
+      if (statistic === 'cv' && mean !== 0) results.set(hill, 100 * sd / mean);
+    }
+  }
+  return results;
 }
 
 export function createWaterQualityData(query, queryScenarioPath) {
@@ -117,5 +141,17 @@ export function createWaterQualityData(query, queryScenarioPath) {
       return new Map(rows.filter(row => Number.isFinite(row.flux)).map(row => [row.wepp_id, row.flux]));
     });
   }
-  return { years, values };
+  async function periodValues(path, years, measure, statistic) {
+    const annual = await once(JSON.stringify(['annual', path, measure.key]), async () => {
+      const rows = await records(path, annualPayload(await shape(path), 'all', measure));
+      const byHill = new Map();
+      for (const row of rows) {
+        if (!byHill.has(row.wepp_id)) byHill.set(row.wepp_id, new Map());
+        byHill.get(row.wepp_id).set(row.yr, row.flux);
+      }
+      return byHill;
+    });
+    return summarizeYears(annual, years, statistic);
+  }
+  return { years, values, periodValues };
 }

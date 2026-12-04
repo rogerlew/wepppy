@@ -23,7 +23,7 @@
 
 ## Overview
 
-Baseline dashboards with published daily chemistry offer an annual WEPP-WQ map and a matched-hillslope graph under Omni Scenarios. Both use the same grouped nutrient measure select. [WEPP-WQ hillslope results contract](contracts/gl-dashboard-wepp-wq.md)
+Baseline dashboards with published daily chemistry offer an annual WEPP-WQ map and a matched-hillslope graph under Omni Scenarios. Both default to **All Years** with the mean annual flux. The Statistic control also offers P90, sample standard deviation and CV. Selecting one calendar year hides Statistic. [WEPP-WQ hillslope results contract](contracts/gl-dashboard-wepp-wq.md)
 
 Roads display and scope semantics:
 [Roads soil-detachment layer and Baseline/Roads scope switch](../schemas/roads-gl-dashboard-contract.md).

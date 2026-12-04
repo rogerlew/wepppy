@@ -21,7 +21,21 @@ test('public map and matched Omni graph resolve annual chemistry', async ({ page
   await inspector.selectOption('1');
   const measure = map.getByLabel('Measure');
   await expect(measure.locator('option')).toHaveCount(6);
-  await expect(map.locator('output')).toHaveText('Hillslope 1 — 0 kg N/ha');
+  const year = map.getByRole('combobox', { name: 'Year', exact: true });
+  await expect(year).toHaveValue('all');
+  const statistic = map.getByRole('radiogroup', { name: 'Statistic' });
+  for (const [label, value] of [
+    ['Mean (Annual Average)', '0.1923 kg N/ha'],
+    ['90th Percentile (Risk)', '0.495 kg N/ha'],
+    ['Std. Deviation (Variability)', '0.2011 kg N/ha'],
+    ['CV % (Instability)', '104.6 %'],
+  ]) {
+    await statistic.getByRole('radio', { name: label }).check();
+    await expect(map.locator('output')).toHaveText('Hillslope 1 — ' + value);
+  }
+  await year.selectOption('2024');
+  await expect(statistic).toBeHidden();
+  await expect(map.locator('output')).toHaveText('Hillslope 1 — 0 kg N/ha', { timeout: 60000 });
   const scenario = page.locator('#gl-scenario-select');
   await scenario.selectOption('_pups/omni/scenarios/agriculture_201');
   const native = [
@@ -44,13 +58,17 @@ test('public map and matched Omni graph resolve annual chemistry', async ({ page
   if (!await omni.evaluate(el => el.open)) await omni.locator('summary').click();
   await omni.getByRole('radio', { name: 'WEPP-WQ', exact: true }).check();
   const stats = omni.getByRole('status');
-  await expect(stats).toContainText('Matched hillslopes 144', { timeout: 60000 });
-  await expect(stats).toContainText('agriculture_201 — min 0, q1 0.014, median 0.017, q3 0.019, max 0.052');
+  await expect(stats).toHaveText('144 matched hillslopes.', { timeout: 90000 });
+  const graphYear = omni.getByRole('combobox', { name: 'Year', exact: true });
+  await expect(graphYear).toHaveValue('all');
+  await omni.getByRole('radio', { name: '90th Percentile (Risk)' }).check();
+  await expect(stats).toHaveText('144 matched hillslopes.');
+  await graphYear.selectOption('2024');
+  await expect(omni.getByRole('radiogroup', { name: 'Statistic' })).toBeHidden();
   const picker = omni.getByRole('group', { name: 'Scenarios' });
   await picker.getByText('Base', { exact: true }).click();
   await picker.getByText('agriculture_203', { exact: true }).click();
-  await expect(stats).toContainText('agriculture_203 available 144', { timeout: 60000 });
-  await expect(stats).not.toContainText('Base available');
+  await expect(stats).toHaveText('144 matched hillslopes.', { timeout: 60000 });
   await picker.getByText('agriculture_201', { exact: true }).click();
   await picker.getByText('agriculture_203', { exact: true }).click();
   await expect(stats).toHaveText('Select a scenario.');

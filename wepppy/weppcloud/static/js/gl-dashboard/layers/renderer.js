@@ -5,6 +5,7 @@
 
 import { createLegendsPanel } from './legends.js';
 import { buildLayerSections } from './layer-sections.js';
+import { createStatisticControl } from '../ui/wepp-statistic.js';
 import { renderRusleTolerance } from './rusle-tolerance.js';
 
 export function createLayerRenderer({
@@ -490,29 +491,11 @@ export function createLayerRenderer({
   }
 
   function renderWeppStatistic(details, weppStatistic) {
-    const statWrapper = document.createElement('div');
-    statWrapper.className = 'gl-wepp-stat';
-    statWrapper.innerHTML = `
-          <div class="gl-wepp-stat__label">Statistic</div>
-          <div class="gl-wepp-stat__options">
-            <label><input type="radio" name="wepp-stat" value="mean" ${weppStatistic === 'mean' ? 'checked' : ''}> Mean (Annual Average)</label>
-            <label><input type="radio" name="wepp-stat" value="p90" ${weppStatistic === 'p90' ? 'checked' : ''}> 90th Percentile (Risk)</label>
-            <label><input type="radio" name="wepp-stat" value="sd" ${weppStatistic === 'sd' ? 'checked' : ''}> Std. Deviation (Variability)</label>
-            <label><input type="radio" name="wepp-stat" value="cv" ${weppStatistic === 'cv' ? 'checked' : ''}> CV % (Instability)</label>
-          </div>
-        `;
-    const statInputs = statWrapper.querySelectorAll('input[name="wepp-stat"]');
-    statInputs.forEach((inputEl) => {
-      inputEl.addEventListener('change', async (event) => {
-        const nextStat = event.target.value;
-        // Read current state value, don't use captured weppStatistic from closure
-        const currentStat = getState().weppStatistic;
-        if (nextStat === currentStat) return;
-        setValue('weppStatistic', nextStat);
-        await refreshWeppStatisticData();
-      });
-    });
-    details.appendChild(statWrapper);
+    details.append(createStatisticControl('wepp-stat', weppStatistic, async nextStat => {
+      if (nextStat === getState().weppStatistic) return;
+      setValue('weppStatistic', nextStat);
+      await refreshWeppStatisticData();
+    }));
   }
 
   function updateLayerList() {
