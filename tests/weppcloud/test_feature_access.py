@@ -47,7 +47,7 @@ def database():
         metadata.create_all(engine, tables=[users, roles, roles_users])
         with engine.begin() as connection:
             connection.execute(users.insert(), [{'id': n, 'active': True} for n in [1, 2, 3]])
-            connection.execute(roles.insert(), [{'id': 1, 'name': 'Root'}, {'id': 2, 'name': 'PowerUser'}])
+            connection.execute(roles.insert(), [{'id': 1, 'name': 'Admin'}, {'id': 2, 'name': 'PowerUser'}])
             connection.execute(roles_users.insert(), [{'user_id': 1, 'role_id': 1}, {'user_id': 2, 'role_id': 2}])
             with Operations.context(MigrationContext.configure(connection)):
                 MIGRATION.upgrade()

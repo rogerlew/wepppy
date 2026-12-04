@@ -1,6 +1,6 @@
 # Interfaces Admin menu
 
-Draft for review. Implementation pending.
+Implemented and verified locally on December 4, 2026.
 
 ## Menu behavior
 
@@ -8,7 +8,7 @@ On `/interfaces/`, show an **Admin** dropdown immediately to the right of **More
 
 Move **RQ Info**, **Run Sync**, **Usermod** and **Runid Query** out of More. Add **Feature Access**. Render the eligible links once, in the order below, using Flask endpoints to respect the site mount. Each destination enforces the same role requirement on direct requests.
 
-| Menu order | GET path relative to the site mount | Required roles for the link and route | Current route guard |
+| Menu order | GET path relative to the site mount | Required roles for the link and route | Previous route guard |
 | --- | --- | --- | --- |
 | RQ Info | `/rq/info-details` | Admin | Admin or Root |
 | Runid Query | `/dev/runid_query` | Admin | Admin and Root |

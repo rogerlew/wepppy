@@ -76,7 +76,7 @@ distinct while sharing their top-level owner's lifecycle guard.
 
 ## Inspecting progress and failures
 
-Admin and Root operators can open `/weppcloud/rq/info-details` and refresh the
+Users with Admin can open `/weppcloud/rq/info-details` and refresh the
 snapshot. **Catalog admission** shows concurrent blockers. A pause with no
 expiry and an uncertain reservation both need investigation. **Catalog health**
 shows the timestamp and age of the last committed scheduler tick, cycle

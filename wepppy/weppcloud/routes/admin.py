@@ -38,7 +38,7 @@ def view_access_log(runid, config):
 
 
 @admin_bp.route('/dev/runid_query')
-@roles_required('Admin', 'Root')
+@roles_required('Admin')
 @handle_with_exception_factory
 def runid_query():
     wc = request.args.get('wc', '')
@@ -55,14 +55,14 @@ def runid_query():
   
 
 @admin_bp.route('/usermod', strict_slashes=False)
-@roles_required('Root')
+@roles_required('Admin', 'Root')
 @handle_with_exception_factory
 def usermod():
     return render_template('user/usermod.html', user=current_user)
 
 
 @admin_bp.route('/tasks/usermod/', methods=['POST'])
-@roles_required('Root')
+@roles_required('Admin', 'Root')
 @handle_with_exception_factory
 def task_usermod():
     from sqlalchemy import func
@@ -124,7 +124,7 @@ def task_usermod():
 @admin_bp.route('/admin/feature-access', strict_slashes=False)
 @feature_access_web.access_errors
 @login_required
-@roles_required('Root')
+@roles_required('Admin')
 def feature_access():
     before = request.args.get('before')
     if before is not None and (len(before) > 10 or not before.isascii()
@@ -143,13 +143,13 @@ def feature_access():
 
 
 @admin_bp.route('/admin/feature-access/memberships', methods=['POST'])
-@feature_access_web.access_boundary(root=True)
+@feature_access_web.access_boundary(admin=True)
 def feature_access_memberships():
     return feature_access_web.membership_change()
 
 
 @admin_bp.cli.command('initialize-feature-access')
-@click.option('--email', required=True, help='Designated active Root account in this deployment.')
+@click.option('--email', required=True, help='Designated active Admin account in this deployment.')
 @click.option('--reason', required=True, help='Recorded purpose and reason for continuing access.')
 def initialize_feature_access(email, reason):
     """After backup/migration, initialize only the sole OpenET/Batch maintainer."""
@@ -157,8 +157,8 @@ def initialize_feature_access(email, reason):
     if email != 'rogerlew@gmail.com':
         raise click.ClickException('Initial maintainer must be the policy-designated email.')
     account = User.query.filter(User.email == email).one_or_none()
-    if account is None or not account.active or not account.has_role('Root'):
-        raise click.ClickException('Expected one active designated Root account in this deployment.')
+    if account is None or not account.active or not account.has_role('Admin'):
+        raise click.ClickException('Expected one active designated Admin account in this deployment.')
     try:
         changed = feature_access_web.access_store().initialize_maintainer(
             account.id, features=feature_access_web.access_registry_by_id().values(), reason=reason,

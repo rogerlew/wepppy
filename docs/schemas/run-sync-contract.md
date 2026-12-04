@@ -2,7 +2,7 @@
 
 ## Operator access
 
-The proposed Interfaces change requires an authenticated user with both Admin and Root for the dashboard, sync submission, job status and Run Sync stream access. The role check applies alongside the existing token scope and job checks. This reserves the transfer workflow for the operators identified by the second group in the Admin dropdown. Implementation pending. [Interfaces Admin menu](../ui-docs/contracts/interfaces-admin-menu.md)
+Run Sync requires an authenticated user with both Admin and Root for the dashboard, sync submission, job status and Run Sync stream access. The role check applies alongside the existing token scope and job checks. This reserves the transfer workflow for the operators identified by the second group in the Admin dropdown. [Interfaces Admin menu](../ui-docs/contracts/interfaces-admin-menu.md)
 
 ## Replacement semantics
 

@@ -7,7 +7,12 @@
   <header class="wc-stack">
     <h1>Feature access</h1>
     <p>Assign one person's access to a feature group. Each change records your identity, reason and UTC time. Group access also requires the person's acknowledgment on Profile before actions.</p>
-    <p class="wc-button-row"><a class="pure-button pure-button-secondary" href="{{ url_for('user.profile') }}">Profile</a> <a class="pure-button pure-button-secondary" href="{{ url_for('admin.usermod') }}">User management</a></p>
+    <p class="wc-button-row">
+      <a class="pure-button pure-button-secondary" href="{{ url_for('user.profile') }}">Profile</a>
+      {% if user.has_role('Root') %}
+        <a class="pure-button pure-button-secondary" href="{{ url_for('admin.usermod') }}">User management</a>
+      {% endif %}
+    </p>
   </header>
   <section class="wc-panel wc-stack" aria-labelledby="decision-heading">
     <h2 id="decision-heading">Record a membership decision</h2>

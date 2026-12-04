@@ -11,6 +11,7 @@ from types import SimpleNamespace
 from urllib.parse import parse_qs, urlencode, urlsplit
 
 import pytest
+from bs4 import BeautifulSoup
 from jinja2 import DebugUndefined, Environment, FileSystemLoader, select_autoescape
 
 from wepppy.weppcloud.feature_registry.runtime import (
@@ -3492,56 +3493,38 @@ def test_interfaces_template_links_diagnostics_from_more_menu_for_all_users(
         assert 'href="/mock/security.login">Login</a>' in rendered
 
 
-@pytest.mark.parametrize(
-    ("role", "present_entries", "absent_entries"),
-    [
-        (
-            "Admin",
-            ["RQ Info", "Run Sync", "Create Batch Run", "Runid Query", "Logout"],
-            ["Usermod"],
-        ),
-        (
-            "Root",
-            ["RQ Info", "Usermod", "Runid Query", "Logout"],
-            ["Run Sync", "Create Batch Run"],
-        ),
-        (
-            "Dev",
-            ["Runid Query", "Logout"],
-            ["RQ Info", "Run Sync", "Create Batch Run", "Usermod"],
-        ),
-    ],
-)
-def test_interfaces_more_menu_retains_role_specific_entries(
-    jinja_env: Environment,
-    role: str,
-    present_entries: list[str],
-    absent_entries: list[str],
-) -> None:
-    template = jinja_env.get_template("interfaces.htm")
-    current_user = SimpleNamespace(
-        has_role=lambda requested: requested == role,
-        roles=[SimpleNamespace(name=role)],
-        is_authenticated=True,
+@pytest.mark.parametrize("authenticated,roles", [
+    (False, set()), (True, set()), (True, {"PowerUser"}), (True, {"Dev"}),
+    (True, {"Root"}), (True, {"Admin"}), (True, {"Admin", "Dev"}), (True, {"Admin", "Root"}),
+])
+def test_interfaces_menu_role_matrix(jinja_env, authenticated, roles):
+    user = SimpleNamespace(has_role=roles.__contains__, is_authenticated=authenticated)
+    rendered = jinja_env.get_template("interfaces.htm").render(
+        user=user, current_user=user, url_for=lambda endpoint, **kwargs: f"/weppcloud/{endpoint}",
     )
-    rendered = template.render(
-        user=current_user,
-        current_user=current_user,
-        url_for=lambda endpoint, **_values: f"/mock/{endpoint}",
-        rq_engine_token="token",
-    )
-    menu = re.search(
-        r'<details class="wc-nav__menu">(?P<body>.*?)</details>',
-        rendered,
-        re.DOTALL,
-    )
-
-    assert menu is not None
-    menu_body = menu.group("body")
-    for entry in present_entries:
-        assert re.search(rf">\s*{re.escape(entry)}\s*</a>", menu_body)
-    for entry in absent_entries:
-        assert not re.search(rf">\s*{re.escape(entry)}\s*</a>", menu_body)
+    menus = BeautifulSoup(rendered, "html.parser").select("nav.wc-interfaces-nav > details")
+    assert [menu.summary.text for menu in menus] == (["More", "Admin"] if "Admin" in roles else ["More"])
+    more = ["Diagnostics"]
+    if roles:
+        more.append("Config Builder")
+    if "Admin" in roles:
+        more.append("Create Batch Run")
+    if authenticated:
+        more.append("Logout")
+    assert [a.get_text(strip=True) for a in menus[0].select("a")] == more
+    if "Admin" in roles:
+        entries = [("RQ Info", "rq_info_details.rq_info_details"), ("Runid Query", "admin.runid_query"),
+                   ("Feature Access", "admin.feature_access")]
+        group = menus[1].select_one('[role="group"]')
+        if "Root" in roles:
+            entries.extend([("Run Sync", "run_sync_dashboard.run_sync_dashboard"), ("Usermod", "admin.usermod")])
+            assert group.find(id=group["aria-labelledby"]).text == "Admin + Root"
+            assert [link.text for link in group.select("a")] == ["Run Sync", "Usermod"]
+        else:
+            assert group is None
+        assert [(a.text, a["href"]) for a in menus[1].select("a")] == [
+            (label, f"/weppcloud/{endpoint}") for label, endpoint in entries
+        ]
 
 
 def test_interfaces_template_renders_earth_launch_card(jinja_env: Environment) -> None:

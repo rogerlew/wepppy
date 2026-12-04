@@ -7,8 +7,8 @@ Operators discover their tools immediately after More. First ratify the five rou
 ## Progress
 
 - [x] Record operator approval and two independent contract reviews.
-- [ ] Implement the routes, navigation and scoped tests.
-- [ ] Verify browser artifacts and complete independent implementation reviews.
+- [x] Implement the routes, navigation and scoped tests.
+- [x] Verify browser artifacts and complete independent implementation reviews.
 
 ## Surprises & Discoveries
 
@@ -20,4 +20,4 @@ Require Admin at the web and database membership boundaries. Require both roles 
 
 ## Outcomes & Retrospective
 
-Pending implementation. From this worktree run wctl run-pytest with the python profile and explicit test files for Interfaces, admin, feature access and Run Sync. Inspect the saved PNGs before closing the package. Revert the task commits together to restore the former navigation and authorization.
+Completed locally on December 4. The isolated wctl run passed all 200 selected tests. The Go streamauth package passed. Full-app browser evidence confirms the UI and audited membership workflow. Four retained screenshots and the two independent reviews are in the artifacts directory. Revert the task commits together to restore the former navigation and authorization.

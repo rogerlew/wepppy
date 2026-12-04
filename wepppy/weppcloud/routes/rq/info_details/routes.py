@@ -168,7 +168,7 @@ def _group_active_jobs_by_queue(
 
 @rq_info_details_bp.route("/rq/info-details", strict_slashes=False)
 @login_required
-@roles_accepted("Admin", "Root")
+@roles_required("Admin")
 def rq_info_details():
     try:
         queue_names = _parse_queues(request.args.get("queues"))

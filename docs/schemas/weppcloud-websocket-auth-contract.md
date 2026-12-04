@@ -166,12 +166,12 @@ cannot be claimed free of sensitive values merely because one path regex passes.
 
 ## Ratified lifecycle policies
 
-Under the proposed [Interfaces Admin menu](../ui-docs/contracts/interfaces-admin-menu.md) policy, only a user holding both Admin and Root with a live browser
+Under the [Interfaces Admin menu](../ui-docs/contracts/interfaces-admin-menu.md) policy, only a user holding both Admin and Root with a live browser
 session may mint a status-only credential for an existing canonical run-sync job
 whose canonical server-side job arguments bind the destination run/config and `run_sync`
 channel. No preflight or arbitrary channel authority; no grant for arbitrary
 missing run IDs. The mint request adds optional `job_id` only when `service=status`.
-Require both current database-backed roles for Run Sync stream inspection. The status receiver requires the job-bound credential on the run_sync channel for registered and unregistered destinations. Implementation pending. Resolve
+Require both current database-backed roles for Run Sync stream inspection. The status receiver requires the job-bound credential on the run_sync channel for registered and unregistered destinations. Resolve
 that job in canonical RQ DB 9, require the default queue and exact
 `wepppy.rq.run_sync_rq.run_sync_rq` function, and read run/config from its bound
 arguments (not metadata populated only after worker start). Missing config uses

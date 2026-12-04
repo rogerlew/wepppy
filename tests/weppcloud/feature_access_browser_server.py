@@ -45,11 +45,12 @@ def main():
         app.session_interface.key_prefix = schema + ':'
         with app.app_context():
             db.create_all()
-            root = user_datastore.create_role(name='Root')
+            admin_role = user_datastore.create_role(name='Admin')
+            root_role = user_datastore.create_role(name='Root')
             user_role = user_datastore.create_role(name='User')
             user_datastore.create_role(name='PowerUser')
             accounts = [user_datastore.create_user(
-                email=email, active=True, roles=[root] if index == 0 else [user_role],
+                email=email, active=True, roles=[admin_role, root_role] if index == 0 else [user_role],
                 first_name='Browser', last_name='Acceptance',
             ) for index, email in enumerate(['rogerlew@gmail.com', 'collaborator@example.test'])]
             db.session.commit()
