@@ -35,22 +35,20 @@ function fixture({ failedReads = 0 } = {}) {
 }
 
 describe('Water quality dashboard', () => {
-  it('centers differences on zero, keeps no data distinct, and retains the inspected hillslope', async () => {
+  it('centers differences on zero, keeps no data distinct, and reports the signed difference on hover', async () => {
     const { api, state } = fixture();
     document.getElementById('gl-wq-map').checked = true;
     await api.refreshMap();
     const colors = state.subcatchmentsGeoJson.features.map(f => api.layer().getFillColor(f));
     expect(colors).toEqual([0, 0.5, 1, [169, 169, 169, 195]]);
-    const [measure, year, inspector] = document.querySelectorAll('#gl-wq-map-options select');
+    const [measure, year] = document.querySelectorAll('#gl-wq-map-options select');
     expect([...year.options].map(o => o.value)).toEqual(['all', '2020', '2022']);
     expect(year.value).toBe('all');
-    inspector.value = '3';
-    inspector.onchange();
     year.value = '2020';
     await api.refreshMap();
-    expect(inspector.value).toBe('3');
     expect(measure.options).toHaveLength(6);
-    expect(document.querySelector('output').textContent).toContain('base 1, scenario 0');
+    expect(api.tooltip({ layer: api.layer(), object: state.subcatchmentsGeoJson.features[2] }).text)
+      .toBe('Hillslope 3 — 1 kg N/ha (base 1, scenario 0)');
     expect(document.querySelector('#gl-wq-legend .gl-legend-continuous__bar-wrapper')).not.toBeNull();
     api.deselect();
     expect(api.layer()).toBeNull();
