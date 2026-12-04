@@ -1,12 +1,12 @@
 # Public utilities on Interfaces
 
-Reviewed draft. The four utilities let anyone generate a QR code, inspect a JWT, convert a shapefile or GeoParquet file, or render Markdown without signing in or creating a WEPPcloud run.
+The four utilities let anyone generate a QR code, inspect a JWT, convert a shapefile or GeoParquet file, or render Markdown without signing in or creating a WEPPcloud run.
 
 ## Navigation and shared layout
 
 On Interfaces, place **Utilities** immediately to the left of **More**, in both visual and keyboard order. Show Utilities to anonymous visitors and every signed-in role. Opening any of Utilities, More or Admin closes the other two. Escape closes the open panel and restores focus to its trigger. Use the same native disclosure, panel width, row padding, focus treatment and theme tokens as its neighbors. At narrow widths keep the triggers in order and the open panel within the viewport, including when Login is the only account link. Admin visibility and menu contents follow the [Interfaces Admin menu contract](interfaces-admin-menu.md).
 
-| Menu link, in order | Proposed GET page, relative to the WEPPcloud mount | Where the work happens |
+| Menu link, in order | GET page, relative to the WEPPcloud mount | Where the work happens |
 | --- | --- | --- |
 | QR Code Generator | `/utilities/qr-code/` | Browser |
 | JWT Decoder | `/utilities/jwt-decoder/` | Browser, using Auth0’s jwt-decode |
@@ -44,7 +44,7 @@ Check for three compact segments and JSON objects in both decoded fields. The li
 
 Page description: “Convert a zipped shapefile to GeoJSON or GeoParquet, or a GeoParquet file to WGS84 GeoJSON.”
 
-Build the WEPPcloud page with the shared shell and reuse the existing service workflow. The browser sends the selected file directly to the mounted service. The existing standalone service URL and API clients continue to work. Supply the public service base explicitly to the UI client: its current URL resolver assumes the page lives under `/utils/shape-converter/`. A relative request from the new Flask page would go to the wrong route. [Service UI client](../../../wepppy/microservices/shape_converter/ui/app.js) · [Proxy mount](../../../docker/caddy/Caddyfile)
+Build the WEPPcloud page with the shared shell and reuse the existing service workflow. The browser sends the selected file directly to the mounted service. The existing standalone service URL and API clients continue to work. The Flask setting `SHAPE_CONVERTER_PUBLIC_MOUNT` defaults to `/utils/shape-converter/` and must match the same-origin proxy path. Supply the public service base explicitly to the UI client: its current URL resolver assumes the page lives under `/utils/shape-converter/`. A relative request from the new Flask page would go to the wrong route. [Service UI client](../../../wepppy/microservices/shape_converter/ui/app.js) · [Proxy mount](../../../docker/caddy/Caddyfile)
 
 The Utilities client sends requests to the configured anonymous service mount without session cookies, authorization or Flask CSRF headers. Construct multipart requests from the documented fields only. Resolve metadata links only within that mount and reject redirects that could escape it. Verify the headers received upstream from a signed-in browser: the shared shell normally adds a CSRF header to same-origin POSTs. The Markdown endpoint still requires Flask CSRF protection. [CSRF bootstrap](../../../wepppy/weppcloud/static/js/csrf_bootstrap.js)
 
@@ -73,3 +73,5 @@ During implementation, capture the open Interfaces menu and each populated tool 
 ## GeoParquet export with unknown coordinates
 
 When the source coordinate system cannot be identified and the user exports in source coordinates, preserve the coordinates and write an explicit `"crs": null` on the primary geometry column. Warn that the coordinate system is unknown. Apply this to the shared exporter for Utilities, the standalone converter and API clients. The reader interprets an absent field as OGC:CRS84, so omission would give those coordinates a geographic meaning. Preserve the reader’s existing refusal to transform an explicitly unknown CRS to WGS84. If the user requests WGS84 conversion of that export, explain that the source needs an identified coordinate system. Test a ZIP without a usable projection, inspect the downloaded metadata and re-upload the actual file. [Exporter](../../../wepppy/microservices/shape_converter/serialization.py) · [GeoParquet CRS semantics](https://geoparquet.org/releases/v1.1.0/#crs)
+
+The [implementation tracker](../../work-packages/20261204_interfaces_utilities/tracker.md) records scoped validation, mounted readbacks, layout comparisons and the outstanding Word interoperability check.

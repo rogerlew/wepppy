@@ -591,7 +591,7 @@ Feedback mechanisms:
 
 ## 📋 Backlog
 
-- [Public Utilities on Interfaces](docs/work-packages/20261204_interfaces_utilities/package.md) — Four public tools and shared GeoParquet exporter corrections. Implementation pending.
+- [Public Utilities on Interfaces](docs/work-packages/20261204_interfaces_utilities/package.md) — Four public tools and the shared GeoParquet fixes passed mounted, scoped and visual checks. Microsoft Word paste remains open.
 
 
 ### Features Export standalone GeoJSON compatibility

@@ -6,17 +6,23 @@ Visitors can open Utilities on Interfaces and complete a task without signing in
 
 - [x] 2026-12-04 UTC — Scope, shared exporter decision and acceptance drafted.
 - [x] 2026-12-04 UTC — Independent correctness, security and UX planning findings incorporated.
-- [ ] Implement and validate the shared header and four pages.
-- [ ] Verify shared exporter output and mounted service integration.
-- [ ] Complete screenshot iteration, scoped regression checks and implementation reviews.
+- [x] Implement and validate the shared header and four pages.
+- [x] Verify shared exporter output and mounted service integration.
+- [x] Complete screenshot iteration, scoped regression checks and implementation reviews.
+
+- [ ] Verify a paste into Microsoft Word with source formatting. This host has LibreOffice Writer and no connected Word session.
 
 ## Surprises & Discoveries
 
-The standalone service UI assumes it runs beneath its service mount. The Pure shell adds Flask CSRF headers to same-origin POSTs. The current exporter uses a fixed geometry column name and omits the CRS field when the projection is unknown. Its reader interprets omission as OGC:CRS84.
+During planning, we found that the standalone service UI assumes it runs beneath its service mount. The Pure shell adds Flask CSRF headers to same-origin POSTs. The previous exporter used a fixed geometry column name and omitted the CRS field when the projection is unknown. Its reader interprets omission as OGC:CRS84.
+
+The first mounted re-upload preserved the XYZ point in Parquet but returned HTTP 503 for its null row. Allowing null only at the row boundary fixed it. The first phone captures showed the wrapped Admin panel outside the viewport. A second pass anchored the menu to the navigation row and verified its bounds at 320 and 390 pixels.
 
 ## Decision Log
 
 2026-12-04 UTC — The owner selected a single package and explicit null for unidentified coordinate systems. Fix the shared writer so every download has consistent meaning. Keep the existing input parser’s admitted profile. Use local decoding to keep bearer tokens in the browser and explicit Convert for server-side Markdown rendering.
+
+2026-12-04 UTC — Bound the Markdown envelope before Flask-WTF reads form data. Use the normal Flask CSRF path for admitted JSON. Build the decoder and its MIT license from the npm lock. Accept the browser and Writer paste evidence separately and leave the Word check open.
 
 ## Milestone 1 — Public navigation and browser tools
 
@@ -42,6 +48,4 @@ Work on the task branch. Use fresh synthetic inputs on each retry. Roll back app
 
 ## Outcomes & Retrospective
 
-All three planning reviews complete. Accepted findings and remaining evidence are recorded in the tracker and review artifacts. The application, generated outputs, screenshots and clipboard behavior await implementation and direct verification.
-
-Revision 2026-12-04 UTC — Created a single plan for the user-facing workflow and the shared artifact writer.
+The four tools and shared writer are implemented on this branch. The mounted checks include direct and round-trip downloads, offline browser processing, real parser outage recovery and clipboard readback. Scoped tests passed 51 converter cases, 12 Utilities route cases, 28 Interfaces regressions and six browser cases in each of three sessions. Both independent reviews recorded fixes and verified their dispositions. Word paste remains the outstanding acceptance check. See the [tracker](../../tracker.md) for the reviews, generated files, screenshots and commands.

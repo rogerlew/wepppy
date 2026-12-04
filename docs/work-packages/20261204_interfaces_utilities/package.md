@@ -1,6 +1,6 @@
 # Public Utilities on Interfaces
 
-Opened 2026-12-04 UTC. Owner: WEPPcloud maintainers. Status: planning and review.
+Opened 2026-12-04 UTC. Owner: WEPPcloud maintainers. Status: implemented and reviewed on the task branch. Microsoft Word paste remains open.
 
 ## Outcome and scope
 
