@@ -162,9 +162,12 @@ test('Portland collection browser acceptance', async ({ page, browser }, info) =
     auditPage.on('pageerror', (error) => console.log('AUDIT PAGE ERROR:',error.message));
     const landing = await auditPage.goto(base+'/weppcloud/locations/portland-municipal/');
     expect(landing.status()).toBe(200);
-    const links = await auditPage.locator('a[href*="combined_ws_viewer/?"]').evaluateAll((nodes) => nodes.map((node) => node.href));
-    expect(links).toHaveLength(9);
-    expect(links.every((link) => new URL(link).origin === base)).toBeTruthy();
+    await expect(auditPage.locator('a[href*="combined_ws_viewer"]')).toHaveCount(0);
+    const links = await auditPage.getByRole('table', {name: 'Watershed runs by scenario'})
+      .getByRole('link').evaluateAll((nodes) => nodes.map((node) => node.href));
+    const expectedLinks = catalog.collections.flatMap(({ws}) => ws.map(({runid, cfg}) =>
+      `${base}/weppcloud/runs/${runid}/${cfg}/?skip_migration_check=true`));
+    expect(links).toEqual(expectedLinks);
     const ownerUrl = new URL(base+'/weppcloud/bounds_ws_viewer/');
     ownerUrl.searchParams.set('ws',JSON.stringify([{runid:process.env.PCV_OWNER_RUN_ID}]));
     expect(process.env.PCV_OWNER_RUN_ID).toBeTruthy();

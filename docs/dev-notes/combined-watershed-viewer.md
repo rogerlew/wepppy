@@ -1,6 +1,6 @@
 # Combined watershed viewer
 
-The Portland landing page opens nine Deck.gl collections. Sign in with the existing `PortlandGroup` role. Public runs and independently owned/administered runs also work in explicit collections. A group member's collection must contain only individually admitted runs; sharing a URL does not share credentials or grant access.
+The Portland landing page groups 63 read-only run links by scenario. Each link opens the saved run configuration with `?skip_migration_check=true`. Sign in with the existing `PortlandGroup` role. Public runs and independently owned/administered runs also work in explicit collections. A group member's collection must contain only individually admitted runs; sharing a URL does not share credentials or grant access.
 
 ## Using the map
 

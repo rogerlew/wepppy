@@ -168,9 +168,10 @@ run as blocked merely because its mode is deprecated.
 
 ## Continuous watershed runtime budget (WRT-01)
 
-Operator approved 2026-09-28. Continuous watershed child
-jobs use `3600 * max(12, ceil(years * hillslopes / 72000))` seconds: equivalently
-0.05 seconds per hillslope-year, rounded up to whole hours with a 12-hour floor.
+Operator approved 2026-09-28 and amended 2026-12-03. Continuous watershed
+child jobs receive 0.05 seconds per hillslope-year for up to 1,908 hillslopes
+and 0.08 seconds per hillslope-year for larger watersheds. Apply the selected
+rate to the entire workload, round up to whole hours and apply a 12-hour floor.
 Preserve a larger explicitly supplied pipeline timeout rather than reduce it.
 This is an execution allowance, not a scientific parameter or runtime guarantee.
 The empirical rationale is in [the wepp1 assessment](../investigations/20260928_wepp1_watershed_timeout_scaling/assessment.md).
@@ -181,7 +182,9 @@ no-preparation pipelines. For preparation paths use positive integral
 paths, the owned continuous `wepp/runs/pw0.run` is authoritative: use its
 hillslope-count record and final simulation-years record, without rewriting it
 or requiring current saved settings to match. Both legacy master-pass prompt
-and modern omitted-prompt layouts are supported. Read at most 1 MiB. Missing,
+and modern omitted-prompt layouts are supported. Accept prepared files up to 2 MiB, with one extra byte read to detect overflow.
+This accommodates the generated three-line pass records for all 50,000 hillslopes
+supported by the watershed binary. See [ADR-0165](../adrs/ADR-0165-prepared-watershed-reader-capacity.md). Missing,
 malformed, nonpositive or nonintegral workload inputs fail explicitly before
 enqueueing any children; never silently substitute a default workload. Existing
 valid integer-string year representations are accepted.
@@ -193,7 +196,7 @@ edges remain unchanged. Compute and validate the budget before the first enqueue
 in each applicable pipeline to avoid partial graphs on workload errors.
 
 Store additive child job metadata under `watershed_timeout`: policy `WRT-01`,
-`years`, `hillslopes`, `seconds_per_hillslope_year` (0.05), `timeout_seconds`,
+`years`, `hillslopes`, `seconds_per_hillslope_year` (the selected rate), `timeout_seconds`,
 `workload_source` (`controllers` or `prepared_run_file`) and selected `wepp_bin`.
 Preserve fork-failure lineage and other existing metadata. No NoDb schema changes.
 Absent optional fork metadata is normal. No new UI fields or caller-supplied

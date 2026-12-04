@@ -3129,7 +3129,7 @@ def test_regional_templates_render_exact_anonymous_creation_contract(
     section: str,
     configs: list[str],
 ) -> None:
-    from wepppy.weppcloud.utils.portland_collections import collection_urls
+    from wepppy.weppcloud.utils.portland_collections import collections
 
     anon_user = SimpleNamespace(
         has_role=lambda role: False,
@@ -3145,7 +3145,10 @@ def test_regional_templates_render_exact_anonymous_creation_contract(
         cap_asset_base_url="/cap/assets",
         cap_site_key="regional-site-key",
         rq_engine_token=None,
-        portland_collection_urls=collection_urls('/mock/combined_ws_viewer/'),
+        url_for_run=lambda endpoint, runid, config, skip_migration_check: (
+            f"/weppcloud/runs/{runid}/{config}/?skip_migration_check={skip_migration_check}"
+        ),
+        portland_collections=collections(),
     )
 
     creation_forms = re.findall(

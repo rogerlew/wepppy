@@ -2,7 +2,6 @@
 import json
 from functools import lru_cache
 from pathlib import Path
-from urllib.parse import urlencode
 
 
 @lru_cache(maxsize=1)
@@ -14,14 +13,6 @@ def collections():
 
 def portland_runids():
     return frozenset(run['runid'] for item in collections() for run in item['ws'])
-
-
-def collection_urls(base_url):
-    return [base_url + '?' + urlencode({
-        key: json.dumps(value, separators=(',', ':'), allow_nan=False)
-        if isinstance(value, (dict, list)) else value
-        for key, value in item.items()
-    }) for item in collections()]
 
 
 def can_read_collection_run(runid, user, *, public):

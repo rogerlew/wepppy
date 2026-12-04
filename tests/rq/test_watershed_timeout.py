@@ -18,14 +18,15 @@ def options(years=100, hillslopes=2, base=43200):
     (1, 1, 43200), (100, 2149, 43200), (500, 1908, 50400),
     (1000, 1908, 97200), ('1000', '1908', 97200),
     (1000, 864, 43200), (1000, 865, 46800),
-    (1, 936000, 46800), (1, 936001, 50400),
+    (500, 1909, 79200), (45, 47582, 172800),
+    (20, 29250, 46800), (20, 29251, 50400),
 ])
 def test_workload_budget_and_exact_hour_boundaries(years, hills, expected):
     result = options(years, hills)
     assert result['timeout'] == expected
     assert result['meta']['watershed_timeout'] == dict(
         policy='WRT-01', years=int(years), hillslopes=int(hills),
-        seconds_per_hillslope_year=.05, timeout_seconds=expected,
+        seconds_per_hillslope_year=.05 if int(hills) <= 1908 else .08, timeout_seconds=expected,
         workload_source='controllers', wepp_bin='wepp_260803')
 
 
@@ -62,7 +63,23 @@ def test_owned_legacy_and_modern_inputs_override_stale_controllers(tmp_path, bin
     assert source.read_bytes() == raw
 
 
-@pytest.mark.parametrize('mutation', ['missing', 'empty', 'oversize', 'bad_count', 'zero_years', 'bad_mode', 'binary'])
+def test_full_capacity_prepared_watershed(tmp_path):
+    make_watershed_run(45, range(1, 50001), str(tmp_path), wepp_bin='wepp_261121')
+    result = watershed_timeout_options(
+        SimpleNamespace(runs_dir=str(tmp_path), wepp_bin='wepp_261121'),
+        SimpleNamespace(is_single_storm=False), 43200, prepared_inputs=True)
+    assert result['timeout'] == 50 * 3600
+    assert result['meta']['watershed_timeout']['hillslopes'] == 50000
+
+
+def test_oversized_prepared_file_rejected_before_decode(tmp_path):
+    (tmp_path / 'pw0.run').write_bytes(b'\xff' * (2 * 1024 * 1024 + 1))
+    with pytest.raises(ValueError, match='exceeds 2 MiB'):
+        watershed_timeout_options(SimpleNamespace(runs_dir=str(tmp_path)),
+                                  SimpleNamespace(is_single_storm=False), 43200, prepared_inputs=True)
+
+
+@pytest.mark.parametrize('mutation', ['missing', 'empty', 'bad_count', 'zero_years', 'bad_mode', 'binary'])
 def test_invalid_prepared_input_fails_explicitly(tmp_path, mutation):
     make_watershed_run(100, [1, 2], str(tmp_path), wepp_bin='wepp_260803')
     path = tmp_path / 'pw0.run'
@@ -70,8 +87,6 @@ def test_invalid_prepared_input_fails_explicitly(tmp_path, mutation):
         path.unlink()
     elif mutation == 'empty':
         path.write_bytes(b'')
-    elif mutation == 'oversize':
-        path.write_bytes(b' ' * (1024*1024+1))
     elif mutation == 'binary':
         path.write_bytes(b'\xff')
     else:
