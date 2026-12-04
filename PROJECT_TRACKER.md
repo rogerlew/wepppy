@@ -1913,6 +1913,10 @@ the remaining-run controller plan has no next controller milestone.
 
 ## ✅ Done
 
+### Agriculture scenario comparison report
+
+Implemented locally and validated against the public Forest project. Includes persisted nitrogen pricing and matched fertilizer, runoff, sediment and nutrient comparisons. [Work package](docs/work-packages/20261203_agriculture_scenario_report/package.md)
+
 ### WEPP-WQ dashboard results (2026-12-03)
 
 Implemented annual hillslope maps for six nutrient pathways and matched Omni scenario comparisons. Chromium verified values against native output on the supplied Palouse Agriculture project. [Work package](docs/work-packages/20261203_wepp_wq_dashboard/package.md)

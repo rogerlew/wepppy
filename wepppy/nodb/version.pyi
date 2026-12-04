@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Callable, Iterable, Sequence
+from typing import Callable, ContextManager, Iterable, Sequence
 
 __all__ = [
     "CURRENT_VERSION",
@@ -10,6 +10,7 @@ __all__ = [
     "Migration",
     "ensure_version",
     "read_version",
+    "inspect_existing_version",
     "write_version",
     "copy_version_for_clone",
 ]
@@ -34,6 +35,9 @@ def ensure_version(
 
 
 def read_version(wd: str | Path) -> int: ...
+
+
+def inspect_existing_version(wd: str | Path) -> ContextManager[None]: ...
 
 
 def write_version(wd: str | Path, version: int) -> None: ...

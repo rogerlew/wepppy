@@ -79,3 +79,23 @@ def test_palouse_rejects_an_interchange_without_gregorian_exports(tmp_path, monk
         prepare_inputs(SimpleNamespace(multi_ofe=False, wepp_bin="wepp_261202_wqbeta4"),
                        SimpleNamespace(source_mapping="palouse-agriculture", custom_mapping_relpath=None),
                        None, None, tmp_path, "", None)
+
+
+def test_fertilizer_price_reads_legacy_and_preserves_concurrent_controller_fields(tmp_path):
+    wd = str(tmp_path)
+    controller = WeppWq(wd, "palouse.cfg")
+    path = tmp_path / "weppwq.nodb"
+    original = path.read_bytes()
+    snapshot = WeppWq.load_detached(wd)
+    assert snapshot.nitrogen_fertilizer_price_usd_per_kg_n == pytest.approx(1.19 / 0.45359237)
+    assert path.read_bytes() == original
+    controller.set_control("1", "new control")
+    snapshot.set_nitrogen_fertilizer_price(0)
+    saved = WeppWq.load_detached(wd)
+    assert saved.controls == {"1": "new control\n"}
+    assert saved.nitrogen_fertilizer_price_usd_per_kg_n == 0
+    before_invalid = path.read_bytes()
+    for invalid in ("", None, True, "2.0", -1, float("inf"), float("nan")):
+        with pytest.raises(ValueError, match="finite, nonnegative"):
+            saved.set_nitrogen_fertilizer_price(invalid)
+    assert path.read_bytes() == before_invalid

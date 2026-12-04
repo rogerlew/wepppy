@@ -117,6 +117,8 @@ The beta 2 winter routine uses `ksflag = 1` to allow hourly frost calculations w
 
 ## Comparing results
 
+The [Agriculture scenario comparison report](agriculture-scenario-report.md) specifies the fertilizer partial budget, physical and water quality measures, and shared project price for comparing completed treatments.
+
 Label each Agriculture child with its treatment description in the existing Omni summary. From that row, use the child run browser to locate `wepp/runs/p<ID>.wq.dailyChemicals.txt` for a mapped hillslope. For example, compare surface-layer `RUNOFF-N` (kg nitrate-N/ha) for the same hillslope, OFE and dates in two children. The ordinary Omni row reports discharge and soil loss. These beta comparisons describe modeled hillslope chemistry and water erosion under the recorded weather, snow/frost settings, soil and crop assumptions. Local runoff, sediment and chemistry observations are needed to assess predictive accuracy. [Native output interpretation](../../wepppy/weppcloud/routes/usersum/weppcloud/wepp-wq.md)
 
 ## MVP acceptance

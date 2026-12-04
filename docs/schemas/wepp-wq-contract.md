@@ -50,3 +50,7 @@ Standard Run WEPP on an existing project retains its ordinary run authorization,
 ### Result discovery and visualization
 
 Project read access includes discovery of retained chemistry, GL Dashboard and its scenario results for team members and public project visitors, independent of Internal Beta participation. Input editing and scenario execution keep their existing authorization. The approved dashboard measures and comparison behavior are specified in the [GL Dashboard WEPP-WQ contract](../ui-docs/contracts/gl-dashboard-wepp-wq.md).
+
+## Agriculture report price
+
+The parent WEPP-WQ controller also owns the shared nitrogen material price for the [Agriculture scenario comparison report](agriculture-scenario-report.md#price-units-and-persistence). This project-level report assumption is independent of the per-hillslope simulation controls.

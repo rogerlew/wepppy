@@ -1,0 +1,167 @@
+{% extends "reports/_base_report.htm" %}
+{% import 'controls/_pure_macros.html' as ui with context %}
+{% block report_title %}Agriculture scenario comparison{% endblock %}
+{% block report_unitizer_bootstrap %}{% endblock %}
+{% block head_extras %}
+{{ super() }}
+<script src="{{ static_url('js/agriculture_scenario_report.js') }}" defer></script>
+<style>
+  #ag-report .ag-print { display: none; }
+  #ag-report th small, #ag-report td small { display: block; font-weight: normal; }
+  @media print {
+    body:has(#ag-report) .wc-run-header, #ag-report .ag-screen { display: none !important; }
+    #ag-report .ag-print { display: block; }
+    #ag-report .wc-table-wrapper { overflow: visible; }
+    #ag-report table { width: 100%; min-width: 0; table-layout: fixed; }
+    #ag-report th, #ag-report td { white-space: normal; overflow-wrap: anywhere; }
+    #ag-report tr { break-inside: avoid; }
+    #ag-report h2, #ag-report h3, #ag-report caption { break-after: avoid; }
+  }
+</style>
+{% endblock %}
+
+{% macro measure_table(title, measures) %}
+  <div class="wc-table-wrapper">
+    <table class="wc-table wc-table--dense wc-table--striped">
+      <caption>{{ title }}</caption>
+      <thead><tr><th scope="col">Measure</th><th scope="col">Scenario</th><th scope="col">Annual average</th>
+        {% if report.targets|length > 1 %}<th scope="col">Reduction from reference</th>{% endif %}</tr></thead>
+      {% for key, label, unit, category in measures %}
+      <tbody>
+        {% for target in report.targets %}
+        <tr>
+          {% if loop.first %}<th scope="rowgroup" rowspan="{{ report.targets|length }}">{{ label }}
+            (<span data-unit="{{ unit }}" data-category="{{ category }}">{{ unit }}</span>)
+            <small class="wc-text-muted" data-coverage="{{ key }}"></small></th>{% endif %}
+          <th scope="row">{{ target.label }}</th>
+          <td data-metric="{{ key }}" data-target="{{ target.id }}" data-unit="{{ unit }}" data-category="{{ category }}"></td>
+          {% if report.targets|length > 1 %}<td data-metric="{{ key }}" data-target="{{ target.id }}" data-reduction data-unit="{{ unit }}" data-category="{{ category }}"></td>{% endif %}
+        </tr>
+        {% endfor %}
+      </tbody>
+      {% endfor %}
+    </table>
+  </div>
+{% endmacro %}
+
+{% block report_content %}
+<article class="wc-stack" id="ag-report" data-price-read="{{ read_price_url }}" data-price-save="{{ save_price_url }}">
+  <script type="application/json" id="ag-report-data">{{ {'report': report, 'price': price, 'default_price': default_price}|tojson }}</script>
+  <h1>Agriculture scenario comparison</h1>
+  <p class="ag-print">Project {{ runid }}{% if ron and ron.name %} · {{ ron.name }}{% endif %}</p>
+  <p class="ag-screen"><a href="{{ url_for_run('gl_dashboard.gl_dashboard', runid=runid, config=config) }}">GL Dashboard</a>
+    · <a href="{{ url_for('usersum.view_doc', doc_id='usersum.source.omni') }}#compare-agriculture-scenarios">Report help</a></p>
+  {% if available_targets|length > 1 %}
+  <details class="wc-collapse ag-screen">
+    <summary class="wc-collapse__summary"><span class="wc-collapse__icon"></span><span class="wc-collapse__title">Scenarios to compare</span></summary>
+    <form class="wc-collapse__content wc-stack" id="ag-target-form" method="get">
+      {% for key, label in available_targets %}
+      <label class="wc-choice wc-choice--checkbox">
+        <input type="checkbox" name="omni_scenario" value="{{ key }}"{% if key in selected_targets %} checked{% endif %}>
+        <span class="wc-choice__body"><span class="wc-choice__label">{{ label }}</span></span>
+      </label>
+      {% endfor %}
+      <div><button class="pure-button pure-button-secondary" type="submit">Apply selection</button></div>
+    </form>
+  </details>
+  {% endif %}
+  {% if report.reference is none %}
+    <p>No completed agricultural results are available for this comparison.</p>
+  {% else %}
+    <noscript><p>Enable JavaScript to view scenario values and change comparison settings.</p></noscript>
+    <p role="status" id="ag-load">Loading scenario values…</p>
+    <div class="wc-stack" id="ag-results" hidden>
+      {% if report.targets|length > 1 %}
+      <div class="pure-form ag-screen">
+        <label for="ag-reference">Reference scenario</label>
+        <select id="ag-reference">{% for t in report.targets %}
+          <option value="{{ t.id }}"{% if t.id == report.reference %} selected{% endif %}>{{ t.label }}</option>
+        {% endfor %}</select>
+      </div>
+      {% endif %}
+      <p id="ag-reference-text" {% if report.targets|length > 1 %}class="ag-print"{% endif %}></p>
+      <p id="ag-common"></p>
+      <p id="ag-unmatched" hidden>The selected scenarios have no comparable results on the same agricultural hillslopes and years. Choose a different combination to compare.</p>
+      <section class="wc-stack-sm" aria-labelledby="ag-fertilizer-heading">
+        <h2 id="ag-fertilizer-heading">Fertilizer cost</h2>
+        {% if price is none %}
+        <p>Nitrogen fertilizer price is unavailable for this project.</p>
+        {% elif can_edit_price %}
+        <form id="ag-price-form" class="pure-form ag-screen">
+          {{ ui.numeric_field('ag-price', 'Nitrogen fertilizer price', value=price, min=0, required=True,
+               attrs={'step':'any', 'aria-describedby':'ag-benchmark'}, unit_label='$/kg N', max_width='32rem') }}
+          <button id="ag-save" class="pure-button pure-button-primary" type="submit" disabled>Save price</button>
+        </form>
+        {% endif %}
+        {% if price is not none %}
+        <p id="ag-price-text"{% if can_edit_price %} class="ag-print"{% endif %}></p>
+        <p class="wc-text-muted" id="ag-benchmark">Default based on Pacific Northwest urea for the week ending Nov. 27, 2026. Costs cover fertilizer material only.</p>
+        <p role="status" id="ag-price-status" class="ag-screen"></p>
+        {% endif %}
+        <div class="wc-table-wrapper">
+          <table class="wc-table wc-table--dense wc-table--striped">
+            <caption>Annual average per matched agricultural area</caption>
+            <thead><tr><th scope="col">Scenario and treatment</th><th scope="col">Applied N</th>
+              <th scope="col">Material cost</th>{% if report.targets|length > 1 %}<th scope="col">Savings from reference</th>{% endif %}</tr></thead>
+            <tbody>
+              <tr data-sort-position="top"><td></td><td data-unit="kg/ha/yr" data-category="sm-surface-density-annual"></td>
+                <td data-unit="$/ha" data-category="currency-area"></td>{% if report.targets|length > 1 %}<td data-unit="$/ha" data-category="currency-area"></td>{% endif %}</tr>
+              {% for t in report.targets %}
+              <tr><th scope="row">{{ t.label }}
+                {% if t.treatment != t.label %}<small>{{ t.treatment or 'Treatment unavailable' }}</small>{% endif %}
+                <small data-comparison="{{ t.id }}"></small></th>
+                <td data-metric="applied_n" data-target="{{ t.id }}" data-unit="kg/ha/yr" data-category="sm-surface-density-annual"></td>
+                <td data-metric="cost" data-target="{{ t.id }}" data-unit="$/ha" data-category="currency-area"></td>
+                {% if report.targets|length > 1 %}<td data-metric="cost" data-target="{{ t.id }}" data-reduction data-unit="$/ha" data-category="currency-area"></td>{% endif %}</tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <p data-coverage="applied_n" class="wc-text-muted"></p>
+        {% if report.phase_coverage %}
+        <div class="wc-table-wrapper">
+          <table class="wc-table wc-table--dense wc-table--striped">
+            <caption>Fertilizer per crop occurrence and area growing that crop</caption>
+            <thead><tr><th scope="col">Crop</th><th scope="col">Scenario</th><th scope="col">Applied N (<span data-unit="kg/ha" data-category="sm-surface-density"></span>)</th>
+              <th scope="col">Material cost (<span data-unit="$/ha" data-category="currency-area"></span>)</th></tr></thead>
+            {% for crop in report.phase_coverage %}
+            <tbody>{% for t in report.targets %}
+              <tr>{% if loop.first %}<th scope="rowgroup" rowspan="{{ report.targets|length }}">{{ crop|capitalize }}
+                <small data-phase-coverage="{{ crop }}"></small></th>{% endif %}<th scope="row">{{ t.label }}</th>
+                <td data-phase="{{ crop }}" data-target="{{ t.id }}" data-unit="kg/ha" data-category="sm-surface-density"></td>
+                <td data-phase="{{ crop }}" data-target="{{ t.id }}" data-unit="$/ha" data-category="currency-area"></td></tr>
+            {% endfor %}</tbody>{% endfor %}
+          </table>
+        </div>
+        {% else %}<p>Crop-phase costs are unavailable. Check that the completed crop phases and their fertilizer applications can be identified.</p>{% endif %}
+        <section class="wc-stack-sm" id="ag-break-even" hidden>
+          <h3>Wheat yield needed to cover additional fertilizer</h3>
+          <div class="pure-form ag-screen">
+            {{ ui.numeric_field('ag-wheat-price', 'Wheat price (optional)', unit_label='USD/bu', min=0, attrs={'step':'any'}, max_width='32rem') }}
+          </div>
+          <p class="ag-print" id="ag-wheat-price-text"></p>
+          <ul id="ag-break-even-results"></ul>
+        </section>
+      </section>
+      <section class="wc-stack-sm" aria-labelledby="ag-runoff-heading">
+        <h2 id="ag-runoff-heading">Runoff and erosion</h2>
+        {{ measure_table('Modeled hillslope runoff and sediment delivered from hillslopes', [
+          ('runoff','Runoff depth','mm/yr','xs-distance-annual'),
+          ('sediment','Sediment yield','kg/ha/yr','sm-surface-density-annual')]) }}
+      </section>
+      <section class="wc-stack-sm" aria-labelledby="ag-wq-heading">
+        <h2 id="ag-wq-heading">Water quality</h2>
+        <p>Modeled losses per agricultural area at the hillslope. A positive reduction means the scenario loses less than the reference.</p>
+        {{ measure_table('Nitrogen losses as N', [
+          ('runoff_n','Nitrate-N in surface runoff','kg/ha/yr','sm-surface-density-annual'),
+          ('sediment_n','Organic N carried by sediment','kg/ha/yr','sm-surface-density-annual'),
+          ('vertical_n','Nitrate-N below the soil profile','kg/ha/yr','sm-surface-density-annual')]) }}
+        {{ measure_table('Phosphorus losses as P', [
+          ('runoff_p','Labile P in surface runoff','kg/ha/yr','sm-surface-density-annual'),
+          ('sediment_p','P carried by sediment','kg/ha/yr','sm-surface-density-annual'),
+          ('vertical_p','Labile P below the soil profile','kg/ha/yr','sm-surface-density-annual')]) }}
+      </section>
+    </div>
+  {% endif %}
+</article>
+{% endblock %}
