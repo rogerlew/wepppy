@@ -24,3 +24,5 @@ The report presents extrema with month and hillslope, flags floors, repairs, dew
 ## Validation
 
 The isolated Python selection passed 700 tests. The independent live workflow passed with receipt `9f862607691441d59ec585568c6ffb8e`. The frontend suite passed 129 Jest suites (1,130 tests), its Node checks and lint. Climate/RQ stubtest and the native crate's 24 tests passed. The native Python 3.12 release module tested here has SHA-256 `45e8071962a54e11cfdd397c129fb4830964da69335bc313de24a1fca43d8212`.
+
+The full repository run stopped after 8,193 passes and 275 skips at `tests/rq/test_batch_rq_delete_batch.py::test_delete_batch_rq_handles_missing_workspace` (receipt `b5b80937b3904733946acc8cfa1b58ea`). The assertion expects one catalog lock and observes two. It made the same observation when run alone on the unchanged parent checkout at `3ad0b3307`. The remainder of the full suite was untested under the requested first-failure gate.
