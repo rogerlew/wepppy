@@ -5,7 +5,7 @@ Enable growers and advisers to compare purchased nitrogen cost with erosion and 
 ## Progress
 
 - [x] 2026-12-04 01:17 UTC. Drafted the package and acceptance workflow.
-- [ ] Confirm input artifacts and record calculation decisions.
+- [x] 2026-12-04 01:31 UTC. Confirmed executed fertilizer grades, per-crop calendar, annual physical fields and chemistry on Forest. Reconciled area precision in ADR-0164.
 - [ ] Implement and validate price persistence and units.
 - [ ] Implement and wire report calculations and presentation.
 - [ ] Capture browser, numerical, security and regression evidence.
@@ -31,6 +31,8 @@ Use the Forest run fractious-injustice/palouse-agriculture for read-only compari
 ## Surprises & Discoveries
 
 The wheat application can precede its harvest by a calendar year. Calendar spending and crop-phase spending require different groupings.
+
+The qualification project contains both 221 and 222, but the base is agricultural on only one unchanged hillslope. Comparing all targets there can legitimately show equal costs. The report supports selecting just two children to expose the actual program difference on their shared cropland.
 
 ## Decision Log
 

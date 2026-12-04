@@ -78,6 +78,10 @@ converters: ConverterRegistry = {
         ('km^2', 'm^2'): lambda v: v * 1000000.0,
         ('km^2', 'acre'): lambda v: v * 247.105,
     },
+    'currency-mass': {
+        ('$/kg', '$/lb'): lambda v: v * 0.45359237,
+        ('$/lb', '$/kg'): lambda v: v / 0.45359237,
+    },
     'currency-area': {
         ('$/ha', '$/acre'): lambda v: v * 0.40468564224,
         ('$/acre', '$/ha'): lambda v: v * 2.47105381467,
@@ -227,6 +231,10 @@ precisions: PrecisionRegistry = OrderedDict([
         ('acre', 2),
         ('m^2', 2),
         ('km^2', 2)])
+     ),
+    ('currency-mass', OrderedDict([
+        ('$/kg', 2),
+        ('$/lb', 2)])
      ),
     ('currency-area', OrderedDict([
         ('$/ha', 2),
@@ -438,7 +446,12 @@ class Unitizer(NoDbBase):
     def preferences(self) -> Dict[str, str]:
         """Return the unit preference per measurement class."""
 
-        return self._preferences
+        if 'currency-mass' in self._preferences:
+            return self._preferences
+        area_unit = self._preferences.get('currency-area')
+        english = (area_unit == '$/acre' if area_unit is not None
+                   else self.config_get_bool('unitizer', 'is_english'))
+        return {**self._preferences, 'currency-mass': '$/lb' if english else '$/kg'}
 
     @property
     def is_english(self) -> Optional[bool]:
@@ -602,7 +615,7 @@ class Unitizer(NoDbBase):
                     f'source_unit {source_unit_str!r}'
                 )
         elif canonical_mode == 'project':
-            target_unit_str = self._preferences.get(unit_class)
+            target_unit_str = (self.preferences if unit_class == 'currency-mass' else self._preferences).get(unit_class)
             if target_unit_str is None:
                 return UnitTargetResolution(
                     source_unit=source_unit_str,

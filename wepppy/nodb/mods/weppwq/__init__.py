@@ -1,9 +1,13 @@
 """Run-scoped WEPP hillslope water-quality inputs."""
+import math
 import os
 import tempfile
 from pathlib import Path
 
-from wepppy.nodb.base import NoDbBase
+from wepppy.nodb.base import NoDbBase, NoDbStaleWriteError
+
+
+DEFAULT_NITROGEN_PRICE_USD_PER_KG_N = 1.19 / 0.45359237
 
 
 def management_owns_wq(config: NoDbBase) -> bool:
@@ -37,6 +41,30 @@ class WeppWq(NoDbBase):
             if management_owns_wq(ron):
                 raise ValueError("Management-owned inputs require the WEPP-WQ module.")
         return None
+
+    @property
+    def nitrogen_fertilizer_price_usd_per_kg_n(self):
+        return getattr(self, "_nitrogen_fertilizer_price_usd_per_kg_n", DEFAULT_NITROGEN_PRICE_USD_PER_KG_N)
+
+    def set_nitrogen_fertilizer_price(self, price):
+        """Persist the shared report assumption without changing model inputs."""
+        if isinstance(price, bool) or not isinstance(price, (float, int)):
+            raise ValueError("Enter a finite, nonnegative nitrogen price.")
+        try:
+            price = float(price)
+        except OverflowError as exc:
+            raise ValueError("Enter a finite, nonnegative nitrogen price.") from exc
+        if not math.isfinite(price) or price < 0:
+            raise ValueError("Enter a finite, nonnegative nitrogen price.")
+        for attempt in range(2):
+            try:
+                with self.locked():
+                    self.recover_mutation_state()
+                    self._nitrogen_fertilizer_price_usd_per_kg_n = price
+                return
+            except NoDbStaleWriteError:
+                if attempt:
+                    raise
 
     @property
     def controls(self):

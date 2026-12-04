@@ -21,7 +21,17 @@ from .project_bp import set_project_mod_state
 from wepppy.weppcloud.utils.cap_guard import requires_cap
 
 
+from .agriculture_report import agriculture_report, agriculture_report_price, agriculture_report_price_read
+
+
 omni_bp = Blueprint('omni', __name__)
+omni_bp.add_url_rule("/runs/<string:runid>/<config>/report/agriculture_scenarios",
+                     view_func=agriculture_report, strict_slashes=False)
+omni_bp.add_url_rule("/runs/<string:runid>/<config>/tasks/agriculture_report_price",
+                     view_func=agriculture_report_price, methods=["POST"])
+omni_bp.add_url_rule("/runs/<string:runid>/<config>/api/agriculture_report_price",
+                     view_func=agriculture_report_price_read)
+
 
 def _summarize_omni_outlet_metrics(df_report, scenario_names):
     scenarios = []

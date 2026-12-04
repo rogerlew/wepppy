@@ -326,6 +326,41 @@
     {
       "conversions": [
         {
+          "from": "$/kg",
+          "offset": 0.0,
+          "scale": 0.45359237,
+          "to": "$/lb"
+        },
+        {
+          "from": "$/lb",
+          "offset": 0.0,
+          "scale": 2.20462262185,
+          "to": "$/kg"
+        }
+      ],
+      "defaultIndex": 1,
+      "key": "currency-mass",
+      "label": "Currency Mass",
+      "units": [
+        {
+          "htmlLabel": "$/kg",
+          "key": "$/kg",
+          "label": "$/kg",
+          "precision": 2,
+          "token": "usd_kg"
+        },
+        {
+          "htmlLabel": "$/lb",
+          "key": "$/lb",
+          "label": "$/lb",
+          "precision": 2,
+          "token": "usd_lb"
+        }
+      ]
+    },
+    {
+      "conversions": [
+        {
           "from": "$/acre",
           "offset": 0.0,
           "scale": 2.47105381467,
@@ -1366,11 +1401,15 @@
     "tonne_yr": "tonne/yr",
     "usd_acre": "$/acre",
     "usd_ha": "$/ha",
+    "usd_kg": "$/kg",
+    "usd_lb": "$/lb",
     "\u00b5g_L": "\u00b5g/L"
   },
   "unitToCategory": {
     "$/acre": "currency-area",
     "$/ha": "currency-area",
+    "$/kg": "currency-mass",
+    "$/lb": "currency-mass",
     "N/m^2": "shear-stress",
     "acre": "area",
     "acre-ft/yr": "area-xs-distance-annual",

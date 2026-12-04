@@ -35,6 +35,16 @@ Use **Omni Contrasts** when you need a more specific question answered, such as:
 
 For a burned-versus-unburned comparison, prefer adding an Omni `undisturbed` scenario instead of creating a separate forked run. That path is faster in wall time and keeps the comparison available directly in scenario-aware tools such as GL-Dashboard and Storm Event Analyzer.
 
+## Compare Agriculture scenarios
+
+On the parent Palouse Agriculture project, open **Omni Scenarios → Agriculture scenario comparison**. Use **Scenarios to compare** to select the treatments, then choose the reference. Positive savings mean the alternative uses less fertilizer money than the reference. A positive nutrient reduction means the alternative loses less of that nutrient through the named pathway. Open **GL Dashboard** to see where the hillslope results differ.
+
+The shared price is in dollars per pound or kilogram of actual nitrogen. The starting price uses Pacific Northwest urea prices for the week ending November 27, 2026. To use a local 34-0-0 ammonium nitrate quote, divide its price per US short ton by 680 to get dollars per pound of N. An editor can enter a price, preview its effect and choose **Save price**. Saving updates the assumption for everyone comparing this project's scenarios. Freight, application costs and crop revenue are separate.
+
+Read the annual fertilizer cost per matched agricultural area and the crop-phase cost per area growing that crop. For example, cutting 45 lb N/acre at $1.19/lb N saves $53.55 per wheat acre and averages $26.78/acre/year across a complete two-year wheat–lentil rotation. For comparable wheat treatments, enter the wheat price for this view to see the extra yield needed to pay for the higher nitrogen rate. The threshold describes what the higher-rate treatment would need to earn. Local yield observations can help you judge whether that response is realistic.
+
+Check the matched years and agricultural area before interpreting runoff, sediment or nutrient changes. An unavailable value means the report lacks usable results on that comparison basis. Zero means the modeled value was zero. The nutrient measures describe hillslope losses in surface runoff, attached to sediment, or below the modeled soil profile.
+
 ## Before You Begin
 
 Use an **undisturbed or burned project as the baseline**, with no treatments

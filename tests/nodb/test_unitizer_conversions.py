@@ -36,6 +36,8 @@ def map_data():
         ("weight", "tonne", "ton", 1.10231),
         ("weight-annual", "ton/yr", "tonne/yr", 0.90718474),
         ("weight-annual", "tonne/yr", "ton/yr", 1.10231),
+        ("currency-mass", "$/lb", "$/kg", 1 / 0.45359237),
+        ("currency-mass", "$/kg", "$/lb", 0.45359237),
         ("currency-area", "$/acre", "$/ha", 2.47105381467),
         ("currency-area", "$/ha", "$/acre", 0.40468564224),
     ],
@@ -50,6 +52,7 @@ def test_conversion_factors(map_data, category, from_unit, to_unit, expected):
     [
         ("weight", "ton", "tonne"),
         ("weight-annual", "ton/yr", "tonne/yr"),
+        ("currency-mass", "$/lb", "$/kg"),
         ("currency-area", "$/acre", "$/ha"),
     ],
 )
@@ -57,3 +60,15 @@ def test_round_trip_consistency(map_data, category, unit_a, unit_b):
     forward = _conversion(map_data, category, unit_a, unit_b)["scale"]
     backward = _conversion(map_data, category, unit_b, unit_a)["scale"]
     assert forward * backward == pytest.approx(1.0, rel=1e-4)
+
+@pytest.mark.parametrize("stored_area, english, expected", [
+    ("$/acre", False, "$/lb"), ("$/ha", True, "$/kg"), (None, True, "$/lb"), (None, False, "$/kg"),
+])
+def test_legacy_mass_price_preferences_are_read_only(stored_area, english, expected, monkeypatch):
+    from wepppy.nodb.unitizer import Unitizer
+
+    units = object.__new__(Unitizer)
+    units._preferences = {"currency-area": stored_area} if stored_area else {}
+    monkeypatch.setattr(Unitizer, "config_get_bool", lambda *args: english)
+    assert units.preferences["currency-mass"] == expected
+    assert "currency-mass" not in units._preferences

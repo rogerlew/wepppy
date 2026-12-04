@@ -6,9 +6,10 @@ import logging
 import os
 import tempfile
 import threading
+from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Callable, Iterable, Sequence
+from typing import Callable, Iterable, Iterator, Sequence
 
 logger = logging.getLogger(__name__)
 
@@ -61,6 +62,21 @@ def _get_inflight() -> set[str]:
         inflight = set()
         setattr(_migration_stack, "value", inflight)
     return inflight
+
+
+@contextmanager
+def inspect_existing_version(wd: str | Path) -> Iterator[None]:
+    """Make nested schema checks in this synchronous inspection read-only."""
+    key = str(Path(wd).resolve())
+    inflight = _get_inflight()
+    if key in inflight:
+        yield
+        return
+    inflight.add(key)
+    try:
+        yield
+    finally:
+        inflight.remove(key)
 
 
 def _version_file(wd: Path) -> Path:
@@ -235,6 +251,7 @@ __all__ = [
     "Migration",
     "ensure_version",
     "read_version",
+    "inspect_existing_version",
     "write_version",
     "copy_version_for_clone",
 ]
