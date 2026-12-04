@@ -49,37 +49,11 @@
         </a>
       {% endif %}
       {% if current_user.is_authenticated %}
-        {% if current_user.has_role('Admin') or current_user.has_role('Root') %}
-          <a class="pure-button pure-button-secondary"
-             href="{{ url_for('rq_info_details.rq_info_details') }}"
-             rel="noopener">
-            RQ Info
-          </a>
-        {% endif %}
         {% if current_user.has_role('Admin') %}
-          <a class="pure-button pure-button-secondary"
-             href="{{ url_for('run_sync_dashboard.run_sync_dashboard') }}"
-             rel="noopener">
-            Run Sync
-          </a>
           <a class="pure-button pure-button-secondary"
              href="{{ url_for('batch_runner.create_batch_project') }}"
              rel="noopener">
             Create Batch Run
-          </a>
-        {% endif %}
-        {% if current_user.has_role('Root') %}
-          <a class="pure-button pure-button-secondary"
-             href="{{ url_for('admin.usermod') }}"
-             rel="noopener">
-            Usermod
-          </a>
-        {% endif %}
-        {% if current_user.has_role('Root') or current_user.has_role('Admin') or current_user.has_role('Dev') %}
-          <a class="pure-button pure-button-secondary"
-             href="{{ url_for('admin.runid_query') }}"
-             rel="noopener">
-            Runid Query
           </a>
         {% endif %}
         <a class="pure-button pure-button-secondary"
@@ -90,6 +64,23 @@
       {% endif %}
     </div>
   </details>
+  {% if current_user.is_authenticated and current_user.has_role('Admin') %}
+  <details class="wc-nav__menu" name="interfaces-navigation">
+    <summary class="wc-nav__menu-button">Admin</summary>
+    <div class="wc-nav__menu-content">
+      <a class="pure-button pure-button-secondary" href="{{ url_for('rq_info_details.rq_info_details') }}">RQ Info</a>
+      <a class="pure-button pure-button-secondary" href="{{ url_for('admin.runid_query') }}">Runid Query</a>
+      <a class="pure-button pure-button-secondary" href="{{ url_for('admin.feature_access') }}">Feature Access</a>
+      {% if current_user.has_role('Root') %}
+      <div class="wc-interfaces-nav__group" role="group" aria-labelledby="admin-root-label">
+        <span id="admin-root-label">Admin + Root</span>
+        <a class="pure-button pure-button-secondary" href="{{ url_for('run_sync_dashboard.run_sync_dashboard') }}">Run Sync</a>
+        <a class="pure-button pure-button-secondary" href="{{ url_for('admin.usermod') }}">Usermod</a>
+      </div>
+      {% endif %}
+    </div>
+  </details>
+  {% endif %}
 </nav>
 {% endblock %}
 

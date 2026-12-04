@@ -207,7 +207,7 @@ func (v *Validator) Authorize(r *http.Request, run, channel, service string) (Gr
 	_, operation := claims["operation"]
 	_, job := claims["job_id"]
 	_, scopedChannel := claims["channel"]
-	if operation || job || scopedChannel {
+	if channel == "run_sync" || operation || job || scopedChannel {
 		if service != "status" || channel != "run_sync" || str(claims, "operation") != "run-sync" ||
 			str(claims, "channel") != channel || !idPattern.MatchString(str(claims, "job_id")) {
 			return Grant{}, http.StatusForbidden

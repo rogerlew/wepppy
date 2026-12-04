@@ -14,7 +14,7 @@ The worker writes the saved input as `p<ID>.wq` in the scenario's runs directory
 
 ## Palouse Agriculture
 
-Ask a Root administrator for the **Palouse Agriculture** feature group and acknowledge Internal access on your Profile. Then open **Interfaces** and scroll to the end of **Site Specific Resources**. Under **WEPP-WQ for Palouse Agriculture**, choose **Start Palouse Agriculture run**.
+Ask someone with the Admin role for the **Palouse Agriculture** feature group and acknowledge Internal access on your Profile. Then open **Interfaces** and scroll to the end of **Site Specific Resources**. Under **WEPP-WQ for Palouse Agriculture**, choose **Start Palouse Agriculture run**.
 
 The run map opens with the **Palouse Hills boundary** outlined. Choose a processing extent that overlaps this region.
 

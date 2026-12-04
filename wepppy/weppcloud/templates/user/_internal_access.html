@@ -1,7 +1,6 @@
 {% import "controls/_pure_macros.html" as ui %}
 <section aria-labelledby="internal-access-heading" class="wc-stack" data-internal-access>
   <h2 id="internal-access-heading">Internal feature access</h2>
-  {% if user.has_role('Root') %}<p><a href="{{ url_for('admin.feature_access') }}">Manage feature groups and decision history</a></p>{% endif %}
   {% if internal_access.error_id %}
     <p class="wc-alert wc-alert--warning" role="status">Feature access status is temporarily unavailable. Reload to retry. Reference: {{ internal_access.error_id }}</p>
   {% else %}

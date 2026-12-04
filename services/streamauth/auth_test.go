@@ -158,6 +158,7 @@ func TestStrictClaimsRotationAndOperation(t *testing.T) {
 		}
 	}
 	check(signed(t, claimsFor("status")), "wepp", "status", 0)
+	check(signed(t, claimsFor("status")), "run_sync", "status", 403)
 	for _, field := range []string{"session_id", "jti", "sub", "iat", "nbf", "exp"} {
 		c := claimsFor("status")
 		delete(c, field)
