@@ -589,6 +589,11 @@ Feedback mechanisms:
 
 ## 📋 Backlog
 
+### Fork copy stall detection
+
+Reviewed implementation plan for per-task stall detection and continuous fork/archive dispatch. [Work package](docs/work-packages/20261203_fork_stall_detection/package.md)
+
+
 ### Features Export standalone GeoJSON compatibility
 
 **Status**: Backlog; existing format limitation observed during MOFE validation.
