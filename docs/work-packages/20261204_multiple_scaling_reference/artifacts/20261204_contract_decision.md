@@ -19,3 +19,7 @@ For both modes retain reference coordinates, source and units, affected month an
 ## Canonical promotion and review
 
 Amend the applicable climate domain contract and reference it from the upload/state contract as needed. Start with `docs/schemas/climate-precipitation-scaling-contract.md`, `docs/schemas/rq-controller-state-contract.md` (upload authority), `docs/ui-docs/controller-contract.md`, and the existing upload endpoint schema. Check the PRISM historic contract for mode overlap. Preserve canonical RQ errors and NoDb persistence/rollback. Resolve omission after a saved file-location choice, field exposure, diagnostic destination and zero policy explicitly at checkpoint. Record two independent read-only reviews and their dispositions and commit the ratified contract as a standalone ancestor before runtime edits.
+
+## Execution checkpoint
+
+The operator directed execution of the package on 2026-12-04 UTC. The normative resolution is in docs/schemas/climate-precipitation-scaling-contract.md under Multiple Scaling Reference Location and docs/schemas/rq-controller-state-contract.md under User-defined Multiple climate upload reference. Omitted means centroid even after a file-location upload. Preserve the established daily floor, reject a breakpoint zero denominator and report objective anomalies in the climate report. Availability follows the existing Multiple upload path.
