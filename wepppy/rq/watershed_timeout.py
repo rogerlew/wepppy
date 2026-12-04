@@ -7,7 +7,8 @@ import re
 from typing import Any
 
 __all__ = ["watershed_timeout_options"]
-_MAX_RUN_BYTES = 1024 * 1024
+# Fits generated pass records for the native 50,000-hillslope capacity.
+_MAX_RUN_BYTES = 2 * 1024 * 1024
 _MAX_TIMEOUT_SECONDS = 2**31 - 1
 
 
@@ -24,7 +25,7 @@ def _prepared_workload(runs_dir: str) -> tuple[int, int]:
     with (Path(runs_dir) / "pw0.run").open("rb") as stream:
         raw = stream.read(_MAX_RUN_BYTES + 1)
     if len(raw) > _MAX_RUN_BYTES:
-        raise ValueError("Watershed timeout input pw0.run exceeds 1 MiB.")
+        raise ValueError("Watershed timeout input pw0.run exceeds 2 MiB.")
     lines = [part for line in raw.decode("utf-8-sig").splitlines()
              if (part := line.partition("#")[0].strip())]
     if len(lines) < 7 or lines[2:4] != ["1", "2"]:
@@ -59,14 +60,15 @@ def watershed_timeout_options(
         hillslopes = _positive_integer(wepp.watershed_instance.sub_n, "hillslope count")
         source = "controllers"
     base_timeout = _positive_integer(base_timeout, "base timeout")
-    # 0.05 seconds / 3600 seconds per hour = 1 / 72000. Integer arithmetic
-    # keeps exact hour boundaries stable without float rounding or overflow.
-    hours = max(12, (years * hillslopes + 71999) // 72000)
+    # Use integer centiseconds to round exact hour boundaries consistently.
+    rate_centiseconds = 5 if hillslopes <= 1908 else 8
+    workload_centiseconds = years * hillslopes * rate_centiseconds
+    hours = max(12, (workload_centiseconds + 359999) // 360000)
     timeout = max(base_timeout, hours * 3600)
     if timeout > _MAX_TIMEOUT_SECONDS:
         raise ValueError("Watershed timeout exceeds the supported RQ alarm range.")
     return {"timeout": timeout, "meta": {"watershed_timeout": {
         "policy": "WRT-01", "years": years, "hillslopes": hillslopes,
-        "seconds_per_hillslope_year": 0.05, "timeout_seconds": timeout,
+        "seconds_per_hillslope_year": rate_centiseconds / 100, "timeout_seconds": timeout,
         "workload_source": source, "wepp_bin": wepp.wepp_bin,
     }}}
