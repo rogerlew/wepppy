@@ -2,7 +2,7 @@
 
 ## Status and Scope
 
-Implemented as of `43be30d31` and validated in the development Compose stack on 2026-09-07. Production enablement remains operator-controlled. This policy governs `POST /rq-engine/create/` (including `/rq-engine/api/create/`) and `/interfaces/` only. Fork, archive restore, builder, batch, and test-only creation retain their existing authorization contracts. This is not a site-wide prohibition on anonymous run allocation.
+Implemented as of `43be30d31` and validated in the development Compose stack on 2026-09-07. Production enablement remains operator-controlled. The anonymous-creation policy governs `POST /rq-engine/create/` (including `/rq-engine/api/create/`) and `/interfaces/` only. This document also describes the signed-in legacy configuration catalog. Fork, archive restore, builder, batch, and test-only creation retain their existing authorization contracts. This is not a site-wide prohibition on anonymous run allocation.
 
 ## Configuration
 
@@ -42,3 +42,10 @@ Named-preset initialization failures also follow [creation initialization diagno
 Every failed response from either named-preset create alias also follows
 [creation failure coverage](rq-response-contract.md#named-preset-creation-failure-coverage),
 including validation/authentication errors and otherwise unhandled exceptions.
+
+## Legacy configuration catalog
+
+The separate login-required `/create/` page is for advanced users. Recommend
+Config Builder for new projects and link to it above the catalog. Explain that
+most listed configurations are obsolete and that existing projects still
+reference them. Offer one default create action per listed configuration.
