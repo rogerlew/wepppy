@@ -240,7 +240,7 @@ to another model automatically.
 - Single (`0`), Multiple (`1`).
 
 **Notes**
-- In this mode, **Upload .cli** is the primary action.
+- Before selecting **Upload .cli**, apply any precipitation scaling to the daily values in your file. For an 80% increase, multiply each daily precipitation amount by 1.8. The Post-CLIGEN scaling controls apply when WEPPcloud builds a climate.
 - The Climate summary shows the single-storm deprecation advisory for a file
   with one event record. WEPP can run a valid individual event file. A successful
   replacement refreshes the summary and its advisory. The previous climate

@@ -565,6 +565,11 @@
     ] %}
 
     <section class="wc-stack">
+      <p class="wc-field__help" data-climate-section="upload"{% if selected_catalog_id != 'user_defined_cli' %} hidden{% endif %}>
+        For a user-defined climate, scale the daily precipitation in your .cli file before uploading it.
+        For example, multiply each daily amount by 1.8 for an 80% increase.
+        The scaling options below apply when WEPPcloud builds a climate.
+      </p>
       {{ ui.radio_group(
            "precip_scaling_mode",
            label="Post-CLIGEN precipitation scaling",
