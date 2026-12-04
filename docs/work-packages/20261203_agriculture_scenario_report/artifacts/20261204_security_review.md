@@ -1,0 +1,3 @@
+# Agriculture report security review
+
+Implementation review pending. An independent reviewer must record the revision, routes, identities, evidence and disposition of each finding. Check the public/private read boundary, parent project edit authority, CSRF, direct requests with another project or child reference, canonical scenario membership and path resolution. Verify that reads and rejected writes preserve NoDb and input artifacts. Confirm legitimate saves survive reload without modifying child settings or model inputs. Capture the actual browser-to-handler and handler-to-NoDb behavior on a writable copy. Record residual risk and reviewer verdict before closeout.
