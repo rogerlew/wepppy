@@ -38,11 +38,16 @@ const featureId = feature => Number(feature.properties.WeppID ?? feature.propert
 const missingColor = [169, 169, 169, 195];
 
 export function createWaterQuality({ ctx, getState, subscribe, query, applyLayers, deselectOtherLayers, activateGraph, computeBoxStats, scenarioColor, deck, viridisColor, rdbuColor }) {
-  const toggle = document.getElementById('gl-wq-map');
-  if (!toggle || !ctx.waterQualityTargets?.length) return null;
+  if (!ctx.waterQualityTargets?.length) return null;
+  const toggle = element('input');
+  toggle.type = 'radio';
+  toggle.name = 'subcatchment-overlay';
+  toggle.id = 'gl-wq-map';
   const paths = ctx.waterQualityTargets;
   const data = createWaterQualityData(query, ctx.flowDuration?.queryScenarioPath);
-  const map = viewControls(document.getElementById('gl-wq-map-options'));
+  const map = viewControls(element('div'));
+  map.root.id = 'gl-wq-map-options';
+  map.root.hidden = true;
   const graph = viewControls(element('div'));
   const targets = element('fieldset');
   targets.append(element('legend', 'Scenarios'));
@@ -109,10 +114,10 @@ export function createWaterQuality({ ctx, getState, subscribe, query, applyLayer
     if (map.root.hidden) return;
     const compare = Boolean(path && getState().comparisonMode);
     if (compare && !paths.includes('')) {
-      map.status.textContent = 'The base has no water quality results for comparison.';
+      map.status.textContent = 'The base has no WEPP-WQ results for comparison.';
       return;
     }
-    map.status.textContent = 'Loading water quality results…';
+    map.status.textContent = 'Loading WEPP-WQ results…';
     try {
       const result = await selection(map, compare ? [path, ''] : [path], generation);
       if (!result) return;
@@ -184,7 +189,7 @@ export function createWaterQuality({ ctx, getState, subscribe, query, applyLayer
     const generation = ++graph.generation;
     graph.retry.hidden = true;
     const selected = selectedPaths.slice();
-    graph.status.textContent = 'Loading water quality results…';
+    graph.status.textContent = 'Loading WEPP-WQ results…';
     try {
       if (!selected.length) {
         graph.year.replaceChildren();
@@ -223,7 +228,7 @@ export function createWaterQuality({ ctx, getState, subscribe, query, applyLayer
     };
   }
   function deselect() {
-    if (!toggle.checked && !mapped) return;
+    if (!toggle.checked && map.root.hidden) return;
     toggle.checked = false;
     refreshMap();
   }
@@ -244,6 +249,7 @@ export function createWaterQuality({ ctx, getState, subscribe, query, applyLayer
   toggle.disabled = !paths.includes(getState().currentScenarioPath || '');
   graph.root.hidden = true;
   return { layer, deselect, refreshMap, graphData, graphControls: graph.root,
+    mapToggle: toggle, mapControls: map.root,
     isMapSelected: () => toggle.checked && !toggle.disabled,
     tooltip: info => info?.layer?.id?.startsWith('wepp-wq') && info.object ? { text: describe(featureId(info.object)) } : null };
 }

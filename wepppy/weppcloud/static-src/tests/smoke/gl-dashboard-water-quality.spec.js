@@ -8,7 +8,13 @@ test('public map and matched Omni graph resolve annual chemistry', async ({ page
   await page.goto(url);
   await page.waitForFunction(() => typeof window.glDashboardSetScenario === 'function');
   const map = page.locator('#gl-wq-map-options');
-  const toggle = page.locator('#gl-wq-map');
+  const groups = page.locator('#gl-layer-list > details.gl-layer-details');
+  const event = groups.filter({ has: page.locator('summary.gl-layer-group', { hasText: /^WEPP Event$/ }) });
+  const wq = event.locator('xpath=following-sibling::*[1]');
+  await expect(wq.locator('summary.gl-layer-group')).toHaveText('WEPP-WQ', { timeout: 60000 });
+  await expect(page.locator('#gl-wq-map')).toHaveCount(1);
+  if (!await wq.evaluate(el => el.open)) await wq.locator('summary').click();
+  const toggle = wq.getByRole('radio', { name: 'Annual nutrient flux' });
   await toggle.check();
   const inspector = map.getByLabel('Inspect hillslope');
   await expect(inspector.locator('option[value="1"]')).toHaveCount(1, { timeout: 60000 });
@@ -36,7 +42,7 @@ test('public map and matched Omni graph resolve annual chemistry', async ({ page
   await expect(page.locator('#gl-wq-legend')).toContainText('Base minus agriculture_201');
   const omni = page.locator('details').filter({ has: page.locator('#graph-omni-water-quality') });
   if (!await omni.evaluate(el => el.open)) await omni.locator('summary').click();
-  await omni.locator('#graph-omni-water-quality').check();
+  await omni.getByRole('radio', { name: 'WEPP-WQ', exact: true }).check();
   const stats = omni.getByRole('status');
   await expect(stats).toContainText('Matched hillslopes 144', { timeout: 60000 });
   await expect(stats).toContainText('agriculture_201 — min 0, q1 0.014, median 0.017, q3 0.019, max 0.052');
@@ -49,4 +55,11 @@ test('public map and matched Omni graph resolve annual chemistry', async ({ page
   await picker.getByText('agriculture_203', { exact: true }).click();
   await expect(stats).toHaveText('Select a scenario.');
   await expect(picker).toBeVisible();
+
+  const eventRadio = event.getByRole('radio').first();
+  if (!await event.evaluate(el => el.open)) await event.locator('summary').click();
+  await eventRadio.check();
+  await expect(toggle).not.toBeChecked();
+  await expect(map).toBeHidden();
+  await expect(page.locator('#gl-wq-legend')).toBeEmpty();
 });

@@ -35,7 +35,7 @@ function byShape(shapes, expression) {
 
 export function annualPayload(shapes, year, measure) {
   if (!Number.isInteger(year) || year < 1 || year > 9999 || !measures.includes(measure) || !shapes.size) {
-    throw new Error('Invalid water quality selection.');
+    throw new Error('Invalid WEPP-WQ selection.');
   }
   const days = daysIn(year);
   const expected = byShape(shapes, layers => layers.length);
@@ -80,10 +80,10 @@ export function createWaterQualityData(query, queryScenarioPath) {
     } catch (error) {
       // Catalog preparation supplies its own Retry control.
       if (error.name === 'AbortError' || error.code === 'catalog_preparation') throw error;
-      throw new WaterQualityReadError('Could not load water quality results.', { cause: error });
+      throw new WaterQualityReadError('Could not load WEPP-WQ results.', { cause: error });
     }
     if (!Array.isArray(result?.records) || result.records.length !== result.row_count) {
-      throw new WaterQualityReadError('Could not read the water quality summary.');
+      throw new WaterQualityReadError('Could not read the WEPP-WQ summary.');
     }
     return result.records;
   }

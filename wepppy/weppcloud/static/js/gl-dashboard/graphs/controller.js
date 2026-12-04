@@ -163,7 +163,7 @@ export function createGraphController({
     ensureGraphExpanded();
     if (key === 'flow-duration' || key === 'omni-water-quality') {
       getGraph()?.hide();
-      if (graphEmptyEl) { graphEmptyEl.textContent = key === 'flow-duration' ? 'Loading daily flow records…' : 'Loading water quality results…'; graphEmptyEl.style.display = ''; }
+      if (graphEmptyEl) { graphEmptyEl.textContent = key === 'flow-duration' ? 'Loading daily flow records…' : 'Loading WEPP-WQ results…'; graphEmptyEl.style.display = ''; }
     }
     const keepFocus = options.keepFocus || false;
     const graphOptions = options.graphOptions;
