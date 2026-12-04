@@ -1,0 +1,20 @@
+{% extends "utilities/layout.htm" %}
+{% set description = "Convert a zipped shapefile to GeoJSON or GeoParquet, or a GeoParquet file to WGS84 GeoJSON." %}
+{% block notice %}WEPPcloud processes your file on its server when you choose <strong>Inspect Upload</strong> or <strong>Convert and Download</strong>.{% endblock %}
+{% block input %}
+<details><summary>What is retained?</summary><p>WEPPcloud normally deletes temporary files after each request and retries failed cleanup. Anyone with the temporary download metadata link can see the filename, geographic extent and field names. The summary also includes file sizes and fingerprints. Service logs include feature counts and conversion settings.</p></details>
+<form class="pure-form pure-form-stacked" id="shape-form" data-service-mount="{{ service_mount }}" method="post">
+  <label for="archive">Upload file</label>
+  <input type="file" id="archive" accept=".zip,.parquet,.geoparquet">
+  <p>GeoParquet 1.0 or 1.1 requires one WKB geometry column, scalar attributes and uncompressed or Snappy data.</p>
+  <label for="format">Output format</label>
+  <select id="format"><option value="geojson">GeoJSON</option><option value="geoparquet">GeoParquet</option></select>
+  <label for="crs">Coordinate system</label>
+  <select id="crs"><option value="same_as_shapefile">Source CRS</option><option value="wgs84">WGS84</option><option value="utm_wepppy_upper_left">UTM (automatic)</option></select>
+  <div class="wc-button-row">
+    <button class="pure-button pure-button-secondary" type="button" id="inspect">Inspect Upload</button>
+    <button class="pure-button" type="button" id="convert">Convert and Download</button>
+  </div>
+</form>
+{% endblock %}
+{% block result %}<h2>File summary</h2><div id="summary"></div>{% endblock %}

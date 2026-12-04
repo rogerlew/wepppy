@@ -68,10 +68,12 @@ config_logging(logging.INFO)
 logger = logging.getLogger(__name__)
 
 from wepppy.weppcloud.request import PayloadRequest
+from wepppy.weppcloud.routes.utilities import bound_markdown_request
 
 app = Flask(__name__)
 app.request_class = PayloadRequest
 config_app(app)
+app.before_request(bound_markdown_request)
 csrf = CSRFProtect(app)
 init_agent_jwt(app)
 init_profile_coverage(app)

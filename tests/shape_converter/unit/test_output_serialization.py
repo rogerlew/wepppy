@@ -76,4 +76,8 @@ def test_serialize_geoparquet_unknown_crs_warning() -> None:
         target_crs=None,
     )
 
-    assert any("omitted" in warning for warning in artifact.warnings)
+    pq = pytest.importorskip("pyarrow.parquet")
+    table = pq.read_table(io.BytesIO(artifact.content))
+    geo = json.loads(table.schema.metadata[b"geo"])
+    assert geo["columns"][geo["primary_column"]]["crs"] is None
+    assert any("unknown" in warning.lower() for warning in artifact.warnings)

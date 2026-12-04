@@ -592,6 +592,7 @@ Feedback mechanisms:
 ## 📋 Backlog
 
 
+
 ### Features Export standalone GeoJSON compatibility
 
 **Status**: Backlog; existing format limitation observed during MOFE validation.
@@ -1920,6 +1921,8 @@ the remaining-run controller plan has no next controller milestone.
 ---
 
 ## ✅ Done
+
+- [Public Utilities on Interfaces](docs/work-packages/20261204_interfaces_utilities/package.md) — Deployed and verified on Forest. Operator confirmed Word paste.
 
 ### Agriculture scenario comparison report
 
