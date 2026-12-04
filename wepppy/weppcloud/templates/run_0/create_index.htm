@@ -2,53 +2,91 @@
 {% import "shared/cap_macros.htm" as cap_macros %}
 
 {% block title %}Create Run{% endblock %}
-{% block body_container_class %}wc-container wc-container--fluid{% endblock %}
+{% block head_extras %}
+  <style>
+    .wc-create-index { max-width: 52rem; margin-inline: auto; }
+    .wc-create-index h1 { margin: 0 0 1rem; font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.15; }
+    .wc-create-notice {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      padding: clamp(1rem, 3vw, 1.5rem);
+      border-inline-start: 4px solid var(--wc-color-attention);
+      border-radius: var(--wc-radius-sm);
+      background: var(--wc-warning-bg);
+    }
+    .wc-create-notice > div { flex: 1 1 28rem; }
+    .wc-create-notice p { margin: .4rem 0 0; }
+    .wc-create-catalog {
+      margin-top: 1.75rem;
+      border: 1px solid var(--wc-color-border);
+      border-radius: var(--wc-radius-sm);
+      background: var(--wc-color-surface);
+    }
+    .wc-create-catalog table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+    .wc-create-catalog th, .wc-create-catalog td {
+      padding: .5rem 1rem;
+      text-align: start;
+      overflow-wrap: anywhere;
+      border-bottom: 1px solid var(--wc-color-border);
+    }
+    .wc-create-catalog thead { background: var(--wc-color-surface-alt); }
+    .wc-create-catalog thead th { padding-block: .75rem; }
+    .wc-create-catalog th:last-child, .wc-create-catalog td:last-child { width: 7rem; text-align: end; }
+    .wc-create-catalog tr:last-child td { border-bottom: 0; }
+    .wc-create-catalog .wc-run-button { width: auto; }
+    .wc-create-catalog td:first-child { font-family: var(--wc-font-mono, monospace); font-size: .9375rem; }
+  </style>
+{% endblock %}
 
 {% block body %}
-  <section class="wc-panel wc-stack wc-create-index">
-    <h1>Create a run</h1>
-    <p class="wc-text-muted">Choose a configuration to start a new run.</p>
+  <section class="wc-create-index">
+    <h1>Legacy configurations</h1>
+    <div class="wc-create-notice">
+      <div>
+        <strong>Use Config Builder for new projects.</strong>
+        <p>This list is for advanced users only. Most of these configurations are obsolete.
+          We keep them because existing projects depend on them.</p>
+      </div>
+      <a class="pure-button pure-button-primary" href="{{ url_for('weppcloud_site.config_builder') }}">Config Builder</a>
+    </div>
     {% if current_user.is_anonymous %}
       <p class="wc-text-muted">Anonymous create requires verification.</p>
       {{ cap_macros.cap_prompt("create-index", "cap-create-index", cap_base_url, cap_site_key) }}
     {% endif %}
 
-    <div class="wc-table-wrapper">
-      <table class="pure-table wc-table">
+    <div class="wc-create-catalog">
+      <table aria-label="Legacy configurations">
         <thead>
           <tr>
-            <th>Config</th>
-            <th>Default</th>
-            <th>ned1/2016</th>
-            <th>WhiteboxTools</th>
+            <th scope="col">Configuration ({{ configs | length }})</th>
+            <th scope="col">Action</th>
           </tr>
         </thead>
         <tbody>
-          {% for row in rows %}
+          {% for config in configs %}
             <tr>
-              <td>{{ row.config }}</td>
-              {% for variant in row.variants %}
-                <td>
-                  <form class="wc-run-form" method="post" action="{{ variant.action_url }}"{% if current_user.is_anonymous %} data-cap-section="create-index" data-cap-required="true"{% endif %}>
-                    {% if rq_engine_token %}
-                    <input type="hidden" name="rq_token" value="{{ rq_engine_token }}">
-                    {% endif %}
-                    <input type="hidden" name="config" value="{{ variant.config }}">
-                    {% if current_user.is_anonymous %}
-                    <input type="hidden" name="cap_token" value="" data-cap-token>
-                    {% endif %}
-                    {% for key, value in variant.overrides.items() %}
-                      <input type="hidden" name="{{ key }}" value="{{ value }}">
-                    {% endfor %}
-                    <button type="submit"
-                            class="pure-button wc-run-button{% if current_user.is_anonymous %} is-disabled{% endif %}"
-                            data-run-action="{{ variant.action_url }}"
-                            {% if current_user.is_anonymous %}aria-disabled="true" disabled{% endif %}>
-                      {{ variant.label }}
-                    </button>
-                  </form>
-                </td>
-              {% endfor %}
+              <td>{{ config }}</td>
+              <td>
+                <form class="wc-run-form" method="post" action="/rq-engine/create/"{% if current_user.is_anonymous %} data-cap-section="create-index" data-cap-required="true"{% endif %}>
+                  {% if rq_engine_token %}
+                  <input type="hidden" name="rq_token" value="{{ rq_engine_token }}">
+                  {% endif %}
+                  <input type="hidden" name="config" value="{{ config }}">
+                  {% if current_user.is_anonymous %}
+                  <input type="hidden" name="cap_token" value="" data-cap-token>
+                  {% endif %}
+                  <button type="submit"
+                          class="pure-button pure-button-secondary wc-run-button{% if current_user.is_anonymous %} is-disabled{% endif %}"
+                          aria-label="Create a run with {{ config }}"
+                          data-run-action="/rq-engine/create/"
+                          {% if current_user.is_anonymous %}aria-disabled="true" disabled{% endif %}>
+                    Create
+                  </button>
+                </form>
+              </td>
             </tr>
           {% endfor %}
         </tbody>
