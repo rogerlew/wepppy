@@ -25,6 +25,8 @@ host order, runtime identities, mounts, data and rollback path.
 4. Exercise a bounded smoke check for the workflow actually changed. Record
    the outcome and any remaining accepted risks.
 
+Default and batch worker pools register asynchronously. During activation the deploy script checks both current containers up to 60 times, two seconds apart, under the dequeue fence. A missing registration after the last check triggers rollback.
+
 ## Reuse evidence; do not multiply it by host count
 
 Scan a release artifact once and reuse that approval when deploying the same
