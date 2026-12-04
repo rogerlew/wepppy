@@ -27,6 +27,7 @@ function viewControls(root, statisticName, refresh) {
     measure.append(group);
   }
   const year = selectField(root, 'Year');
+  year.append(new Option('All Years', 'all'));
   const stats = createStatisticControl(statisticName, 'mean', refresh);
   root.append(stats);
   const status = element('div');
