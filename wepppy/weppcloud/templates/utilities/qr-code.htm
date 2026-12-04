@@ -1,0 +1,13 @@
+{% extends "utilities/layout.htm" %}
+{% block notice %}Your browser generates the QR code without sending your text or URL to WEPPcloud.{% endblock %}
+{% block input %}
+<label for="input">Text or URL</label>
+<textarea id="input" class="wc-editor-textarea" spellcheck="false"></textarea>
+<div class="wc-button-row"><button class="pure-button" id="generate">Generate</button></div>
+{% endblock %}
+{% block result %}
+<h2>QR code</h2>
+<canvas hidden id="qr" aria-label="Generated QR code"></canvas>
+<div class="wc-button-row"><button class="pure-button pure-button-secondary" id="download" disabled>Download PNG</button></div>
+{% endblock %}
+{% block tool_scripts %}<script src="{{ static_url('js/qrcode.js') }}"></script>{% endblock %}

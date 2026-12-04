@@ -37,6 +37,7 @@ _BLUEPRINT_IMPORTS: dict[str, tuple[str, str]] = {
     "watershed_bp": (".nodb_api.watershed_bp", "watershed_bp"),
     "wepp_bp": (".nodb_api.wepp_bp", "wepp_bp"),
     # top-level / misc blueprints
+    "utilities_bp": (".utilities", "utilities_bp"),
     "weppcloud_site_bp": (".weppcloud_site", "weppcloud_site_bp"),
     "admin_bp": (".admin", "admin_bp"),
     "archive_bp": (".archive_dashboard", "archive_bp"),

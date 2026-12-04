@@ -101,6 +101,18 @@
             method = init.method;
         }
 
+        // The Utilities converter posts to an anonymous service on this origin.
+        var mount = doc.getElementById("shape-form")?.dataset.serviceMount;
+        if (mount && init && init.credentials === "omit" && method === "POST") {
+            var base = toAbsoluteUrl(mount.replace(/\/?$/, "/"));
+            var destination = toAbsoluteUrl(requestUrl);
+            if (base && destination && base.origin === global.location.origin &&
+                ["inspect", "convert"].some(function (action) {
+                    return destination.href === new URL("v1/" + action, base).href;
+                })) {
+                return nativeFetch(input, init);
+            }
+        }
         if (isSafeMethod(method) || !isSameOrigin(requestUrl)) {
             return nativeFetch(input, init);
         }

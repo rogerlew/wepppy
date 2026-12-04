@@ -168,6 +168,7 @@ variants. A late response MUST NOT recreate a fenced SID.
 ## Browser Client Requirements
 - Browser mutation requests SHOULD use `WCHttp.request(...)` or its helpers so CSRF headers are attached consistently.
 - Raw `fetch(...)` mutation calls MUST attach `X-CSRFToken` when they target CSRF-protected Flask routes.
+- The Utilities converter sends credential-omitting POSTs only to the configured anonymous Shape Converter mount’s `v1/inspect` and `v1/convert`. The browser builds fresh multipart fields and omits the Flask CSRF header because this service never authenticates a Flask session. The public Markdown conversion uses the normal Flask token.
 - Templates that rely on JS mutations SHOULD expose a discoverable token source (for example, `<meta name="csrf-token" ...>` or hidden form field).
 
 MRS-01 proposed checkpoint (implementation pending): [payload validation](request-payload-contract.md)

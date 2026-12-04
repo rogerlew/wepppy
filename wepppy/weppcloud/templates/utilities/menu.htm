@@ -1,0 +1,8 @@
+<details class="wc-nav__menu" name="interfaces-navigation">
+  <summary class="wc-nav__menu-button">Utilities</summary>
+  <div class="wc-nav__menu-content">
+    {% for slug, label in public_utilities.items() %}
+    <a class="pure-button pure-button-secondary" href="{{ url_for('utilities.page', tool=slug) }}"{% if slug == tool %} aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  </div>
+</details>

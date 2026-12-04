@@ -18,6 +18,7 @@ _BLUEPRINT_ATTRS = [
     "watershed_bp",
     "wepp_bp",
     "run_0_bp",
+    "utilities_bp",
     "weppcloud_site_bp",
     "admin_bp",
     "archive_bp",
