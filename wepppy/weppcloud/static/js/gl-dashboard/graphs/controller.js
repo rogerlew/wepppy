@@ -9,6 +9,7 @@ import { GRAPH_CONTEXT_KEYS, GRAPH_MODES } from '../config.js';
 export function createGraphController({
   graphDefs,
   flowDuration,
+  waterQuality,
   graphScenarios,
   graphContrastScenarios,
   graphLoadersFactory,
@@ -160,14 +161,14 @@ export function createGraphController({
     const generation = ++activationGeneration;
     setValue('activeGraphKey', key);
     ensureGraphExpanded();
-    if (key === 'flow-duration') {
+    if (key === 'flow-duration' || key === 'omni-water-quality') {
       getGraph()?.hide();
-      if (graphEmptyEl) { graphEmptyEl.textContent = 'Loading daily flow records…'; graphEmptyEl.style.display = ''; }
+      if (graphEmptyEl) { graphEmptyEl.textContent = key === 'flow-duration' ? 'Loading daily flow records…' : 'Loading water quality results…'; graphEmptyEl.style.display = ''; }
     }
     const keepFocus = options.keepFocus || false;
     const graphOptions = options.graphOptions;
     const loadPromise = (async () => {
-      const data = await ensureGraphLoaders().loadGraphDataset(key, { force: options.force, options: graphOptions });
+      const data = key === 'omni-water-quality' ? await waterQuality.graphData() : await ensureGraphLoaders().loadGraphDataset(key, { force: options.force, options: graphOptions });
       const stateNow = getState();
       const stale = stateNow.activeGraphKey !== key || generation !== activationGeneration;
       if (stale) return;
@@ -199,7 +200,7 @@ export function createGraphController({
       } else {
         getGraph()?.hide();
         if (graphEmptyEl) {
-          graphEmptyEl.textContent = 'No data available for this graph.';
+          graphEmptyEl.textContent = key === 'omni-water-quality' ? waterQuality.graphControls.querySelector('[role=status]').textContent : 'No data available for this graph.';
           graphEmptyEl.style.display = '';
         }
       }
@@ -662,6 +663,7 @@ export function createGraphController({
       });
 
       details.appendChild(itemList);
+      if (group.key === 'omni' && waterQuality) details.appendChild(waterQuality.graphControls);
       if (group.key === 'flow-duration') {
         renderFlowDurationControls(details, { getState, setValue, observed: flowDuration?.observed,
           activate: () => activateGraphItem('flow-duration', { force: true, keepFocus: true }) });

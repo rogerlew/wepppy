@@ -1913,6 +1913,10 @@ the remaining-run controller plan has no next controller milestone.
 
 ## ✅ Done
 
+### WEPP-WQ dashboard results (2026-12-03)
+
+Implemented annual hillslope maps for six nutrient pathways and matched Omni scenario comparisons. Chromium verified values against native output on the supplied Palouse Agriculture project. [Work package](docs/work-packages/20261203_wepp_wq_dashboard/package.md)
+
 
 ### Shared project asset declarations (2026-11-22)
 

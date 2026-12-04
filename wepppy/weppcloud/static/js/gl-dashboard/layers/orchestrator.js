@@ -39,6 +39,7 @@ export function createDetectionController({
   rapBandLabels,
   monthLabels,
   onBaseScenarioDetected,
+  isWaterQualityMapSelected,
 }) {
   async function detectRasterLayers() {
     const result = await detectorModule.detectRasterLayers({
@@ -71,7 +72,10 @@ export function createDetectionController({
       const subcatchments = getState().subcatchmentsGeoJson || result.subcatchmentsGeoJson;
       const prevVisible = (getState().landuseLayers || []).find((l) => l && l.visible);
       const nextLanduseLayers = Array.isArray(result.landuseLayers) ? [...result.landuseLayers] : [];
-      if (prevVisible && nextLanduseLayers.some((l) => l && l.key === prevVisible.key)) {
+      if (isWaterQualityMapSelected?.()) {
+        // Landuse may finish after the viewer has already selected chemistry.
+        for (const layer of nextLanduseLayers) layer.visible = false;
+      } else if (prevVisible && nextLanduseLayers.some((l) => l && l.key === prevVisible.key)) {
         for (const layer of nextLanduseLayers) {
           layer.visible = layer.key === prevVisible.key;
         }

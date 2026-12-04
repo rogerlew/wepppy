@@ -23,6 +23,8 @@
     : `${ctx.sitePrefix || ''}/static/js/gl-dashboard/`;
   const moduleSuffix = scriptQuery || '';
 
+  let waterQualityModule;
+  let waterQuality;
   let roadsModule;
   let config;
   let batchKeysModule;
@@ -49,6 +51,7 @@
 
   try {
     [
+      waterQualityModule,
       roadsModule,
       config,
       batchKeysModule,
@@ -73,6 +76,7 @@
       rapDataModule,
       openetDataModule,
     ] = await Promise.all([
+      ctx.waterQualityTargets?.length ? import(`${moduleBase}ui/water-quality.js${moduleSuffix}`) : null,
       import(`${moduleBase}roads.js${moduleSuffix}`),
       import(`${moduleBase}config.js${moduleSuffix}`),
       import(`${moduleBase}batch-keys.js${moduleSuffix}`),
@@ -596,6 +600,7 @@
 
   function deselectAllSubcatchmentOverlays(options = {}) {
     const { skipApply = false, skipUpdate = false } = options;
+    if (!options.selectWaterQuality) waterQuality?.deselect();
     const keys = [
       'landuseLayers',
       'soilsLayers',
@@ -613,7 +618,9 @@
       updates[key] = layers;
     });
     updates.rapCumulativeMode = false;
-    updates.activeGraphKey = null;
+    if (!options.selectWaterQuality || getState().activeGraphKey !== 'omni-water-quality') {
+      updates.activeGraphKey = null;
+    }
     setState(updates);
     clearGraphModeOverride();
     setGraphFocus(false, { force: true, skipModeSync: true });
@@ -746,7 +753,7 @@
       }
       timeseriesGraph && timeseriesGraph.clearHighlight();
     },
-    getTooltip: (info) => roadsController?.tooltip(info) || layerUtils.formatTooltip(info),
+    getTooltip: (info) => waterQuality?.tooltip(info) || roadsController?.tooltip(info) || layerUtils.formatTooltip(info),
     onError: (error) => {
       console.error('gl-dashboard render error', error);
     },
@@ -816,7 +823,7 @@
       mapController.applyLayers([basemapController.getBaseLayer()]);
       return;
     }
-    const stack = layerUtils.buildLayerStack(basemapController.getBaseLayer());
+    const stack = layerUtils.buildLayerStack(basemapController.getBaseLayer(), waterQuality?.layer());
     roadsController?.sync();
     const roadsLayer = roadsController?.layer();
     if (roadsLayer) stack.push(roadsLayer);
@@ -842,11 +849,11 @@
   const omniScenarios = !isOmniChild && Array.isArray(ctx.omniScenarios) ? ctx.omniScenarios : [];
   const omniContrasts = !isOmniChild && Array.isArray(ctx.omniContrasts) ? ctx.omniContrasts : [];
   let graphDefs = GRAPH_DEFS;
-  if (isOmniChild) {
-    graphDefs = graphDefs.filter((group) => group.key !== 'omni' && group.key !== 'omni-contrasts');
-  }
   if (!omniScenarios.length) {
-    graphDefs = graphDefs.filter((group) => group.key !== 'omni');
+    graphDefs = ctx.waterQualityTargets?.length
+      ? graphDefs.map(group => group.key === 'omni'
+        ? { ...group, items: group.items.filter(item => item.key === 'omni-water-quality') } : group)
+      : graphDefs.filter(group => group.key !== 'omni');
   }
   if (!omniContrasts.length) {
     graphDefs = graphDefs.filter((group) => group.key !== 'omni-contrasts');
@@ -931,7 +938,18 @@
     throw new Error('gl-dashboard: graph controller module failed to load');
   }
 
+  waterQuality = waterQualityModule?.createWaterQuality({
+    computeBoxStats: graphLoadersModule.computeBoxStats, scenarioColor: graphLoadersModule.scenarioColor,
+    ctx, getState, subscribe, query: postQueryEngineForScenario, applyLayers, deck, viridisColor, rdbuColor,
+    deselectOtherLayers: () => deselectAllSubcatchmentOverlays({ selectWaterQuality: true }),
+    activateGraph: () => activateGraphItem('omni-water-quality', { force: true }),
+  });
+  if (!waterQuality) {
+    graphDefs = graphDefs.map(group => group.key === 'omni'
+      ? { ...group, items: group.items.filter(item => item.key !== 'omni-water-quality') } : group);
+  }
   const graphController = createGraphController({
+    waterQuality,
     graphDefs,
     flowDuration: ctx.flowDuration,
     graphScenarios,
@@ -1027,6 +1045,7 @@
     baseLayerDefs: BASE_LAYER_DEFS,
     rapBandLabels: RAP_BAND_LABELS,
     monthLabels: MONTH_LABELS,
+    isWaterQualityMapSelected: () => waterQuality?.isMapSelected(),
     onBaseScenarioDetected: (label) => setBaseScenarioLabel(label),
   });
 
@@ -1152,6 +1171,10 @@
     }
 
     applyLayers();
+    if (getState().activeGraphKey === 'omni-water-quality') {
+      await activateGraphItem('omni-water-quality', { force: true, keepFocus: true });
+      return;
+    }
     const graphEl = document.getElementById('gl-graph');
     const graphVisible = graphEl && !graphEl.classList.contains('is-collapsed');
     if (graphVisible) {
@@ -1438,6 +1461,7 @@
   catalogRetryEl?.addEventListener('click', async () => {
     catalogRetryEl.hidden = true;
     queryEngine.retryCatalogReadiness();
+    waterQuality?.refreshMap();
     const scenarioPath = getState().currentScenarioPath;
     const graphKey = getState().activeGraphKey;
     try {

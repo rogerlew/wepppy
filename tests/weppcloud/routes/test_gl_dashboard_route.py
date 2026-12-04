@@ -67,6 +67,7 @@ def gl_dashboard_client(monkeypatch: pytest.MonkeyPatch, tmp_path):
 
     @dataclass
     class DummyContext:
+        runid: str
         active_root: str
         pup_relpath: str = ""
 
@@ -74,7 +75,7 @@ def gl_dashboard_client(monkeypatch: pytest.MonkeyPatch, tmp_path):
     monkeypatch.setattr(
         gl_dashboard_module,
         "load_run_context",
-        lambda runid, config: DummyContext(active_root=str(run_dir)),
+        lambda runid, config: DummyContext(runid=runid, active_root=str(run_dir)),
     )
     monkeypatch.setattr(
         gl_dashboard_module,

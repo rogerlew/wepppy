@@ -72,6 +72,43 @@ function rethrowUnavailable(error) {
     'catalog_preparation'].includes(error?.code)) throw error;
 }
 
+export function scenarioColor(idx, scenarioName = null) {
+  // Check for named scenario colors first (case-insensitive)
+  if (scenarioName) {
+    const lowerName = scenarioName.toLowerCase();
+    if (NAMED_SCENARIO_COLORS[lowerName]) {
+      const c = NAMED_SCENARIO_COLORS[lowerName];
+      return [c[0], c[1], c[2], 255];
+    }
+  }
+  // Use Math.abs to handle negative indices (e.g., when adding base scenario first)
+  const safeIdx = Math.abs(idx) % GRAPH_COLORS.length;
+  const c = GRAPH_COLORS[safeIdx];
+  return [c[0], c[1], c[2], 255];
+}
+
+function quantile(values, q) {
+  if (!values.length) return null;
+  const sorted = [...values].sort((a, b) => a - b);
+  const pos = (sorted.length - 1) * q;
+  const lower = Math.floor(pos);
+  const upper = Math.ceil(pos);
+  if (lower === upper) return sorted[lower];
+  const weight = pos - lower;
+  return sorted[lower] * (1 - weight) + sorted[upper] * weight;
+}
+
+export function computeBoxStats(values) {
+  const clean = (values || []).filter((v) => Number.isFinite(v));
+  if (!clean.length) return null;
+  const min = Math.min(...clean);
+  const max = Math.max(...clean);
+  const q1 = quantile(clean, 0.25);
+  const median = quantile(clean, 0.5);
+  const q3 = quantile(clean, 0.75);
+  return { min, q1, median, q3, max };
+}
+
 export function createGraphLoaders(deps) {
   const {
     cacheNamespace: rawCacheNamespace,
@@ -110,48 +147,11 @@ export function createGraphLoaders(deps) {
     OPENET_YEARLY,
   } = GRAPH_CONTEXT_KEYS;
 
-  function scenarioColor(idx, scenarioName = null) {
-    // Check for named scenario colors first (case-insensitive)
-    if (scenarioName) {
-      const lowerName = scenarioName.toLowerCase();
-      if (NAMED_SCENARIO_COLORS[lowerName]) {
-        const c = NAMED_SCENARIO_COLORS[lowerName];
-        return [c[0], c[1], c[2], 255];
-      }
-    }
-    // Use Math.abs to handle negative indices (e.g., when adding base scenario first)
-    const safeIdx = Math.abs(idx) % GRAPH_COLORS.length;
-    const c = GRAPH_COLORS[safeIdx];
-    return [c[0], c[1], c[2], 255];
-  }
-
   function withCacheNamespace(key) {
     if (!cacheNamespace) return key;
     const normalized = String(key || '').trim();
     if (!normalized) return cacheNamespace;
     return `${cacheNamespace}::${normalized}`;
-  }
-
-  function quantile(values, q) {
-    if (!values.length) return null;
-    const sorted = [...values].sort((a, b) => a - b);
-    const pos = (sorted.length - 1) * q;
-    const lower = Math.floor(pos);
-    const upper = Math.ceil(pos);
-    if (lower === upper) return sorted[lower];
-    const weight = pos - lower;
-    return sorted[lower] * (1 - weight) + sorted[upper] * weight;
-  }
-
-  function computeBoxStats(values) {
-    const clean = (values || []).filter((v) => Number.isFinite(v));
-    if (!clean.length) return null;
-    const min = Math.min(...clean);
-    const max = Math.max(...clean);
-    const q1 = quantile(clean, 0.25);
-    const median = quantile(clean, 0.5);
-    const q3 = quantile(clean, 0.75);
-    return { min, q1, median, q3, max };
   }
 
   /**

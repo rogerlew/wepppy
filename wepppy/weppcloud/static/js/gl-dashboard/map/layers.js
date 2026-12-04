@@ -1202,7 +1202,7 @@ export function createLayerUtils({
       .filter(Boolean);
   }
 
-  function buildLayerStack(baseLayer) {
+  function buildLayerStack(baseLayer, chemistryLayer) {
     const state = getState();
     const rasterLayers = buildRasterLayers(state);
     const landuseDeckLayers = buildLanduseLayers(state);
@@ -1231,6 +1231,7 @@ export function createLayerUtils({
       ...weppEventDeckLayers,
       ...openetDeckLayers,
       ...rapDeckLayers,
+      ...(state.subcatchmentsVisible && chemistryLayer ? [chemistryLayer] : []),
       ...rasterLayers,
       ...channelDeckLayers,
       ...weppChannelDeckLayers,

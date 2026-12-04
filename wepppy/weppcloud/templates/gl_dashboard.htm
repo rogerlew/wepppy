@@ -819,6 +819,12 @@
     background: var(--wc-color-primary);
   }
   /* Scenario selector */
+  .gl-wq-controls:not([hidden]) {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0.5rem 0;
+  }
+  .gl-wq-controls select { max-width: 100%; }
   .gl-scenario-selector {
     margin-top: 0.75rem;
   }
@@ -969,6 +975,12 @@
     </div>
     <p id="gl-catalog-status" role="status"></p>
     <button type="button" id="gl-catalog-retry" hidden>Retry</button>
+    {% if water_quality_targets %}
+    <section aria-label="Water quality map">
+      <label><input id="gl-wq-map" type="checkbox"> Water quality</label>
+      <div id="gl-wq-map-options" hidden></div>
+    </section>
+    {% endif %}
     <ul class="gl-layer-list" id="gl-layer-list"></ul>
     <p id="gl-layer-empty" style="color:var(--wc-color-text-muted);margin:0;">No raster layers detected yet.</p>
     <div style="margin-top:0.75rem;">
@@ -1004,6 +1016,7 @@
           <span class="gl-legends-panel__toggle">▼</span>
         </div>
         <div class="gl-legends-panel__content" id="gl-legends-content">
+          <div id="gl-wq-legend"></div>
           <p class="gl-legend-empty" id="gl-legend-empty">No layers visible</p>
         </div>
       </div>
@@ -1071,6 +1084,7 @@
       "mapZoom": map_zoom,
       "climate": climate_context,
       "omniScenarios": omni_scenarios,
+      "waterQualityTargets": water_quality_targets|default([]),
       "flowDuration": flow_duration|default(none),
       "omniContrasts": omni_contrasts,
       "isOmniChild": is_omni_child,

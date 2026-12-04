@@ -841,3 +841,24 @@ def test_wrong_config_query_cookie_cannot_prepare_catalog(boundary, signed_token
     assert response.status_code == 401
     assert calls == []
     assert not (run / '_query_engine').exists()
+
+
+def test_ordinary_team_cookie_reads_child_chemistry(boundary, signed_token, session_state, monkeypatch):
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+    from wepppy.weppcloud.utils import helpers
+
+    client, run, _ = boundary
+    logical = 'wepp/output/interchange/H.wq.daily.parquet'
+    source = run / '_pups/omni/scenarios/wheat' / logical
+    source.parent.mkdir(parents=True)
+    pq.write_table(pa.table({'wepp_id': [1], 'runoff_n': [0.029]}), source)
+    monkeypatch.setattr(helpers, 'get_run_owners_lazy', lambda _: [SimpleNamespace(id=99), SimpleNamespace(id=42)])
+    payload = {'scenario': 'wheat', 'datasets': [logical]}
+    url = '/runs/ab-private/cfg/query'
+    assert client.post(url, json=payload).status_code == 401
+    _mark_session()
+    _session_cookie(client, signed_token)
+    response = client.post(url, headers={'Sec-Fetch-Site': 'same-origin'}, json=payload)
+    assert response.status_code == 200, response.text
+    assert response.json()['records'][0]['runoff_n'] == 0.029

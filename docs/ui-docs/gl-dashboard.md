@@ -23,6 +23,8 @@
 
 ## Overview
 
+Baseline dashboards with published daily chemistry offer an annual Water quality map and a matched-hillslope graph under Omni Scenarios. Both use the same grouped nutrient measure select. [WEPP-WQ hillslope results contract](contracts/gl-dashboard-wepp-wq.md)
+
 Roads display and scope semantics:
 [Roads soil-detachment layer and Baseline/Roads scope switch](../schemas/roads-gl-dashboard-contract.md).
 Read-only feasibility and artifact findings are in the [static evaluation](../dev-notes/roads-gl-dashboard-static-evaluation.md).

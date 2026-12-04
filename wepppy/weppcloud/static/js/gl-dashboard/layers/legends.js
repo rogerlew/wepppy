@@ -676,16 +676,18 @@ export function createLegendsPanel({
 
     const state = getState();
     const activeLayers = layerUtils.getActiveLayersForLegend();
+    const chemistry = document.getElementById('gl-wq-legend');
+    if (chemistry) chemistry.hidden = !state.subcatchmentsVisible || !chemistry.childElementCount;
 
     const children = Array.from(contentEl.children);
     for (const child of children) {
-      if (child.id !== 'gl-legend-empty') {
+      if (child.id !== 'gl-legend-empty' && child.id !== 'gl-wq-legend') {
         child.remove();
       }
     }
 
     if (!activeLayers.length) {
-      if (emptyEl) emptyEl.style.display = '';
+      if (emptyEl) emptyEl.style.display = chemistry && !chemistry.hidden ? 'none' : '';
       return;
     }
 
