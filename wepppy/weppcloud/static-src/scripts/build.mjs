@@ -41,6 +41,12 @@ const targets = [
     source: path.join(projectRoot, 'js', 'archive_console.js'),
     outfile: path.join(distDir, 'js', 'archive_console.js'),
   },
+  // Serve the locked Auth0 decoder locally so pasted credentials stay in the browser.
+  ...[['build/esm/index.js', 'index.js'], ['LICENSE', 'LICENSE']].map(([source, name]) => ({
+    kind: 'copyFile',
+    source: path.join(nodeModules, 'jwt-decode', source),
+    outfile: path.join(distDir, 'vendor', 'jwt-decode', name),
+  })),
   // Leaflet core
   {
     kind: 'copyFile',

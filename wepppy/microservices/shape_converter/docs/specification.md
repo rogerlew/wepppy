@@ -176,6 +176,10 @@ Users currently struggle with local shapefile conversion workflows. A dedicated 
   - If source CRS is present but invalid (`.prj` malformed), fail with explicit `invalid_source_crs`.
   - Fail with explicit `utm_not_supported_for_extent` when extent is outside supported UTM latitude domain.
 
+### GeoParquet writer
+
+Preserve scalar attributes, including one named `geometry`. Use the free name `geometry` or the first available `geometry_N` for the WKB column and record it as the primary geometry column. Write ISO WKB, dimension-aware geometry types and null records. For unidentified source coordinates, preserve the ordinates and write explicit null CRS. An omitted CRS continues to mean CRS84 on input. Reprojection to WGS84 requires an identified source CRS.
+
 ### Output requirements
 - GeoJSON output:
   - When `target_crs=wgs84`, emit RFC 7946-compatible GeoJSON.

@@ -1,0 +1,24 @@
+{% extends "utilities/layout.htm" %}
+{% block head_extras %}{{ super() }}<link rel="stylesheet" href="{{ static_url('css/markdown-theme.css') }}">{% endblock %}
+{% block notice %}When you choose <strong>Convert</strong>, WEPPcloud renders your Markdown on the server and keeps your source text out of application logs and response caches.{% endblock %}
+{% block input %}
+<form method="post" action="{{ url_for('utilities.convert') }}" class="pure-form pure-form-stacked" id="convert-form">
+  <label for="input">Markdown</label>
+  <textarea id="input" class="wc-editor-textarea"></textarea>
+  <button class="pure-button">Convert</button>
+</form>
+{% endblock %}
+{% block result %}
+<div class="wc-button-row" aria-label="Output view">
+  <button class="pure-button pure-button-secondary" aria-pressed="true" id="show-preview">Preview</button>
+  <button class="pure-button pure-button-secondary" aria-pressed="false" id="show-source">HTML source</button>
+</div>
+<div id="preview-view">
+  <article id="preview" class="markdown-body wc-editor-preview"></article>
+  <button id="copy-formatted" class="pure-button pure-button-secondary" disabled>Copy formatted text</button>
+</div>
+<div id="source-view" hidden>
+  <pre id="source"></pre>
+  <button id="copy-source" class="pure-button pure-button-secondary" disabled>Copy HTML source</button>
+</div>
+{% endblock %}

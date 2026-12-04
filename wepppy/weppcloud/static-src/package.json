@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "bootstrap": "4.5.3",
+    "jwt-decode": "4.0.0",
     "leaflet": "1.7.1",
     "leaflet-ajax": "2.1.0",
     "purecss": "^3.0.0",
