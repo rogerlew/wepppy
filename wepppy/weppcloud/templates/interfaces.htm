@@ -97,8 +97,14 @@
     }
 
     .wc-interfaces-nav .wc-nav__menu-content {
-      width: 12.5rem;
+      width: min(14rem, 100vw - 2rem);
+      grid-template-columns: minmax(0, 1fr);
       border-radius: var(--wc-radius-sm);
+    }
+
+    .wc-interfaces-nav .wc-nav__menu-content .pure-button {
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
 
     .wc-interfaces-nav__group {

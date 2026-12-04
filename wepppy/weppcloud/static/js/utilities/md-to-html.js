@@ -1,3 +1,5 @@
+import "../pure-tabs.js";
+
 const get = (id) => document.getElementById(id);
 const input = get("input");
 const preview = get("preview");
@@ -14,15 +16,6 @@ function invalidate() {
   status.textContent = "";
 }
 input.addEventListener("input", invalidate);
-for (const view of ["preview", "source"]) {
-  get("show-" + view).addEventListener("click", () => {
-    for (const name of ["preview", "source"]) {
-      get(name + "-view").hidden = name !== view;
-      get("show-" + name).setAttribute("aria-pressed", String(name === view));
-    }
-  });
-}
-
 get("convert-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   invalidate();

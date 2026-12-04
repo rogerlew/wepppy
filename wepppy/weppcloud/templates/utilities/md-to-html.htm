@@ -1,4 +1,5 @@
 {% extends "utilities/layout.htm" %}
+{% from "controls/_pure_macros.html" import tabset %}
 {% block head_extras %}{{ super() }}<link rel="stylesheet" href="{{ static_url('css/markdown-theme.css') }}">{% endblock %}
 {% block notice %}When you choose <strong>Convert</strong>, WEPPcloud renders your Markdown on the server and keeps your source text out of application logs and response caches.{% endblock %}
 {% block input %}
@@ -9,16 +10,16 @@
 </form>
 {% endblock %}
 {% block result %}
-<div class="wc-button-row" aria-label="Output view">
-  <button class="pure-button pure-button-secondary" aria-pressed="true" id="show-preview">Preview</button>
-  <button class="pure-button pure-button-secondary" aria-pressed="false" id="show-source">HTML source</button>
-</div>
-<div id="preview-view">
+{% set preview %}
   <article id="preview" class="markdown-body wc-editor-preview"></article>
   <button id="copy-formatted" class="pure-button pure-button-secondary" disabled>Copy formatted text</button>
-</div>
-<div id="source-view" hidden>
+{% endset %}
+{% set source %}
   <pre id="source"></pre>
   <button id="copy-source" class="pure-button pure-button-secondary" disabled>Copy HTML source</button>
-</div>
+{% endset %}
+{{ tabset([
+  {'id': 'preview-view', 'label': 'Preview', 'content': preview},
+  {'id': 'source-view', 'label': 'HTML source', 'content': source}
+], label='Converted Markdown') }}
 {% endblock %}

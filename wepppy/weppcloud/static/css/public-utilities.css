@@ -10,7 +10,20 @@
 .wc-utility [hidden] { display: none; }
 .wc-utility input[type=file] { max-width: 100%; }
 .wc-utility .pure-form :is(button, .wc-button-row), .wc-utility #preview-view button, .wc-utility #source-view button { margin-top: var(--wc-space-sm); }
-.wc-utility [aria-pressed=true] { border-color: var(--wc-color-accent); }
+/* The selected tab stays underlined independently of keyboard focus. */
+.wc-utility .wc-tabs { gap: 0; }
+.wc-utility .wc-tabs__tab[aria-selected=true] {
+  background: var(--wc-color-accent-soft);
+  border-bottom: 3px solid var(--wc-color-accent);
+  color: var(--wc-color-text);
+}
+.wc-utility .wc-tabs__tab:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+.utility-claims { margin: 0; }
+.utility-claims dt { font-weight: 600; overflow-wrap: anywhere; }
+.utility-claims dt:not(:first-child) { border-top: 1px solid var(--wc-color-border); padding-top: var(--wc-space-sm); }
+.utility-claims dd { margin: var(--wc-space-xs) 0 var(--wc-space-sm); }
+.utility-claims code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.utility-claims time { display: block; color: var(--wc-color-text); }
 @media (max-width: 48rem) {
   .wc-header__inner { flex-flow: row wrap; }
   .wc-header__nav { order: 1; flex-basis: 100%; }
