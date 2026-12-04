@@ -442,7 +442,7 @@ station-catalog workflows.
 
 ## Multiple Scaling Reference Location
 
-For a user-defined upload in **Multiple** spatial mode, choose **Watershed Centroid** (default) or **Climate File Location** before uploading. Climate File Location uses the latitude and longitude in the uploaded file. Uploading creates the hillslope climates. To apply a different reference, select it and upload again.
+For a user-defined upload in **Multiple** spatial mode, choose **Watershed Centroid** (default) or **Climate File Location** before uploading. Climate File Location uses the latitude and longitude in the uploaded file. Uploading creates the hillslope climates using the PRISM adjustment. The separate scalar multiplier applies to climate builds and is skipped by this upload workflow. To apply a different reference, select it and upload again.
 
 For each month, WEPPcloud multiplies each daily precipitation depth by the hillslope PRISM normal divided by the reference PRISM normal. For example, if January normally receives 20 mm at the station and 60 mm at a hillslope, a 10 mm storm in the file becomes 30 mm on that hillslope. It adjusts daily maximum and minimum temperatures separately by adding the difference between the corresponding hillslope and reference normals. A hillslope whose January maximum is normally 4 °C colder receives a 4 °C reduction in daily maximum temperature.
 

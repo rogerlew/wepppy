@@ -1,17 +1,10 @@
 # Multiple Scaling Reference Location tracker
 
-## Progress
+Completed local implementation and feature qualification on 2026-12-04 UTC.
 
-- [x] 2026-12-04 UTC. Traced the centroid, upload, CLI header and native revision paths. Captured a reproducible daily probe and drafted the User Summary section.
-- [x] Recorded approved intent, proposed scope and open safeguard decisions in the [checkpoint draft](artifacts/20261204_contract_decision.md).
-- [ ] Ratify the canonical contract, review and commit the checkpoint.
-- [ ] Validate acquisition and both writers, implement the control and verify its section link through the rendered application.
-- [ ] Complete synthetic and real-workflow evidence and correctness review.
+- [x] Captured the existing centroid behavior and reproduced the native field-separator defect with both dry references.
+- [x] Completed two independent reviews and ratified the [contract](../../schemas/climate-precipitation-scaling-contract.md#multiple-scaling-reference-location) at `186221e54` before changing runtime behavior.
+- [x] Implemented WEPPpy acquisition, UI, queued upload and report at `80673c94d`. Fixed native serialization at wepppyo3 `977cd15` and packaged the tested Python 3.12 module at `ef8c684`.
+- [x] Verified both locations with synthetic normals and a three-year uploaded station record through a real queue and WEPP. Verified failure recovery and the legacy default.
 
-## Decisions and open questions
-
-Selection and acquisition belong in WEPPpy. Both modes share the numeric kernel. Retain the default for legacy projects. The first experiment found a concrete writer failure at extreme depths in either mode. Warning thresholds, treatment of zero normals, and end-to-end reliability remain open. See the [results](artifacts/synthetic-results.md) and [active plan](prompts/active/implementation.md).
-
-## Status
-
-Scaffold only. Canonical checkpoint revision, independent reviews and implementation evidence pending.
+See the [completed plan](prompts/completed/implementation.md) and [correctness and qualification record](artifacts/20261204_correctness_review.md).
