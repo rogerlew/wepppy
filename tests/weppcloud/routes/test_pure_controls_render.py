@@ -3177,7 +3177,7 @@ def test_joh_location_template_remains_presentation_only(jinja_env: Environment)
     assert "cap-widget" not in rendered
 
 
-def test_authenticated_create_index_renders_exact_server_owned_variants(
+def test_authenticated_create_index_offers_one_default_action_per_config(
     jinja_env: Environment,
 ) -> None:
     auth_user = SimpleNamespace(
@@ -3186,47 +3186,26 @@ def test_authenticated_create_index_renders_exact_server_owned_variants(
         is_authenticated=True,
         is_anonymous=False,
     )
-    rows = [
-        {
-            "config": "disturbed9002",
-            "variants": [
-                {
-                    "label": "disturbed9002",
-                    "overrides": {},
-                    "config": "disturbed9002",
-                    "action_url": "/rq-engine/create/",
-                },
-                {
-                    "label": "disturbed9002 ned1/2016",
-                    "overrides": {"general:dem_db": "ned1/2016"},
-                    "config": "disturbed9002",
-                    "action_url": "/rq-engine/create/",
-                },
-                {
-                    "label": "disturbed9002 WhiteboxTools",
-                    "overrides": {"watershed:delineation_backend": "wbt"},
-                    "config": "disturbed9002",
-                    "action_url": "/rq-engine/create/",
-                },
-            ],
-        }
-    ]
-
     rendered = jinja_env.overlay(autoescape=True).get_template(
         "run_0/create_index.htm"
     ).render(
         current_user=auth_user,
         user=auth_user,
-        rows=rows,
+        configs=["disturbed9002", "earth"],
+        url_for=lambda endpoint, **kwargs: f"/mock/{endpoint}",
         rq_engine_token="<rq-token>",
         static_url=lambda path: f"/static/{path}",
     )
 
-    assert rendered.count('method="post" action="/rq-engine/create/"') == 3
-    assert rendered.count('name="config" value="disturbed9002"') == 3
-    assert 'name="general:dem_db" value="ned1/2016"' in rendered
-    assert 'name="watershed:delineation_backend" value="wbt"' in rendered
-    assert rendered.count('name="rq_token" value="&lt;rq-token&gt;"') == 3
+    assert 'href="/mock/weppcloud_site.config_builder">Config Builder</a>' in rendered
+    assert "advanced users only" in rendered
+    assert "obsolete" in rendered
+    assert rendered.count('method="post" action="/rq-engine/create/"') == 2
+    for config in ("disturbed9002", "earth"):
+        assert rendered.count(f'name="config" value="{config}"') == 1
+    assert 'name="general:dem_db"' not in rendered
+    assert 'name="watershed:delineation_backend"' not in rendered
+    assert rendered.count('name="rq_token" value="&lt;rq-token&gt;"') == 2
     assert 'name="cap_token"' not in rendered
     assert "cap-widget" not in rendered
 

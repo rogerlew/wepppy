@@ -1731,35 +1731,6 @@ def create_index():
         __import__("logging").getLogger(__name__).exception("Boundary exception at wepppy/weppcloud/routes/run_0/run_0_bp.py:914", extra={"runid": locals().get("runid"), "config": locals().get("config"), "job_id": locals().get("job_id")})
         return exception_factory()
 
-    configs = get_configs()
-    rows = []
-    create_action = "/rq-engine/create/"
-    for cfg in sorted(configs):
-        if cfg == '_defaults':
-            continue
-
-        variants = [
-            {
-                "label": cfg,
-                "overrides": {},
-                "config": cfg,
-                "action_url": create_action,
-            },
-            {
-                "label": f"{cfg} ned1/2016",
-                "overrides": {"general:dem_db": "ned1/2016"},
-                "config": cfg,
-                "action_url": create_action,
-            },
-            {
-                "label": f"{cfg} WhiteboxTools",
-                "overrides": {"watershed:delineation_backend": "wbt"},
-                "config": cfg,
-                "action_url": create_action,
-            },
-        ]
-        rows.append({"config": cfg, "variants": variants})
-
     cap_base_url = None
     cap_asset_base_url = None
     cap_site_key = None
@@ -1773,7 +1744,7 @@ def create_index():
 
     return render_template(
         "run_0/create_index.htm",
-        rows=rows,
+        configs=sorted(get_configs()),
         cap_base_url=cap_base_url,
         cap_asset_base_url=cap_asset_base_url,
         cap_site_key=cap_site_key,
