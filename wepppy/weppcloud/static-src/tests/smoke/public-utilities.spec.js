@@ -45,6 +45,14 @@ for (const viewport of [{width: 1440, height: 900}, {width: 390, height: 844}, {
         expect(await menus.evaluateAll(nodes => nodes.filter(node => node.open).length)).toBe(1);
         await capture(page, id + "-menu-" + to);
         const box = await page.locator('details[name="interfaces-navigation"][open] .wc-nav__menu-content').boundingBox();
+        const insets = await page.locator('details[name="interfaces-navigation"][open] .wc-nav__menu-content').evaluate(panel => {
+          const bounds = panel.getBoundingClientRect();
+          return Array.from(panel.querySelectorAll(":scope > a"), link => {
+            const row = link.getBoundingClientRect();
+            return Math.abs((row.left - bounds.left) - (bounds.right - row.right));
+          });
+        });
+        expect(Math.max(...insets)).toBeLessThan(1);
         expect(box.x).toBeGreaterThanOrEqual(0);
         expect(box.x + box.width).toBeLessThanOrEqual(viewport.width + 1);
         await page.keyboard.press("Escape");
@@ -128,7 +136,7 @@ test("Public Utilities copies the same conversion into rich and plain editors", 
   await editor.keyboard.press("Control+v");
   await expect(editor.locator("textarea")).toHaveValue(item.text);
   await page.bringToFront();
-  await page.locator("#show-source").click();
+  await page.getByRole("tab", {name:"HTML source"}).click();
   await page.locator("#copy-source").click();
   await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(html);
   await editor.bringToFront();
@@ -245,4 +253,43 @@ test("Public Utilities downloads can be reopened through all three conversion pa
   expect(roundtrip.features[0].geometry.coordinates).toHaveLength(3);
   expect(roundtrip.features[0].properties.geometry).toContain("survey");
   expect(roundtrip.features[1].geometry).toBeNull();
+});
+
+test("Public Utilities tab selection and UTC claims", async ({page, context}) => {
+  await page.goto(root + "jwt-decoder/");
+  await context.setOffline(true);
+  const fields = {iat:0, exp:1.25, nbf:-1, auth_time:10, count:100, other:"<b>literal</b>", sub:"subject"};
+  await page.locator("#input").fill([encode(header), encode(fields), ""].join("."));
+  await page.locator("#decode").click();
+  const list = page.getByRole("tablist", {name:"Decoded payload"});
+  const json = list.getByRole("tab", {name:"JSON"});
+  const claims = list.getByRole("tab", {name:"Claims Breakdown"});
+  await json.focus();
+  await json.press("End");
+  await expect(claims).toBeFocused();
+  await expect(claims).toHaveAttribute("aria-selected","true");
+  await expect(claims).toHaveCSS("border-bottom-width","3px");
+  await expect(page.locator("#payload-json")).toBeHidden();
+  await expect(page.locator("#header-json")).toBeVisible();
+  await expect(page.locator("#payload-claims time")).toHaveText([
+    "1970-01-01 00:00:00 UTC", "1970-01-01 00:00:01.250 UTC",
+    "1969-12-31 23:59:59 UTC", "1970-01-01 00:00:10 UTC",
+  ]);
+  await expect(page.locator("#payload-claims")).toContainText("<b>literal</b>");
+  await expect(page.locator("#payload-claims b")).toHaveCount(0);
+  await claims.press("ArrowRight");
+  await expect(json).toBeFocused();
+  expect(JSON.parse(await page.locator("#payload").textContent())).toEqual(fields);
+  await page.locator("#input").fill("edited");
+  await expect(page.locator("#payload-claims dt")).toHaveCount(0);
+  await context.setOffline(false);
+  await page.goto(root + "md-to-html/");
+  const preview = page.getByRole("tab", {name:"Preview"});
+  const source = page.getByRole("tab", {name:"HTML source"});
+  await preview.press("ArrowLeft");
+  await expect(source).toBeFocused();
+  await expect(source).toHaveCSS("border-bottom-width","3px");
+  await expect(page.locator("#preview-view")).toBeHidden();
+  await source.press("Home");
+  await expect(preview).toHaveAttribute("aria-selected","true");
 });
