@@ -137,6 +137,14 @@ export function createWaterQualityData(query, queryScenarioPath) {
   }
   function values(path, year, measure) {
     return once(JSON.stringify(['values', path, year, measure.key]), async () => {
+      const period = cache.get(JSON.stringify(['annual', path, measure.key]));
+      if (period) {
+        const values = new Map();
+        for (const [id, byYear] of await period) {
+          if (Number.isFinite(byYear.get(year))) values.set(id, byYear.get(year));
+        }
+        return values;
+      }
       const rows = await records(path, annualPayload(await shape(path), year, measure));
       return new Map(rows.filter(row => Number.isFinite(row.flux)).map(row => [row.wepp_id, row.flux]));
     });
