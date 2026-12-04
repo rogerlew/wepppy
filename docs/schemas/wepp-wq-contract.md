@@ -53,4 +53,4 @@ Project read access includes discovery of retained chemistry, GL Dashboard and i
 
 ## Agriculture report price
 
-The parent WEPP-WQ controller also owns the shared nitrogen material price for the [Agriculture scenario comparison report](agriculture-scenario-report.md#price-units-and-persistence). This project-level report assumption is independent of the per-hillslope simulation controls. Implementation conformance is pending.
+The parent WEPP-WQ controller also owns the shared nitrogen material price for the [Agriculture scenario comparison report](agriculture-scenario-report.md#price-units-and-persistence). This project-level report assumption is independent of the per-hillslope simulation controls.
