@@ -1,7 +1,7 @@
 import { describe, expect, it, jest } from '@jest/globals';
 import { createWaterQuality } from '../ui/water-quality.js';
 import { computeBoxStats, scenarioColor } from '../graphs/graph-loaders.js';
-import { WQ_KEY } from '../data/water-quality.js';
+import { summarizeYears, WQ_KEY } from '../data/water-quality.js';
 
 function fixture({ failedReads = 0 } = {}) {
   document.body.innerHTML = '<div id="gl-wq-legend"></div>';
@@ -14,12 +14,15 @@ function fixture({ failedReads = 0 } = {}) {
       throw new TypeError('Failed to fetch');
     }
     let records;
-    if (payload.group_by.includes('year(date)')) {
+    if (payload.columns?.[0] === 'year(date) AS yr') {
       records = [{ yr: 2020, days: 366 }, { yr: 2021, days: 364 }, { yr: 2022, days: 365 }];
     } else if (payload.order_by) {
       records = [1, 2, 3].map(wepp_id => ({ wepp_id, ofe_id: 1, deepest: 2 }));
     } else {
       records = [1, 2, 3].map((wepp_id, i) => ({ wepp_id, flux: path ? [2, 1, 0][i] : 1 }));
+      if (payload.group_by.includes('year(date)')) {
+        records = records.flatMap(row => [2020, 2022].map(yr => ({ ...row, yr })));
+      }
     }
     return { records, row_count: records.length };
   };
@@ -39,8 +42,8 @@ describe('Water quality dashboard', () => {
     const colors = state.subcatchmentsGeoJson.features.map(f => api.layer().getFillColor(f));
     expect(colors).toEqual([0, 0.5, 1, [169, 169, 169, 195]]);
     const [measure, year, inspector] = document.querySelectorAll('#gl-wq-map-options select');
-    expect([...year.options].map(o => o.value)).toEqual(['2020', '2022']);
-    expect(year.value).toBe('2022');
+    expect([...year.options].map(o => o.value)).toEqual(['all', '2020', '2022']);
+    expect(year.value).toBe('all');
     inspector.value = '3';
     inspector.onchange();
     year.value = '2020';
@@ -69,12 +72,27 @@ describe('Water quality dashboard', () => {
     const { api } = fixture();
     const data = await api.graphData();
     expect(data.series.map(s => s.stats.median)).toEqual([1, 1]);
-    expect(api.graphControls.textContent).toContain('Matched hillslopes 3');
-    for (const input of api.graphControls.querySelectorAll('input')) {
+    expect(api.graphControls.textContent).toContain('3 matched hillslopes');
+    for (const input of api.graphControls.querySelectorAll('input[type=checkbox]')) {
       input.checked = false;
       input.onchange();
     }
     expect(await api.graphData()).toBeNull();
     expect(api.graphControls.textContent).toContain('Select a scenario.');
   });
+});
+
+it('uses discrete P90, sample deviation, percent CV and complete common histories', () => {
+  const annual = new Map([
+    [1, new Map([[2000, 0], [2002, 2], [2003, 7]])],
+    [2, new Map([[2000, 0], [2002, 0]])],
+    [3, new Map([[2000, 1]])],
+  ]);
+  const selected = [2000, 2002];
+  expect([...summarizeYears(annual, selected, 'mean')]).toEqual([[1, 1], [2, 0]]);
+  expect([...summarizeYears(annual, selected, 'p90')]).toEqual([[1, 2], [2, 0]]);
+  expect(summarizeYears(annual, selected, 'sd').get(1)).toBeCloseTo(Math.SQRT2);
+  expect(summarizeYears(annual, selected, 'cv').get(1)).toBeCloseTo(100 * Math.SQRT2);
+  expect(summarizeYears(annual, selected, 'cv').has(2)).toBe(false);
+  expect(summarizeYears(annual, [2000], 'sd').size).toBe(0);
 });

@@ -1,5 +1,7 @@
 import { createWaterQualityData, formatFlux, measures, WaterQualityReadError, WQ_KEY } from '../data/water-quality.js';
 
+import { createStatisticControl, statisticLabels } from './wepp-statistic.js';
+
 function element(tag, text) {
   const item = document.createElement(tag);
   if (text !== undefined) item.textContent = text;
@@ -15,7 +17,7 @@ function selectField(parent, title) {
   return select;
 }
 
-function viewControls(root) {
+function viewControls(root, statisticName, refresh) {
   root.classList.add('gl-wq-controls');
   const measure = selectField(root, 'Measure');
   for (const [nutrient, name] of [['N', 'Nitrogen'], ['P', 'Phosphorus']]) {
@@ -25,13 +27,16 @@ function viewControls(root) {
     measure.append(group);
   }
   const year = selectField(root, 'Year');
+  year.append(new Option('All Years', 'all'));
+  const stats = createStatisticControl(statisticName, 'mean', refresh);
+  root.append(stats);
   const status = element('div');
   status.setAttribute('role', 'status');
   const retry = element('button', 'Retry');
   retry.type = 'button';
   retry.hidden = true;
   root.append(status, retry);
-  return { root, measure, year, status, retry, generation: 0 };
+  return { root, measure, year, stats, status, retry, generation: 0 };
 }
 
 const featureId = feature => Number(feature.properties.WeppID ?? feature.properties.wepp_id);
@@ -45,10 +50,10 @@ export function createWaterQuality({ ctx, getState, subscribe, query, applyLayer
   toggle.id = 'gl-wq-map';
   const paths = ctx.waterQualityTargets;
   const data = createWaterQualityData(query, ctx.flowDuration?.queryScenarioPath);
-  const map = viewControls(element('div'));
+  const map = viewControls(element('div'), 'wepp-wq-map-stat', refreshMap);
   map.root.id = 'gl-wq-map-options';
   map.root.hidden = true;
-  const graph = viewControls(element('div'));
+  const graph = viewControls(element('div'), 'wepp-wq-graph-stat', activateGraph);
   const targets = element('fieldset');
   targets.append(element('legend', 'Scenarios'));
   graph.root.prepend(targets);
@@ -60,13 +65,13 @@ export function createWaterQuality({ ctx, getState, subscribe, query, applyLayer
   let selectedPaths;
   let mapped;
   let inspectedId;
-  const title = () => measure.label + ' (kg ' + measure.nutrient + '/ha)';
+  const fluxUnit = () => 'kg ' + measure.nutrient + '/ha';
   const pathName = path => path ? (ctx.omniScenarios?.find(s => s.path === path)?.name || path.split('/').pop())
     : (ctx.flowDuration?.activeScenarioName || 'Base');
   function describe(id) {
     if (!mapped) return '';
     const value = mapped.values.get(id);
-    const unit = ' kg ' + measure.nutrient + '/ha';
+    const unit = ' ' + mapped.unit;
     if (!Number.isFinite(value)) return 'Hillslope ' + id + ' — No data';
     const delta = mapped.base ? ' (base ' + formatFlux(mapped.base.get(id)) + ', scenario ' +
       formatFlux(mapped.scenario.get(id)) + ')' : '';
@@ -96,12 +101,23 @@ export function createWaterQuality({ ctx, getState, subscribe, query, applyLayer
     if (view.generation !== generation) return null;
     const years = calendars[0].filter(y => calendars.every(list => list.includes(y)));
     const previous = Number(view.year.value);
-    view.year.replaceChildren(...years.map(y => new Option(String(y), String(y))));
+    view.year.replaceChildren();
+    view.stats.hidden = true;
     if (!years.length) throw new Error('No complete calendar year in common.');
-    const year = years.includes(previous) ? previous : years[years.length - 1];
-    view.year.value = String(year);
-    const values = await Promise.all(pathsForView.map(p => data.values(p, year, measure)));
-    return view.generation === generation ? { values, year } : null;
+    view.year.append(new Option('All Years', 'all'), ...years.map(y => new Option(String(y), String(y))));
+    const allYears = !years.includes(previous);
+    view.year.value = allYears ? 'all' : String(previous);
+    view.stats.hidden = !allYears;
+    const statistic = view.stats.querySelector('input:checked').value;
+    const unit = allYears && statistic === 'cv' ? '%' : fluxUnit();
+    const period = allYears ? 'All Years · ' + statisticLabels[statistic] : String(previous);
+    const values = [];
+    for (const path of pathsForView) {
+      values.push(allYears ? await data.periodValues(path, years, measure, statistic)
+        : await data.values(path, previous, measure));
+      if (view.generation !== generation) return null;
+    }
+    return { values, unit, period };
   }
   async function refreshMap() {
     const generation = ++map.generation;
@@ -131,9 +147,10 @@ export function createWaterQuality({ ctx, getState, subscribe, query, applyLayer
       }
       const numbers = Array.from(values.values());
       const max = numbers.reduce((largest, v) => Math.max(largest, Math.abs(v)), 0);
-      mapped = { values, scenario, base, max };
+      const unit = compare && result.unit === '%' ? 'percentage points' : result.unit;
+      mapped = { values, scenario, base, max, unit };
       updateInspector();
-      const heading = (compare ? 'Base minus ' + pathName(path) + ' · ' : '') + title() + ' · ' + result.year;
+      const heading = (compare ? 'Base minus ' + pathName(path) + ' · ' : '') + measure.label + ' (' + unit + ') · ' + result.period;
       const bar = element('div');
       bar.className = 'gl-legend-continuous__bar' + (compare ? ' gl-legend-diverging__bar' : '');
       const wrapper = element('div');
@@ -193,23 +210,19 @@ export function createWaterQuality({ ctx, getState, subscribe, query, applyLayer
     try {
       if (!selected.length) {
         graph.year.replaceChildren();
+        graph.stats.hidden = true;
         throw new Error('Select a scenario.');
       }
       const result = await selection(graph, selected, generation);
       if (!result) return null;
       const common = Array.from(result.values[0].keys()).filter(id => result.values.every(v => v.has(id)));
-      const counts = selected.map((p, i) => pathName(p) + ' available ' + result.values[i].size).join(', ');
-      if (!common.length) throw new Error('No matched hillslopes. ' + counts + '.');
+      if (!common.length) throw new Error('No matched hillslopes.');
       const series = selected.map((p, i) => ({
         label: pathName(p), stats: computeBoxStats(common.map(id => result.values[i].get(id))),
         color: scenarioColor(paths.indexOf(p), pathName(p)),
       }));
-      graph.status.replaceChildren(element('p', title() + ' · ' + result.year + ' · Matched hillslopes ' + common.length + '. ' + counts + '.'));
-      for (const { label, stats } of series) {
-        graph.status.append(element('p', label + ' — ' + Object.entries(stats)
-          .map(([k, v]) => k + ' ' + formatFlux(v)).join(', ')));
-      }
-      return { title: title() + ' · ' + result.year, yLabel: 'kg ' + measure.nutrient + '/ha',
+      graph.status.textContent = common.length + (common.length === 1 ? ' matched hillslope.' : ' matched hillslopes.');
+      return { title: measure.label + ' · ' + result.period, yLabel: result.unit,
         type: 'boxplot', source: 'omni', series, linearOnly: true, tickFormat: formatFlux };
     } catch (error) {
       if (graph.generation === generation) {
@@ -238,8 +251,8 @@ export function createWaterQuality({ ctx, getState, subscribe, query, applyLayer
   };
   map.retry.onclick = refreshMap;
   graph.retry.onclick = activateGraph;
-  map.year.onchange = refreshMap;
-  graph.year.onchange = activateGraph;
+  map.year.onchange = () => { map.stats.hidden = map.year.value !== 'all'; refreshMap(); };
+  graph.year.onchange = () => { graph.stats.hidden = graph.year.value !== 'all'; activateGraph(); };
   subscribe(['currentScenarioPath', 'comparisonMode'], refreshMap);
   subscribe(['subcatchmentsGeoJson'], () => { if (mapped) updateInspector(); });
   subscribe(['activeGraphKey'], () => {

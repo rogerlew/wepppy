@@ -184,7 +184,7 @@ uploads change. No run files are written by this feature.
 
 ## WEPP-WQ
 
-The baseline dashboard discovers run-local daily chemistry after ordinary project authorization. The map and Omni graph share the measure definitions and year-scoped Query Engine reads in `data/water-quality.js`. It reads the validated full-period OFE shape before selecting surface or deepest-layer rows, then combines complete OFEs by modeled area. `ui/water-quality.js` owns the two views, matched scenario population and keyboard inspection. [Display contract](../../../../../docs/ui-docs/contracts/gl-dashboard-wepp-wq.md)
+The baseline dashboard discovers run-local daily chemistry after ordinary project authorization. The map and Omni graph share the measure definitions and annual Query Engine summaries in `data/water-quality.js`. It reads the validated full-period OFE shape before selecting surface or deepest-layer rows, then combines complete OFEs by modeled area. All Years groups by calendar year and hillslope in a single query per target and measure. The client caches those annual summaries for reuse when the statistic changes. `ui/water-quality.js` owns the two views, matched scenario population and keyboard inspection. [Display contract](../../../../../docs/ui-docs/contracts/gl-dashboard-wepp-wq.md)
 
 ## Physical MOFE event water
 
