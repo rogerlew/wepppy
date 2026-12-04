@@ -1096,6 +1096,7 @@
   }
 
   const layerRenderer = createLayerRenderer({
+    waterQuality,
     getState,
     setValue,
     layerUtils,

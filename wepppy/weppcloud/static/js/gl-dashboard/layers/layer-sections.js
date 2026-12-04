@@ -1,4 +1,4 @@
-export function buildLayerSections(state) {
+export function buildLayerSections(state, hasWaterQuality = false) {
   const {
     landuseLayers = [],
     soilsLayers = [],
@@ -96,6 +96,9 @@ export function buildLayerSections(state) {
   }
   if (weppEventLayers.length) {
     subcatchmentSections.push({ title: 'WEPP Event', items: weppEventLayers, isSubcatchment: true, isWeppEvent: true, stateKey: 'weppEventLayers' });
+  }
+  if (hasWaterQuality) {
+    subcatchmentSections.push({ title: 'WEPP-WQ', items: [], isWaterQuality: true });
   }
   if (watarLayers.length) {
     subcatchmentSections.push({ title: 'WATAR', items: watarLayers, isSubcatchment: true, stateKey: 'watarLayers' });

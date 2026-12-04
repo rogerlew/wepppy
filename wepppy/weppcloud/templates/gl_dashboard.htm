@@ -975,12 +975,6 @@
     </div>
     <p id="gl-catalog-status" role="status"></p>
     <button type="button" id="gl-catalog-retry" hidden>Retry</button>
-    {% if water_quality_targets %}
-    <section aria-label="Water quality map">
-      <label><input id="gl-wq-map" type="checkbox"> Water quality</label>
-      <div id="gl-wq-map-options" hidden></div>
-    </section>
-    {% endif %}
     <ul class="gl-layer-list" id="gl-layer-list"></ul>
     <p id="gl-layer-empty" style="color:var(--wc-color-text-muted);margin:0;">No raster layers detected yet.</p>
     <div style="margin-top:0.75rem;">

@@ -4,7 +4,7 @@ import { computeBoxStats, scenarioColor } from '../graphs/graph-loaders.js';
 import { WQ_KEY } from '../data/water-quality.js';
 
 function fixture({ failedReads = 0 } = {}) {
-  document.body.innerHTML = '<input id="gl-wq-map" type="checkbox"><div id="gl-wq-map-options"></div><div id="gl-wq-legend"></div>';
+  document.body.innerHTML = '<div id="gl-wq-legend"></div>';
   const child = '_pups/omni/scenarios/wheat';
   const state = { currentScenarioPath: child, comparisonMode: true, activeGraphKey: WQ_KEY,
     subcatchmentsGeoJson: { features: [1, 2, 3, 4].map(id => ({ properties: { WeppID: id } })) } };
@@ -27,6 +27,7 @@ function fixture({ failedReads = 0 } = {}) {
     getState: () => state, query, computeBoxStats, scenarioColor, subscribe: jest.fn(), activateGraph: jest.fn(), deselectOtherLayers: jest.fn(),
     applyLayers: jest.fn(), deck: { GeoJsonLayer: class { constructor(props) { Object.assign(this, props); } } },
     rdbuColor: normalized => normalized, viridisColor: normalized => normalized });
+  document.body.append(api.mapToggle, api.mapControls);
   return { api, state };
 }
 

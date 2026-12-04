@@ -12,6 +12,7 @@ export function createLayerRenderer({
   setValue,
   layerUtils,
   domRefs,
+  waterQuality,
   yearSlider,
   deselectAllSubcatchmentOverlays,
   activateWeppYearlyLayer,
@@ -297,8 +298,6 @@ export function createLayerRenderer({
 
     // Radio options for each metric
     section.items.forEach((layer) => {
-      const li = document.createElement('li');
-      li.className = 'gl-layer-item';
       const input = document.createElement('input');
       input.type = 'radio';
       input.name = 'subcatchment-overlay';
@@ -320,14 +319,7 @@ export function createLayerRenderer({
         applyLayers();
         updateLayerList();
       });
-      const label = document.createElement('label');
-      label.setAttribute('for', input.id);
-      const name = layer.label || layer.key;
-      const path = layer.path || '';
-      setLayerLabelContent(label, { name, path });
-      li.appendChild(input);
-      li.appendChild(label);
-      itemList.appendChild(li);
+      appendLayerItem(itemList, input, layer.label || layer.key, layer.path);
     });
 
     details.appendChild(itemList);
@@ -385,13 +377,21 @@ export function createLayerRenderer({
     details.appendChild(channelList);
   }
 
+  function appendLayerItem(list, input, name, path) {
+    const li = document.createElement('li');
+    li.className = 'gl-layer-item';
+    const label = document.createElement('label');
+    label.htmlFor = input.id;
+    setLayerLabelContent(label, { name, path });
+    li.append(input, label);
+    list.appendChild(li);
+  }
+
   function renderLayerItems(details, section) {
     const itemList = document.createElement('ul');
     itemList.className = 'gl-layer-items';
 
     section.items.forEach((layer) => {
-      const li = document.createElement('li');
-      li.className = 'gl-layer-item';
       const input = document.createElement('input');
       const isRaster = layer.isRaster === true;
       const hasRadioGroup = !!(section.radioGroupName && !isRaster);
@@ -483,14 +483,7 @@ export function createLayerRenderer({
           await loadRapTimeseriesData();
         }
       });
-      const label = document.createElement('label');
-      label.setAttribute('for', input.id);
-      const name = layer.label || layer.key;
-      const path = layer.path || '';
-      setLayerLabelContent(label, { name, path });
-      li.appendChild(input);
-      li.appendChild(label);
-      itemList.appendChild(li);
+      appendLayerItem(itemList, input, layer.label || layer.key, layer.path);
     });
 
     details.appendChild(itemList);
@@ -535,7 +528,7 @@ export function createLayerRenderer({
     const state = getState();
     const { rapCumulativeMode, weppStatistic } = state;
     layerListEl.innerHTML = '';
-    const sections = buildLayerSections(state);
+    const sections = buildLayerSections(state, Boolean(waterQuality));
     if (!sections.length) {
       if (layerEmptyEl) {
         layerEmptyEl.hidden = false;
@@ -555,7 +548,7 @@ export function createLayerRenderer({
       const hasVisibleItem =
         section.items.some((l) => l.visible) ||
         (Array.isArray(section.channelItems) && section.channelItems.some((l) => l.visible));
-      details.open = layerSectionOpen.has(section.title) || idx === 0 || hasVisibleItem || (section.isRap && rapCumulativeMode);
+      details.open = layerSectionOpen.has(section.title) || (idx === 0 && !section.isWaterQuality) || hasVisibleItem || (section.isRap && rapCumulativeMode);
       details.addEventListener('toggle', () => {
         if (details.open) {
           layerSectionOpen.add(section.title);
@@ -568,6 +561,15 @@ export function createLayerRenderer({
       summary.className = 'gl-layer-group';
       summary.textContent = section.title;
       details.appendChild(summary);
+
+      if (section.isWaterQuality) {
+        const items = document.createElement('ul');
+        items.className = 'gl-layer-items';
+        appendLayerItem(items, waterQuality.mapToggle, 'Annual nutrient flux');
+        details.append(items, waterQuality.mapControls);
+        layerListEl.appendChild(details);
+        return;
+      }
 
       if (section.isRap) {
         renderRapSection(details, section);
