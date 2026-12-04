@@ -1932,3 +1932,24 @@ def test_fork_existing_target_reconciles_and_records_before_replacement(
     assert not (target_dir / "old.txt").exists()
     assert (target_dir / 'ron.nodb').read_bytes() == expected_ron
     assert Ron.load_detached(str(target_dir)).developer_mode is (incoming_mode is True)
+
+
+@pytest.mark.parametrize("prior,expected", [("other-job", False), ("old-job", True)])
+def test_profile_stall_claim_requires_exact_recovery(
+    monkeypatch: pytest.MonkeyPatch, tmp_path, prior, expected,
+) -> None:
+    target = "profile;;fork;;leaf"
+    job = SimpleNamespace(
+        args=("source", target, False), origin="fork-archive",
+        func_name=f"{fork_archive_routes.fork_rq.__module__}.{fork_archive_routes.fork_rq.__qualname__}",
+        meta={"fork_stall": {"code": "fork_copy_stalled", "state": "stopped"}},
+        get_status=lambda: "stopped",
+    )
+    monkeypatch.setattr(fork_archive_routes.Job, "fetch", lambda *a, **kw: job)
+    claim = tmp_path / ".leaf.fork-claim"
+    claim.write_text("old-job")
+    assert fork_archive_routes._recover_stale_profile_fork_claim(
+        str(tmp_path / "leaf"), target, redis_conn=None, lease_checkpoint=lambda: None,
+        recoverable_root=(prior, "source"),
+    ) is expected
+    assert claim.exists() is not expected

@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import select
 import signal
+import time
 
 import redis
 from rq.job import Job
@@ -55,12 +56,15 @@ def _verify_protected_children(protected: dict[int, int]) -> None:
         raise RuntimeError("RQ scheduler exited; adopted process ownership is uncertain")
 
 
-def terminate_adopted_writers(heartbeat, monitoring_interval: int, protected: dict[int, int]) -> None:
+def terminate_adopted_writers(
+    heartbeat, monitoring_interval: int, protected: dict[int, int], *, deadline: float | None = None,
+) -> None:
     """Kill and reap adopted children; return only when no writer can remain.
 
     Called after RQ reaped the workhorse. Killing a parent can expose more
     adopted children, so drain until empty. pidfds prevent signaling reused
-    PIDs. Uninterruptible writers keep cleanup pending with worker heartbeats.
+    PIDs. Ordinary cancellation waits for writers. A fork stall deadline retains
+    exclusion and allows the owning supervisor to retire.
     """
     while True:
         _verify_protected_children(protected)
@@ -68,6 +72,8 @@ def terminate_adopted_writers(heartbeat, monitoring_interval: int, protected: di
         if not children:
             _verify_protected_children(protected)
             return
+        if deadline is not None and time.monotonic() >= deadline:
+            raise TimeoutError("Fork copy writer exit is unconfirmed")
         descriptors = {}
         try:
             for pid in children:
@@ -75,7 +81,14 @@ def terminate_adopted_writers(heartbeat, monitoring_interval: int, protected: di
                 descriptors[pid] = fd
                 signal.pidfd_send_signal(fd, signal.SIGKILL)
             for pid, fd in descriptors.items():
-                while not select.select([fd], [], [], monitoring_interval)[0]:
+                while True:
+                    timeout = monitoring_interval
+                    if deadline is not None:
+                        timeout = min(timeout, max(0, deadline - time.monotonic()))
+                    if select.select([fd], [], [], timeout)[0]:
+                        break
+                    if deadline is not None and time.monotonic() >= deadline:
+                        raise TimeoutError("Fork copy writer exit is unconfirmed")
                     heartbeat()
                 os.waitpid(pid, 0)
         finally:
@@ -126,7 +139,10 @@ def cleanup_stopped_execution(worker, job: Job) -> None:
     if worker.horse_pid:
         raise RuntimeError("RQ has not reaped the workhorse; termination is unknown")
     record_cleanup(job, execution_id, "terminating_writers")
-    terminate_adopted_writers(worker.heartbeat, worker.job_monitoring_interval,
-                             worker._directory_lock_protected_children)
+    deadline = getattr(worker, "_fork_stall_deadline", None)
+    terminate_adopted_writers(
+        worker.heartbeat, worker.job_monitoring_interval, worker._directory_lock_protected_children,
+        deadline=deadline,
+    )
     cleared = release_execution_locks(job.id, execution_id)
     record_cleanup(job, execution_id, "complete", cleared_keys=cleared)

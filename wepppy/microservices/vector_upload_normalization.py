@@ -377,6 +377,7 @@ def reconcile_retention(
     committed_only: bool = False,
     maintenance_lease: _RedisScopeLease | None = None,
     required_scope_leases: Sequence[ScopeLease] = (),
+    require_complete_walk: bool = False,
 ) -> dict[str, object]:
     """Audit/recover reservations and optionally rebuild accounting from receipts."""
     filesystem_id = os.getenv("VECTOR_UPLOAD_RUN_FILESYSTEM_ID", "").strip()
@@ -579,7 +580,7 @@ def reconcile_retention(
             receipt_count = 0
             committed_bytes = 0
             principal_bytes: dict[str, int] = {}
-            for walk_root, directories, filenames in os.walk(root, followlinks=False):
+            for walk_root, directories, filenames in _retention_walk(root, complete=require_complete_walk):
                 assert_reconcile_owned()
                 symlink_dirs = [name for name in directories if (Path(walk_root) / name).is_symlink()]
                 evidence_links = []
@@ -628,7 +629,7 @@ def reconcile_retention(
                         "action": "blocked_nonterminal_receipt",
                     })
                     continue
-                attempt_bytes = _regular_tree_size(receipt_path.parent)
+                attempt_bytes = _regular_tree_size(receipt_path.parent, complete=require_complete_walk)
                 actor = receipt.get("retention_actor", receipt.get("actor"))
                 bucket = "unattributed"
                 if isinstance(actor, dict):
@@ -1240,11 +1241,42 @@ def _ensure_attempt_root(attempt_root: Path, filesystem_root: Path) -> None:
     os.chmod(attempt_root, 0o700)
 
 
-def _regular_tree_size(root: Path) -> int:
+def _raise_walk_error(exc: OSError) -> None:
+    raise exc
+
+
+def _retention_walk(root: Path, *, complete: bool):
+    """Opt in to strict discovery when reconciling after an NFS write failure."""
+    for directory, children, files in os.walk(
+        root, followlinks=False, onerror=_raise_walk_error if complete else None,
+    ):
+        if complete:
+            # os.walk treats a failed DirEntry.is_dir() as a nondirectory.
+            # A known directory among the files would skip a whole subtree.
+            for name in files:
+                if stat.S_ISDIR((Path(directory) / name).lstat().st_mode):
+                    raise OSError("Retained evidence directory type changed during inventory")
+        yield Path(directory), children, files
+
+
+def _retention_entries(root: Path, *, complete: bool):
+    if complete:
+        for directory, children, files in _retention_walk(root, complete=True):
+            for name in children:
+                yield directory / name
+            for name in files:
+                yield directory / name
+    else:
+        yield from root.rglob("*")
+
+
+def _regular_tree_size(root: Path, *, complete: bool = False) -> int:
     total = 0
-    for item in root.rglob("*"):
+    for item in _retention_entries(root, complete=complete):
         info = item.lstat()
-        if stat.S_ISLNK(info.st_mode):
+        if stat.S_ISLNK(info.st_mode) or (
+            complete and not (stat.S_ISREG(info.st_mode) or stat.S_ISDIR(info.st_mode))
+        ):
             raise VectorUploadError("vector_retention_quota_exceeded", "Vector evidence tree requires operator repair.", status_code=507)
         if stat.S_ISREG(info.st_mode):
             total += info.st_size

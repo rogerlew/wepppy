@@ -708,3 +708,119 @@ def test_finalizer_rebuilds_once_only_for_same_incarnation(managed, monkeypatch,
         assert len(attempts) == 2
         files = json.loads((managed / '_query_engine/catalog.json').read_text())['files']
         assert 'soils/b.parquet' in {entry['path'] for entry in files}
+
+
+def test_fork_copy_guard_survives_launcher_close_and_confines_destination(managed, tmp_path):
+    import os
+    import subprocess
+    import time
+
+    payload = tmp_path / 'input.bin'
+    payload.write_bytes(os.urandom(256 * 1024))
+    child = managed / '_pups' / 'child'
+    child.mkdir(parents=True)
+    independent = managed.parent / 'ab-independent'
+    independent.mkdir()
+    with refresh.catalog_lifecycle_guard(managed), refresh.fork_copy_writer_guard(managed) as writer_fd:
+        assert writer_fd is not None
+        signature = os.fstat(writer_fd)
+        process = subprocess.Popen(
+            ['rsync', '-a', '--bwlimit=64', str(payload), str(managed)],
+            pass_fds=(writer_fd,),
+        )
+    try:
+        # Verify the actual rsync receiver inherited the lease. Seeing it only
+        # in the initial sender would leave the original NFS failure uncovered.
+        deadline = time.monotonic() + 10
+        receiver_seen = False
+        while time.monotonic() < deadline and process.poll() is None:
+            children = Path(f'/proc/{process.pid}/task/{process.pid}/children').read_text().split()
+            for pid in children:
+                receivers = Path(f'/proc/{pid}/task/{pid}/children').read_text().split()
+                for receiver in receivers:
+                    fd = Path(f'/proc/{receiver}/fd/{writer_fd}')
+                    try:
+                        receiver_seen = os.path.samestat(fd.stat(), signature)
+                    except FileNotFoundError:
+                        continue
+                    if receiver_seen:
+                        break
+            if receiver_seen:
+                break
+            time.sleep(0.01)
+        assert receiver_seen, 'rsync receiver did not retain its destination guard'
+        for scope in (managed, child):
+            with pytest.raises(refresh.ForkCopyWriterConflict):
+                with refresh.catalog_metadata_guard(scope):
+                    pytest.fail('surviving writer allowed catalog mutation')
+        with refresh.catalog_lifecycle_guard(independent):
+            (independent / 'ready').touch()
+        assert process.wait(timeout=15) == 0
+    finally:
+        if process.poll() is None:
+            process.kill()
+            process.wait(timeout=5)
+    with refresh.catalog_lifecycle_guard(managed):
+        assert (managed / payload.name).read_bytes() == payload.read_bytes()
+
+
+def test_fork_copy_guard_requires_managed_owner_lock(managed, tmp_path):
+    with pytest.raises(RuntimeError, match='destination lifecycle guard'):
+        with refresh.fork_copy_writer_guard(managed):
+            pytest.fail('writer lease acquired without lifecycle exclusion')
+    standalone = tmp_path / 'standalone'
+    with refresh.fork_copy_writer_guard(standalone) as fd:
+        assert fd is None
+
+
+def test_queued_waiter_sees_writer_created_during_lifecycle_contention(managed):
+    context = multiprocessing.get_context('fork')
+    entered, waiting, begin_copy, copying, done = [context.Event() for _ in range(5)]
+    rejected, ordinary_acquired = context.Event(), context.Event()
+
+    def hold_copy():
+        with refresh.catalog_lifecycle_guard(managed):
+            entered.set()
+            assert begin_copy.wait(10)
+            with refresh.fork_copy_writer_guard(managed):
+                copying.set()
+                done.wait(10)
+
+    def wait_for_queued_operation():
+        original_check = refresh._check_fork_writer
+
+        def check(path):
+            original_check(path)
+            waiting.set()
+
+        refresh._check_fork_writer = check
+        with pytest.raises(refresh.ForkCopyWriterConflict):
+            with refresh.catalog_lifecycle_guard(managed, reject_active_fork_writer=True):
+                pytest.fail('conflicting queued operation acquired the active workhorse owner')
+        rejected.set()
+
+    def ordinary_catalog_publication():
+        with refresh.catalog_lifecycle_guard(managed):
+            ordinary_acquired.set()
+
+    holder = context.Process(target=hold_copy)
+    waiter = context.Process(target=wait_for_queued_operation)
+    publication = context.Process(target=ordinary_catalog_publication)
+    try:
+        holder.start()
+        assert entered.wait(5)
+        waiter.start()
+        assert waiting.wait(5)
+        begin_copy.set()
+        assert copying.wait(5)
+        publication.start()
+        assert rejected.wait(3)
+        assert not ordinary_acquired.wait(.1)
+    finally:
+        done.set()
+        begin_copy.set()
+        for process in (holder, waiter, publication):
+            if process.pid is not None:
+                process.join(timeout=5)
+    assert ordinary_acquired.is_set()
+    assert (holder.exitcode, waiter.exitcode, publication.exitcode) == (0, 0, 0)

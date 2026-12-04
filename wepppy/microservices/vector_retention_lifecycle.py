@@ -33,15 +33,15 @@ def _sensitive(path: Path) -> bool:
     )
 
 
-def _roots(tree: Path) -> list[Path]:
+def _roots(tree: Path, *, complete: bool = False) -> list[Path]:
     if tree.is_symlink():
         raise _error("Retained evidence operation requires a real project path.")
-    if not tree.exists():
+    if not tree.exists() and not complete:
         return []
     if _sensitive(tree):
         return [tree]
     result = []
-    for directory, children, files in os.walk(tree, followlinks=False):
+    for directory, children, files in retention._retention_walk(tree, complete=complete):
         if "normalization.json" in files:
             # Profile archive exports retain receipts but flatten archives/.
             # Match the ledger scanner's receipt-parent discovery here too.
@@ -122,17 +122,30 @@ def _assert_source_reservations_committed(maintenance: Any, receipts: Sequence[P
             raise _error("Reconcile the source retention reservation before copying.")
 
 
-def _inventory(tree: Path) -> tuple[int, list[Path]]:
+def _strict_receipts(root: Path) -> Iterator[Path]:
+    attempts = set()
+    for directory, _children, files in retention._retention_walk(root, complete=True):
+        in_attempt = any(parent in attempts for parent in directory.parents)
+        if "normalization.json" in files:
+            if in_attempt:
+                raise _error("Nested retained evidence receipts require reconciliation.")
+            attempts.add(directory)
+            yield directory / "normalization.json"
+        elif files and not in_attempt:
+            raise _error("Retained evidence without a complete receipt requires reconciliation.")
+
+
+def _inventory(tree: Path, *, complete: bool = False) -> tuple[int, list[Path]]:
     total = 0
     receipts = []
-    for root in _roots(tree):
-        root_bytes = retention._regular_tree_size(root)
+    for root in _roots(tree, complete=complete):
+        root_bytes = retention._regular_tree_size(root, complete=complete)
         accounted = 0
-        for receipt in root.rglob("normalization.json"):
+        for receipt in _strict_receipts(root) if complete else root.rglob("normalization.json"):
             if len(receipts) >= 10_000:
                 raise _error("Retained evidence inventory exceeds the recovery bound.")
             _read_receipt(receipt)
-            size = retention._regular_tree_size(receipt.parent)
+            size = retention._regular_tree_size(receipt.parent, complete=complete)
             accounted += size
             receipts.append(receipt)
         if accounted != root_bytes:
@@ -266,19 +279,33 @@ def _write_raw(path: Path, raw: bytes) -> None:
         temporary.unlink(missing_ok=True)
 
 
-def _publish_copy_provenance(source: Path, target: Path, receipts: list[Path], actor: retention.RetentionActor, state: TreeOperation) -> None:
+def _publish_copy_provenance(
+    source: Path, target: Path, receipts: list[Path], actor: retention.RetentionActor,
+    state: TreeOperation, *, complete: bool = False,
+) -> None:
     for receipt in receipts:
         state.checkpoint()
         destination = target / receipt.relative_to(source)
         if not destination.exists():
             # Established partial forks can deliberately omit entire model roots.
-            if destination.parent.exists() and retention._regular_tree_size(destination.parent):
+            if destination.parent.exists() and retention._regular_tree_size(destination.parent, complete=complete):
                 raise _error("Copied evidence is missing its receipt; repair is required.")
             continue
         if destination.is_symlink():
             raise _error("Copied evidence receipt must not be a symbolic link.")
         # Verify copied evidence, rather than treating copy exit status as truth.
-        for original in receipt.parent.rglob("*"):
+        if complete:
+            expected = {
+                path.relative_to(receipt.parent)
+                for path in retention._retention_entries(receipt.parent, complete=True)
+            }
+            actual = {
+                path.relative_to(destination.parent)
+                for path in retention._retention_entries(destination.parent, complete=True)
+            }
+            if actual != expected:
+                raise _error("Stopped fork retained evidence is incomplete; repair is required.")
+        for original in retention._retention_entries(receipt.parent, complete=complete):
             if original.is_file():
                 copied = destination.parent / original.relative_to(receipt.parent)
                 if retention._hash_regular(original) != retention._hash_regular(copied):
@@ -288,12 +315,12 @@ def _publish_copy_provenance(source: Path, target: Path, receipts: list[Path], a
         retention._atomic_json(destination, updated)
 
 
-def _sync_evidence(target: Path) -> None:
+def _sync_evidence(target: Path, *, complete: bool = False) -> None:
     ancestors = set()
-    for root in _roots(target):
-        retention._regular_tree_size(root)
+    for root in _roots(target, complete=complete):
+        retention._regular_tree_size(root, complete=complete)
         directories = []
-        for directory, _children, files in os.walk(root):
+        for directory, _children, files in retention._retention_walk(root, complete=complete):
             directories.append(Path(directory))
             for name in files:
                 descriptor = os.open(Path(directory) / name, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)
@@ -350,6 +377,10 @@ def discover_retention_scopes(
                 raise _error("Retained evidence reservation scope requires reconciliation.")
             scopes.add(scope)
     return scopes
+
+
+class StoppedForkCopy(RuntimeError):
+    """A supervisor-stopped rsync whose inherited destination lock has drained."""
 
 
 @contextmanager
@@ -426,21 +457,43 @@ def retained_tree_operation(
         marker = retention.begin_retention_rebuild_obligation(
             root, operation=operation, target=relative, connection=maintenance.connection,
         )
-        yield state
+        stopped_copy = None
+        try:
+            yield state
+        except StoppedForkCopy as exc:
+            if operation != "fork_copy" or source is None or state.repair_pending:
+                raise
+            # Only finish this attempt's new obligation. If the copy left a
+            # partial receipt or bytes, the normal verification below fails closed.
+            stopped_copy = exc
         state.checkpoint()
+        complete = stopped_copy is not None
         if source is not None:
-            _publish_copy_provenance(source, target, receipts, actor, state)
-            _inventory(target)
-        _sync_evidence(target)
+            if complete:
+                # A stopped copy may have skipped whole attempts. Every present
+                # byte must belong to a complete, source-owned attempt.
+                _, verified_source = _inventory(source, complete=True)
+                _, copied = _inventory(target, complete=True)
+                known = {path.relative_to(source) for path in receipts}
+                if known != {path.relative_to(source) for path in verified_source} or any(
+                    path.relative_to(target) not in known for path in copied
+                ):
+                    raise _error("Stopped fork retained evidence changed; repair is required.")
+            _publish_copy_provenance(source, target, receipts, actor, state, complete=complete)
+            _inventory(target, complete=complete)
+        _sync_evidence(target, complete=complete)
         for recovery_path in state.sync_paths:
             _sync_evidence(recovery_path)
         state.checkpoint()
         retention.reconcile_retention(
             root, apply=True, rebuild_ledger=True, committed_only=True,
             maintenance_lease=maintenance, required_scope_leases=state.leases,
+            require_complete_walk=complete,
         )
         state.checkpoint()
         retention.complete_retention_rebuild_obligation(marker, connection=maintenance.connection)
+        if stopped_copy is not None:
+            raise stopped_copy
     finally:
         cleanup.close()
 

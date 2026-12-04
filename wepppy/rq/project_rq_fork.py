@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from wepppy.rq import fork_stall
 from wepppy.observability.safe_traceback import safe_text
 from wepppy.observability.safe_logging import current_profile
 from wepppy.observability.secret_profiles import WORKER
@@ -22,7 +23,7 @@ from pathlib import Path
 from subprocess import PIPE, Popen
 from typing import Any, Callable, TextIO
 
-from wepppy.microservices.vector_retention_lifecycle import retained_tree_operation
+from wepppy.microservices.vector_retention_lifecycle import StoppedForkCopy, retained_tree_operation
 from wepppy.microservices.vector_upload_normalization import RetentionActor
 
 
@@ -1295,16 +1296,31 @@ def _run_rsync_with_bounded_output(
     publish_status: Callable[[str, str], None],
     env: dict[str, str],
 ) -> None:
-    p = Popen(
-        cmd,
-        stdout=PIPE,
-        stderr=PIPE,
-        cwd=run_left,
-        text=True,
-        bufsize=1,
-        env=env,
-    )
+    with fork_stall.writer_guards(run_left, cmd[-1]) as guard_fds:
+        p = Popen(
+            cmd,
+            stdout=PIPE,
+            stderr=PIPE,
+            cwd=run_left,
+            text=True,
+            bufsize=1,
+            env=env,
+            pass_fds=guard_fds,
+        )
+        with fork_stall.copy_phase(p.pid, guard_fds[0] if guard_fds else None):
+            _wait_for_rsync(p, status_channel, publish_status)
+    if fork_stall.copy_stop_requested():
+        # Re-acquire on a distinct open description inside the owning lifecycle
+        # guard. Success proves the inherited writer fds closed, including orphans.
+        with fork_stall.writer_guards(run_left, cmd[-1]) as drained:
+            if not drained:
+                raise RuntimeError("Cannot verify stopped fork writer exit")
+            raise StoppedForkCopy("Fork copy stopped after sustained NFS writeback inactivity")
 
+
+def _wait_for_rsync(
+    p: Popen[str], status_channel: str, publish_status: Callable[[str, str], None]
+) -> None:
     assert p.stdout is not None
     assert p.stderr is not None
     stdout_tail: deque[str] = deque(maxlen=FORK_RSYNC_TAIL_LINES)
@@ -1323,7 +1339,7 @@ def _run_rsync_with_bounded_output(
             elapsed = _format_elapsed(now - started_at)
             publish_status(
                 status_channel,
-                f"{FORK_RSYNC_HEARTBEAT_PREFIX}Copy in progress - elapsed {elapsed}",
+                f"{FORK_RSYNC_HEARTBEAT_PREFIX}Copy process running - elapsed {elapsed}",
             )
             next_heartbeat_at = now + FORK_RSYNC_HEARTBEAT_SECONDS
         time.sleep(0.1)
@@ -1334,6 +1350,9 @@ def _run_rsync_with_bounded_output(
 
     stdout_summary = _format_output_tail(stdout_tail)
     stderr_summary = _format_output_tail(stderr_tail)
+
+    if fork_stall.copy_stop_requested():
+        return
 
     if p.returncode != 0:
         error_msg = (
