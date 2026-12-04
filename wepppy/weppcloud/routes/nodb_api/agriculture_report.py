@@ -160,6 +160,7 @@ def agriculture_report_price_read(runid, config, root):
 
 @_parent_report_route
 def agriculture_report_price(runid, config, root):
+    payload = parse_json_payload(request)
     with inspect_existing_version(root):
         ron = _project(root)
         if not _can_edit(runid, ron):
@@ -167,7 +168,6 @@ def agriculture_report_price(runid, config, root):
         controller = _price_controller(root)
     if controller is None:
         return error_factory("Project fertilizer pricing is unavailable.", status_code=409)
-    payload = parse_json_payload(request)
     if not isinstance(payload, dict) or set(payload) != {_PRICE_KEY}:
         return error_factory("Supply the nitrogen price in USD per kg N.", status_code=400)
     try:
