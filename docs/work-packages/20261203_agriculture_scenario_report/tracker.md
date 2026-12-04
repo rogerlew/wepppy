@@ -18,3 +18,5 @@ Use the parent WEPP-WQ NoDb as the authority for nitrogen price across scenarios
 ## Review disposition
 
 The [review record](artifacts/20261204_scaffold_review.md) resolves all scaffold findings. The [contract checkpoint](artifacts/20261204_contract_decision.md) and [parameterization ADR](../../adrs/ADR-0164-agriculture-report-fertilizer-cost.md) precede implementation. Runtime correctness and security reviews remain open.
+
+Standalone pre-implementation contract and review checkpoint: `df8f0a78be49ede9443b249f0cbb38964ec1c988`.
