@@ -12,3 +12,7 @@
 | Medium — shared queue includes different work | Scoped. Verify healthy archive/restore and manual stop as unaffected peers and overlapping operations as conflict cases. Archive diagnostics have a distinct, unproven cause. |
 
 Valid states include new and existing destinations, empty and populated runs, optional/legacy metadata, sensitive evidence, profiles, copy exclusions and undisturbify forks. Include missing telemetry, failure after copy, explicit replacement, conflicting aliases, two distinct stalled attempts, and stale state from an earlier execution. Test content, access outcomes and copy options through normal entry points. Gate remains open pending implementation and production-equivalent evidence.
+
+## Implementation disposition
+
+The implementation review identified a sample-to-signal race, incomplete guard coverage for shared sources and an abandoned global retention lease. The worker now rechecks live counters with phase ownership, guards both paths and signals the receiver before escalating. Real serial dispatch and destination readback passed on Forest. Release qualification on the production NFSv3 configuration remains open. [Validation evidence](implementation_validation.md)

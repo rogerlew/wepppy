@@ -1,6 +1,7 @@
 # ADR-0166: Detect sustained NFS commit waits during fork copying
 
-Status: Accepted for implementation; production enforcement awaits qualification  
+Status: Accepted for implementation; production enforcement awaits qualification
+
 Date: 2026-12-03
 
 ## Context

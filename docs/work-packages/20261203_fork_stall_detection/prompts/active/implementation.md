@@ -7,9 +7,10 @@ A user should see a stalled copy fail and the next independent request begin wit
 ## Progress
 
 - [x] 2026-12-04 UTC — Captured the incident, operator decision, implementation boundaries and independent design findings.
-- [ ] Establish attempt identity, phase and progress signals under the real service identity.
-- [ ] Implement guarded classification, terminal outcome and bounded handling of surviving writers.
-- [ ] Validate serial dispatch and generated artifacts on a representative mount, then qualify any rollout separately.
+- [x] 2026-12-04 UTC — Bind phase and signals to the workhorse process group and receiver pidfd. Verified on Forest; production service-identity calibration remains open.
+- [x] 2026-12-04 UTC — Implement guarded stop, terminal outcome, bounded cleanup and owner-scoped exclusion. Replay on a disposable export stopped two attempts and produced the third destination.
+- [x] Validate serial dispatch and generated artifacts on Forest NFSv4.2. [Replay and review evidence](../../artifacts/implementation_validation.md)
+- [ ] Qualify enforcement on the production NFSv3 configuration.
 
 ## Milestone 1 — Observe and calibrate
 
@@ -45,4 +46,4 @@ A successful stop request can leave a writer alive. Existing cancellation cleanu
 
 ## Outcomes & Retrospective
 
-The design and review dispositions are scaffolded. Calibration, implementation, production-equivalent validation and release remain open.
+A whole-group stop stranded the global retention lease in the first replay. A natural unwind alone left an outstanding retention marker in the second. The implementation signals the receiver first. A completed ownership handoff lets the task validate, sync and account for verified partial contents while it still owns the leases. Unverifiable retained bytes preserve the exact-target repair obligation. A bounded group stop handles failure to unwind. Source and destination exclusions survive worker retirement. The next independent healthy fork passed a byte, provenance and detached-project readback on Forest. Production NFSv3 calibration and release remain open.
