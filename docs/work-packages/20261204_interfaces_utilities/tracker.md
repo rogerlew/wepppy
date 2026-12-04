@@ -23,3 +23,7 @@ The [correctness reviewer](artifacts/implementation-correctness.md) verified fix
 The shared writer and its regression fixtures are in `83bb8af3e`. The public application is in `681832a9e`. The final screenshot harness is in `193321652`. Reverting the writer affects future exports. Previously downloaded files retain their encoded CRS and attributes.
 
 Planning reviews remain available for [correctness and UX](artifacts/20261204_correctness_review.md) and [security](artifacts/20261204_security_review.md). The [active plan](prompts/active/implementation.md) remains open for Word verification.
+
+## Forest review deployment
+
+On December 4, 2026, Forest deployed revision `b2aea4ac2` on `deploy/forest-interfaces-utilities` using its existing development checkout and service images. The deployment adds Utilities beside Forest’s existing More menu and retains the role links on that baseline. All four public URLs returned HTTP 200 over Tailscale HTTPS, and the converter reported both parsers ready. All six public browser smoke cases passed against Forest, including clipboard readback and a browser download/re-upload comparison. Microsoft Word paste remains open. [Forest MD to HTML](https://forest.tail305ec9.ts.net/weppcloud/utilities/md-to-html/)
