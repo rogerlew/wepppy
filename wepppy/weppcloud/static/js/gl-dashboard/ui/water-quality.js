@@ -58,13 +58,9 @@ export function createWaterQuality({ ctx, getState, subscribe, query, applyLayer
   targets.append(element('legend', 'Scenarios'));
   graph.root.prepend(targets);
   const legend = document.getElementById('gl-wq-legend');
-  const inspector = selectField(map.root, 'Inspect hillslope');
-  const inspected = element('output');
-  map.root.append(inspected);
   let measure = measures[0];
   let selectedPaths;
   let mapped;
-  let inspectedId;
   const fluxUnit = () => 'kg ' + measure.nutrient + '/ha';
   const pathName = path => path ? (ctx.omniScenarios?.find(s => s.path === path)?.name || path.split('/').pop())
     : (ctx.flowDuration?.activeScenarioName || 'Base');
@@ -77,23 +73,9 @@ export function createWaterQuality({ ctx, getState, subscribe, query, applyLayer
       formatFlux(mapped.scenario.get(id)) + ')' : '';
     return 'Hillslope ' + id + ' — ' + formatFlux(value) + unit + delta;
   }
-  inspector.onchange = () => {
-    inspectedId = inspector.value || inspectedId;
-    inspected.textContent = inspector.value ? describe(Number(inspector.value)) : '';
-  };
-  function updateInspector() {
-    const previous = inspectedId;
-    const features = getState().subcatchmentsGeoJson?.features || [];
-    const ids = new Set(features.map(featureId).filter(Number.isFinite));
-    inspector.replaceChildren(...Array.from(ids).sort((a, b) => a - b).map(id => new Option(String(id), String(id))));
-    if (Array.from(inspector.options).some(o => o.value === previous)) inspector.value = previous;
-    inspector.onchange();
-  }
   function clearMap() {
     mapped = null;
     legend.replaceChildren();
-    inspector.replaceChildren();
-    inspected.textContent = '';
     applyLayers();
   }
   async function selection(view, pathsForView, generation) {
@@ -149,7 +131,6 @@ export function createWaterQuality({ ctx, getState, subscribe, query, applyLayer
       const max = numbers.reduce((largest, v) => Math.max(largest, Math.abs(v)), 0);
       const unit = compare && result.unit === '%' ? 'percentage points' : result.unit;
       mapped = { values, scenario, base, max, unit };
-      updateInspector();
       const heading = (compare ? 'Base minus ' + pathName(path) + ' · ' : '') + measure.label + ' (' + unit + ') · ' + result.period;
       const bar = element('div');
       bar.className = 'gl-legend-continuous__bar' + (compare ? ' gl-legend-diverging__bar' : '');
@@ -254,7 +235,6 @@ export function createWaterQuality({ ctx, getState, subscribe, query, applyLayer
   map.year.onchange = () => { map.stats.hidden = map.year.value !== 'all'; refreshMap(); };
   graph.year.onchange = () => { graph.stats.hidden = graph.year.value !== 'all'; activateGraph(); };
   subscribe(['currentScenarioPath', 'comparisonMode'], refreshMap);
-  subscribe(['subcatchmentsGeoJson'], () => { if (mapped) updateInspector(); });
   subscribe(['activeGraphKey'], () => {
     graph.root.hidden = getState().activeGraphKey !== WQ_KEY;
     if (graph.root.hidden) graph.generation++;

@@ -68,7 +68,7 @@ After daily chemistry interchange, open `wepp/output/interchange/H.wq.daily.parq
 
 ## View results on the map
 
-Open **More → GL Dashboard** and expand **Layers → WEPP-WQ** just below **WEPP Event**. Select **Annual nutrient flux**. Choose a measure. **All Years** starts with the mean annual flux. Choose P90, sample standard deviation or percent CV to see how annual flux varies, or pick a single calendar year. **Inspect hillslope** gives the same numeric value as the map tooltip. Gray identifies hillslopes without chemistry. A displayed zero means the model reported zero for that measure. The six choices cover runoff, sediment transport and movement below the soil profile for nitrogen and phosphorus. Values are annual kilograms of the selected nutrient per modeled hillslope hectare.
+Open **More → GL Dashboard** and expand **Layers → WEPP-WQ** just below **WEPP Event**. Select **Annual nutrient flux**. Choose a measure. **All Years** starts with the mean annual flux. Choose P90, sample standard deviation or percent CV to see how annual flux varies, or pick a single calendar year. Hover over a hillslope to see its value. Gray identifies hillslopes without chemistry. A displayed zero means the model reported zero for that measure. The six choices cover runoff, sediment transport and movement below the soil profile for nitrogen and phosphorus. Values are annual kilograms of the selected nutrient per modeled hillslope hectare.
 
 Use the dashboard's scenario selector to view a treatment. **Compare to Base Scenario** shows base minus treatment. A positive value means less of the selected nutrient flux under that treatment.
 

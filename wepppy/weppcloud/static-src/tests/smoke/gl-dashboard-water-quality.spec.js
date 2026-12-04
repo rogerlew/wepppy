@@ -16,9 +16,22 @@ test('public map and matched Omni graph resolve annual chemistry', async ({ page
   if (!await wq.evaluate(el => el.open)) await wq.locator('summary').click();
   const toggle = wq.getByRole('radio', { name: 'Annual nutrient flux' });
   await toggle.check();
-  const inspector = map.getByLabel('Inspect hillslope');
-  await expect(inspector.locator('option[value="1"]')).toHaveCount(1, { timeout: 60000 });
-  await inspector.selectOption('1');
+  await expect(map.getByRole('combobox')).toHaveCount(2);
+  await expect(map.locator('output')).toHaveCount(0);
+
+  async function expectHillslopeValue(value) {
+    await expect(map.getByRole('status')).toHaveText('144 hillslopes with data.', { timeout: 60000 });
+    const point = await page.evaluate(() => {
+      const deck = window.glDashboardDeck;
+      // Interior of hillslope 1 in this fixture, away from channel overlays.
+      const [x, y] = deck.getViewports()[0].project([-117.242705, 46.891954]);
+      const box = deck.getCanvas().getBoundingClientRect();
+      return { x: box.left + x, y: box.top + y };
+    });
+    await page.mouse.move(point.x + 1, point.y + 1);
+    await page.mouse.move(point.x, point.y);
+    await expect(page.locator('.deck-tooltip:visible')).toHaveText('Hillslope 1 — ' + value);
+  }
   const measure = map.getByLabel('Measure');
   await expect(measure.locator('option')).toHaveCount(6);
   const year = map.getByRole('combobox', { name: 'Year', exact: true });
@@ -31,11 +44,11 @@ test('public map and matched Omni graph resolve annual chemistry', async ({ page
     ['CV % (Instability)', '104.6 %'],
   ]) {
     await statistic.getByRole('radio', { name: label }).check();
-    await expect(map.locator('output')).toHaveText('Hillslope 1 — ' + value);
+    await expectHillslopeValue(value);
   }
   await year.selectOption('2024');
   await expect(statistic).toBeHidden();
-  await expect(map.locator('output')).toHaveText('Hillslope 1 — 0 kg N/ha', { timeout: 60000 });
+  await expectHillslopeValue('0 kg N/ha');
   const scenario = page.locator('#gl-scenario-select');
   await scenario.selectOption('_pups/omni/scenarios/agriculture_201');
   const native = [
@@ -45,11 +58,11 @@ test('public map and matched Omni graph resolve annual chemistry', async ({ page
   ];
   for (const [key, expected] of native) {
     await measure.selectOption(key);
-    await expect(map.locator('output')).toHaveText('Hillslope 1 — ' + expected, { timeout: 60000 });
+    await expectHillslopeValue(expected);
   }
   await measure.selectOption('runoff_n');
   await page.locator('#gl-comparison-toggle').check();
-  await expect(map.locator('output')).toHaveText('Hillslope 1 — -0.017 kg N/ha (base 0, scenario 0.017)', { timeout: 60000 });
+  await expectHillslopeValue('-0.017 kg N/ha (base 0, scenario 0.017)');
   await page.locator('#gl-subcatchments-toggle').uncheck();
   await expect(page.locator('#gl-wq-legend')).toBeHidden();
   await page.locator('#gl-subcatchments-toggle').check();
