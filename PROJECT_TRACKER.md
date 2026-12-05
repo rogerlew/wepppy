@@ -1,3 +1,5 @@
+In design — [Configured project map overlays](docs/work-packages/20261204_configured_map_overlays/package.md).
+
 Qualified locally — [WEPP-WQ output interchange](docs/work-packages/20261202_wepp_wq_output_interchange/package.md).
 
 Review completed — [Palouse Agriculture MVP specification](docs/work-packages/20261202_palouse_spec_review/package.md).
