@@ -1202,7 +1202,7 @@ export function createLayerUtils({
       .filter(Boolean);
   }
 
-  function buildLayerStack(baseLayer, chemistryLayer) {
+  function buildLayerStack(baseLayer, chemistryLayer, references = []) {
     const state = getState();
     const rasterLayers = buildRasterLayers(state);
     const landuseDeckLayers = buildLanduseLayers(state);
@@ -1222,6 +1222,7 @@ export function createLayerUtils({
     const channelLabelLayers = buildChannelLabelsLayer(state);
     return [
       baseLayer,
+      ...references,
       ...landuseDeckLayers,
       ...soilsDeckLayers,
       ...hillslopesDeckLayers,
