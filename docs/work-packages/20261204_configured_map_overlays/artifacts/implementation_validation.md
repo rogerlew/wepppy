@@ -21,4 +21,8 @@ The browser test lives in `wepppy/weppcloud/static-src/tests/smoke/reference-ove
 
 ## Quality gates
 
-Frontend lint passed. All 1,133 Jest tests in 130 suites and nine Node tests passed. The full Python run was launched against the isolated checkout with the documented matching test image, Node/Chromium donor and parser sidecars. Its disposition is tracked in the package tracker.
+Frontend lint passed. All 1,133 Jest tests in 130 suites and nine Node tests passed.
+
+The local repository-wide Python run stopped after 5,897 passes and 159 skips at `test_zero_reference_behavior[False]`. The climate parser expected 13 columns and read 12. A separate clean checkout of the pre-overlay master revision `ddd96f205` reproduced the same exception on that exact test. The broad run's receipt also reported a checkout revision change during execution.
+
+The PR's hosted Python baseline stopped in a vector retention test when its runner had insufficient disk reserve. That vector test module passed in the local broad run. The remaining PR checks passed on the implementation head. [Hosted baseline log](https://github.com/rogerlew/wepppy/actions/runs/47463922837/job/145498650977)

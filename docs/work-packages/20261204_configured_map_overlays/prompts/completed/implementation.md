@@ -11,7 +11,7 @@ On a new Palouse project a user can turn on the CAF 2017 layer while drawing a w
 - [x] Ratify the checkpoint and record its ancestor commit before production edits.
 - [x] Implement and verify project creation and both page contexts.
 - [x] Implement both map adapters and the Palouse config.
-- [ ] Verify real pages, close review findings, update documentation and close package.
+- [x] Verify real pages, close review findings, update documentation and close package.
 
 ## Architecture and milestones
 
@@ -35,4 +35,4 @@ Use a disposable new project per creation case. Re-running the checks reads a fr
 
 ## Outcomes & retrospective
 
-Forest serves the implementation. Verified delivery from the saved Ron record through both page contexts to visible map pixels on two disposable projects. The broad regression gate is in progress. See the [qualification record](../../artifacts/implementation_validation.md).
+Forest serves the implementation. Verified delivery from the saved Ron record through both page contexts to visible map pixels on two disposable projects. The repository-wide Python run stopped in climate upload validation. The qualification record contains the baseline comparison. See the [qualification record](../../artifacts/implementation_validation.md).
