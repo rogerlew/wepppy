@@ -67,7 +67,7 @@ Implementation note:
 
 ### WEPP-WQ beta 5
 
-The Palouse Agriculture preset selects `wepp_261204_wqbeta5` to run the matched Linux pair with crop-table caching, dated management dispatch, stricter input validation and corrected pesticide accounting. Select beta 4 again to roll back. Regenerate hillslope passes, watershed outputs and interchange together when switching pairs. [Forest release and rollback notes](https://github.com/wepp-in-the-woods/wepp-forest/blob/769c75a888d6af54300683ddfde5509351503f3c/release/wepp_261204_wqbeta5_release_notes.md)
+The Palouse Agriculture preset selects `wepp_261204_wqbeta5` to run the matched Linux pair with crop-table caching, dated management dispatch, stricter input validation and corrected pesticide accounting. Revision 2 uses the same executable ID and rejects malformed soil, fertilizer database, and pesticide database numbers. Match the executable hashes to the release notes to identify the installed revision. Select beta 4 again to roll back. Regenerate hillslope passes, watershed outputs and interchange together when switching pairs. [Forest release and rollback notes](https://github.com/wepp-in-the-woods/wepp-forest/blob/ae7c2b8edf1de77f6746ee5dac07a92eb29a3b87/release/wepp_261204_wqbeta5_release_notes.md)
 
 ### Palouse Agriculture beta 4
 

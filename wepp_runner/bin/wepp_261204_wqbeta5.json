@@ -1,7 +1,7 @@
 {
   "binary_name": "wepp_261204_wqbeta5",
   "binary_role": "watershed",
-  "built_utc": "2026-12-05T01:42:00Z",
+  "built_utc": "2026-12-05T06:54:00Z",
   "features": {
     "hbp_calendar_policy": "wepp-gregorian-v1",
     "hbp_pass_family": "H*.hbp",
@@ -20,9 +20,9 @@
   },
   "release_tag": "261204_wqbeta5",
   "schema": "wepp-binary-release-metadata-v1",
-  "sha256": "52433117ada16dfa206bb6de045f378bcfeaca81fc32f6005b83e157c7d02b1e",
+  "sha256": "2645ebea1dd2942575e5fe67a896c11b3be0dc08e13621ac63730b4403b1efa6",
   "source_branch": "wepp_260430_negmeltfix_comparator",
-  "source_commit": "57b71eb69ac9883ffa7640cfda4f2aec9620b9db",
+  "source_commit": "288f15e2bea261950ef022d452faf5dfa23f96bc",
   "source_repo": "wepp-in-the-woods/wepp-forest",
   "validation": {
     "interchange_linux_py312_sha256": "94da623c1a9747a73606f1cccd05de2ab5cc41dffca50327ecd63bbe86833164",

@@ -18,6 +18,7 @@ burned-event peak/sediment consequences remain disclosed; see the release notes.
 
 | Date | Commit Hash | Compiler | Version | Notes |
 | --- | --- | --- | --- | --- |
+| 2026-12-04 | Forest `288f15e2b` | system GNU Fortran 13.3.0 | [WQ beta 5 Linux pair, revision 2](release/wepp_261204_wqbeta5_release_notes.md) | Reject malformed required soil scalars and fertilizer or pesticide database values before daily chemistry output. [Repair and native evidence](docs/work-packages/20261204_wq_numeric_readers/package.md). |
 | 2026-12-04 | Forest `57b71eb69` | system GNU Fortran 13.3.0 | [WQ beta 5 Linux pair](release/wepp_261204_wqbeta5_release_notes.md) | Crop-reference caching, explicit input validation, sparse pesticide accounting and indexed management schedules. On wepp1 over NFSv4, the 10-year hillslope 33 replay took a median 3.68 s alone and 5.15 s per process with four running concurrently. All 17 runs matched the nine qualified output hashes. [Benchmark samples](release/wepp_261204_wqbeta5_release_notes.md#wepp1-nfs-replay) |
 | 2026-12-04 | WQ crop lookup refactor | GNU Fortran | Optional Linux WQ host | Load the crop reference table once per hillslope process to avoid daily NFS opens. |
 | 2026-12-02 | Forest `eb48e97e1` Gregorian HBP calendar | GNU Fortran | [WQ beta 4 Linux pair](release/wepp_261202_wqbeta4_release_notes.md) | Declare the Gregorian policy in new hillslope passes and require matching policy for routing. The reader and writer use the Gregorian century rule. Regenerate hillslopes, watershed and interchange together. |
