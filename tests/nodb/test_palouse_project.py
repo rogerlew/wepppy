@@ -24,7 +24,7 @@ def test_palouse_snapshot_initializes_required_controllers(tmp_path, monkeypatch
     assert management_owns_wq(WeppWq.for_run(wd))
     assert str(Watershed.getInstance(wd).delineation_backend.name).lower() == "wbt"
     assert Landuse.getInstance(wd).agriculture_treatments()["82"].endswith("Reference N")
-    assert Wepp.getInstance(wd).wepp_bin == "wepp_261202_wqbeta4"
+    assert Wepp.getInstance(wd).wepp_bin == "wepp_261204_wqbeta5"
     assert Soils.getInstance(wd).ksflag == 1
     with ron.locked():
         ron._mods = [mod for mod in ron.mods if mod != "weppwq"]
