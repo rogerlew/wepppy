@@ -330,7 +330,8 @@ def test_run_watershed_does_not_rewrite_wepp_50k_bin(
     assert captured["wepp_bin"] == "wepp_50k_ifx"
 
 
-def test_water_quality_manifest_selection_follows_mod_state(tmp_path, monkeypatch):
+@pytest.mark.parametrize(("multi_ofe", "ordinary_timeout"), [(False, 120), (True, 300)])
+def test_water_quality_manifest_selection_follows_mod_state(tmp_path, monkeypatch, multi_ofe, ordinary_timeout):
     from wepppy.nodb.core import Ron
     from wepppy.nodb.mods.weppwq import WeppWq
 
@@ -345,12 +346,13 @@ def test_water_quality_manifest_selection_follows_mod_state(tmp_path, monkeypatc
         class_name="Wepp", logger=logging.getLogger(__name__), watershed_instance=_DummyWatershed(ids),
         climate_instance=SimpleNamespace(climate_mode=ClimateMode.Observed),
         landuse_instance=_build_landuse(ids, "forest"), runs_dir=str(runs), wd=wd, wepp_bin="wepp_test",
+        multi_ofe=multi_ofe,
     )
     selections = {}
 
     def run(**kwargs):
         key = kwargs["wepp_id"]
-        selections[key] = kwargs.get("wq_config")
+        selections[key] = (kwargs.get("wq_config"), kwargs["timeout"])
         return True, key, 0.01
 
     monkeypatch.setattr("wepppy.nodb.core.wepp_run_service.run_hillslope", run)
@@ -358,13 +360,13 @@ def test_water_quality_manifest_selection_follows_mod_state(tmp_path, monkeypatc
     with ron.locked():
         ron._mods.append("weppwq")
     WeppRunService().run_hillslopes(wepp)
-    assert selections == {7: str(runs / "p7.wq"), 9: None}
+    assert selections == {7: (str(runs / "p7.wq"), 1800), 9: (None, 1800)}
     assert (runs / "wq-selected-hillslopes.txt").read_text() == "7\n"
     assert (runs / "p7.wq").read_text() == "test inputs\n"
     with ron.locked():
         ron._mods.remove("weppwq")
     WeppRunService().run_hillslopes(wepp)
-    assert selections == {7: None, 9: None}
+    assert selections == {7: (None, ordinary_timeout), 9: (None, ordinary_timeout)}
     assert (runs / "wq-selected-hillslopes.txt").read_text() == ""
     assert (runs / "p7.wq").is_file()
 

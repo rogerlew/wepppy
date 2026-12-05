@@ -27,6 +27,7 @@ if TYPE_CHECKING:
 
 _CONTINUOUS_HILLSLOPE_TIMEOUT_S = 120
 _MOFE_CONTINUOUS_HILLSLOPE_TIMEOUT_S = 300
+_WQ_CONTINUOUS_HILLSLOPE_TIMEOUT_S = 1800
 _STALE_HILLSLOPE_OUTPUT_PATTERNS = (
     "H*.hbp",
     "H*.pass.dat",
@@ -38,7 +39,9 @@ _STALE_HILLSLOPE_OUTPUT_PATTERNS = (
 )
 
 
-def _continuous_hillslope_timeout_s(*, multi_ofe: bool) -> int:
+def _continuous_hillslope_timeout_s(*, multi_ofe: bool, wq_enabled: bool) -> int:
+    if wq_enabled:
+        return _WQ_CONTINUOUS_HILLSLOPE_TIMEOUT_S
     if multi_ofe:
         return _MOFE_CONTINUOUS_HILLSLOPE_TIMEOUT_S
 
@@ -156,7 +159,7 @@ class WeppRunService:
 
         sub_n = watershed.sub_n
         multi_ofe = bool(getattr(wepp, "multi_ofe", False))
-        hillslope_timeout_s = _continuous_hillslope_timeout_s(multi_ofe=multi_ofe)
+        hillslope_timeout_s = _continuous_hillslope_timeout_s(multi_ofe=multi_ofe, wq_enabled=wq is not None)
 
         with ThreadPoolExecutor(max_workers=max_workers) as pool:
             futures = []
