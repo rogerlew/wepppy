@@ -176,11 +176,13 @@ def gl_dashboard(runid: str, config: str):
     omni_contrasts = _get_omni_contrasts(wd) if not is_omni_child else None
 
     # Get map extent/center/zoom from Ron if available
+    reference_overlays = []
     map_extent = None
     map_center = None
     map_zoom = None
     try:
         ron = Ron.getInstance(wd)
+        reference_overlays = ron.reference_overlays
         if ron.map is not None:
             map_extent = ron.map.extent  # [west, south, east, north]
             map_center = ron.map.center  # [longitude, latitude]
@@ -227,6 +229,7 @@ def gl_dashboard(runid: str, config: str):
         site_prefix=site_prefix,
         tile_url=tile_url,
         map_extent=map_extent,
+        reference_overlays=reference_overlays,
         map_center=map_center,
         map_zoom=map_zoom,
         climate_context=climate_context,

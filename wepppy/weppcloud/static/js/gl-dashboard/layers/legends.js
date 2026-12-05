@@ -681,13 +681,14 @@ export function createLegendsPanel({
 
     const children = Array.from(contentEl.children);
     for (const child of children) {
-      if (child.id !== 'gl-legend-empty' && child.id !== 'gl-wq-legend') {
+      if (child.id !== 'gl-legend-empty' && child.id !== 'gl-wq-legend' && child.id !== 'reference-overlay-legends') {
         child.remove();
       }
     }
 
     if (!activeLayers.length) {
-      if (emptyEl) emptyEl.style.display = chemistry && !chemistry.hidden ? 'none' : '';
+      const references = document.getElementById('reference-overlay-legends');
+      if (emptyEl) emptyEl.style.display = (chemistry && !chemistry.hidden) || (references && !references.hidden) ? 'none' : '';
       return;
     }
 

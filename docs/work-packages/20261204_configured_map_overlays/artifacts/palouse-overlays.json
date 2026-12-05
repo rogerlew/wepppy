@@ -1,0 +1,55 @@
+[
+  {
+    "id": "caf-aec-2017",
+    "label": "Agroecological classes (2017)",
+    "type": "raster-tiles",
+    "url": "https://tiles.arcgis.com/tiles/SyUSN23vOoYdfLC8/arcgis/rest/services/dynamicAec_mapTiles_20180309/MapServer/tile/{z}/{y}/{x}",
+    "max_zoom": 15,
+    "opacity": 0.74,
+    "visible": false,
+    "credit": "USDA-ARS Cook Agronomy Farm LTAR",
+    "credit_url": "https://www.cafltar.org/tools/agroecological-classes/",
+    "legend": [
+      {
+        "label": "Stable Annual Crop",
+        "color": "#247400"
+      },
+      {
+        "label": "Stable Annual Crop Fallow Transition",
+        "color": "#A8A800"
+      },
+      {
+        "label": "Stable Grain Fallow",
+        "color": "#744D00"
+      },
+      {
+        "label": "Irrigated",
+        "color": "#005BE6"
+      },
+      {
+        "label": "Stable Orchard",
+        "color": "#FF0000"
+      },
+      {
+        "label": "Dynamic Annual Crop",
+        "color": "#6FA800"
+      },
+      {
+        "label": "Dynamic Annual Crop Fallow Transition",
+        "color": "#FFFF00"
+      },
+      {
+        "label": "Dynamic Grain Fallow",
+        "color": "#E69900"
+      },
+      {
+        "label": "Dynamic Orchard",
+        "color": "#FF7F7F"
+      },
+      {
+        "label": "Unstable",
+        "color": "#4F4F4F"
+      }
+    ]
+  }
+]

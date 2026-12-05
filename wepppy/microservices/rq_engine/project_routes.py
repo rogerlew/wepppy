@@ -551,6 +551,8 @@ async def _create(request: Request) -> Response:
             code="anonymous_creation_disabled",
         )
 
+    from wepppy.nodb.reference_overlays import OverlayConfigError, preset_reference_overlays, reserved_key
+
     selected_preset = Path(config.partition("?")[0]).name.removesuffix(".cfg")
     palouse_ag = selected_preset == "palouse-agriculture"
     preset = config_registry_by_id().get(selected_preset)
@@ -569,6 +571,10 @@ async def _create(request: Request) -> Response:
                                   status_code=400, code="project_config_validation_failed")
 
     merged_values = _merge_creation_values(payload, request.query_params)
+    token_keys = (part.partition("=")[0] for part in config.partition("?")[2].split("&"))
+    if any(reserved_key(key) for key in (*merged_values, *token_keys)):
+        return error_response("Reference overlays are preset-owned.", status_code=400,
+                              code="project_config_validation_failed")
     if any(
         str(key).strip().casefold() in {"general:locales", "general.locales"}
         for key in merged_values
@@ -616,6 +622,7 @@ async def _create(request: Request) -> Response:
             )
 
         candidate = None
+        overlays = []
         idempotency_client = None
         reservation = None
         cfg = f"{config}.cfg"
@@ -634,6 +641,7 @@ async def _create(request: Request) -> Response:
                     _durable_override_values(creation_values),
                     source_revision=source_revision,
                 )
+                overlays = candidate.reference_overlays
             except PresetPolicyError:
                 return error_response(
                     "Invalid project creation request.",
@@ -716,6 +724,15 @@ async def _create(request: Request) -> Response:
             if overrides:
                 cfg = f"{cfg}?{overrides}"
 
+        if any(reserved_key(part.partition("=")[0]) for part in cfg.partition("?")[2].split("&")):
+            return error_response("Reference overlays are preset-owned.", status_code=400,
+                                  code="project_config_validation_failed")
+        if not (writer_enabled or icrews_preset or palouse_ag):
+            try:
+                overlays = preset_reference_overlays(cfg)
+            except OverlayConfigError as exc:
+                return error_response(str(exc), status_code=400, code="project_config_validation_failed")
+
         if candidate is None and _overrides_select_water_quality(cfg):
             return error_response("Select the Palouse interface or enable WEPP-WQ from Mods.",
                                   status_code=400, code="project_config_validation_failed")
@@ -777,7 +794,7 @@ async def _create(request: Request) -> Response:
                 )
 
         try:
-            Ron(wd, cfg)
+            Ron(wd, cfg, reference_overlays=overlays)
         except Exception as exc:  # broad-except: boundary contract
             error_id = _creation_error_id()
             _log_creation_exception("rq-engine create Ron failed", error_id)

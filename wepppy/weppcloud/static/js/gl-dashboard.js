@@ -271,6 +271,9 @@
   ]);
   window.glDashboardState = state;
 
+  const references = ctx.map?.referenceOverlays?.length && dashboardMode !== 'batch'
+    ? window.ReferenceOverlays.mount(deck, ctx.map.referenceOverlays, () => applyLayers())
+    : null;
   let roadsController;
   let scopedResultsUnavailable = false;
   ctx.onRoadsUnavailable = (reason) => {
@@ -823,7 +826,7 @@
       mapController.applyLayers([basemapController.getBaseLayer()]);
       return;
     }
-    const stack = layerUtils.buildLayerStack(basemapController.getBaseLayer(), waterQuality?.layer());
+    const stack = layerUtils.buildLayerStack(basemapController.getBaseLayer(), waterQuality?.layer(), references?.layers());
     roadsController?.sync();
     const roadsLayer = roadsController?.layer();
     if (roadsLayer) stack.push(roadsLayer);

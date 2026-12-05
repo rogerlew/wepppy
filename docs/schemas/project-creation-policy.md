@@ -29,6 +29,8 @@ overrides and alternate selectors for these presets return HTTP 400 with
 `project_config_validation_failed`. See the
 [I-CREWS interface contract](../ui-docs/contracts/i-crews-interface-contract.md).
 
+Project reference overlay sources and selection are preset-owned. Overlay validation applies to durable and legacy creation before run allocation. [Configured reference overlays](../ui-docs/contracts/configured-map-overlays.md#config-and-project-snapshot)
+
 ## Compatibility and Rationale
 
 Default true preserves existing deployments. False changes only the named creation surface; CAPTCHA for login, registration, fork, and run/report viewing is independent. Both UI and API gates are required because hiding controls alone cannot prevent direct HTTP creation. Preserving service/mcp access supports existing non-browser operators; rejecting run-scoped session tokens prevents a scope-bearing token from bypassing the human-account policy. No run schemas, model parameters, or queue dependencies change.
