@@ -26,6 +26,10 @@ Each family resolves to an explicitly qualified default treatment in the Palouse
 
 ## Choose a rotation by fallow frequency
 
+In the discussion with Mariana Dobre and Erin Brooks, Brooks identified years in fallow as a useful way to distinguish Palouse cropping systems and suggested winter wheat, spring barley and pea. The design uses fallow frequency to describe how often a field produces a crop along the regional moisture gradient. Morrow, Huggins and Reganold (2017) studied four long-term sites spanning that gradient: Kambitsch Farm and the Palouse Conservation Field Station represented annual cropping, Pendleton represented the crop–fallow transition, and Moro represented grain–fallow. The **0, 2–3 and 5** fallow years per decade are representative scenarios chosen for this interface. [Regional study, Table 1](https://doi.org/10.3389/fevo.2017.00010) · [Decision provenance](../adrs/ADR-0169-palouse-rotation-selection.md#decision-and-provenance)
+
+Young and colleagues’ nine-year Palouse field study tested winter wheat → spring barley → spring pea under conservation and conventional tillage. It provides a local basis for the annual sequence and for comparing management across a winter cereal, a spring cereal and a harvested pulse. [USDA field study](https://www.ars.usda.gov/research/publications/publication/?seqNo115=67530)
+
 Count fallow by **harvest year** on the same field over ten years. Winter wheat seeded in autumn belongs to the following harvest. Keep the ordered crop sequence and its repeat period alongside the count. The groups below are representative modeling choices. Other counts or incomplete histories do not automatically map to the nearest group.
 
 | Fallow years per decade | Candidate rotation | Evidence needed for release |

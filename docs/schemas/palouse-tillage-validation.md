@@ -10,6 +10,8 @@ The harness may enumerate cases, stage documented upstream source fixtures, isol
 
 ## First qualification matrix
 
+The operating catalog already supplies three tillage treatments for the same wheat/barley/fallow rotation, and its native preflight recorded both cereal harvests for each. That makes it the first matched comparison. The three rotation families planned for the redesign have a separate agronomic rationale and evidence requirements. [Operating catalog decision](../adrs/ADR-0161-palouse-class-82-rotation.md#rationale-and-alternatives) · [Fallow-frequency rationale and field studies](palouse-agriculture-rotations.md#choose-a-rotation-by-fallow-frequency)
+
 The proposed first matrix is **36 cases** across three station climates and four soil profiles. Use the existing reference-N winter wheat / spring barley / fallow catalog entries for no-till (203), mulch (82) and conventional tillage (201). Before execution verify the effective catalog still supplies those treatments, their complete rotation, uniform tillage and reference fertilizer program. A revised catalog requires an explicit new manifest and baseline. Mixed-tillage calendars and future fallow-frequency families can enter qualification when their production rules and physical calendars are available.
 
 The three 2015 CLIGEN station files are LaCrosse 3 ESE, Washington (454338), Pullman 2 NW, Washington (456789), and Moscow U of I, Idaho (106152). Cross each station with every profile below. The three stations sample the west–east moisture gradient.
