@@ -4,9 +4,25 @@
 
 ## Assign cropland at Build Landuse
 
-Use NLCD or a corrected upload to establish the original cropland footprint. When generic cultivated cropland (82) needs an assignment, have the project owner select a representative rotation, tillage and fertilizer program. Present only complete combinations. Explain that the selection applies to generic cropland and can be refined by hillslope. Preserve explicit treatment codes from an uploaded raster, pasture/hay (81), and other noncrop classes. A project with no generic cropland can build without making that selection. If 82 is present and the selection is missing or invalid, identify it and leave any previous successful build intact. Apply the same rules to direct requests and rebuilds.
+Use the effective NLCD or uploaded landcover raster to identify generic cultivated cropland (82). Compute **one rotation family for the delineated watershed**. All generic cropland hillslopes inherit it. Keep explicit uploaded treatment keys, pasture/hay (81) and other noncrop assignments. Users can review and override assignments through the existing landuse controls.
 
-Keep source class and assigned treatment separate. Persist the choice and effective assignments for reload, class-wide edits, individual hillslope edits, and Omni Agriculture comparisons on the original source-defined cropland. The CAF 2017 overlay helps the owner interpret regional patterns. Displaying it does not select a rotation. The beta catalog may replace old keys and programs. Migration and reproduction of earlier beta projects are outside this redesign.
+Count native CAF pixel centers inside the actual watershed polygon (excluding holes) that intersect generic cropland in the source raster. Transform the boundary to the CAF grid and sample categorical landcover with nearest neighbor. A bounding rectangle, outlet sample, individual hillslope plurality, or vote by hillslope area can produce a different class. Aggregate counts across the watershed before selecting the unique most frequent eligible family:
+
+| CAF pixel values (stable, dynamic) | Default family |
+| --- | --- |
+| 11, 111 | Annual crop |
+| 12, 112 | Occasional fallow |
+| 13, 113 | Alternate-year grain fallow |
+
+Other values, including unstable classes, irrigated land, orchards and NoData (255), cast no vote. A tie for first place or zero eligible pixels defaults generic cropland to annual cropping. Distinguish an annual winner from the fallback in the Landuse summary. If there are no generic hillslopes, preserve all assignments. Missing/unreadable source data or an unhydrated LFS pointer is a build error, never evidence for annual cropping. [GeoTIFF provenance and class-code source](../../wepppy/nodb/mods/palouse_ag/data/SOURCE.md)
+
+## PalouseAg workflow
+
+Plan a run-scoped `PalouseAg(NoDbBase)` in `wepppy/nodb/mods/palouse_ag/`, enabled by `palouse_ag` in the Palouse Agriculture preset alongside `weppwq`. Use the existing `palouse-agriculture` feature group and its launch/scenario rules. Module activation is run configuration; authorization stays at the existing boundaries. Reuse the Disturbed workflow pattern: register the controller on project creation and dispatch its `on(TriggerEvents.LANDUSE_DOMLC_COMPLETE)` from `NoDbBase.trigger` only for enabled runs. Keep Disturbed itself disabled.
+
+PalouseAg owns classification, raster provenance, counts and the selection reason. Landuse owns original source classes and effective treatment assignments; the existing build regenerates managements after the hook. Precompute and validate the full assignment before publishing it. Associate counts and assignments with the same successful build identity so retries, failures or concurrent edits cannot expose stale results as current. Reclassify on a new delineation or source landcover build. Ordinary edits and Omni overrides must survive reload without reclassification. Preserve the parent’s original cropland footprint for scenario targeting.
+
+Each family resolves to an explicitly qualified default treatment in the Palouse catalog. Record the selected key and its crop sequence, tillage and nutrient program. The CAF raster cannot select between two and three fallow years or supply tillage or N rates. Identify the representative transition schedule and each family’s tillage and nutrient defaults before enabling the new mapping. No backport or migration is planned.
 
 ## Choose a rotation by fallow frequency
 

@@ -954,7 +954,7 @@ Implemented and exercised per-task stops on Forest. Production NFSv3 calibration
 
 ### Palouse Agriculture Internal Beta
 
-Implementation is in progress. The reviewed contract, exact catalog resolver and landcover provenance are in place. The operating beta assigns wheat–barley–fallow to class 82. The [next catalog design](docs/schemas/palouse-agriculture-rotations.md) replaces this with an owner selection. The fertilizer program and native chemistry checks are pending. [Work package](docs/work-packages/20261202_palouse_agriculture/package.md) · [ExecPlan](docs/work-packages/20261202_palouse_agriculture/prompts/active/implementation.md)
+Implementation is in progress. The reviewed contract, exact catalog resolver and landcover provenance are in place. The operating beta assigns wheat–barley–fallow to class 82. The [next catalog design](docs/schemas/palouse-agriculture-rotations.md) replaces this with a watershed pixel-based default and owner overrides. The fertilizer program and native chemistry checks are pending. [Work package](docs/work-packages/20261202_palouse_agriculture/package.md) · [ExecPlan](docs/work-packages/20261202_palouse_agriculture/prompts/active/implementation.md)
 
 ### Pure CSS landing migration
 
