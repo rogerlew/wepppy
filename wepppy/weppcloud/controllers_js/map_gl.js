@@ -1666,7 +1666,7 @@ var MapController = (function () {
                 }
 
                 if (!referenceOverlays && mapContext.referenceOverlays && mapContext.referenceOverlays.length) {
-                    referenceOverlays = window.ReferenceOverlays.mount(deckApi, mapContext.referenceOverlays, applyLayers);
+                    referenceOverlays = window.ReferenceOverlays.mount(deckApi, mapContext.referenceOverlays, applyLayers, ensureLayerControl().panel);
                     applyLayers();
                 }
                 var boundary = mapContext.boundary;

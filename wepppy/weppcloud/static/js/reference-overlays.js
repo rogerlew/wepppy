@@ -64,12 +64,17 @@
         return section;
     }
 
-    function mount(deck, sources, redraw) {
+    function mount(deck, sources, redraw, pickerPanel) {
         const controls = document.getElementById("reference-overlay-controls");
         const legends = document.getElementById("reference-overlay-legends");
         const active = new Map();
         const group = element("fieldset");
         group.append(element("legend", "Reference overlays"));
+        const pickerGroup = pickerPanel && element("fieldset", "", "wc-map-layer-control__section");
+        if (pickerGroup) {
+            pickerGroup.append(element("legend", "Reference overlays", "wc-map-layer-control__title"));
+            pickerPanel.append(pickerGroup);
+        }
         for (const source of sources) {
             if (!source || typeof source.id !== "string") {
                 const warning = element("p", "A saved reference overlay has an invalid definition.");
@@ -89,6 +94,13 @@
             group.append(row);
             status.id = "reference-status-" + source.id;
             box.setAttribute("aria-describedby", status.id);
+            let pickerBox;
+            if (pickerGroup) {
+                const pickerLabel = element("label", "", "wc-map-layer-control__item");
+                pickerBox = box.cloneNode(false);
+                pickerLabel.append(pickerBox, document.createTextNode(" " + source.label));
+                pickerGroup.append(pickerLabel);
+            }
             let legend;
             try {
                 legend = createLegend(source);
@@ -96,12 +108,17 @@
                 if (error.name !== "TypeError") throw error;
                 box.disabled = true;
                 box.checked = false;
+                if (pickerBox) {
+                    pickerBox.disabled = true;
+                    pickerBox.checked = false;
+                }
                 status.textContent = source.label + ": invalid saved overlay.";
                 continue;
             }
             legends.prepend(legend);
             let activation = 0;
             function update() {
+                if (pickerBox) pickerBox.checked = box.checked;
                 legend.hidden = !box.checked;
                 status.textContent = "";
                 if (box.checked) {
@@ -117,7 +134,13 @@
                 legends.hidden = !active.size;
             }
             update();
-            box.addEventListener("change", () => { update(); redraw(); });
+            function onChange(event) {
+                box.checked = event.currentTarget.checked;
+                update();
+                redraw();
+            }
+            box.addEventListener("change", onChange);
+            if (pickerBox) pickerBox.addEventListener("change", onChange);
         }
         controls.replaceChildren(group);
         return { layers: () => sources.map(source => active.get(source?.id)).filter(Boolean) };
