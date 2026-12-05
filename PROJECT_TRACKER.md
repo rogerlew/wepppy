@@ -1,3 +1,5 @@
+Planned — [Palouse Agriculture production tillage validation](docs/work-packages/20261205_palouse_tillage_validation/package.md).
+
 Planned — [Palouse Agriculture rotation redesign](docs/work-packages/20261205_palouse_rotation_redesign/package.md).
 
 Deployed on forest — [Configured project map overlays](docs/work-packages/20261204_configured_map_overlays/package.md).

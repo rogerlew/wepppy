@@ -17,3 +17,5 @@ Retain an evidence table per candidate with field/trial location, years, predece
 2026-12-05 UTC — Owner selected watershed pixel aggregation and requested Git LFS for the source GeoTIFF. Plan a PalouseAg NoDb controller using the existing Palouse Agriculture group. The new contract supersedes the manual class-82 selection proposal. Runtime implementation remains open.
 
 2026-12-05 — Implemented and tested the single-OFE tillage conductivity join. The [parameterization ADR](../../adrs/ADR-0170-palouse-tillage-conductivity.md) records the field study, Rust/WEPP parity run, assumptions and rollback. Paired native release packaging and regional field qualification remain open.
+
+2026-12-05 UTC — The [tillage validation scaffold](../20261205_palouse_tillage_validation/package.md) owns production-path qualification of the current rotation. Candidate fixture runs have no release acceptance status.

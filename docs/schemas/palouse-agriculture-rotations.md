@@ -62,3 +62,5 @@ For any additional phase in a verified history, supply its own crop and predeces
 ## Tillage and surface conductivity
 
 On a single-OFE hillslope with generated SSURGO soil, no-till uses the surveyed surface conductivity. Conventional till uses the WEPP cropland estimate and mulch till uses the arithmetic midpoint. The midpoint and 200 mm treatment depth are provisional. Each hillslope uses its selected management, including in Agriculture scenarios. Mixed-tillage rotations keep their source profile pending guidance. [Calculation, sources and verification](../adrs/ADR-0170-palouse-tillage-conductivity.md)
+
+Validate the catalog's physical tillage treatments using their assigned conductivities on matched regional climates and SSURGO soils. Inspect the generated soil inputs and compare long-term and annual runoff and sediment delivery for the complete management packages. [Validation contract](palouse-tillage-validation.md)
