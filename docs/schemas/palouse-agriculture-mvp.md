@@ -19,7 +19,7 @@ On the Interfaces page, **WEPP-WQ for Palouse Agriculture** is the last entry un
 
 ## Reference overlays
 
-New Palouse projects offer the CAF 2017 agroecological classes as an optional reference on the run map and GL dashboard. The overlay provides regional context. Implementation is pending under the [configured reference overlays contract](../ui-docs/contracts/configured-map-overlays.md).
+New Palouse projects offer the CAF 2017 agroecological classes as an optional reference on the run map and GL dashboard. The overlay provides regional context. [Configured reference overlays contract](../ui-docs/contracts/configured-map-overlays.md).
 
 ## Geographic boundary
 

@@ -599,3 +599,7 @@ Forest uses Tailscale Serve for HTTPS in front of Caddy. Verify that `curl -fsS 
 - Performance: large GeoJSON (subcatchments/channels) needs batching or simplified geometry; validate on large runs early.
 - WebGL errors: add a visible error banner if WebGL context creation fails.
 - Rollout: keep feature flag off by default; add a URL toggle for testing and Playwright.
+
+## Project reference overlays
+
+In a new Palouse Agriculture run, open the map’s **Layers** tab and select **Agroecological classes (2017)** under **Reference overlays**. The GL dashboard offers the same checkbox in its Layers sidebar. Each selected overlay displays its own legend and source credit. Reloading restores the project defaults. [Configuration and source definition](contracts/configured-map-overlays.md)

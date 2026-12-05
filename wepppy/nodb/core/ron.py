@@ -193,6 +193,7 @@ class Ron(NoDbBase):
         run_group: Optional[str] = None, 
         group_name: Optional[str] = None,
         initialize_components: bool = True,
+        reference_overlays: Optional[list[dict]] = None,
     ) -> None:
         from wepppy.nodb.base import iter_nodb_mods_subclasses
         from wepppy.nodb.core.watershed import DelineationBackend
@@ -209,6 +210,10 @@ class Ron(NoDbBase):
 
         with self.locked():
             self._configname = self.config_get_str('general', 'name')
+
+            from wepppy.nodb.reference_overlays import preset_reference_overlays
+            self._reference_overlays = (preset_reference_overlays(str(cfg_fn)) if reference_overlays is None
+                                        else reference_overlays)
 
             # Map
             self._cellsize = self.config_get_float('general', 'cellsize')
@@ -433,6 +438,11 @@ class Ron(NoDbBase):
     @property
     def cellsize(self) -> float:
         return self._cellsize
+
+    @property
+    def reference_overlays(self) -> list[dict]:
+        from copy import deepcopy
+        return deepcopy(getattr(self, "_reference_overlays", []))
 
     @property
     def boundary(self) -> Optional[str]:  # url to a geojson file

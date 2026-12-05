@@ -136,6 +136,7 @@
         "map": {
             "center": ron.center0,
             "zoom": ron.zoom0,
+            "referenceOverlays": ron.reference_overlays | default([]),
             "boundary": boundary
         },
         "data": {
@@ -189,7 +190,7 @@
             }
         },
         "controllers": {
-            "map": {"boundary": boundary},
+            "map": {"boundary": boundary, "referenceOverlays": ron.reference_overlays | default([])},
             "channel": {"zoomMin": 11},
             "subcatchment": {"defaultColorMap": "slp_asp"},
             "project": {"readonly": (ron.readonly or (is_declarative | default(false)))},

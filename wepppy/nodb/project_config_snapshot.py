@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from copy import deepcopy
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -77,6 +77,7 @@ class PresetSnapshotCandidate:
     manifest_bytes: bytes
     normalized_overrides: Mapping[str, CanonicalValue]
     source_revision: str
+    reference_overlays: list[dict] = field(default_factory=list)
 
 
 def preset_writer_enabled(environ: Mapping[str, str] | None = None) -> bool:
@@ -243,8 +244,14 @@ def resolve_preset_snapshot(
         preset = parse_config_text(preset_bytes.decode("utf-8"))
     except (OSError, UnicodeError, ValueError) as exc:
         raise PresetSnapshotError(f"Unable to resolve named preset: {preset_id}") from exc
+    from wepppy.nodb.reference_overlays import OverlayConfigError, resolve_reference_overlays
+
     normalized = _normalized_overrides(policy, overrides)
     config = _merge_config(defaults, preset)
+    try:
+        overlays = resolve_reference_overlays(config)
+    except OverlayConfigError as exc:
+        raise PresetSnapshotError(str(exc)) from exc
     for key, value in normalized.items():
         section, option = key.rsplit(".", 1)
         if section not in config or option not in config[section]:
@@ -274,6 +281,7 @@ def resolve_preset_snapshot(
         manifest_bytes,
         MappingProxyType(dict(normalized)),
         source_revision,
+        overlays,
     )
 
 
