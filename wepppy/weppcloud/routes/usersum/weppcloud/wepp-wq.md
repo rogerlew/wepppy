@@ -22,6 +22,8 @@ Select a rotation, tillage and nitrogen program in Landuse. New Palouse projects
 
 For projects run with beta 2 or beta 3, select **wepp_261202_wqbeta4** in **WEPP Advanced Options → WEPP Exec**. Rerun the parent from the hillslope step, regenerate its Agriculture scenarios and rerun the comparisons. Beta 3 could route runoff on the wrong date after a non-leap year. The older daily PASS table can also include a month 13 row with duplicated groundwater flow. Rebuilding only the reports leaves the routed results stale.
 
+In the tillage conductivity beta, a hillslope with generated SSURGO soil keeps its surveyed surface conductivity under no-till. Conventional till uses WEPP’s estimate for the upper 200 mm. Mulch till uses the average of those two values. The mixed spring lentil/winter wheat rotation keeps the surveyed profile. To inspect a treatment, open its hillslope soil file under `wepp/runs/` and look for the Palouse tillage comment with the applied value in mm/h.
+
 ## Results and supported inputs
 
 The beta2 release prints large sediment yields and supports constant, interpolated, and explicitly listed annual wet deposition. Its uncalibrated plot reconstructions overpredicted several nutrient losses. Treat beta results as experimental.

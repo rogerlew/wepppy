@@ -15,3 +15,5 @@ The three groups describe representative fallow frequencies; the middle group co
 Retain an evidence table per candidate with field/trial location, years, predecessor, crop, tillage implement/date, fertilizer product/rate/date/placement, source and evidence gaps. Keep documented zero inputs distinct from unknowns. Treat one phase passing as evidence for that phase only. Store shareable records or source citations, and avoid publishing private field identifiers.
 
 2026-12-05 UTC — Owner selected watershed pixel aggregation and requested Git LFS for the source GeoTIFF. Plan a PalouseAg NoDb controller using the existing Palouse Agriculture group. The new contract supersedes the manual class-82 selection proposal. Runtime implementation remains open.
+
+2026-12-05 — Implemented and tested the single-OFE tillage conductivity join. The [parameterization ADR](../../adrs/ADR-0170-palouse-tillage-conductivity.md) records the field study, Rust/WEPP parity run, assumptions and rollback. Paired native release packaging and regional field qualification remain open.

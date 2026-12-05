@@ -5,6 +5,7 @@
 A project owner can choose a representative management history for generic cropland, compare it with alternatives, and inspect the resulting crop and chemistry outputs. Begin with the [mapping contract](../../../../schemas/palouse-agriculture-rotations.md) and [running MVP](../../../../schemas/palouse-agriculture-mvp.md).
 
 - [x] 2026-12-05 UTC — Scoped design and acceptance evidence.
+- [x] 2026-12-05 — Implemented SSURGO surface conductivity by management in staged single-OFE soils and compared the conventional Rust estimate with native zero-input estimation.
 - [ ] Source and qualify treatments.
 - [ ] Implement assignment and build native artifacts.
 - [ ] Exercise real projects, complete review and record release disposition.
@@ -21,10 +22,14 @@ A project owner can choose a representative management history for generic cropl
 
 The current catalog uses 82 as both an incoming landcover code and a fully specified treatment. A crop–crop–fallow cycle can contain four fallows in some ten-year windows. Preserve those distinctions in the catalog and fixtures.
 
+The 2010 Wu/Brooks coauthored study used separate site-calibrated CT and NT fractions. The mulch coefficient remains a beta assumption.
+
 ## Decision log
 
 2026-12-05 UTC — The owner authorized redesign without beta migration. The original MVP package remains the evidence trail for the running preset. This plan owns the replacement mapping and its user workflow.
 
+Use [ADR-0170](../../../../adrs/ADR-0170-palouse-tillage-conductivity.md) for tillage conductivity, including the staged soil join and its rollback procedure.
+
 ## Outcomes and retrospective
 
-Planning checkpoint only. Record implementation commits, verified environment, covered combinations, missing histories and release or rollback disposition here.
+Three tillage decks completed a native hillslope year. A fourth deck matched the conventional run using the native zero-input estimator. Regional calibration, broader release qualification and deployment remain open. Record implementation commits, verified environment, covered combinations, missing histories and release or rollback disposition here.

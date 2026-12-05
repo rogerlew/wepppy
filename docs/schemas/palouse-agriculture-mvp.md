@@ -119,6 +119,8 @@ New Palouse Agriculture projects default to `ksflag = 1` because the preset omit
 
 The beta 2 winter routine uses `ksflag = 1` to allow hourly frost calculations when temperature or existing soil frost/ice calls for them. The flag also enables internal hydraulic conductivity adjustments. The separate WEPP frost option writes optional `frost.txt` parameters. [Agricultural soil flag decision and native comparison](../adrs/ADR-0160-agricultural-hillslope-ksflag.md)
 
+For single-OFE SSURGO soil preparation, the management selection sets the effective surface conductivity in the hillslope run file. The catalog identifies uniform no-till, mulch and conventional treatments. Mixed lentil/wheat keeps the original soil profile. [Tillage rule and beta assumptions](../adrs/ADR-0170-palouse-tillage-conductivity.md)
+
 ## Comparing results
 
 The [Agriculture scenario comparison report](agriculture-scenario-report.md) specifies the fertilizer partial budget, physical and water quality measures, and shared project price for comparing completed treatments.

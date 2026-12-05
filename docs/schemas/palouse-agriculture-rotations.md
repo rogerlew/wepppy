@@ -58,3 +58,7 @@ Pair a **local reference** program with a **reduced cereal-N** comparison wherev
 | Harvested spring pea | Evaluate zero routine mineral N for an effectively nodulated crop. Record inoculation separately and check soil-test P and S needs. Distinguish a documented zero application from missing records. [Idaho spring pea guide](https://www.uidaho.edu/extension/publications/cis-1084) |
 
 For any additional phase in a verified history, supply its own crop and predecessor basis. Record product analysis, dose and units, elemental P or P₂O₅ basis, placement, date and receiving harvest. Report changes to P placement as a separate future comparison. Every released treatment must resolve to an executable WEPP physical calendar and an explicit WEPP-WQ program. Use the existing assignment, preparation and reporting interfaces; trace treatment identity through fertilizer costs and nutrient results.
+
+## Tillage and surface conductivity
+
+On a single-OFE hillslope with generated SSURGO soil, no-till uses the surveyed surface conductivity. Conventional till uses the WEPP cropland estimate and mulch till uses the arithmetic midpoint. The midpoint and 200 mm treatment depth are provisional. Each hillslope uses its selected management, including in Agriculture scenarios. Mixed-tillage rotations keep their source profile pending guidance. [Calculation, sources and verification](../adrs/ADR-0170-palouse-tillage-conductivity.md)
