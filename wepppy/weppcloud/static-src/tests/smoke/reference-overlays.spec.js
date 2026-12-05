@@ -57,6 +57,13 @@ test('configured reference overlays on both new project maps', async ({ context,
       }, isRun);
       const tile = page.waitForResponse(r => r.url().includes('/dynamicAec_mapTiles_20180309/') &&
         r.status() === 200, {timeout:60000});
+      const picker = page.locator('[data-map-layer-control]');
+      if (isRun) {
+        await picker.getByRole('button', {name:'Layers'}).click();
+        await expect(picker.locator('.wc-map-layer-control__section').filter({has:controls})
+          .locator('.wc-map-layer-control__title')).toHaveText('Overlays');
+        await expect(page.locator('#sub_layer_selection').getByRole('checkbox', {name:definitions[0].label})).toHaveCount(0);
+      }
       await first.check();
       const image = await tile;
       expect((await image.body()).subarray(1,4).toString()).toBe('PNG');

@@ -64,12 +64,12 @@
         return section;
     }
 
-    function mount(deck, sources, redraw) {
-        const controls = document.getElementById("reference-overlay-controls");
+    function mount(deck, sources, redraw, pickerList) {
+        const controls = pickerList || document.getElementById("reference-overlay-controls");
         const legends = document.getElementById("reference-overlay-legends");
         const active = new Map();
-        const group = element("fieldset");
-        group.append(element("legend", "Reference overlays"));
+        const group = pickerList ? document.createDocumentFragment() : element("fieldset");
+        if (!pickerList) group.append(element("legend", "Reference overlays"));
         for (const source of sources) {
             if (!source || typeof source.id !== "string") {
                 const warning = element("p", "A saved reference overlay has an invalid definition.");
@@ -78,7 +78,7 @@
                 continue;
             }
             const row = element("div");
-            const label = element("label");
+            const label = element("label", "", pickerList ? "wc-map-layer-control__item" : "");
             const box = element("input");
             box.type = "checkbox";
             box.checked = source.visible;
