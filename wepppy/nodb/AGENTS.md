@@ -61,6 +61,8 @@ Canonical behavioral contract:
   If contracts conflict or intent is unclear, stop and ratify the resolution
   before editing implementation.
 
+Continuous hillslope time budgets follow the [WEPP-WQ contract](../../docs/schemas/wepp-wq-contract.md#continuous-hillslope-time-limit).
+
 ## Facade + Collaborator Standard
 
 * Canonical Option-2 extraction guidance lives at

@@ -2,6 +2,10 @@
 
 WEPP-WQ is a selectable internal beta using the standalone WEPP-WQ group and current Internal acknowledgment. WQ-capable binaries remain available through the ordinary executable selector. A release declares its executable support with the boolean feature `wq_supported`. Missing declarations mean false.
 
+## Continuous hillslope time limit
+
+Projects with the WEPP-WQ module enabled allow 1,800 seconds per continuous hillslope attempt for both single- and multi-OFE simulations. The run-scoped module selects the limit, including for management-driven projects. Selecting a WQ-capable executable alone uses the ordinary 120-second single-OFE or 300-second multi-OFE limit. See [ADR-0168](../adrs/ADR-0168-wepp-wq-hillslope-timeout.md).
+
 ## Existing manual beta projects
 
 The run-scoped WeppWq NoDb controller owns a mapping of positive WEPP hillslope IDs to WQ control-file text. In the WEPP controller a dedicated WEPP-WQ section lets a beta operator enter the WEPP hillslope ID and prepared WQ control text and save or remove the input. Identify the current run or scenario, show saved IDs, provide feedback, and explain that referenced chemistry inputs must already be staged. Saving settings does not launch a simulation. Link to end-user instructions and describe current binary availability.
