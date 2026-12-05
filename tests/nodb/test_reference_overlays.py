@@ -52,3 +52,21 @@ def test_missing_empty_and_ambiguous():
         bad["map.overlay.second"] = bad[SOURCE]
         with pytest.raises(refs.OverlayConfigError):
             refs.resolve_reference_overlays(bad)
+
+
+def test_later_preset_edits_only_affect_later_projects(tmp_path, monkeypatch):
+    from wepppy.nodb.core.ron import Ron
+
+    configs = tmp_path / "presets"
+    configs.mkdir()
+    preset = configs / PRESET.name
+    original = PRESET.read_text()
+    preset.write_text(original)
+    monkeypatch.setattr(refs, "_CONFIG_ROOT", configs)
+    previous, future = tmp_path / "previous", tmp_path / "future"
+    for wd in (previous, future):
+        wd.mkdir()
+        Ron(str(wd), PRESET.name, initialize_components=False)
+        preset.write_text(original.replace('label = "Agroecological classes (2017)"', 'label = "Updated"'))
+    assert Ron.load_detached(str(previous)).reference_overlays[0]["label"] == "Agroecological classes (2017)"
+    assert Ron.load_detached(str(future)).reference_overlays[0]["label"] == "Updated"

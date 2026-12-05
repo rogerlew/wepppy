@@ -1337,7 +1337,8 @@ def test_palouse_captcha_cannot_create_project(create_client, monkeypatch):
     assert "cfg" not in captured
 
 
-def test_palouse_direct_creation_uses_current_group_and_acknowledgment(create_client, monkeypatch):
+@pytest.mark.parametrize("writer", ["0", "1"])
+def test_palouse_direct_creation_uses_current_group_and_acknowledgment(create_client, monkeypatch, writer):
     from wepppy.microservices.rq_engine import feature_access
     from wepppy.weppcloud.utils import feature_access_runtime
     from wepppy.weppcloud.utils.feature_access import VerifiedPrincipal
@@ -1349,6 +1350,8 @@ def test_palouse_direct_creation_uses_current_group_and_acknowledgment(create_cl
     monkeypatch.setattr(feature_access, "verified_principal", lambda claims: VerifiedPrincipal("human", 42, frozenset({"Root"})))
     monkeypatch.setattr(project_routes, "resolve_creation_actor", lambda claims: _creation_actor())
     monkeypatch.setattr(project_routes, "register_owned_run", lambda *args: None)
+    monkeypatch.setenv("WEPPPY_PROJECT_CONFIG_PRESET_WRITER_ENABLED", writer)
+    monkeypatch.setattr(project_routes, "_creation_idempotency_client", _FakeIdempotencyRedis)
     state = (False, False)
 
     def membership(store, user_id, group, *, statement_version):
@@ -1357,7 +1360,8 @@ def test_palouse_direct_creation_uses_current_group_and_acknowledgment(create_cl
 
     monkeypatch.setattr(feature_access_runtime._LazyStore, "membership", membership)
     def submit():
-        return client.post("/create/", data={"config": "palouse-agriculture", "rq_token": "verified"},
+        return client.post("/create/", data={"config": "palouse-agriculture", "rq_token": "verified",
+                                              "creation_idempotency_key": "12345678-1234-4234-9234-123456789abc"},
                            follow_redirects=False)
 
     assert submit().json()["error"]["code"] == "feature_membership_required"
