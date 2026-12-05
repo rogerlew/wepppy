@@ -1,6 +1,6 @@
 # Palouse Agriculture interface
 
-**Status** — Draft specification, December 2, 2026. Proposed interface maturity is **Internal Beta**, matching WEPP-WQ.
+**Scope — operating Internal Beta.** The assignment, management catalog, fertilizer rates and acceptance examples below document the first implementation. For new mapping development use the [rotation redesign contract](palouse-agriculture-rotations.md). It replaces the fixed class-82 treatment with an owner choice and organizes rotations by fallow frequency. Runtime cutover is pending. [Implementation work package](../work-packages/20261205_palouse_rotation_redesign/package.md)
 
 Build Landuse uses NLCD by default or a user’s uploaded landcover raster. The selected raster defines the project’s cropland footprint. The Palouse catalog assigns rotation, tillage, and fertilizer together. Users can replace that combination across a management class in **Landuse** or on selected hillslopes in **Modify Landuse**. These two tools need only the Palouse management options. In Omni Scenarios, users can compare alternative treatments across the watershed’s original cultivated-crop hillslopes. The catalog supplies the field operations for WEPP and the dated nutrient applications for WEPP-WQ. Two fertilizer levels can share the same physical field operations, so a fertilizer comparison requires hillslope chemistry to distinguish the treatments.
 

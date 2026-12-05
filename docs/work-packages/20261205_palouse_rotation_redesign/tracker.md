@@ -1,0 +1,15 @@
+# Rotation redesign tracker
+
+## Progress
+
+- [x] 2026-12-05 UTC — Recorded design, beta compatibility scope and differences from the operating MVP.
+- [ ] Inventory candidate records and catalog consumers. Next evidence request: field/year sequence, tillage and fertilizer records for one two-fallow and one three-fallow decade.
+- [ ] Document source-backed operations, local reference nutrient budgets and reduced-N basis. Disposition each candidate combination.
+- [ ] Implement explicit generic-cropland assignment and catalog resolution across all consumers.
+- [ ] Qualify generated calendars, native results, reports and visible selection behavior. Complete independent correctness review.
+
+## Decisions and open evidence
+
+The three groups describe representative fallow frequencies; the middle group contains two distinct physical schedules. Old beta keys and default rates may be replaced. Crop-specific records take precedence over a tillage label. The exact occasional-fallow sequences, qualifying tillage variants, numerical nutrient rates and reductions remain open. [Scientific and UX contract](../../schemas/palouse-agriculture-rotations.md)
+
+Retain an evidence table per candidate with field/trial location, years, predecessor, crop, tillage implement/date, fertilizer product/rate/date/placement, source and evidence gaps. Keep documented zero inputs distinct from unknowns. Treat one phase passing as evidence for that phase only. Store shareable records or source citations, and avoid publishing private field identifiers.
