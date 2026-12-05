@@ -29,7 +29,7 @@ overrides and alternate selectors for these presets return HTTP 400 with
 `project_config_validation_failed`. See the
 [I-CREWS interface contract](../ui-docs/contracts/i-crews-interface-contract.md).
 
-Project reference overlay sources and selection are preset-owned. The planned overlay validation applies to durable and legacy creation before run allocation. [Configured reference overlays](../ui-docs/contracts/configured-map-overlays.md#config-and-project-snapshot)
+Project reference overlay sources and selection are preset-owned. Overlay validation applies to durable and legacy creation before run allocation. [Configured reference overlays](../ui-docs/contracts/configured-map-overlays.md#config-and-project-snapshot)
 
 ## Compatibility and Rationale
 

@@ -24,3 +24,7 @@ Review scope: canonical contract, Palouse consumer and implementation package at
 ## Implementation evidence due
 
 Test absent and empty lists, populated single and multiple sources, missing saved field and malformed configs separately from user actions. On both pages exercise toggles, reload, layer ordering, failed or canceled requests, existing map selection and legends. Compare effective config, fresh disk readback, rendered JSON, fetched image content and visible pixels. Capture revision, served bundle, browser screenshots and observed results before closeout.
+
+## Implementation verdict
+
+2026-12-05 UTC — The independent map reviewer confirmed closure at 406af2158. Changes include a fresh Deck ID per activation, source-specific accessible status, normalized batch mode handling and actual basemap-change assertions. The dual-source Forest smoke passed both map paths, pixel-order, failure isolation and overzoom checks. [Forest evidence](implementation_validation.md)

@@ -9,8 +9,8 @@ On a new Palouse project a user can turn on the CAF 2017 layer while drawing a w
 - [x] Specify the design and identify integration points.
 - [x] Disposition two independent contract reviews and the security review. Verify the documented preset through canonical serialization and named-preset resolution.
 - [x] Ratify the checkpoint and record its ancestor commit before production edits.
-- [ ] Implement and verify project creation and both page contexts.
-- [ ] Implement both map adapters and the Palouse config.
+- [x] Implement and verify project creation and both page contexts.
+- [x] Implement both map adapters and the Palouse config.
 - [ ] Verify real pages, close review findings, update documentation and close package.
 
 ## Architecture and milestones
@@ -35,4 +35,4 @@ Use a disposable new project per creation case. Re-running the checks reads a fr
 
 ## Outcomes & retrospective
 
-Design deliverables only. Implementation, qualification, integration and deployment are pending.
+Forest serves the implementation. Verified delivery from the saved Ron record through both page contexts to visible map pixels on two disposable projects. The broad regression gate is in progress. See the [qualification record](../../artifacts/implementation_validation.md).

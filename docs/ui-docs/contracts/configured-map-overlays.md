@@ -1,6 +1,6 @@
 # Configured reference overlays
 
-Design for new projects. Implementation conformance is pending. The project config selects the reference layers available on the run page and its run-scoped GL dashboard. These layers provide geographic context only. The existing boundary continues to govern project extent admission.
+Applies to newly created projects. The project config selects the reference layers available on the run page and its run-scoped GL dashboard. These layers provide geographic context only. The existing boundary continues to govern project extent admission.
 
 ## Config and project snapshot
 
