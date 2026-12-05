@@ -54,7 +54,7 @@ test('only active layers request approved XYZ images and distinguish empty cover
 });
 
 test('malformed saved legend is isolated and literal text is rendered safely', () => {
-    const controls = mount([{ ...source, credit_url: 'invalid' },
+    const controls = mount([null, { ...source, credit_url: 'invalid' },
         { ...source, id: 'safe', visible: true, label: '<img onerror=bad>' }]);
     expect(document.querySelector('input').disabled).toBe(true);
     expect(controls.layers()).toHaveLength(1);

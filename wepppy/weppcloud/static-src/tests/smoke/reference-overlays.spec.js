@@ -63,6 +63,13 @@ test('configured reference overlays on both new project maps', async ({ context,
         await canvas.screenshot({path:path.join(evidence, surface + '-caf.png')});
         fs.writeFileSync(path.join(evidence, surface + '-definitions.json'), JSON.stringify(definitions,null,2));
       }
+      const nativeTile = page.waitForRequest(req => req.url().includes('/MapServer/tile/15/'));
+      await page.evaluate(isRun => {
+        if (isRun) window.MapController.getInstance().setView([46.73,-117.18], 16);
+        else window.glDashboardDeck.setProps({viewState:{latitude:46.73,longitude:-117.18,zoom:16}});
+      }, isRun);
+      await nativeTile;
+      expect(requests.some(req => req.url().includes('/tile/16/'))).toBe(false);
       if (definitions.length > 1) {
         const second = boxes.nth(1);
         const secondPattern = '**/overlay-acceptance-fixture/tile/**';
@@ -79,10 +86,15 @@ test('configured reference overlays on both new project maps', async ({ context,
         await first.uncheck();
         await first.check();
         await expect(legends.locator('section:visible h4')).toHaveText([definitions[1].label, definitions[0].label]);
-        await page.evaluate(isRun => {
-          if (isRun) window.MapController.getInstance().setBaseLayer('osm');
+        const changedBase = await page.evaluate(isRun => {
+          const deck = isRun ? window.MapController.getInstance()._deck : window.glDashboardDeck;
+          const previous = deck.props.layers[0].id;
+          if (isRun) window.MapController.getInstance().setBaseLayer('googleSatellite');
           else window.glDashboardSetBasemap('osm');
+          // The dashboard retains its base layer ID and changes its data template.
+          return isRun ? previous !== deck.props.layers[0].id : deck.props.layers[0].props.data.includes('openstreetmap');
         }, isRun);
+        expect(changedBase).toBe(true);
         await expect(first).toBeChecked();
         await expect(second).toBeChecked();
         const ids = await page.evaluate(isRun => (isRun ? window.MapController.getInstance()._deck : window.glDashboardDeck)

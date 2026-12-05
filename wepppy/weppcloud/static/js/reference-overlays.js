@@ -71,6 +71,12 @@
         const group = element("fieldset");
         group.append(element("legend", "Reference overlays"));
         for (const source of sources) {
+            if (!source || typeof source.id !== "string") {
+                const warning = element("p", "A saved reference overlay has an invalid definition.");
+                warning.setAttribute("role", "status");
+                group.append(warning);
+                continue;
+            }
             const row = element("div");
             const label = element("label");
             const box = element("input");
@@ -114,7 +120,7 @@
             box.addEventListener("change", () => { update(); redraw(); });
         }
         controls.replaceChildren(group);
-        return { layers: () => sources.map(source => active.get(source.id)).filter(Boolean) };
+        return { layers: () => sources.map(source => active.get(source?.id)).filter(Boolean) };
     }
 
     global.ReferenceOverlays = { mount };
