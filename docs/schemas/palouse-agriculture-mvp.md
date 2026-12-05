@@ -17,6 +17,10 @@ The plain Palouse preset already declares an empty module list. It currently dis
 
 On the Interfaces page, **WEPP-WQ for Palouse Agriculture** is the last entry under **Site Specific Resources**. The page renders the entire card only when the registry includes `palouse-agriculture` among the visitor’s visible configurations. This keeps discovery aligned with Internal Beta launch access. The interface card and run header take their maturity label from the configuration registry. Administrators grant this preset through **Feature Access → Palouse Agriculture**. Technical roles and standalone WEPP-WQ membership do not grant launch access. [Feature and configuration registry specification](../../wepppy/weppcloud/feature_registry/specification.md)
 
+## Reference overlays
+
+New Palouse projects offer the CAF 2017 agroecological classes as an optional reference on the run map and GL dashboard. The overlay provides regional context. Implementation is pending under the [configured reference overlays contract](../ui-docs/contracts/configured-map-overlays.md).
+
 ## Geographic boundary
 
 Use EPA Level IV ecoregion **10h, Palouse Hills**, as the regional boundary for the Internal Beta. It covers the core Palouse hills of eastern Washington and adjacent Idaho. Farms farther into the surrounding dryland wheat region may fall outside this footprint. The selected landcover raster and management catalog determine the hillslope assignments within an admitted project. [EPA ecoregion description](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=94000JSW.TXT)
