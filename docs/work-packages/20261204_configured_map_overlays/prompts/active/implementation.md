@@ -8,7 +8,7 @@ On a new Palouse project a user can turn on the CAF 2017 layer while drawing a w
 
 - [x] Specify the design and identify integration points.
 - [x] Disposition two independent contract reviews and the security review. Verify the documented preset through canonical serialization and named-preset resolution.
-- [ ] Ratify the checkpoint and record its ancestor commit before production edits.
+- [x] Ratify the checkpoint and record its ancestor commit before production edits.
 - [ ] Implement and verify project creation and both page contexts.
 - [ ] Implement both map adapters and the Palouse config.
 - [ ] Verify real pages, close review findings, update documentation and close package.
