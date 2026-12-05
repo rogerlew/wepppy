@@ -33,7 +33,20 @@ test('configured reference overlays on both new project maps', async ({ context,
       await expect(first).not.toBeChecked();
       const definitions = await page.evaluate(() =>
         (window.GL_DASHBOARD_CONTEXT || window.runContext).map.referenceOverlays);
-      if (isRun) snapshot = definitions;
+      if (isRun) {
+        snapshot = definitions;
+        // Optional on-host witness to the exact Ron record used by both pages.
+        if (process.env.OVERLAY_RUN_ROOT) {
+          expect(run.runid).toMatch(/^[a-zA-Z0-9_-]+$/);
+          const file = path.join(process.env.OVERLAY_RUN_ROOT, run.runid.slice(0,2), run.runid, 'ron.nodb');
+          const stored = JSON.parse(fs.readFileSync(file,'utf8'))['py/state']._reference_overlays;
+          expect(stored).toEqual(snapshot);
+          if (evidence) {
+            fs.mkdirSync(evidence, {recursive:true});
+            fs.writeFileSync(path.join(evidence,'ron-overlays.json'), JSON.stringify(stored,null,2));
+          }
+        }
+      }
       expect(definitions).toEqual(snapshot);
       expect(requests).toHaveLength(0);
       expect(definitions[0].legend).toHaveLength(10);
