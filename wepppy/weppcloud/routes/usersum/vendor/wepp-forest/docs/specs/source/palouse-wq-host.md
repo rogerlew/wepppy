@@ -28,3 +28,7 @@ The common-year padding in HBP schema 2 occupies day 366 on disk. The reader ski
 The committed two- and three-hillslope Disturbed fixtures route peak upstream channel runon on Julian days 2, 95 and 295 in successive years. Given the same three hillslope files, the released beta 3 watershed executable produced days 2, 96 and 297. The peak magnitudes matched. Release beta 3 multi-year watershed results spanning a common-year boundary require a timing review. Hillslope chemistry runs use the physical hillslope calendar independently of this reader.
 
 Supplementary Palouse validation uses all eight six-year treatments and a common wheat–lentil control. Each scenario contains two hillslopes with chemistry and one pasture with hydrology only. Acceptance checks cover dated N/P harvests, daily and full-period mass balance, 45/90 lb N/ac treatment pairs, and all three contributing areas in the watershed report. The outlet area is 31.66 ha.
+
+## Chemistry input diagnostics
+
+The optional Linux WQ host requires a finite number on each of the eleven soil parameter records. Documented negative sentinel values still select the model defaults. Each fertilizer or pesticide database entry must supply its required fields on one physical record. A malformed field stops initialization and reports the input path, one-based record, field and original text. Correct the named input and rerun the hillslope. [Native regression cases](../../../tests/test_wepp_wq_numeric_readers.py)
