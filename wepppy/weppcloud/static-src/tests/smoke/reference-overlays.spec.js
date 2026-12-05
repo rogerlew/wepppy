@@ -57,21 +57,14 @@ test('configured reference overlays on both new project maps', async ({ context,
       }, isRun);
       const tile = page.waitForResponse(r => r.url().includes('/dynamicAec_mapTiles_20180309/') &&
         r.status() === 200, {timeout:60000});
+      const picker = page.locator('[data-map-layer-control]');
       if (isRun) {
-        const picker = page.locator('[data-map-layer-control]');
         await picker.getByRole('button', {name:'Layers'}).click();
-        const entry = picker.getByRole('checkbox', {name:definitions[0].label, exact:true});
-        const baseLayer = await picker.locator('input[type=radio]:checked').inputValue();
-        await entry.check();
-        await expect(first).toBeChecked();
-        await expect(picker.locator('input[type=radio]:checked')).toHaveValue(baseLayer);
-        await first.uncheck();
-        await expect(entry).not.toBeChecked();
-        await entry.check();
-        await picker.getByRole('button', {name:'Layers'}).click();
-      } else {
-        await first.check();
+        await expect(picker.locator('.wc-map-layer-control__section').filter({has:controls})
+          .locator('.wc-map-layer-control__title')).toHaveText('Overlays');
+        await expect(page.locator('#sub_layer_selection').getByRole('checkbox', {name:definitions[0].label})).toHaveCount(0);
       }
+      await first.check();
       const image = await tile;
       expect((await image.body()).subarray(1,4).toString()).toBe('PNG');
       const headers = await image.request().allHeaders();

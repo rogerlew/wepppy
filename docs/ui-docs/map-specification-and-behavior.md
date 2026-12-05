@@ -602,4 +602,4 @@ Forest uses Tailscale Serve for HTTPS in front of Caddy. Verify that `curl -fsS 
 
 ## Project reference overlays
 
-In a new Palouse Agriculture run, open the stacked **Layers** button on the map and select **Agroecological classes (2017)** under **Reference overlays**. The Layers tab beside the map also controls the same overlay and shows its legend. The GL dashboard offers the same checkbox in its Layers sidebar. Each selected overlay displays its own legend and source credit. Reloading restores the project defaults. [Configuration and source definition](contracts/configured-map-overlays.md)
+In a new Palouse Agriculture run, open the stacked **Layers** button on the map and select **Agroecological classes (2017)** under **Overlays**. The Layers tab beside the map shows its legend. The GL dashboard offers the same checkbox in its Layers sidebar. Each selected overlay displays its own legend and source credit. Reloading restores the project defaults. [Configuration and source definition](contracts/configured-map-overlays.md)

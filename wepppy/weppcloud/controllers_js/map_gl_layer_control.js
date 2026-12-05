@@ -56,6 +56,10 @@ var WCMapGlLayerControl = (function () {
         overlayList.className = "wc-map-layer-control__list";
         overlaySection.appendChild(overlayTitle);
         overlaySection.appendChild(overlayList);
+        var referenceList = document.createElement("div");
+        referenceList.className = "wc-map-layer-control__list";
+        referenceList.id = "reference-overlay-controls";
+        overlaySection.appendChild(referenceList);
 
         panel.appendChild(baseSection);
         panel.appendChild(overlaySection);
@@ -71,6 +75,7 @@ var WCMapGlLayerControl = (function () {
             baseList: baseList,
             overlaySection: overlaySection,
             overlayList: overlayList,
+            referenceList: referenceList,
             overlayInputs: typeof Map === "function" ? new Map() : null,
             collapse: function () {
                 setExpanded(control, false);
@@ -304,7 +309,7 @@ var WCMapGlLayerControl = (function () {
             });
 
         if (!entries.length) {
-            control.overlaySection.hidden = true;
+            control.overlaySection.hidden = !control.referenceList.hasChildNodes();
             return;
         }
 
