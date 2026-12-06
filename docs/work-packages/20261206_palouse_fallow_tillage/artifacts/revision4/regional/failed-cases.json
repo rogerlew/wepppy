@@ -1,0 +1,41 @@
+[
+  {
+    "station": "456789",
+    "map_unit": 68497,
+    "treatment": "247",
+    "runid": "ft-456789-68497-247",
+    "failed_job": "59bbb540-76b3-4e40-9dd3-04865611c96e",
+    "stage": "Hillslope chemistry interchange",
+    "reason": "SOIL-RESIDUE overflow in layer 1 (63 records)",
+    "failed_fields": [
+      {
+        "run": "ft-456789-68497-247",
+        "failed_job": "59bbb540-76b3-4e40-9dd3-04865611c96e",
+        "field": "SOIL-RESIDUE",
+        "soil_layer": "1",
+        "overflow_count": "63",
+        "first_date": "19-10-12",
+        "last_date": "19-12-14",
+        "raw_artifact": "runs/ft/ft-456789-68497-247/wepp/runs/p2.wq.dailyChemicals.txt"
+      }
+    ],
+    "native_budget": {
+      "ledger_sha256": "29da60a9a62f6d13c14ae30210c79a9f39846febe9cebb9314bb454d2a817fbe",
+      "checker_sha256": "8c745176bae51f0e0d5c7ae2632684bbe5cfd83f99f94afc1f76a1c3e476e07e",
+      "closure": {
+        "N": {
+          "daily": "passed",
+          "period": "passed",
+          "max_daily_abs_kg_ha": 4.958866338711232e-05,
+          "period_residual_kg": -0.026006856322055683
+        },
+        "P": {
+          "daily": "passed",
+          "period": "passed",
+          "max_daily_abs_kg_ha": 6.381154889822938e-05,
+          "period_residual_kg": -1.120702692622217
+        }
+      }
+    }
+  }
+]
