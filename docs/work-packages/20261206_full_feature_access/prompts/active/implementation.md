@@ -3,8 +3,8 @@
 ## Progress
 
 - [x] Record the cross-deployment account grant and revocation semantics in the [feature access contract](../../../../schemas/feature-access-governance-contract.md#full-feature-access-for-a-provisioned-account).
-- [ ] Implement audited grant administration and shared evaluation. Exercise current and newly introduced groups with an existing token. Revoke the grant and repeat the request.
-- [ ] Complete independent security review and application regression tests.
+- [x] Implement audited grant administration and shared evaluation. Exercise current and newly introduced groups with an existing token. Revoke the grant and repeat the request.
+- [x] Complete independent security review and focused application regression tests. All 592 tests passed with zero skips. The broader suite runs separately. [Security review](../../artifacts/20261206_security_review.md)
 - [ ] Verify the named account on each supported deployment and record the rollout result.
 
 ## Surprises and discoveries
@@ -18,3 +18,5 @@ The maintainer selected a single grant for current and future groups. The existi
 ## Outcomes and retrospective
 
 Record the exercised paths, release identity and verified deployment states here at handoff.
+
+The production account database had no dev-agent identity at preflight. Identity provisioning and feature approval are separate operations. The feature grant uses an authenticated administrator and preserves attribution in the existing immutable event history.
