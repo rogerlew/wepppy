@@ -19,7 +19,7 @@ A project owner can choose a representative management history for generic cropl
 - [x] Rebuild `fractious-injustice` through rq-engine with its original weather. Rerun the parent and all 14 agricultural comparisons, preserving both release-specific evidence sets.
 - [x] Resolve the hillslope 138 nitrogen crash following the canonical Forest ablation protocol, qualify and vendor beta 5 revision 4, and verify its matched binary pair on Forest.
 - [x] Complete final application regression on the qualified release. All 15 failures reproduced on the merge base. [Final broad gate](../../artifacts/final-broad-gate.md)
-- [ ] Complete repository governance for the publishing workflow’s native dependency pin and integrate PR #795.
+- [x] Obtain exact candidate approval for the native dependency pin and merge PR #795. The [tracker](../../tracker.md) records both source identities and links the separate post-merge publication check.
 
 ## Surprises and discoveries
 

@@ -8,6 +8,8 @@ Use the ledger for per-OFE mass reconciliation. Revision 2 rejects malformed req
 
 ## Revision 4
 
+[Scientific and engineering release report, revision 2.6 (PDF)](https://github.com/wepp-in-the-woods/wepp-forest/blob/ed33e2dcbb5dca335f899a83add076e43d9d7d6f/docs/release-notes/wepp_261201_wqbeta2/wepp_261201_wqbeta2_release-notes-r2.6.pdf) covers the nitrogen investigation and the earlier beta field comparisons.
+
 In spring soil just above 5 °C, two small nitrogen transformation weights could both round to zero. A hillslope could then stop while dividing ammonium loss between nitrate and gaseous nitrogen. Revision 4 evaluates that singular partition at higher precision. Positive rates retain both pathways, and invalid signed rates identify the OFE and layer. Stable organic nitrogen storage and its ledger readback also use double precision, preserving small daily changes over multi-decade runs.
 
 More accurate nitrogen stocks can change crop nitrogen stress and, through crop growth, runoff, sediment and yield. Organic phosphorus mineralization and residue decay also use nitrogen. On the original hillslope, all 39 years completed with daily and period nitrogen and phosphorus budgets passing. Relative to a completed partition-only control, cumulative runoff increased by 0.205 mm and sediment by 0.142 kg. The 26 reported harvest yields matched. Independently exchanging only the nitrogen stress reproduced the physical output changes. [Incident evidence](https://github.com/wepp-in-the-woods/wepp-forest/blob/wepp_260430_negmeltfix_comparator/docs/ablation/20261206_fractious-injustice_p138_wq_nitrogen/incident.md)
