@@ -24,6 +24,8 @@ To update an older comparison, select **wepp_261204_wqbeta5** in **WEPP Advanced
 
 In the tillage conductivity beta, a hillslope with generated SSURGO soil keeps its surveyed surface conductivity under no-till. Conventional till uses WEPP’s estimate for the upper 200 mm. Mulch till uses the average of those two values. The mixed spring lentil/winter wheat rotation keeps the surveyed profile. To inspect a treatment, open its hillslope soil file under `wepp/runs/` and look for the Palouse tillage comment with the applied value in mm/h.
 
+When interpreting nitrogen results, check the time scale and the soil and climate used for comparison. In the 36 regional tillage cases, all 30-year phosphorus budgets closed within tolerance. Twenty nitrogen budgets exceeded tolerance in both revisions 2 and 3. [Beta 5 revision 3 results](../vendor/wepp-forest/release/wepp_261204_wqbeta5_release_notes.md#revision-3)
+
 ## Results and supported inputs
 
 The beta2 release prints large sediment yields and supports constant, interpolated, and explicitly listed annual wet deposition. Its uncalibrated plot reconstructions overpredicted several nutrient losses. Treat beta results as experimental.
