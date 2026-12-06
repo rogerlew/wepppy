@@ -1,0 +1,15 @@
+# ADR-0172. Tillage choices for the Palouse fallow rotations
+
+Date: 2026-12-06. The project owner requested conventional and mulch-till choices for grain and lentil and grain cropping with both fertilizer levels. The operating model uses the following matched groups. Entries are Reference N / Reduced N.
+
+| Fallow years per decade | No-till | Mulch till | Conventional till |
+| --- | --- | --- | --- |
+| 2 | 231 / 232 | 241 / 242 | 243 / 244 |
+| 3 | 233 / 234 | 245 / 246 | 247 / 248 |
+| 5 | 235 / 236 | 249 / 250 | 251 / 252 |
+
+Preserve the crop calendars, pulse credit, paired fertilizer schedules and drilled stands from [ADR-0171](ADR-0171-palouse-fallow-frequency-defaults.md). Register uniform tillage on each catalog row to invoke the surveyed, midpoint or WEPP-estimated conductivity under [ADR-0170](ADR-0170-palouse-tillage-conductivity.md). Source map-unit classifications and existing user selections keep their keys. The twelve additive keys fit the existing byte-valued upload contract.
+
+Use the regional WEPP equipment records and the existing cropped-year patterns. After cereal harvest, mulch till uses a chisel with sweeps in October. Conventional uses the existing chisel pass after wheat and spring seedbed harrowing before double-disk drilling. The spring lentil phase uses the spring crop drill, keeps its August 25 harvest, and carries pulse residue to the succeeding barley year. Both fallow systems represent early vegetation controlled in spring, followed by autumn winter-wheat establishment. Mulch fallow uses a shallow spring sweep with residue retention and an autumn drill. Conventional fallow uses a spring field cultivator, harrow, three summer rodweedings and an autumn double-disk drill. Use the drill at planting instead of the donor's September anhydrous disk because fertilizer is already represented in the separate common urea schedule. All tillage passes use the donor treatment depth of 0.05 m. These are representative model treatments; farms vary implements, pass dates, depths and weed control. [USDA fallow comparison](https://www.ars.usda.gov/ARSUserFiles/6233/comparisonOfFallow.pdf) · [WSU conservation tillage and fallow](https://pnwsteep.wsu.edu/pnw-conservation-tillage-handbook/minimum-and-delayed-conservation-tillage-for-wheat-fallow-farming/) · [WSU reduced-tillage lentil study](https://pnwsteep.wsu.edu/pnw-conservation-tillage-handbook/small-red-lentil-as-a-fallow-substitute/)
+
+Validate field-year succession across cycle boundaries, the executed fertilizer and tillage calendars, residue and harvest behavior, the actual assigned conductivity, and the model outputs. Compare treatments on identical forcing and soil sources. Field calibration requires independent observations.
