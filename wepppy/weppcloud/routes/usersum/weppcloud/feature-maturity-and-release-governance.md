@@ -776,6 +776,8 @@ Expired access should be removed, renewed with rationale, or converted to a diff
 
 The registry defines maturity, restrictions and the groups authorizing each feature; account records define group membership and its audit history. Public read-only visibility and action permission are separate. The runtime enforces current group membership for group-only features and preserves the declared legacy-role paths for role-or-group features.
 
+Administrators can give a designated testing account **Full feature access**. This single grant covers present and future feature groups on that deployment. Select the account and grant in **Admin → Feature Access** and record the reason. The account still needs the current Internal Use acknowledgment to operate internal features. Removing the grant takes effect on its next request, including a request made with a previously issued token. Separate group memberships continue to apply.
+
 ## Access Records
 
 Internal Feature Access decisions must produce an auditable record.

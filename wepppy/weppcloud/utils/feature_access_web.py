@@ -13,6 +13,7 @@ from flask_security.utils import get_request_attr
 from sqlalchemy.exc import SQLAlchemyError
 
 from wepppy.weppcloud.feature_registry import FeatureRegistryValidationError
+from wepppy.weppcloud.feature_registry.schema import FULL_FEATURE_ACCESS_GROUP
 from wepppy.weppcloud.feature_registry.runtime import access_registry_by_id
 from .feature_access_store import (
     FeatureAccessConflict,
@@ -140,6 +141,7 @@ def utc_timestamp(value):
 def profile_access():
     """Keep ordinary Profile usable, with an explicit unavailable subsection on DB failure."""
     result = {
+        "full_feature_access_group": FULL_FEATURE_ACCESS_GROUP,
         "version": INTERNAL_STATEMENT_VERSION,
         "statement": INTERNAL_STATEMENT,
         "poweruser_version": POWERUSER_STATEMENT_VERSION,

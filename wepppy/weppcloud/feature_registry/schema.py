@@ -9,6 +9,7 @@ VALID_MATURITY = {"stable", "preview", "experimental", "deprecated", "internal"}
 VALID_INTERNAL_REASON = {"compute", "api_constrained", "beta", "publication_embargo"}
 VALID_MIN_ROLE = {"user", "poweruser", "dev", "admin", "root"}
 VALID_BACKEND = {"any", "wbt", "topaz"}
+FULL_FEATURE_ACCESS_GROUP = "full-feature-access"
 REQUIRED_ACCESS_FEATURES = frozenset({
     "openet_ts", "batch_runner", "culvert_runner", "omni_contrasts", "path_ce", "ag_fields", "roads",
 })
@@ -85,6 +86,8 @@ def _access_policy(item, context, maturity, entry_id):
     mode = item.get("access_mode")
     if maturity == "internal":
         group = _require_string(group, f"{context}.access_group")
+        if group == FULL_FEATURE_ACCESS_GROUP:
+            raise FeatureRegistryValidationError(f"{context}: full-feature-access is reserved for account grants")
         mode = _require_enum(mode, f"{context}.access_mode", {"group_only", "role_or_group"})
         if mode == "role_or_group" and entry_id not in {"ag_fields", "path_ce", "omni_contrasts"}:
             raise FeatureRegistryValidationError(f"{context}: new Internal entries require group_only")

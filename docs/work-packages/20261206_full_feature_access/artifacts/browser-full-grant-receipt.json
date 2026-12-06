@@ -1,0 +1,39 @@
+{
+  "fullApp": true,
+  "database": "isolated PostgreSQL schema",
+  "sessions": "real Flask-Security/Redis",
+  "csrf": "standard middleware",
+  "evaluatorTransitions": [
+    false,
+    false,
+    true,
+    false
+  ],
+  "auditHistoryRetained": true,
+  "keyboardSubmission": true,
+  "errorFocus": true,
+  "fullGrant": true,
+  "previouslyIssuedTokenStates": [
+    false,
+    true,
+    false
+  ],
+  "poweruserOnboarding": true,
+  "freshPoweruserTokenPrivateBatchDenied": true,
+  "candidate": "42c3bbb0c0ca242d7db1e38b6188dd58d1a08d47",
+  "browser": "Chromium 1194",
+  "full_grant_key": "full-feature-access",
+  "session_feature": "ag_fields",
+  "token_feature": "batch_runner",
+  "canonical_smoke_baseline": "bb8d33dff",
+  "baseline_rule": "color-contrast",
+  "baseline_selectors": [
+    ".wc-link",
+    "a[href$=\"change\"]",
+    "a[href$=\"config-builder/\"]",
+    "a[href$=\"diagnostics/\"]",
+    "a[href$=\"logout\"]",
+    "a[href$=\"preferences\"]",
+    "a[href$=\"runs\"]"
+  ]
+}
