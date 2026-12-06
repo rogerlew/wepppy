@@ -2,7 +2,7 @@
 
 **Status: implemented regional validation workflow.** The question is whether the catalog treatments produce physically interpretable hillslope runoff and sediment responses across sampled Palouse cropland conditions. Validate the assigned combination of rotation, field operations, residue and soil conductivity. The study has no independent treatment coefficients or alternative-conductivity runs. [Parameterization decision](../adrs/ADR-0170-palouse-tillage-conductivity.md)
 
-The beta 5 revision 3 regional replay closed the 30-year phosphorus budget in all 36 cases. Twenty cases exceeded the nitrogen budget tolerance under both revisions 2 and 3, with identical residuals for each case. The regional runoff and sediment comparisons remain suitable for their stated purpose. Check the period budget before interpreting regional nitrogen results. [Matched nutrient budgets by fixture](../work-packages/20261205_palouse_rotation_redesign/artifacts/regional-chemistry-review/review.md)
+The beta 5 revision 4 regional replay closed both 30-year nutrient budgets in all 36 cases, including the 20 cases that exceeded the nitrogen tolerance on revision 3. Long-term mean runoff and sediment retained the expected tillage ordering in all 12 climate–soil pairs. Annual comparisons include ties and reversals. [Revision 4 qualification and post-vendoring repeat](../work-packages/20261205_palouse_rotation_redesign/artifacts/corrected-qualification/beta5-revision4/results.md)
 
 ## Production authority
 

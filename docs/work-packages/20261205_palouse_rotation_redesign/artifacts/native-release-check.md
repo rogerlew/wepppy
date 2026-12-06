@@ -12,3 +12,5 @@ The production startup preflight launched a second process with the candidate re
 | Mulch, 82 | 32.4 | 17.157344 | Preserved |
 
 The full native Rust library suite passed 117 tests and the native interchange Python suite passed 189. The combined startup, daily chemistry and Palouse conductivity selection passed 18 tests. The running services retained their existing pin throughout verification. On rollout, jointly verify both app and native revision using the existing Forest Compose overlays and inspect a prepared conventional or mulch-till soil from the actual worker. [Rollout and rollback](../../../../docker/README.md)
+
+The normal merge of [wepppyo3 PR #6](https://github.com/wepp-in-the-woods/wepppyo3/pull/6) placed the tested pin `4ca542e3456718f3a6303b96549ab2fbb42860da` on native main at `405afad19ecdd3581d701b9573316efdab34a8e9`. The merged interchange ELF matched SHA-256 `b3ec18bc8f961b43b06bdc14f9dc76d28553f841bb8550005a6cf0c60160caf4`.
