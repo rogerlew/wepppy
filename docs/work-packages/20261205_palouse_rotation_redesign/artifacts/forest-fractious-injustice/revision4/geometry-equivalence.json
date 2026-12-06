@@ -1,0 +1,34 @@
+{
+  "bound.tif": {
+    "different_pixels": 0,
+    "crs_equal": true,
+    "transform_equal": true,
+    "size_equal": true,
+    "nodata_equal": true,
+    "metadata_changes": [
+      "TIFFTAG_IMAGEDESCRIPTION"
+    ]
+  },
+  "subwta.tif": {
+    "different_pixels": 0,
+    "crs_equal": true,
+    "transform_equal": true,
+    "size_equal": true,
+    "nodata_equal": true,
+    "metadata_changes": [
+      "TIFFTAG_IMAGEDESCRIPTION"
+    ]
+  },
+  "bound.geojson": {
+    "topologically_equal": true,
+    "symmetric_difference_area": 0.0
+  },
+  "bound.WGS.geojson": {
+    "topologically_equal": true,
+    "symmetric_difference_area": 0.0
+  },
+  "outlet.geojson": {
+    "topologically_equal": true,
+    "symmetric_difference_area": 0.0
+  }
+}

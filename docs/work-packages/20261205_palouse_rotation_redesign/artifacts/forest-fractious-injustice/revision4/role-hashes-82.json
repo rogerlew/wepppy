@@ -1,0 +1,65 @@
+{
+  "revision": "4",
+  "role_sha256": {
+    "hillslope": "3a2f358bbc0e2cea794f7e2286824f7848940467fbd7ebb0f2cd8e294af3e0f1",
+    "watershed": "0ddc851517c0a2f1ba8e8f39c7e344599c46a9ffabee1947e99eb7236e9f62d7"
+  },
+  "counts": {
+    "82": {
+      "hillslope_logs_match": 145,
+      "watershed_logs_match": 1
+    },
+    "201": {
+      "hillslope_logs_match": 145,
+      "watershed_logs_match": 1
+    },
+    "203": {
+      "hillslope_logs_match": 145,
+      "watershed_logs_match": 1
+    },
+    "211": {
+      "hillslope_logs_match": 145,
+      "watershed_logs_match": 1
+    },
+    "212": {
+      "hillslope_logs_match": 145,
+      "watershed_logs_match": 1
+    },
+    "213": {
+      "hillslope_logs_match": 145,
+      "watershed_logs_match": 1
+    },
+    "221": {
+      "hillslope_logs_match": 145,
+      "watershed_logs_match": 1
+    },
+    "222": {
+      "hillslope_logs_match": 145,
+      "watershed_logs_match": 1
+    },
+    "231": {
+      "hillslope_logs_match": 145,
+      "watershed_logs_match": 1
+    },
+    "232": {
+      "hillslope_logs_match": 145,
+      "watershed_logs_match": 1
+    },
+    "233": {
+      "hillslope_logs_match": 145,
+      "watershed_logs_match": 1
+    },
+    "234": {
+      "hillslope_logs_match": 145,
+      "watershed_logs_match": 1
+    },
+    "235": {
+      "hillslope_logs_match": 145,
+      "watershed_logs_match": 1
+    },
+    "236": {
+      "hillslope_logs_match": 145,
+      "watershed_logs_match": 1
+    }
+  }
+}

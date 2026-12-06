@@ -1,0 +1,13 @@
+{
+  "revision": "4",
+  "role_sha256": {
+    "hillslope": "3a2f358bbc0e2cea794f7e2286824f7848940467fbd7ebb0f2cd8e294af3e0f1",
+    "watershed": "0ddc851517c0a2f1ba8e8f39c7e344599c46a9ffabee1947e99eb7236e9f62d7"
+  },
+  "counts": {
+    "base": {
+      "hillslope_logs_match": 145,
+      "watershed_logs_match": 1
+    }
+  }
+}
