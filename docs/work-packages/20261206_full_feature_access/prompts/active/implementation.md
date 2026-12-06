@@ -20,3 +20,5 @@ The maintainer selected a single grant for current and future groups. The existi
 Record the exercised paths, release identity and verified deployment states here at handoff.
 
 The production account database had no dev-agent identity at preflight. Identity provisioning and feature approval are separate operations. The feature grant uses an authenticated administrator and preserves attribution in the existing immutable event history.
+
+The owner scheduled the production dev-agent grant for the next planned wepp.cloud release. After the normal integrated deployment applies the migration, a signed-in production grant administrator adds permanent Full feature access to the existing verified account 5750 and checks effective access with a token issued before the grant. Record the release SHA and the attributed grant event.
