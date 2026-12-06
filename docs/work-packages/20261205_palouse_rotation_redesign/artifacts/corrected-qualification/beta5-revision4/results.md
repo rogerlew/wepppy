@@ -2,6 +2,10 @@
 
 The 30-year study covers eight rotation and fertilizer treatments at Pullman, 36 regional tillage treatments, and one independently queued repeat. It compares the authorized combined revision 4 build against the archived revision 3 production runs. Both releases used the same 1,710 prepared soil, slope, climate, management and other inputs. The raw evidence includes all 180 executable traces. [Site and job receipts](jobs.csv) · [Revision 3 comparison population](../postvendor/results.md) · [Forest ablation protocol](https://github.com/wepp-in-the-woods/wepp-forest/blob/7967017d3428043784b65fc05e8cf3c3f1d0862e/docs/ablation/protocol.md)
 
+## Verification from the vendored files
+
+After canonical WEPPpy commit `0cd90c86a8` vendored the release, the same 45 projects ran again from a clean checkout containing that commit and the qualified Palouse implementation. The worker resolved both executable files and sidecars from that checkout. All 180 execution traces matched the Git-tracked hashes. Every one of the 1,710 input files, 1,305 raw physical and routing outputs, 45 native daily chemistry files and 44 full-precision nutrient ledgers matched the release candidate. The 88 daily and full-period constituent checks passed again. All six published frequency and regional result tables were byte-identical. [Fresh job IDs and UTC times](postvendor-jobs.csv) · [Vendor commits, hashes, repeated witness and raw archives](postvendor-qualification.json)
+
 ## Nitrogen and phosphorus budgets
 
 **All 44 distinct treatments passed the original daily and full-period nitrogen and phosphorus checks.** Revision 4 resolved all 20 regional nitrogen failures on revision 3. The unchanged native checker applied the same daily and 30-year limits (relative tolerances of 2 × 10⁻⁶ and 1 × 10⁻⁵) to 10,957 days per constituent and case. The duplicate witness reproduced its primary's model inputs and accepted outputs across all 30 years. [Every signed residual, pass status and ledger digest](budgets.csv) · [Witness and checker provenance](qualification.json)
