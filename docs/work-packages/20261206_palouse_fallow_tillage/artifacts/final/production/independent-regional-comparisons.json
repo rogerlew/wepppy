@@ -1,0 +1,61 @@
+{
+  "counts": {
+    "matched_tillage_triplets": 72,
+    "runoff_mm_strict_nt_mt_ct": 72,
+    "runoff_mm_ct_over_nt": 72,
+    "sediment_t_ha_strict_nt_mt_ct": 72,
+    "sediment_t_ha_ct_over_nt": 72,
+    "runoff_n_kg_ha_strict_nt_mt_ct": 43,
+    "runoff_n_kg_ha_ct_over_nt": 71,
+    "runoff_p_kg_ha_strict_nt_mt_ct": 72,
+    "runoff_p_kg_ha_ct_over_nt": 72,
+    "sediment_n_kg_ha_strict_nt_mt_ct": 72,
+    "sediment_n_kg_ha_ct_over_nt": 72,
+    "sediment_p_kg_ha_strict_nt_mt_ct": 72,
+    "sediment_p_kg_ha_ct_over_nt": 72,
+    "fertilizer_pairs": 108,
+    "uptake_n_kg_ha_higher_reference": 108,
+    "uptake_n_kg_ha_equal_ref_reduced": 0,
+    "harvested_n_kg_ha_higher_reference": 108,
+    "harvested_n_kg_ha_equal_ref_reduced": 0,
+    "runoff_n_kg_ha_higher_reference": 21,
+    "runoff_n_kg_ha_equal_ref_reduced": 2,
+    "runoff_p_kg_ha_higher_reference": 2,
+    "runoff_p_kg_ha_equal_ref_reduced": 1,
+    "sediment_t_ha_higher_reference": 0,
+    "sediment_t_ha_equal_ref_reduced": 0
+  },
+  "maximum_N_dosage_ratio_error_kg_ha": 2.299998413946014e-09,
+  "CT_minus_NT": {
+    "runoff_mm_ct_minus_nt": {
+      "min": 5.332290723516337,
+      "median": 34.340316075397155,
+      "max": 67.76545394682691
+    },
+    "sediment_t_ha_ct_minus_nt": {
+      "min": 0.012995308255823524,
+      "median": 0.44211457733146764,
+      "max": 1.3382599390896373
+    },
+    "runoff_n_kg_ha_ct_minus_nt": {
+      "min": -9.99999999999994e-05,
+      "median": 0.011474999999999999,
+      "max": 0.041100000000000005
+    },
+    "runoff_p_kg_ha_ct_minus_nt": {
+      "min": 0.008400000000000001,
+      "median": 0.05247500000000001,
+      "max": 0.09705
+    },
+    "sediment_n_kg_ha_ct_minus_nt": {
+      "min": 0.056799999999999996,
+      "median": 1.1791999999999998,
+      "max": 3.7984
+    },
+    "sediment_p_kg_ha_ct_minus_nt": {
+      "min": 0.07105,
+      "median": 1.17415,
+      "max": 3.3776
+    }
+  }
+}
