@@ -1,0 +1,15 @@
+{
+  "runs": 219,
+  "rows": 23995830,
+  "runs_above_original_field_limit": 0,
+  "rows_above_original_field_limit": 0,
+  "maximum_record": {
+    "run": "ft-106152-68497-243",
+    "rows": 109570,
+    "max_soil_residue_kg_ha": 6543.817,
+    "peak_date": "0013-10-12",
+    "peak_layer": 1,
+    "peak_ofe": 1,
+    "rows_above_R4_limit": 0
+  }
+}
