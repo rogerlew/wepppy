@@ -11,6 +11,10 @@ A project owner can choose a representative management history for generic cropl
 - [x] Implemented watershed classification and four fallow frequencies with paired N programs.
 - [x] Verified eight 30-year runs and reviewed the classification path. [Evidence](../../artifacts/correctness-review.md)
 
+- [ ] Correct and verify row geometry and the two-fallow calendar, exercise the mixed-upload Omni workflow, verify paired runtime dependencies, and complete independent re-review.
+
+- [ ] Correct numerical drift in shared mineral phosphorus transfers, run the native regression suites and independent non-Palouse comparisons, then repeat Palouse qualification with the corrected release.
+
 ## Surprises and discoveries
 
 The current catalog uses 82 as both an incoming landcover code and a fully specified treatment. A crop–crop–fallow cycle can contain four fallows in some ten-year windows. Preserve those distinctions in the catalog and fixtures.
@@ -19,9 +23,13 @@ The 2010 Wu/Brooks coauthored study used separate site-calibrated CT and NT frac
 
 The historical Wilke sequences support the two occasional-fallow frequencies. The operating calendars reuse the beta crop phases.
 
+A diagnostic replay of all eight beta 5 cases found a period phosphorus residual of +0.836324 kg/ha for five fallows with Reduced N. Its 10,957 daily checks passed. The previous deck also failed (+1.070078 kg/ha). Conservative mineral-P transfers accumulated rounding error in native pool storage.
+
 ## Decision log
 
 The owner prioritized fallow occurrence and paired fertilizer management. Use three fallows per ten years as the transition starting value and retain two as a selectable treatment. [Parameterization and rationale](../../../../adrs/ADR-0171-palouse-fallow-frequency-defaults.md)
+
+The owner explicitly included the shared solver correction and broader regression testing in this work. Preserve the original acceptance tolerances and historical executable. Check ordinary WQ consumers and phosphorus-fertilized cases, compare physical outputs and qualify both native executables before selecting the new version for fresh Palouse Agriculture projects.
 
 ## Outcomes and retrospective
 

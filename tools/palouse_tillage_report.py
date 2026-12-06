@@ -17,6 +17,7 @@ import pyarrow.parquet as pq
 from tools.palouse_tillage_validation import MAP_UNITS, STATIONS, TREATMENTS
 from wepppy.wepp.interchange.hill_chemistry import _source
 from wepppy.wepp.management.managements import load_map
+from wepppy.wepp.management.pmetpara import _read_prepared_management
 from wepppy.wepp.reports.agriculture import _Target, _assignments, _physical
 from wepppy.wepp.reports.agriculture_fertilizer import _calendar, _catalog_calendar, _executed_calendar, fertilizer_series
 from wepppy.wepp.soils.utils import WeppSoilUtil
@@ -35,6 +36,29 @@ def require(condition, message):
 def selected_rows(directory, dataset, columns):
     return pq.read_table(directory / (dataset + ".parquet"), columns=columns,
                          filters=[("wepp_id", "=", 2)]).to_pylist()
+
+
+def verify_drill_geometry(runs, key):
+    """Read the active plant and seed-row spacing from the native single-OFE file."""
+    management, _ = _read_prepared_management(runs / "p2.man")
+    plants = {plant.name: plant.data.pltsp for plant in management.plants}
+    refs = {name.strip("'"): int(number) for name, number in
+            (line.split() for line in (runs / "cropReferenceNumbers.dat").read_text().splitlines())}
+    row_width = .254 if key in {"221", "222"} else .1905
+    expected_stand = {28: 20, 31: 18, 32: 12}  # wheat, barley, lentil plants/ft²
+    geometry = {}
+    for entry in management.years:
+        operation = entry.data
+        if operation.imngmt != 1:
+            continue
+        name = operation.itype.loop_name
+        crop = refs[name[:8]]
+        width, spacing = operation.annualfallow.rw, plants[name]
+        require(width == row_width and spacing > 0, f"Unexpected drill geometry for {key}/{name}")
+        density = .3048 ** 2 / (width * spacing)
+        require(abs(density - expected_stand[crop]) < .02, f"Incorrect stand for {key}/{name}")
+        geometry[crop] = [width, spacing]
+    return geometry
 
 
 def daily_evidence(directory, years, layer_count):
@@ -111,6 +135,7 @@ def collect(root):
     if tillage != "no-till":
         require(len(surface) == 1 and any(f"Palouse {tillage} tillage" in h for h in final["header"]),
                 "Missing production conductivity treatment")
+    verify_drill_geometry(runs, key)
     calendar_rows = _calendar(runs / "p2.man")
     reference = _catalog_calendar(catalog[key]["ManagementFile"])
     phases = catalog[key]["FertilizerProgram"]["phases"]

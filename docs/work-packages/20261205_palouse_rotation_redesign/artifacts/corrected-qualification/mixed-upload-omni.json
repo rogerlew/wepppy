@@ -1,0 +1,165 @@
+{
+  "source_classes": {
+    "21": "82",
+    "22": "221",
+    "23": "81"
+  },
+  "classified": {
+    "21": "222",
+    "22": "221",
+    "23": "81"
+  },
+  "override": {
+    "21": "81",
+    "22": "221",
+    "23": "81"
+  },
+  "original_cropland": [
+    "21",
+    "22"
+  ],
+  "vote": {
+    "counts": {
+      "annual": 32,
+      "occasional-fallow": 0,
+      "alternate-year-fallow": 0
+    },
+    "family": "annual",
+    "reason": "plurality",
+    "source": "dynamicAec_20180307.tif",
+    "sha256": "a2ca2fc893c591ae20304de6fa0b3741362c818c665277137a3caf6350c897c2",
+    "treatment": "222",
+    "description": "Spring lentil (no-till) / winter wheat (mulch till) \u00b7 Reference N"
+  },
+  "upload_job": "fad6f2bb-8d95-46f2-a016-9c134b99122d",
+  "upload_receipt": "9487e97de43fa855b735e05e1407b487806ae3086b834432c37bee64078142e1",
+  "wepp_jobs": {
+    "parent": "32e71553-c386-46f1-8342-dec2c262589c",
+    "children": {
+      "jobs:0,func:_prep_slopes_rq": "3ff9f1c5-4241-4cbb-9b97-c7fe51f878a5",
+      "jobs:0,func:_prep_managements_rq": "a87da864-ea86-4483-bf92-1e652fc4bf49",
+      "jobs:0,func:_prep_soils_rq": "7b60c3a4-6ab5-45f0-9019-f16d83f6da67",
+      "jobs:0,func:_prep_climates_rq": "31320bd4-4371-46f7-84e6-93200692483f",
+      "jobs:0,func:_prep_remaining_rq": "0835ca72-d0b5-4762-9af3-84f822c44e26",
+      "jobs:1,func:run_hillslopes_rq": "1e5f954b-4245-48be-8755-8972a9650ad1",
+      "jobs:2,func:_prep_watershed_rq": "b31f6ae9-67ca-43f9-b77e-219700f404f6",
+      "jobs:2,func:_build_hillslope_interchange_rq": "f78dab19-8940-473d-9d90-ea07a5260f02",
+      "jobs:2,func:_build_totalwatsed3_rq": "bccff859-354f-4f2b-8cd6-9783a1a766ed",
+      "jobs:3,func:run_watershed_rq": "7fac271f-6e1e-4517-86c9-de86addd2ced",
+      "jobs:4,func:_post_run_cleanup_out_rq": "3eb28c4d-2f0e-4f55-924c-65255f3c7d36",
+      "jobs:4,func:_run_hillslope_watbal_rq": "d60a78ff-9a9e-49e1-8a96-4f50e0190030",
+      "jobs:4,func:_post_make_loss_grid_rq": "1a3055f2-f5d1-42f9-9b79-c082fd48929c",
+      "jobs:4,func:_post_watershed_interchange_rq": "d1df9b4c-462c-4e94-831c-f36f66455bef",
+      "jobs:4,func:_analyze_return_periods_rq": "fe8581f8-ec76-4641-9e72-0d475faab5fa",
+      "jobs:5,func:_post_gpkg_export_rq": "c2285ac2-8b75-4e06-b797-a07757c7f420",
+      "jobs:6,func:_log_complete_rq": "57ba071a-a336-443e-b92f-66e1a538439d"
+    }
+  },
+  "omni_jobs": {
+    "parent": "de7a1965-15c7-4349-9dc2-6d982e0000c8",
+    "children": {
+      "jobs:0,scenario:agriculture_222": "7270611d-7633-41f4-9e64-4fc18c8eb837",
+      "jobs:2,func:_compile_hillslope_summaries_rq": "f7ed5f96-3e98-43a0-9f08-fec30582ae14",
+      "jobs:3,func:_finalize_omni_scenarios_rq": "719abdc8-127b-4e79-a6a2-c866c730ffeb"
+    }
+  },
+  "runid": "pa-omni-a6df8945bf",
+  "revision": "04c3a83c0-review",
+  "base": {
+    "21": {
+      "wepp_id": 1,
+      "key": "81",
+      "management_sha256": "d6926229ed276ee1069e6dc51ee4d51b21969639ee31152d00f31bc95943b879"
+    },
+    "22": {
+      "wepp_id": 2,
+      "key": "221",
+      "management_sha256": "05978e250da7d2c695668533e201f13b994aabba36501e719c0d32ecc5a41027",
+      "applications": 5,
+      "product_kg_ha_per_application": 148.34794714
+    },
+    "23": {
+      "wepp_id": 3,
+      "key": "81",
+      "management_sha256": "d6926229ed276ee1069e6dc51ee4d51b21969639ee31152d00f31bc95943b879"
+    }
+  },
+  "child": {
+    "21": {
+      "wepp_id": 1,
+      "key": "222",
+      "management_sha256": "05978e250da7d2c695668533e201f13b994aabba36501e719c0d32ecc5a41027",
+      "applications": 5,
+      "product_kg_ha_per_application": 296.69589429
+    },
+    "22": {
+      "wepp_id": 2,
+      "key": "222",
+      "management_sha256": "05978e250da7d2c695668533e201f13b994aabba36501e719c0d32ecc5a41027",
+      "applications": 5,
+      "product_kg_ha_per_application": 296.69589429
+    },
+    "23": {
+      "wepp_id": 3,
+      "key": "81",
+      "management_sha256": "d6926229ed276ee1069e6dc51ee4d51b21969639ee31152d00f31bc95943b879"
+    }
+  },
+  "comparison": [
+    {
+      "id": "base",
+      "label": "Spring lentil (no-till) / winter wheat (mulch till) \u00b7 Reduced N",
+      "values": {
+        "applied_n": 25.219151013799998,
+        "runoff": 32.72261091447856,
+        "sediment": 22.935221005844102,
+        "runoff_n": 0.3939,
+        "sediment_n": 0.1035,
+        "vertical_n": 0.4373999999999994,
+        "runoff_p": 0.0506,
+        "sediment_p": 0.1045,
+        "vertical_p": 0.0
+      }
+    },
+    {
+      "id": "agriculture_222",
+      "label": "Spring lentil (no-till) / winter wheat (mulch till) \u00b7 Reference N",
+      "values": {
+        "applied_n": 50.438302029300004,
+        "runoff": 30.137953741048648,
+        "sediment": 23.056218618816363,
+        "runoff_n": 0.4015,
+        "sediment_n": 0.1052,
+        "vertical_n": 0.4373999999999994,
+        "runoff_p": 0.047299999999999995,
+        "sediment_p": 0.1065,
+        "vertical_p": 0.0
+      }
+    }
+  ],
+  "comparison_coverage": {
+    "hillslopes": 1,
+    "area_ha": 12.149,
+    "years": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "excluded_hillslopes": 1
+  },
+  "source_identity": {
+    "mode": 4,
+    "source": "mixed.tif",
+    "landcover_sha256": "537ff2c285e59f5390e34383af6c47187c90ee3e9666261860019bbb706b839c",
+    "delineation_sha256": "6610e6a03440e1170f40b467eb8a11dfaf6791f1971c3276cbfcee335adb1c7a",
+    "catalog_sha256": "4e484b9921793bec890fb2755d3d8dbf98717ef2befb9a6f8611072ac549d44a",
+    "boundary_sha256": "dcaf38a752b6b375c4888d0721e02b3050108dcad47da3a0e7a8e2909007ec4c"
+  }
+}
