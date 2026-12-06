@@ -23,21 +23,19 @@ New Palouse projects offer the CAF 2017 agroecological classes as an optional re
 
 ## Geographic boundary
 
-Use EPA Level IV ecoregion **10h, Palouse Hills**, as the regional boundary for the Internal Beta. It covers the core Palouse hills of eastern Washington and adjacent Idaho. Farms farther into the surrounding dryland wheat region may fall outside this footprint. The selected landcover raster and management catalog determine the hillslope assignments within an admitted project. [EPA ecoregion description](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=94000JSW.TXT)
+The **Palouse Agriculture boundary** is a single simplified convex envelope around the complete pixel footprints of six classes in the native 30 m CAF Agroecological classes (2017) raster.
 
-The new Palouse Agriculture preset uses these map settings.
+| Cropping system | Stable code | Dynamic code |
+| --- | --- | --- |
+| Annual Crop | 11 | 111 |
+| Annual Crop Fallow Transition | 12 | 112 |
+| Grain Fallow | 13 | 113 |
 
-```ini
-[map]
-boundary = "static/mods/palouse/palouse-hills.geojson"
-boundary_check = "intersects"
-```
+Only these codes contribute to the hull. Interior gaps and intervening land are included. The landcover and watershed classification rules still determine farm management within an admitted project. [Raster provenance](../../wepppy/nodb/mods/palouse_ag/data/SOURCE.md)
 
-Projects saved with the `palouse-agriculture` preset show the **Palouse Hills boundary** outline when the run map opens so users can see the eligible region before choosing a processing extent.
+Build the convex hull on the native grid, transform its edges to WGS 84 and simplify the exterior at regional map scale. The shipped RFC 7946 polygon must be convex in map coordinates, contain the transformed source hull, have at most 64 distinct vertices, and add less than 1% area relative to the unsimplified map hull. These limits keep the outline legible while preserving eligibility at the extremes.
 
-The WBT channel workflow checks the requested processing extent, including the bounds of an uploaded DEM. Any overlap or edge contact qualifies, and the workflow processes the entire accepted extent. The DEM for Hangman Creek example `mdobre-undimmed-cellulite` intersects the boundary. About 62% of its delineated watershed lies inside 10h, measured from `dem/wbt/bound.WGS.geojson` in CONUS Albers equal-area coordinates. [Channel delineation map boundary contract](channel-delineation-map-boundary-contract.md)
-
-**Asset provenance.** Select `US_L4CODE = '10h'` from EPA’s national `us_eco_l4_no_st` shapefile without state boundaries. Export the single polygon to RFC 7946 longitude/latitude in WGS 84 at seven decimal places, preserving all 1,605 ring coordinates. The polygon covers approximately 5,516 km². Source archive SHA-256 is `7d01a1a5802af0da0f7afbb0a8cd04d1e1756ac4d143f1a3efe73ab694051acd`. [Boundary GeoJSON](../../wepppy/weppcloud/static/mods/palouse/palouse-hills.geojson) · [EPA GIS downloads](https://www.epa.gov/eco-research/level-iii-and-iv-ecoregions-continental-united-states) · [Source shapefile archive](https://dmap-prod-oms-edc.s3.us-east-1.amazonaws.com/ORD/Ecoregions/us/us_eco_l4.zip)
+The map opens with the outline visible. The preset retains the asset URL `static/mods/palouse/palouse-hills.geojson` and the `intersects` check. An extent or uploaded DEM that touches or overlaps the outline qualifies in full. [Channel delineation contract](channel-delineation-map-boundary-contract.md)
 
 ## Hillslope assignment
 
