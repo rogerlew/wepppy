@@ -41,3 +41,51 @@ def test_missing_treatment():
     cases, annual = records()
     with pytest.raises(ValueError, match="36 unique cases"):
         summarize(cases[:-1], annual)
+
+
+def fallow_records():
+    """The first ten years deliberately disagree with the two scored decades."""
+    from tools.palouse_tillage_validation import FALLOW_TREATMENTS
+
+    cases, annual = [], []
+    for station, soil in product(STATIONS, MAP_UNITS):
+        for count, pairs in FALLOW_TREATMENTS.items():
+            for t, (ref, red) in enumerate(pairs):
+                for n, key in ((2, ref), (1, red)):
+                    ident = dict(station=station, map_unit=soil, treatment=key)
+                    cases.append(dict(**ident, area_ha=10, soil_profile=str(soil), slope_hash="slope",
+                                      climate_hash=station, cokey=soil, survey_release="fixture", start_year=1,
+                                      fertilizer_hash=f"{count}-{n}", source_mm_h=3, applied_mm_h=3-t,
+                                      physical_soil=f"{soil}-{t}", physical_management=f"{count}-{t}",
+                                      runoff_mm=t, sediment_t_ha=0))
+                    for year in range(1, 31):
+                        annual.append(dict(**ident, year=year, simulation_year=year, phase=f"phase{year%10}",
+                                           runoff_mm=t if year > 10 else 1000, sediment_t_ha=0, applied_n_kg_ha=n*10))
+    return cases, annual
+
+
+def test_fallow_matrix_keeps_frequency_and_fertilizer_matched():
+    cases, annual = fallow_records()
+    comparisons = summarize(cases, annual, fallow_matrix=True)
+    assert len(comparisons) == 3 * 2 * 12 * 21 * 2
+    assert {r["simulation_year"] for r in comparisons} == {0, *range(11, 31)}
+    assert {r["fallow_years_per_decade"] for r in comparisons} == {2, 3, 5}
+    assert {r["n_level"] for r in comparisons} == {"Reference", "Reduced"}
+    cases[1]["physical_management"] = "other rotation"
+    with pytest.raises(ValueError, match="mismatched physical inputs"):
+        summarize(cases, annual, fallow_matrix=True)
+
+
+def test_fallow_matrix_rejects_one_wrong_fertilizer_rate():
+    cases, annual = fallow_records()
+    next(r for r in annual if r["treatment"] == "242" and r["year"] == 30)["applied_n_kg_ha"] += 1
+    with pytest.raises(ValueError, match="half N"):
+        summarize(cases, annual, fallow_matrix=True)
+
+
+def test_active_conventional_spring_operations_keep_separate_days():
+    from tools.palouse_tillage_report import catalog_surfaces
+
+    cycle = catalog_surfaces("Palouse/grain_2_fallow_in_10_ct.man")
+    for year in (1, 2, 3, 6, 7, 8):
+        assert [(day, implement) for day, implement, _, _ in cycle[year][0]][:2] == [(114, "HASP"), (115, "DRDDO")]
