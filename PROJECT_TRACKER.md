@@ -1,4 +1,4 @@
-In progress — [Palouse fallow rotation tillage](docs/work-packages/20261206_palouse_fallow_tillage/package.md).
+Regionally qualified with the revision 5 candidate — [Palouse fallow rotation tillage study](docs/work-packages/20261206_palouse_fallow_tillage/artifacts/study-report.md).
 
 Qualified on Forest — [Palouse Agriculture regional boundary](docs/work-packages/20261206_palouse_aec_boundary/package.md).
 

@@ -18,7 +18,7 @@ Score years 11–30 for the decadal treatments. Two complete cycles give equal w
 
 ## Outcomes and retrospective
 
-Pending production-path execution and review.
+All twelve new catalog selections are implemented. The [study report](../../artifacts/study-report.md) covers 216 regional treatments, two annual controls, an independent repeat and the mixed-landcover scenario check. All regional daily and 30-year N and P budgets passed. The [agronomy review](../../artifacts/agronomy-review.md) supports using these treatments for beta comparisons and documents the limits of the modeled cereal yields. Revision 5 was qualified with the application through a pinned private runtime.
 
 ### Execution update
 
