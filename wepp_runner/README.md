@@ -67,7 +67,7 @@ Implementation note:
 
 ### WEPP-WQ beta 5
 
-The Palouse Agriculture preset selects `wepp_261204_wqbeta5` to run the matched Linux pair with crop-table caching, dated management dispatch, stricter input validation and corrected pesticide accounting. Revision 2 uses the same executable ID and rejects malformed soil, fertilizer database, and pesticide database numbers. Match the executable hashes to the release notes to identify the installed revision. Select beta 4 again to roll back. Regenerate hillslope passes, watershed outputs and interchange together when switching pairs. [Forest release and rollback notes](https://github.com/wepp-in-the-woods/wepp-forest/blob/ae7c2b8edf1de77f6746ee5dac07a92eb29a3b87/release/wepp_261204_wqbeta5_release_notes.md)
+The Palouse Agriculture preset selects the matched `wepp_261204_wqbeta5` Linux executables with crop-table caching, dated management dispatch and corrected pesticide accounting. Since revision 2, the readers reject malformed soil, fertilizer database and pesticide database numbers. Revision 3 corrects cumulative mineral phosphorus drift in long simulations and handles depleted phosphorus pools. Match each executable's SHA-256 to its JSON sidecar to identify the installed revision. To reproduce revision 2, restore both executables and their sidecars from WEPPpy commit `b134424b295c995e6c0c5571f5ee816180d8a59c`. Regenerate hillslope passes, watershed outputs and interchange together when switching revisions. [Forest release and rollback notes](https://github.com/wepp-in-the-woods/wepp-forest/blob/7967017d3428043784b65fc05e8cf3c3f1d0862e/release/wepp_261204_wqbeta5_release_notes.md#revision-3)
 
 ### Palouse Agriculture beta 4
 
