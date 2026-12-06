@@ -130,6 +130,7 @@ def feature_access():
     if before is not None and (len(before) > 10 or not before.isascii()
                                or not before.isdigit() or not 0 < int(before) <= 2147483647):
         raise feature_access_web.FeatureAccessValidationError("Invalid history cursor.")
+    from wepppy.weppcloud.feature_registry.schema import FULL_FEATURE_ACCESS_GROUP
     inventory = feature_access_web.access_store().administration(before_event_id=int(before) if before else None)
     from wepppy.weppcloud.app import User
     accounts = User.query.order_by(User.email).all()
@@ -139,6 +140,7 @@ def feature_access():
                            group_options=[('', 'Select a group')] + [
                                (g.key, f'{g.label} ({g.key})') for g in inventory['groups'] if g.active],
                            account_names={u.id: u.email for u in accounts},
+                           full_feature_access_group=FULL_FEATURE_ACCESS_GROUP,
                            features=feature_access_web.access_registry_by_id().values())
 
 

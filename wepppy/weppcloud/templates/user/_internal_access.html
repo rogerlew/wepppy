@@ -9,10 +9,11 @@
     {% endif %}
     <details{% if internal_access.memberships %} open{% endif %}>
       <summary>Internal feature memberships and acknowledgment</summary>
-    <p>Membership applies only to the listed feature. It does not grant technical roles or access to unrelated features. Project permissions and feature availability still apply.</p>
+    <p>Your memberships are listed below. Project permissions and feature availability still apply.</p>
     <ul>{% for member in internal_access.memberships %}
       <li>{{ member.label }}:
         <span{% if member.active and member.unexpired %} data-internal-membership-status{% endif %}>{% if not member.active %}group inactive{% elif not member.unexpired %}membership expired{% elif internal_access.acknowledged %}membership current; acknowledgment complete{% else %}membership current; actions await acknowledgment{% endif %}</span>.
+        {% if member.key == internal_access.full_feature_access_group %}Covers every current and future registered feature group.{% endif %}
         {% if member.key == "path_ce" %}Reading retained contrasts needs no additional grant. Executing contrasts requires separate Omni Contrasts access.{% endif %}
         {% if member.review_at %}Review: {{ member.review_at }}.{% endif %}
         {% if member.expires_at %}Expires: {{ member.expires_at }}.{% endif %}

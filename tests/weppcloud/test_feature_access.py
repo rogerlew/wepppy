@@ -14,6 +14,7 @@ from alembic.script import ScriptDirectory
 from sqlalchemy.exc import IntegrityError
 
 from wepppy.weppcloud.configuration import _build_postgres_uri
+from wepppy.weppcloud.feature_registry.schema import FULL_FEATURE_ACCESS_GROUP
 from wepppy.weppcloud.feature_registry.runtime import access_registry_by_id
 from wepppy.weppcloud.feature_registry.schema import validate_feature_registry_payload, FeatureRegistryValidationError
 from wepppy.weppcloud.utils.feature_access import (
@@ -29,6 +30,9 @@ from wepppy.weppcloud.utils.feature_access_schema import (
 pytestmark = pytest.mark.integration
 MIGRATION = importlib.import_module('wepppy.weppcloud.migrations.versions.e7a1c9d204bf_add_feature_access')
 ROADS_MIGRATION = importlib.import_module("wepppy.weppcloud.migrations.versions.da623d10b780_roads_beta_group")
+FULL_FEATURE_MIGRATION = importlib.import_module(
+    "wepppy.weppcloud.migrations.versions.8bf54a19e326_full_feature_access_group"
+)
 POSTGRES_URI = _build_postgres_uri()  # Capture before the autouse secret-isolation fixture.
 FEATURES = tuple(access_registry_by_id().values())
 BY_ID = {f.id: f for f in FEATURES}
@@ -53,6 +57,7 @@ def database():
                 MIGRATION.upgrade()
                 ROADS_MIGRATION.upgrade()
                 importlib.import_module("wepppy.weppcloud.migrations.versions.b730d48ae926_internal_wq_groups").upgrade()
+                FULL_FEATURE_MIGRATION.upgrade()
         yield engine
     finally:
         engine.dispose()
@@ -78,7 +83,8 @@ def count(engine, table):
         return connection.scalar(sa.select(sa.func.count()).select_from(table))
 
 
-def test_openet_signed_token_live_membership_admission(database, store, monkeypatch, tmp_path):
+@pytest.mark.parametrize("grant", ["openet_ts", FULL_FEATURE_ACCESS_GROUP])
+def test_openet_signed_token_live_membership_admission(database, store, monkeypatch, tmp_path, grant):
     """Real JWT and SQL admission; only scientific state and job execution are bounded."""
     from contextlib import nullcontext
     from types import SimpleNamespace
@@ -134,7 +140,7 @@ def test_openet_signed_token_live_membership_admission(database, store, monkeypa
 
         assert submit(token(1)).status_code == 403  # Root is not an OpenET grant.
         assert submit(old_token).status_code == 403
-        change(store)
+        change(store, group_key=grant)
         assert submit(old_token).json()['error']['code'] == 'internal_acknowledgment_required'
         assert mutations == []
         store.acknowledge_internal(2, INTERNAL_STATEMENT_VERSION)
@@ -143,7 +149,7 @@ def test_openet_signed_token_live_membership_admission(database, store, monkeypa
         accepted = submit(old_token)
         assert accepted.status_code == 200 and accepted.json()['job_id'] == 'admitted-job'
         assert mutations == ['timestamp', 'enqueue']
-        change(store, operation='remove')
+        change(store, operation='remove', group_key=grant)
         removed = submit(old_token)
         assert removed.status_code == 403, removed.text
         assert mutations == ['timestamp', 'enqueue']
@@ -205,7 +211,7 @@ def test_migration_head_schema_seed_and_legacy_preservation(database, store):
     assert MIGRATION.down_revision == 'd30c91a7b802'
     with database.connect() as connection:
         registered = set(connection.scalars(sa.select(groups.c.key).where(groups.c.active)))
-    assert registered == {entry.access_group for entry in FEATURES if entry.maturity == "internal"}
+    assert registered == {entry.access_group for entry in FEATURES if entry.maturity == "internal"} | {FULL_FEATURE_ACCESS_GROUP}
     store.seed_groups(FEATURES)
     assert count(database, groups) == len(registered)
     assert count(database, memberships) == count(database, events) == count(database, acceptances) == 0
@@ -471,9 +477,74 @@ def test_registry_fields_and_validation():
             validate_feature_registry_payload(bad, registry_dir=root)
 
 
+def test_registry_reserves_full_access_group():
+    import yaml
+    root = Path(__file__).parents[2] / "wepppy/weppcloud/feature_registry"
+    payload = yaml.safe_load((root / "feature_registry.yaml").read_text())
+    entry = next(f for f in payload["features"] if f.get("access_group") == "roads")
+    entry["access_group"] = FULL_FEATURE_ACCESS_GROUP
+    with pytest.raises(FeatureRegistryValidationError, match="reserved"):
+        validate_feature_registry_payload(payload, registry_dir=root)
+
+
 def test_path_results_are_shared_without_action_entitlement(store):
     assert decision(None, 'path_ce', 'inspect', principal=VerifiedPrincipal()).allowed
     assert not decision(store, 'path_ce').allowed
+
+
+def test_full_grant_covers_later_registration_with_original_token(database, store, monkeypatch):
+    from wepppy.weppcloud.utils import auth_tokens, feature_access_runtime as runtime
+    from wepppy.weppcloud.utils.feature_access_identity import principal_from_verified_claims
+
+    monkeypatch.setenv("WEPP_AUTH_JWT_SECRET", "isolated-full-feature-test")
+    auth_tokens.get_jwt_config.cache_clear()
+    token = auth_tokens.issue_token("2", scopes=["rq:enqueue"], audience="rq-engine",
+                                    extra_claims={"token_class": "user"})["token"]
+    assert change(store, group_key=FULL_FEATURE_ACCESS_GROUP)
+    newer = replace(BY_ID["openet_ts"], id="later-feature", access_group="later-group")
+    store.seed_groups([newer])
+    monkeypatch.setattr(runtime, "access_registry_by_id", lambda: {newer.id: newer})
+    context = FeatureResourceContext(existing_access_allowed=True, backend="wbt", internal_statement_version="v1")
+
+    def decide(operation="act", **overrides):
+        principal = principal_from_verified_claims(auth_tokens.decode_token(token, audience="rq-engine"),
+                                                   engine=database)
+        return runtime.decide(principal, newer.id, operation, replace(context, **overrides), store=store)
+
+    assert decide().reason == "internal_acknowledgment_required"
+    assert decide("inspect", requires_read_entitlement=True).allowed
+    assert decide("inspect", requires_read_entitlement=True, existing_access_allowed=False).reason == "existing_access_denied"
+    store.acknowledge_internal(2, "v1")
+    assert decide().allowed
+    assert decide(readonly=True).reason == "readonly"
+    assert decide(existing_access_allowed=False).reason == "existing_access_denied"
+    assert decide(internal_statement_version="v2").reason == "internal_acknowledgment_required"
+    assert change(store, operation="remove", group_key=FULL_FEATURE_ACCESS_GROUP)
+    assert decide().reason == "feature_membership_required"
+    assert not decide("inspect", requires_read_entitlement=True).allowed
+    with database.connect() as conn:
+        history = conn.execute(sa.select(events.c.action, events.c.feature_scope).order_by(events.c.id)).all()
+    scope = [{"coverage": "current_and_future_registered_feature_groups"}]
+    assert history == [("add", scope), ("remove", scope)]
+
+
+def test_full_grant_target_availability_and_independent_membership(database, store):
+    expires = utc_now() + timedelta(days=2)
+    change(store, group_key=FULL_FEATURE_ACCESS_GROUP, expires_at=expires)
+    assert store.membership(2, "roads", now=expires) == (False, False)
+    assert store.membership(2, "roads")[0]
+    with database.begin() as conn:
+        conn.execute(groups.update().where(groups.c.key == "roads").values(active=False))
+    assert decision(store, "roads").reason == "feature_access_configuration_error"
+    change(store, group_key="openet_ts")
+    with database.begin() as conn:
+        conn.execute(groups.update().where(groups.c.key == FULL_FEATURE_ACCESS_GROUP).values(active=False))
+    assert not store.membership(2, "culvert_runner")[0]
+    assert store.membership(2, "openet_ts")[0]
+    with database.begin() as conn:
+        conn.execute(groups.update().where(groups.c.key == FULL_FEATURE_ACCESS_GROUP).values(active=True))
+        conn.execute(users.update().where(users.c.id == 2).values(active=False))
+    assert not store.membership(2, "culvert_runner")[0]
 
 
 def test_path_execution_does_not_query_contrast_membership(store, monkeypatch):
