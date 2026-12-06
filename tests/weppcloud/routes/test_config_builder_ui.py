@@ -16,7 +16,9 @@ pytestmark = [pytest.mark.routes, pytest.mark.unit]
 def jinja_env() -> Environment:
     templates = Path(__file__).resolve().parents[3] / "wepppy" / "weppcloud" / "templates"
     environment = Environment(loader=FileSystemLoader(str(templates)), undefined=DebugUndefined)
-    environment.globals.update(csrf_token=lambda: "csrf", controllers_gl_expected_build_id="test")
+    from wepppy.weppcloud.routes.utilities import TOOLS
+
+    environment.globals.update(public_utilities=TOOLS, csrf_token=lambda: "csrf", controllers_gl_expected_build_id="test")
     return environment
 
 

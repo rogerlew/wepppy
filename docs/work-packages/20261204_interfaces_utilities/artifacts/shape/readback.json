@@ -1,0 +1,119 @@
+{
+  "image": "sha256:efcdbd4ef357de76e40890ac0d853cc354a8414efd07798ed1455bc0e4934383",
+  "readiness": {
+    "status": "ok",
+    "scope": "shape-converter",
+    "check": "ready",
+    "scratch_root": "/tmp/shape-converter",
+    "parser": "shape_parser_cli",
+    "geoparquet_parser": "ready",
+    "provenance": "binary_binding_verified",
+    "geoparquet_parser_provenance": {
+      "binary_name": "geoparquet_parser_cli",
+      "binary_version": "geoparquet_parser_cli 0.0.0",
+      "binary_sha256": "160854839d237acb4c369bc15f97d5e51ae3841aaaca37777ba2353cfdd79c47",
+      "cargo_lock_sha256": "ce923427941fabe153c8b282dcfddeb1168b60670055ab34f47911d039748f13",
+      "source_revision": "uncommitted-development"
+    }
+  },
+  "known_source_crs": "EPSG:32611",
+  "source_point_xyz": [
+    580174.2598424428,
+    4872358.885429497,
+    321.5
+  ],
+  "wgs84_point_xyz": [
+    -116.00000000000001,
+    43.99999999999999,
+    321.5
+  ],
+  "role": "anonymous",
+  "primary_column": "geometry_2",
+  "attributes": {
+    "geometry": "survey ccc18b8f31",
+    "geometry_1": "alt",
+    "level": 7,
+    "fraction": 1.25,
+    "field_0000": "label 0",
+    "field_0001": "label 1",
+    "field_0002": "label 2",
+    "field_0003": "label 3",
+    "field_0004": "label 4",
+    "field_0005": "label 5",
+    "field_0006": "label 6",
+    "field_0007": "label 7"
+  },
+  "geometry_types": [
+    "Point Z"
+  ],
+  "wkb_type": 1001,
+  "null_record_preserved": true,
+  "direct_matches_roundtrip": true,
+  "unknown_source_error": {
+    "code": "invalid_vector",
+    "message": "GeoParquet content is invalid or unsupported. WGS84 conversion requires an identified source CRS.",
+    "details": "The bounded GeoParquet parser rejected the input.",
+    "request_id": "d9dfce8ed9044fe28b19285e1de26406"
+  },
+  "legacy_source_crs": "OGC:CRS84",
+  "downloads": {
+    "direct.geojson": {
+      "source": "known.zip",
+      "output_format": "geojson",
+      "target_crs": "wgs84",
+      "filename": "attachment; filename=\"survey_wgs84.geojson\"; filename*=UTF-8''survey_wgs84.geojson",
+      "bytes": 680,
+      "sha256": "ba172a130b8361df27e8bbd400f30d2c09173058d600d3256ebe01d82bf09875",
+      "warnings": []
+    },
+    "known.geoparquet": {
+      "source": "known.zip",
+      "output_format": "geoparquet",
+      "target_crs": "same_as_shapefile",
+      "filename": "attachment; filename=\"survey_same_as_shapefile.geoparquet\"; filename*=UTF-8''survey_same_as_shapefile.geoparquet",
+      "bytes": 8339,
+      "sha256": "d23e175131cd77c4bb02e03373774f15ddefa1e035a79d14335fdfe29e23ccad",
+      "warnings": []
+    },
+    "unknown.geoparquet": {
+      "source": "unknown.zip",
+      "output_format": "geoparquet",
+      "target_crs": "same_as_shapefile",
+      "filename": "attachment; filename=\"survey_same_as_shapefile.geoparquet\"; filename*=UTF-8''survey_same_as_shapefile.geoparquet",
+      "bytes": 4365,
+      "sha256": "60fe7f238bca0fb458ffd0a6c593e423a8fd42529bb2abbbd83a01d6d19ad7ce",
+      "warnings": [
+        "Source CRS is unknown; coordinates were preserved without reprojection.",
+        "Source projection file (.prj) is missing.",
+        "GeoParquet source CRS is unknown. Identify the source CRS before converting to WGS84."
+      ]
+    },
+    "roundtrip.geojson": {
+      "source": "known.geoparquet",
+      "output_format": "geojson",
+      "target_crs": "wgs84",
+      "filename": "attachment; filename=\"known_wgs84.geojson\"; filename*=UTF-8''known_wgs84.geojson",
+      "bytes": 680,
+      "sha256": "ba172a130b8361df27e8bbd400f30d2c09173058d600d3256ebe01d82bf09875",
+      "warnings": []
+    },
+    "wgs84.geoparquet": {
+      "source": "known.zip",
+      "output_format": "geoparquet",
+      "target_crs": "wgs84",
+      "filename": "attachment; filename=\"survey_wgs84.geoparquet\"; filename*=UTF-8''survey_wgs84.geoparquet",
+      "bytes": 7668,
+      "sha256": "acb28553d9f5bdbe14d417c4c6fdfa6a5eb0219c2608f818313acb60d34f312b",
+      "warnings": []
+    },
+    "legacy.geojson": {
+      "source": "legacy.geoparquet",
+      "output_format": "geojson",
+      "target_crs": "wgs84",
+      "filename": "attachment; filename=\"legacy_wgs84.geojson\"; filename*=UTF-8''legacy_wgs84.geojson",
+      "bytes": 680,
+      "sha256": "ba172a130b8361df27e8bbd400f30d2c09173058d600d3256ebe01d82bf09875",
+      "warnings": []
+    }
+  }
+}

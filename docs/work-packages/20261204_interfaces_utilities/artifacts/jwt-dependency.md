@@ -1,0 +1,7 @@
+# Browser JWT decoder decision
+
+Accept Auth0 jwt-decode 4.0.0 for the public browser inspector. The precedent registry covers server and stream authentication. Neither provides an offline browser decoder. The tool needs UTF-8 base64url decoding and JSON parsing without disclosing the token. It checks the compact structure and object shapes itself and labels the signature unverified. The module has no framework, runtime dependencies or service configuration. [Utilities contract](../../../ui-docs/contracts/interfaces-utilities.md#jwt-decoder)
+
+The npm registry listed four major releases in 2014, 2016, 2020 and 2023. Version 4.0.0 was published October 27, 2023 and remained the latest on the check date, December 4, 2026. The registry listed 21 maintainers. Its advisory bulk endpoint returned an empty object for this name and version. Registry maintainer count is a publishing signal. Long-term funding and active contributor count were not verified. [npm package metadata](https://registry.npmjs.org/jwt-decode/4.0.0)
+
+A clean `npm ci --legacy-peer-deps` followed by `npm run build` produced a 1,697-byte ESM module and 1,121-byte MIT license. The lockfile records the tarball SHA-512. SHA-256 of the ESM module in both distribution and served vendor output was `ed3e96056fb676bbdebd1cb2b082f7f87bc6d2262401d18adfa65a5f820f6837`. Browser tests recovered expired Unicode claims offline. This inspection path performs no raster, vector or model processing. [Implementation review](20261204_implementation_security_review.md)

@@ -29,6 +29,7 @@
   {% else %}
     <a class="wc-nav__link" href="{{ url_for('security.login') }}">Login</a>
   {% endif %}
+  {% include "utilities/menu.htm" %}
   <details class="wc-nav__menu" name="interfaces-navigation">
     <summary class="wc-nav__menu-button">More</summary>
     <div class="wc-nav__menu-content">
@@ -96,8 +97,14 @@
     }
 
     .wc-interfaces-nav .wc-nav__menu-content {
-      width: 12.5rem;
+      width: min(14rem, 100vw - 2rem);
+      grid-template-columns: minmax(0, 1fr);
       border-radius: var(--wc-radius-sm);
+    }
+
+    .wc-interfaces-nav .wc-nav__menu-content .pure-button {
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
 
     .wc-interfaces-nav__group {
@@ -127,6 +134,23 @@
     }
 
     @media (max-width: 540px) {
+      .wc-interfaces-nav {
+        position: relative;
+        justify-content: flex-start;
+        column-gap: 0;
+      }
+      .wc-interfaces-nav .wc-nav__menu {
+        position: static;
+        margin-inline-start: 0;
+      }
+      .wc-interfaces-nav :is(.wc-nav__link, .wc-nav__menu-button) {
+        padding-inline: var(--wc-space-xs);
+      }
+      .wc-interfaces-nav .wc-nav__menu-content {
+        inset-inline: auto 0;
+        top: 100%;
+      }
+
       .wc-header__inner {
         flex-direction: row;
         padding-inline: var(--wc-space-md);
@@ -941,6 +965,7 @@
 {% endblock %}
 
 {% block script_extras %}
+<script src="{{ static_url('js/utility-navigation.js') }}" defer></script>
 <script src="{{ static_url('js/controllers-gl.js') }}" defer></script>
 <script src="{{ static_url('js/controllers_gl_stale_check.js') }}" defer></script>
 {% if can_create_project and not current_user.is_authenticated %}

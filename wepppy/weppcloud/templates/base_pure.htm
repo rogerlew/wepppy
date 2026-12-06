@@ -33,7 +33,7 @@
     {% block site_header %}
     <header class="wc-header">
       <div class="wc-header__inner {% block header_container_class %}wc-container{% endblock %}">
-        <a class="wc-brand" href="{{ url_for('weppcloud_site.index') }}">WEPPcloud</a>
+        <a class="wc-brand" href="{{ url_for('weppcloud_site.index') }}">{% block brand %}WEPPcloud{% endblock %}</a>
         <div class="wc-header__nav">
           {% block header_nav %}{% endblock %}
         </div>

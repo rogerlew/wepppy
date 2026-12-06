@@ -145,7 +145,10 @@ def _build_jinja_env() -> Environment:
         contrast_order_reduction_passes=1,
     )
     stub_watershed = SimpleNamespace(delineation_backend_is_wbt=True)
+    from wepppy.weppcloud.routes.utilities import TOOLS
+
     env.globals.update(
+        public_utilities=TOOLS,
         url_for=lambda *args, **kwargs: "",
         url_for_run=lambda *args, **kwargs: "",
         static_url=lambda *args, **kwargs: "",
@@ -3507,7 +3510,9 @@ def test_interfaces_menu_role_matrix(jinja_env, authenticated, roles):
         user=user, current_user=user, url_for=lambda endpoint, **kwargs: f"/weppcloud/{endpoint}",
     )
     menus = BeautifulSoup(rendered, "html.parser").select("nav.wc-interfaces-nav > details")
-    assert [menu.summary.text for menu in menus] == (["More", "Admin"] if "Admin" in roles else ["More"])
+    assert [menu.summary.text for menu in menus] == (["Utilities", "More", "Admin"] if "Admin" in roles else ["Utilities", "More"])
+    utilities, *menus = menus
+    assert [a.text for a in utilities.select("a")] == ["QR Code Generator", "JWT Decoder", "Shapefile Converter", "MD to HTML"]
     more = ["Diagnostics"]
     if roles:
         more.append("Config Builder")

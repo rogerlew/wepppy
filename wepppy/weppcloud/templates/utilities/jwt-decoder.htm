@@ -1,0 +1,20 @@
+{% extends "utilities/layout.htm" %}
+{% from "controls/_pure_macros.html" import tabset %}
+{% block notice %}Your browser decodes the token without sending it or its claims to WEPPcloud.{% endblock %}
+{% block input %}
+<label for="input">Encoded token</label>
+<textarea id="input" class="wc-editor-textarea" spellcheck="false" autocomplete="off" autocapitalize="none"></textarea>
+<div class="wc-button-row"><button class="pure-button" id="decode">Decode</button></div>
+{% endblock %}
+{% block result %}
+{% for field in ['header', 'payload'] %}
+  <h2>Decoded {{ field }}</h2>
+  {% set json %}<pre id="{{ field }}"></pre>{% endset %}
+  {% set claims %}<dl class="utility-claims" id="{{ field }}-claims"></dl>{% endset %}
+  {{ tabset([
+    {'id': field ~ '-json', 'label': 'JSON', 'content': json},
+    {'id': field ~ '-breakdown', 'label': 'Claims Breakdown', 'content': claims}
+  ], label='Decoded ' ~ field) }}
+{% endfor %}
+<p>Signature not verified</p>
+{% endblock %}

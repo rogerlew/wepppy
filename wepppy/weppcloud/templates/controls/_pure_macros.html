@@ -560,7 +560,7 @@
 </section>
 {%- endmacro %}
 
-{% macro tabset(tabs) -%}
+{% macro tabset(tabs, label=None) -%}
 {% set tabs = tabs or [] %}
 {% if tabs %}
   {% set active_candidates = tabs | selectattr('active') | list %}
@@ -570,7 +570,7 @@
     {% set active_tab = tabs[0].id %}
   {% endif %}
   <div class="wc-tabs" data-tabset>
-    <div class="wc-tabs__nav" role="tablist">
+    <div class="wc-tabs__nav" role="tablist"{% if label %} aria-label="{{ label }}"{% endif %}>
       {% for tab in tabs %}
         {% set is_active = (tab.id == active_tab) %}
         {% set panel_id = tab.id %}
@@ -600,6 +600,7 @@
           id="{{ tab.id }}"
           class="wc-tabs__panel{% if is_active %} is-active{% endif %}"
           role="tabpanel"
+          {% if label %}tabindex="0"{% endif %}
           aria-labelledby="{{ tab.id ~ '_tab' }}"
           {% if not is_active %}hidden{% endif %}>
           {{ tab.content|default('', true)|safe }}
