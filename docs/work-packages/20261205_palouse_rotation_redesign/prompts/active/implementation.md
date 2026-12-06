@@ -13,7 +13,7 @@ A project owner can choose a representative management history for generic cropl
 
 - [x] Correct and verify row geometry and the two-fallow calendar, exercise the mixed-upload Omni workflow, verify paired runtime dependencies, and complete independent re-review.
 
-- [ ] Correct numerical drift in shared mineral phosphorus transfers, run the native regression suites and independent non-Palouse comparisons, then repeat Palouse qualification with the corrected release.
+- [x] Correct numerical drift in shared mineral phosphorus transfers, run the native regression suites and independent non-Palouse comparisons, then repeat Palouse qualification with the corrected release.
 
 ## Surprises and discoveries
 
@@ -38,3 +38,5 @@ Release the shared solver correction as **beta 5 revision 3** at the owner’s r
 Eight native runs qualified the four physical schedules at both N levels. A fresh watershed build and reload verified assignment only to generic cropland. Independent review identified a missing watershed polygon digest in the source identity, now included in freshness checks. Field calibration remains open.
 
 Subsequent independent review found that the numeric crop-row spacings in the three new decks materially exceed documented regional drill spacings and that the two-fallow sequence recrops barley three times consecutively. The native checks establish the fallow years and fertilizer pairing. Review field assumptions, address the UI and test findings, and repeat qualification before release. [Implementation and agronomy review](../../artifacts/implementation-agronomy-review.md)
+
+The re-review accepted the revised drill geometry, spring pulse, post-lentil nitrogen adjustment and limited pre-burndown spring growth in managed fallow. All eight 30-year crop and fertilizer combinations passed the existing N and P checks on beta 5 revision 3. The fresh parent and child used the same released pair and preserved the original cropland footprint. Twenty regional tillage cases exceeded the full-period N tolerance on both revisions. Use the per-constituent results when interpreting those fixtures. [Revision 3 qualification](../../artifacts/corrected-qualification/beta5-revision3/results.md) · [Regional review](../../artifacts/regional-chemistry-review/review.md) · [Non-Palouse regression](../../artifacts/shared-solver-regression.md)

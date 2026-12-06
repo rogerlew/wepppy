@@ -1,6 +1,6 @@
 # Palouse Agriculture rotation redesign
 
-Implemented and checked in native beta validation runs. Regional field calibration remains open.
+Implemented and qualified with WEPP-WQ beta 5 revision 3. The comparisons verify the modeled field operations, nutrient budgets and tillage responses on the selected fixtures. Regional field calibration remains open. [Release results and limits](artifacts/corrected-qualification/beta5-revision3/results.md)
 
 Give a Palouse project owner a defensible choice of cropping history, tillage and nutrient program. The current catalog assigns one treatment to generic cultivated land. The replacement separates identifying cropland from deciding how to manage it. [Mapping contract](../../schemas/palouse-agriculture-rotations.md) · [Decision record](../../adrs/ADR-0169-palouse-rotation-selection.md)
 
