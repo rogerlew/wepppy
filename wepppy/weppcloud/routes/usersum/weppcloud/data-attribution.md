@@ -33,6 +33,7 @@ WEPPcloud uses different upstream data stacks by locale and interface. This page
 | Climate | DEP NEXRAD breakpoint data | Supported observed climate mode for breakpoint-style runs. | <https://www.ncei.noaa.gov/products/radar/next-generation-weather-radar> |
 | Climate | Future CMIP5 scenarios | Supported future climate mode for U.S. impact analysis workflows. | <https://pcmdi.llnl.gov/mips/cmip5/> |
 | Climate | Northwest Knowledge future-climate downloads | Legacy future-climate reference retained from earlier docs. | <https://climate.northwestknowledge.net/RangelandForecast/download/Models.php> |
+| Map overlay | USDA-ARS Cook Agronomy Farm LTAR | Historical cropping patterns on Palouse Agriculture maps. | [Agroecological classes (2017)](palouse-agroecological-classes.md) |
 | Land cover | Annual National Land Cover Database (NLCD) | Primary U.S. land-cover family; annual vintages are used in modern workflows. | <https://www.usgs.gov/centers/eros/science/national-land-cover-database?qt-science_center_objects=0#qt-science_center_objects> |
 | Land cover | Rangeland Analysis Platform (RAP) | Active land-cover and cover-change source for revegetation and rangeland workflows. | <https://rangelands.app/products> |
 | Land cover | MRLC shrubland products | Fractional cover data used by shrubland or RHEM-oriented workflows. | <https://www.mrlc.gov/data> |

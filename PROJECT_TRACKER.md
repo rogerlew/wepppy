@@ -1,3 +1,7 @@
+Deployed on forest — [Configured project map overlays](docs/work-packages/20261204_configured_map_overlays/package.md).
+
+Implemented locally — [Multiple Scaling Reference Location](docs/work-packages/20261204_multiple_scaling_reference/package.md).
+
 Completed locally — [Interfaces Admin menu](docs/work-packages/20261204_interfaces_admin_menu/package.md).
 
 Qualified locally — [WEPP-WQ output interchange](docs/work-packages/20261202_wepp_wq_output_interchange/package.md).

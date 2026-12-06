@@ -77,6 +77,7 @@ from glob import glob
 
 import shutil
 
+from contextlib import ExitStack
 from shutil import copyfile
 import pandas as pd
 
@@ -1551,28 +1552,68 @@ class Climate(NoDbBase):
     def _build_climate_mod(self, mod_function: Any, verbose: bool = False, attrs: Optional[Dict[str, Any]] = None) -> None:
         run_mod_build(self, mod_function, verbose=verbose, attrs=attrs)
 
+    @property
+    def multiple_scaling_reference_location(self) -> str:
+        return getattr(self, "_multiple_scaling_reference_location", "watershed_centroid")
+
+    @property
+    def multiple_scaling_summary(self) -> Optional[str]:
+        if self.climate_mode in _UPLOADED_CLIMATE_MODES and self.climate_spatialmode == ClimateSpatialMode.Multiple:
+            return getattr(self, "_multiple_scaling_summary", None)
+        return None
+
     def set_user_defined_cli(
-        self, cli_fn: str, verbose: bool = False, *, staged_path: Optional[Path] = None
+        self, cli_fn: str, verbose: bool = False, *, staged_path: Optional[Path] = None,
+        reference_location: str = "watershed_centroid", expected_spatial_mode: Optional[int] = None,
     ) -> None:
-        with self.locked():
-            self.logger.info('Applying uploaded climate CLI')
-            source_path = staged_path if staged_path is not None else Path(self.cli_dir) / cli_fn
+        from wepppy.nodb._derived_build import finalize, publish_files
+        from wepppy.nodb.core.climate_upload_revision import stage_revision
+
+        if reference_location not in ("watershed_centroid", "climate_file_location"):
+            raise ValueError("Invalid Multiple Scaling Reference Location.")
+        source_path = staged_path if staged_path is not None else Path(self.cli_dir) / cli_fn
+        active_filename = source_path.name
+        active_path = Path(self.cli_dir) / active_filename
+        Path(self.cli_dir).mkdir(exist_ok=True)
+        with ExitStack() as attempt:
             try:
                 cli = ClimateFile(str(source_path))
                 upload_mode = _classify_uploaded_cli(cli)
             except (AssertionError, IndexError, KeyError, OSError, TypeError, ValueError) as exc:
                 raise ValueError('Upload a valid CLIGEN file with at least one daily or event record.') from exc
+            spatial_mode = self.climate_spatialmode
+            if expected_spatial_mode is not None and spatial_mode != expected_spatial_mode:
+                raise ValueError("Spatial mode changed since upload. Upload again.")
+            multiple = spatial_mode == ClimateSpatialMode.Multiple
+            if multiple:
+                stage = Path(attempt.enter_context(TemporaryDirectory(prefix=".cli-upload-", dir=self.cli_dir)))
+                copyfile(source_path, stage / active_filename)
+                cli.cli_fn = str(stage / active_filename)
             monthlies = cli.calc_monthlies()
-            Path(self.cli_dir).mkdir(exist_ok=True)
+            if multiple:
+                files, summary = stage_revision(self, cli, stage, reference_location)
+                publications = attempt.enter_context(finalize(self))
+            else:
+                attempt.enter_context(self.locked())
+            if spatial_mode != self.climate_spatialmode:
+                raise ValueError("Spatial mode changed during upload. Upload again.")
             station_meta = _CLIMATE_USER_DEFINED_STATION_META_SERVICE.build_station_meta_from_cli(
-                cli=cli,
-                cli_filename=cli_fn,
-                cli_dir=self.cli_dir,
-                monthlies=monthlies,
+                cli=cli, cli_filename=cli_fn, cli_dir=str(stage) if multiple else self.cli_dir, monthlies=monthlies,
             )
-            active_filename = source_path.name
-            active_path = Path(self.cli_dir) / active_filename
-            if source_path != active_path:
+            if multiple:
+                final_par = Path(self.cli_dir) / station_meta.par
+                if final_par.is_symlink():
+                    raise ValueError("The uploaded climate station parameter file is a symlink.")
+                if final_par.is_file():
+                    # Keep the existing user station PAR, as in the single-file upload.
+                    Path(station_meta.parpath).unlink()
+                station_meta.parpath = str(final_par)
+                reference_tiles = [f"reference-{var}.tif{suffix}" for var in ("ppt", "tmax", "tmin")
+                                   for suffix in ("", ".meta")]
+                publications.enter_context(publish_files(stage, self.cli_dir, self, remove=reference_tiles))
+                self._multiple_scaling_reference_location = reference_location
+                self._multiple_scaling_summary = summary
+            elif source_path != active_path:
                 with TemporaryDirectory(prefix=".cli-upload-", dir=self.cli_dir) as staged_dir:
                     candidate = Path(staged_dir) / active_filename
                     copyfile(source_path, candidate)
@@ -1585,12 +1626,15 @@ class Climate(NoDbBase):
             self._catalog_id = 'user_defined_cli'
             self._user_station_meta = station_meta
             self._ss_batch_storms = None
-            self.sub_par_fns = None
-            self.sub_cli_fns = None
+            self.sub_par_fns = {key: ".par" for key in files} if multiple else None
+            self.sub_cli_fns = files if multiple else None
             self.monthlies = monthlies
+            if not multiple:
+                self._multiple_scaling_summary = None
 
-        if self.climate_spatialmode == ClimateSpatialMode.Multiple:
-            self._prism_revision(verbose=verbose)
+        if multiple:
+            from wepppy.query_engine import request_catalog_refresh
+            request_catalog_refresh(self.wd, "climate")
 
         # Ensure downstream interchange jobs see the correct calendar lookup for
         # the newly uploaded CLI. The interchange layer prefers `wepp_cli.parquet`

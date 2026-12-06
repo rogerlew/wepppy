@@ -161,6 +161,17 @@ async def upload_cli(runid: str, config: str, request: Request) -> JSONResponse:
         if upload is None:
             return upload_failure("input_upload_cli must be provided")
 
+        options = {"staged": True}
+        key = "multiple_scaling_reference_location"
+        if key in form:
+            values = form.getlist(key)
+            if len(values) != 1 or values[0] not in ("watershed_centroid", "climate_file_location"):
+                return upload_failure("Select one valid Multiple Scaling Reference Location.")
+            mode = int(climate.climate_spatialmode)
+            if "climate_spatialmode" in form and form.get("climate_spatialmode") != str(mode):
+                return upload_failure("Wait for the spatial mode to save, then upload again.")
+            options.update(reference_location=values[0], expected_spatial_mode=mode)
+
         validate_upload_file(upload, allowed_extensions=UPLOAD_CLI_ALLOWED_EXTENSIONS, max_bytes=UPLOAD_CLI_MAX_BYTES)
         filename = prepare_filename(upload.filename, lowercase_by_default=False)
     except UploadBoundaryError as exc:
@@ -216,7 +227,7 @@ async def upload_cli(runid: str, config: str, request: Request) -> JSONResponse:
                 job_key="upload_cli_rq",
                 runid=runid,
                 args=(runid, filename),
-                kwargs={"staged": True},
+                kwargs=options,
                 on_job_id=capture_job,
                 before_enqueue=stage_candidate,
                 timeout=RQ_TIMEOUT,

@@ -79,7 +79,8 @@ def create_client(
         return RUN_ID, str(run_dir)
 
     class DummyRon:
-        def __init__(self, wd: str, cfg: str) -> None:
+        def __init__(self, wd: str, cfg: str, reference_overlays=None) -> None:
+            captured["overlays"] = reference_overlays
             captured["wd"] = wd
             captured["cfg"] = cfg
             self._cfg = cfg
@@ -197,7 +198,7 @@ def test_flagged_create_materializes_before_ron_and_replays_original_redirect(
     )
 
     class ObservingRon:
-        def __init__(self, wd: str, cfg: str) -> None:
+        def __init__(self, wd: str, cfg: str, **_kwargs) -> None:
             captured["wd"] = wd
             captured["cfg"] = cfg
             run_root = Path(wd)
@@ -1009,7 +1010,7 @@ def test_create_initialization_cause_and_formatted_correlation(
 ):
     client, _ = create_client
     monkeypatch.setattr(project_routes, "_verify_cap_token", lambda *_: {"success": True})
-    monkeypatch.setattr(project_routes, "Ron", lambda *_: (_ for _ in ()).throw(failure))
+    monkeypatch.setattr(project_routes, "Ron", lambda *_, **_kwargs: (_ for _ in ()).throw(failure))
     with caplog.at_level("WARNING", logger=project_routes.__name__):
         response = client.post(endpoint, data={"config": CONFIG, "cap_token": "good"})
     payload = response.json()
@@ -1040,7 +1041,7 @@ def test_create_initialization_cause_and_formatted_correlation(
 def test_create_rejects_unsafe_module_diagnostics(create_client, monkeypatch, diagnostic):
     client, _ = create_client
     monkeypatch.setattr(project_routes, "_verify_cap_token", lambda *_: {"success": True})
-    monkeypatch.setattr(project_routes, "Ron", lambda *_: (_ for _ in ()).throw(Exception(diagnostic)))
+    monkeypatch.setattr(project_routes, "Ron", lambda *_, **_kwargs: (_ for _ in ()).throw(Exception(diagnostic)))
     response = client.post("/create/", data={"config": CONFIG, "cap_token": "good"})
     assert response.status_code == 500
     assert "could not be safely identified" in response.json()["error"]["details"]
@@ -1147,7 +1148,7 @@ def test_create_writer_failures_remain_observable_and_release_reservation(
 def test_create_initialization_retains_original_failure_when_cleanup_fails(create_client, monkeypatch, caplog):
     client, _ = create_client
     monkeypatch.setattr(project_routes, "_verify_cap_token", lambda *_: {"success": True})
-    monkeypatch.setattr(project_routes, "Ron", lambda *_: (_ for _ in ()).throw(Exception("unknown mod portland")))
+    monkeypatch.setattr(project_routes, "Ron", lambda *_, **_kwargs: (_ for _ in ()).throw(Exception("unknown mod portland")))
     monkeypatch.setattr(project_routes, "cleanup_new_run_directory", lambda *_: (_ for _ in ()).throw(OSError("cleanup secret")))
     with caplog.at_level("ERROR"):
         response = client.post("/create/", data={"config": CONFIG, "cap_token": "good"})
@@ -1188,7 +1189,7 @@ def test_create_release_failure_keeps_initialization_diagnosis(create_client, mo
     monkeypatch.setenv("WEPPPY_PROJECT_CONFIG_PRESET_WRITER_ENABLED", "1")
     monkeypatch.setattr(project_routes, "_creation_idempotency_client", _FakeIdempotencyRedis)
     monkeypatch.setattr(project_routes, "_verify_cap_token", lambda *_: {"success": True})
-    monkeypatch.setattr(project_routes, "Ron", lambda *_: (_ for _ in ()).throw(Exception("unknown mod portland")))
+    monkeypatch.setattr(project_routes, "Ron", lambda *_, **_kwargs: (_ for _ in ()).throw(Exception("unknown mod portland")))
     monkeypatch.setattr(project_routes, "release_creation", lambda *_: (_ for _ in ()).throw(project_routes.redis.RedisError("release secret")))
     with caplog.at_level("ERROR"):
         response = client.post("/create/", data={
@@ -1239,7 +1240,7 @@ def test_create_legacy_mod_override_remains_accepted(create_client, monkeypatch)
     client, captured = create_client
     monkeypatch.setattr(project_routes, "_verify_cap_token", lambda *_: {"success": True})
 
-    def initialize(_wd, cfg):
+    def initialize(_wd, cfg, **_kwargs):
         captured['cfg'] = cfg
         raise Exception("unknown mod custom_mod")
 
@@ -1336,7 +1337,8 @@ def test_palouse_captcha_cannot_create_project(create_client, monkeypatch):
     assert "cfg" not in captured
 
 
-def test_palouse_direct_creation_uses_current_group_and_acknowledgment(create_client, monkeypatch):
+@pytest.mark.parametrize("writer", ["0", "1"])
+def test_palouse_direct_creation_uses_current_group_and_acknowledgment(create_client, monkeypatch, writer):
     from wepppy.microservices.rq_engine import feature_access
     from wepppy.weppcloud.utils import feature_access_runtime
     from wepppy.weppcloud.utils.feature_access import VerifiedPrincipal
@@ -1348,6 +1350,8 @@ def test_palouse_direct_creation_uses_current_group_and_acknowledgment(create_cl
     monkeypatch.setattr(feature_access, "verified_principal", lambda claims: VerifiedPrincipal("human", 42, frozenset({"Root"})))
     monkeypatch.setattr(project_routes, "resolve_creation_actor", lambda claims: _creation_actor())
     monkeypatch.setattr(project_routes, "register_owned_run", lambda *args: None)
+    monkeypatch.setenv("WEPPPY_PROJECT_CONFIG_PRESET_WRITER_ENABLED", writer)
+    monkeypatch.setattr(project_routes, "_creation_idempotency_client", _FakeIdempotencyRedis)
     state = (False, False)
 
     def membership(store, user_id, group, *, statement_version):
@@ -1356,7 +1360,8 @@ def test_palouse_direct_creation_uses_current_group_and_acknowledgment(create_cl
 
     monkeypatch.setattr(feature_access_runtime._LazyStore, "membership", membership)
     def submit():
-        return client.post("/create/", data={"config": "palouse-agriculture", "rq_token": "verified"},
+        return client.post("/create/", data={"config": "palouse-agriculture", "rq_token": "verified",
+                                              "creation_idempotency_key": "12345678-1234-4234-9234-123456789abc"},
                            follow_redirects=False)
 
     assert submit().json()["error"]["code"] == "feature_membership_required"
@@ -1366,6 +1371,7 @@ def test_palouse_direct_creation_uses_current_group_and_acknowledgment(create_cl
     state = (True, True)
     assert submit().status_code == 303
     assert captured["cfg"] == "palouse-agriculture.cfg"
+    assert captured["overlays"][0]["id"] == "caf-aec-2017"
     captured.clear()
     state = (False, True)
     assert submit().status_code == 403
@@ -1389,3 +1395,15 @@ def test_legacy_create_uses_governed_entry_points_for_water_quality(create_clien
     response = client.post("/create/", data={"config": CONFIG, "cap_token": "valid", **overrides})
     assert response.status_code == 400
     assert not captured
+
+
+@pytest.mark.parametrize("writer", ["true", "false"])
+@pytest.mark.parametrize("field", ["map:overlays", "map.overlay.new:url", "DEFAULT:overlays"])
+def test_creation_reserves_reference_fields_before_allocation(create_client, monkeypatch, writer, field):
+    client, captured = create_client
+    monkeypatch.setenv("WEPPPY_PROJECT_CONFIG_PRESET_WRITER_ENABLED", writer)
+    monkeypatch.setattr(project_routes, "_verify_cap_token", lambda *_: {"success": True})
+    response = client.post("/create/", data={"config": CONFIG, "cap_token": "good", field: "ignored"})
+    assert response.status_code == 400
+    assert response.json()["error"]["code"] == "project_config_validation_failed"
+    assert "email" not in captured

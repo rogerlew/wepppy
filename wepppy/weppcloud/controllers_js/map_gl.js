@@ -1064,6 +1064,8 @@ var MapController = (function () {
             });
         }
 
+        var referenceOverlays;
+
         function applyLayers() {
             if (!deckgl) {
                 return;
@@ -1072,6 +1074,7 @@ var MapController = (function () {
             if (baseLayer) {
                 nextLayers.push(baseLayer);
             }
+            if (referenceOverlays) nextLayers.push(...referenceOverlays.layers());
             if (layerRegistry) {
                 var overlayLayers = Array.from(layerRegistry);
                 overlayLayers.sort(function (left, right) {
@@ -1662,6 +1665,12 @@ var MapController = (function () {
                     map.setView([DEFAULT_VIEW.lat, DEFAULT_VIEW.lng], zoom !== null ? zoom : state.zoom);
                 }
 
+                if (!referenceOverlays && mapContext.referenceOverlays && mapContext.referenceOverlays.length) {
+                    var control = ensureLayerControl();
+                    referenceOverlays = window.ReferenceOverlays.mount(deckApi, mapContext.referenceOverlays, applyLayers, control.referenceList);
+                    control.overlaySection.hidden = false;
+                    applyLayers();
+                }
                 var boundary = mapContext.boundary;
                 if (boundary && boundary.showOnLoad && !overlayNameRegistry.has(boundary.layerName)) {
                     map.addGeoJsonOverlay({

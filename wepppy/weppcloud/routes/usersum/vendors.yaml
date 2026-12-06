@@ -14,7 +14,7 @@ vendors:
     route_prefix: /usersum/vendor/weppcloud-wbt
   - vendor_id: wepp-forest
     source_repo_path: /workdir/wepp-forest-release-20261009
-    source_ref: wepp_260430_negmeltfix_comparator
+    source_ref: refs/remotes/origin/wepp_260430_negmeltfix_comparator
     archive_ref: 2f65506d239b449bbb73c6820ff9cb949fa55158
     archive_paths:
       - docs/20260504-stakeholder-watbalance.md

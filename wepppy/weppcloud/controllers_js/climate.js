@@ -347,6 +347,12 @@ var Climate = (function () {
         resetCompletionSeen();
 
         climate.updateSpatialModeHelp = function (mode) {
+            var reference = formElement.querySelector("#multiple_scaling_reference_location");
+            if (reference) {
+                var eligible = climate.datasetId === "user_defined_cli" && mode === 1;
+                reference.closest("section").hidden = !eligible;
+                reference.disabled = !eligible || window.readonly === true;
+            }
             if (!climate.spatialModeHelpEl) {
                 return;
             }

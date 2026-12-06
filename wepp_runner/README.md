@@ -65,6 +65,10 @@ Implementation note:
   in `wepp_runner.py`; do not split into separate static templates unless a new
   contract divergence requires it.
 
+### WEPP-WQ beta 5
+
+The Palouse Agriculture preset selects `wepp_261204_wqbeta5` to run the matched Linux pair with crop-table caching, dated management dispatch, stricter input validation and corrected pesticide accounting. Revision 2 uses the same executable ID and rejects malformed soil, fertilizer database, and pesticide database numbers. Match the executable hashes to the release notes to identify the installed revision. Select beta 4 again to roll back. Regenerate hillslope passes, watershed outputs and interchange together when switching pairs. [Forest release and rollback notes](https://github.com/wepp-in-the-woods/wepp-forest/blob/ae7c2b8edf1de77f6746ee5dac07a92eb29a3b87/release/wepp_261204_wqbeta5_release_notes.md)
+
 ### Palouse Agriculture beta 4
 
-The Palouse preset selects the matched `wepp_261202_wqbeta4` pair. Its hillslope files carry the Gregorian calendar identifier. The watershed checks the physical date, and the paired wepppyo3 converter writes one PASS row per physical day. Rebuild the parent, children and their reports together after upgrading from beta 3. [Timing review](../docs/work-packages/20261202_palouse_agriculture/artifacts/20261202_timing_review.md)
+The previous Palouse preset selected the matched `wepp_261202_wqbeta4` pair. Its hillslope files carry the Gregorian calendar identifier. The watershed checks the physical date, and the paired wepppyo3 converter writes one PASS row per physical day. Rebuild the parent, children and their reports together after upgrading from beta 3. [Timing review](../docs/work-packages/20261202_palouse_agriculture/artifacts/20261202_timing_review.md)
