@@ -338,7 +338,7 @@ Pin the production Compose build in `docker/Dockerfile` to the same native commi
 
 The isolated CI image also pins `WEPPPYO3_REF` in `docker/Dockerfile.test` so the baseline exercises the same interchange release as publication. Update both pins together.
 
-Palouse tillage conductivity, daily chemistry, Gregorian HBP and large-watershed interchange use WEPPpyo3 revision `4ca542e3456718f3a6303b96549ab2fbb42860da` with preflight SHA-256 `b3ec18bc8f961b43b06bdc14f9dc76d28553f841bb8550005a6cf0c60160caf4`. Forest operators should stage this revision’s py312 tree at the release mount used by the candidate services, then run the normal startup preflight. The rollout and rollback must pair the corresponding WEPPpy revision with this native mount.
+Palouse tillage conductivity, daily chemistry, Gregorian HBP and large-watershed interchange use WEPPpyo3 revision `4ca542e3456718f3a6303b96549ab2fbb42860da` with preflight SHA-256 `b3ec18bc8f961b43b06bdc14f9dc76d28553f841bb8550005a6cf0c60160caf4`. For Forest, stage the pinned py312 tree in a separate directory, and preserve the previous py312 tree and WEPPpy revision for rollback. Use the installed Forest development Compose configuration to switch the release bind and recreate all services using it together with the candidate application. Check the existing interchange preflight under the web and worker service identities and prepare a conventional or mulch-till hillslope with the actual worker. Restore the previous WEPPpy revision and its matching release bind together if either check fails. [Forest verification receipt](../docs/work-packages/20261205_palouse_rotation_redesign/artifacts/native-release-check.md)
 
 ## Redis durability policy + RQ DB9 deploy flush policy
 
