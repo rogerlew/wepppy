@@ -1,6 +1,6 @@
 # Palouse fallow rotation tillage study
 
-The study crosses three station climates, four SSURGO soils, three fallow frequencies, three tillage systems and two fertilizer rates. 215 of 216 thirty-year runs supplied usable production outputs, yielding 71 of 72 matched tillage comparisons. 1 runs failed. Regional qualification is incomplete. Each comparison uses only station–soil combinations with all three tillage systems. The failed-case register identifies every excluded run and its failed stage. Results below use years 11–30, two complete ten-year cycles after a ten-year warm-up. The native field operations and production surface conductivities vary together across tillage systems.
+The study crosses three station climates, four SSURGO soils, three fallow frequencies, three tillage systems and two fertilizer rates. 215 of 216 thirty-year runs supplied usable production outputs, yielding 71 of 72 matched tillage comparisons. 1 run failed. Regional qualification is incomplete. Each comparison uses only station–soil combinations with all three tillage systems. The failed-case register identifies every excluded run and its failed stage. Results below use years 11–30, two complete ten-year cycles after a ten-year warm-up. The native field operations and production surface conductivities vary together across tillage systems.
 
 | Outcome | Window | Strict order | Ordered with ties | Reversals |
 |---|---|---:|---:|---:|

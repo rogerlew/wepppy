@@ -426,7 +426,7 @@ def publish(output, cases, annual, *, fallow_matrix=False, failed_cases=()):
     if fallow_matrix:
         mean_label = "20-year mean"
         eligible = sum(r["simulation_year"] == 0 and r["metric"] == "runoff_mm" for r in comparisons)
-        status = (f"{len(failed_cases)} runs failed. Regional qualification is incomplete. "
+        status = (f"{len(failed_cases)} {'run' if len(failed_cases) == 1 else 'runs'} failed. Regional qualification is incomplete. "
                   "Each comparison uses only station–soil combinations with all three tillage systems. "
                   "The failed-case register identifies every excluded run and its failed stage."
                   if failed_cases else "All regional runs completed.")
