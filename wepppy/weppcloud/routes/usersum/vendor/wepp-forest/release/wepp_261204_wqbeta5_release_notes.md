@@ -8,7 +8,7 @@ Use the ledger for per-OFE mass reconciliation. Revision 2 rejects malformed req
 
 ## Revision 4
 
-[Scientific and engineering release report, revision 2.6 (PDF)](https://github.com/wepp-in-the-woods/wepp-forest/blob/ed33e2dcbb5dca335f899a83add076e43d9d7d6f/docs/release-notes/wepp_261201_wqbeta2/wepp_261201_wqbeta2_release-notes-r2.6.pdf) covers the nitrogen investigation and the earlier beta field comparisons.
+[Scientific and engineering release report, revision 2.6 (PDF)](/weppcloud/static/reports/wepp/release-notes/wepp_261201_wqbeta2/wepp_261201_wqbeta2_release-notes-r2.6.pdf) covers the nitrogen investigation and the earlier beta field comparisons.
 
 In spring soil just above 5 °C, two small nitrogen transformation weights could both round to zero. A hillslope could then stop while dividing ammonium loss between nitrate and gaseous nitrogen. Revision 4 evaluates that singular partition at higher precision. Positive rates retain both pathways, and invalid signed rates identify the OFE and layer. Stable organic nitrogen storage and its ledger readback also use double precision, preserving small daily changes over multi-decade runs.
 

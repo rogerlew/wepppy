@@ -100,4 +100,4 @@ Use a daily-format climate for cross-year comparisons when it represents the mea
 
 Document revision 2.5, December 3, 2026. Beta 2 uses Forest source `a74428608` and published WEPP-WQ source `d9f5097`. The immediate predecessor is `15cc7b461` and the pre-integration behavioral baseline is `e63e66400`. [Scientific and engineering report (PDF)](../docs/release-notes/wepp_261201_wqbeta2/wepp_261201_wqbeta2_release-notes-r2.5.pdf) · [Release evidence](wepp_261201_wqbeta2_validation)
 
-[Scientific and engineering release report, revision 2.6 (PDF)](https://github.com/wepp-in-the-woods/wepp-forest/blob/ed33e2dcbb5dca335f899a83add076e43d9d7d6f/docs/release-notes/wepp_261201_wqbeta2/wepp_261201_wqbeta2_release-notes-r2.6.pdf) extends the beta series report through beta 5 revision 4.
+[Scientific and engineering release report, revision 2.6 (PDF)](/weppcloud/static/reports/wepp/release-notes/wepp_261201_wqbeta2/wepp_261201_wqbeta2_release-notes-r2.6.pdf) extends the beta series report through beta 5 revision 4.
