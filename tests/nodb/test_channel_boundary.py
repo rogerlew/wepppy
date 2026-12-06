@@ -164,6 +164,15 @@ def test_shipped_boundary_loads(run_config, asset, extent):
     validate_channel_extent(ron, extent)
 
 
+def test_palouse_agriculture_shipped_region(tmp_path):
+    ron = Ron(str(tmp_path), "palouse-agriculture.cfg", initialize_components=False)
+    # Ritzville lies in the expanded dryland region. Portland lies outside.
+    validate_channel_extent(ron, [-118.39, 47.12, -118.37, 47.14])
+    with pytest.raises(ChannelBoundaryError) as rejected:
+        validate_channel_extent(ron, [-122.69, 45.51, -122.65, 45.53])
+    assert rejected.value.code == "channel_extent_outside_boundary"
+
+
 def _write_dem(path, west, north=47.085, *, epsg=32611):
     import numpy as np
     from osgeo import gdal, osr

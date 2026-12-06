@@ -35,6 +35,8 @@ Only these codes contribute to the hull. Interior gaps and intervening land are 
 
 Build the convex hull on the native grid, transform its edges to WGS 84 and simplify the exterior at regional map scale. The shipped RFC 7946 polygon must be convex in map coordinates, contain the transformed source hull, have at most 64 distinct vertices, and add less than 1% area relative to the unsimplified map hull. These limits keep the outline legible while preserving eligibility at the extremes.
 
+Regenerate the asset with `python tools/build_palouse_boundary.py` in the project environment after hydrating the GeoTIFF with Git LFS. Add `--check` to verify the published bytes. The generator uses a 750 m simplification tolerance and moves each simplified edge outward to contain the source hull.
+
 The map opens with the outline visible. The preset retains the asset URL `static/mods/palouse/palouse-hills.geojson` and the `intersects` check. An extent or uploaded DEM that touches or overlaps the outline qualifies in full. [Channel delineation contract](channel-delineation-map-boundary-contract.md)
 
 ## Hillslope assignment

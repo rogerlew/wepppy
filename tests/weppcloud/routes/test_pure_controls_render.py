@@ -5016,7 +5016,7 @@ def test_interfaces_creation_policy_renders_all_launch_surfaces(jinja_env, authe
 @pytest.mark.parametrize("preset, boundary_path, initial_layer_name, icrews", [
     ("i-crews", "static/mods/i-crews/idaho-boundary.geojson", "Idaho boundary", True),
     ("i-crews-mofe", "static/mods/i-crews/idaho-boundary.geojson", "Idaho boundary", True),
-    ("palouse-agriculture", "static/mods/palouse/palouse-hills.geojson", "Palouse Hills boundary", False),
+    ("palouse-agriculture", "static/mods/palouse/palouse-hills.geojson", "Palouse Agriculture boundary", False),
     ("lt-fire-snow", "static/mods/lt/lt_basin.json", None, False),
 ])
 def test_run_bootstrap_uses_saved_preset_for_boundary_and_credit(

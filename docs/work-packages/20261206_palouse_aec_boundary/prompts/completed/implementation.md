@@ -18,4 +18,4 @@ The configured URL contains the legacy geographic name. Keep the URL stable and 
 
 ## Outcomes and retrospective
 
-Pending scoped validation.
+Completed locally on 2026-12-06 UTC. The published ring has 20 vertices and passed the containment and area checks. All 17 selected route-render and channel-validation tests passed. See the package tracker for reproduction.

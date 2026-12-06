@@ -16,7 +16,7 @@ The worker writes the saved input as `p<ID>.wq` in the scenario's runs directory
 
 Ask someone with the Admin role for the **Palouse Agriculture** feature group and acknowledge Internal access on your Profile. Then open **Interfaces** and scroll to the end of **Site Specific Resources**. Under **WEPP-WQ for Palouse Agriculture**, choose **Start Palouse Agriculture run**.
 
-The run map opens with the **Palouse Hills boundary** outlined. Choose a processing extent that overlaps this region.
+The run map outlines the **Palouse Agriculture boundary**, which encloses the annual cropping, crop–fallow transition, and grain–fallow areas mapped in Agroecological classes (2017). Choose a processing extent that touches or overlaps the outline. The region includes land between the mapped crop areas.
 
 In **Landuse**, choose the fallow frequency, tillage and nitrogen program for your cropland. New Palouse Agriculture projects use **wepp_261204_wqbeta5**. Revision 3 improves phosphorus accounting during transfers between soil pools, which matters when comparing small annual changes over a long rotation. Each agricultural hillslope gets its assigned fertilizer schedule. Pasture and other noncropland use the same executable without chemistry. Compare the same hillslope across Agriculture scenarios to see treatment differences.
 

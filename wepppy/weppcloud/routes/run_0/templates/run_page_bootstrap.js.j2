@@ -10,7 +10,7 @@
     {% set is_palouse_run = (ron.config_stem | default('')) == 'palouse-agriculture' %}
     {% set boundary = {
         "url": site_prefix ~ "/" ~ ron.boundary,
-        "layerName": "Idaho boundary" if is_icrews_run else ("Palouse Hills boundary" if is_palouse_run else ron.boundary_name),
+        "layerName": "Idaho boundary" if is_icrews_run else ("Palouse Agriculture boundary" if is_palouse_run else ron.boundary_name),
         "showOnLoad": (is_icrews_run | default(false)) or is_palouse_run,
         "style": {
             "color": ron.boundary_color,
