@@ -15,6 +15,8 @@ A project owner can choose a representative management history for generic cropl
 
 - [x] Correct numerical drift in shared mineral phosphorus transfers, run the native regression suites and independent non-Palouse comparisons, then repeat Palouse qualification with the corrected release.
 
+- [ ] Repeat the complete study against the vendored WEPPpy files. After it passes, deploy to Forest and rebuild `fractious-injustice` through the rq-engine API with its original weather. Audit the watershed and agriculture scenarios, then run broad tests and integrate if shippable.
+
 ## Surprises and discoveries
 
 The current catalog uses 82 as both an incoming landcover code and a fully specified treatment. A crop–crop–fallow cycle can contain four fallows in some ten-year windows. Preserve those distinctions in the catalog and fixtures.
