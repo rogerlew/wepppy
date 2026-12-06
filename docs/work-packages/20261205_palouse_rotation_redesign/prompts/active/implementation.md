@@ -11,7 +11,7 @@ A project owner can choose a representative management history for generic cropl
 - [x] Implemented watershed classification and four fallow frequencies with paired N programs.
 - [x] Verified eight 30-year runs and reviewed the classification path. [Evidence](../../artifacts/correctness-review.md)
 
-- [ ] Correct and verify row geometry and the two-fallow calendar, exercise the mixed-upload Omni workflow, verify paired runtime dependencies, and complete independent re-review.
+- [x] Correct and verify row geometry and the two-fallow calendar, exercise the mixed-upload Omni workflow, verify paired runtime dependencies, and complete independent re-review.
 
 - [ ] Correct numerical drift in shared mineral phosphorus transfers, run the native regression suites and independent non-Palouse comparisons, then repeat Palouse qualification with the corrected release.
 
@@ -30,6 +30,8 @@ A diagnostic replay of all eight beta 5 cases found a period phosphorus residual
 The owner prioritized fallow occurrence and paired fertilizer management. Use three fallows per ten years as the transition starting value and retain two as a selectable treatment. [Parameterization and rationale](../../../../adrs/ADR-0171-palouse-fallow-frequency-defaults.md)
 
 The owner explicitly included the shared solver correction and broader regression testing in this work. Preserve the original acceptance tolerances and historical executable. Check ordinary WQ consumers and phosphorus-fertilized cases, compare physical outputs and qualify both native executables before selecting the new version for fresh Palouse Agriculture projects.
+
+Release the shared solver correction as **beta 5 revision 3** at the owner’s request. Keep the established executable names, publish the checksums for both roles and sync the Forest changelog and release notes into WEPPpy.
 
 ## Outcomes and retrospective
 
