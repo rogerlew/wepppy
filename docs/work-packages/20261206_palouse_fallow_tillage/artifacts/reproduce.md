@@ -36,6 +36,8 @@ python -m tools.palouse_tillage_report --fallow-tillage --projects "${regional[@
   --witness "$root/ft-witness" --budget-checker "$BUDGET_CHECKER" --output /study/reports/regional
 python -m tools.palouse_frequency_report --projects "${pullman[@]}" \
   --budget-checker "$BUDGET_CHECKER" --output /study/reports/pullman
+python -m tools.palouse_establishment_report --projects "${regional[@]}" \
+  --output /study/reports/autumn-establishment.csv
 ```
 
 The modeled hillslope is WEPP 2 (TOPAZ 22). The first ten years establish the starting conditions for two scored ten-year cycles. Inspect the harvest chronology, staged N events, applied surface operations and soil conductivity alongside average runoff, sediment and nutrient losses. Investigate unexpected results in the dated native files.
