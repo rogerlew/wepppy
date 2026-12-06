@@ -44,4 +44,18 @@ python docs/work-packages/20261205_palouse_rotation_redesign/artifacts/verify_mi
     --revision "$(git rev-parse HEAD)" --output /study/check-mixed-upload-omni.json
 ```
 
-The watershed vote assigned annual cropping to the generic cropland hillslope. The uploaded reduced-N assignment and pasture also survived Build Landuse. After changing the generic cropland hillslope to pasture, the baseline wrote one fertilizer schedule. Omni recovered both original crop hillslopes and wrote two Reference N schedules. The comparison covered the 12.149 ha shared cropland hillslope in each of ten years and reported 25.219 and 50.438 kg N/ha/year. [RQ jobs, source digests, generated inputs and report values](mixed-upload-omni.json)
+Both the parent and child recorded WEPP-WQ beta 5 revision 3 in the executed hillslope and watershed binary digests. The watershed vote assigned annual cropping to the generic cropland hillslope. The uploaded reduced-N assignment and pasture also survived Build Landuse. After changing the generic cropland hillslope to pasture, the baseline wrote one fertilizer schedule. Omni recovered both original crop hillslopes and wrote two Reference N schedules. The comparison covered the 12.149 ha shared cropland hillslope in each of ten years and reported 25.219 and 50.438 kg N/ha/year. [RQ jobs, source digests, generated inputs and report values](mixed-upload-omni.json)
+
+## Compare two WEPP release revisions
+
+Run the same 44 distinct treatments and one independent regional repeat at each release. Give each release a separate report directory containing `frequency-results.json` and the regional subdirectory `regional/manifest.json`. Verify both releases against the actual consumed artifacts before computing differences. The comparison below uses only production model input readback and the Agriculture report's physical and nutrient totals. Each case's rows retain both 30-year arithmetic means and the maximum absolute change over the individual 30 years.
+
+```bash
+python docs/work-packages/20261205_palouse_rotation_redesign/artifacts/corrected-qualification/compare_native.py \
+    --rev2 /study/rev2-reports --rev3 /study/rev3-reports --runs-root /wc1/runs \
+    --rev2-binaries "$REV2_HILL_SHA256" "$REV2_WATERSHED_SHA256" \
+    --rev3-binaries "$REV3_HILL_SHA256" "$REV3_WATERSHED_SHA256" \
+    --output /study/rev3-reports/native-impact.csv
+```
+
+For the retained evidence, extract the revision 2 projects first and the revision 3 projects alongside them in the private study directory. Mount the combined `runs/` at `/wc1/runs`. The new IDs are `f3-frequency-*`, `r3-regional-*` and `r3-witness`. Regenerate the full revision 3 regional manifest using the regional report command above. The qualification receipt records the exact hashes of the matched tables and both raw archives. [Revision 3 results](beta5-revision3/results.md) · [Archive and executable identities](beta5-revision3/qualification.json)

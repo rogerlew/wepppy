@@ -131,10 +131,15 @@ def native_release(wd):
         command = _resolve_wepp_cmd(release, prefer_hill=role == 'hillslope')
         binary = Path(command[0])
         digest = hashlib.sha256(binary.read_bytes()).hexdigest()
+        metadata = binary.with_name(binary.name + '.json').read_bytes()
+        release_info = json.loads(metadata)
+        assert release_info['sha256'] == digest and release_info['release_revision'] == 3
         for filename in files:
             log = (runs / filename).read_text()
             assert f'binary_sha256={digest}' in log and 'binary_identity_status=ok' in log
-        hashes[role] = {'filename': binary.name, 'sha256': digest}
+        hashes[role] = {'filename': binary.name, 'sha256': digest, 'revision': release_info['release_revision'],
+                        'metadata_sha256': hashlib.sha256(metadata).hexdigest(),
+                        'source_commit': release_info['source_commit']}
     return {'release': release, **hashes}
 
 
@@ -157,7 +162,8 @@ def compare(wd, parent):
     assert reference['label'].endswith('Reduced N') and treatment['label'].endswith('Reference N')
     assert all(row['values']['runoff'] is not None and row['values']['applied_n'] > 0 for row in (reference, treatment))
     assert reference['management_id'] and reference['management_id'] == treatment['management_id']
-    assert all(row['values']['runoff_n'] is not None for row in (reference, treatment))
+    for row in (reference, treatment):
+        assert all(math.isfinite(row['values'][measure]) for measure in ('runoff_n', 'runoff_p'))
     assert math.isclose(2 * reference['values']['applied_n'], treatment['values']['applied_n'], rel_tol=1e-7)
     return dict(base=parent, child=other, native_release=binary, comparison_coverage=coverage,
                 comparison=[{k: row[k] for k in ('id', 'label', 'values')} for row in report['targets']])
