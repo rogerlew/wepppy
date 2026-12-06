@@ -1,0 +1,32 @@
+{
+  "classification": {
+    "counts": {
+      "alternate-year-fallow": 0,
+      "annual": 8463,
+      "occasional-fallow": 0
+    },
+    "description": "Spring lentil (no-till) / winter wheat (mulch till) \u00b7 Reference N",
+    "family": "annual",
+    "reason": "plurality",
+    "sha256": "a2ca2fc893c591ae20304de6fa0b3741362c818c665277137a3caf6350c897c2",
+    "source": "dynamicAec_20180307.tif",
+    "treatment": "222"
+  },
+  "assignment_counts": {
+    "22": 1,
+    "222": 144
+  },
+  "original_footprint_equal": true,
+  "same_climate_settings": true,
+  "original_climate_artifact_hashes_unchanged": true,
+  "original_climate_file_count": 160,
+  "binary": "wepp_261204_wqbeta5",
+  "config_sha": "4c4e1412848b551a9611765f4fb93b53859caeb48bbb6038af7633c78597a8b5",
+  "client_job_ids": {
+    "watershed": "ba4b9501-33d6-45ec-8b29-d9a1c7deb35c",
+    "landuse": "bb177b67-8bab-4391-93b4-d47aa2476006",
+    "soils": "0f76459a-aee6-4898-b6ef-7d3ecaab516c",
+    "wepp": "0742a7be-5813-4973-85ed-8b2303378c4c",
+    "omni": "916cd64f-9157-4057-958a-b1f4b3dec4ff"
+  }
+}

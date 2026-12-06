@@ -1,3 +1,7 @@
+Completed — [Palouse tillage regional qualification](docs/work-packages/20261205_palouse_tillage_validation/artifacts/qualification/regional-20261206/README.md).
+
+Qualified and deployed on Forest — [Palouse Agriculture rotation redesign](docs/work-packages/20261205_palouse_rotation_redesign/package.md).
+
 Deployed on forest — [Configured project map overlays](docs/work-packages/20261204_configured_map_overlays/package.md).
 
 Implemented locally — [Multiple Scaling Reference Location](docs/work-packages/20261204_multiple_scaling_reference/package.md).
@@ -953,7 +957,7 @@ Implemented and exercised per-task stops on Forest. Production NFSv3 calibration
 
 ### Palouse Agriculture Internal Beta
 
-Implementation is in progress. The reviewed contract, exact catalog resolver and landcover provenance are in place. Winter wheat–spring barley–summer fallow is the approved class-82 rotation. The fertilizer program and native chemistry checks are pending. [Work package](docs/work-packages/20261202_palouse_agriculture/package.md) · [ExecPlan](docs/work-packages/20261202_palouse_agriculture/prompts/active/implementation.md)
+Implementation is in progress. The reviewed contract, exact catalog resolver and landcover provenance are in place. The operating beta assigns wheat–barley–fallow to class 82. The [next catalog design](docs/schemas/palouse-agriculture-rotations.md) replaces this with a watershed pixel-based default and owner overrides. The fertilizer program and native chemistry checks are pending. [Work package](docs/work-packages/20261202_palouse_agriculture/package.md) · [ExecPlan](docs/work-packages/20261202_palouse_agriculture/prompts/active/implementation.md)
 
 ### Pure CSS landing migration
 

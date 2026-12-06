@@ -1,0 +1,38 @@
+{
+  "project": "fractious-injustice",
+  "comparisons_original_to_final": {
+    "dem": true,
+    "map": true,
+    "geometry": true,
+    "climate": true,
+    "climate_files": true,
+    "landuse_footprint": true
+  },
+  "climate_files_checked": 160,
+  "climate_file_manifest_sha256": "95ca4b1ae2f53e5028919616c36012f7fc2b3d6bd95b232007b095ba11e1392c",
+  "manifest_hash_method": "SHA-256 of compact UTF-8 JSON path-to-SHA-256 mapping sorted by key",
+  "climate_first_year": 1986,
+  "climate_last_year": 2024,
+  "dem_sha256": "cd31e504754514d6202732d22e8351d60fd58ba9662421d019541bf3e5c47a95",
+  "source_landuse_hills": {
+    "82": 144,
+    "22": 1
+  },
+  "generated_landuse_hills": {
+    "22": 1,
+    "222": 144
+  },
+  "watershed_pixel_classification": {
+    "counts": {
+      "alternate-year-fallow": 0,
+      "annual": 8463,
+      "occasional-fallow": 0
+    },
+    "description": "Spring lentil (no-till) / winter wheat (mulch till) \u00b7 Reference N",
+    "family": "annual",
+    "reason": "plurality",
+    "sha256": "a2ca2fc893c591ae20304de6fa0b3741362c818c665277137a3caf6350c897c2",
+    "source": "dynamicAec_20180307.tif",
+    "treatment": "222"
+  }
+}

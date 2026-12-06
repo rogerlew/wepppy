@@ -422,6 +422,9 @@ class WeppPrepService:
         soil_items = list(soils.sub_iter())
         kslast_records = prepare_kslast_map(wepp, (key for key, _ in soil_items))
 
+        from wepppy.nodb.mods.palouse_ag.conductivity import hillslope_tillage
+        tillage = hillslope_tillage(wepp, soils)
+
         task_args_list = []
         for topaz_id, soil in soil_items:
             wepp_id = translator.wepp(top=int(topaz_id))
@@ -450,6 +453,7 @@ class WeppPrepService:
                     clip_soils_minimum_depth,
                     single_input_uploads_enabled(wepp) and int(soils.mode) == 5,
                     wepp.soil_input_capacity,
+                    tillage.get(topaz_id),
                 )
             )
 

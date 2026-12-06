@@ -1,0 +1,14 @@
+{
+  "H.wq.daily.parquet": {
+    "bytes": 1025289282,
+    "rows": 19914510
+  },
+  "loss_pw0.all_years.hill.parquet": {
+    "bytes": 108406,
+    "rows": 5655
+  },
+  "loss_pw0.out.parquet": {
+    "bytes": 1774,
+    "rows": 11
+  }
+}

@@ -177,10 +177,9 @@ docker compose --env-file docker/.env -f docker/docker-compose.prod.yml --profil
 
 Production Python services also fail startup unless the vendored
 `wepppyo3.wepp_interchange` shared object matches the SHA-256 pinned in
-`docker/wepppyo3-interchange-preflight.py`. The openwepp image publication workflow
-pins WEPPpyo3 `3b630643ba06bd40262285f206112c9d3ee32b21`, pairing interchange
-SHA-256 `1cb2cec6ecba762362d117982d448b397c900b9c3a1be742a0c3bbea16e3e62b`
-with climate SHA-256 `da1c323a7fa95f147b825a0fa38cfb006ef4f8319b489eb6f77ac7c4f49f7882`.
+`docker/wepppyo3-interchange-preflight.py`. The application and test images and the openwepp image publication workflow
+pin the same immutable WEPPpyo3 revision. The py312 package also includes the
+climate module paired with the previous daily chemistry release.
 Verify actual image imports before promotion. Update that pin together with the
 canonical `wepppyo3/release/linux/py312` artifact whenever the native
 interchange is intentionally refreshed.
@@ -339,7 +338,7 @@ Pin the production Compose build in `docker/Dockerfile` to the same native commi
 
 The isolated CI image also pins `WEPPPYO3_REF` in `docker/Dockerfile.test` so the baseline exercises the same interchange release as publication. Update both pins together.
 
-Daily chemistry, Gregorian HBP and large-watershed interchange use wepppyo3 revision `44dbe7e7204a626cfacbda6f427d4b8f71e0410e` with preflight SHA-256 `94da623c1a9747a73606f1cccd05de2ab5cc41dffca50327ecd63bbe86833164`.
+Palouse tillage conductivity, daily chemistry, Gregorian HBP and large-watershed interchange use WEPPpyo3 revision `4ca542e3456718f3a6303b96549ab2fbb42860da` with preflight SHA-256 `b3ec18bc8f961b43b06bdc14f9dc76d28553f841bb8550005a6cf0c60160caf4`. For Forest, stage the pinned py312 tree in a separate directory, and preserve the previous py312 tree and WEPPpy revision for rollback. Use the installed Forest development Compose configuration to switch the release bind and recreate all services using it together with the candidate application. Check the existing interchange preflight under the web and worker service identities and prepare a conventional or mulch-till hillslope with the actual worker. Restore the previous WEPPpy revision and its matching release bind together if either check fails. [Forest verification receipt](../docs/work-packages/20261205_palouse_rotation_redesign/artifacts/native-release-check.md)
 
 ## Redis durability policy + RQ DB9 deploy flush policy
 

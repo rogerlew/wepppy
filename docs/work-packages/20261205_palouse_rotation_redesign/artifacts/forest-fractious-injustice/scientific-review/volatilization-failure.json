@@ -1,0 +1,103 @@
+{
+  "rc": -8,
+  "ledger": [
+    "2009",
+    "5",
+    "3",
+    "1",
+    "2"
+  ],
+  "chem": [
+    "2009",
+    "5",
+    "3",
+    "1",
+    "10"
+  ],
+  "inputs": [
+    {
+      "key": 82,
+      "man_sha": "cf4b52a248c6188bb10bd946a19f6fff04ff2e3dc4df47f83de5f2d8537d39f2",
+      "soil_values_sha": "0160fdcb16e89359b7fc345fca22e53ff30ae202ea0d702da23ecedcede9150f",
+      "cli_sha": "e09a09b12aec4e2a1fe69a84d0a1ee50ba852e0ee1bc10015836e2f58ce74e89",
+      "slope_sha": "c3fdb1a26b6acfb1f8ec0542c8edd87d96e11d4a0ae9bd0a628576d41cd09e20",
+      "nearby_fertilizer": [
+        [
+          "2008-4-24",
+          67.25106937317973
+        ],
+        [
+          "2009-10-1",
+          72.85532515121139
+        ]
+      ]
+    },
+    {
+      "key": 212,
+      "man_sha": "cf4b52a248c6188bb10bd946a19f6fff04ff2e3dc4df47f83de5f2d8537d39f2",
+      "soil_values_sha": "0160fdcb16e89359b7fc345fca22e53ff30ae202ea0d702da23ecedcede9150f",
+      "cli_sha": "e09a09b12aec4e2a1fe69a84d0a1ee50ba852e0ee1bc10015836e2f58ce74e89",
+      "slope_sha": "c3fdb1a26b6acfb1f8ec0542c8edd87d96e11d4a0ae9bd0a628576d41cd09e20",
+      "nearby_fertilizer": [
+        [
+          "2008-4-24",
+          33.625534686589866
+        ],
+        [
+          "2009-10-1",
+          36.42766257790569
+        ]
+      ]
+    },
+    {
+      "key": 211,
+      "man_sha": "d4bc9b17aa52ae7875c83f694167674792d09c461e9737136bdc8668b5b1eaa8",
+      "soil_values_sha": "11f0cbf771a3d7199464161163702d86a188ae9e97c833898e49aa3964cf4608",
+      "cli_sha": "e09a09b12aec4e2a1fe69a84d0a1ee50ba852e0ee1bc10015836e2f58ce74e89",
+      "slope_sha": "c3fdb1a26b6acfb1f8ec0542c8edd87d96e11d4a0ae9bd0a628576d41cd09e20",
+      "nearby_fertilizer": [
+        [
+          "2008-4-24",
+          33.625534686589866
+        ],
+        [
+          "2009-10-1",
+          36.42766257790569
+        ]
+      ]
+    },
+    {
+      "key": 203,
+      "man_sha": "608cdd1dc35bd8057f8adeb25f5c577626cadc7011caf48f591ce53ed739d361",
+      "soil_values_sha": "1e4bcd70ad6fec4ff0b43fe484681fe72b91765545cdd2819e26e3504f929527",
+      "cli_sha": "e09a09b12aec4e2a1fe69a84d0a1ee50ba852e0ee1bc10015836e2f58ce74e89",
+      "slope_sha": "c3fdb1a26b6acfb1f8ec0542c8edd87d96e11d4a0ae9bd0a628576d41cd09e20",
+      "nearby_fertilizer": [
+        [
+          "2008-4-24",
+          67.25106937317973
+        ],
+        [
+          "2009-10-1",
+          72.85532515121139
+        ]
+      ]
+    }
+  ],
+  "failure_date": "2009-05-04",
+  "wepp_id": 138,
+  "topaz_id": 622,
+  "mukey": "68563",
+  "geometry_ha": 0.54,
+  "native_hillslope_sha256": "5aaf5c34f9f96448a62e13b5072e1d380455108e1ef5257c54d426546e2108ad",
+  "failed_production_sha256": {
+    "p138.err": "4084e2a376adfe30553ad7075d538bbb2e2019a4e6c5e110014a4b83436353bc",
+    "p138.run": "5a92294f4c9cffbeecf664999cb575378bbabf0876fafe7d311f403692b5b2ff",
+    "p138.man": "cf4b52a248c6188bb10bd946a19f6fff04ff2e3dc4df47f83de5f2d8537d39f2",
+    "p138.sol": "101270068aad0d1c64a1bddd842d77300400e6eec0d32063c8d6d80d78a1b460",
+    "p138.wq": "565cb44f726272fb9a783fd90322d18e0be833d0989345b98545cac4ad0686c6",
+    "p138.chm": "ab51cda61bb52d903fb7ed3fa35fa8951c4af14b989763f07943159e10ea51ff",
+    "p138.chmmgt": "c009804c1d52b8f99a2a00c9705c02fefaaf91f9c4009dc28be98f4a308b2073",
+    "p138.wq.dailyChemicals.txt": "31d0918e8074bc94d7143986f245537d833fd2445bdcc2a8439ed2823ec2f208"
+  }
+}

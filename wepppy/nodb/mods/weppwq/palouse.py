@@ -78,9 +78,9 @@ def _crop_references(runs, selected):
 def prepare_inputs(wepp, landuse, watershed, translator, runs: Path, soil_prefix: str, climate) -> dict:
     if wepp.multi_ofe or landuse.source_mapping != "palouse-agriculture" or landuse.custom_mapping_relpath:
         raise ValueError("Management-owned WEPP-WQ requires single-OFE Palouse Agriculture assignments.")
-    if wepp.wepp_bin != "wepp_261202_wqbeta4":
+    if wepp.wepp_bin not in {"wepp_261202_wqbeta4", "wepp_261204_wqbeta5"}:
         raise ValueError(
-            "Select wepp_261202_wqbeta4 in WEPP Advanced Options "
+            "Select wepp_261204_wqbeta5 in WEPP Advanced Options "
             "and rerun the parent and its Agriculture scenarios."
         )
     interchange = require_wepppyo3_interchange("Palouse Gregorian HBP export", "hbp_physical_day_calendar")

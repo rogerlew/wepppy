@@ -1,0 +1,30 @@
+{
+  "byte_identical_files": [
+    "_pups/omni/scenarios/agriculture_212/wepp/runs/crop",
+    "_pups/omni/scenarios/agriculture_212/wepp/runs/cropReferenceNumbers.dat",
+    "_pups/omni/scenarios/agriculture_212/wepp/runs/fert",
+    "_pups/omni/scenarios/agriculture_212/wepp/runs/gwcoeff.txt",
+    "_pups/omni/scenarios/agriculture_212/wepp/runs/p138.chm",
+    "_pups/omni/scenarios/agriculture_212/wepp/runs/p138.chmmgt",
+    "_pups/omni/scenarios/agriculture_212/wepp/runs/p138.man",
+    "_pups/omni/scenarios/agriculture_212/wepp/runs/p138.run",
+    "_pups/omni/scenarios/agriculture_212/wepp/runs/p138.wq",
+    "_pups/omni/scenarios/agriculture_212/wepp/runs/palouse.air",
+    "_pups/omni/scenarios/agriculture_212/wepp/runs/pest",
+    "_pups/omni/scenarios/agriculture_212/wepp/runs/pmetpara.txt",
+    "_pups/omni/scenarios/agriculture_212/wepp/runs/wepp_ui.txt",
+    "wepp/runs/p138.cli",
+    "wepp/runs/p138.slp"
+  ],
+  "case": "agriculture_212 / WEPP 138",
+  "changed_files": {
+    "p138.err": "The revision 4 native execution completed all 39 years.",
+    "p138.sol": "Only the Build Date comment differs. All numerical records are identical.",
+    "wq-selected-hillslopes.txt": "Controller completion marker. Earlier failed run said pending. New run records 144 selected IDs, including 138."
+  },
+  "completed": true,
+  "last_logged_simulation_year": 39,
+  "rev3_error_log_sha256": "4084e2a376adfe30553ad7075d538bbb2e2019a4e6c5e110014a4b83436353bc",
+  "rev4_log_sha256": "bdf2013073391c9ec30d0d43d3fe6465521cf7b99b32a38aaccd057b9944bc42",
+  "role_sha256": "3a2f358bbc0e2cea794f7e2286824f7848940467fbd7ebb0f2cd8e294af3e0f1"
+}

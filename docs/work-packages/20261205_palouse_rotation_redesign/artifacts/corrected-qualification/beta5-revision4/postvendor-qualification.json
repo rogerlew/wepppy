@@ -1,0 +1,125 @@
+{
+  "vendor_commit": "0cd90c86a830f4839fd008e179af16cb60a58073",
+  "wepppy_checkout": "42d2b708e10a4bcfd0c2ba9e4f7bca38eb98f7db",
+  "worker": "palouse-validation-vendored4-worker",
+  "checkout": {
+    "Source": "/workdir/palouse-postvendor4-qualified",
+    "Destination": "/workdir/wepppy",
+    "RW": false
+  },
+  "files": {
+    "wepp_261204_wqbeta5": "0ddc851517c0a2f1ba8e8f39c7e344599c46a9ffabee1947e99eb7236e9f62d7",
+    "wepp_261204_wqbeta5_hill": "3a2f358bbc0e2cea794f7e2286824f7848940467fbd7ebb0f2cd8e294af3e0f1",
+    "wepp_261204_wqbeta5.json": "536faaba50f7f181598c8ff65f408989c3f2d7e4ca84f11f0ccf633eab53c13f",
+    "wepp_261204_wqbeta5_hill.json": "aba93b181f19c6146a9ca924c9c6860e6d82f68e9eafc38d8ecd4cb9f95a1427"
+  },
+  "source_commit": "5e0e9702e012ca0b2f92590c3e41fbda172c6a76",
+  "first_rq_job_utc": "2026-12-06T04:57:22Z",
+  "last_rq_job_utc": "2026-12-06T05:04:24Z",
+  "projects": 45,
+  "executed_native_digests": 180,
+  "identical_model_inputs": 1710,
+  "identical_raw_physical_files": 1305,
+  "identical_daily_chemistry_files": 45,
+  "native_ledger_sha256": {
+    "f4-frequency-221": "eb3728f2afd3f1ab49fbd4002826508c608a7d8d0f12ae6372b80e6257d755e1",
+    "f4-frequency-222": "ecbc21c34997350b4a751cdeb4ce7fa0427a87763b656f35b6358e6a68254293",
+    "f4-frequency-231": "0e23c201223c6844f127d95ff33ab7a36be773fc57240a4cab31286e52ba31ed",
+    "f4-frequency-232": "1640f01129c5604f53b651fbf426713d7f68c19ca4336df3d6c6677fe7838e43",
+    "f4-frequency-233": "ce3190d9a3985aa30cfa2317b70a71053fd5bccf37c1fea36771628c0bde0961",
+    "f4-frequency-234": "2f79aa260468df9a61174d936940a778fdc249d4eedc6d0fca4529feb0e187ce",
+    "f4-frequency-235": "81ec5cce038b9a8c3728b0051e98fe51d99c0a8e869dda73092b7edb06fc3c1d",
+    "f4-frequency-236": "ce734184ddef403b22703fd12aaa497c5e144b08374b1a617f1fa1c1d643f88c",
+    "g4-regional-106152-2487278-201": "94f2638ebd5ee5f370cad587f07991b334c6262d40e78f2bf40cb2e58bd688c2",
+    "g4-regional-106152-2487278-203": "4ecc9c5c0789bbacf6817944476860157da1c9e124aa945fd861d70568519a3d",
+    "g4-regional-106152-2487278-82": "7aa5de8ece42bcb0c93b7ad481fe98185f4ab631732a0ec7240254304a126390",
+    "g4-regional-106152-68483-201": "718099388c8110bec1385596b7dfa79096f662a08f7e7cadefaf934f16b0dcaa",
+    "g4-regional-106152-68483-203": "0cbe8d27574f90bc0753e3dbfe007091683b0ec9982073921c016e4d124dd0ee",
+    "g4-regional-106152-68483-82": "f688039344a54792ac7be4034c1c1f701dfb1f39356beeb0b10f1b4b9ea29f35",
+    "g4-regional-106152-68497-201": "fe3b1be6025ae58bf8973c19cfaf93bb88f8cdc0f0ba35ac9e8f671c6478f744",
+    "g4-regional-106152-68497-203": "edfee48753cd7e829967d604eb54cb68a5ddd8eaa2c664246adb37a978bcb82d",
+    "g4-regional-106152-68497-82": "d28415e69a1a0ce76f7f07e0a3ddae42f31c9a276209f408ea2c3efdcb0673ec",
+    "g4-regional-106152-68563-201": "91aaac934fe27b2166f515226dc880da6612352728ebbc044d1bf73dd07451ef",
+    "g4-regional-106152-68563-203": "172e08e41499dad22cc4ae50467e51bd72dad0531c163c10a5b089705755afff",
+    "g4-regional-106152-68563-82": "9555671cda5970af5d33352add93bcc34de8bc4ef99dcb1369d116ad94c4c496",
+    "g4-regional-454338-2487278-201": "6e75e897b5d3001bbf5273f46d249e497e61992133e2ba2fa34f57d9ab023da1",
+    "g4-regional-454338-2487278-203": "225b8197999120eca14f891b37aea053ca4305050903ed5e9698bdb1f1063000",
+    "g4-regional-454338-2487278-82": "0ab48ff3ed6475394d6cd4f1feeaa2e6bec5a3477016933b397095fe6664c22d",
+    "g4-regional-454338-68483-201": "75cd7d984499f20428a33adf009b2b0a8ef2f764a00f6374821a9ab406ee8660",
+    "g4-regional-454338-68483-203": "ea4e244a5ab5e05b69311aa67badda6b217776fecdca51f778e19598d15d32c9",
+    "g4-regional-454338-68483-82": "7ee59fe8fb3f74fc1ebcb7bd35893f257fbedbe62e326049b5cbf7aae21d4df1",
+    "g4-regional-454338-68497-201": "2e831ff3739cd91b581c2f1ab08f88548f3d6e382a40538cfa8c770342726a24",
+    "g4-regional-454338-68497-203": "93322fa0a5a15a776d17cd4907266a370becb329f2e66a00973e7ee3d6f1cd2c",
+    "g4-regional-454338-68497-82": "d5aa4e7c5796b69a3c23b6bf30ef40fcd06d203cf18322c192721b43abc4071c",
+    "g4-regional-454338-68563-201": "596cfe88ea25391da11be354dc734730a27de32683fecea30c38b9d7f9540884",
+    "g4-regional-454338-68563-203": "771dc881617f20cc68126cebed78220cd95f189f98ea00cd128dc5b38996c30b",
+    "g4-regional-454338-68563-82": "07373a0d7555c51c61c95875ac9eac209c000ff7833a6b7dedece6d2b1651f14",
+    "g4-regional-456789-2487278-201": "8686c3075aeec4030c310464dae0371e18ec6fcbec7bf12f027d7fb45052df84",
+    "g4-regional-456789-2487278-203": "d89ec3936ff274913ee3d4dfff947d157ba99db8ab4ca804b7a4457fc4257dac",
+    "g4-regional-456789-2487278-82": "663e19e8301be1bdfd4a87e5ee7902dfcadc4040649eea301b518f604f06961b",
+    "g4-regional-456789-68483-201": "de57fd73a3cea509f517f4db55eaf8543ebbd4e33ca930d1eeb6e0f34f0dd86d",
+    "g4-regional-456789-68483-203": "6554806c7fe46cb93f0499cc1c8322ce3a16608930971a58fcda9e58efa9acf6",
+    "g4-regional-456789-68483-82": "cff4a39bf3046340b54cfdc724d188e5e6435800a23bc8ef59ede42f26b849f2",
+    "g4-regional-456789-68497-201": "102881d08d9ca0dd23b19647900207539a06f74bda381f19725992477a8f780d",
+    "g4-regional-456789-68497-203": "7e4797ac8476b4c74ce0720392b33746cd1d04801711412e446e27f5f01038d1",
+    "g4-regional-456789-68497-82": "ba59540cb426fb6f44d5f8955ac5b45680dee1da58c295a65bc5e4eaaf55237c",
+    "g4-regional-456789-68563-201": "0d393d61cc4d62ff8928a333e5663a1a2e71d0b84b86945a534ba24cbc61a365",
+    "g4-regional-456789-68563-203": "304637be3fb7d641c5d240e6b945d66aae165ed1b363d61e9d3ac5360d9757a3",
+    "g4-regional-456789-68563-82": "1579054dc3747a26ec75ea0d34b8669f3db38e0ef620123affbbccf64b603749"
+  },
+  "matching_tables_sha256": {
+    "frequency/frequency-annual.csv": "5725c63444579cf8f989c00af60d0e3eab474e2d0645a3a2519535d8a80fa806",
+    "frequency/frequency-state.csv": "4341e37b51302e283cb5ca455b6caf928291f7e23920751744d19c06299819c1",
+    "regional/annual.csv": "9c296524b75c7cfa19721f3efde93283c2d8c4bc460a63ebc64ede091dc6da77",
+    "regional/cases.csv": "eacffc0915a430fd4abf492c4cf17d4edf1175c6a39afff661d3fd0422c7bd44",
+    "regional/comparisons.csv": "0928a2f83f18d95fc34ab78370e9ff4f47cf80f770ef8cc09be5027c2670f370",
+    "regional/report.md": "63a3aebd44baf77a62988b9960da33516f907004e934ef34b7b6b3ce5005b241"
+  },
+  "regional_budgets": 72,
+  "frequency_budgets": 16,
+  "witness": {
+    "primary_job": "20218e85-f7a4-4cc6-90ac-8defa1d7dfb9",
+    "witness_job": "3dc71065-3075-484c-903b-23d9dbcc2e49",
+    "exact_matched_files": [
+      "wepp/runs/p2.run",
+      "wepp/runs/p2.cli",
+      "wepp/runs/p2.man",
+      "wepp/runs/p2.slp",
+      "wepp/runs/p2.chm",
+      "wepp/runs/p2.chmmgt",
+      "wepp/runs/p2.wq",
+      "wepp/runs/wq-selected-hillslopes.txt",
+      "wepp/runs/p2.wq.dailyChemicals.txt",
+      "wepp/runs/pmetpara.txt",
+      "wepp/runs/wepp_ui.txt",
+      "wepp/output/H2.wat.dat",
+      "wepp/output/H2.hbp",
+      "wepp/output/loss_pw0.txt"
+    ],
+    "years": 30,
+    "max_native_reconciliation_errors": {
+      "pass_volume_error_m3": 0.047842406999961895,
+      "event_wat_error_m3": 0.04783777155012103,
+      "pass_sediment_error_kg": 0.04820801446271972
+    }
+  },
+  "official_checker_sha256": "8c745176bae51f0e0d5c7ae2632684bbe5cfd83f99f94afc1f76a1c3e476e07e",
+  "archives": {
+    "projects": "6cf23d3ccc51e48c905207ff30cecf2c1ad5be9501da3d2b86cec48a138dec22",
+    "ledgers": "e73d4b8a5ba77f68813d31d778356bfaae89a010053daa000c7b101fe97e1a2a"
+  },
+  "integration_parents": {
+    "Palouse implementation": "2901efd2064eda63ae088f8b5e6fc1067e14a014",
+    "canonical WEPPpy vendor": "0cd90c86a830f4839fd008e179af16cb60a58073"
+  },
+  "checked_candidate_archives": {
+    "projects": {
+      "archive_sha256": "c67552139dc81a8d3e728519a3b12b0063e7315e1c425393dc1078d27564694f",
+      "matched": 3015
+    },
+    "ledgers": {
+      "archive_sha256": "043036b9f266f8ac753cba853427a0cd3f0e85eac2c8fcbe47d1de4bbf34b5af",
+      "matched": 44
+    }
+  }
+}
