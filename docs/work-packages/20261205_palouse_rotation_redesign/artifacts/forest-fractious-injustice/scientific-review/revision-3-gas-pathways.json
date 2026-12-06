@@ -43,7 +43,53 @@
         "p48.wq": "8d456a3e2868305e5f939aa097eeac61307f3c877b9fc7e7d84041e8ed08fdec",
         "palouse.air": "0c3c245d0ac5b13ddcce88e70a4bc25934d651689fb003e4676bc1a38d187b86"
       },
-      "daily_ledger_sha_matches_uninstrumented": true
+      "daily_ledger_sha_matches_uninstrumented": true,
+      "denitrification_moisture": {
+        "period_nitrogen_ledger_sha256": "58fd1325ea4467fb68d6667813df7ffe5cafdf6712903f8df7832286128610d8",
+        "positive_layer_days": 134707,
+        "days_with_positive_denitrification": 14245,
+        "denitrification_kg_ha": 3337.662710290784,
+        "minimum_observed_native_ratio": 0.4685314510426994,
+        "below_raw_ratio": {
+          "0.31": {
+            "positive_layer_days": 0,
+            "denitrification_kg_ha": 0.0
+          },
+          "0.4": {
+            "positive_layer_days": 0,
+            "denitrification_kg_ha": 0.0
+          },
+          "0.5": {
+            "positive_layer_days": 22768,
+            "denitrification_kg_ha": 1424.5495159127095
+          },
+          "0.6": {
+            "positive_layer_days": 31113,
+            "denitrification_kg_ha": 1907.5451002282607
+          },
+          "0.7": {
+            "positive_layer_days": 37378,
+            "denitrification_kg_ha": 2181.035632092189
+          },
+          "0.8": {
+            "positive_layer_days": 48342,
+            "denitrification_kg_ha": 2381.7909237333297
+          },
+          "0.9": {
+            "positive_layer_days": 59364,
+            "denitrification_kg_ha": 2535.0848172184196
+          },
+          "1": {
+            "positive_layer_days": 75511,
+            "denitrification_kg_ha": 2832.902292225892
+          },
+          "1.2": {
+            "positive_layer_days": 116533,
+            "denitrification_kg_ha": 3255.9722189626627
+          }
+        },
+        "top_layer_denitrification_kg_ha": 2938.6935758993495
+      }
     },
     "222": {
       "ledger_sha256": "ff6ecdd91ff7084b7d4122e25ff6a7b12092d1890b6d0d719aa9b782368892c6",
@@ -81,7 +127,54 @@
         "p48.wq": "8d456a3e2868305e5f939aa097eeac61307f3c877b9fc7e7d84041e8ed08fdec",
         "palouse.air": "0c3c245d0ac5b13ddcce88e70a4bc25934d651689fb003e4676bc1a38d187b86"
       },
-      "daily_ledger_sha_matches_uninstrumented": true
+      "daily_ledger_sha_matches_uninstrumented": true,
+      "denitrification_moisture": {
+        "period_nitrogen_ledger_sha256": "ff6ecdd91ff7084b7d4122e25ff6a7b12092d1890b6d0d719aa9b782368892c6",
+        "positive_layer_days": 134701,
+        "days_with_positive_denitrification": 14245,
+        "denitrification_kg_ha": 4279.6714012524135,
+        "minimum_observed_native_ratio": 0.4685314510426994,
+        "below_raw_ratio": {
+          "0.31": {
+            "positive_layer_days": 0,
+            "denitrification_kg_ha": 0.0
+          },
+          "0.4": {
+            "positive_layer_days": 0,
+            "denitrification_kg_ha": 0.0
+          },
+          "0.5": {
+            "positive_layer_days": 23378,
+            "denitrification_kg_ha": 1823.9597651045733
+          },
+          "0.6": {
+            "positive_layer_days": 31872,
+            "denitrification_kg_ha": 2532.847832394211
+          },
+          "0.7": {
+            "positive_layer_days": 38306,
+            "denitrification_kg_ha": 2927.2027828990904
+          },
+          "0.8": {
+            "positive_layer_days": 49417,
+            "denitrification_kg_ha": 3183.442268238472
+          },
+          "0.9": {
+            "positive_layer_days": 60116,
+            "denitrification_kg_ha": 3365.395560634064
+          },
+          "1": {
+            "positive_layer_days": 76167,
+            "denitrification_kg_ha": 3704.7659930416557
+          },
+          "1.2": {
+            "positive_layer_days": 116896,
+            "denitrification_kg_ha": 4193.275335154012
+          }
+        },
+        "top_layer_denitrification_kg_ha": 3852.0381760380697
+      }
     }
-  }
+  },
+  "denitrification_moisture_observer_sha256": "13656c004ebeff96704c54522eb292b0a2a8c0947999f76e808dc2855ae906ac"
 }
