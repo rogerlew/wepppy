@@ -127,3 +127,15 @@ def test_volunteer_termination_only_applies_to_spring_volunteer():
         check_phase_roles(volunteer, wheat[:-2] + (1, 115), 5)
     with pytest.raises(ValueError, match="volunteer termination"):
         check_phase_roles(volunteer[:-2] + (6, None), wheat, 5)
+
+
+def test_witness_binds_native_outputs_and_limits_parallel_export_roundoff():
+    from math import nextafter
+    from tools.palouse_tillage_report import compare_witness_records
+    base = dict(runoff_p_kg_ha=.11, runoff_mm=1.1, climate_hash="abc")
+    near = dict(base, runoff_p_kg_ha=nextafter(.11, 1.0))
+    assert 0 < compare_witness_records(base, near)["runoff_p_kg_ha"] < 1e-16
+    with pytest.raises(ValueError, match="four binary64"):
+        compare_witness_records(base, dict(near, runoff_p_kg_ha=.11000000001))
+    with pytest.raises(ValueError, match="runoff_mm differs"):
+        compare_witness_records(base, dict(near, runoff_mm=nextafter(1.1, 2.0)))

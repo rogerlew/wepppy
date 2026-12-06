@@ -273,13 +273,32 @@ def collect(root, checker=None):
     return case, annual, evidence
 
 
+def compare_witness_records(first, second):
+    """Measure rounding in the production four-thread sum of daily nutrient exports."""
+    require(first.keys() == second.keys(), "Witness output fields differ")
+    export_columns = {f"{route}_{nutrient}_kg_ha" for route in ("runoff", "sediment", "vertical")
+                      for nutrient in ("n", "p")}
+    observed = {}
+    for key, value in first.items():
+        other = second[key]
+        if key in export_columns:
+            step = max(math.ulp(value), math.ulp(other))
+            difference = abs(value - other)
+            require(difference <= 4 * step, f"Witness {key} differs by more than four binary64 ULPs")
+            observed[key] = difference
+        else:
+            require(value == other, f"Witness {key} differs")
+    return observed
+
+
 def compare_witness(root, witness, checker=None):
     """Compare independent queued executions, excluding the soil build timestamp."""
     require(root.resolve() != witness.resolve(), "Witness must be a separate project")
     a, a_years, a_manifest = collect(root, checker)
     b, b_years, b_manifest = collect(witness, checker)
-    require(a == b and a_years == b_years and a_manifest["job"] != b_manifest["job"],
-            "Witness selections or annual results differ")
+    require(a_manifest["job"] != b_manifest["job"], "Witness must have an independent RQ job")
+    rounding = [compare_witness_records(a, b)]
+    rounding.extend(compare_witness_records(x, y) for x, y in zip(a_years, b_years, strict=True))
     scope = ["wepp/runs/" + name for name in (
         "p2.run", "p2.cli", "p2.man", "p2.slp", "p2.chm", "p2.chmmgt", "p2.wq",
         "wq-selected-hillslopes.txt", "p2.wq.dailyChemicals.txt", "pmetpara.txt", "wepp_ui.txt")]
@@ -295,6 +314,7 @@ def compare_witness(root, witness, checker=None):
     require(decks[0] == decks[1], "Witness soil mismatch")
     return dict(primary=a_manifest["job"], witness=b_manifest, exact_input_output_matches=scope,
                 soil_ignored_comment="# Build Date:", matched_annual_years=len(a_years),
+                max_derived_export_difference_kg_ha={k: max(r[k] for r in rounding) for k in rounding[0]},
                 max_abs_errors={k: max(abs(r[k]) for r in a_years) for k in
                                 ("pass_volume_error_m3", "event_wat_error_m3", "pass_sediment_error_kg")})
 
