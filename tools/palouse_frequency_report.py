@@ -107,6 +107,9 @@ def verify_native_ledger(root, binary, events, harvests, checker, ledger_dir):
                      "p2.chm", "p2.chmmgt", "cropReferenceNumbers.dat", "palouse.air",
                      "pmetpara.txt", "wepp_ui.txt", "gwcoeff.txt", "tc.txt"):
             shutil.copyfile(runs / name, stage / name)
+        for name in ("chan.inp", "chntyp.txt", "snow.txt"):
+            if (runs / name).is_file():
+                shutil.copyfile(runs / name, stage / name)
         ledger = stage / "budget.csv"
         env = _hillslope_environment(cmd, stage, stage / "p2.run", "p2.wq")
         env["WEPP_WQ_BUDGET_FILE"] = str(ledger)

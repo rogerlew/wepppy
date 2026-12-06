@@ -1,0 +1,63 @@
+{
+  "project": "t4-regional-106152-68563-201",
+  "wepp_hill": 2,
+  "r3_stress_stream_sha256": "29dfbca7894837653cdf9f91c952508138f5d3ba024e20a18d814e2a9f6542c5",
+  "receipts": {
+    "published_rev3": {
+      "harvest_count": 20,
+      "year20_julian": 227,
+      "year20_yield_kg_m2": 0.384,
+      "changed_printed_yields": 0,
+      "physical_matches": [
+        "H2.loss.dat",
+        "H2.wat.dat",
+        "H2.plot.dat",
+        "H2.element.dat",
+        "H2.soil.dat",
+        "H2.ebe.dat",
+        "H2.hbp"
+      ],
+      "physical_total": 7
+    },
+    "published_rev4": {
+      "harvest_count": 20,
+      "year20_julian": 227,
+      "year20_yield_kg_m2": 0.383,
+      "changed_printed_yields": 1,
+      "physical_matches": [],
+      "physical_total": 7
+    },
+    "rev3_observe_only": {
+      "harvest_count": 20,
+      "year20_julian": 227,
+      "year20_yield_kg_m2": 0.384,
+      "changed_printed_yields": 0,
+      "physical_matches": [
+        "H2.loss.dat",
+        "H2.wat.dat",
+        "H2.plot.dat",
+        "H2.element.dat",
+        "H2.soil.dat",
+        "H2.ebe.dat",
+        "H2.hbp"
+      ],
+      "physical_total": 7
+    },
+    "rev4_prior_n_stress_only": {
+      "harvest_count": 20,
+      "year20_julian": 227,
+      "year20_yield_kg_m2": 0.384,
+      "changed_printed_yields": 0,
+      "physical_matches": [
+        "H2.loss.dat",
+        "H2.wat.dat",
+        "H2.plot.dat",
+        "H2.element.dat",
+        "H2.soil.dat",
+        "H2.ebe.dat",
+        "H2.hbp"
+      ],
+      "physical_total": 7
+    }
+  }
+}

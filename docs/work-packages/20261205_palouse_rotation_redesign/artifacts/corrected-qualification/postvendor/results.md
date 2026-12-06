@@ -1,5 +1,7 @@
 # Palouse Agriculture study after vendoring WEPP-WQ beta 5 revision 3
 
+This revision 3 study is the retained baseline for the subsequent revision 4 qualification. [Revision 4 treatment results and budget comparison](../beta5-revision4/results.md)
+
 The study uses the hillslope and watershed executables from the WEPPpy checkout. It repeats the 30-year production runs for eight Pullman fallow and fertilizer treatments and 36 regional tillage treatments, plus one independent duplicate. Climate, soil, management, nutrient inputs and the WEPP queue follow the same preparation path as the preceding candidate study. [Reproduction instructions](../reproduce.md) · [Candidate study](../beta5-revision3/results.md)
 
 ## Crop rotations and fertilizer
