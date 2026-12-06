@@ -1,0 +1,32 @@
+{
+  "base": {
+    "chemistry_rows": 36520,
+    "chemistry_wepp_ids": [
+      2
+    ],
+    "h2_10year_daily_surface_flux_means": {
+      "runoff_n": 0.0233,
+      "runoff_p": 0.1227
+    },
+    "h2_comparison_report_applied_n": 18.213831288952846,
+    "verified_native_termination": true
+  },
+  "child": {
+    "chemistry_rows": 73040,
+    "chemistry_wepp_ids": [
+      1,
+      2
+    ],
+    "h2_10year_daily_surface_flux_means": {
+      "runoff_n": 0.0349,
+      "runoff_p": 0.1187
+    },
+    "h2_comparison_report_applied_n": 36.427662575605694,
+    "verified_native_termination": true
+  },
+  "runid": "fx-omni-dde9181733",
+  "parent_rq_job": "c111f8be-38ff-42a8-a9f1-30c68c82989c",
+  "omni_parent_rq_job": "264b7841-70b5-4e18-a216-976065aa8f30",
+  "comparison_area_ha": 12.149,
+  "manifest_sha256": "1fe9d78935c13af3c3a50e86a75c42af3148e42ced570ab36bef0e5bbce176d6"
+}
