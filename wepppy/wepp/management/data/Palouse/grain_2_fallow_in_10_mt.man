@@ -279,8 +279,7 @@ Year 6
    227  # harvest date --- 8 / 15
    274  # planting date --- 10 /1
    0.1905  # row width
-   1   # residue man - <herbicide app>
-       115   #  4 / 25
+   6   # residue man - <none>
 
 
 #
