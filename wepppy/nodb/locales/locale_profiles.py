@@ -72,7 +72,7 @@ SOIL_SOURCE_RUNTIME: Mapping[str, str | None] = MappingProxyType({
 
 SHIPPED_MOD_IDS = frozenset({
     "ag_fields", "ash", "baer", "debris_flow", "disturbed", "general", "lt",
-    "omni", "portland", "rangeland_cover", "rap", "rap_ts", "revegetation",
+    "omni", "palouse_ag", "portland", "rangeland_cover", "rap", "rap_ts", "revegetation",
     "rhem", "rred", "seattle", "shrubland", "swat", "treatments", "treecanopy",
     "turkey", "weppwq",
 })
