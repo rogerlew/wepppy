@@ -1,0 +1,671 @@
+[
+  {
+    "case": "F1986-a-1",
+    "input_sha256": "8c5ff66ef435895a77616c81db3b31c38af97f04d10a2ec76afb477590db4f85",
+    "physical_files": 7,
+    "changed_physical_files": [],
+    "storm_differences": {},
+    "overflow_fields_rev3": 0,
+    "overflow_fields_rev4": 0,
+    "N_max_daily_delta_kg_ha": {
+      "opening": 0.0161227581629646,
+      "closing": 0.0161227581629646,
+      "gas": 5.587935447692871e-09
+    },
+    "N_max_delta_year_month_day_OFE": {
+      "opening": "1/11/4/1",
+      "closing": "1/11/3/1",
+      "gas": "1/3/30/1"
+    },
+    "P_max_daily_delta_kg_ha": {},
+    "P_max_delta_year_month_day_OFE": {},
+    "pesticide_max_daily_delta_kg_ha": {},
+    "pesticide_max_delta_year_month_day_OFE": {}
+  },
+  {
+    "case": "F1986-a-10",
+    "input_sha256": "2834d5f5defde9638840faf6c97171bfeaea790a86a100882c348c74c630ba79",
+    "physical_files": 7,
+    "changed_physical_files": [],
+    "storm_differences": {},
+    "overflow_fields_rev3": 0,
+    "overflow_fields_rev4": 0,
+    "N_max_daily_delta_kg_ha": {
+      "opening": 0.013758232140389737,
+      "closing": 0.013758232140389737,
+      "gas": 1.210719347000122e-08
+    },
+    "N_max_delta_year_month_day_OFE": {
+      "opening": "1/11/17/1",
+      "closing": "1/11/16/1",
+      "gas": "1/6/27/1"
+    },
+    "P_max_daily_delta_kg_ha": {},
+    "P_max_delta_year_month_day_OFE": {},
+    "pesticide_max_daily_delta_kg_ha": {},
+    "pesticide_max_delta_year_month_day_OFE": {}
+  },
+  {
+    "case": "F1986-a-17",
+    "input_sha256": "e4a3ab689fd22b6492071f52262f07d58d71ae8b3ef5880e7f241877873cecd8",
+    "physical_files": 7,
+    "changed_physical_files": [],
+    "storm_differences": {},
+    "overflow_fields_rev3": 0,
+    "overflow_fields_rev4": 0,
+    "N_max_daily_delta_kg_ha": {
+      "opening": 0.013307250588695752,
+      "closing": 0.013307250588695752,
+      "gas": 7.450580596923828e-09
+    },
+    "N_max_delta_year_month_day_OFE": {
+      "opening": "1/12/10/1",
+      "closing": "1/12/9/1",
+      "gas": "1/10/14/1"
+    },
+    "P_max_daily_delta_kg_ha": {},
+    "P_max_delta_year_month_day_OFE": {},
+    "pesticide_max_daily_delta_kg_ha": {},
+    "pesticide_max_delta_year_month_day_OFE": {}
+  },
+  {
+    "case": "F1986-a-8",
+    "input_sha256": "74b7a064bffd3dbc36b7e418a74ee6725e214e9a43147e1d6e83dba857b30569",
+    "physical_files": 7,
+    "changed_physical_files": [],
+    "storm_differences": {},
+    "overflow_fields_rev3": 0,
+    "overflow_fields_rev4": 0,
+    "N_max_daily_delta_kg_ha": {
+      "opening": 0.012043681057548383,
+      "closing": 0.012043681057548383,
+      "gas": 1.210719347000122e-08
+    },
+    "N_max_delta_year_month_day_OFE": {
+      "opening": "1/11/28/1",
+      "closing": "1/11/27/1",
+      "gas": "1/6/11/1"
+    },
+    "P_max_daily_delta_kg_ha": {},
+    "P_max_delta_year_month_day_OFE": {},
+    "pesticide_max_daily_delta_kg_ha": {},
+    "pesticide_max_delta_year_month_day_OFE": {}
+  },
+  {
+    "case": "G2008-0-056",
+    "input_sha256": "364121f72df76ac12faeb3a9099a1a0400caf5de153564c29ffe4ea552f87e61",
+    "physical_files": 7,
+    "changed_physical_files": [],
+    "storm_differences": {},
+    "overflow_fields_rev3": 0,
+    "overflow_fields_rev4": 0,
+    "N_max_daily_delta_kg_ha": {
+      "opening": 0.005050700448919088,
+      "closing": 0.005050700448919088,
+      "gas": 1.4901161193847656e-08,
+      "bottom": 5.4569682106375694e-12
+    },
+    "N_max_delta_year_month_day_OFE": {
+      "opening": "1/12/2/1",
+      "closing": "1/12/1/1",
+      "gas": "1/1/9/1",
+      "bottom": "1/1/11/1"
+    },
+    "P_max_daily_delta_kg_ha": {},
+    "P_max_delta_year_month_day_OFE": {},
+    "pesticide_max_daily_delta_kg_ha": {},
+    "pesticide_max_delta_year_month_day_OFE": {}
+  },
+  {
+    "case": "G2008-0-057",
+    "input_sha256": "364121f72df76ac12faeb3a9099a1a0400caf5de153564c29ffe4ea552f87e61",
+    "physical_files": 7,
+    "changed_physical_files": [],
+    "storm_differences": {},
+    "overflow_fields_rev3": 0,
+    "overflow_fields_rev4": 0,
+    "N_max_daily_delta_kg_ha": {
+      "opening": 0.005050700448919088,
+      "closing": 0.005050700448919088,
+      "gas": 1.4901161193847656e-08,
+      "bottom": 5.4569682106375694e-12
+    },
+    "N_max_delta_year_month_day_OFE": {
+      "opening": "1/12/2/1",
+      "closing": "1/12/1/1",
+      "gas": "1/1/9/1",
+      "bottom": "1/1/11/1"
+    },
+    "P_max_daily_delta_kg_ha": {},
+    "P_max_delta_year_month_day_OFE": {},
+    "pesticide_max_daily_delta_kg_ha": {},
+    "pesticide_max_delta_year_month_day_OFE": {}
+  },
+  {
+    "case": "G2008-0-058",
+    "input_sha256": "da253bed28c2527efea632385dc47ceb50b7e8f9a132864d692e3064333accb6",
+    "physical_files": 7,
+    "changed_physical_files": [],
+    "storm_differences": {},
+    "overflow_fields_rev3": 0,
+    "overflow_fields_rev4": 0,
+    "N_max_daily_delta_kg_ha": {
+      "opening": 0.005050700448919088,
+      "closing": 0.005050700448919088,
+      "gas": 2.9802322387695312e-08,
+      "bottom": 5.4569682106375694e-12
+    },
+    "N_max_delta_year_month_day_OFE": {
+      "opening": "1/12/2/1",
+      "closing": "1/12/1/1",
+      "gas": "1/1/9/1",
+      "bottom": "1/2/5/1"
+    },
+    "P_max_daily_delta_kg_ha": {},
+    "P_max_delta_year_month_day_OFE": {},
+    "pesticide_max_daily_delta_kg_ha": {},
+    "pesticide_max_delta_year_month_day_OFE": {}
+  },
+  {
+    "case": "G2008-0-059",
+    "input_sha256": "1f7e4e05e1587e9661c5b11dd1a60298560ca9902bc0243f432120bbb633e206",
+    "physical_files": 7,
+    "changed_physical_files": [],
+    "storm_differences": {},
+    "overflow_fields_rev3": 0,
+    "overflow_fields_rev4": 0,
+    "N_max_daily_delta_kg_ha": {
+      "opening": 0.004927680791297462,
+      "closing": 0.004927680791297462,
+      "gas": 1.4901161193847656e-08,
+      "bottom": 5.4569682106375694e-12
+    },
+    "N_max_delta_year_month_day_OFE": {
+      "opening": "1/12/2/1",
+      "closing": "1/12/1/1",
+      "gas": "1/1/11/1",
+      "bottom": "1/1/31/1"
+    },
+    "P_max_daily_delta_kg_ha": {},
+    "P_max_delta_year_month_day_OFE": {},
+    "pesticide_max_daily_delta_kg_ha": {},
+    "pesticide_max_delta_year_month_day_OFE": {}
+  },
+  {
+    "case": "G2008-0-060",
+    "input_sha256": "bb705d0ec1a38fa41a5ef67abde511b877a0a586ddc8fa1e828c85cf4d1803a6",
+    "physical_files": 7,
+    "changed_physical_files": [],
+    "storm_differences": {},
+    "overflow_fields_rev3": 0,
+    "overflow_fields_rev4": 0,
+    "N_max_daily_delta_kg_ha": {
+      "opening": 0.004927680791297462,
+      "closing": 0.004927680791297462,
+      "gas": 5.960464477539063e-08,
+      "bottom": 5.4569682106375694e-12
+    },
+    "N_max_delta_year_month_day_OFE": {
+      "opening": "1/12/2/1",
+      "closing": "1/12/1/1",
+      "gas": "1/1/7/1",
+      "bottom": "1/1/29/1"
+    },
+    "P_max_daily_delta_kg_ha": {},
+    "P_max_delta_year_month_day_OFE": {},
+    "pesticide_max_daily_delta_kg_ha": {},
+    "pesticide_max_delta_year_month_day_OFE": {}
+  },
+  {
+    "case": "G2008-0-061",
+    "input_sha256": "bb705d0ec1a38fa41a5ef67abde511b877a0a586ddc8fa1e828c85cf4d1803a6",
+    "physical_files": 7,
+    "changed_physical_files": [],
+    "storm_differences": {},
+    "overflow_fields_rev3": 0,
+    "overflow_fields_rev4": 0,
+    "N_max_daily_delta_kg_ha": {
+      "opening": 0.004927680791297462,
+      "closing": 0.004927680791297462,
+      "gas": 5.960464477539063e-08,
+      "bottom": 5.4569682106375694e-12
+    },
+    "N_max_delta_year_month_day_OFE": {
+      "opening": "1/12/2/1",
+      "closing": "1/12/1/1",
+      "gas": "1/1/7/1",
+      "bottom": "1/1/29/1"
+    },
+    "P_max_daily_delta_kg_ha": {},
+    "P_max_delta_year_month_day_OFE": {},
+    "pesticide_max_daily_delta_kg_ha": {},
+    "pesticide_max_delta_year_month_day_OFE": {}
+  },
+  {
+    "case": "G2008-0-062",
+    "input_sha256": "ed6a79bd6f33ed90a7d619c9eceaea75dce8235b8241445b9fb4c595a2e2e9f9",
+    "physical_files": 7,
+    "changed_physical_files": [],
+    "storm_differences": {},
+    "overflow_fields_rev3": 0,
+    "overflow_fields_rev4": 0,
+    "N_max_daily_delta_kg_ha": {
+      "opening": 0.005040636577177793,
+      "closing": 0.005040636577177793,
+      "gas": 2.9802322387695312e-08,
+      "bottom": 2.9103830456733704e-11
+    },
+    "N_max_delta_year_month_day_OFE": {
+      "opening": "1/12/2/1",
+      "closing": "1/12/1/1",
+      "gas": "1/1/9/1",
+      "bottom": "1/1/9/1"
+    },
+    "P_max_daily_delta_kg_ha": {},
+    "P_max_delta_year_month_day_OFE": {},
+    "pesticide_max_daily_delta_kg_ha": {},
+    "pesticide_max_delta_year_month_day_OFE": {}
+  },
+  {
+    "case": "G2008-0-063",
+    "input_sha256": "ed6a79bd6f33ed90a7d619c9eceaea75dce8235b8241445b9fb4c595a2e2e9f9",
+    "physical_files": 7,
+    "changed_physical_files": [],
+    "storm_differences": {},
+    "overflow_fields_rev3": 0,
+    "overflow_fields_rev4": 0,
+    "N_max_daily_delta_kg_ha": {
+      "opening": 0.005040636577177793,
+      "closing": 0.005040636577177793,
+      "gas": 2.9802322387695312e-08,
+      "bottom": 2.9103830456733704e-11
+    },
+    "N_max_delta_year_month_day_OFE": {
+      "opening": "1/12/2/1",
+      "closing": "1/12/1/1",
+      "gas": "1/1/9/1",
+      "bottom": "1/1/9/1"
+    },
+    "P_max_daily_delta_kg_ha": {},
+    "P_max_delta_year_month_day_OFE": {},
+    "pesticide_max_daily_delta_kg_ha": {},
+    "pesticide_max_delta_year_month_day_OFE": {}
+  },
+  {
+    "case": "G2008-0-064",
+    "input_sha256": "01751a1194275443e2ecb51229a002b4473aa2c8bfb301556abc1a26173e867a",
+    "physical_files": 7,
+    "changed_physical_files": [],
+    "storm_differences": {},
+    "overflow_fields_rev3": 0,
+    "overflow_fields_rev4": 0,
+    "N_max_daily_delta_kg_ha": {
+      "opening": 0.005040636577177793,
+      "closing": 0.005040636577177793,
+      "bottom": 1.3969838619232178e-09,
+      "gas": 2.2351741790771484e-08
+    },
+    "N_max_delta_year_month_day_OFE": {
+      "opening": "1/12/2/1",
+      "closing": "1/12/1/1",
+      "bottom": "1/1/10/1",
+      "gas": "1/1/10/1"
+    },
+    "P_max_daily_delta_kg_ha": {},
+    "P_max_delta_year_month_day_OFE": {},
+    "pesticide_max_daily_delta_kg_ha": {},
+    "pesticide_max_delta_year_month_day_OFE": {}
+  },
+  {
+    "case": "G2008-0-065",
+    "input_sha256": "5a5633bd9ec5a57331cd5aa13f4e7676b77b549f70aa47700b78b42cbd3207e8",
+    "physical_files": 7,
+    "changed_physical_files": [],
+    "storm_differences": {},
+    "overflow_fields_rev3": 0,
+    "overflow_fields_rev4": 0,
+    "N_max_daily_delta_kg_ha": {
+      "opening": 0.004936741344863549,
+      "closing": 0.004936741344863549,
+      "bottom": 5.4569682106375694e-12,
+      "gas": 1.1175870895385742e-08
+    },
+    "N_max_delta_year_month_day_OFE": {
+      "opening": "1/12/2/1",
+      "closing": "1/12/1/1",
+      "bottom": "1/1/29/1",
+      "gas": "1/1/11/1"
+    },
+    "P_max_daily_delta_kg_ha": {},
+    "P_max_delta_year_month_day_OFE": {},
+    "pesticide_max_daily_delta_kg_ha": {},
+    "pesticide_max_delta_year_month_day_OFE": {}
+  },
+  {
+    "case": "G2008-0-066",
+    "input_sha256": "18c7f61b528ca30e736bd77f93b523db80d3fbdf97d3e79aac8363a82b492399",
+    "physical_files": 7,
+    "changed_physical_files": [],
+    "storm_differences": {},
+    "overflow_fields_rev3": 0,
+    "overflow_fields_rev4": 0,
+    "N_max_daily_delta_kg_ha": {
+      "opening": 0.004936741344863549,
+      "closing": 0.004936741344863549,
+      "bottom": 9.313225746154785e-10,
+      "gas": 2.2351741790771484e-08
+    },
+    "N_max_delta_year_month_day_OFE": {
+      "opening": "1/12/2/1",
+      "closing": "1/12/1/1",
+      "bottom": "1/1/10/1",
+      "gas": "1/1/10/1"
+    },
+    "P_max_daily_delta_kg_ha": {},
+    "P_max_delta_year_month_day_OFE": {},
+    "pesticide_max_daily_delta_kg_ha": {},
+    "pesticide_max_delta_year_month_day_OFE": {}
+  },
+  {
+    "case": "G2008-0-067",
+    "input_sha256": "0562de50c9718bddc05f3a63718360b63f9e4445a807ea4c546e1456db6ea4ac",
+    "physical_files": 7,
+    "changed_physical_files": [],
+    "storm_differences": {},
+    "overflow_fields_rev3": 0,
+    "overflow_fields_rev4": 0,
+    "N_max_daily_delta_kg_ha": {
+      "opening": 0.004936741344863549,
+      "closing": 0.004936741344863549,
+      "gas": 1.4901161193847656e-08,
+      "bottom": 5.4569682106375694e-12
+    },
+    "N_max_delta_year_month_day_OFE": {
+      "opening": "1/12/2/1",
+      "closing": "1/12/1/1",
+      "gas": "1/1/10/1",
+      "bottom": "1/1/11/1"
+    },
+    "P_max_daily_delta_kg_ha": {},
+    "P_max_delta_year_month_day_OFE": {},
+    "pesticide_max_daily_delta_kg_ha": {},
+    "pesticide_max_delta_year_month_day_OFE": {}
+  },
+  {
+    "case": "G2008-0-068",
+    "input_sha256": "dcd405ce91cd63e561c3b9917a254cb8cb45c42a84f382eb82fca27cc22dfd60",
+    "physical_files": 7,
+    "changed_physical_files": [],
+    "storm_differences": {},
+    "overflow_fields_rev3": 0,
+    "overflow_fields_rev4": 0,
+    "N_max_daily_delta_kg_ha": {
+      "opening": 0.004860460918280296,
+      "closing": 0.004860460918280296,
+      "gas": 2.9802322387695312e-08,
+      "bottom": 5.4569682106375694e-12
+    },
+    "N_max_delta_year_month_day_OFE": {
+      "opening": "1/12/2/1",
+      "closing": "1/12/1/1",
+      "gas": "1/1/7/1",
+      "bottom": "1/1/30/1"
+    },
+    "P_max_daily_delta_kg_ha": {},
+    "P_max_delta_year_month_day_OFE": {},
+    "pesticide_max_daily_delta_kg_ha": {},
+    "pesticide_max_delta_year_month_day_OFE": {}
+  },
+  {
+    "case": "G2008-0-069",
+    "input_sha256": "527bdec5a0b24323ac3f12188a4fe14ac023e91f4b42c61a392aa192735a31c3",
+    "physical_files": 7,
+    "changed_physical_files": [],
+    "storm_differences": {},
+    "overflow_fields_rev3": 0,
+    "overflow_fields_rev4": 0,
+    "N_max_daily_delta_kg_ha": {
+      "opening": 0.004860460918280296,
+      "closing": 0.004860460918280296,
+      "gas": 2.9802322387695312e-08,
+      "bottom": 7.275957614183426e-12
+    },
+    "N_max_delta_year_month_day_OFE": {
+      "opening": "1/12/2/1",
+      "closing": "1/12/1/1",
+      "gas": "1/1/7/1",
+      "bottom": "1/1/9/1"
+    },
+    "P_max_daily_delta_kg_ha": {},
+    "P_max_delta_year_month_day_OFE": {},
+    "pesticide_max_daily_delta_kg_ha": {},
+    "pesticide_max_delta_year_month_day_OFE": {}
+  },
+  {
+    "case": "G2008-0-070",
+    "input_sha256": "dc5ce446d62de4b559fc9d8839b11f9442ca91518d00d0f1358d70ddbfaf45e2",
+    "physical_files": 7,
+    "changed_physical_files": [],
+    "storm_differences": {},
+    "overflow_fields_rev3": 0,
+    "overflow_fields_rev4": 0,
+    "N_max_daily_delta_kg_ha": {
+      "opening": 0.004860460918280296,
+      "closing": 0.004860460918280296,
+      "bottom": 9.313225746154785e-10,
+      "gas": 1.4901161193847656e-08
+    },
+    "N_max_delta_year_month_day_OFE": {
+      "opening": "1/12/2/1",
+      "closing": "1/12/1/1",
+      "bottom": "1/1/10/1",
+      "gas": "1/9/30/1"
+    },
+    "P_max_daily_delta_kg_ha": {},
+    "P_max_delta_year_month_day_OFE": {},
+    "pesticide_max_daily_delta_kg_ha": {},
+    "pesticide_max_delta_year_month_day_OFE": {}
+  },
+  {
+    "case": "dry-off",
+    "input_sha256": "c3667297880bd60a42ad4b7f9c55010f582382bf97594f70f5545d046c49e903",
+    "physical_files": 7,
+    "changed_physical_files": []
+  },
+  {
+    "case": "enriched-P",
+    "input_sha256": "069f12daefbb70d391fbbfacd831a0603600f0bb298f67635203ef2a14323be6",
+    "physical_files": 7,
+    "changed_physical_files": [],
+    "overflow_fields_rev3": 1095,
+    "overflow_fields_rev4": 1095,
+    "N_max_daily_delta_kg_ha": {
+      "opening": 5.234833849954157e-06,
+      "closing": 5.234833849954157e-06,
+      "gas": 2.2737367544323206e-12
+    },
+    "N_max_delta_year_month_day_OFE": {
+      "opening": "3/8/21/1",
+      "closing": "3/8/20/1",
+      "gas": "2/9/14/1"
+    },
+    "P_max_daily_delta_kg_ha": {
+      "closing": 4.76837158203125e-07,
+      "opening": 4.76837158203125e-07
+    },
+    "P_max_delta_year_month_day_OFE": {
+      "closing": "2/7/29/1",
+      "opening": "2/7/30/1"
+    },
+    "pesticide_max_daily_delta_kg_ha": {},
+    "pesticide_max_delta_year_month_day_OFE": {}
+  },
+  {
+    "case": "legume",
+    "input_sha256": "c3667297880bd60a42ad4b7f9c55010f582382bf97594f70f5545d046c49e903",
+    "physical_files": 7,
+    "changed_physical_files": [],
+    "overflow_fields_rev3": 0,
+    "overflow_fields_rev4": 0,
+    "N_max_daily_delta_kg_ha": {
+      "opening": 5.234833849954157e-06,
+      "closing": 5.234833849954157e-06,
+      "gas": 2.2737367544323206e-12
+    },
+    "N_max_delta_year_month_day_OFE": {
+      "opening": "3/8/21/1",
+      "closing": "3/8/20/1",
+      "gas": "2/9/14/1"
+    },
+    "P_max_daily_delta_kg_ha": {
+      "closing": 3.725290298461914e-09,
+      "opening": 3.725290298461914e-09
+    },
+    "P_max_delta_year_month_day_OFE": {
+      "closing": "2/10/28/1",
+      "opening": "2/10/29/1"
+    },
+    "pesticide_max_daily_delta_kg_ha": {},
+    "pesticide_max_delta_year_month_day_OFE": {}
+  },
+  {
+    "case": "low-P",
+    "input_sha256": "751c8dd306b98222c538d35943d32e565916337b7c4a27c3cbb9584fa9786422",
+    "physical_files": 7,
+    "changed_physical_files": [],
+    "overflow_fields_rev3": 0,
+    "overflow_fields_rev4": 0,
+    "N_max_daily_delta_kg_ha": {
+      "opening": 5.234833849954157e-06,
+      "closing": 5.234833849954157e-06,
+      "gas": 2.2737367544323206e-12
+    },
+    "N_max_delta_year_month_day_OFE": {
+      "opening": "3/8/21/1",
+      "closing": "3/8/20/1",
+      "gas": "2/9/14/1"
+    },
+    "P_max_daily_delta_kg_ha": {
+      "closing": 8.263612016889965e-12,
+      "opening": 8.263612016889965e-12
+    },
+    "P_max_delta_year_month_day_OFE": {
+      "closing": "3/9/13/1",
+      "opening": "3/9/14/1"
+    },
+    "pesticide_max_daily_delta_kg_ha": {},
+    "pesticide_max_delta_year_month_day_OFE": {}
+  },
+  {
+    "case": "nonlegume",
+    "input_sha256": "c3c31e27a541cff414dfd9913f11303f6e625b0100d2b38607e10e6e3be1ac41",
+    "physical_files": 7,
+    "changed_physical_files": [],
+    "overflow_fields_rev3": 0,
+    "overflow_fields_rev4": 0,
+    "N_max_daily_delta_kg_ha": {
+      "opening": 5.234834304701508e-06,
+      "closing": 5.234834304701508e-06,
+      "gas": 9.094947017729282e-13,
+      "bottom": 8.881784197001252e-16,
+      "lateral_out": 1.0658141036401503e-14
+    },
+    "N_max_delta_year_month_day_OFE": {
+      "opening": "3/8/21/1",
+      "closing": "3/8/20/1",
+      "gas": "3/9/27/1",
+      "bottom": "3/7/8/1",
+      "lateral_out": "3/7/8/1"
+    },
+    "P_max_daily_delta_kg_ha": {
+      "closing": 3.725290298461914e-09,
+      "opening": 3.725290298461914e-09
+    },
+    "P_max_delta_year_month_day_OFE": {
+      "closing": "2/10/28/1",
+      "opening": "2/10/29/1"
+    },
+    "pesticide_max_daily_delta_kg_ha": {},
+    "pesticide_max_delta_year_month_day_OFE": {}
+  },
+  {
+    "case": "routed",
+    "input_sha256": "df734b3daeea2dd763200606221d531d5bc243be984a2198a777f4fc663850a7",
+    "physical_files": 7,
+    "changed_physical_files": [],
+    "overflow_fields_rev3": 0,
+    "overflow_fields_rev4": 0,
+    "N_max_daily_delta_kg_ha": {
+      "opening": 2.425125265403949e-05,
+      "closing": 2.425125265403949e-05,
+      "gas": 1.2596501619555056e-10,
+      "bottom": 4.547473508864641e-13,
+      "lateral_out": 3.637978807091713e-11,
+      "lateral_in": 3.637978807091713e-11,
+      "runoff": 2.9103830456733704e-11,
+      "sediment": 2.9802322387695312e-08
+    },
+    "N_max_delta_year_month_day_OFE": {
+      "opening": "2025/11/23/7",
+      "closing": "2025/11/22/7",
+      "gas": "2020/9/28/5",
+      "bottom": "2020/4/20/12",
+      "lateral_out": "2024/1/19/11",
+      "lateral_in": "2024/1/19/12",
+      "runoff": "2023/12/2/7",
+      "sediment": "2021/1/12/15"
+    },
+    "P_max_daily_delta_kg_ha": {
+      "closing": 9.414777650817996e-07,
+      "opening": 9.414777650817996e-07,
+      "lateral_out": 1.862645149230957e-09,
+      "lateral_in": 1.862645149230957e-09,
+      "runoff": 7.450580596923828e-09,
+      "bottom": 2.842170943040401e-14
+    },
+    "P_max_delta_year_month_day_OFE": {
+      "closing": "2024/1/11/7",
+      "opening": "2024/1/12/7",
+      "lateral_out": "2024/1/18/11",
+      "lateral_in": "2024/1/18/12",
+      "runoff": "2025/12/18/11",
+      "bottom": "2025/11/9/2"
+    },
+    "pesticide_max_daily_delta_kg_ha": {},
+    "pesticide_max_delta_year_month_day_OFE": {}
+  },
+  {
+    "case": "routed-off",
+    "input_sha256": "df734b3daeea2dd763200606221d531d5bc243be984a2198a777f4fc663850a7",
+    "physical_files": 7,
+    "changed_physical_files": []
+  },
+  {
+    "case": "zero-P",
+    "input_sha256": "c1654bf4b7cbe3f080fd135a08ab0c4555ed5fc7d4dad8e20303988d79af60f3",
+    "physical_files": 7,
+    "changed_physical_files": [],
+    "overflow_fields_rev3": 0,
+    "overflow_fields_rev4": 0,
+    "N_max_daily_delta_kg_ha": {
+      "opening": 5.234833849954157e-06,
+      "closing": 5.234833849954157e-06,
+      "gas": 2.2737367544323206e-12
+    },
+    "N_max_delta_year_month_day_OFE": {
+      "opening": "3/8/21/1",
+      "closing": "3/8/20/1",
+      "gas": "2/9/14/1"
+    },
+    "P_max_daily_delta_kg_ha": {
+      "closing": 9.333956385582098e-10,
+      "opening": 9.333956385582098e-10
+    },
+    "P_max_delta_year_month_day_OFE": {
+      "closing": "3/10/26/1",
+      "opening": "3/10/27/1"
+    },
+    "pesticide_max_daily_delta_kg_ha": {},
+    "pesticide_max_delta_year_month_day_OFE": {}
+  }
+]
