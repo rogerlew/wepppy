@@ -1,6 +1,6 @@
 # Palouse Agriculture rotation redesign
 
-Implemented and qualified with WEPP-WQ beta 5 revision 3. The comparisons verify the modeled field operations, nutrient budgets and tillage responses on the selected fixtures. Regional field calibration remains open. [Release results and limits](artifacts/corrected-qualification/beta5-revision3/results.md)
+The implementation is qualified on Forest with WEPP-WQ beta 5 revision 4. The post-vendoring matrix passed the original nitrogen and phosphorus criteria in all 44 distinct controls. The 39-year same-climate watershed rebuild and all 14 Agriculture scenarios completed, including the formerly failing mulch-till Reduced N treatment. Modeled treatment comparisons remain subject to field calibration. [Regional study](artifacts/corrected-qualification/beta5-revision4/results.md) · [Forest scientific audit](artifacts/forest-fractious-injustice/scientific-review/revision-4/site-results.md) · [API and report verification](artifacts/forest-fractious-injustice/revision4/api-run.md)
 
 Give a Palouse project owner a defensible choice of cropping history, tillage and nutrient program. The current catalog assigns one treatment to generic cultivated land. The replacement separates identifying cropland from deciding how to manage it. [Mapping contract](../../schemas/palouse-agriculture-rotations.md) · [Decision record](../../adrs/ADR-0169-palouse-rotation-selection.md)
 
