@@ -1,0 +1,43 @@
+{
+  "role_sha256": "3a2f358bbc0e2cea794f7e2286824f7848940467fbd7ebb0f2cd8e294af3e0f1",
+  "release_deck_inputs_sha256": {
+    "p138.run": "5a92294f4c9cffbeecf664999cb575378bbabf0876fafe7d311f403692b5b2ff",
+    "p138.man": "cf4b52a248c6188bb10bd946a19f6fff04ff2e3dc4df47f83de5f2d8537d39f2",
+    "p138.sol": {
+      "frozen_sha256": "101270068aad0d1c64a1bddd842d77300400e6eec0d32063c8d6d80d78a1b460",
+      "actual_sha256": "50a935d795ef2e5c04c74ef1ba4a2a10298cff7b3604b2dcbc91bbf339f4b5ed",
+      "changed_lines": [
+        [
+          "# Build Date: 2026-12-06 04:03:26.588308",
+          "# Build Date: 2026-12-06 05:52:49.865507"
+        ]
+      ]
+    },
+    "p138.wq": "565cb44f726272fb9a783fd90322d18e0be833d0989345b98545cac4ad0686c6",
+    "p138.chmmgt": "c009804c1d52b8f99a2a00c9705c02fefaaf91f9c4009dc28be98f4a308b2073",
+    "p138.chm": "ab51cda61bb52d903fb7ed3fa35fa8951c4af14b989763f07943159e10ea51ff",
+    "p138.slp": "c3fdb1a26b6acfb1f8ec0542c8edd87d96e11d4a0ae9bd0a628576d41cd09e20",
+    "p138.cli": "e09a09b12aec4e2a1fe69a84d0a1ee50ba852e0ee1bc10015836e2f58ce74e89",
+    "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pmetpara.txt": "d76cc6d77e6ede324f4104a00ff0b1ae340df664f2e3355e8b5a896dacbcd7f3",
+    "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+    "crop": "66ac6c2d5c05372b92cb240218674f765484917531d381b0babd6fe109142d1f",
+    "cropReferenceNumbers.dat": "a35ba64a8a82dedb0a6d9141ae7e6d1fde0508b0cb548302fb586ec3c2e057c7",
+    "fert": "a6a9dbe073df7f85c4332081a9d2fbcd7c99d67ceb8f77a9fa22a8da1ba0f976",
+    "palouse.air": "0c3c245d0ac5b13ddcce88e70a4bc25934d651689fb003e4676bc1a38d187b86",
+    "pest": "580ec8685a60a44552c976864aa142f8ff9d6426a3655c21714c3b84d3ccd623"
+  },
+  "release_candidate_and_live_outputs_sha256": {
+    "_pups/omni/scenarios/agriculture_212/wepp/output/H138.ebe.dat": "708d5662687b0947975a4119760694fe693042552a623fe10901a2e5f4a8178d",
+    "_pups/omni/scenarios/agriculture_212/wepp/output/H138.element.dat": "b5cdc7fa50d46e4836bad71f60847fba6bb4ac929abe3d224bc5fdac37a5de5b",
+    "_pups/omni/scenarios/agriculture_212/wepp/output/H138.hbp": "14f636ebd5dbf1e00a8084b123bd3d6a285672953458a6f60fe0aafc51ffaa6c",
+    "_pups/omni/scenarios/agriculture_212/wepp/output/H138.loss.dat": "de589e54faa263ae16460cd94e0c0de0528130e6c8911b74622d3aaabf0ce92d",
+    "_pups/omni/scenarios/agriculture_212/wepp/output/H138.plot.dat": "cab7a7c7864a907df75499cd0fdf6e85a525b2398d921c2b7d3248d5144f9c72",
+    "_pups/omni/scenarios/agriculture_212/wepp/output/H138.soil.dat": "ac4b816eee6dffeeacc1fcdbe8dccf41e84330aeca588c245fcc83f51415c313",
+    "_pups/omni/scenarios/agriculture_212/wepp/output/H138.wat.dat": "d27a96419a3ca70d044521489d89aee4b8f6c73562d002071f7435e0474181dc",
+    "_pups/omni/scenarios/agriculture_212/wepp/runs/p138.wq.dailyChemicals.txt": "f9161a14582f5ed64a03a46d4dff8bab5a8c4fd7e977b214bc5194157e133093"
+  },
+  "completed_years": 39,
+  "release_candidate_checker_exit": 0,
+  "release_candidate_ledger_sha256": "72c70e3f0d70ee88dacb1fd05774f0329a2ac87e9bcc4a5199692976eb89a298"
+}
