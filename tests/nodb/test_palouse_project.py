@@ -69,14 +69,15 @@ def test_saved_palouse_beta3_requires_a_paired_rerun(tmp_path):
                        None, None, tmp_path, "", None)
 
 
-def test_palouse_rejects_an_interchange_without_gregorian_exports(tmp_path, monkeypatch):
+@pytest.mark.parametrize("binary", ["wepp_261202_wqbeta4", "wepp_261204_wqbeta5"])
+def test_palouse_rejects_an_interchange_without_gregorian_exports(tmp_path, binary, monkeypatch):
     from types import SimpleNamespace
     from wepppy.nodb.mods.weppwq.palouse import prepare_inputs
     from wepppy.wepp.interchange import _rust_interchange as native
 
     monkeypatch.setattr(native, "_import_wepppyo3_interchange", lambda: SimpleNamespace())
     with pytest.raises(native.WeppInterchangeUnavailableError, match="hbp_physical_day_calendar"):
-        prepare_inputs(SimpleNamespace(multi_ofe=False, wepp_bin="wepp_261202_wqbeta4"),
+        prepare_inputs(SimpleNamespace(multi_ofe=False, wepp_bin=binary),
                        SimpleNamespace(source_mapping="palouse-agriculture", custom_mapping_relpath=None),
                        None, None, tmp_path, "", None)
 

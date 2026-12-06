@@ -8,6 +8,8 @@
 - [ ] Implement explicit generic-cropland assignment and catalog resolution across all consumers.
 - [ ] Qualify generated calendars, native results, reports and visible selection behavior. Complete independent correctness review.
 
+- [x] Qualified the operating wheat/barley/fallow reference-N tillage treatments across 36 cases. [Regional results](../20261205_palouse_tillage_validation/artifacts/qualification/regional-20261206/README.md)
+
 ## Decisions and open evidence
 
 The three groups describe representative fallow frequencies; the middle group contains two distinct physical schedules. Old beta keys and default rates may be replaced. Crop-specific records take precedence over a tillage label. The exact occasional-fallow sequences, qualifying tillage variants, numerical nutrient rates and reductions remain open. [Scientific and UX contract](../../schemas/palouse-agriculture-rotations.md)

@@ -6,7 +6,7 @@ A project owner can choose a representative management history for generic cropl
 
 - [x] 2026-12-05 UTC — Scoped design and acceptance evidence.
 - [x] 2026-12-05 — Implemented SSURGO surface conductivity by management in staged single-OFE soils and compared the conventional Rust estimate with native zero-input estimation.
-- [ ] Qualify the current catalog through the [production tillage validation package](../../../20261205_palouse_tillage_validation/package.md). The preliminary direct-deck study supplied candidate fixtures.
+- [x] Qualified the current catalog through the [production tillage validation package](../../../20261205_palouse_tillage_validation/package.md). The preliminary direct-deck study supplied candidate fixtures.
 - [ ] Source and qualify treatments.
 - [ ] Implement assignment and build native artifacts.
 - [ ] Exercise real projects, complete review and record release disposition.

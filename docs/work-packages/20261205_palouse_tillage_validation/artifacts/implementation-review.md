@@ -1,0 +1,13 @@
+# Implementation review and dispositions
+
+| Review | Finding | Disposition |
+|---|---|---|
+| Architecture | A named queue on shared Redis would let child jobs reach ordinary workers. | All submissions and children used the default queue in a dedicated Redis instance. Separate private mounts held run state and coordination. |
+| Architecture | Worker repeatability, authenticated submission and browser verification have different evidence requirements. The donor's saved working directory needs checking. | Both fresh projects exercised the ordinary RQ service. The report identifies this boundary. NoDb rebounded the donated watershed on load. The generated controls and project-local outputs were verified. SQLite backup captures committed data, including WAL transactions, when staging new fixtures. |
+| Scientific | The Naff–Palouse no-till case preserves different values in the top 200 mm. A uniform-value assertion would reject valid production output. | The collector checks the no-till profile horizon by horizon. It checks the applied treatment marker and uniform surface values for the other two treatments, and verifies the matched midpoint. |
+| Scientific | Matched source, yearly management, chemistry, annual calendar and native diagnostics needed executable checks. | Added matched soil profile, area, climate, slope and fertilizer hashes, station and seed readback, production management and fertilizer verification, complete daily calendar checks and native annual reconciliation at printed precision. |
+| Scientific | The earlier prototype used independent deck writers and an artificial calendar. | The executable harness uses shipped production preparation and execution. The tested realization starts at year 1. The report uses the common Agriculture reader and records every annual reversal. |
+| Scientific | An executable name or metadata file alone cannot establish the runtime pairing. | Archived both executables, the compiled native extension, wrapper, source patch, station generator and file digests. Retained job identities, source soil provenance, selected chemistry receipts and raw outputs. |
+| Final qualification | Independently check results and make zero ties visible. | The reviewer recomputed 12 long-term and 324 annual triplets directly from production LOSS Parquet and independently verified all 1,296 per-case artifact hashes. Counts agree. The qualification synopsis breaks out zero ties. |
+
+The paired runtime passed 14 focused tests. Full-suite preflight limitations and the independent run's WAT/PASS precision checks are recorded with the [qualification evidence](qualification/regional-20261206/README.md).

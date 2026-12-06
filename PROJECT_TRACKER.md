@@ -1,4 +1,4 @@
-Planned — [Palouse Agriculture production tillage validation](docs/work-packages/20261205_palouse_tillage_validation/package.md).
+Completed — [Palouse tillage regional qualification](docs/work-packages/20261205_palouse_tillage_validation/artifacts/qualification/regional-20261206/README.md).
 
 Planned — [Palouse Agriculture rotation redesign](docs/work-packages/20261205_palouse_rotation_redesign/package.md).
 

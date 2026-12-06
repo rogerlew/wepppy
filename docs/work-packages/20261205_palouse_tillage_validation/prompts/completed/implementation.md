@@ -5,9 +5,9 @@
 A maintainer can run the three shipped tillage treatments against identical regional inputs, inspect what WEPP consumed and see whether annual and long-term outputs follow the expected direction. Use the [study specification](../../../../schemas/palouse-tillage-validation.md) as the durable contract.
 
 - [x] 2026-12-05 UTC — Document the proposed matrix, production ownership and qualification criteria.
-- [ ] Prove one case through an ordinary project and its queued workflow.
-- [ ] Implement the opt-in harness and validation of consumed artifacts.
-- [ ] Execute the complete matrix, reproduce the report and complete implementation review.
+- [x] Prove one case through an ordinary project and its queued workflow.
+- [x] Implement the opt-in harness and validation of consumed artifacts.
+- [x] Execute the complete matrix, reproduce the report and complete implementation review.
 
 ## Milestones and acceptance
 
@@ -26,6 +26,8 @@ The earlier prototype invoked the production soil worker but assembled managemen
 
 ## Outcomes and retrospective
 
-Planning review belongs in the sibling review artifact. Runtime verification, case outcomes and release qualification remain open.
+Planning review belongs in the sibling review artifact. The assembled beta 5 candidate completed 36 projects plus an independent queued repeat. Both long-term outcomes showed strict order across all 12 matched cases.
 
-2026-12-05 UTC — Independent design reviewers corrected the synthetic calendar assumption, named the common annual report reader, tightened source/geometry selection and expanded the parity witness. All planning findings are recorded in the [review disposition](../../artifacts/design-review.md). Implementation has not started under this plan.
+2026-12-05 UTC — Independent design reviewers corrected the synthetic calendar assumption, named the common annual report reader, tightened source/geometry selection and expanded the parity witness. All planning findings are recorded in the [review disposition](../../artifacts/design-review.md). See the [runtime review](../../artifacts/implementation-review.md) and [qualification](../../artifacts/qualification/regional-20261206/README.md).
+
+2026-12-06 UTC — Completed all four milestones. The private Redis queue exercised the production run-Wepp child graph. The sentinel exposed the stale beta 4 guard and the need to pair the conductivity kernel with the chemistry decoder. The validation used the real delineated geometry and native 1–30 calendar. The resulting tables reproduced from the archived numeric inputs.
