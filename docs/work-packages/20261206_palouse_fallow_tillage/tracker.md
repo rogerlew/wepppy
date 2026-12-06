@@ -1,3 +1,11 @@
 # Qualification tracker
 
 2026-12-06 UTC. Contracts and additive catalog keys recorded. Management, matrix execution, interpretation and independent agronomy review are in progress.
+
+- Twelve new catalog entries and six physical decks are implemented. The default watershed keys remain 222, 233 and 235. Current management commit is `bbc6186ed`.
+- The reviewer identified a duplicate tillage date in the conventional donor. Native WEPP executes one physical pass on a given date. The new spring harrow is on day 114, with drilling and fertilizer on day 115. Both corrected passes appear in the prepared Pullman/68563 management. The legacy treatment is documented in the review.
+- The private study uses the deployed native Python package and beta 5 revision 4 hillslope and watershed binaries. Early preflight outputs from a mismatched interchange package are segregated from the accepted cohort.
+
+- The released daily writer overflowed in the upper 100 mm after the simulated autumn chisel. The private format-only ablation recovered a 10,753.269 kg/ha buried stock. The reviewer independently traced a roughly 6.7 t/ha transfer out of standing and flat residue and identified a second credit of N and P at tillage. An extended native qualification is authorized. Keep original artifacts and candidate runs separate.
+- A daily plant-output replay separated standing, flat and buried dry matter and dead roots. The released chisel physically buried about 6.7 t/ha. It also credited 403.248 kg N/ha and 35.620 kg P/ha using living-crop fractions. The unchanged, full-period external-input ledger exposed both credits. The candidate's 30-year replay preserved harvest return, application, and physical burial, added zero external nutrients at the chisel and passed daily and period budget checks. The [decision](../../adrs/ADR-0173-forest-wq-tillage-residue-accounting.md) records the model boundary.
+- A clean, paired production study for revision 5 is running separately from the revision 4 comparator. Scoped WEPPpy checks passed (78). The native candidate passed both host smokes, chemistry smoke, all 32 watchlist hillslopes, 19 independent field-plot controls and four routing controls. The regional and full-suite results govern final qualification.

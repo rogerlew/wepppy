@@ -1,0 +1,43 @@
+# Reproduce the Palouse fallow tillage study
+
+Run inside a private WEPPcloud validation stack with its own run root and Redis. Use the matching WEPPpy checkout, installed wepppyo3 Python wrapper and native library, and the recorded matched beta 5 pair for the selected revision. Preserve the delineated donor and the release-bound regional SSURGO cache used by the original study. The [original study setup](../../20261205_palouse_tillage_validation/artifacts/reproduce.md) describes the fixture and isolation. The additional cases reuse that geometry, three station climates, four soil profiles and climate seed 26109.
+
+## Submit
+
+The example uses Bash. Set `DONOR` to the donor project directory, `SOIL_CACHE` to the regional SQLite fixture, and `REVISION` to the checked-out production source revision. The study submitted each combination into a fresh project. Control worker concurrency to fit available memory. Keep the native outputs for inspection.
+
+```bash
+inputs=(--donor "$DONOR" --soil-cache "$SOIL_CACHE" --revision "$REVISION")
+python -m tools.palouse_tillage_validation "${inputs[@]}" --runid ft --fallow-tillage-matrix
+
+# The detailed Pullman report also includes the annual Reference and Reduced controls.
+for key in 222 221; do
+  python -m tools.palouse_tillage_validation "${inputs[@]}" \
+    --runid "ft-456789-68563-$key" --station 456789 --map-unit 68563 --treatment "$key"
+done
+
+# Prepare a second independent run of the Pullman mulch-till Reference treatment.
+python -m tools.palouse_tillage_validation "${inputs[@]}" \
+  --runid ft-witness --station 456789 --map-unit 68563 --treatment 241
+```
+
+Preserve each run's selection receipt, parent job ID, dependency statuses and inputs consumed by both executables. Wait for the dependent hillslope, watershed and interchange stages before collecting results. Inspect failed stages and their native output. A successful parent submission alone cannot establish completion.
+
+## Report
+
+Set `BUDGET_CHECKER` to the native release's `check_wepp_wq_budget.py`. The clean-run commands below expect every production case to complete. Each collector uses the prepared projects and their outputs. The independent diagnostic replay enables the nutrient ledgers.
+
+```bash
+cd /workdir/wepppy
+root=/wc1/runs/ft
+regional=("$root"/ft-{454338,456789,106152}-{68497,68563,68483,2487278}-{231,232,233,234,235,236,241,242,243,244,245,246,247,248,249,250,251,252})
+pullman=("$root"/ft-456789-68563-{221,222,231,232,233,234,235,236,241,242,243,244,245,246,247,248,249,250,251,252})
+python -m tools.palouse_tillage_report --fallow-tillage --projects "${regional[@]}" \
+  --witness "$root/ft-witness" --budget-checker "$BUDGET_CHECKER" --output /study/reports/regional
+python -m tools.palouse_frequency_report --projects "${pullman[@]}" \
+  --budget-checker "$BUDGET_CHECKER" --output /study/reports/pullman
+```
+
+The modeled hillslope is WEPP 2 (TOPAZ 22). The first ten years establish the starting conditions for two scored ten-year cycles. Inspect the harvest chronology, staged N events, applied surface operations and soil conductivity alongside average runoff, sediment and nutrient losses. Investigate unexpected results in the dated native files.
+
+To reproduce the revision 4 partial report, pass only completed projects to the collector and supply the recorded failures using `--failed-cases PATH`. The collector reconciles the complete case inventory, publishes the available comparisons with their denominators, and returns a failure status for incomplete qualification. Revision 5 checks every N and P ledger record for zero external tillage inputs. Use a separate pair, run root and receipts for each revision.
