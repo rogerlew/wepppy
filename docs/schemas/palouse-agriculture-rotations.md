@@ -14,11 +14,11 @@ Count native CAF pixel centers inside the actual watershed polygon (excluding ho
 | 12, 112 | Occasional fallow |
 | 13, 113 | Alternate-year grain fallow |
 
-Other values, including unstable classes, irrigated land, orchards and NoData (255), cast no vote. A tie for first place or zero eligible pixels defaults generic cropland to annual cropping. Distinguish an annual winner from the fallback in the Landuse summary. If there are no generic hillslopes, preserve all assignments. Missing/unreadable source data or an unhydrated LFS pointer is a build error, never evidence for annual cropping. [GeoTIFF provenance and class-code source](../../wepppy/nodb/mods/palouse_ag/data/SOURCE.md)
+Other values, including unstable classes, irrigated land, orchards and NoData (255), cast no vote. A tie for first place or zero eligible pixels defaults generic cropland to annual cropping. Distinguish an annual winner from the fallback in the saved classification. If there are no generic hillslopes, preserve all assignments. Missing/unreadable source data or an unhydrated LFS pointer is a build error, never evidence for annual cropping. [GeoTIFF provenance and class-code source](../../wepppy/nodb/mods/palouse_ag/data/SOURCE.md)
 
 ## PalouseAg workflow
 
-New Palouse Agriculture projects initialize `PalouseAg` through the existing NoDb module registry and feature group. Build Landuse calls the classifier while holding the lock that publishes source classes and dominant assignments. It stores one vote with the exact source-build snapshot before management rendering. This satisfies the Disturbed-style workflow injection without a second write or a preliminary render of generic cropland. A map edit changes the current management independently of the original footprint and vote. The landuse report shows the starting treatment, eligible counts and fallback reason.
+New Palouse Agriculture projects initialize `PalouseAg` through the existing NoDb module registry and feature group. Build Landuse calls the classifier while holding the lock that publishes source classes and dominant assignments. It stores one vote with the exact source-build snapshot before management rendering. This satisfies the Disturbed-style workflow injection without a second write or a preliminary render of generic cropland. A map edit changes the current management independently of the original footprint and vote. The source-build snapshot retains the starting treatment, eligible counts and fallback reason. The existing management selectors expose the catalog entries.
 
 ## Representative rotations and nitrogen programs
 
@@ -27,11 +27,11 @@ The interface owner prioritized fallow frequency and Reference/Reduced fertilize
 | Fallow harvests per ten years | Physical calendar | Reference N / Reduced N |
 |---|---|---|
 | 0 | Spring lentil / winter wheat, repeated | 222 / 221 |
-| 2 | Winter wheat, spring barley, spring barley, spring barley, fallow; repeat twice | 231 / 232 |
+| 2 | Winter wheat, spring barley, spring lentil, spring barley, fallow; repeat twice | 231 / 232 |
 | 3 | Winter wheat, barley, fallow; winter wheat, barley, fallow; winter wheat, barley, barley, fallow | 233 / 234 |
 | 5 | Winter wheat / fallow, alternating | 235 / 236 |
 
-Cereal/fallow treatments reuse the regional no-till WEPP phases. Barley is spring barley. The same management file serves both N levels, including autumn winter-wheat planting after fallow. Annual cropping reuses the existing mixed-tillage lentil–wheat treatment. The reduced program halves cereal N while retaining the same dates, products and placement. Numerical doses, assumptions and limits are documented in the [parameterization decision](../adrs/ADR-0171-palouse-fallow-frequency-defaults.md).
+Fallow treatments reuse regional no-till WEPP phases. The two-fallow calendar puts a harvested lentil between its spring barley crops. Barley following lentil receives a 6 lb N/ac predecessor credit in the Reference program. Barley is spring barley. The same management file serves both N levels, including autumn winter-wheat planting after fallow. Annual cropping reuses the existing mixed-tillage lentil–wheat treatment. The reduced program halves cereal N while retaining the same dates, products and placement. Numerical doses, assumptions and limits are documented in the [parameterization decision](../adrs/ADR-0171-palouse-fallow-frequency-defaults.md).
 
 ## Why fallow frequency
 

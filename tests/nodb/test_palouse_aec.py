@@ -71,3 +71,31 @@ def test_fertilizer_pairs_cover_the_same_calendar(reference, reduced, fallow):
         assert left["crop"] == right["crop"]
         for app, reduced_app in zip(left["applications"], right["applications"], strict=True):
             assert dict(app, n_lb_ac=app["n_lb_ac"] / 2) == reduced_app
+
+
+@pytest.mark.parametrize("key", [82, 201, 203, 222, 231, 233, 235])
+def test_drill_geometry_matches_crop_stand(key):
+    from wepppy.wepp.management.managements import get_management_summary
+
+    management = get_management_summary(key, "palouse-agriculture").get_management()
+    plants = {plant.name: plant.data for plant in management.plants}
+    # Native WEPP derives population from row width times in-row spacing (m²).
+    plants_per_sq_ft = {"Whe_27068": 20, "SEG2_L166_Whea": 20, "Bar_9949": 18, "L97_Pea_": 12}
+    for year in management.years:
+        crop = year.data
+        if crop.imngmt != 1:
+            continue
+        name = crop.itype.loop_name
+        width = crop.annualfallow.rw
+        assert width == pytest.approx(0.254 if key == 222 else 0.1905)
+        assert 0.09290304 / (width * plants[name].pltsp) == pytest.approx(plants_per_sq_ft[name], abs=0.02)
+
+
+def test_two_fallow_calendar_credits_barley_after_harvested_pulse():
+    from wepppy.wepp.management.managements import load_map
+
+    phases = load_map("palouse-agriculture")["231"]["FertilizerProgram"]["phases"]
+    crops = ["winter wheat", "spring barley", "spring lentil", "spring barley", "summer fallow"]
+    doses = [65, 60, 0, 54, 0]
+    assert [phase["crop"] for phase in phases] == crops * 2
+    assert [sum(app["n_lb_ac"] for app in phase["applications"]) for phase in phases] == doses * 2

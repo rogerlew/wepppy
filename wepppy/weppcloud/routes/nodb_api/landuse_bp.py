@@ -660,7 +660,6 @@ def report_landuse(runid: str, config: str) -> Response:
                 config=config,
                 landuse=landuse,
                 landuseoptions=landuseoptions,
-                palouse_classification=getattr(landuse, 'palouse_classification', None),
                 dataset_options=report_context['dataset_options'],
                 coverage_percentages=report_context['coverage_percentages'],
                 report=report_context['report_rows'],

@@ -2,20 +2,6 @@
 {% set sorted_landuseoptions = landuseoptions | sort(attribute='ManagementFile') | sort(attribute='Description') %}
 
 <div class="wc-landuse-report">
-  {% if palouse_classification %}
-  {% set vote = palouse_classification %}
-  <p><strong>Palouse cropland default</strong>
-    {% if vote.reason == 'no-generic-cropland' %}No generic cultivated cropland was assigned.
-    {% else %}
-      {{ vote.description }}.
-      {% if vote.reason == 'tie' %}Annual cropping was used because the highest pixel counts tied.
-      {% elif vote.reason == 'no-eligible-pixels' %}Annual cropping was used because no eligible pixels were found.
-      {% else %}The watershed’s most frequent eligible agroecological class selected this default.{% endif %}
-      Eligible pixels: annual {{ vote.counts.annual }}, occasional fallow {{ vote.counts['occasional-fallow'] }},
-      alternate-year fallow {{ vote.counts['alternate-year-fallow'] }}.
-    {% endif %}
-  </p>
-  {% endif %}
   <div class="wc-landuse-report__controls">
     <button
       type="button"
