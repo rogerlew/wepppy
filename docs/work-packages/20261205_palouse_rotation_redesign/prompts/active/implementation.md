@@ -15,7 +15,8 @@ A project owner can choose a representative management history for generic cropl
 
 - [x] Correct numerical drift in shared mineral phosphorus transfers, run the native regression suites and independent non-Palouse comparisons, then repeat Palouse qualification with the corrected release.
 
-- [ ] Repeat the complete study against the vendored WEPPpy files. After it passes, deploy to Forest and rebuild `fractious-injustice` through the rq-engine API with its original weather. Audit the watershed and agriculture scenarios, then run broad tests and integrate if shippable.
+- [x] Repeat the complete study against the vendored WEPPpy files and deploy the qualified release to Forest. [Post-vendoring study](../../artifacts/corrected-qualification/postvendor/results.md)
+- [ ] Rebuild `fractious-injustice` through rq-engine with its original weather. Audit the watershed and Agriculture scenarios, then run broad tests and integrate if shippable. The sealed beta 4 project is backed up. The test account requires Palouse Agriculture membership and a current Internal Use acknowledgment to submit these operations. [API preflight](../../artifacts/forest-fractious-injustice/api-preflight.md)
 
 ## Surprises and discoveries
 
