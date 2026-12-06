@@ -130,7 +130,10 @@ def test_palouse_catalog_assigns_complete_rotations_and_dated_n():
 
     catalog = load_map("palouse-agriculture")
     crops = {k: v for k, v in catalog.items() if v.get("DisturbedClass") == "agriculture crops"}
-    assert set(crops) == {"82", "201", "203", "211", "212", "213", "221", "222"}
+    assert set(crops) == {
+        "82", "201", "203", "211", "212", "213", "221", "222",
+        "231", "232", "233", "234", "235", "236",
+    }
     assert "FertilizerProgram" not in catalog["81"]
     for key in catalog:
         summary = get_management_summary(int(key), "palouse-agriculture")

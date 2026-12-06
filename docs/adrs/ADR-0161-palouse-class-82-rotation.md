@@ -1,6 +1,6 @@
 # ADR-0161: Palouse Agriculture class-82 rotation
 
-Status: Accepted for rotation selection
+Status: Accepted for the operating beta. [ADR-0169](ADR-0169-palouse-rotation-selection.md) supersedes this default at the next catalog cutover.
 
 Date: 2026-12-02
 

@@ -1,0 +1,36 @@
+{
+  "archive_sha256": "31456edff71bf9af5680a5ad96454d0923e0dff7ae5a6889651624fa627932e7",
+  "project_paths": "runs/pv/{runid}/",
+  "archive_format": "tar.zst",
+  "source_revision": "14bf8d798bb5387e01dbc548980264559182f59e",
+  "runtime_image": "wepppy-grype-candidate:cc335e36555a",
+  "paired_kernel": "3bab7006abfeba0f3a90d5a38e72a8e0e71946e6",
+  "kernel_base": "44dbe7e",
+  "conductivity_commit": "5ebbaf7aa47c3e521361f9d1b01e1f628e4b7122",
+  "soil_cache_sha256": "3d6d1f61d840e6b34ae7d79946689ae97a18a9e0b8b16f3de05be9529e27022e",
+  "software_sha256": {
+    "__init__.py": "87e3a64f50944e587e393358412a534990da76a2bc6a30c4af4fe12d623ba904",
+    "cligen532": "119ba1de5bc48757901224c8d6e91022a91bf255a45043a98579199e681aaddc",
+    "paired-kernel.patch": "c7581a7e9ca729a759ff7af86498ecf3a243872212157474b84e260503bb709b",
+    "palouse-wq.py": "b401111e82d5a3f66b41e382e8c32dbd5416e038d67ef69845ab3346bf3a9b7e",
+    "palouse_agriculture_map.json": "cfd257d9996e260371c8730c871808f7e0c31b138a0480c0bcd8e21ad50d61b1",
+    "palouse_tillage_report.py": "5e8282e1c2a07ceb16566623e7f3035d311f80b250b99b1aa0d16b944a11b655",
+    "palouse_tillage_validation.py": "06b54d2822fd7f3f9a8cef71fa1942866ccc48acedc01d8f3085dfd2081c233b",
+    "wepp_261204_wqbeta5": "2645ebea1dd2942575e5fe67a896c11b3be0dc08e13621ac63730b4403b1efa6",
+    "wepp_261204_wqbeta5.json": "d17cf8ccb5e489705b73b5f2f382748583dcdb7b626652d67e9eb28cf045b968",
+    "wepp_261204_wqbeta5_hill": "6aa8711fe2fc2f68b822e3327e5d5d4c527221d6824e1b4b1ac8fc7c9183f5e3",
+    "wepp_261204_wqbeta5_hill.json": "898aace85407a3785be61a7bc78ab748419935f09a4d9db6e0b338703a51b88c",
+    "wepp_interchange-src.tar.zst": "f73527fd8db459389e07286cdcd9417c991eb4b6268e4fbd33ea25e77320a5c0",
+    "wepp_interchange_rust.so": "b3ec18bc8f961b43b06bdc14f9dc76d28553f841bb8550005a6cf0c60160caf4"
+  },
+  "matrix_artifacts_sha256": {
+    "annual.csv": "2f672f71d2e11eaa68195e189aceb4e7a93510c19867376ac055e5629e86d9cc",
+    "cases.csv": "cb6df5a72029dfc9811f16b318258c8e93b6e5b84447822ff2ad01c27d5df7c5",
+    "comparisons.csv": "abf2805c0f656834283f6f316b7b6247b483b95de8b3d065e06d5b48ce9e102e",
+    "jobs.json": "ac634467578609e3ddcd48ed2155d05550e657fb134f040276c53440721b3939",
+    "manifest.json": "84eb33dea80e786f135d58505579f69ea8e42104a9ae0a311a758b6b8a7091b9",
+    "report.md": "85d92e02ea18d015e0b8c70e06f9d9d399365f82bf0351fb33816b4691a0e194",
+    "witness.json": "fbabc0381e8b6c0ea2602b9ab55c0e8dd727beb9b895d21db61127cafeeb6306"
+  },
+  "runtime_image_id": "sha256:27f3c409f45318dff99756cd854b7a03395f406da82c26dd3c0b6f9efbd4135b"
+}

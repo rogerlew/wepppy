@@ -1,0 +1,355 @@
+{
+  "release": "WEPP-WQ beta 5 artifact revision 3",
+  "executables": [
+    {
+      "role": "hillslope",
+      "path": "/workdir/wepppy/wepp_runner/bin/wepp_261204_wqbeta5_hill",
+      "sha256": "5aaf5c34f9f96448a62e13b5072e1d380455108e1ef5257c54d426546e2108ad",
+      "source_commit": "012b046940bfc80fb3465aa97d5135b56df88df1"
+    },
+    {
+      "role": "watershed",
+      "path": "/workdir/wepppy/wepp_runner/bin/wepp_261204_wqbeta5",
+      "sha256": "f5fe1e69c488f3074c1d7a5d292dc87cbf5075a22341f9df16015209760f25af",
+      "source_commit": "012b046940bfc80fb3465aa97d5135b56df88df1"
+    }
+  ],
+  "archives": {
+    "projects": "17f77b089df50c2e298649f64f26a6949fbe70a94f47563a9ee403ee6ef94bb7",
+    "ledgers": "a6488e5aca091d5477f639240f091bb64a316a7bf0b97d45b2f9b83603497ebd"
+  },
+  "native_budget_checker_sha256": "8c745176bae51f0e0d5c7ae2632684bbe5cfd83f99f94afc1f76a1c3e476e07e",
+  "unchanged_revision_2_tables_sha256": {
+    "frequency-annual.csv": "d3ebd910869eefc85d238a28430b96c5a3eaa2447ddd89f1857cbea8456440f9",
+    "frequency-state.csv": "ab56ede6e7fe1450f7058cf0588ce3312fe53af83da1abfcbc4ecdfc71960678",
+    "regional/annual.csv": "87798d1f9f950c69cc4668254dad14f7e4d24de5e73f2dd776ec62f561789bd9",
+    "regional/cases.csv": "c9ec208d47848cd06b748d5c14d6ad2c66d69c8a223d2bc352775021a720a70f",
+    "regional/comparisons.csv": "6e4a128da6a5f44f9b3ea093341b8ed41b4b15d9e47a60ab0790f655b4705e89",
+    "regional/report.md": "bcccad00f9d0df0a1b35c055f36badf562f7b0230b2aa08e7054946845531c30"
+  },
+  "regional_artifact_manifest_sha256": "30b6d45cf82dd0116579125a46208b7f0ffcb0b070908225a628d31962085158",
+  "regional_cases": [
+    {
+      "station": "106152",
+      "map_unit": 2487278,
+      "treatment": "201",
+      "runid": "r3-regional-106152-2487278-201",
+      "job": "5e232a67-b354-4442-b142-efef53abd2d6",
+      "revision": "1b6023d33+deck-7a70071ae77315e6"
+    },
+    {
+      "station": "106152",
+      "map_unit": 2487278,
+      "treatment": "203",
+      "runid": "r3-regional-106152-2487278-203",
+      "job": "2f5aa5b8-c020-4aa3-aa57-cf8cb68478ba",
+      "revision": "1b6023d33+deck-b00f094e2ac84cd7"
+    },
+    {
+      "station": "106152",
+      "map_unit": 2487278,
+      "treatment": "82",
+      "runid": "r3-regional-106152-2487278-82",
+      "job": "520b14aa-d92d-47f0-b4ec-3c4e84bb8731",
+      "revision": "1b6023d33+deck-acc184b400f59146"
+    },
+    {
+      "station": "106152",
+      "map_unit": 68483,
+      "treatment": "201",
+      "runid": "r3-regional-106152-68483-201",
+      "job": "936e4f86-6d85-435f-b7bc-882a30bd3d4d",
+      "revision": "1b6023d33+deck-7a70071ae77315e6"
+    },
+    {
+      "station": "106152",
+      "map_unit": 68483,
+      "treatment": "203",
+      "runid": "r3-regional-106152-68483-203",
+      "job": "396ab96f-b1e3-45ad-8d01-07e14bcc0a82",
+      "revision": "1b6023d33+deck-b00f094e2ac84cd7"
+    },
+    {
+      "station": "106152",
+      "map_unit": 68483,
+      "treatment": "82",
+      "runid": "r3-regional-106152-68483-82",
+      "job": "22a353da-c6cb-49b7-b2ea-ba9c7caa614e",
+      "revision": "1b6023d33+deck-acc184b400f59146"
+    },
+    {
+      "station": "106152",
+      "map_unit": 68497,
+      "treatment": "201",
+      "runid": "r3-regional-106152-68497-201",
+      "job": "32a9c360-4567-425f-b5d2-c8933bc287f2",
+      "revision": "1b6023d33+deck-7a70071ae77315e6"
+    },
+    {
+      "station": "106152",
+      "map_unit": 68497,
+      "treatment": "203",
+      "runid": "r3-regional-106152-68497-203",
+      "job": "ceafdaac-ecac-4542-b552-210a56d49698",
+      "revision": "1b6023d33+deck-b00f094e2ac84cd7"
+    },
+    {
+      "station": "106152",
+      "map_unit": 68497,
+      "treatment": "82",
+      "runid": "r3-regional-106152-68497-82",
+      "job": "369adeb9-9447-4249-8da7-df3b5ef4e103",
+      "revision": "1b6023d33+deck-acc184b400f59146"
+    },
+    {
+      "station": "106152",
+      "map_unit": 68563,
+      "treatment": "201",
+      "runid": "r3-regional-106152-68563-201",
+      "job": "f7791db0-5ad9-4e21-a387-9923086815dd",
+      "revision": "1b6023d33+deck-7a70071ae77315e6"
+    },
+    {
+      "station": "106152",
+      "map_unit": 68563,
+      "treatment": "203",
+      "runid": "r3-regional-106152-68563-203",
+      "job": "ac25a28d-31d4-44ea-8944-4ea3aef0068b",
+      "revision": "1b6023d33+deck-b00f094e2ac84cd7"
+    },
+    {
+      "station": "106152",
+      "map_unit": 68563,
+      "treatment": "82",
+      "runid": "r3-regional-106152-68563-82",
+      "job": "3a95ce02-7fd3-439f-9c74-4acf84d0bb3a",
+      "revision": "1b6023d33+deck-acc184b400f59146"
+    },
+    {
+      "station": "454338",
+      "map_unit": 2487278,
+      "treatment": "201",
+      "runid": "r3-regional-454338-2487278-201",
+      "job": "e51ff75f-2ad5-4aa7-ace4-9a0a8e8a9d62",
+      "revision": "1b6023d33+deck-7a70071ae77315e6"
+    },
+    {
+      "station": "454338",
+      "map_unit": 2487278,
+      "treatment": "203",
+      "runid": "r3-regional-454338-2487278-203",
+      "job": "21b3888d-2a57-4e7a-bf25-305a94f84ed6",
+      "revision": "1b6023d33+deck-b00f094e2ac84cd7"
+    },
+    {
+      "station": "454338",
+      "map_unit": 2487278,
+      "treatment": "82",
+      "runid": "r3-regional-454338-2487278-82",
+      "job": "bc0a132e-b99d-44a1-9d8e-2aa6e2bc7bac",
+      "revision": "1b6023d33+deck-acc184b400f59146"
+    },
+    {
+      "station": "454338",
+      "map_unit": 68483,
+      "treatment": "201",
+      "runid": "r3-regional-454338-68483-201",
+      "job": "9cfebdba-414e-42ae-a01a-9692e56be9e9",
+      "revision": "1b6023d33+deck-7a70071ae77315e6"
+    },
+    {
+      "station": "454338",
+      "map_unit": 68483,
+      "treatment": "203",
+      "runid": "r3-regional-454338-68483-203",
+      "job": "6431ff58-a196-451a-b863-06e9a93eb98d",
+      "revision": "1b6023d33+deck-b00f094e2ac84cd7"
+    },
+    {
+      "station": "454338",
+      "map_unit": 68483,
+      "treatment": "82",
+      "runid": "r3-regional-454338-68483-82",
+      "job": "eae684f5-b3f3-4c85-b52c-8048b55ae21a",
+      "revision": "1b6023d33+deck-acc184b400f59146"
+    },
+    {
+      "station": "454338",
+      "map_unit": 68497,
+      "treatment": "201",
+      "runid": "r3-regional-454338-68497-201",
+      "job": "d4c81fad-e9ab-4f22-b67c-1e03ee36506f",
+      "revision": "1b6023d33+deck-7a70071ae77315e6"
+    },
+    {
+      "station": "454338",
+      "map_unit": 68497,
+      "treatment": "203",
+      "runid": "r3-regional-454338-68497-203",
+      "job": "01e1b2ff-74c9-4564-ae89-4fa101502dda",
+      "revision": "1b6023d33+deck-b00f094e2ac84cd7"
+    },
+    {
+      "station": "454338",
+      "map_unit": 68497,
+      "treatment": "82",
+      "runid": "r3-regional-454338-68497-82",
+      "job": "d73d3443-0054-4eec-8c76-0dada6c34093",
+      "revision": "1b6023d33+deck-acc184b400f59146"
+    },
+    {
+      "station": "454338",
+      "map_unit": 68563,
+      "treatment": "201",
+      "runid": "r3-regional-454338-68563-201",
+      "job": "e6efd5c3-94f5-41ac-960b-df388e77ff73",
+      "revision": "1b6023d33+deck-7a70071ae77315e6"
+    },
+    {
+      "station": "454338",
+      "map_unit": 68563,
+      "treatment": "203",
+      "runid": "r3-regional-454338-68563-203",
+      "job": "6c6ed501-29b7-46b9-bc65-892a30fd6654",
+      "revision": "1b6023d33+deck-b00f094e2ac84cd7"
+    },
+    {
+      "station": "454338",
+      "map_unit": 68563,
+      "treatment": "82",
+      "runid": "r3-regional-454338-68563-82",
+      "job": "67a60aab-ea6a-4458-a970-1171cd347dc2",
+      "revision": "1b6023d33+deck-acc184b400f59146"
+    },
+    {
+      "station": "456789",
+      "map_unit": 2487278,
+      "treatment": "201",
+      "runid": "r3-regional-456789-2487278-201",
+      "job": "81c34b9d-764f-4752-af94-62415b653241",
+      "revision": "1b6023d33+deck-7a70071ae77315e6"
+    },
+    {
+      "station": "456789",
+      "map_unit": 2487278,
+      "treatment": "203",
+      "runid": "r3-regional-456789-2487278-203",
+      "job": "2b8e3b2b-7d85-4a50-82d6-b4d04d912eb5",
+      "revision": "1b6023d33+deck-b00f094e2ac84cd7"
+    },
+    {
+      "station": "456789",
+      "map_unit": 2487278,
+      "treatment": "82",
+      "runid": "r3-regional-456789-2487278-82",
+      "job": "d8be1f96-dcf4-4650-9482-142380a67287",
+      "revision": "1b6023d33+deck-acc184b400f59146"
+    },
+    {
+      "station": "456789",
+      "map_unit": 68483,
+      "treatment": "201",
+      "runid": "r3-regional-456789-68483-201",
+      "job": "63e4d0f0-8593-4334-8b7b-4a62006454c0",
+      "revision": "1b6023d33+deck-7a70071ae77315e6"
+    },
+    {
+      "station": "456789",
+      "map_unit": 68483,
+      "treatment": "203",
+      "runid": "r3-regional-456789-68483-203",
+      "job": "accfecc5-2cc6-4dce-9da1-e777c0ff154e",
+      "revision": "1b6023d33+deck-b00f094e2ac84cd7"
+    },
+    {
+      "station": "456789",
+      "map_unit": 68483,
+      "treatment": "82",
+      "runid": "r3-regional-456789-68483-82",
+      "job": "fb5f4575-c296-4233-aa34-d2ca7d29b93e",
+      "revision": "1b6023d33+deck-acc184b400f59146"
+    },
+    {
+      "station": "456789",
+      "map_unit": 68497,
+      "treatment": "201",
+      "runid": "r3-regional-456789-68497-201",
+      "job": "8b950f40-9abb-4533-a9e3-ac4dbf7723b7",
+      "revision": "1b6023d33+deck-7a70071ae77315e6"
+    },
+    {
+      "station": "456789",
+      "map_unit": 68497,
+      "treatment": "203",
+      "runid": "r3-regional-456789-68497-203",
+      "job": "51e560fa-1980-4f8e-9892-0759305caab3",
+      "revision": "1b6023d33+deck-b00f094e2ac84cd7"
+    },
+    {
+      "station": "456789",
+      "map_unit": 68497,
+      "treatment": "82",
+      "runid": "r3-regional-456789-68497-82",
+      "job": "cc907aa9-1e49-473d-b223-7822cbc8a09c",
+      "revision": "1b6023d33+deck-acc184b400f59146"
+    },
+    {
+      "station": "456789",
+      "map_unit": 68563,
+      "treatment": "201",
+      "runid": "r3-regional-456789-68563-201",
+      "job": "9813be74-62d3-40ce-bfce-40bd70db2c45",
+      "revision": "1b6023d33+deck-7a70071ae77315e6"
+    },
+    {
+      "station": "456789",
+      "map_unit": 68563,
+      "treatment": "203",
+      "runid": "r3-regional-456789-68563-203",
+      "job": "2d58c5cc-8fbe-4a18-a510-647ae7594779",
+      "revision": "1b6023d33+deck-b00f094e2ac84cd7"
+    },
+    {
+      "station": "456789",
+      "map_unit": 68563,
+      "treatment": "82",
+      "runid": "r3-regional-456789-68563-82",
+      "job": "6f707965-db28-42fa-9fb1-b6c4969dfecd",
+      "revision": "1b6023d33+deck-acc184b400f59146"
+    }
+  ],
+  "regional_witness": {
+    "primary": "6f707965-db28-42fa-9fb1-b6c4969dfecd",
+    "witness": {
+      "station": "456789",
+      "map_unit": 68563,
+      "treatment": "82",
+      "runid": "r3-witness",
+      "job": "c0883fcc-8925-416e-ad13-791b342b9497",
+      "revision": "1b6023d33+deck-acc184b400f59146"
+    },
+    "exact_input_output_matches": [
+      "wepp/runs/p2.run",
+      "wepp/runs/p2.cli",
+      "wepp/runs/p2.man",
+      "wepp/runs/p2.slp",
+      "wepp/runs/p2.chm",
+      "wepp/runs/p2.chmmgt",
+      "wepp/runs/p2.wq",
+      "wepp/runs/wq-selected-hillslopes.txt",
+      "wepp/runs/p2.wq.dailyChemicals.txt",
+      "wepp/runs/pmetpara.txt",
+      "wepp/runs/wepp_ui.txt",
+      "wepp/output/H2.wat.dat",
+      "wepp/output/H2.hbp",
+      "wepp/output/loss_pw0.txt"
+    ],
+    "soil_ignored_comment": "# Build Date:",
+    "matched_annual_years": 30,
+    "max_abs_errors": {
+      "pass_volume_error_m3": 0.047790526999961,
+      "event_wat_error_m3": 0.047737558869812347,
+      "pass_sediment_error_kg": 0.04820801446271972
+    }
+  }
+}

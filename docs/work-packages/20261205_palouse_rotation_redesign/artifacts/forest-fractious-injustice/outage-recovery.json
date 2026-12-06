@@ -1,0 +1,32 @@
+{
+  "event": "Forest stack recreation during revision 3",
+  "source_job_recovery": "RQ FailedJobRegistry.requeue preserving original HTTP-admitted job and controller definitions",
+  "archive_before_each_requeue": true,
+  "rejected_native_case": "212",
+  "interrupted": {
+    "232": {
+      "job_id": "6574e57a-4c79-4e6d-a641-623b43cffdcb",
+      "failure": "Moved to FailedJobRegistry, due to AbandonedJobError, at 2026-12-06 04:49:45.732975+00:00",
+      "after_requeue_status": "started",
+      "same_id": true
+    },
+    "233": {
+      "job_id": "9b8ce323-6b3d-48b5-ae73-9170fb383811",
+      "failure": "Moved to FailedJobRegistry, due to AbandonedJobError, at 2026-12-06 04:49:45.735253+00:00",
+      "after_requeue_status": "started",
+      "same_id": true
+    },
+    "234": {
+      "job_id": "f9e2cc54-c1bf-46cb-aa0c-102327f03b37",
+      "failure": "Moved to FailedJobRegistry, due to AbandonedJobError, at 2026-12-06 04:49:45.725901+00:00",
+      "after_requeue_status": "started",
+      "same_id": true
+    },
+    "235": {
+      "job_id": "d17fde44-3baa-4dd0-b590-3d8896627219",
+      "failure": "Moved to FailedJobRegistry, due to AbandonedJobError, at 2026-12-06 04:49:45.730549+00:00",
+      "after_requeue_status": "queued",
+      "same_id": true
+    }
+  }
+}

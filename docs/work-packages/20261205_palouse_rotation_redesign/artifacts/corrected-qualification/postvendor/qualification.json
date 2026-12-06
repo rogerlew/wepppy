@@ -1,0 +1,230 @@
+{
+  "checkout": "15ed4fff0cdb8442ae0e413ec6d927cbb2ad7b2b",
+  "vendor_commit": "4d5eadc7f648942ee9b22803a9a948096d50df01",
+  "mount": {
+    "Source": "/workdir/wepppy-reference-picker",
+    "Destination": "/workdir/wepppy",
+    "RW": false
+  },
+  "vendor_files": {
+    "wepp_261204_wqbeta5": "f5fe1e69c488f3074c1d7a5d292dc87cbf5075a22341f9df16015209760f25af",
+    "wepp_261204_wqbeta5.json": "5df1bb1ebb9102babb763b5e66c19674af9dbebe75d3cd9879791c60d72dcde2",
+    "wepp_261204_wqbeta5_hill": "5aaf5c34f9f96448a62e13b5072e1d380455108e1ef5257c54d426546e2108ad",
+    "wepp_261204_wqbeta5_hill.json": "824201e15a5bd52b57c51a406ae0b66ea7b879a345014451cb6aeaf4c12c1ed7"
+  },
+  "native_source": "012b046940bfc80fb3465aa97d5135b56df88df1",
+  "started_utc": "2026-12-06T01:58:54Z",
+  "verified_utc": "2026-12-06T02:14:21Z",
+  "first_queue_job_utc": "2026-12-06T01:59:38Z",
+  "last_queue_job_utc": "2026-12-06T02:12:17Z",
+  "native_budget_checker_sha256": "8c745176bae51f0e0d5c7ae2632684bbe5cfd83f99f94afc1f76a1c3e476e07e",
+  "raw_archives_sha256": {
+    "projects": "30db6eb21b9e8a1506715bf9cf4400810e15abee7943afc9016ddea37e19a9fa",
+    "ledgers": "237658823141967a731fcf8cd12b7abca5deb63ffef27604580f8a3d3a3482ff"
+  },
+  "identical_candidate_report_files": {
+    "frequency-annual.csv": "d3ebd910869eefc85d238a28430b96c5a3eaa2447ddd89f1857cbea8456440f9",
+    "frequency-state.csv": "ab56ede6e7fe1450f7058cf0588ce3312fe53af83da1abfcbc4ecdfc71960678",
+    "regional/annual.csv": "87798d1f9f950c69cc4668254dad14f7e4d24de5e73f2dd776ec62f561789bd9",
+    "regional/cases.csv": "c9ec208d47848cd06b748d5c14d6ad2c66d69c8a223d2bc352775021a720a70f",
+    "regional/comparisons.csv": "6e4a128da6a5f44f9b3ea093341b8ed41b4b15d9e47a60ab0790f655b4705e89",
+    "regional/report.md": "bcccad00f9d0df0a1b35c055f36badf562f7b0230b2aa08e7054946845531c30"
+  },
+  "frequency": [
+    {
+      "key": "222",
+      "project": "vf-frequency-222",
+      "harvests": 30,
+      "n_kg_ha_30yr": 1513.1490325927734,
+      "nutrient_ledger_sha256": "94c23a4223f6039ee1f5b1315b5ba8df35867d13266d23c5d02b32312efe4684",
+      "native_budget_closure": {
+        "N": {
+          "daily": "passed",
+          "period": "passed",
+          "max_daily_abs_kg_ha": 0.0003561161720426753,
+          "period_residual_kg": 0.3584670495183673
+        },
+        "P": {
+          "daily": "passed",
+          "period": "passed",
+          "max_daily_abs_kg_ha": 4.687589898821898e-05,
+          "period_residual_kg": -1.0709238332324276
+        }
+      }
+    },
+    {
+      "key": "221",
+      "project": "vf-frequency-221",
+      "harvests": 30,
+      "n_kg_ha_30yr": 756.5745162963867,
+      "nutrient_ledger_sha256": "30e07cd5189bfff963468eafbecf4e2dc8a6d3e1bfddb0f8702caa189263192c",
+      "native_budget_closure": {
+        "N": {
+          "daily": "passed",
+          "period": "passed",
+          "max_daily_abs_kg_ha": 0.0003526726068230346,
+          "period_residual_kg": 0.348677060494083
+        },
+        "P": {
+          "daily": "passed",
+          "period": "passed",
+          "max_daily_abs_kg_ha": 6.441412551794201e-05,
+          "period_residual_kg": -1.0449016841912453
+        }
+      }
+    },
+    {
+      "key": "231",
+      "project": "vf-frequency-231",
+      "harvests": 24,
+      "n_kg_ha_30yr": 1203.7941055297852,
+      "nutrient_ledger_sha256": "7f3b4a8360f0cf11f3fe5735a589c5eab322ee262c25a4c781fa81a76c20dd02",
+      "native_budget_closure": {
+        "N": {
+          "daily": "passed",
+          "period": "passed",
+          "max_daily_abs_kg_ha": 0.00030922477890271693,
+          "period_residual_kg": -0.5999986492242897
+        },
+        "P": {
+          "daily": "passed",
+          "period": "passed",
+          "max_daily_abs_kg_ha": 6.760227188351564e-05,
+          "period_residual_kg": -1.0754142026444242
+        }
+      }
+    },
+    {
+      "key": "232",
+      "project": "vf-frequency-232",
+      "harvests": 24,
+      "n_kg_ha_30yr": 601.8970527648926,
+      "nutrient_ledger_sha256": "731ce9b341f11c05209631891d3a53dfcb1942c2ec6d2ac60701d507451991cc",
+      "native_budget_closure": {
+        "N": {
+          "daily": "passed",
+          "period": "passed",
+          "max_daily_abs_kg_ha": 0.00030922477890271693,
+          "period_residual_kg": -0.620623145114223
+        },
+        "P": {
+          "daily": "passed",
+          "period": "passed",
+          "max_daily_abs_kg_ha": 6.853583181509748e-05,
+          "period_residual_kg": -1.058729336088163
+        }
+      }
+    },
+    {
+      "key": "233",
+      "project": "vf-frequency-233",
+      "harvests": 21,
+      "n_kg_ha_30yr": 1462.7107315063477,
+      "nutrient_ledger_sha256": "164149fc64ec5193f9b07c0bf3738b46916b74754630b5ee87c69cff99717728",
+      "native_budget_closure": {
+        "N": {
+          "daily": "passed",
+          "period": "passed",
+          "max_daily_abs_kg_ha": 0.00030922477890271693,
+          "period_residual_kg": -0.7455306874180678
+        },
+        "P": {
+          "daily": "passed",
+          "period": "passed",
+          "max_daily_abs_kg_ha": 6.966053842916153e-05,
+          "period_residual_kg": -1.0737349166529384
+        }
+      }
+    },
+    {
+      "key": "234",
+      "project": "vf-frequency-234",
+      "harvests": 21,
+      "n_kg_ha_30yr": 731.3553657531738,
+      "nutrient_ledger_sha256": "ab3dafad4fda9ae1138e75d547ddded952c62ef28029a3043328408eef80ea2d",
+      "native_budget_closure": {
+        "N": {
+          "daily": "passed",
+          "period": "passed",
+          "max_daily_abs_kg_ha": 0.0003334843095217366,
+          "period_residual_kg": -1.342072180879768
+        },
+        "P": {
+          "daily": "passed",
+          "period": "passed",
+          "max_daily_abs_kg_ha": 4.611064650816843e-05,
+          "period_residual_kg": -1.0673025207931914
+        }
+      }
+    },
+    {
+      "key": "235",
+      "project": "vf-frequency-235",
+      "harvests": 15,
+      "n_kg_ha_30yr": 1092.8298568725586,
+      "nutrient_ledger_sha256": "118afc3757d23b9749b77fc02615b4691fc22c458f6ea8064e365c7db55339b0",
+      "native_budget_closure": {
+        "N": {
+          "daily": "passed",
+          "period": "passed",
+          "max_daily_abs_kg_ha": 0.0003142390814900864,
+          "period_residual_kg": -0.0936154042101407
+        },
+        "P": {
+          "daily": "passed",
+          "period": "passed",
+          "max_daily_abs_kg_ha": 5.179317304282449e-05,
+          "period_residual_kg": -0.9978233256558156
+        }
+      }
+    },
+    {
+      "key": "236",
+      "project": "vf-frequency-236",
+      "harvests": 15,
+      "n_kg_ha_30yr": 546.4149284362793,
+      "nutrient_ledger_sha256": "b4e460eb76c89a37b7af19c1ecde7b027fad4918103b041864cee25d7822b4d4",
+      "native_budget_closure": {
+        "N": {
+          "daily": "passed",
+          "period": "passed",
+          "max_daily_abs_kg_ha": 0.00030376092036021873,
+          "period_residual_kg": -0.41783188651606906
+        },
+        "P": {
+          "daily": "passed",
+          "period": "passed",
+          "max_daily_abs_kg_ha": 5.9105172113049775e-05,
+          "period_residual_kg": -0.9948498683922935
+        }
+      }
+    }
+  ],
+  "duplicate_witness": {
+    "primary_job": "1ebf0b9f-7bd8-4871-b9c4-d4bd81f59589",
+    "witness_job": "02cde819-1f18-4953-ae6e-bea1bf88e62c",
+    "years": 30,
+    "exact_input_output_matches": [
+      "wepp/runs/p2.run",
+      "wepp/runs/p2.cli",
+      "wepp/runs/p2.man",
+      "wepp/runs/p2.slp",
+      "wepp/runs/p2.chm",
+      "wepp/runs/p2.chmmgt",
+      "wepp/runs/p2.wq",
+      "wepp/runs/wq-selected-hillslopes.txt",
+      "wepp/runs/p2.wq.dailyChemicals.txt",
+      "wepp/runs/pmetpara.txt",
+      "wepp/runs/wepp_ui.txt",
+      "wepp/output/H2.wat.dat",
+      "wepp/output/H2.hbp",
+      "wepp/output/loss_pw0.txt"
+    ],
+    "max_abs_errors": {
+      "pass_volume_error_m3": 0.047790526999961,
+      "event_wat_error_m3": 0.047737558869812347,
+      "pass_sediment_error_kg": 0.04820801446271972
+    }
+  },
+  "regional_manifest_sha256": "c598e7ed934fb74ee1db1bbc216a65f718907cdc8cdc48756b4cd5ccd2c1243a"
+}

@@ -1,0 +1,878 @@
+{
+  "source": {
+    "pair": "/workdir/palouse-validation-Unm6Sd/beta5-rev4/pair",
+    "source_commit": "5e0e9702e012ca0b2f92590c3e41fbda172c6a76",
+    "files": {
+      "wepp_261204_wqbeta5": "0ddc851517c0a2f1ba8e8f39c7e344599c46a9ffabee1947e99eb7236e9f62d7",
+      "wepp_261204_wqbeta5_hill": "3a2f358bbc0e2cea794f7e2286824f7848940467fbd7ebb0f2cd8e294af3e0f1",
+      "wepp_261204_wqbeta5.json": "536faaba50f7f181598c8ff65f408989c3f2d7e4ca84f11f0ccf633eab53c13f",
+      "wepp_261204_wqbeta5_hill.json": "aba93b181f19c6146a9ca924c9c6860e6d82f68e9eafc38d8ecd4cb9f95a1427"
+    },
+    "worker": "palouse-validation-revision4-worker"
+  },
+  "wepppy": "28bdf68ab90e638a0bd9025aafef989482f266dd",
+  "eligibility": {
+    "incident": "20261206_fractious-injustice_p138_wq_nitrogen",
+    "gate_authority": "native release lead, approved independent U3 testing",
+    "G1": "rejected",
+    "U1": "eligible",
+    "U2": "eligible",
+    "U3": "eligible",
+    "forest_source": "5e0e9702e012ca0b2f92590c3e41fbda172c6a76",
+    "water_quality_source": "316eb7f3a4f74a78b52fd57aac4235ec45945f65"
+  },
+  "verified_revision3_archives": {
+    "projects": {
+      "archive_sha256": "30db6eb21b9e8a1506715bf9cf4400810e15abee7943afc9016ddea37e19a9fa",
+      "matched": 3015
+    },
+    "ledgers": {
+      "archive_sha256": "237658823141967a731fcf8cd12b7abca5deb63ffef27604580f8a3d3a3482ff",
+      "matched": 44
+    }
+  },
+  "timing": {
+    "started-at": "2026-12-06T04:33:55Z",
+    "final-queue-completion": "2026-12-06T04:45:04Z",
+    "chemistry-verified-at": "2026-12-06T04:48:54Z"
+  },
+  "closure": {
+    "regional tillage N": {
+      "revision3": {
+        "passed": 16,
+        "total": 36,
+        "max_abs_period_residual_kg_ha": 1.25129801028379
+      },
+      "revision4": {
+        "passed": 36,
+        "total": 36,
+        "max_abs_period_residual_kg_ha": 0.0028383455436184163
+      }
+    },
+    "regional tillage P": {
+      "revision3": {
+        "passed": 36,
+        "total": 36,
+        "max_abs_period_residual_kg_ha": 0.0965759223523861
+      },
+      "revision4": {
+        "passed": 36,
+        "total": 36,
+        "max_abs_period_residual_kg_ha": 0.09661122079721574
+      }
+    },
+    "fallow frequency N": {
+      "revision3": {
+        "passed": 8,
+        "total": 8,
+        "max_abs_period_residual_kg_ha": 0.11046352666530584
+      },
+      "revision4": {
+        "passed": 8,
+        "total": 8,
+        "max_abs_period_residual_kg_ha": 0.0020476037514325523
+      }
+    },
+    "fallow frequency P": {
+      "revision3": {
+        "passed": 8,
+        "total": 8,
+        "max_abs_period_residual_kg_ha": 0.08851539219909019
+      },
+      "revision4": {
+        "passed": 8,
+        "total": 8,
+        "max_abs_period_residual_kg_ha": 0.08872962026447179
+      }
+    },
+    "all N": {
+      "revision3": {
+        "passed": 24,
+        "total": 44,
+        "max_abs_period_residual_kg_ha": 1.25129801028379
+      },
+      "revision4": {
+        "passed": 44,
+        "total": 44,
+        "max_abs_period_residual_kg_ha": 0.0028383455436184163
+      }
+    },
+    "all P": {
+      "revision3": {
+        "passed": 44,
+        "total": 44,
+        "max_abs_period_residual_kg_ha": 0.0965759223523861
+      },
+      "revision4": {
+        "passed": 44,
+        "total": 44,
+        "max_abs_period_residual_kg_ha": 0.09661122079721574
+      }
+    }
+  },
+  "annual_impact": {
+    "applied_n": {
+      "station": "106152",
+      "map_unit": "68483",
+      "treatment": "201",
+      "max_abs_annual_change": 0.0
+    },
+    "runoff": {
+      "station": "456789",
+      "map_unit": "68563",
+      "treatment": "235",
+      "max_abs_annual_change": 4.373199440283159
+    },
+    "runoff_n": {
+      "station": "456789",
+      "map_unit": "68497",
+      "treatment": "82",
+      "max_abs_annual_change": 0.0349999999999997
+    },
+    "runoff_p": {
+      "station": "456789",
+      "map_unit": "68563",
+      "treatment": "235",
+      "max_abs_annual_change": 0.007000000000000006
+    },
+    "sediment": {
+      "station": "454338",
+      "map_unit": "68497",
+      "treatment": "201",
+      "max_abs_annual_change": 11.902214174006097
+    },
+    "sediment_n": {
+      "station": "106152",
+      "map_unit": "68563",
+      "treatment": "201",
+      "max_abs_annual_change": 0.0779999999999994
+    },
+    "sediment_p": {
+      "station": "454338",
+      "map_unit": "68497",
+      "treatment": "201",
+      "max_abs_annual_change": 0.07800000000000007
+    },
+    "vertical_n": {
+      "station": "106152",
+      "map_unit": "68483",
+      "treatment": "201",
+      "max_abs_annual_change": 0.0010000000000000009
+    },
+    "vertical_p": {
+      "station": "106152",
+      "map_unit": "68483",
+      "treatment": "201",
+      "max_abs_annual_change": 0.0
+    }
+  },
+  "inputs": {
+    "matched": 1710,
+    "changes": []
+  },
+  "physical": {
+    "total_files": 1305,
+    "raw_file_differences": 564,
+    "untreated_hill_changes": []
+  },
+  "direction": {
+    "runoff_mm mean": {
+      "rev3": {
+        "strict": 12
+      },
+      "rev4": {
+        "strict": 12
+      },
+      "changed_case_years": 0
+    },
+    "runoff_mm annual": {
+      "rev3": {
+        "strict": 301,
+        "ordered tie": 12,
+        "reversal": 11
+      },
+      "rev4": {
+        "strict": 301,
+        "ordered tie": 12,
+        "reversal": 11
+      },
+      "changed_case_years": 0
+    },
+    "sediment_t_ha mean": {
+      "rev3": {
+        "strict": 12
+      },
+      "rev4": {
+        "strict": 12
+      },
+      "changed_case_years": 0
+    },
+    "sediment_t_ha annual": {
+      "rev3": {
+        "ordered tie": 198,
+        "strict": 100,
+        "reversal": 26
+      },
+      "rev4": {
+        "ordered tie": 200,
+        "strict": 98,
+        "reversal": 26
+      },
+      "changed_case_years": 2
+    }
+  },
+  "changed_fields": {
+    "ledger N": {
+      "bottom": {
+        "case_count": 40,
+        "max_absolute_cell_difference": 0.0002219222515122965
+      },
+      "burial": {
+        "case_count": 44,
+        "max_absolute_cell_difference": 0.18990232771466253
+      },
+      "closing": {
+        "case_count": 44,
+        "max_absolute_cell_difference": 1.3268741328502074
+      },
+      "fixation": {
+        "case_count": 4,
+        "max_absolute_cell_difference": 0.0005644559860229492
+      },
+      "gas": {
+        "case_count": 44,
+        "max_absolute_cell_difference": 0.03989956404984696
+      },
+      "harvest": {
+        "case_count": 44,
+        "max_absolute_cell_difference": 0.02752685546875
+      },
+      "lateral_out": {
+        "case_count": 39,
+        "max_absolute_cell_difference": 0.0001890807307063369
+      },
+      "opening": {
+        "case_count": 44,
+        "max_absolute_cell_difference": 1.326653661148157
+      },
+      "runoff": {
+        "case_count": 44,
+        "max_absolute_cell_difference": 0.028066199272871017
+      },
+      "sediment": {
+        "case_count": 44,
+        "max_absolute_cell_difference": 0.07816493511199951
+      }
+    },
+    "ledger P": {
+      "bottom": {
+        "case_count": 35,
+        "max_absolute_cell_difference": 6.797246896894649e-05
+      },
+      "burial": {
+        "case_count": 44,
+        "max_absolute_cell_difference": 0.016774705064563022
+      },
+      "closing": {
+        "case_count": 44,
+        "max_absolute_cell_difference": 0.11750846518407343
+      },
+      "harvest": {
+        "case_count": 44,
+        "max_absolute_cell_difference": 0.0032625198364257812
+      },
+      "lateral_out": {
+        "case_count": 31,
+        "max_absolute_cell_difference": 1.5159147551457863e-05
+      },
+      "opening": {
+        "case_count": 44,
+        "max_absolute_cell_difference": 0.11750846518407343
+      },
+      "runoff": {
+        "case_count": 44,
+        "max_absolute_cell_difference": 0.006595946382731199
+      },
+      "sediment": {
+        "case_count": 44,
+        "max_absolute_cell_difference": 0.07890534400939941
+      }
+    },
+    "daily chemistry": {
+      "active_mineral_p": {
+        "case_count": 44,
+        "max_absolute_cell_difference": 1.6399999999999864
+      },
+      "active_n": {
+        "case_count": 44,
+        "max_absolute_cell_difference": 0.03500000000002501
+      },
+      "active_organic_p": {
+        "case_count": 44,
+        "max_absolute_cell_difference": 1.2600000000000051
+      },
+      "ammonium_n": {
+        "case_count": 44,
+        "max_absolute_cell_difference": 0.19500000000000028
+      },
+      "denitrified_n": {
+        "case_count": 43,
+        "max_absolute_cell_difference": 0.020000000000000004
+      },
+      "enrichment_ratio": {
+        "case_count": 29,
+        "max_absolute_cell_difference": 9.851
+      },
+      "fixed_n": {
+        "case_count": 3,
+        "max_absolute_cell_difference": 0.001000000000000112
+      },
+      "fresh_n": {
+        "case_count": 44,
+        "max_absolute_cell_difference": 0.18899999999999295
+      },
+      "fresh_organic_p": {
+        "case_count": 44,
+        "max_absolute_cell_difference": 3.5009999999999994
+      },
+      "labile_p": {
+        "case_count": 44,
+        "max_absolute_cell_difference": 0.5600000000000023
+      },
+      "lateral_flow": {
+        "case_count": 29,
+        "max_absolute_cell_difference": 0.219
+      },
+      "lateral_n": {
+        "case_count": 1,
+        "max_absolute_cell_difference": 0.001
+      },
+      "nitrate_n": {
+        "case_count": 44,
+        "max_absolute_cell_difference": 0.133
+      },
+      "nitrogen_stress": {
+        "case_count": 41,
+        "max_absolute_cell_difference": 0.07200000000000001
+      },
+      "plant_available_water": {
+        "case_count": 44,
+        "max_absolute_cell_difference": 4.569000000000001
+      },
+      "plant_n": {
+        "case_count": 44,
+        "max_absolute_cell_difference": 0.42100000000000026
+      },
+      "plant_p": {
+        "case_count": 44,
+        "max_absolute_cell_difference": 12.459
+      },
+      "runoff": {
+        "case_count": 44,
+        "max_absolute_cell_difference": 4.373
+      },
+      "runoff_n": {
+        "case_count": 39,
+        "max_absolute_cell_difference": 0.028
+      },
+      "runoff_p": {
+        "case_count": 37,
+        "max_absolute_cell_difference": 0.007
+      },
+      "sediment_concentration": {
+        "case_count": 25,
+        "max_absolute_cell_difference": 0.11299999999999955
+      },
+      "sediment_mineral_p": {
+        "case_count": 31,
+        "max_absolute_cell_difference": 0.069
+      },
+      "sediment_n": {
+        "case_count": 29,
+        "max_absolute_cell_difference": 0.07799999999999996
+      },
+      "sediment_organic_p": {
+        "case_count": 23,
+        "max_absolute_cell_difference": 0.009999999999999995
+      },
+      "sediment_yield": {
+        "case_count": 42,
+        "max_absolute_cell_difference": 144.59699999999998
+      },
+      "soil_residue": {
+        "case_count": 44,
+        "max_absolute_cell_difference": 3.0260000000002947
+      },
+      "stable_mineral_p": {
+        "case_count": 44,
+        "max_absolute_cell_difference": 3.393000000000029
+      },
+      "stable_n": {
+        "case_count": 44,
+        "max_absolute_cell_difference": 0.6889999999993961
+      },
+      "stable_organic_p": {
+        "case_count": 24,
+        "max_absolute_cell_difference": 0.009000000000014552
+      },
+      "surface_residue": {
+        "case_count": 44,
+        "max_absolute_cell_difference": 0.7240000000000464
+      },
+      "temperature": {
+        "case_count": 44,
+        "max_absolute_cell_difference": 0.025000000000000355
+      },
+      "uptake_n": {
+        "case_count": 43,
+        "max_absolute_cell_difference": 0.176
+      },
+      "uptake_p": {
+        "case_count": 44,
+        "max_absolute_cell_difference": 1.436
+      },
+      "vertical_flow": {
+        "case_count": 44,
+        "max_absolute_cell_difference": 1.9320000000000022
+      },
+      "vertical_n": {
+        "case_count": 43,
+        "max_absolute_cell_difference": 0.037000000000000005
+      },
+      "vertical_p": {
+        "case_count": 41,
+        "max_absolute_cell_difference": 0.003000000000000001
+      },
+      "water_stress": {
+        "case_count": 39,
+        "max_absolute_cell_difference": 1.0
+      }
+    }
+  },
+  "scientific_witnesses": [
+    {
+      "baseline": "vf-frequency-235",
+      "revision4": "u4-frequency-235",
+      "changed_native_physical": [
+        "H2.ebe.dat",
+        "H2.element.dat",
+        "H2.hbp",
+        "H2.loss.dat",
+        "H2.soil.dat",
+        "H2.wat.dat"
+      ],
+      "baseline_P_ledger_rows_sha256": "362f14f09850d063f115269407f3c1a0b279b021d9a05fb534b359d329447693",
+      "replays": {
+        "recordPandResidue": {
+          "observer_binary": "fc9a37326bc88cd8602621221dc94e72742a4bcab8498a15d76e5b83c1e3fb7d",
+          "matches_revision3_physical": [
+            "H2.ebe.dat",
+            "H2.element.dat",
+            "H2.hbp",
+            "H2.loss.dat",
+            "H2.plot.dat",
+            "H2.soil.dat",
+            "H2.wat.dat"
+          ],
+          "matches_revision4_physical": [
+            "H2.plot.dat"
+          ],
+          "matches_revision3_P_ledger": true,
+          "P_ledger_rows_sha256": "362f14f09850d063f115269407f3c1a0b279b021d9a05fb534b359d329447693",
+          "matches_revision3_complete_ledger": true
+        },
+        "forceN": {
+          "observer_binary": "4eceed1a016efc84d5ce4dd06ed16964bdd80032b9ff205246be48957e630624",
+          "matches_revision3_physical": [
+            "H2.ebe.dat",
+            "H2.element.dat",
+            "H2.hbp",
+            "H2.loss.dat",
+            "H2.plot.dat",
+            "H2.soil.dat",
+            "H2.wat.dat"
+          ],
+          "matches_revision4_physical": [
+            "H2.plot.dat"
+          ],
+          "matches_revision3_P_ledger": false,
+          "P_ledger_rows_sha256": "954997ae3c93b2d1cbea860c3b4d348dd6b21df8b11ba884d0a0fd6af9baea3c",
+          "matches_revision3_complete_ledger": false
+        },
+        "forceNplusResidueP": {
+          "observer_binary": "66a7e1867e1e9f563cce4aef33c8850da6bdadaf92981551b48f46389f684aaa",
+          "matches_revision3_physical": [
+            "H2.ebe.dat",
+            "H2.element.dat",
+            "H2.hbp",
+            "H2.loss.dat",
+            "H2.plot.dat",
+            "H2.soil.dat",
+            "H2.wat.dat"
+          ],
+          "matches_revision4_physical": [
+            "H2.plot.dat"
+          ],
+          "matches_revision3_P_ledger": true,
+          "P_ledger_rows_sha256": "362f14f09850d063f115269407f3c1a0b279b021d9a05fb534b359d329447693",
+          "matches_revision3_complete_ledger": false
+        }
+      }
+    },
+    {
+      "baseline": "vf-frequency-236",
+      "revision4": "u4-frequency-236",
+      "changed_native_physical": [
+        "H2.ebe.dat",
+        "H2.element.dat",
+        "H2.hbp",
+        "H2.loss.dat",
+        "H2.soil.dat",
+        "H2.wat.dat"
+      ],
+      "baseline_P_ledger_rows_sha256": "990add1893d6171293d9c17a3e92a89733b6f5d34281900a7f8f62cdfa6b43ee",
+      "replays": {
+        "recordPandResidue": {
+          "observer_binary": "fc9a37326bc88cd8602621221dc94e72742a4bcab8498a15d76e5b83c1e3fb7d",
+          "matches_revision3_physical": [
+            "H2.ebe.dat",
+            "H2.element.dat",
+            "H2.hbp",
+            "H2.loss.dat",
+            "H2.plot.dat",
+            "H2.soil.dat",
+            "H2.wat.dat"
+          ],
+          "matches_revision4_physical": [
+            "H2.plot.dat"
+          ],
+          "matches_revision3_P_ledger": true,
+          "P_ledger_rows_sha256": "990add1893d6171293d9c17a3e92a89733b6f5d34281900a7f8f62cdfa6b43ee",
+          "matches_revision3_complete_ledger": true
+        },
+        "forceN": {
+          "observer_binary": "4eceed1a016efc84d5ce4dd06ed16964bdd80032b9ff205246be48957e630624",
+          "matches_revision3_physical": [
+            "H2.ebe.dat",
+            "H2.element.dat",
+            "H2.hbp",
+            "H2.loss.dat",
+            "H2.plot.dat",
+            "H2.soil.dat",
+            "H2.wat.dat"
+          ],
+          "matches_revision4_physical": [
+            "H2.plot.dat"
+          ],
+          "matches_revision3_P_ledger": false,
+          "P_ledger_rows_sha256": "854256629d24e0494c7158c7c2902043fc53e6bc2b7800494493e9d6f019341d",
+          "matches_revision3_complete_ledger": false
+        },
+        "forceNplusResidueP": {
+          "observer_binary": "66a7e1867e1e9f563cce4aef33c8850da6bdadaf92981551b48f46389f684aaa",
+          "matches_revision3_physical": [
+            "H2.ebe.dat",
+            "H2.element.dat",
+            "H2.hbp",
+            "H2.loss.dat",
+            "H2.plot.dat",
+            "H2.soil.dat",
+            "H2.wat.dat"
+          ],
+          "matches_revision4_physical": [
+            "H2.plot.dat"
+          ],
+          "matches_revision3_P_ledger": true,
+          "P_ledger_rows_sha256": "990add1893d6171293d9c17a3e92a89733b6f5d34281900a7f8f62cdfa6b43ee",
+          "matches_revision3_complete_ledger": false
+        }
+      }
+    },
+    {
+      "baseline": "vg-regional-454338-68497-201",
+      "revision4": "t4-regional-454338-68497-201",
+      "changed_native_physical": [
+        "H2.ebe.dat",
+        "H2.element.dat",
+        "H2.hbp",
+        "H2.loss.dat",
+        "H2.plot.dat",
+        "H2.soil.dat",
+        "H2.wat.dat"
+      ],
+      "baseline_P_ledger_rows_sha256": "d2276804a81c9a6a5f64499a36611662e21c79c3fd6179621970baff18aa4f69",
+      "replays": {
+        "recordPandResidue": {
+          "observer_binary": "fc9a37326bc88cd8602621221dc94e72742a4bcab8498a15d76e5b83c1e3fb7d",
+          "matches_revision3_physical": [
+            "H2.ebe.dat",
+            "H2.element.dat",
+            "H2.hbp",
+            "H2.loss.dat",
+            "H2.plot.dat",
+            "H2.soil.dat",
+            "H2.wat.dat"
+          ],
+          "matches_revision4_physical": [],
+          "matches_revision3_P_ledger": true,
+          "P_ledger_rows_sha256": "d2276804a81c9a6a5f64499a36611662e21c79c3fd6179621970baff18aa4f69",
+          "matches_revision3_complete_ledger": true
+        },
+        "forceN": {
+          "observer_binary": "4eceed1a016efc84d5ce4dd06ed16964bdd80032b9ff205246be48957e630624",
+          "matches_revision3_physical": [
+            "H2.ebe.dat",
+            "H2.element.dat",
+            "H2.hbp",
+            "H2.loss.dat",
+            "H2.plot.dat",
+            "H2.soil.dat",
+            "H2.wat.dat"
+          ],
+          "matches_revision4_physical": [],
+          "matches_revision3_P_ledger": false,
+          "P_ledger_rows_sha256": "89643a6f8c9efbe09f03dc30fbba73f84cf03e27e1ab74f2ddaf57aa05e39e0d",
+          "matches_revision3_complete_ledger": false
+        },
+        "forceNplusResidueP": {
+          "observer_binary": "66a7e1867e1e9f563cce4aef33c8850da6bdadaf92981551b48f46389f684aaa",
+          "matches_revision3_physical": [
+            "H2.ebe.dat",
+            "H2.element.dat",
+            "H2.hbp",
+            "H2.loss.dat",
+            "H2.plot.dat",
+            "H2.soil.dat",
+            "H2.wat.dat"
+          ],
+          "matches_revision4_physical": [],
+          "matches_revision3_P_ledger": true,
+          "P_ledger_rows_sha256": "d2276804a81c9a6a5f64499a36611662e21c79c3fd6179621970baff18aa4f69",
+          "matches_revision3_complete_ledger": false
+        }
+      }
+    }
+  ],
+  "routed_counterfactual": [
+    {
+      "baseline": "vf-frequency-235",
+      "revision4": "u4-frequency-235",
+      "restored_revision3": [
+        "chan.out",
+        "chanwb.out",
+        "chnwb.txt",
+        "ebe_pw0.txt",
+        "loss_pw0.txt",
+        "plot_pw0.txt",
+        "soil_pw0.txt",
+        "tc_out.txt"
+      ],
+      "total_routed_files": 8,
+      "watershed_sha256": "0ddc851517c0a2f1ba8e8f39c7e344599c46a9ffabee1947e99eb7236e9f62d7"
+    },
+    {
+      "baseline": "vf-frequency-236",
+      "revision4": "u4-frequency-236",
+      "restored_revision3": [
+        "chan.out",
+        "chanwb.out",
+        "chnwb.txt",
+        "ebe_pw0.txt",
+        "loss_pw0.txt",
+        "plot_pw0.txt",
+        "soil_pw0.txt",
+        "tc_out.txt"
+      ],
+      "total_routed_files": 8,
+      "watershed_sha256": "0ddc851517c0a2f1ba8e8f39c7e344599c46a9ffabee1947e99eb7236e9f62d7"
+    },
+    {
+      "baseline": "vg-regional-454338-68497-201",
+      "revision4": "t4-regional-454338-68497-201",
+      "restored_revision3": [
+        "chan.out",
+        "chanwb.out",
+        "chnwb.txt",
+        "ebe_pw0.txt",
+        "loss_pw0.txt",
+        "plot_pw0.txt",
+        "soil_pw0.txt",
+        "tc_out.txt"
+      ],
+      "total_routed_files": 8,
+      "watershed_sha256": "0ddc851517c0a2f1ba8e8f39c7e344599c46a9ffabee1947e99eb7236e9f62d7"
+    }
+  ],
+  "archives": {
+    "projects": "c67552139dc81a8d3e728519a3b12b0063e7315e1c425393dc1078d27564694f",
+    "ledgers": "043036b9f266f8ac753cba853427a0cd3f0e85eac2c8fcbe47d1de4bbf34b5af"
+  },
+  "duplicate_witness": {
+    "primary": "5256bef0-8df7-4851-8a7d-7f6d47d88d91",
+    "exact_input_output_matches": [
+      "wepp/runs/p2.run",
+      "wepp/runs/p2.cli",
+      "wepp/runs/p2.man",
+      "wepp/runs/p2.slp",
+      "wepp/runs/p2.chm",
+      "wepp/runs/p2.chmmgt",
+      "wepp/runs/p2.wq",
+      "wepp/runs/wq-selected-hillslopes.txt",
+      "wepp/runs/p2.wq.dailyChemicals.txt",
+      "wepp/runs/pmetpara.txt",
+      "wepp/runs/wepp_ui.txt",
+      "wepp/output/H2.wat.dat",
+      "wepp/output/H2.hbp",
+      "wepp/output/loss_pw0.txt"
+    ],
+    "soil_ignored_comment": "# Build Date:",
+    "matched_annual_years": 30,
+    "max_abs_errors": {
+      "pass_volume_error_m3": 0.047842406999961895,
+      "event_wat_error_m3": 0.04783777155012103,
+      "pass_sediment_error_kg": 0.04820801446271972
+    }
+  },
+  "candidate_frequency": [
+    {
+      "key": "222",
+      "project": "u4-frequency-222",
+      "harvests": 30,
+      "fallow_years": [],
+      "n_kg_ha_30yr": 1513.1490325927734
+    },
+    {
+      "key": "221",
+      "project": "u4-frequency-221",
+      "harvests": 30,
+      "fallow_years": [],
+      "n_kg_ha_30yr": 756.5745162963867
+    },
+    {
+      "key": "231",
+      "project": "u4-frequency-231",
+      "harvests": 24,
+      "fallow_years": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30
+      ],
+      "n_kg_ha_30yr": 1203.7941055297852
+    },
+    {
+      "key": "232",
+      "project": "u4-frequency-232",
+      "harvests": 24,
+      "fallow_years": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30
+      ],
+      "n_kg_ha_30yr": 601.8970527648926
+    },
+    {
+      "key": "233",
+      "project": "u4-frequency-233",
+      "harvests": 21,
+      "fallow_years": [
+        3,
+        6,
+        10,
+        13,
+        16,
+        20,
+        23,
+        26,
+        30
+      ],
+      "n_kg_ha_30yr": 1462.7107315063477
+    },
+    {
+      "key": "234",
+      "project": "u4-frequency-234",
+      "harvests": 21,
+      "fallow_years": [
+        3,
+        6,
+        10,
+        13,
+        16,
+        20,
+        23,
+        26,
+        30
+      ],
+      "n_kg_ha_30yr": 731.3553657531738
+    },
+    {
+      "key": "235",
+      "project": "u4-frequency-235",
+      "harvests": 15,
+      "fallow_years": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30
+      ],
+      "n_kg_ha_30yr": 1092.8298568725586
+    },
+    {
+      "key": "236",
+      "project": "u4-frequency-236",
+      "harvests": 15,
+      "fallow_years": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30
+      ],
+      "n_kg_ha_30yr": 546.4149284362793
+    }
+  ],
+  "native_budget_checker": {
+    "sha256": "8c745176bae51f0e0d5c7ae2632684bbe5cfd83f99f94afc1f76a1c3e476e07e",
+    "relative_tolerance_daily": 2e-06,
+    "relative_tolerance_period": 1e-05,
+    "source": "tools/check_wepp_wq_budget.py",
+    "complete_dates": 10957
+  },
+  "report_units": {
+    "applied_n": "kg N/ha",
+    "runoff": "mm",
+    "sediment": "kg/ha",
+    "runoff_n": "kg N/ha",
+    "sediment_n": "kg N/ha",
+    "vertical_n": "kg N/ha",
+    "runoff_p": "kg P/ha",
+    "sediment_p": "kg P/ha",
+    "vertical_p": "kg P/ha"
+  }
+}

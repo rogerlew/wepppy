@@ -1,0 +1,396 @@
+[
+  {
+    "key": "222",
+    "field": "pf-simple-222",
+    "source_job": "1ade3c6a-d49a-4b75-bea2-60978722e782",
+    "harvests": 30,
+    "fallow_years": [],
+    "n_kg_ha_30yr": 1513.1490608790002,
+    "physical": {
+      "p2.man": "0a242486dbe90c5a3f0f49e55d03889a03a3875169f89914b72dac9d33fab15d",
+      "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+      "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+      "p2.run": "17bd4b3b4a525a74833ee1fc50125cb9628d0dc3ad3ccefa372d1f5417c73fb9",
+      "soil_excluding_build_timestamp": "bb4fd1d622f74f8615b9fafff69233f9ed0ed8d9a0aa200fc5a697fbb007c1a4"
+    },
+    "boundary": {
+      "0010-12-31": {
+        "surface_residue": 231.295,
+        "plant_available_water": 10.939,
+        "nitrate_n": 0.151,
+        "ammonium_n": 0.096
+      },
+      "0011-01-01": {
+        "surface_residue": 229.153,
+        "plant_available_water": 16.955,
+        "nitrate_n": 0.156,
+        "ammonium_n": 0.112
+      },
+      "0020-12-31": {
+        "surface_residue": 273.896,
+        "plant_available_water": 22.29,
+        "nitrate_n": 0.408,
+        "ammonium_n": 0.067
+      },
+      "0021-01-01": {
+        "surface_residue": 271.705,
+        "plant_available_water": 17.741,
+        "nitrate_n": 0.336,
+        "ammonium_n": 0.067
+      }
+    }
+  },
+  {
+    "key": "221",
+    "field": "pf-simple-221",
+    "source_job": "55702ff1-97d7-4b93-828b-5990c5e93dc4",
+    "harvests": 30,
+    "fallow_years": [],
+    "n_kg_ha_30yr": 756.574530414,
+    "physical": {
+      "p2.man": "0a242486dbe90c5a3f0f49e55d03889a03a3875169f89914b72dac9d33fab15d",
+      "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+      "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+      "p2.run": "17bd4b3b4a525a74833ee1fc50125cb9628d0dc3ad3ccefa372d1f5417c73fb9",
+      "soil_excluding_build_timestamp": "bb4fd1d622f74f8615b9fafff69233f9ed0ed8d9a0aa200fc5a697fbb007c1a4"
+    },
+    "boundary": {
+      "0010-12-31": {
+        "surface_residue": 208.784,
+        "plant_available_water": 10.4,
+        "nitrate_n": 0.147,
+        "ammonium_n": 0.096
+      },
+      "0011-01-01": {
+        "surface_residue": 206.851,
+        "plant_available_water": 16.252,
+        "nitrate_n": 0.152,
+        "ammonium_n": 0.112
+      },
+      "0020-12-31": {
+        "surface_residue": 256.074,
+        "plant_available_water": 22.1,
+        "nitrate_n": 0.392,
+        "ammonium_n": 0.067
+      },
+      "0021-01-01": {
+        "surface_residue": 254.025,
+        "plant_available_water": 17.663,
+        "nitrate_n": 0.324,
+        "ammonium_n": 0.067
+      }
+    }
+  },
+  {
+    "key": "231",
+    "field": "pf-simple-231",
+    "source_job": "d435fd7d-31f8-47f3-a5a7-dc7c47d47b30",
+    "harvests": 24,
+    "fallow_years": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30
+    ],
+    "n_kg_ha_30yr": 1647.6511996245035,
+    "physical": {
+      "p2.man": "4b3949943baa550de81aac25cf659cf58554d1a0be97e1decfdc2fd1edb435f4",
+      "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+      "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+      "p2.run": "17bd4b3b4a525a74833ee1fc50125cb9628d0dc3ad3ccefa372d1f5417c73fb9",
+      "soil_excluding_build_timestamp": "bb4fd1d622f74f8615b9fafff69233f9ed0ed8d9a0aa200fc5a697fbb007c1a4"
+    },
+    "boundary": {
+      "0010-12-31": {
+        "surface_residue": 5.169,
+        "plant_available_water": 10.681,
+        "nitrate_n": 1.343,
+        "ammonium_n": 55.698
+      },
+      "0011-01-01": {
+        "surface_residue": 5.111,
+        "plant_available_water": 16.767,
+        "nitrate_n": 1.279,
+        "ammonium_n": 55.715
+      },
+      "0020-12-31": {
+        "surface_residue": 6.196,
+        "plant_available_water": 25.892,
+        "nitrate_n": 5.29,
+        "ammonium_n": 51.296
+      },
+      "0021-01-01": {
+        "surface_residue": 6.134,
+        "plant_available_water": 19.002,
+        "nitrate_n": 3.975,
+        "ammonium_n": 51.296
+      }
+    }
+  },
+  {
+    "key": "232",
+    "field": "pf-simple-232",
+    "source_job": "f7d93b6e-8861-4235-ada7-e1335fc6fe64",
+    "harvests": 24,
+    "fallow_years": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30
+    ],
+    "n_kg_ha_30yr": 823.8255998260518,
+    "physical": {
+      "p2.man": "4b3949943baa550de81aac25cf659cf58554d1a0be97e1decfdc2fd1edb435f4",
+      "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+      "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+      "p2.run": "17bd4b3b4a525a74833ee1fc50125cb9628d0dc3ad3ccefa372d1f5417c73fb9",
+      "soil_excluding_build_timestamp": "bb4fd1d622f74f8615b9fafff69233f9ed0ed8d9a0aa200fc5a697fbb007c1a4"
+    },
+    "boundary": {
+      "0010-12-31": {
+        "surface_residue": 3.985,
+        "plant_available_water": 9.977,
+        "nitrate_n": 0.95,
+        "ammonium_n": 27.923
+      },
+      "0011-01-01": {
+        "surface_residue": 3.94,
+        "plant_available_water": 16.239,
+        "nitrate_n": 0.908,
+        "ammonium_n": 27.939
+      },
+      "0020-12-31": {
+        "surface_residue": 4.568,
+        "plant_available_water": 25.798,
+        "nitrate_n": 3.441,
+        "ammonium_n": 25.723
+      },
+      "0021-01-01": {
+        "surface_residue": 4.522,
+        "plant_available_water": 18.951,
+        "nitrate_n": 2.593,
+        "ammonium_n": 25.724
+      }
+    }
+  },
+  {
+    "key": "233",
+    "field": "pf-simple-233",
+    "source_job": "abb8981b-0179-4143-aaa3-ab9beb695829",
+    "harvests": 21,
+    "fallow_years": [
+      3,
+      6,
+      10,
+      13,
+      16,
+      20,
+      23,
+      26,
+      30
+    ],
+    "n_kg_ha_30yr": 1462.7107588390593,
+    "physical": {
+      "p2.man": "587c0d7959c31248e2a175c4b3b8e1af3c038f510b5c43cd48221297096d41b4",
+      "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+      "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+      "p2.run": "17bd4b3b4a525a74833ee1fc50125cb9628d0dc3ad3ccefa372d1f5417c73fb9",
+      "soil_excluding_build_timestamp": "bb4fd1d622f74f8615b9fafff69233f9ed0ed8d9a0aa200fc5a697fbb007c1a4"
+    },
+    "boundary": {
+      "0010-12-31": {
+        "surface_residue": 5.008,
+        "plant_available_water": 10.511,
+        "nitrate_n": 1.243,
+        "ammonium_n": 55.696
+      },
+      "0011-01-01": {
+        "surface_residue": 4.952,
+        "plant_available_water": 16.36,
+        "nitrate_n": 1.185,
+        "ammonium_n": 55.712
+      },
+      "0020-12-31": {
+        "surface_residue": 5.786,
+        "plant_available_water": 25.901,
+        "nitrate_n": 4.68,
+        "ammonium_n": 51.338
+      },
+      "0021-01-01": {
+        "surface_residue": 5.728,
+        "plant_available_water": 19.0,
+        "nitrate_n": 3.517,
+        "ammonium_n": 51.339
+      }
+    }
+  },
+  {
+    "key": "234",
+    "field": "pf-simple-234",
+    "source_job": "5f60ff77-0ede-4c5d-9d45-82e425f5abba",
+    "harvests": 21,
+    "fallow_years": [
+      3,
+      6,
+      10,
+      13,
+      16,
+      20,
+      23,
+      26,
+      30
+    ],
+    "n_kg_ha_30yr": 731.3553794402296,
+    "physical": {
+      "p2.man": "587c0d7959c31248e2a175c4b3b8e1af3c038f510b5c43cd48221297096d41b4",
+      "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+      "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+      "p2.run": "17bd4b3b4a525a74833ee1fc50125cb9628d0dc3ad3ccefa372d1f5417c73fb9",
+      "soil_excluding_build_timestamp": "bb4fd1d622f74f8615b9fafff69233f9ed0ed8d9a0aa200fc5a697fbb007c1a4"
+    },
+    "boundary": {
+      "0010-12-31": {
+        "surface_residue": 3.466,
+        "plant_available_water": 9.635,
+        "nitrate_n": 0.78,
+        "ammonium_n": 27.934
+      },
+      "0011-01-01": {
+        "surface_residue": 3.427,
+        "plant_available_water": 16.051,
+        "nitrate_n": 0.747,
+        "ammonium_n": 27.95
+      },
+      "0020-12-31": {
+        "surface_residue": 3.683,
+        "plant_available_water": 25.475,
+        "nitrate_n": 2.464,
+        "ammonium_n": 25.744
+      },
+      "0021-01-01": {
+        "surface_residue": 3.646,
+        "plant_available_water": 18.817,
+        "nitrate_n": 1.871,
+        "ammonium_n": 25.745
+      }
+    }
+  },
+  {
+    "key": "235",
+    "field": "pf-simple-235",
+    "source_job": "79b545c9-a4c8-4ca8-ba39-9760d5994f3d",
+    "harvests": 15,
+    "fallow_years": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30
+    ],
+    "n_kg_ha_30yr": 1092.8298772681708,
+    "physical": {
+      "p2.man": "22fad9dcb99e7266b5b51eee37df02b892d379015eb36f1080818d0d085024ac",
+      "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+      "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+      "p2.run": "17bd4b3b4a525a74833ee1fc50125cb9628d0dc3ad3ccefa372d1f5417c73fb9",
+      "soil_excluding_build_timestamp": "bb4fd1d622f74f8615b9fafff69233f9ed0ed8d9a0aa200fc5a697fbb007c1a4"
+    },
+    "boundary": {
+      "0010-12-31": {
+        "surface_residue": 1.806,
+        "plant_available_water": 7.672,
+        "nitrate_n": 0.368,
+        "ammonium_n": 55.662
+      },
+      "0011-01-01": {
+        "surface_residue": 1.785,
+        "plant_available_water": 15.712,
+        "nitrate_n": 0.358,
+        "ammonium_n": 55.678
+      },
+      "0020-12-31": {
+        "surface_residue": 1.105,
+        "plant_available_water": 25.23,
+        "nitrate_n": 0.745,
+        "ammonium_n": 51.526
+      },
+      "0021-01-01": {
+        "surface_residue": 1.094,
+        "plant_available_water": 18.67,
+        "nitrate_n": 0.57,
+        "ammonium_n": 51.527
+      }
+    }
+  },
+  {
+    "key": "236",
+    "field": "pf-simple-236",
+    "source_job": "2561f76a-f2f7-4e5a-b1cc-7d1808cabe0b",
+    "harvests": 15,
+    "fallow_years": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30
+    ],
+    "n_kg_ha_30yr": 546.4149386685854,
+    "physical": {
+      "p2.man": "22fad9dcb99e7266b5b51eee37df02b892d379015eb36f1080818d0d085024ac",
+      "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+      "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+      "p2.run": "17bd4b3b4a525a74833ee1fc50125cb9628d0dc3ad3ccefa372d1f5417c73fb9",
+      "soil_excluding_build_timestamp": "bb4fd1d622f74f8615b9fafff69233f9ed0ed8d9a0aa200fc5a697fbb007c1a4"
+    },
+    "boundary": {
+      "0010-12-31": {
+        "surface_residue": 1.034,
+        "plant_available_water": 6.339,
+        "nitrate_n": 0.266,
+        "ammonium_n": 27.856
+      },
+      "0011-01-01": {
+        "surface_residue": 1.022,
+        "plant_available_water": 15.321,
+        "nitrate_n": 0.263,
+        "ammonium_n": 27.872
+      },
+      "0020-12-31": {
+        "surface_residue": 0.672,
+        "plant_available_water": 20.745,
+        "nitrate_n": 0.489,
+        "ammonium_n": 25.722
+      },
+      "0021-01-01": {
+        "surface_residue": 0.666,
+        "plant_available_water": 16.882,
+        "nitrate_n": 0.423,
+        "ammonium_n": 25.723
+      }
+    }
+  }
+]

@@ -1,0 +1,95 @@
+{
+  "revision": 3,
+  "operator_observed_min_free_gib": 628.48,
+  "operator_observed_max_free_gib": 678.12,
+  "scenario_jobs": {
+    "82": {
+      "job_id": "a0e87df8-bcea-4d08-99d1-ce79428c2431",
+      "status": "finished",
+      "started_at": "2026-12-06 03:46:26.611548",
+      "ended_at": "2026-12-06 04:03:25.348195"
+    },
+    "201": {
+      "job_id": "1443d234-8f4e-4948-b65e-89045ded3bd2",
+      "status": "finished",
+      "started_at": "2026-12-06 03:46:26.612054",
+      "ended_at": "2026-12-06 04:03:30.897006"
+    },
+    "203": {
+      "job_id": "51989b73-6199-496e-8de7-b41d1bb4265a",
+      "status": "finished",
+      "started_at": "2026-12-06 03:46:26.612578",
+      "ended_at": "2026-12-06 04:03:07.400978"
+    },
+    "211": {
+      "job_id": "42a34d25-51c6-4b21-85c3-f7979138a0ec",
+      "status": "finished",
+      "started_at": "2026-12-06 03:46:26.673716",
+      "ended_at": "2026-12-06 04:03:29.067368"
+    },
+    "212": {
+      "job_id": "d9b31f10-58fc-4b68-bfdd-a6b21c015ed7",
+      "status": "failed",
+      "started_at": "2026-12-06 04:03:08.715720",
+      "ended_at": "2026-12-06 04:11:43.753669"
+    },
+    "213": {
+      "job_id": "d574b79f-f03b-4d20-a94b-a377d75a2b6b",
+      "status": "finished",
+      "started_at": "2026-12-06 04:03:28.253814",
+      "ended_at": "2026-12-06 04:20:15.381110"
+    },
+    "221": {
+      "job_id": "e91e437c-9d3e-4f0d-bc90-ec466d3e6393",
+      "status": "finished",
+      "started_at": "2026-12-06 04:03:31.165888",
+      "ended_at": "2026-12-06 04:20:22.132657"
+    },
+    "222": {
+      "job_id": "dccd5f36-cd6e-4d30-9310-94c700550b92",
+      "status": "finished",
+      "started_at": "2026-12-06 04:03:33.767297",
+      "ended_at": "2026-12-06 04:20:26.014104"
+    },
+    "231": {
+      "job_id": "0b4c082c-e9d7-4dc6-af2e-9308c0a661e6",
+      "status": "finished",
+      "started_at": "2026-12-06 04:11:45.375113",
+      "ended_at": "2026-12-06 04:28:59.238618"
+    },
+    "232": {
+      "job_id": "6574e57a-4c79-4e6d-a641-623b43cffdcb",
+      "status": "finished",
+      "started_at": "2026-12-06 04:52:06.509032",
+      "ended_at": "2026-12-06 05:09:59.000633"
+    },
+    "233": {
+      "job_id": "9b8ce323-6b3d-48b5-ae73-9170fb383811",
+      "status": "finished",
+      "started_at": "2026-12-06 04:54:14.291369",
+      "ended_at": "2026-12-06 05:11:59.683836"
+    },
+    "234": {
+      "job_id": "f9e2cc54-c1bf-46cb-aa0c-102327f03b37",
+      "status": "finished",
+      "started_at": "2026-12-06 04:56:43.131747",
+      "ended_at": "2026-12-06 05:14:34.535291"
+    },
+    "235": {
+      "job_id": "d17fde44-3baa-4dd0-b590-3d8896627219",
+      "status": "finished",
+      "started_at": "2026-12-06 05:08:03.323021",
+      "ended_at": "2026-12-06 05:24:18.690861"
+    },
+    "236": {
+      "job_id": "dd877952-891d-4437-9f81-ec63c24ab82c",
+      "status": "finished",
+      "started_at": "2026-12-06 04:49:45.795813",
+      "ended_at": "2026-12-06 05:08:01.453639"
+    }
+  },
+  "dependency_status": {
+    "2": "deferred",
+    "3": "deferred"
+  }
+}

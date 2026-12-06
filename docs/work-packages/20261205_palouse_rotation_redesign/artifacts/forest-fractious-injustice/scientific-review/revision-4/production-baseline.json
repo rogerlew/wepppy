@@ -1,0 +1,125 @@
+{
+  "method": "Matched native outputs of the completed project against an independent full-period replay of every agricultural hillslope. The sole input byte differences were the soil generation timestamp comments.",
+  "whole_period_ofe_days": 2051280,
+  "farm_hillslopes": 144,
+  "matched_files": 432,
+  "role_sha256": {
+    "hillslope": "3a2f358bbc0e2cea794f7e2286824f7848940467fbd7ebb0f2cd8e294af3e0f1",
+    "watershed": "0ddc851517c0a2f1ba8e8f39c7e344599c46a9ffabee1947e99eb7236e9f62d7"
+  },
+  "http_report_check": {
+    "html_sha256": "e78ccdee30467279632cafb4bee604d823ff694c8c901e944b2e44932bc33b76",
+    "matched_targets": 1,
+    "tested_metric_values": 9,
+    "maximum_absolute_difference_per_target": {
+      "base": 1.4210854715202004e-14
+    },
+    "phase_common_years": {
+      "winter wheat": [
+        1987,
+        1989,
+        1991,
+        1993,
+        1995,
+        1997,
+        1999,
+        2001,
+        2003,
+        2005,
+        2007,
+        2009,
+        2011,
+        2013,
+        2015,
+        2017,
+        2019,
+        2021,
+        2023
+      ],
+      "spring lentil": [
+        1986,
+        1988,
+        1990,
+        1992,
+        1994,
+        1996,
+        1998,
+        2000,
+        2002,
+        2004,
+        2006,
+        2008,
+        2010,
+        2012,
+        2014,
+        2016,
+        2018,
+        2020,
+        2022,
+        2024
+      ]
+    }
+  },
+  "original": {
+    "eligible_hills": 144,
+    "complete_hill_layer_days": 19914510,
+    "area_farm_loss_ha": 764.01,
+    "area_chem_ha": 764.011201,
+    "mean_applied_n_kg_ha_yr": 51.73159182492309,
+    "mean_field_runoff_mm_yr": 18.05909138657401,
+    "mean_field_sediment_kg_ha_yr": 434.35405429986656,
+    "mean_outlet_runoff_m3_yr": 781260.9230769231,
+    "mean_outlet_sediment_t_yr": 210.92820512820512,
+    "mean_nutrient_losses_kg_ha_yr": {
+      "runoff_n": 0.1462120452582347,
+      "sediment_n": 0.8586126694328129,
+      "vertical_n": 0.17536208975228593,
+      "runoff_p": 0.030937521663343216,
+      "sediment_p": 0.8929388858615264,
+      "vertical_p": 0.0
+    },
+    "yields_kg_ha_per_harvest": {
+      "spring lentil": 2100.5008173976776,
+      "winter wheat": 2283.750534403311
+    },
+    "physical_prepared_sha": "bdcd9bba04a19cfa742cea528af3391d5e40c2e1d37361bdb0beaf906574b85e",
+    "native_counts": {
+      "key_222": 144,
+      "phase:spring lentil": 2880,
+      "phase:winter wheat": 2736,
+      "physical_harvest:spring lentil": 2880,
+      "physical_harvest:winter wheat": 2736
+    }
+  },
+  "rebuild": {
+    "eligible_hills": 144,
+    "complete_hill_layer_days": 19914510,
+    "area_farm_loss_ha": 764.01,
+    "area_chem_ha": 764.011201,
+    "mean_applied_n_kg_ha_yr": 51.73159182492309,
+    "mean_field_runoff_mm_yr": 18.057390173776085,
+    "mean_field_sediment_kg_ha_yr": 434.4091918517646,
+    "mean_outlet_runoff_m3_yr": 781251.2307692308,
+    "mean_outlet_sediment_t_yr": 210.97179487179488,
+    "mean_nutrient_losses_kg_ha_yr": {
+      "runoff_n": 0.14621976134016892,
+      "sediment_n": 0.8586068823133016,
+      "vertical_n": 0.1753218064765545,
+      "runoff_p": 0.030932300737974164,
+      "sediment_p": 0.8930743079554766,
+      "vertical_p": 0.0
+    },
+    "yields_kg_ha_per_harvest": {
+      "spring lentil": 2100.49910865041,
+      "winter wheat": 2283.700933233858
+    },
+    "physical_prepared_sha": "bdcd9bba04a19cfa742cea528af3391d5e40c2e1d37361bdb0beaf906574b85e",
+    "native_counts": {
+      "key_222": 144,
+      "phase:spring lentil": 2880,
+      "phase:winter wheat": 2736,
+      "physical_harvest:spring lentil": 2880,
+      "physical_harvest:winter wheat": 2736
+    }
+  }
+}

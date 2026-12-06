@@ -1,0 +1,180 @@
+{
+  "revision": 3,
+  "forest_source": "012b046940bf",
+  "chemistry_source": "de9392104",
+  "observation_binary_sha256": "eef2cece39661f01ee5bf991cb5013387d95e1cb61072c14c976e1635a6d371f",
+  "days_checked_per_treatment": 14245,
+  "daily_maximum_absolute_difference_allowed_kg_ha": 1e-12,
+  "units": "kg N/ha for 1986\u20132024",
+  "treatments": {
+    "221": {
+      "ledger_sha256": "58fd1325ea4467fb68d6667813df7ffe5cafdf6712903f8df7832286128610d8",
+      "opening": 14920.393352270126,
+      "closing": 15074.895500736311,
+      "applied": 1008.7660217285156,
+      "wet": 33.84394664771389,
+      "dry": 22.85661711845023,
+      "fixation": 1201.3188925950817,
+      "burial": 2819.205602713442,
+      "lateral_in": 0.0,
+      "runoff": 5.267133993331299,
+      "sediment": 6.640155077911913,
+      "lateral_out": 1.1468766699085022,
+      "bottom": 6.379406213719818,
+      "tile": 0.0,
+      "gas": 3363.59692860204,
+      "decay": 0.0,
+      "harvest": 1548.8302898406982,
+      "volatilization": 25.93421831125567,
+      "denitrification": 3337.662710290784,
+      "physical_and_chemistry_sha256": {
+        "p48.wq.dailyChemicals.txt": "6a9d5db7c3885f9dd41a48ec45a23ff318c36fb61fab00521071a234f964a382",
+        "H48.wat.dat": "534186046dd45b1703708494dcfee28fecc0056ccf63202ab2f542041d9fe55d",
+        "H48.element.dat": "20984bd7c0c43f903d3e12abad5acc94b1d3ec1f595df2fe7854e5c88486b93e"
+      },
+      "inputs_sha256": {
+        "crop": "66ac6c2d5c05372b92cb240218674f765484917531d381b0babd6fe109142d1f",
+        "cropReferenceNumbers.dat": "0c0d0f0e0da32c930f434974c3e55741b39268e0e67f87b70b6a8d538131ca98",
+        "fert": "a6a9dbe073df7f85c4332081a9d2fbcd7c99d67ceb8f77a9fa22a8da1ba0f976",
+        "p48.chm": "ab51cda61bb52d903fb7ed3fa35fa8951c4af14b989763f07943159e10ea51ff",
+        "p48.chmmgt": "bfb949a08b78d5800e0788dee7a3291c47b5444b5693c48e9921503db5748543",
+        "p48.man": "3d698918d7d4223ce37334b61b060ad2b3dce957ab274dc4fae37ab98ab299e8",
+        "p48.sol": "06ff0f4a7bf8e9e75afab8977759510621ec87d9888253f15a24f4e745ea4e10",
+        "p48.wq": "8d456a3e2868305e5f939aa097eeac61307f3c877b9fc7e7d84041e8ed08fdec",
+        "palouse.air": "0c3c245d0ac5b13ddcce88e70a4bc25934d651689fb003e4676bc1a38d187b86"
+      },
+      "daily_ledger_sha_matches_uninstrumented": true,
+      "denitrification_moisture": {
+        "period_nitrogen_ledger_sha256": "58fd1325ea4467fb68d6667813df7ffe5cafdf6712903f8df7832286128610d8",
+        "positive_layer_days": 134707,
+        "days_with_positive_denitrification": 14245,
+        "denitrification_kg_ha": 3337.662710290784,
+        "minimum_observed_native_ratio": 0.4685314510426994,
+        "below_raw_ratio": {
+          "0.31": {
+            "positive_layer_days": 0,
+            "denitrification_kg_ha": 0.0
+          },
+          "0.4": {
+            "positive_layer_days": 0,
+            "denitrification_kg_ha": 0.0
+          },
+          "0.5": {
+            "positive_layer_days": 22768,
+            "denitrification_kg_ha": 1424.5495159127095
+          },
+          "0.6": {
+            "positive_layer_days": 31113,
+            "denitrification_kg_ha": 1907.5451002282607
+          },
+          "0.7": {
+            "positive_layer_days": 37378,
+            "denitrification_kg_ha": 2181.035632092189
+          },
+          "0.8": {
+            "positive_layer_days": 48342,
+            "denitrification_kg_ha": 2381.7909237333297
+          },
+          "0.9": {
+            "positive_layer_days": 59364,
+            "denitrification_kg_ha": 2535.0848172184196
+          },
+          "1": {
+            "positive_layer_days": 75511,
+            "denitrification_kg_ha": 2832.902292225892
+          },
+          "1.2": {
+            "positive_layer_days": 116533,
+            "denitrification_kg_ha": 3255.9722189626627
+          }
+        },
+        "top_layer_denitrification_kg_ha": 2938.6935758993495
+      }
+    },
+    "222": {
+      "ledger_sha256": "ff6ecdd91ff7084b7d4122e25ff6a7b12092d1890b6d0d719aa9b782368892c6",
+      "opening": 14920.393352270126,
+      "closing": 15089.741485585459,
+      "applied": 2017.5320434570312,
+      "wet": 33.84394664771389,
+      "dry": 22.85661711845023,
+      "fixation": 1194.7572236854467,
+      "burial": 2870.1951553507647,
+      "lateral_in": 0.0,
+      "runoff": 5.418106665296364,
+      "sediment": 6.506997034884989,
+      "lateral_out": 1.214704339100137,
+      "bottom": 6.36182820015685,
+      "tile": 0.0,
+      "gas": 4330.424176101123,
+      "decay": 0.0,
+      "harvest": 1620.2371711730957,
+      "volatilization": 50.752774848708924,
+      "denitrification": 4279.6714012524135,
+      "physical_and_chemistry_sha256": {
+        "p48.wq.dailyChemicals.txt": "bf4f608d6e90d3823b4d4931cdad247a06c9f25f34f2792bf6c1c95b5b0f5722",
+        "H48.wat.dat": "feae6d2c785fd24aa2c120d0be63e79284297ac6ea839688aa6e1b20066ca2f8",
+        "H48.element.dat": "8abb5ebba215a8ac330bebe85601d20e130236c3709d168b193f7328ff35d3e0"
+      },
+      "inputs_sha256": {
+        "crop": "66ac6c2d5c05372b92cb240218674f765484917531d381b0babd6fe109142d1f",
+        "cropReferenceNumbers.dat": "0c0d0f0e0da32c930f434974c3e55741b39268e0e67f87b70b6a8d538131ca98",
+        "fert": "a6a9dbe073df7f85c4332081a9d2fbcd7c99d67ceb8f77a9fa22a8da1ba0f976",
+        "p48.chm": "ab51cda61bb52d903fb7ed3fa35fa8951c4af14b989763f07943159e10ea51ff",
+        "p48.chmmgt": "ea0ae5787d202680a327af2ca5321a2be2f515b94f40bf943884182a63100038",
+        "p48.man": "3d698918d7d4223ce37334b61b060ad2b3dce957ab274dc4fae37ab98ab299e8",
+        "p48.sol": "04adaea01e88af2ad717e442cf0e1c0cd91051588afe8c2e5c69ed735bc9655e",
+        "p48.wq": "8d456a3e2868305e5f939aa097eeac61307f3c877b9fc7e7d84041e8ed08fdec",
+        "palouse.air": "0c3c245d0ac5b13ddcce88e70a4bc25934d651689fb003e4676bc1a38d187b86"
+      },
+      "daily_ledger_sha_matches_uninstrumented": true,
+      "denitrification_moisture": {
+        "period_nitrogen_ledger_sha256": "ff6ecdd91ff7084b7d4122e25ff6a7b12092d1890b6d0d719aa9b782368892c6",
+        "positive_layer_days": 134701,
+        "days_with_positive_denitrification": 14245,
+        "denitrification_kg_ha": 4279.6714012524135,
+        "minimum_observed_native_ratio": 0.4685314510426994,
+        "below_raw_ratio": {
+          "0.31": {
+            "positive_layer_days": 0,
+            "denitrification_kg_ha": 0.0
+          },
+          "0.4": {
+            "positive_layer_days": 0,
+            "denitrification_kg_ha": 0.0
+          },
+          "0.5": {
+            "positive_layer_days": 23378,
+            "denitrification_kg_ha": 1823.9597651045733
+          },
+          "0.6": {
+            "positive_layer_days": 31872,
+            "denitrification_kg_ha": 2532.847832394211
+          },
+          "0.7": {
+            "positive_layer_days": 38306,
+            "denitrification_kg_ha": 2927.2027828990904
+          },
+          "0.8": {
+            "positive_layer_days": 49417,
+            "denitrification_kg_ha": 3183.442268238472
+          },
+          "0.9": {
+            "positive_layer_days": 60116,
+            "denitrification_kg_ha": 3365.395560634064
+          },
+          "1": {
+            "positive_layer_days": 76167,
+            "denitrification_kg_ha": 3704.7659930416557
+          },
+          "1.2": {
+            "positive_layer_days": 116896,
+            "denitrification_kg_ha": 4193.275335154012
+          }
+        },
+        "top_layer_denitrification_kg_ha": 3852.0381760380697
+      }
+    }
+  },
+  "denitrification_moisture_observer_sha256": "13656c004ebeff96704c54522eb292b0a2a8c0947999f76e808dc2855ae906ac"
+}

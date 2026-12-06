@@ -1,0 +1,122 @@
+{
+  "deployed_source": "1f76e1e532d8c91de8dc834036177ded7da284d9",
+  "revision": 4,
+  "pipeline_jobs": {
+    "watershed": "d5f80ff3-43a5-47a2-bafe-bc27c7cc89b6",
+    "landuse": "fc1d6ead-8f24-44e5-b2eb-2aba3ce31034",
+    "soils": "6b7c6b02-6f74-493c-83d7-d6e3f6b5bba6",
+    "wepp": "e0cbe569-0946-4b5e-8558-74bae69d0329",
+    "omni": "faad4dab-4698-4ba8-8a51-7f876ea56e2c"
+  },
+  "scenario_jobs": {
+    "82": {
+      "job_id": "07cc4bb1-869a-4435-a8f7-a5def8a3b49c",
+      "status": "finished",
+      "started_at": "2026-12-06 05:36:01.130783",
+      "ended_at": "2026-12-06 05:52:54.746259"
+    },
+    "201": {
+      "job_id": "33dc1d52-a517-4cdc-bde1-7897d4f70baa",
+      "status": "finished",
+      "started_at": "2026-12-06 05:36:01.130779",
+      "ended_at": "2026-12-06 05:52:55.506629"
+    },
+    "203": {
+      "job_id": "bb0de39a-5752-4438-8aaf-21a829f32b49",
+      "status": "finished",
+      "started_at": "2026-12-06 05:36:01.121654",
+      "ended_at": "2026-12-06 05:52:31.470770"
+    },
+    "211": {
+      "job_id": "2e1198d0-fb0f-4a3a-b5a8-aae05d22d65a",
+      "status": "finished",
+      "started_at": "2026-12-06 05:36:01.167349",
+      "ended_at": "2026-12-06 05:52:57.220241"
+    },
+    "212": {
+      "job_id": "c37043c1-0628-4177-bcc5-227fed3f7c20",
+      "status": "finished",
+      "started_at": "2026-12-06 05:52:33.208615",
+      "ended_at": "2026-12-06 06:09:07.524085"
+    },
+    "213": {
+      "job_id": "2e9d2a63-9e55-4b72-b425-f82a1e246075",
+      "status": "finished",
+      "started_at": "2026-12-06 05:52:56.893162",
+      "ended_at": "2026-12-06 06:09:32.195473"
+    },
+    "221": {
+      "job_id": "51e9f7cf-7b02-4c56-af8e-1f7412c9b997",
+      "status": "finished",
+      "started_at": "2026-12-06 05:52:56.892821",
+      "ended_at": "2026-12-06 06:09:36.892243"
+    },
+    "222": {
+      "job_id": "fd42e75a-e4bf-4397-9428-7974a7ddb3cc",
+      "status": "finished",
+      "started_at": "2026-12-06 05:52:59.575232",
+      "ended_at": "2026-12-06 06:09:51.770854"
+    },
+    "231": {
+      "job_id": "c4eb5a6b-3e82-42c9-ba19-9318bd1a1720",
+      "status": "finished",
+      "started_at": "2026-12-06 06:09:09.874131",
+      "ended_at": "2026-12-06 06:25:24.955540"
+    },
+    "232": {
+      "job_id": "11b006f9-afcc-4bde-8648-59bab709a91b",
+      "status": "finished",
+      "started_at": "2026-12-06 06:09:34.203644",
+      "ended_at": "2026-12-06 06:25:42.958307"
+    },
+    "233": {
+      "job_id": "ef3aa3b8-a258-4bf9-a175-dbf03cea7069",
+      "status": "finished",
+      "started_at": "2026-12-06 06:09:38.415637",
+      "ended_at": "2026-12-06 06:26:00.578922"
+    },
+    "234": {
+      "job_id": "5dd7eb6a-a9c4-4a67-b60a-dc6fcceea2d6",
+      "status": "finished",
+      "started_at": "2026-12-06 06:09:53.669277",
+      "ended_at": "2026-12-06 06:26:25.707033"
+    },
+    "235": {
+      "job_id": "7f5fbf80-1912-4d6a-b41a-29ee4633d168",
+      "status": "finished",
+      "started_at": "2026-12-06 06:25:28.011316",
+      "ended_at": "2026-12-06 06:40:33.251226"
+    },
+    "236": {
+      "job_id": "93f4e071-e9e3-45ea-9feb-a52fbae42ab0",
+      "status": "finished",
+      "started_at": "2026-12-06 06:25:44.801251",
+      "ended_at": "2026-12-06 06:40:50.862583"
+    }
+  },
+  "finalizer_jobs": {
+    "2": [
+      {
+        "job_id": "c8a5629a-44f6-4421-8c26-f067b750a66c",
+        "status": "finished",
+        "description": "wepppy.rq.omni_rq._compile_hillslope_summaries_rq('fractious-injustice')"
+      }
+    ],
+    "3": [
+      {
+        "job_id": "86bfa96c-7b2a-45ec-8a14-7c37ac7bf767",
+        "status": "finished",
+        "description": "wepppy.rq.omni_rq._finalize_omni_scenarios_rq('fractious-injustice')"
+      }
+    ]
+  },
+  "terminal_progress": {
+    "completed": 17,
+    "percent": 100.0,
+    "total": 17,
+    "unit": "jobs",
+    "updated_at": "2026-12-06T06:41:02Z"
+  },
+  "minimum_observed_free_gib": 627.32,
+  "maximum_observed_free_gib": 645.81
+}

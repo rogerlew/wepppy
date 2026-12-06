@@ -1245,10 +1245,14 @@ class Landuse(NoDbBase):
             unknown = set(classes.values()).difference(catalog)
             if unknown:
                 raise ValueError(f"Unmapped palouse-agriculture landcover codes: {sorted(unknown)}")
-            self._palouse_source = {
+            snapshot = {
                 "identity": self._palouse_source_identity(catalog),
                 "classes": dict(classes),
             }
+            if "palouse_ag" in (self.mods or ()):
+                from wepppy.nodb.mods.palouse_ag import PalouseAg
+                snapshot["classification"], classes = PalouseAg.getInstance(self.wd).resolve(self, classes, catalog)
+            self._palouse_source = snapshot
         self.domlc_d = classes
 
     def _palouse_catalog(self) -> dict:
@@ -1260,13 +1264,23 @@ class Landuse(NoDbBase):
         from wepppy.all_your_base.file_digest import sha256_file
 
         source = self.user_defined_landcover_fn if self.mode == LanduseMode.UserDefined else self.nlcd_db
-        return {
+        identity = {
             "mode": int(self.mode),
             "source": source,
             "landcover_sha256": sha256_file(self.lc_fn),
             "delineation_sha256": sha256_file(self.watershed_instance.subwta),
             "catalog_sha256": hashlib.sha256(json.dumps(catalog, sort_keys=True).encode()).hexdigest(),
         }
+
+        if "palouse_ag" in (self.mods or ()):
+            identity["boundary_sha256"] = sha256_file(self.watershed_instance.bound_shp)
+        return identity
+
+    @property
+    def palouse_classification(self):
+        if self.mode not in (LanduseMode.Gridded, LanduseMode.UserDefined):
+            return None
+        return (getattr(self, "_palouse_source", None) or {}).get("classification")
 
     def agriculture_treatments(self) -> dict[str, str]:
         """Return the original catalog's selectable agriculture keys and descriptions."""

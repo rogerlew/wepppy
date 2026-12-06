@@ -6,7 +6,7 @@ Members of the WEPP-WQ group who have acknowledged Internal access on their Prof
 2. Choose **New hillslope input**, enter the WEPP hillslope ID, and paste the prepared WQ control-file text. Use the WEPP ID assigned to the hillslope. A TOPAZ ID identifies a different numbering system.
 3. Place `cropReferenceNumbers.dat` in the manifest directory; it maps the crop names read by Forest to crop database IDs. Stage the referenced crop, pesticide, fertilizer, atmospheric, chemical management and soil chemistry files for the run. Each OFE's management and soil chemistry entries are followed by one line of buried-residue fractions, in surface-to-depth order. For example, `0.25 0.75` allocates 25% and 75% to two active layers. Supply one fraction per active layer summing to one.
 4. Choose **Save hillslope input**. To edit an existing entry, select its ID under **Saved hillslope inputs**. **Remove saved input** clears that hillslope's selection.
-5. Check the executable in **WEPP Advanced Options → WEPP Exec** before starting a simulation. Saving works before a compatible binary is installed. For this beta, select **wepp_261201_wqbeta2**. The runner picks the companion hillslope executable. Other users can select that same binary for ordinary WEPP runs.
+5. Check the executable in **WEPP Advanced Options → WEPP Exec** before starting a simulation. Saving works before a compatible binary is installed. For beta 5 revision 3, select **wepp_261204_wqbeta5**. The runner picks the companion hillslope executable. Other users can select that same binary for ordinary WEPP runs.
 
 The worker writes the saved input as `p<ID>.wq` in the scenario's runs directory. Hillslopes without entries run normally. Disabling WEPP-WQ preserves saved settings and turns off manifest selection. A contrast replays the source hillslope passes. Channel water-quality routing and single-storm chemistry are outside this beta.
 
@@ -18,9 +18,13 @@ Ask someone with the Admin role for the **Palouse Agriculture** feature group an
 
 The run map opens with the **Palouse Hills boundary** outlined. Choose a processing extent that overlaps this region.
 
-Select a rotation, tillage and nitrogen program in Landuse. New Palouse projects use **wepp_261202_wqbeta4**. Each agricultural hillslope gets its assigned fertilizer schedule. Pasture and other noncropland use the same executable without chemistry. Compare the same hillslope across Agriculture scenarios to see treatment differences.
+In **Landuse**, choose the fallow frequency, tillage and nitrogen program for your cropland. New Palouse Agriculture projects use **wepp_261204_wqbeta5**. Revision 3 improves phosphorus accounting during transfers between soil pools, which matters when comparing small annual changes over a long rotation. Each agricultural hillslope gets its assigned fertilizer schedule. Pasture and other noncropland use the same executable without chemistry. Compare the same hillslope across Agriculture scenarios to see treatment differences.
 
-For projects run with beta 2 or beta 3, select **wepp_261202_wqbeta4** in **WEPP Advanced Options → WEPP Exec**. Rerun the parent from the hillslope step, regenerate its Agriculture scenarios and rerun the comparisons. Beta 3 could route runoff on the wrong date after a non-leap year. The older daily PASS table can also include a month 13 row with duplicated groundwater flow. Rebuilding only the reports leaves the routed results stale.
+To update an older comparison, select **wepp_261204_wqbeta5** in **WEPP Advanced Options → WEPP Exec** after revision 3 is installed. Revisions 2 and 3 have the same menu name. Rerun the parent from the hillslope step, regenerate its Agriculture scenarios and rerun the comparisons. Beta 3 could route runoff on the wrong date after a non-leap year. The older daily PASS table can also include a month 13 row with duplicated groundwater flow. Rebuilding only the reports leaves the routed results stale. [Beta 5 release notes](../vendor/wepp-forest/release/wepp_261204_wqbeta5_release_notes.md) · [Forest changelog](../vendor/wepp-forest/change-log.md)
+
+In the tillage conductivity beta, a hillslope with generated SSURGO soil keeps its surveyed surface conductivity under no-till. Conventional till uses WEPP’s estimate for the upper 200 mm. Mulch till uses the average of those two values. The mixed spring lentil/winter wheat rotation keeps the surveyed profile. To inspect a treatment, open its hillslope soil file under `wepp/runs/` and look for the Palouse tillage comment with the applied value in mm/h.
+
+When interpreting nitrogen results, check the time scale and the soil and climate used for comparison. In the 36 regional tillage cases, all 30-year phosphorus budgets closed within tolerance. Twenty nitrogen budgets exceeded tolerance in both revisions 2 and 3. [Beta 5 revision 3 results](../vendor/wepp-forest/release/wepp_261204_wqbeta5_release_notes.md#revision-3)
 
 ## Results and supported inputs
 

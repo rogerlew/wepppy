@@ -1,0 +1,454 @@
+{
+  "study": "Precombination independent scientific controls, not a released revision",
+  "r3_chemistry": "de9392104",
+  "isolated_u2_chemistry": "0bef60ee15aaf09af794f5fab72eab54322b75cb",
+  "hill": 52,
+  "runs": {
+    "released": {
+      "binary": "5aaf5c34f9f96448a62e13b5072e1d380455108e1ef5257c54d426546e2108ad",
+      "native_files": {
+        "p52.wq.dailyChemicals.txt": "35856cdb49356865a6ea6d84c6d6de44c48346a8cb0b663d57c9645c390635ff",
+        "H52.wat.dat": "00d14ded0ee0f2b85523f15aecff121b508e543d50a7c1abcf7e20d56abf3e4f",
+        "H52.element.dat": "dd046a02a90b52e19db3de3328088990a82a75469180679e6706711e6cae6c6c"
+      },
+      "ledger_sha": "0213362512f5a2aaf7719dc9abb1dfe2c26a2de4f218d8122932ee21ddb2ee3e",
+      "closure": {
+        "1": {
+          "period_result": "fail",
+          "period_residual_kg_ha": -1.522196218431418,
+          "period_criterion_kg_ha": 0.31192016846239556,
+          "initial_stock_kg_ha": 24977.14117050171,
+          "final_stock_kg_ha": 24939.23346241517,
+          "complete_days": 14245,
+          "positive_chem_harvests": 39,
+          "harvest_missing": [],
+          "harvest_extra": [],
+          "mean_application_kg_ha_yr": 51.7315908578726,
+          "mean_harvest_export_kg_ha_yr": 40.970555916810646
+        },
+        "2": {
+          "period_result": "pass",
+          "period_residual_kg_ha": -0.11543760860297465,
+          "max_daily_abs_kg_ha": 5.425150811788626e-05,
+          "period_criterion_kg_ha": 0.3288706449937859,
+          "initial_stock_kg_ha": 32598.362830758095,
+          "final_stock_kg_ha": 32578.82052278066,
+          "complete_days": 14245,
+          "positive_chem_harvests": 39,
+          "harvest_missing": [],
+          "harvest_extra": [],
+          "mean_application_kg_ha_yr": 0.0,
+          "mean_harvest_export_kg_ha_yr": 7.805607520616972
+        }
+      },
+      "number_physical_harvests": 39,
+      "harvests_different_from_release": {},
+      "printed_rows_different_from_release": {}
+    },
+    "u2": {
+      "binary": "35fb9fe24677a38497c463b28eaa29e78a72ecdaad6227f472dc3d6bef721a74",
+      "native_files": {
+        "p52.wq.dailyChemicals.txt": "0cec46fafd7c7a44e207293649de69ca45566a4f2cd99e965fe6fd71d932c102",
+        "H52.wat.dat": "0f3ea1fd650df0493669804aee0b3dbc76a37a90653740b85d0e0a5236b105e8",
+        "H52.element.dat": "2452886e626caa1e26023cc1cdea871bdee3848b1b1ef94057d20b242e11113f"
+      },
+      "ledger_sha": "3d4f6cfa0ab1abe1c82faf80781b591f33ff9afc3a9302dd33ed84de04fdbe45",
+      "closure": {
+        "1": {
+          "period_result": "pass",
+          "period_residual_kg_ha": -0.0012644797637459757,
+          "max_daily_abs_kg_ha": 3.3135903322545346e-05,
+          "period_criterion_kg_ha": 0.31192018976930974,
+          "initial_stock_kg_ha": 24977.142132584064,
+          "final_stock_kg_ha": 24940.743570878974,
+          "complete_days": 14245,
+          "positive_chem_harvests": 39,
+          "harvest_missing": [],
+          "harvest_extra": [],
+          "mean_application_kg_ha_yr": 51.7315908578726,
+          "mean_harvest_export_kg_ha_yr": 40.970625021518806
+        },
+        "2": {
+          "period_result": "pass",
+          "period_residual_kg_ha": -0.11640520427100591,
+          "max_daily_abs_kg_ha": 4.95807544211857e-05,
+          "period_criterion_kg_ha": 0.3288706481208608,
+          "initial_stock_kg_ha": 32598.362830758095,
+          "final_stock_kg_ha": 32578.819451612,
+          "complete_days": 14245,
+          "positive_chem_harvests": 39,
+          "harvest_missing": [],
+          "harvest_extra": [],
+          "mean_application_kg_ha_yr": 0.0,
+          "mean_harvest_export_kg_ha_yr": 7.805619747210772
+        }
+      },
+      "number_physical_harvests": 39,
+      "harvests_different_from_release": {
+        "2007-08-15": [
+          0.232,
+          0.233
+        ]
+      },
+      "printed_rows_different_from_release": {
+        "H52.wat.dat": 2303,
+        "H52.element.dat": 528
+      }
+    },
+    "released_with_growth_n_stress_neutralized": {
+      "binary": "0adcb9cc7e90e4706fb47625a87cbb7b506cb3cd7045ccb1e88c667ebe243f04",
+      "native_files": {
+        "p52.wq.dailyChemicals.txt": "ed1702867abf3fabf9a1c70399f1af3d5dec76bafe82da8287dd6cf3efd0e943",
+        "H52.wat.dat": "b91ad882e288bb8b27633e68dba6b04662d36c8dd3d200e39f31fac0abc1b9eb",
+        "H52.element.dat": "baf08a2ab23894317555981b45ea232886550e72a02eea659cbf1f1e03dae452"
+      },
+      "ledger_sha": "a197a2e4006a952a9fc9a814da0d9897f656f9429a82b8e73ed30b9e70f2da2b",
+      "closure": {
+        "1": {
+          "period_result": "fail",
+          "period_residual_kg_ha": -1.723711708893461,
+          "period_criterion_kg_ha": 0.3268236905032276,
+          "initial_stock_kg_ha": 24977.14117050171,
+          "final_stock_kg_ha": 25225.42832312314,
+          "complete_days": 14245,
+          "positive_chem_harvests": 39,
+          "harvest_missing": [],
+          "harvest_extra": [],
+          "mean_application_kg_ha_yr": 51.7315908578726,
+          "mean_harvest_export_kg_ha_yr": 42.21768530821189
+        },
+        "2": {
+          "period_result": "pass",
+          "period_residual_kg_ha": -0.1339071789798215,
+          "max_daily_abs_kg_ha": 4.8847064817891805e-05,
+          "period_criterion_kg_ha": 0.3313308601564069,
+          "initial_stock_kg_ha": 32598.362830758095,
+          "final_stock_kg_ha": 32508.576141122132,
+          "complete_days": 14245,
+          "positive_chem_harvests": 39,
+          "harvest_missing": [],
+          "harvest_extra": [],
+          "mean_application_kg_ha_yr": 0.0,
+          "mean_harvest_export_kg_ha_yr": 15.924564801729643
+        }
+      },
+      "number_physical_harvests": 39,
+      "harvests_different_from_release": {
+        "1987-08-15": [
+          0.218,
+          0.924
+        ],
+        "1989-08-15": [
+          0.194,
+          1.019
+        ],
+        "1991-08-15": [
+          0.289,
+          0.977
+        ],
+        "1992-08-24": [
+          0.227,
+          0.225
+        ],
+        "1993-08-15": [
+          0.238,
+          0.961
+        ],
+        "1994-08-25": [
+          0.192,
+          0.19
+        ],
+        "1995-08-15": [
+          0.295,
+          0.999
+        ],
+        "1997-08-15": [
+          0.261,
+          1.055
+        ],
+        "1998-08-25": [
+          0.202,
+          0.201
+        ],
+        "1999-08-15": [
+          0.234,
+          1.081
+        ],
+        "2000-08-24": [
+          0.209,
+          0.21
+        ],
+        "2001-08-15": [
+          0.261,
+          1.061
+        ],
+        "2002-08-25": [
+          0.196,
+          0.195
+        ],
+        "2003-08-15": [
+          0.227,
+          0.995
+        ],
+        "2004-08-24": [
+          0.19,
+          0.188
+        ],
+        "2005-08-15": [
+          0.22,
+          0.949
+        ],
+        "2006-08-25": [
+          0.181,
+          0.182
+        ],
+        "2007-08-15": [
+          0.232,
+          0.995
+        ],
+        "2008-08-24": [
+          0.205,
+          0.2
+        ],
+        "2009-08-15": [
+          0.252,
+          0.98
+        ],
+        "2010-08-25": [
+          0.191,
+          0.19
+        ],
+        "2011-08-15": [
+          0.223,
+          1.008
+        ],
+        "2013-08-15": [
+          0.171,
+          0.966
+        ],
+        "2015-08-15": [
+          0.161,
+          0.822
+        ],
+        "2016-08-24": [
+          0.22,
+          0.219
+        ],
+        "2017-08-15": [
+          0.204,
+          0.921
+        ],
+        "2018-08-25": [
+          0.229,
+          0.226
+        ],
+        "2019-08-15": [
+          0.227,
+          0.992
+        ],
+        "2020-08-24": [
+          0.202,
+          0.199
+        ],
+        "2021-08-15": [
+          0.217,
+          0.966
+        ],
+        "2022-08-25": [
+          0.177,
+          0.176
+        ],
+        "2023-08-15": [
+          0.151,
+          1.039
+        ],
+        "2024-08-24": [
+          0.191,
+          0.192
+        ]
+      },
+      "printed_rows_different_from_release": {
+        "H52.wat.dat": 13778,
+        "H52.element.dat": 964
+      }
+    },
+    "u2_with_growth_n_stress_neutralized": {
+      "binary": "298f5a9b73ff852705cc3c24f482b2eaf8961db079eca45b4934a9d2936943bc",
+      "native_files": {
+        "p52.wq.dailyChemicals.txt": "132af1721f9b8229f009594cb84f025245d5570b34858a4d88de0fce8257215f",
+        "H52.wat.dat": "b91ad882e288bb8b27633e68dba6b04662d36c8dd3d200e39f31fac0abc1b9eb",
+        "H52.element.dat": "baf08a2ab23894317555981b45ea232886550e72a02eea659cbf1f1e03dae452"
+      },
+      "ledger_sha": "6bc3d0d2b6563e007246d3e823cb51e5fbc8b6981940bb726f39c98c38af9c87",
+      "closure": {
+        "1": {
+          "period_result": "pass",
+          "period_residual_kg_ha": -0.0024130793565227157,
+          "max_daily_abs_kg_ha": 3.60011345037492e-05,
+          "period_criterion_kg_ha": 0.326823695913091,
+          "initial_stock_kg_ha": 24977.142132584064,
+          "final_stock_kg_ha": 25227.136132623,
+          "complete_days": 14245,
+          "positive_chem_harvests": 39,
+          "harvest_missing": [],
+          "harvest_extra": [],
+          "mean_application_kg_ha_yr": 51.7315908578726,
+          "mean_harvest_export_kg_ha_yr": 42.21768530821189
+        },
+        "2": {
+          "period_result": "pass",
+          "period_residual_kg_ha": -0.13389752184260256,
+          "max_daily_abs_kg_ha": 4.8847064817891805e-05,
+          "period_criterion_kg_ha": 0.3313308601564069,
+          "initial_stock_kg_ha": 32598.362830758095,
+          "final_stock_kg_ha": 32508.576150777393,
+          "complete_days": 14245,
+          "positive_chem_harvests": 39,
+          "harvest_missing": [],
+          "harvest_extra": [],
+          "mean_application_kg_ha_yr": 0.0,
+          "mean_harvest_export_kg_ha_yr": 15.924564801729643
+        }
+      },
+      "number_physical_harvests": 39,
+      "harvests_different_from_release": {
+        "1987-08-15": [
+          0.218,
+          0.924
+        ],
+        "1989-08-15": [
+          0.194,
+          1.019
+        ],
+        "1991-08-15": [
+          0.289,
+          0.977
+        ],
+        "1992-08-24": [
+          0.227,
+          0.225
+        ],
+        "1993-08-15": [
+          0.238,
+          0.961
+        ],
+        "1994-08-25": [
+          0.192,
+          0.19
+        ],
+        "1995-08-15": [
+          0.295,
+          0.999
+        ],
+        "1997-08-15": [
+          0.261,
+          1.055
+        ],
+        "1998-08-25": [
+          0.202,
+          0.201
+        ],
+        "1999-08-15": [
+          0.234,
+          1.081
+        ],
+        "2000-08-24": [
+          0.209,
+          0.21
+        ],
+        "2001-08-15": [
+          0.261,
+          1.061
+        ],
+        "2002-08-25": [
+          0.196,
+          0.195
+        ],
+        "2003-08-15": [
+          0.227,
+          0.995
+        ],
+        "2004-08-24": [
+          0.19,
+          0.188
+        ],
+        "2005-08-15": [
+          0.22,
+          0.949
+        ],
+        "2006-08-25": [
+          0.181,
+          0.182
+        ],
+        "2007-08-15": [
+          0.232,
+          0.995
+        ],
+        "2008-08-24": [
+          0.205,
+          0.2
+        ],
+        "2009-08-15": [
+          0.252,
+          0.98
+        ],
+        "2010-08-25": [
+          0.191,
+          0.19
+        ],
+        "2011-08-15": [
+          0.223,
+          1.008
+        ],
+        "2013-08-15": [
+          0.171,
+          0.966
+        ],
+        "2015-08-15": [
+          0.161,
+          0.822
+        ],
+        "2016-08-24": [
+          0.22,
+          0.219
+        ],
+        "2017-08-15": [
+          0.204,
+          0.921
+        ],
+        "2018-08-25": [
+          0.229,
+          0.226
+        ],
+        "2019-08-15": [
+          0.227,
+          0.992
+        ],
+        "2020-08-24": [
+          0.202,
+          0.199
+        ],
+        "2021-08-15": [
+          0.217,
+          0.966
+        ],
+        "2022-08-25": [
+          0.177,
+          0.176
+        ],
+        "2023-08-15": [
+          0.151,
+          1.039
+        ],
+        "2024-08-24": [
+          0.191,
+          0.192
+        ]
+      },
+      "printed_rows_different_from_release": {
+        "H52.wat.dat": 13778,
+        "H52.element.dat": 964
+      }
+    }
+  }
+}

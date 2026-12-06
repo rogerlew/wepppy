@@ -659,6 +659,10 @@ def prep_soil(args: Tuple[Any, ...]) -> Tuple[str, float]:
         # WeppSoilUtil(..., compute_erodibilities=True, compute_conductivity=True).to7778()
         soilu.recompute_wepp_parameters()
         soilu = soilu.to7778()
+    if len(args) > 12 and args[12] is not None:
+        from wepppy.nodb.mods.palouse_ag.conductivity import apply_surface_conductivity
+
+        apply_surface_conductivity(soilu, args[12])
     soilu.modify_initial_sat(initial_sat)
 
     if kslast is not None:

@@ -1,0 +1,338 @@
+{
+  "model_years": [
+    1986,
+    2024
+  ],
+  "released_wepp_wq_commit": "de93921040d4efa812249a35b6cad5f2d34da129",
+  "hill_48_binary_roles": {
+    "released_revision_2_hillslope": "6aa8711fe2fc2f68b822e3327e5d5d4c527221d6824e1b4b1ac8fc7c9183f5e3",
+    "released_revision_3_hillslope": "5aaf5c34f9f96448a62e13b5072e1d380455108e1ef5257c54d426546e2108ad",
+    "private_revision_3_with_diagnostic_counters": "c30c1fda74344b8bb3ff4f2a92bdcb5d0b1d00dbd9ba4fc62cded830cb060436",
+    "private_diagnostic_with_64bit_stable_organic_n": "711543ba94cdffad6dd6ee148231bee5d8d522ee7f3c674d959d6c796b190a4c"
+  },
+  "same_hill_release_replay": {
+    "input_key": 222,
+    "hill": 48,
+    "released_revision_2": {
+      "ledger_sha256": "bfca30cd9118f4606688eb1bd9b8fb4a8c8f88ed0ecc6faa33e85fc9a14caa1b",
+      "N_period_residual_kg_ha": 0.32613056958143716
+    },
+    "released_revision_3": {
+      "ledger_sha256": "ff6ecdd91ff7084b7d4122e25ff6a7b12092d1890b6d0d719aa9b782368892c6",
+      "N_period_residual_kg_ha": 0.32613056958143716,
+      "P_period_residual_kg_ha": -0.11841274247830624,
+      "P_period_criterion_kg_ha": 0.30867703292716436,
+      "raw_output_sha256": {
+        "p48.wq.dailyChemicals.txt": "bf4f608d6e90d3823b4d4931cdad247a06c9f25f34f2792bf6c1c95b5b0f5722",
+        "H48.wat.dat": "feae6d2c785fd24aa2c120d0be63e79284297ac6ea839688aa6e1b20066ca2f8",
+        "H48.element.dat": "8abb5ebba215a8ac330bebe85601d20e130236c3709d168b193f7328ff35d3e0"
+      }
+    }
+  },
+  "hill_48_comparison_input_sha256": {
+    "p48.man": {
+      "actual_reference": "3d698918d7d4223ce37334b61b060ad2b3dce957ab274dc4fae37ab98ab299e8",
+      "private_reduced": "3d698918d7d4223ce37334b61b060ad2b3dce957ab274dc4fae37ab98ab299e8"
+    },
+    "p48.sol": {
+      "actual_reference": "3440763544c0c6c08e2b390ad3518e2b165f329e3383985c8e701e032df74ceb",
+      "private_reduced": "3440763544c0c6c08e2b390ad3518e2b165f329e3383985c8e701e032df74ceb"
+    },
+    "p48.slp": {
+      "actual_reference": "f0ced1c69849066e246a7a9c149c024da1299625cc802e5176e9fd82c6c74afd",
+      "private_reduced": "f0ced1c69849066e246a7a9c149c024da1299625cc802e5176e9fd82c6c74afd"
+    },
+    "p48.cli": {
+      "actual_reference": "ba9d766d63c45962f694cf344bd5169c969b6f124e2160d2712960aead0af799",
+      "private_reduced": "ba9d766d63c45962f694cf344bd5169c969b6f124e2160d2712960aead0af799"
+    },
+    "p48.chm": {
+      "actual_reference": "ab51cda61bb52d903fb7ed3fa35fa8951c4af14b989763f07943159e10ea51ff",
+      "private_reduced": "ab51cda61bb52d903fb7ed3fa35fa8951c4af14b989763f07943159e10ea51ff"
+    },
+    "p48.wq": {
+      "actual_reference": "8d456a3e2868305e5f939aa097eeac61307f3c877b9fc7e7d84041e8ed08fdec",
+      "private_reduced": "8d456a3e2868305e5f939aa097eeac61307f3c877b9fc7e7d84041e8ed08fdec"
+    },
+    "p48.run": {
+      "actual_reference": "965e06dfe691dafdcd4a65545fb54373fa49bd624683ce230c6deb881a360764",
+      "private_reduced": "965e06dfe691dafdcd4a65545fb54373fa49bd624683ce230c6deb881a360764"
+    },
+    "p48.chmmgt": {
+      "actual_reference": "ea0ae5787d202680a327af2ca5321a2be2f515b94f40bf943884182a63100038",
+      "private_reduced": "bfb949a08b78d5800e0788dee7a3291c47b5444b5693c48e9921503db5748543"
+    }
+  },
+  "cases": {
+    "fractious-injustice-48": {
+      "instrumented_released_arithmetic": {
+        "ledger_sha256": "ff6ecdd91ff7084b7d4122e25ff6a7b12092d1890b6d0d719aa9b782368892c6",
+        "days": 14245,
+        "N_residual_kg_ha": 0.32613056958234665,
+        "criterion_kg_ha": 0.21059578338529533,
+        "max_daily_residual_kg_ha": 0.0003522215320117539,
+        "mineralization_stage_residual": 0.3272790745504608,
+        "stable_pool_rounding_kg_ha": 0.32690178813413695,
+        "period_yield_kg_m2": 8.513,
+        "flux": {
+          "applied": 2017.5320434570312,
+          "wet": 33.84394664771389,
+          "dry": 22.85661711845023,
+          "fixation": 1194.7572236854467,
+          "burial": 2870.1951553507647,
+          "lateral_in": 0.0,
+          "runoff": 5.418106665296364,
+          "sediment": 6.506997034884989,
+          "lateral_out": 1.214704339100137,
+          "bottom": 6.36182820015685,
+          "tile": 0.0,
+          "gas": 4330.424176101123,
+          "decay": 0.0,
+          "harvest": 1620.2371711730957
+        }
+      },
+      "private_64bit_stable_organic_n": {
+        "ledger_sha256": "79a483b99fabbe5d443cb809fbc9d6fa6a9fb1935a64146dccf6d14ac5d41405",
+        "days": 14245,
+        "N_residual_kg_ha": -0.0003320879686725675,
+        "criterion_kg_ha": 0.21059588625761336,
+        "max_daily_residual_kg_ha": 2.39529713326192e-05,
+        "mineralization_stage_residual": 0.0009530372135486687,
+        "stable_pool_rounding_kg_ha": 0.0,
+        "period_yield_kg_m2": 8.513,
+        "flux": {
+          "applied": 2017.5320434570312,
+          "wet": 33.84394664771389,
+          "dry": 22.85661711845023,
+          "fixation": 1194.7549926530337,
+          "burial": 2870.2077591099264,
+          "lateral_in": 0.0,
+          "runoff": 5.4189036406951345,
+          "sediment": 6.495255837915465,
+          "lateral_out": 1.2157329239340786,
+          "bottom": 6.36688445833851,
+          "tile": 0.0,
+          "gas": 4330.408404757156,
+          "decay": 0.0,
+          "harvest": 1620.254222869873
+        }
+      }
+    },
+    "reduced221-48": {
+      "instrumented_released_arithmetic": {
+        "ledger_sha256": "58fd1325ea4467fb68d6667813df7ffe5cafdf6712903f8df7832286128610d8",
+        "days": 14245,
+        "N_residual_kg_ha": 0.3718580605909665,
+        "criterion_kg_ha": 0.20006384433073332,
+        "max_daily_residual_kg_ha": 0.00035680893051903695,
+        "mineralization_stage_residual": 0.37130316367620253,
+        "stable_pool_rounding_kg_ha": 0.37156881678151876,
+        "period_yield_kg_m2": 7.95,
+        "flux": {
+          "applied": 1008.7660217285156,
+          "wet": 33.84394664771389,
+          "dry": 22.85661711845023,
+          "fixation": 1201.3188925950817,
+          "burial": 2819.205602713442,
+          "lateral_in": 0.0,
+          "runoff": 5.267133993331299,
+          "sediment": 6.640155077911913,
+          "lateral_out": 1.1468766699085022,
+          "bottom": 6.379406213719818,
+          "tile": 0.0,
+          "gas": 3363.59692860204,
+          "decay": 0.0,
+          "harvest": 1548.8302898406982
+        }
+      },
+      "private_64bit_stable_organic_n": {
+        "ledger_sha256": "4f530fbba26f2be7f7278316d4957c7b9e5480cd28f1d0559b14033205f79b62",
+        "days": 14245,
+        "N_residual_kg_ha": 0.0002175625513700652,
+        "criterion_kg_ha": 0.2000637967250354,
+        "max_daily_residual_kg_ha": 2.5216765607183333e-05,
+        "mineralization_stage_residual": -0.0001706396560621215,
+        "stable_pool_rounding_kg_ha": 0.0,
+        "period_yield_kg_m2": 7.95,
+        "flux": {
+          "applied": 1008.7660217285156,
+          "wet": 33.84394664771389,
+          "dry": 22.85661711845023,
+          "fixation": 1201.3195196439992,
+          "burial": 2819.2003005896813,
+          "lateral_in": 0.0,
+          "runoff": 5.2675498422659075,
+          "sediment": 6.634982989169657,
+          "lateral_out": 1.1467752190101304,
+          "bottom": 6.381753875652954,
+          "tile": 0.0,
+          "gas": 3363.603403558294,
+          "decay": 0.0,
+          "harvest": 1548.8226509094238
+        }
+      }
+    },
+    "vg-regional-454338-68483-201-2": {
+      "instrumented_released_arithmetic": {
+        "ledger_sha256": "e5e5762834a474b2881bc88401b3ea8b3d4e6b583690f60a1587ebd3e2b550d0",
+        "days": 10957,
+        "N_residual_kg_ha": -1.2512980102846996,
+        "criterion_kg_ha": 0.27878861964369195,
+        "max_daily_residual_kg_ha": 0.0009338903837488033,
+        "mineralization_stage_residual": -1.248814893693634,
+        "stable_pool_rounding_kg_ha": -1.2472701015830125,
+        "period_yield_kg_m2": 5.7860000000000005,
+        "flux": {
+          "applied": 1401.0639190673828,
+          "wet": 13.009103673888603,
+          "dry": 17.58090233533585,
+          "fixation": 0.0,
+          "burial": 3459.57979191233,
+          "lateral_in": 0.0,
+          "runoff": 12.19693437530168,
+          "sediment": 61.97482746397145,
+          "lateral_out": 0.0021825617672632802,
+          "bottom": 0.1081765697490713,
+          "tile": 0.0,
+          "gas": 3603.055209216017,
+          "decay": 0.0,
+          "harvest": 950.1312856674194
+        }
+      },
+      "private_64bit_stable_organic_n": {
+        "ledger_sha256": "75cd7d984499f20428a33adf009b2b0a8ef2f764a00f6374821a9ab406ee8660",
+        "days": 10957,
+        "N_residual_kg_ha": -0.0008029458185774274,
+        "criterion_kg_ha": 0.2787889137821342,
+        "max_daily_residual_kg_ha": 3.638930502347648e-05,
+        "mineralization_stage_residual": 0.0011502125380502548,
+        "stable_pool_rounding_kg_ha": 0.0,
+        "period_yield_kg_m2": 5.7860000000000005,
+        "flux": {
+          "applied": 1401.0639190673828,
+          "wet": 13.009103673888603,
+          "dry": 17.58090233533585,
+          "fixation": 0.0,
+          "burial": 3459.6083536362153,
+          "lateral_in": 0.0,
+          "runoff": 12.199476092356235,
+          "sediment": 61.90877649199683,
+          "lateral_out": 0.0021825617595325753,
+          "bottom": 0.10817656973497414,
+          "tile": 0.0,
+          "gas": 3603.073715908544,
+          "decay": 0.0,
+          "harvest": 950.1293230056763
+        }
+      }
+    },
+    "vg-regional-106152-68483-82-2": {
+      "instrumented_released_arithmetic": {
+        "ledger_sha256": "687ec4054cbfec3d209b50a3ac013ae7374ffad21c5823844750562d4274ea4d",
+        "days": 10957,
+        "N_residual_kg_ha": 1.0726918814270903,
+        "criterion_kg_ha": 0.2814453880766763,
+        "max_daily_residual_kg_ha": 0.0009234195058525074,
+        "mineralization_stage_residual": 1.0742420989845414,
+        "stable_pool_rounding_kg_ha": 1.0739489722160442,
+        "period_yield_kg_m2": 7.018,
+        "flux": {
+          "applied": 1401.0639190673828,
+          "wet": 24.467195138597162,
+          "dry": 17.58090233533585,
+          "fixation": 0.0,
+          "burial": 3713.7986134834846,
+          "lateral_in": 0.0,
+          "runoff": 13.41425211677506,
+          "sediment": 1.8307861178764142,
+          "lateral_out": 0.08534375051658083,
+          "bottom": 6.548234371909126,
+          "tile": 0.0,
+          "gas": 3695.2096963546496,
+          "decay": 0.0,
+          "harvest": 1074.2937831878662
+        }
+      },
+      "private_64bit_stable_organic_n": {
+        "ledger_sha256": "f688039344a54792ac7be4034c1c1f701dfb1f39356beeb0b10f1b4b9ea29f35",
+        "days": 10957,
+        "N_residual_kg_ha": -0.0028383455455696094,
+        "criterion_kg_ha": 0.28144546086179034,
+        "max_daily_residual_kg_ha": 3.471920354058966e-05,
+        "mineralization_stage_residual": -0.0009622872967156582,
+        "stable_pool_rounding_kg_ha": 0.0,
+        "period_yield_kg_m2": 7.018,
+        "flux": {
+          "applied": 1401.0639190673828,
+          "wet": 24.467195138597162,
+          "dry": 17.58090233533585,
+          "fixation": 0.0,
+          "burial": 3713.80503987455,
+          "lateral_in": 0.0,
+          "runoff": 13.415556066302088,
+          "sediment": 1.829971955390647,
+          "lateral_out": 0.08534957728375325,
+          "bottom": 6.548234524998102,
+          "tile": 0.0,
+          "gas": 3695.210894247393,
+          "decay": 0.0,
+          "harvest": 1074.2949237823486
+        }
+      }
+    },
+    "fractious-injustice-143": {
+      "instrumented_released_arithmetic": {
+        "ledger_sha256": "2dac3d7a88550f1fb5defe2d0a0f4bb93f0721caff9af03bcd0b54b67d78eb24",
+        "days": 14245,
+        "N_residual_kg_ha": -0.8828994633604452,
+        "criterion_kg_ha": 0.2734307666533755,
+        "max_daily_residual_kg_ha": 0.0007879389431764139,
+        "mineralization_stage_residual": -0.8819205001163937,
+        "stable_pool_rounding_kg_ha": -0.8829766577106284,
+        "period_yield_kg_m2": 9.358,
+        "flux": {
+          "applied": 2017.5320434570312,
+          "wet": 33.16300260723801,
+          "dry": 22.85661711845023,
+          "fixation": 1210.994700507159,
+          "burial": 3093.1380914025353,
+          "lateral_in": 0.0,
+          "runoff": 10.19729286044003,
+          "sediment": 351.5865782814617,
+          "lateral_out": 4.02851472852993,
+          "bottom": 3.7894220496290414,
+          "tile": 0.0,
+          "gas": 4525.135333692091,
+          "decay": 0.0,
+          "harvest": 1770.747205734253
+        }
+      },
+      "private_64bit_stable_organic_n": {
+        "ledger_sha256": "9d01d215bbfc64629d8fe2c39338de9d99dc99f84585db1fc2afea7d91eb78fd",
+        "days": 14245,
+        "N_residual_kg_ha": -0.000633037351690291,
+        "criterion_kg_ha": 0.2734300255796885,
+        "max_daily_residual_kg_ha": 3.371441107447026e-05,
+        "mineralization_stage_residual": 0.0007710469544690568,
+        "stable_pool_rounding_kg_ha": 0.0,
+        "period_yield_kg_m2": 9.357,
+        "flux": {
+          "applied": 2017.5320434570312,
+          "wet": 33.16300260723801,
+          "dry": 22.85661711845023,
+          "fixation": 1211.0108434471404,
+          "burial": 3093.0475451421244,
+          "lateral_in": 0.0,
+          "runoff": 10.19822870176813,
+          "sediment": 351.6401632426205,
+          "lateral_out": 4.030476749502497,
+          "bottom": 3.793875592758079,
+          "tile": 0.0,
+          "gas": 4525.1952671769795,
+          "decay": 0.0,
+          "harvest": 1770.628667831421
+        }
+      }
+    }
+  }
+}

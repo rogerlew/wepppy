@@ -172,6 +172,7 @@ def test_palouse_source_footprint_survives_edits_and_rejects_stale_grid(tmp_path
 
     landuse = object.__new__(Landuse)
     landuse.logger = logging.getLogger(__name__)
+    landuse._mods = []
     landuse._mode = LanduseMode.UserDefined
     landuse._mapping = "palouse-agriculture"
     raster = _raster(tmp_path / "landcover.tif", [[82, 81]], -1)
@@ -195,6 +196,33 @@ def test_palouse_source_footprint_survives_edits_and_rejects_stale_grid(tmp_path
     with pytest.raises(ValueError, match="Build Landuse"):
         landuse.agriculture_source_hillslopes()
     grid.unlink()
+    with pytest.raises(ValueError, match="Build Landuse"):
+        landuse.agriculture_source_hillslopes()
+
+
+def test_classified_footprint_rejects_changed_watershed_polygon(tmp_path, monkeypatch):
+    from wepppy.nodb.core.landuse import LanduseMode
+
+    landuse = object.__new__(Landuse)
+    landuse.wd = str(tmp_path)
+    (tmp_path / "landuse").mkdir()
+    landuse._mods = ["palouse_ag"]
+    landuse._mode = LanduseMode.UserDefined
+    landuse._user_defined_landcover_fn = "cover.tif"
+    cover = _raster(tmp_path / "landuse" / "_cover.tif", [[82, 81]], -1)
+    grid = _raster(tmp_path / "grid.tif", [[11, 12]], -1)
+    boundary = tmp_path / "bound.geojson"
+    boundary.write_text('{"type":"Polygon","coordinates":[[[1,1],[1,2],[2,2],[1,1]]]}')
+    watershed = SimpleNamespace(subwta=str(grid), bound_shp=str(boundary))
+    monkeypatch.setattr(Landuse, "lc_fn", property(lambda self: str(cover)))
+    monkeypatch.setattr(Landuse, "watershed_instance", property(lambda self: watershed))
+    catalog = load_map("palouse-agriculture")
+    monkeypatch.setattr(landuse, "_palouse_catalog", lambda: catalog)
+    landuse._palouse_source = {"identity": landuse._palouse_source_identity(catalog),
+                               "classes": {"11": "82", "12": "81"}}
+    assert landuse.agriculture_source_hillslopes() == {"11"}
+
+    boundary.write_text('{"type":"Polygon","coordinates":[[[1,1],[1,2],[3,2],[1,1]]]}')
     with pytest.raises(ValueError, match="Build Landuse"):
         landuse.agriculture_source_hillslopes()
 
