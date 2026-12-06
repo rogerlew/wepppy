@@ -1,10 +1,29 @@
 # WEPP-WQ beta 5 for Linux
 
-Select the matched `wepp_261204_wqbeta5` release for continuous hillslope water-quality runs. The revision 3 executables share Forest revision `012b046940bfc80fb3465aa97d5135b56df88df1` and pinned WEPP-WQ chemistry revision `de93921040d4efa812249a35b6cad5f2d34da129`. Use the paired watershed executable for routing and regenerate hillslope passes when switching release pairs.
+Select the matched `wepp_261204_wqbeta5` release for continuous hillslope water-quality runs. The revision 4 executables share Forest revision `5e0e9702e012ca0b2f92590c3e41fbda172c6a76` and pinned WEPP-WQ chemistry revision `316eb7f3a4f74a78b52fd57aac4235ec45945f65`. Use the paired watershed executable for routing and regenerate hillslope passes when switching release pairs.
 
 The hillslope now reads its crop reference table once per process and dispatches dated management events from a per-OFE index. Invalid operation dates, unsupported operation codes and malformed required atmospheric fields produce explicit errors. Correct the input named in the diagnostic before retrying. Sparse pesticide identities are tracked from the first summary, including high-count cases that previously exceeded the summary dimensions. The emitted daily chemistry fields and binary Gregorian pass format follow the beta 4 contracts.
 
 Use the ledger for per-OFE mass reconciliation. Revision 2 rejects malformed required soil parameters and fertilizer or pesticide database numbers before daily chemistry output. The diagnostic identifies the file, record, field and offending input. Forest continues to use strict handling of invalid profile geometry.
+
+## Revision 4
+
+In spring soil just above 5 °C, two small nitrogen transformation weights could both round to zero. A hillslope could then stop while dividing ammonium loss between nitrate and gaseous nitrogen. Revision 4 evaluates that singular partition at higher precision. Positive rates retain both pathways, and invalid signed rates identify the OFE and layer. Stable organic nitrogen storage and its ledger readback also use double precision, preserving small daily changes over multi-decade runs.
+
+More accurate nitrogen stocks can change crop nitrogen stress and, through crop growth, runoff, sediment and yield. Organic phosphorus mineralization and residue decay also use nitrogen. On the original hillslope, all 39 years completed with daily and period nitrogen and phosphorus budgets passing. Relative to a completed partition-only control, cumulative runoff increased by 0.205 mm and sediment by 0.142 kg. The 26 reported harvest yields matched. Independently exchanging only the nitrogen stress reproduced the physical output changes. [Incident evidence](https://github.com/wepp-in-the-woods/wepp-forest/blob/wepp_260430_negmeltfix_comparator/docs/ablation/20261206_fractious-injustice_p138_wq_nitrogen/incident.md)
+
+| Role | Revision 4 SHA-256 |
+| --- | --- |
+| watershed | `0ddc851517c0a2f1ba8e8f39c7e344599c46a9ffabee1947e99eb7236e9f62d7` |
+| hillslope | `3a2f358bbc0e2cea794f7e2286824f7848940467fbd7ebb0f2cd8e294af3e0f1` |
+
+Across 27 independent controls outside the Palouse, the 25 chemistry cases passed the existing budgets and both disabled controls completed. All 189 paired physical files, pesticide ledgers and 19 reported storm predictions matched revision 3. Across the 135,870 ledger records, the largest absolute period nitrogen residual fell from 0.012425 to 0.000381 kg/ha. The largest period phosphorus residual remained 0.003471 kg/ha. The 100 mg/kg enriched soil control retains its previously reported fixed-width daily phosphorus field limit.
+
+In the 45 production Palouse scenarios, all 1,710 prepared input files matched revision 3. All 36 regional tillage scenarios passed the daily and 30-year N and P budgets. Revision 3 had passed N in 16 and P in all 36. The largest absolute period residual in kg/ha fell from 1.251298 to 0.002838 for N and changed from 0.096576 to 0.096611 for P. All eight fallow-frequency scenarios passed both budgets in both revisions. Mean runoff and sediment retained the no-till, mulch-till, conventional-till ordering at each of the 12 station–soil combinations. Individual simulation years included ties and reversals in both revisions. The largest paired annual runoff difference was −4.3732 mm and the largest paired sediment difference was +0.011902 t/ha. Replaying the original nitrogen stress at both extremes restored the original hillslope physical files.
+
+The complete native suite passed 1,909 tests. Both WQ and standard builds passed the 32-case permanent hillslope watchlist and role smokes. The chemistry smoke checked 3,285 finite dated layer outputs. The 13 input-reader controls matched all 117 output files and four routed controls matched all 83 files.
+
+For reproduction with revision 3, recover both executables and their JSON sidecars from Forest commit `7967017d3428043784b65fc05e8cf3c3f1d0862e`. Verify the revision 3 hashes below and regenerate the hillslope passes and watershed outputs together. Saved runs select beta 5 by name, so retain the exact executable identity with simulation results.
 
 ## Revision 3
 

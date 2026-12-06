@@ -4,7 +4,7 @@ The Linux WQ build ports the annual harvest coupling and per-hillslope routing f
 
 ## Build and run
 
-Provide a local checkout of WEPP-WQ containing commit `de93921040d4efa812249a35b6cad5f2d34da129`. The build helper stages that revision, applies the Forest coupling patch, and builds both executables with system GNU Fortran and zlib in an isolated directory.
+Provide a local checkout of WEPP-WQ containing commit `316eb7f3a4f74a78b52fd57aac4235ec45945f65`. The build helper stages that revision, applies the Forest coupling patch, and builds both executables with system GNU Fortran and zlib in an isolated directory.
 
 ```bash
 tools/build_wepp_wq_pair.sh /path/to/WEPP-WQ /path/to/bin
@@ -18,6 +18,8 @@ For a continuous agricultural hillslope, set `WEPP_WQ_CONFIG` to its absolute ma
 The first crop lookup reads the manifest-relative `cropReferenceNumbers.dat` table once per hillslope process. Subsequent daily and OFE lookups use the in-memory table. Names keep file order so the first matching record selects the crop number.
 
 The shared chemistry solver stores active and stable mineral phosphorus in double precision so small daily exchanges accumulate over repeated rotations. The ledger sums those stores at their native precision. Carbon-bearing residue with no phosphorus uses the zero limit of its carbon-to-phosphorus response. Carbon-free residue uses a neutral factor of one. Mineral transfer cannot withdraw more than the donor pool contains. The per-OFE and whole-period budget criteria retain their existing tolerances. [Upstream model decision](https://github.com/rogerlew/WEPP-WQ/blob/de93921040d4efa812249a35b6cad5f2d34da129/docs/decisions/mineral-phosphorus-inventory.md)
+
+The solver also retains stable organic nitrogen at double precision. Its nitrogen stress feeds back into the physical crop growth limiter and can change reported harvest, cover, water or sediment on nutrient-limited crops. When positive ammonium process rates just above 5 °C both round to zero weights in single precision, the solver uses their resolved first-order responses to partition loss between nitrate and ammonia. The ordinary-rate path and budget acceptance thresholds carry forward.
 
 ## Watershed input
 
