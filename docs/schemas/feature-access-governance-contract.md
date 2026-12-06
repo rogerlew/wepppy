@@ -10,6 +10,8 @@ On 2026-12-06 the maintainer authorized a persistent `full-feature-access` grant
 
 An administrator assigns the grant to a verified account through the audited feature membership workflow. The grant satisfies the membership requirement of every active, registered feature group, including groups introduced after token issuance. The evaluator reads current account and group state on each request. Removal or expiration ends this source of access immediately. Separately assigned memberships and existing role permissions retain their own effect. The audit record identifies the account, actor, grant or removal, reason, and its scope over current and future groups.
 
+The key `full-feature-access` is reserved for this account grant. Registry entries declare their own feature groups. The migration creates the grant definition with no account memberships. A deployment administrator provisions its verified dev-agent account separately. Feature-specific maintainer roles and administrative operations keep their existing requirements.
+
 The grant applies to grouped features. Each operation still requires its ordinary project access, token audience and action scope, current statement acknowledgment where required, writable state, supported backend and prerequisites. Service integrations retain their existing registrations. Provision by verified account ID in each deployment. A matching login name, email, role or token claim cannot create the grant. A registry addition requires no account edit or token reissue. [Implementation and verification](../work-packages/20261206_full_feature_access/package.md)
 
 ## Decision provenance and scope
