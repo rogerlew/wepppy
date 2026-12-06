@@ -162,7 +162,7 @@
     },
     "wepppy/wepp/interchange/_rust_interchange.py": {
       "recorded": "9323a9b0ed15ef8def683b012aa8e4aa9658c8626272ca36de14f0a2b10a2c59",
-      "current": "611b395d1c9909b3eca54f89b307719d5dcb406c75962ca2eaf4ec6d4c7ecbb8"
+      "current": "bc72caa41c3993fe5e8d5f9be4d4be0a6ce9d3e4923c6983dc1b040c5c2a780a"
     },
     "wepppy/wepp/interchange/hill_chemistry.py": {
       "recorded": null,
@@ -751,6 +751,24 @@
         }
       },
       "evidence": "docs/work-packages/20261202_wepp_wq_output_interchange/tracker.md"
+    },
+    {
+      "date": "2026-12-05",
+      "scope": "Review of the Palouse conductivity binding inventory change. The historical full-project routing evidence remains stale.",
+      "changes": {
+        "wepppy/wepp/interchange/_rust_interchange.py": {
+          "previous_reviewed": {
+            "recorded": "9323a9b0ed15ef8def683b012aa8e4aa9658c8626272ca36de14f0a2b10a2c59",
+            "current": "611b395d1c9909b3eca54f89b307719d5dcb406c75962ca2eaf4ec6d4c7ecbb8"
+          },
+          "current_review": {
+            "recorded": "9323a9b0ed15ef8def683b012aa8e4aa9658c8626272ca36de14f0a2b10a2c59",
+            "current": "bc72caa41c3993fe5e8d5f9be4d4be0a6ce9d3e4923c6983dc1b040c5c2a780a"
+          },
+          "scope": "Requires the native palouse_surface_conductivity entry point at startup. The Roads PASS and WAT converter calls and their inputs are unchanged."
+        }
+      },
+      "evidence": "docs/work-packages/20261205_palouse_rotation_redesign/tracker.md"
     }
   ]
 }
