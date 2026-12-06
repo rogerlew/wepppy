@@ -1,0 +1,13 @@
+# Forest project preflight
+
+On December 6, 2026 UTC, Forest deployed the Palouse release at `17a57ad32a18706bf08ebdcf566bce45dad5af0b`. The live `fractious-injustice` project is still using its original beta 4 configuration. The operator has made no live run mutation or job submission pending an entitled credential or the owner's authorization for a feature grant and acknowledgment.
+
+The public rq-engine API returned HTTP 200 for configuration discovery, endpoint discovery, the project pipeline, readiness and outputs. The pipeline showed completed delineation, landuse, soils, climate, WEPP and Omni jobs from the earlier run. Requests for the project build schemas and released OpenAPI describe the mutation routes. During preflight, the run-scoped schema lookup for Omni returned 404 even though the pipeline and published OpenAPI list `run-omni`. [API receipts](rq-engine-receipts.json.gz)
+
+The operator signed in with the documented Forest dev-agent account and obtained a signed run token through the official single-project mint route. Checking live Palouse feature admission returned `feature_membership_required`. The account lacks both the `palouse-agriculture` group and the current Internal acknowledgment. The feature group applies to the account across projects. The official token binds operations to this project. [Feature access contract](../../../../schemas/feature-access-governance-contract.md)
+
+The original project contains 145 hillslopes. Its saved source footprint identifies 144 as cropland and one as developed low intensity (NLCD 22). The gridded climate spans 1986–2024 and uses station `wa456789`. The receipt pins 160 climate files, the DEM, the outlet, the watershed boundary and the hillslope assignments. The existing run has six regional tillage and fertilizer scenarios. [Input fingerprints](before-rebuild.json)
+
+The full project backup completed with matching size, modification time and symlink target for every one of 18,460 files and links. Content checksums also matched for 179 critical files. Six log files retained their bytes during API discovery while their modification times changed. The backup reflects those timestamps. [Backup verification](backup-receipt.json)
+
+The deployed management catalog has SHA-256 `a0ee7d1fd0f754a3d8fef706dd754bf13a4925f1e93fe412a09eb56d55e70cea` and exposes 14 fertilizer programs across the supported tillage and fallow choices. The project adoption procedure passed its isolated rehearsal. After authorization the live audit can compare the same 39 years of climate against the rebuilt parent and all 14 Agriculture scenarios. [Configuration adoption](configuration-adoption.md)
