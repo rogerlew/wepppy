@@ -1,10 +1,21 @@
 # WEPP-WQ beta 5 for Linux
 
-Select the matched `wepp_261204_wqbeta5` release for continuous hillslope water-quality runs. The revision 4 executables share Forest revision `5e0e9702e012ca0b2f92590c3e41fbda172c6a76` and pinned WEPP-WQ chemistry revision `316eb7f3a4f74a78b52fd57aac4235ec45945f65`. Use the paired watershed executable for routing and regenerate hillslope passes when switching release pairs.
+Select the matched `wepp_261204_wqbeta5` release for continuous hillslope water-quality runs. The revision 5 executables share Forest default-branch revision `0e106128b72de573d63ab127c8b04584219b1811` and pinned WEPP-WQ revision `3a0b1752d2a573333e77fb1235633625258124ff`. Use the paired watershed executable for routing and regenerate hillslope passes when switching release pairs.
 
 The hillslope now reads its crop reference table once per process and dispatches dated management events from a per-OFE index. Invalid operation dates, unsupported operation codes and malformed required atmospheric fields produce explicit errors. Correct the input named in the diagnostic before retrying. Sparse pesticide identities are tracked from the first summary, including high-count cases that previously exceeded the summary dimensions. The emitted daily chemistry fields and binary Gregorian pass format follow the beta 4 contracts.
 
 Use the ledger for per-OFE mass reconciliation. Revision 2 rejects malformed required soil parameters and fertilizer or pesticide database numbers before daily chemistry output. The diagnostic identifies the file, record, field and offending input. Forest continues to use strict handling of invalid profile geometry.
+
+## Revision 5
+
+Revision 5 corrects the handling of crop nutrients after harvest. In one 30-year Palouse run an autumn chisel buried about 6.7 metric tons of existing barley residue per hectare. The preceding harvest had already returned the straw's nutrients. The model then credited another 403.25 kg N/ha and 35.62 kg P/ha when the chisel buried it. It used the nutrient requirements of a young crop for harvested straw. The earlier budget could close because it recorded the artificial addition as an external source.
+
+The corrected model still buries dry residue. It returns plant nutrients at harvest and adds zero external N and P during tillage. Holding soil, weather, crop calendar and fertilizer fixed, daily and full-period nutrient budgets closed, the artificial nutrient input disappeared, and the simulated year-19 barley harvest changed from 4.91 to 3.06 t/ha. A separate change to the daily output lets users read buried soil residue above 9,999.999 kg/ha. That field is the current stock in one soil layer, in kg/ha.
+
+Affected runs can include direct drilling as well as mulch and conventional tillage. Rerun hillslopes and watershed routing before interpreting nutrient loss, erosion, crop yield or fertilizer comparisons. The correction establishes the source of the nutrients. Independent regional observations are still needed for calibration of grain and straw yields, particularly when fixed harvest dates differ from local crop maturity. [Palouse regional comparison and agronomy review](https://github.com/rogerlew/wepppy/blob/bc3385412a12ea842e07be56e5836463450923b6/docs/work-packages/20261206_palouse_fallow_tillage/artifacts/study-report.md)
+
+All 216 regional cases passed daily and 30-year nitrogen and phosphorus checks. Both default-branch executables are byte-identical to the study pair. To reproduce revision 4, restore both executables and their JSON sidecars from Forest commit `533174884`.
+
 
 ## Revision 4
 

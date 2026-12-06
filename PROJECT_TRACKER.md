@@ -1,4 +1,4 @@
-Regionally qualified with the revision 5 candidate — [Palouse fallow rotation tillage study](docs/work-packages/20261206_palouse_fallow_tillage/artifacts/study-report.md).
+Regionally qualified with WEPP-WQ beta 5 revision 5 — [Palouse fallow rotation tillage study](docs/work-packages/20261206_palouse_fallow_tillage/artifacts/study-report.md).
 
 Qualified on Forest — [Palouse Agriculture regional boundary](docs/work-packages/20261206_palouse_aec_boundary/package.md).
 

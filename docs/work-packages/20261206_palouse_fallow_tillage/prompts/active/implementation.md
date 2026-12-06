@@ -31,3 +31,7 @@ The owner authorized extending this work on 2026-12-06 after the released writer
 ### Autumn wheat establishment
 
 Read back the native phase assignments and first autumn crop growth for all fallow years. The original field calendar suppressed autumn growth on every regional treatment. Keep its outputs for the matched revision 4 versus revision 5 native comparison. Use the nine corrected calendars only in a separate final cohort. Record establishment, harvests, residue and treatment comparisons, and distinguish experimental field observations from internally consistent modeled responses.
+
+### Default-branch release
+
+The owner approved merging the native fixes and vendoring revision 5 on the Palouse feature branch. The Forest default-branch build matches the executable bytes used for the regional qualification. The release carries the original selector name and refreshed lineage sidecars. See the [validation and release record](../../tracker.md).

@@ -4,7 +4,7 @@ The Linux WQ build ports the annual harvest coupling and per-hillslope routing f
 
 ## Build and run
 
-Provide a local checkout of WEPP-WQ containing commit `316eb7f3a4f74a78b52fd57aac4235ec45945f65`. The build helper stages that revision, applies the Forest coupling patch, and builds both executables with system GNU Fortran and zlib in an isolated directory.
+Provide a local checkout of WEPP-WQ containing commit `3a0b1752d2a573333e77fb1235633625258124ff`. The build helper stages that revision, applies the Forest coupling patch, and builds both executables with system GNU Fortran and zlib in an isolated directory.
 
 ```bash
 tools/build_wepp_wq_pair.sh /path/to/WEPP-WQ /path/to/bin
@@ -36,3 +36,9 @@ Supplementary Palouse validation uses all eight six-year treatments and a common
 ## Chemistry input diagnostics
 
 The optional Linux WQ host requires a finite number on each of the eleven soil parameter records. Documented negative sentinel values still select the model defaults. Each fertilizer or pesticide database entry must supply its required fields on one physical record. A malformed field stops initialization and reports the input path, one-based record, field and original text. Correct the named input and rerun the hillslope. [Native regression cases](../../../tests/test_wepp_wq_numeric_readers.py)
+
+## Residue incorporation and nutrient return
+
+In the Forest chemistry host, harvest exports nutrients in grain and returns the remaining plant N and P to fresh organic pools. Tillage can subsequently transfer dry residue from the standing and flat stocks into the soil profile. This internal transfer supplies zero external N and P to the budget. The daily buried residue field reports the layer's current dry-mass stock in kg/ha. The surface-residue field represents standing cover mass and excludes flat straw. Use WEPP's daily plant output to account for all physical residue stocks.
+
+For runs built with beta 5 revision 4 and earlier Forest hosts with this coupling, an implement that buries residue could credit the same soil with extra N and P using the nutrient fractions of the growing crop. This also affects direct drilling when the opener incorporates straw. Compare affected nutrient, yield and erosion outputs by rerunning with the qualified correction. A closed historical N/P ledger included the additional input under burial. External residue amendments, forage removal and grazing nutrient recycling require explicit, independently validated management inputs.

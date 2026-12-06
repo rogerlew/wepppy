@@ -1,7 +1,7 @@
 {
   "binary_name": "wepp_261204_wqbeta5_hill",
   "binary_role": "hillslope",
-  "built_utc": "2026-12-06T04:33:21Z",
+  "built_utc": "2026-12-06T23:21:26Z",
   "features": {
     "hbp_calendar_policy": "wepp-gregorian-v1",
     "hbp_pass_family": "H*.hbp",
@@ -18,12 +18,12 @@
     "soil_input_capacity": 23,
     "wq_supported": true
   },
-  "release_revision": 4,
+  "release_revision": 5,
   "release_tag": "261204_wqbeta5",
   "schema": "wepp-binary-release-metadata-v1",
-  "sha256": "3a2f358bbc0e2cea794f7e2286824f7848940467fbd7ebb0f2cd8e294af3e0f1",
+  "sha256": "88d5a401193c0cc310dfabdd0733841e8f30d3ffe36b7e3570483d51c057875e",
   "source_branch": "wepp_260430_negmeltfix_comparator",
-  "source_commit": "5e0e9702e012ca0b2f92590c3e41fbda172c6a76",
+  "source_commit": "0e106128b72de573d63ab127c8b04584219b1811",
   "source_repo": "wepp-in-the-woods/wepp-forest",
   "validation": {
     "interchange_linux_py312_sha256": "b3ec18bc8f961b43b06bdc14f9dc76d28553f841bb8550005a6cf0c60160caf4",
@@ -31,7 +31,7 @@
     "release_notes": "wepp_261204_wqbeta5_release_notes.md"
   },
   "water_quality_upstream": {
-    "commit": "316eb7f3a4f74a78b52fd57aac4235ec45945f65",
+    "commit": "3a0b1752d2a573333e77fb1235633625258124ff",
     "repository": "https://github.com/rogerlew/WEPP-WQ"
   },
   "wepp_banner_version": "2020.500"
