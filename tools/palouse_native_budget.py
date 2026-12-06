@@ -64,7 +64,15 @@ def check_harvests(runs, rotation):
     return expected, harvests
 
 
-def check_closure(ledger, checker):
+def check_internal_burial(rows, nutrient):
+    """Tillage moves existing residue nutrient pools within the field boundary."""
+    for row in rows:
+        require(float(row["burial"]) == 0, f"External {nutrient} burial on "
+                f"{row['year']}-{row['month']}-{row['day']}: {row['burial']} kg/ha")
+    return {"checked_days": len(rows), "nonzero_days": 0}
+
+
+def check_closure(ledger, checker, release_revision):
     """Use the paired Forest budget checker independently for each constituent."""
     with ledger.open() as stream:
         reader = csv.DictReader(stream)
@@ -73,10 +81,11 @@ def check_closure(ledger, checker):
     closure = {}
     for species, name in ((1, "N"), (2, "P")):
         source = ledger.with_name(f"budget-{name}.csv")
+        species_rows = [row for row in rows if int(row["species"]) == species]
         with source.open("w", newline="") as out:
             writer = csv.DictWriter(out, fieldnames=header)
             writer.writeheader()
-            writer.writerows(r for r in rows if int(r["species"]) == species)
+            writer.writerows(species_rows)
         cmd = [sys.executable, str(checker), str(source), "--start", PERIOD[0].isoformat(),
                "--end", PERIOD[-1].isoformat(), "--ofes", "1", "--species", str(species)]
         result = subprocess.run(cmd, text=True, capture_output=True, timeout=60)
@@ -91,6 +100,8 @@ def check_closure(ledger, checker):
             closure[name] = {"daily": "passed", "period": "passed",
                              "max_daily_abs_kg_ha": metrics["max_daily_abs_kg_ha"],
                              "period_residual_kg": metrics["residual_kg"]}
+        if release_revision >= 5:
+            closure[name]["external_burial"] = check_internal_burial(species_rows, name)
     return closure
 
 
@@ -99,7 +110,12 @@ def verify_native_ledger(root, binary, events, harvests, checker, ledger_dir):
     runs = root / "wepp/runs"
     cmd = _resolve_wepp_cmd(binary, prefer_hill=True)
     log = (runs / "p2.err").read_text()
-    require(f"binary_sha256={digest(Path(cmd[0]))}" in log, "Replay binary differs from the queued run")
+    executable = Path(cmd[0])
+    checksum = digest(executable)
+    metadata = json.loads(executable.with_name(executable.name + ".json").read_text())
+    require(metadata["sha256"] == checksum and f"binary_sha256={checksum}" in log,
+            "Release metadata or replay binary differs from the queued run")
+    release_revision = int(metadata["release_revision"])
     with TemporaryDirectory(prefix="palouse-ledger-") as temp:
         stage = Path(temp) / "runs"
         stage.mkdir()
@@ -149,4 +165,4 @@ def verify_native_ledger(root, binary, events, harvests, checker, ledger_dir):
         if ledger_dir:
             ledger_dir.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ledger, ledger_dir / f"{root.name}.csv")
-        return applied, exports, digest(ledger), check_closure(ledger, checker)
+        return applied, exports, digest(ledger), check_closure(ledger, checker, release_revision)

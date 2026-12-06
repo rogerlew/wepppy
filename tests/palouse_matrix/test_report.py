@@ -106,3 +106,13 @@ def test_incomplete_region_requires_identified_failure_and_matched_denominators(
     means = [r for r in rows if r["metric"] == "runoff_mm" and not r["simulation_year"]]
     assert len(means) == 71
     assert len([r for r in means if r["fallow_years_per_decade"] == 5 and r["n_level"] == "Reduced"]) == 11
+
+
+@pytest.mark.parametrize("nutrient", ["N", "P"])
+def test_internal_residue_transfer_adds_zero_external_nutrient(nutrient):
+    from tools.palouse_native_budget import check_internal_burial
+    day = dict(year=2, month=9, day=1, burial="0.000")
+    assert check_internal_burial([day], nutrient) == {"checked_days": 1, "nonzero_days": 0}
+    for unexpected in ("0.000001", "-0.1", "nan"):
+        with pytest.raises(ValueError, match=f"External {nutrient} burial"):
+            check_internal_burial([dict(day, burial=unexpected)], nutrient)
