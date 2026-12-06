@@ -29,6 +29,12 @@
     "paired-yield-summary.json": "44dec7f7654deb12692c1f90a75f00babba7e61af6bb757281f7ebfe57b9766a",
     "interchange-residue-extrema.csv": "b47072b4a7f48b290a5fdd9510ed3e9221e187778a192d22fa8c0807b6d1a4f3",
     "interchange-residue-extrema-summary.json": "90b6718628a81b7b68229d78c0397d0d55f139a5cf8613073eeb2b91ac0ad736",
-    "native-format-failures.csv": "f19daba61297a9dd50cc985e76b9940a042c5b500d9fb6ae7c1d014af34fe19a"
+    "native-format-failures.csv": "f19daba61297a9dd50cc985e76b9940a042c5b500d9fb6ae7c1d014af34fe19a",
+    "queue-reconciliation.json": "2d6b1dc96ce258ea475587fbd8078a07e4e029bbb0a58bc7f324fcb43e942f36"
+  },
+  "private_registry_reconciliation": {
+    "job_ok_later_abandoned": 6,
+    "remaining_registry_failed_after_model_and_final_passed": 2,
+    "artifact": "queue-reconciliation.json"
   }
 }
