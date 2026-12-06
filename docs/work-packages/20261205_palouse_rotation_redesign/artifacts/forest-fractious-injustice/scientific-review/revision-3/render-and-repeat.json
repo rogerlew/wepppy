@@ -1,0 +1,105 @@
+{
+  "release": 3,
+  "source_hillslope_sha256": "5aaf5c34f9f96448a62e13b5072e1d380455108e1ef5257c54d426546e2108ad",
+  "source_watershed_sha256": "f5fe1e69c488f3074c1d7a5d292dc87cbf5075a22341f9df16015209760f25af",
+  "base_repeated_as_child_222": {
+    "matched_farm_hills": 144,
+    "byte_identical_native_files": 432,
+    "ordered_file_sha256_inventory_digest": "8f08c0efcb6f5f84618df0a96e1b2cedcd10d45eab237c27e9aef0ef8731dfbd"
+  },
+  "rendered": {
+    "all": {
+      "html_sha256": "39628df43dc5e3c8dc9443b3af839173b6a85fe1a245893726e7e96a64f47985",
+      "matched_targets": 14,
+      "tested_metric_values": 126,
+      "maximum_absolute_difference_per_target": {
+        "base": 1.4210854715202004e-14,
+        "agriculture_82": 7.105427357601002e-15,
+        "agriculture_201": 7.105427357601002e-15,
+        "agriculture_203": 7.105427357601002e-15,
+        "agriculture_211": 1.7763568394002505e-15,
+        "agriculture_213": 2.8033131371785203e-15,
+        "agriculture_221": 9.43689570931383e-16,
+        "agriculture_222": 1.4210854715202004e-14,
+        "agriculture_231": 1.0824674490095276e-15,
+        "agriculture_232": 1.429412144204889e-15,
+        "agriculture_233": 3.552713678800501e-15,
+        "agriculture_234": 3.552713678800501e-15,
+        "agriculture_235": 7.105427357601002e-15,
+        "agriculture_236": 8.382183835919932e-15
+      },
+      "phase_common_years": {
+        "winter wheat": [],
+        "spring barley": [
+          1987,
+          2014,
+          2017
+        ],
+        "spring lentil": [
+          1988,
+          1998,
+          2008,
+          2018
+        ],
+        "summer fallow": [
+          2015
+        ]
+      }
+    },
+    "matched_fertilizer_pair_233_234": {
+      "html_sha256": "4f3cae2845728c8906f51894da2dfe35b72f57309b2b162c22378a89d8de4b9f",
+      "matched_targets": 2,
+      "tested_metric_values": 18,
+      "maximum_absolute_difference_per_target": {
+        "agriculture_233": 3.552713678800501e-15,
+        "agriculture_234": 3.552713678800501e-15
+      },
+      "phase_common_years": {
+        "spring barley": [
+          1987,
+          1990,
+          1993,
+          1994,
+          1997,
+          2000,
+          2003,
+          2004,
+          2007,
+          2010,
+          2013,
+          2014,
+          2017,
+          2020,
+          2023,
+          2024
+        ],
+        "winter wheat": [
+          1989,
+          1992,
+          1996,
+          1999,
+          2002,
+          2006,
+          2009,
+          2012,
+          2016,
+          2019,
+          2022
+        ],
+        "summer fallow": [
+          1988,
+          1991,
+          1995,
+          1998,
+          2001,
+          2005,
+          2008,
+          2011,
+          2015,
+          2018,
+          2021
+        ]
+      }
+    }
+  }
+}
