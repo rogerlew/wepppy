@@ -175,7 +175,7 @@ Your name, phone
 
 1  # landuse  - cropland
 3 # ntill - number of operations
-  115  # mdate  --- 4 / 25
+  114  # mdate  --- 4 / 24
   2  # op --- HASP
       0.050  # depth
       2  # type
