@@ -4,6 +4,14 @@ Status: FA-01 with operator-directed results-sharing amendment FA-02, 2026-10-02
 
 This document owns the FA-01 feature-access behavior and records the project maintainer's directions following the [implementation assessment](../dev-notes/feature-maturity-governance-implementation-assessment.md). The [governance policy](../../wepppy/weppcloud/routes/usersum/weppcloud/feature-maturity-and-release-governance.md), registry specification, ADR-0001 and auth contracts cross-link this bounded amendment. [ADR-0080](../adrs/ADR-0080-feature-access-governance-amendment.md) preserves its rationale. The [implementation plan](../work-packages/20261001_feature_access_governance/prompts/active/feature_access_governance_execplan.md) may not enter runtime milestones until the contract-first ancestor checkpoint exists. This document does not claim current runtime conformance.
 
+## Full feature access for a provisioned account
+
+On 2026-12-06 the maintainer authorized a persistent `full-feature-access` grant for the provisioned `dev-agent` account on all deployments, including Forest and production. The purpose is to test newly registered features using the same account and an existing, valid session or run token.
+
+An administrator assigns the grant to a verified account through the audited feature membership workflow. The grant satisfies the membership requirement of every active, registered feature group, including groups introduced after token issuance. The evaluator reads current account and group state on each request. Removal or expiration ends this source of access immediately. Separately assigned memberships and existing role permissions retain their own effect. The audit record identifies the account, actor, grant or removal, reason, and its scope over current and future groups.
+
+The grant applies to grouped features. Each operation still requires its ordinary project access, token audience and action scope, current statement acknowledgment where required, writable state, supported backend and prerequisites. Service integrations retain their existing registrations. Provision by verified account ID in each deployment. A matching login name, email, role or token claim cannot create the grant. A registry addition requires no account edit or token reissue. [Implementation and verification](../work-packages/20261206_full_feature_access/package.md)
+
 ## Decision provenance and scope
 
 Decision venue: user-agent conversation, 2026-10-01. Decision owner: the requesting project maintainer. The agent records the directions and assesses implementation implications; it does not independently grant access or define suspension criteria.
