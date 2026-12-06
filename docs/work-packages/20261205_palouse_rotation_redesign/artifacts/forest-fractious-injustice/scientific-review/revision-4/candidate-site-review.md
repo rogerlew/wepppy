@@ -4,6 +4,10 @@ The release candidate passed the existing daily and full-period N and P criteria
 
 This sample uses the exact packaged hillslope binary `3a2f358bbc0e2cea794f7e2286824f7848940467fbd7ebb0f2cd8e294af3e0f1` on copied native inputs. The hillslope 48 scenario 212 input is available despite that revision 3 watershed stopping on hill 138. The complete original hill 138 incident was independently exercised through Forest's new permanent test using the packaged release binary. The full native N and P budgets passed. Five accompanying watchlist tests also passed.
 
+## Every agricultural hillslope in the original watershed
+
+Independent copies of all 144 frozen base decks were then replayed with the exact candidate. All 144 N and all 144 P ledgers passed their unchanged daily and 39-year limits. Revision 3 had passed 64 N and all 144 P period limits on these inputs. Candidate N residuals spanned −0.004238 to +0.001365 kg N/ha over 39 years. P residuals spanned −0.149822 to −0.016764 kg P/ha. The prepared 144 × 39 physical harvest dates all recurred with matching nutrient export dates. Thirty-seven of the 5,616 printed harvest yields changed, spread across 35 hillslopes, with a maximum absolute change of 20 kg crop/ha. These runs used the frozen site inputs before the site's production rerun. [Full individual-hillslope nutrient budgets](baseline-nutrient-budgets.csv)
+
 ## The high gas response persists
 
 The nitrogen precision and ammonium partition changes left the hill 48 fertilizer contrast nearly unchanged. The reference treatment produced 966.805 kg N/ha more modeled gaseous loss than reduced fertilizer over 39 years. Denitrification accounted for 941.986 kg N/ha, and volatilization for 24.819 kg N/ha. Denitrification in layers drier than 60% of their field-capacity water contributed 625.353 kg N/ha to the difference. The reference and reduced N residuals were −0.000332 and +0.000218 kg/ha respectively. Closing both nitrogen ledgers resolves the numerical defect while leaving the gaseous-loss magnitude an open field-validation question.
