@@ -27,3 +27,7 @@ The six cropped/fallow calendars and all paired catalog rows are implemented. Di
 ### Native residue investigation and qualification
 
 The owner authorized extending this work on 2026-12-06 after the released writer returned asterisks in the first soil layer. Distinguish the simulated buried stock from a single implement's transferred mass. Freeze the revision 4 cohort, and use the native ablation protocol for separate formatting and chemistry lanes. Independently balance aboveground, buried and root dry masses across the implement day. Trace the harvested plant, exported grain and fresh organic N/P through harvest and tillage. A permissive parser or a clean existing ledger cannot qualify the change. Run the native release gates, paired controls and a fresh regional cohort for the integrated candidate. Publish scientific interpretation, any failure and scope limits before considering the candidate shippable.
+
+### Autumn wheat establishment
+
+Read back the native phase assignments and first autumn crop growth for all fallow years. The original field calendar suppressed autumn growth on every regional treatment. Keep its outputs for the matched revision 4 versus revision 5 native comparison. Use the nine corrected calendars only in a separate final cohort. Record establishment, harvests, residue and treatment comparisons, and distinguish experimental field observations from internally consistent modeled responses.
