@@ -116,3 +116,14 @@ def test_internal_residue_transfer_adds_zero_external_nutrient(nutrient):
     for unexpected in ("0.000001", "-0.1", "nan"):
         with pytest.raises(ValueError, match=f"External {nutrient} burial"):
             check_internal_burial([dict(day, burial=unexpected)], nutrient)
+
+
+def test_volunteer_termination_only_applies_to_spring_volunteer():
+    from tools.palouse_establishment_report import check_phase_roles
+    volunteer = ("Bar_9949", 1, 115, 115, 1, 115)
+    wheat = ("Whe_27068", 1, 274, 227, 6, None)
+    check_phase_roles(volunteer, wheat, 5)
+    with pytest.raises(ValueError, match="winter wheat residue operation"):
+        check_phase_roles(volunteer, wheat[:-2] + (1, 115), 5)
+    with pytest.raises(ValueError, match="volunteer termination"):
+        check_phase_roles(volunteer[:-2] + (6, None), wheat, 5)
