@@ -1,0 +1,31 @@
+{
+  "schema": "wepp-release-notes-v1",
+  "release_tag": "wepp_261201_wqbeta2",
+  "document_revision": "2.6",
+  "publication_status": "approved",
+  "approved_on": "2026-12-06",
+  "approval_record": "The release owner approved publication, vendoring in WEPPpy and merge of the revised scientific report.",
+  "pdf_filename": "wepp_261201_wqbeta2_release-notes-r2.6.pdf",
+  "pdf_sha256": "13f4fa60349e45994380037b7f9b6b34e698e78ac71ed9a4c5142a2500b2c2be",
+  "model_source_identity": "a7442860875349200528f10d5c422ad5bae4b736",
+  "binary_sha256": {
+    "wepp_261201_wqbeta2": "423b738ec74ad8b50f934a2ede5bf246eb511eda7b3f09be5aef00289860855b",
+    "wepp_261201_wqbeta2_hill": "f9346f1ad37e813ed6544148763c162ac29822d61b45666042ac8689f69a13f4"
+  },
+  "previous_document_revision": "2.5",
+  "public_evidence_references": [
+    "https://doi.org/10.1016/j.iswcr.2023.11.005",
+    "https://doi.org/10.13031/2013.39201",
+    "https://doi.org/10.1016/j.iswcr.2023.02.002",
+    "https://doi.org/10.25394/pgs.21498348.v1"
+  ],
+  "scope_note": "Report covers the WEPP-WQ beta series through beta 5 revision 4. The beta 2 binary identities refer to the original field evaluation.",
+  "pages": 12,
+  "figures": 4,
+  "public_path": "/weppcloud/static/reports/wepp/release-notes/wepp_261201_wqbeta2/wepp_261201_wqbeta2_release-notes-r2.6.pdf",
+  "nitrogen_repair_source_identity": "5e0e9702e012ca0b2f92590c3e41fbda172c6a76",
+  "nitrogen_repair_binary_sha256": {
+    "wepp_261204_wqbeta5": "0ddc851517c0a2f1ba8e8f39c7e344599c46a9ffabee1947e99eb7236e9f62d7",
+    "wepp_261204_wqbeta5_hill": "3a2f358bbc0e2cea794f7e2286824f7848940467fbd7ebb0f2cd8e294af3e0f1"
+  }
+}
