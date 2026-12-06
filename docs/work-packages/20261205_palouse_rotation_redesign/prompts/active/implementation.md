@@ -26,3 +26,5 @@ The owner prioritized fallow occurrence and paired fertilizer management. Use th
 ## Outcomes and retrospective
 
 Eight native runs qualified the four physical schedules at both N levels. A fresh watershed build and reload verified assignment only to generic cropland. Independent review identified a missing watershed polygon digest in the source identity, now included in freshness checks. Field calibration remains open.
+
+Subsequent independent review found that the numeric crop-row spacings in the three new decks materially exceed documented regional drill spacings and that the two-fallow sequence recrops barley three times consecutively. The native checks establish the fallow years and fertilizer pairing. Review field assumptions, address the UI and test findings, and repeat qualification before release. [Implementation and agronomy review](../../artifacts/implementation-agronomy-review.md)

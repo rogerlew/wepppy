@@ -4,3 +4,4 @@
 - Verified eight 30-year native cases, each using the production preparation and reporting paths. [Qualification and independent review](artifacts/correctness-review.md)
 - Qualified the previous wheat/barley/fallow tillage treatments across 36 regional cases. [Regional results](../20261205_palouse_tillage_validation/artifacts/qualification/regional-20261206/README.md)
 - The historical Wilke field sequences document the choice of frequencies. Exact field reconstruction and field calibration are outside the operating beta requirement. [Field-year review](artifacts/field-year-sequences.md)
+- Independent implementation and agronomy reviews identified cereal drill geometry, the two-fallow barley sequence, the unrequested report change, a failing upload fixture and missing end-to-end evidence. Hold release for disposition and requalification. [Review and actions](artifacts/implementation-agronomy-review.md)
