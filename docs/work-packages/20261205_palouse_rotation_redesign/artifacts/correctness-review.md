@@ -1,5 +1,7 @@
 # Palouse fallow-frequency qualification
 
+This review records the original crop decks. The [corrected qualification](corrected-qualification/results.md) and [agronomy re-review](implementation-agronomy-review.md#re-review-of-the-corrections) cover the revised drill spacing, pulse sequence and fertilizer schedules.
+
 Eight private beta projects ran the same Pullman climate and Palouse soil through the production RQ and native WEPP-WQ paths. The annual report and daily chemistry contained all 30 years. Both fertilizer programs gave the expected harvest years. Each pair shared physical input files and Reduced N supplied half the Reference N in every application year. Top-layer residue, available water, nitrate and ammonium were finite across the year 10 and 20 joins. [Per-run receipts](frequency-results.json)
 
 | Fallow years per ten | Harvests per 30 years at each N level |

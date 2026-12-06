@@ -2,6 +2,8 @@
 
 **Status: implemented regional validation workflow.** The question is whether the catalog treatments produce physically interpretable hillslope runoff and sediment responses across sampled Palouse cropland conditions. Validate the assigned combination of rotation, field operations, residue and soil conductivity. The study has no independent treatment coefficients or alternative-conductivity runs. [Parameterization decision](../adrs/ADR-0170-palouse-tillage-conductivity.md)
 
+The beta 5 revision 3 regional replay closed the 30-year phosphorus budget in all 36 cases. Twenty cases exceeded the nitrogen budget tolerance under both revisions 2 and 3, with identical residuals for each case. The regional runoff and sediment comparisons remain suitable for their stated purpose. Check the period budget before interpreting regional nitrogen results. [Matched nutrient budgets by fixture](../work-packages/20261205_palouse_rotation_redesign/artifacts/regional-chemistry-review/review.md)
+
 ## Production authority
 
 Start each case with an isolated project created from the ordinary Palouse Agriculture preset. Use a real, single-OFE agricultural hillslope with a saved catalog assignment. Supply the regional forcing and map-unit soil through supported climate and soil build/selection paths. Exercise the same production assignment, preparation, run and interchange implementations the runs page uses. Execution may call those production services in process once equivalence to a normal queued run is demonstrated. Preserve management-owned WEPP-WQ and all applicable preset options even though the two scored outcomes are physical. Read the effective preset, mapping, binary identity and model controls from the case.
