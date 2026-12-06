@@ -104,6 +104,12 @@ with app.app_context():
 PY
 ```
 
+### Feature access on every deployment
+
+After creating the intended automation account, verify its account identity in that deployment. In **Admin → Feature Access**, grant it **Full feature access** (`full-feature-access`) and record the test purpose. Sign in as the account and acknowledge the current Internal Use statement on **Profile**. This applies to Forest, production and other installations that provision dev-agent. Each deployment has its own account records.
+
+An existing valid run token can then exercise newly registered feature groups within its original project and action scopes. Check admission through a gated operation when validating a deployment. [Account grant contract](../../../../../docs/schemas/feature-access-governance-contract.md#full-feature-access-for-a-provisioned-account)
+
 ## Using Stored Credentials in Smoke/Axe
 - The axe suite auto-loads `docker/secrets/dev-agent.env` first.
 - If `dev-agent.env` is absent, it falls back to `docker/secrets/ally-agent-smoke.env`.
