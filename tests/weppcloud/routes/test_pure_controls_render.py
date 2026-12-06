@@ -5016,7 +5016,7 @@ def test_interfaces_creation_policy_renders_all_launch_surfaces(jinja_env, authe
 @pytest.mark.parametrize("preset, boundary_path, initial_layer_name, icrews", [
     ("i-crews", "static/mods/i-crews/idaho-boundary.geojson", "Idaho boundary", True),
     ("i-crews-mofe", "static/mods/i-crews/idaho-boundary.geojson", "Idaho boundary", True),
-    ("palouse-agriculture", "static/mods/palouse/palouse-hills.geojson", "Palouse Hills boundary", False),
+    ("palouse-agriculture", "static/mods/palouse/palouse-hills.geojson", "Palouse Agriculture boundary", False),
     ("lt-fire-snow", "static/mods/lt/lt_basin.json", None, False),
 ])
 def test_run_bootstrap_uses_saved_preset_for_boundary_and_credit(
@@ -5036,6 +5036,7 @@ def test_run_bootstrap_uses_saved_preset_for_boundary_and_credit(
     )
     rendered = env.get_template("runs0_pure.htm").render(
         ron=ron, config="route-alias", site_prefix="/weppcloud",
+        static_url=lambda filename: f"/weppcloud/static/{filename}?v=test-release",
         playwright_load_all=False, rq_job_ids={}, toc_task_emojis={},
         bootstrap_admin_disabled=False, bootstrap_is_anonymous=False,
         disturbed=None, baer=None,
@@ -5053,7 +5054,8 @@ def test_run_bootstrap_uses_saved_preset_for_boundary_and_credit(
     context = json.loads(rendered.split("var runContext = ", 1)[1].split(";", 1)[0])
     assert context["run"]["config"] == preset
     assert context["map"]["boundary"]["showOnLoad"] is (initial_layer_name is not None)
-    assert context["map"]["boundary"]["url"] == f"/weppcloud/{boundary_path}"
+    version = "?v=test-release" if preset == "palouse-agriculture" else ""
+    assert context["map"]["boundary"]["url"] == f"/weppcloud/{boundary_path}{version}"
     assert context["map"]["boundary"]["layerName"] == (initial_layer_name or ron.boundary_name)
 
 
