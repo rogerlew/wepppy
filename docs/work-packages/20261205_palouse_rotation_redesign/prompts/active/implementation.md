@@ -18,7 +18,8 @@ A project owner can choose a representative management history for generic cropl
 - [x] Repeat the complete study against the vendored WEPPpy files and deploy the qualified release to Forest. [Post-vendoring study](../../artifacts/corrected-qualification/postvendor/results.md)
 - [x] Rebuild `fractious-injustice` through rq-engine with its original weather. Rerun the parent and all 14 agricultural comparisons, preserving both release-specific evidence sets.
 - [x] Resolve the hillslope 138 nitrogen crash following the canonical Forest ablation protocol, qualify and vendor beta 5 revision 4, and verify its matched binary pair on Forest.
-- [ ] Complete final application regression and integration governance on the qualified release.
+- [x] Complete final application regression on the qualified release. All 15 failures reproduced on the merge base. [Final broad gate](../../artifacts/final-broad-gate.md)
+- [ ] Complete repository governance for the publishing workflow’s native dependency pin and integrate PR #795.
 
 ## Surprises and discoveries
 
