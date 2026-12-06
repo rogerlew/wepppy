@@ -1,4 +1,4 @@
-Validated locally — [Palouse Agriculture regional boundary](docs/work-packages/20261206_palouse_aec_boundary/package.md).
+Qualified on Forest — [Palouse Agriculture regional boundary](docs/work-packages/20261206_palouse_aec_boundary/package.md).
 
 Completed — [Palouse tillage regional qualification](docs/work-packages/20261205_palouse_tillage_validation/artifacts/qualification/regional-20261206/README.md).
 

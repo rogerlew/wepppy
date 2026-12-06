@@ -8,4 +8,4 @@ The [geographic boundary contract](../../schemas/palouse-agriculture-mvp.md#geog
 
 [Comparison map](artifacts/boundary.png) · [Geometry and user-visible behavior](artifacts/20261206_correctness_review.md) · [Validation tracker](tracker.md)
 
-Completed and validated locally on 2026-12-06 UTC.
+Qualified on Forest and accepted on 2026-12-06 UTC. The release retains the northern crop patches within the convex hull. The [northern detail map](artifacts/northern-mask-detail.png) shows the six-class raster mask that informed this decision.
