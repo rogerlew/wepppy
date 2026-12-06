@@ -8,7 +8,7 @@
 ## Canonical Agent Account
 - Primary account label: `dev-agent`
 - Preferred email: `dev-agent@example.com` (local/dev convention)
-- Required capabilities:
+- Required capabilities for the local administrative smoke suite:
   - active user account
   - roles: `User`, `Admin`, `Root`, `PowerUser`
   - valid password-based login
@@ -103,6 +103,14 @@ with app.app_context():
     print(f"dev-agent ready roles={','.join(final_roles)}")
 PY
 ```
+
+### Feature access on every deployment
+
+On production and other independently operated sites, verify the exact deployment-local subject before assigning access. Create a missing automation account with the ordinary `User` role through the normal account datastore and an independent, operator-owned mode-0600 local credential. For an existing account, verify its current credential through normal sign-in and preserve its password, roles and confirmation state. The preceding administrative smoke setup applies only to the local development suite.
+
+After creating the intended automation account, verify its account identity in that deployment. In **Admin → Feature Access**, grant it **Full feature access** (`full-feature-access`) and record the test purpose. Sign in as the account and acknowledge the current Internal Use statement on **Profile**. This applies to Forest, production and other installations that provision dev-agent. Each deployment has its own account records.
+
+An existing valid run token can then exercise newly registered feature groups within its original project and action scopes. Check admission through a gated operation when validating a deployment. [Account grant contract](../../../../../docs/schemas/feature-access-governance-contract.md#full-feature-access-for-a-provisioned-account)
 
 ## Using Stored Credentials in Smoke/Axe
 - The axe suite auto-loads `docker/secrets/dev-agent.env` first.

@@ -37,7 +37,9 @@
     <h2 id="groups-heading">Groups and current membership records</h2>
     {% for group in access.groups %}
     <h3>{{ group.label }} — {{ group.key }}{% if not group.active %} (inactive){% endif %}</h3>
-    <p>Feature scope: {% for feature in features if feature.access_group == group.key %}{{ feature.label }} ({{ 'group membership required' if feature.access_mode == 'group_only' else 'group membership or existing Dev/Root access' }}){% if not loop.last %}, {% endif %}{% endfor %}</p>
+    {% if group.key == full_feature_access_group %}
+    <p>Applies to every current and future registered feature group.</p>
+    {% else %}<p>Feature scope: {% for feature in features if feature.access_group == group.key %}{{ feature.label }} ({{ 'group membership required' if feature.access_mode == 'group_only' else 'group membership or existing Dev/Root access' }}){% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
     <div class="wc-table-wrapper">
       <table class="wc-table wc-table--striped wc-table--compact">
         <caption>Membership records for {{ group.label }} (UTC)</caption>
@@ -57,7 +59,7 @@
         <caption>Retained membership events (UTC)</caption>
         <thead><tr><th scope="col">Event / time</th><th scope="col">Maintainer</th><th scope="col">Person</th><th scope="col">Group / recorded scope</th><th scope="col">Decision / reason</th><th scope="col">Review / expires</th></tr></thead>
         <tbody>{% for event in access.events %}
-          <tr><td>{{ event.id }} / {{ event.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td><td>{{ account_names.get(event.actor_id, 'Deleted account') }} ({{ event.actor_id }})</td><td>{{ account_names.get(event.user_id, 'Deleted account') }} ({{ event.user_id }})</td><td>{{ event.group_key }} / {% for scope in event.feature_scope %}{{ scope.feature_id }} ({{ 'group membership required' if scope.access_mode == 'group_only' else 'group membership or existing Dev/Root access' }}){% if not loop.last %}, {% endif %}{% endfor %}</td><td>{{ event.action }} / {{ event.reason }}</td><td>{{ event.review_at.strftime('%Y-%m-%d %H:%M:%S') if event.review_at else '—' }} / {{ event.expires_at.strftime('%Y-%m-%d %H:%M:%S') if event.expires_at else '—' }}</td></tr>
+          <tr><td>{{ event.id }} / {{ event.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td><td>{{ account_names.get(event.actor_id, 'Deleted account') }} ({{ event.actor_id }})</td><td>{{ account_names.get(event.user_id, 'Deleted account') }} ({{ event.user_id }})</td><td>{{ event.group_key }} / {% for scope in event.feature_scope %}{% if scope.get("coverage") == "current_and_future_registered_feature_groups" %}All current and future registered feature groups{% else %}{{ scope.feature_id }} ({{ 'group membership required' if scope.access_mode == 'group_only' else 'group membership or existing Dev/Root access' }}){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</td><td>{{ event.action }} / {{ event.reason }}</td><td>{{ event.review_at.strftime('%Y-%m-%d %H:%M:%S') if event.review_at else '—' }} / {{ event.expires_at.strftime('%Y-%m-%d %H:%M:%S') if event.expires_at else '—' }}</td></tr>
           {% else %}<tr><td colspan="6">No decisions on this page.</td></tr>{% endfor %}</tbody>
       </table>
     </div>

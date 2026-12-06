@@ -5,6 +5,8 @@ from datetime import datetime, timezone
 import sqlalchemy as sa
 from sqlalchemy.dialects.postgresql import insert
 
+from wepppy.weppcloud.feature_registry.schema import FULL_FEATURE_ACCESS_GROUP
+
 from .feature_access_schema import acceptances, events, groups, memberships, roles, roles_users, users
 
 
@@ -49,36 +51,43 @@ class FeatureAccessStore:
 
     def seed_groups(self, features):
         """Idempotently create registered definitions; never seed memberships."""
+        definitions = {FULL_FEATURE_ACCESS_GROUP: "Full feature access"}
+        for feature in features:
+            if feature.access_group:
+                definitions.setdefault(feature.access_group, feature.label)
         with self.engine.begin() as connection:
-            for feature in features:
-                if feature.access_group:
-                    connection.execute(insert(groups).values(
-                        key=feature.access_group, label=feature.label, active=True,
-                    ).on_conflict_do_nothing(index_elements=[groups.c.key]))
+            connection.execute(insert(groups).values([
+                {"key": key, "label": label, "active": True} for key, label in definitions.items()
+            ]).on_conflict_do_nothing(index_elements=[groups.c.key]))
 
     def membership(self, user_id, group_key, *, statement_version=None, now=None):
         """Return (effective membership, current acknowledgment); missing config raises."""
         _identifier(user_id)
         now = _date(now) if now is not None else sa.func.clock_timestamp()
+        # One database snapshot covers the target group, both grants, the account,
+        # expiration and statement. An inactive/missing target always fails closed.
+        grant_group = groups.alias("grant_group")
+        active_account = sa.select(users.c.id).where(
+            users.c.id == user_id, users.c.active.is_(True),
+        ).exists()
+        member = sa.select(memberships.c.id).select_from(memberships.join(grant_group)).where(
+            grant_group.c.active.is_(True),
+            grant_group.c.key.in_((group_key, FULL_FEATURE_ACCESS_GROUP)),
+            memberships.c.user_id == user_id,
+            sa.or_(memberships.c.expires_at.is_(None), memberships.c.expires_at > now),
+        ).exists()
+        accepted = sa.select(acceptances.c.id).where(
+            acceptances.c.user_id == user_id, acceptances.c.statement_kind == "internal",
+            acceptances.c.statement_version == statement_version,
+        ).exists() if statement_version else sa.false()
         with self.engine.connect() as connection:
-            group = connection.execute(sa.select(groups).where(groups.c.key == group_key)).mappings().one_or_none()
-            if group is None or not group.active:
-                raise FeatureAccessValidationError("Missing or inactive feature group")
-            active = connection.execute(sa.select(users.c.active).where(users.c.id == user_id)).scalar_one_or_none()
-            if active is not True:
-                return False, False
-            member = connection.execute(sa.select(memberships.c.id).where(
-                memberships.c.group_id == group.id, memberships.c.user_id == user_id,
-                sa.or_(memberships.c.expires_at.is_(None), memberships.c.expires_at > now),
-            )).scalar_one_or_none() is not None
-            acknowledged = False
-            if member and statement_version:
-                acknowledged = connection.execute(sa.select(acceptances.c.id).where(
-                    acceptances.c.user_id == user_id,
-                    acceptances.c.statement_kind == "internal",
-                    acceptances.c.statement_version == statement_version,
-                )).scalar_one_or_none() is not None
-            return member, acknowledged
+            state = connection.execute(sa.select(active_account, member, accepted).select_from(groups).where(
+                groups.c.key == group_key, groups.c.active.is_(True),
+            )).one_or_none()
+        if state is None:
+            raise FeatureAccessValidationError("Missing or inactive feature group")
+        active, granted, acknowledged = state
+        return active and granted, active and granted and acknowledged
 
     def change_membership(self, *, actor_id, user_id, group_key, operation, reason,
                           features, review_at=None, expires_at=None):
@@ -118,6 +127,8 @@ class FeatureAccessStore:
              for f in features if f.access_group == group_key),
             key=lambda item: item["feature_id"],
         )
+        if group_key == FULL_FEATURE_ACCESS_GROUP:
+            scope = [{"coverage": "current_and_future_registered_feature_groups"}]
         if not scope:
             raise FeatureAccessValidationError("Group is not registered to a feature")
         actor_admin = connection.execute(sa.select(users.c.id).select_from(

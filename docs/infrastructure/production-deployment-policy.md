@@ -80,3 +80,9 @@ They do not invoke scanners or repeatedly hash the raw evidence bundle.
 Application/build-input changes, wrong images, dirty source, configuration drift,
 unreviewed tooling and expired decisions still reject activation. The legacy
 strict scan-bound evaluator is available when explicitly selected.
+
+## Planned wepp1 storage migration
+
+The long-term plan for wepp1 is to move the storage backing `/workdir` from the root filesystem to `/ssd1`. Preserve the `/workdir` path used by checkouts, Compose bind mounts and deployment receipts. Schedule the migration separately from the full-feature-access release.
+
+Before cutover, inventory submounts and active writers, measure source allocation and destination headroom, and copy with ownership, permissions, ACLs, extended attributes, hard links and symlinks preserved. Quiesce writers for the final synchronization. Verify the data and persistent mount, exercise the deployment and worker paths, and retain a rollback copy until acceptance. The operator deferred swap sizing until the work package closes.

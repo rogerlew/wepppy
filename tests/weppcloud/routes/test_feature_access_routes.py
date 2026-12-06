@@ -13,6 +13,7 @@ from flask_wtf.csrf import CSRFError, CSRFProtect, generate_csrf
 
 from wepppy.weppcloud.account_security import account_email, mailbox_verified, account_security_bp
 from wepppy.weppcloud.configuration import _build_postgres_uri
+from wepppy.weppcloud.feature_registry.schema import FULL_FEATURE_ACCESS_GROUP
 from wepppy.weppcloud.feature_registry.runtime import access_registry_by_id
 from wepppy.weppcloud.utils.feature_access import VerifiedPrincipal, FeatureResourceContext, evaluate_feature_access
 from wepppy.weppcloud.utils.feature_access_schema import (
@@ -179,17 +180,18 @@ def decision(fixture, group_key="openet_ts"):
     )
 
 
-@pytest.mark.parametrize("group_key", ["openet_ts", "palouse-agriculture", "weppwq"])
+@pytest.mark.parametrize("group_key", ["openet_ts", "palouse-agriculture", "weppwq", FULL_FEATURE_ACCESS_GROUP])
 def test_grant_ack_remove_real_transport_and_admission(access_client, group_key):
+    feature_id = "palouse-agriculture" if group_key == FULL_FEATURE_ACCESS_GROUP else group_key
     login(access_client)
     assert access_client[1].get('/admin/feature-access').status_code == 200
-    assert not decision(access_client, group_key).allowed
+    assert not decision(access_client, feature_id).allowed
     payload = {**grant(), 'group_key': group_key}
     response = post(access_client, payload=payload)
     assert response.status_code == 200
     assert response.json['result'] == dict(user_id=2, group_key=group_key, member=True, changed=True)
     assert post(access_client, payload=payload).json['result']['changed'] is False
-    assert not decision(access_client, group_key).allowed
+    assert not decision(access_client, feature_id).allowed
     login(access_client, 2)
     profile = access_client[1].get('/profile')
     assert profile.status_code == 200
@@ -198,14 +200,17 @@ def test_grant_ack_remove_real_transport_and_admission(access_client, group_key)
     payload = dict(accepts_training=True, statement_version=INTERNAL_STATEMENT_VERSION)
     assert post(access_client, ACK_URL, payload).json['result']['changed'] is True
     assert post(access_client, ACK_URL, payload).json['result']['changed'] is False
-    assert decision(access_client, group_key).allowed
+    assert decision(access_client, feature_id).allowed
     login(access_client)
     assert post(access_client, payload={**grant(), 'group_key': group_key, 'operation': 'remove'}).json['result']['member'] is False
-    assert not decision(access_client, group_key).allowed
+    assert not decision(access_client, feature_id).allowed
     assert counts(access_client) == (0, 2, 1)
     history = access_client[1].get('/admin/feature-access').text
     assert 'Approved limited collaboration' in history
     assert group_key in history
+    if group_key == FULL_FEATURE_ACCESS_GROUP:
+        assert "All current and future registered feature groups" in history
+        assert "Covers every current and future registered feature group" in profile.text
 
 
 @pytest.mark.parametrize('patch', [
