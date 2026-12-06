@@ -154,11 +154,11 @@ def qualify_fallow_budget(root, selection, checker):
     staged, _ = _applications(runs, 2)
     events = {day: dose for (day, _, _), dose in staged.items()}
     require(len(staged) == len(events), "Multiple fertilizers on one day")
-    _, exported, ledger_hash, closure = verify_native_ledger(
+    applied, exported, ledger_hash, closure = verify_native_ledger(
         root, selection["binary"], events, harvests, checker, None,
     )
     budget = dict(ledger_sha256=ledger_hash, checker_sha256=digest(checker), closure=closure)
-    return exported, budget
+    return applied, exported, budget
 
 
 def collect(root, checker=None):
@@ -212,7 +212,7 @@ def collect(root, checker=None):
         require(set(chemistry) == set(years), "Missing chemistry year")
     budget = {}
     if is_frequency:
-        exported, budget = qualify_fallow_budget(root, selection, checker)
+        applied, exported, budget = qualify_fallow_budget(root, selection, checker)
     annual = []
     for i, year in enumerate(years):
         area, runoff = target.measures["runoff"][2, year]
