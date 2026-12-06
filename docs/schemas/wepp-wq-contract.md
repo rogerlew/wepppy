@@ -43,6 +43,8 @@ The independent usability and human-factors reviewer approved the design and ren
 
 The beta native writer opens two run-scoped siblings of the materialized manifest, `p<ID>.wq.dailyChemicals.txt` and `p<ID>.wq.chemgraph.txt`. Scenario preparation detaches inherited symbolic links at those two output names. The model can then replace its own files without changing source-scenario results.
 
+Beta 5 revision 4 preserves both nitrate and gas pathways where their separate single-precision partition weights round to zero just above 5 °C. Double-precision stable organic nitrogen inventory preserves small changes over long runs. Existing nutrient feedback can change crop nitrogen stress, yield, runoff and organic phosphorus cycling. Compare simulations using the executable hashes recorded in their release sidecars. [Release history and checksums](../binary-lifecycle.md#vendored-wepp-release-log)
+
 Beta 5 revision 3 keeps active and stable mineral phosphorus pools in double precision, limits outgoing transfers to available phosphorus, and handles residue decomposition with zero available phosphorus. Identify this revision by the release sidecars when comparing long-term chemistry. [Release log and checksums](../binary-lifecycle.md#vendored-wepp-release-log)
 
 Full-period chemistry ledgers are offline validation diagnostics. The native executable accepts a fresh output pathname through `WEPP_WQ_BUDGET_FILE`. Runner child processes clear any inherited budget pathname so retries and concurrent scenario jobs cannot select a shared diagnostic output.
