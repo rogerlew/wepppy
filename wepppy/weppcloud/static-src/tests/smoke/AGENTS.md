@@ -104,6 +104,10 @@ with app.app_context():
 PY
 ```
 
+### Forest feature access
+
+The Forest operator authorizes full feature access for the named `dev-agent` test account. In **Admin → Feature Access**, grant that account membership in each active registry group. Sign in as the account and acknowledge the current Internal Use statement on **Profile**. Keep these memberships for subsequent Forest smoke and rq-engine validation runs. When the registry or statement changes, check effective access again. Verify gated operations with a fresh token scoped to the target run.
+
 ## Using Stored Credentials in Smoke/Axe
 - The axe suite auto-loads `docker/secrets/dev-agent.env` first.
 - If `dev-agent.env` is absent, it falls back to `docker/secrets/ally-agent-smoke.env`.
