@@ -4,7 +4,7 @@ The Linux WQ build ports the annual harvest coupling and per-hillslope routing f
 
 ## Build and run
 
-Provide a local checkout of WEPP-WQ containing commit `d9f50977140e1f66618529a193024da3014ca085`. The build helper stages that revision, applies the Forest coupling patch, and builds both executables with system GNU Fortran and zlib in an isolated directory.
+Provide a local checkout of WEPP-WQ containing commit `de93921040d4efa812249a35b6cad5f2d34da129`. The build helper stages that revision, applies the Forest coupling patch, and builds both executables with system GNU Fortran and zlib in an isolated directory.
 
 ```bash
 tools/build_wepp_wq_pair.sh /path/to/WEPP-WQ /path/to/bin
@@ -16,6 +16,8 @@ pytest tests/test_hbp_routed_areas.py tests/test_wepp_wq_annual_harvest.py
 For a continuous agricultural hillslope, set `WEPP_WQ_CONFIG` to its absolute management manifest path in the hillslope process. The manifest names its databases, atmosphere, OFE management schedules and initial soil chemistry. Set `WEPP_WQ_BUDGET_FILE` to a new file to retain a daily constituent ledger. Other hillslopes and the watershed process run with both variables unset. The annual harvest routine records grain mass and crop phase at harvest, before clearing biomass or advancing to fallow. Chemistry uses these values at the end of that day.
 
 The first crop lookup reads the manifest-relative `cropReferenceNumbers.dat` table once per hillslope process. Subsequent daily and OFE lookups use the in-memory table. Names keep file order so the first matching record selects the crop number.
+
+The shared chemistry solver stores active and stable mineral phosphorus in double precision so small daily exchanges accumulate over repeated rotations. The ledger sums those stores at their native precision. Carbon-bearing residue with no phosphorus uses the zero limit of its carbon-to-phosphorus response. Carbon-free residue uses a neutral factor of one. Mineral transfer cannot withdraw more than the donor pool contains. The per-OFE and whole-period budget criteria retain their existing tolerances. [Upstream model decision](https://github.com/rogerlew/WEPP-WQ/blob/de93921040d4efa812249a35b6cad5f2d34da129/docs/decisions/mineral-phosphorus-inventory.md)
 
 ## Watershed input
 
