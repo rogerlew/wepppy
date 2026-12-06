@@ -1,0 +1,23 @@
+{
+  "source": "/wc1/runs/fr/fractious-injustice",
+  "archive": "/home/workdir/palouse-fractious-aYkmQB/rev3-snapshot/project",
+  "files_and_links": 38679,
+  "rsync_dry_run_differences": [],
+  "treatments": {
+    "82": "finished",
+    "201": "finished",
+    "203": "finished",
+    "211": "finished",
+    "212": "failed",
+    "213": "finished",
+    "221": "finished",
+    "222": "finished",
+    "231": "finished",
+    "236": "finished",
+    "232": "finished",
+    "233": "finished",
+    "234": "finished",
+    "235": "finished"
+  },
+  "native_failure_preserved": true
+}

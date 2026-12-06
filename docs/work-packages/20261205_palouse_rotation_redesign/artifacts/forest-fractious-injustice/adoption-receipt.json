@@ -1,0 +1,37 @@
+{
+  "binary": "wepp_261204_wqbeta5",
+  "before": {
+    "mode": "check",
+    "run": "fractious-injustice",
+    "replaced_config": true,
+    "config_sha": "4c4e1412848b551a9611765f4fb93b53859caeb48bbb6038af7633c78597a8b5",
+    "prior_manifest": "690bde06bad9d6d104a83d13601245b8b7526d1c9a12de37ac2cfd8179617032",
+    "target_manifest": "c9aa74e22cf20510203a3d77d78ad8d6c2441af703e434d82b9906bf28580199",
+    "controllers": [
+      "climate.nodb",
+      "landuse.nodb",
+      "observed.nodb",
+      "omni.nodb",
+      "ron.nodb",
+      "soils.nodb",
+      "treatments.nodb",
+      "unitizer.nodb",
+      "watershed.nodb",
+      "wepp.nodb",
+      "weppwq.nodb"
+    ],
+    "create_module": true
+  },
+  "after": {
+    "mode": "check",
+    "run": "fractious-injustice",
+    "replaced_config": false,
+    "config_sha": "4c4e1412848b551a9611765f4fb93b53859caeb48bbb6038af7633c78597a8b5",
+    "prior_manifest": "690bde06bad9d6d104a83d13601245b8b7526d1c9a12de37ac2cfd8179617032",
+    "target_manifest": "c9aa74e22cf20510203a3d77d78ad8d6c2441af703e434d82b9906bf28580199",
+    "controllers": [],
+    "create_module": false
+  },
+  "deployed_revision": "17a57ad32a18706bf08ebdcf566bce45dad5af0b",
+  "timestamp": "2026-12-06T03:36:11Z"
+}

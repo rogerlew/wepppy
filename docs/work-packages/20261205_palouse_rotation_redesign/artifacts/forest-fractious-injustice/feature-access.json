@@ -1,0 +1,39 @@
+{
+  "account": "dev-agent",
+  "acknowledgment": {
+    "changed": true,
+    "statement_kind": "internal",
+    "statement_version": "internal-2026-10-01"
+  },
+  "expiration": "none",
+  "membership_changes": {
+    "ag_fields": true,
+    "batch_runner": true,
+    "culvert_runner": true,
+    "omni_contrasts": true,
+    "openet_ts": true,
+    "palouse-agriculture": true,
+    "path_ce": true,
+    "roads": true,
+    "weppwq": true
+  },
+  "observed_at": "2026-12-06T03:36:01.741007+00:00",
+  "subsequent_effective_access": {
+    "direct_rows_removed": 9,
+    "owner": "20261206_full_feature_access",
+    "persistent_group": "full-feature-access",
+    "reason": "Scope-preserving replacement through authenticated Forest administration; all nine feature admission decisions reverified with the same scoped credential."
+  },
+  "verified_groups": [
+    "ag_fields",
+    "batch_runner",
+    "culvert_runner",
+    "omni_contrasts",
+    "openet_ts",
+    "palouse-agriculture",
+    "path_ce",
+    "roads",
+    "weppwq"
+  ],
+  "verified_target_admission": "fractious-injustice/palouse-agriculture"
+}
