@@ -44,7 +44,8 @@ def simplified_outline(hull):
     scale = np.array([111320 * np.cos(np.radians(hull.centroid.y)), 111320])
     origin = np.array(hull.centroid.coords[0])
     vertices = (np.array(hull.exterior.coords[:-1]) - origin) * scale
-    guide = orient(Polygon(vertices).simplify(750), sign=1)
+    source_metric = Polygon(vertices)
+    guide = orient(source_metric.simplify(30), sign=1)
     ring = np.asarray(guide.exterior.coords)
     edges = np.diff(ring, axis=0)
     normals = np.column_stack((edges[:, 1], -edges[:, 0]))
@@ -57,8 +58,10 @@ def simplified_outline(hull):
         xy = np.linalg.solve(normals[[i-1, i]], [offsets[i-1], offsets[i]])
         corners.append(np.round(origin + xy / scale, 7).tolist())
     outline = Polygon(corners)
+    published_metric = Polygon((np.asarray(outline.exterior.coords) - origin) * scale)
     if not (outline.is_valid and outline.equals(outline.convex_hull) and
-            outline.covers(hull) and outline.area < 1.01 * hull.area and len(corners) <= 64):
+            outline.covers(hull) and outline.area < 1.0001 * hull.area and
+            len(corners) <= 64 and published_metric.hausdorff_distance(source_metric) <= 45):
         raise ValueError("Simplified boundary failed the geographic contract")
     return outline
 
