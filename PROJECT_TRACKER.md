@@ -1,6 +1,6 @@
 Completed — [Palouse tillage regional qualification](docs/work-packages/20261205_palouse_tillage_validation/artifacts/qualification/regional-20261206/README.md).
 
-Planned — [Palouse Agriculture rotation redesign](docs/work-packages/20261205_palouse_rotation_redesign/package.md).
+Qualified and deployed on Forest — [Palouse Agriculture rotation redesign](docs/work-packages/20261205_palouse_rotation_redesign/package.md).
 
 Deployed on forest — [Configured project map overlays](docs/work-packages/20261204_configured_map_overlays/package.md).
 
