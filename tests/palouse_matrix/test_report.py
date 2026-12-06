@@ -89,3 +89,20 @@ def test_active_conventional_spring_operations_keep_separate_days():
     cycle = catalog_surfaces("Palouse/grain_2_fallow_in_10_ct.man")
     for year in (1, 2, 3, 6, 7, 8):
         assert [(day, implement) for day, implement, _, _ in cycle[year][0]][:2] == [(114, "HASP"), (115, "DRDDO")]
+
+
+def test_incomplete_region_requires_identified_failure_and_matched_denominators():
+    cases, annual = fallow_records()
+    missing = cases.pop()
+    identity = tuple(missing[k] for k in ("station", "map_unit", "treatment"))
+    remaining = [r for r in annual if tuple(r[k] for k in ("station", "map_unit", "treatment")) != identity]
+    failed = [dict(station=identity[0], map_unit=identity[1], treatment=identity[2],
+                   runid="known-run", stage="hillslope interchange", reason="native residue field overflow")]
+    with pytest.raises(ValueError, match="216 unique cases"):
+        summarize(cases, remaining, fallow_matrix=True)
+    with pytest.raises(ValueError, match="216 unique cases"):
+        summarize(cases + [missing], annual, fallow_matrix=True, failed_cases=failed)
+    rows = summarize(cases, remaining, fallow_matrix=True, failed_cases=failed)
+    means = [r for r in rows if r["metric"] == "runoff_mm" and not r["simulation_year"]]
+    assert len(means) == 71
+    assert len([r for r in means if r["fallow_years_per_decade"] == 5 and r["n_level"] == "Reduced"]) == 11

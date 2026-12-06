@@ -144,6 +144,23 @@ def soil_digest(ofes):
     return hashlib.sha256(json.dumps(ofes, sort_keys=True).encode()).hexdigest()
 
 
+def qualify_fallow_budget(root, selection, checker):
+    """Qualify raw hillslope N/P even when watershed interchange cannot publish."""
+    key = str(selection["treatment"])
+    runs = root / "wepp/runs"
+    require(checker is not None and checker.is_file(), "Expanded matrix requires the paired WEPP budget checker")
+    count = next(n for n, pairs in FALLOW_TREATMENTS.items() if any(key in pair for pair in pairs))
+    _, harvests = check_harvests(runs, FALLOW_CYCLES[count])
+    staged, _ = _applications(runs, 2)
+    events = {day: dose for (day, _, _), dose in staged.items()}
+    require(len(staged) == len(events), "Multiple fertilizers on one day")
+    _, exported, ledger_hash, closure = verify_native_ledger(
+        root, selection["binary"], events, harvests, checker, None,
+    )
+    budget = dict(ledger_sha256=ledger_hash, checker_sha256=digest(checker), closure=closure)
+    return exported, budget
+
+
 def collect(root, checker=None):
     selection = json.loads((root / "validation-selection.json").read_text())
     station, soil, key = (selection[k] for k in ("station", "map_unit", "treatment"))
@@ -195,16 +212,7 @@ def collect(root, checker=None):
         require(set(chemistry) == set(years), "Missing chemistry year")
     budget = {}
     if is_frequency:
-        require(checker is not None and checker.is_file(), "Expanded matrix requires the paired WEPP budget checker")
-        count = next(n for n, pairs in FALLOW_TREATMENTS.items() if any(key in pair for pair in pairs))
-        _, harvests = check_harvests(runs, FALLOW_CYCLES[count])
-        staged, _ = _applications(runs, 2)
-        events = {day: dose for (day, _, _), dose in staged.items()}
-        require(len(staged) == len(events), "Multiple fertilizers on one day")
-        applied, exported, ledger_hash, closure = verify_native_ledger(
-            root, selection["binary"], events, harvests, checker, None,
-        )
-        budget = dict(ledger_sha256=ledger_hash, checker_sha256=digest(checker), closure=closure)
+        exported, budget = qualify_fallow_budget(root, selection, checker)
     annual = []
     for i, year in enumerate(years):
         area, runoff = target.measures["runoff"][2, year]
@@ -305,7 +313,17 @@ def direction(values):
     return "ordered tie" if a <= b <= c else "reversal"
 
 
-def summarize(cases, annual, *, fallow_matrix=False):
+def failed_identities(failed_cases):
+    ids = set()
+    for record in failed_cases:
+        require(all(record.get(k) for k in ("runid", "station", "map_unit", "treatment", "stage", "reason")),
+                "Each failed case must identify the run, selection, failed stage and reason")
+        ids.add((str(record["station"]), int(record["map_unit"]), str(record["treatment"])))
+    require(len(ids) == len(failed_cases), "Duplicate failed case")
+    return ids
+
+
+def summarize(cases, annual, *, fallow_matrix=False, failed_cases=()):
     if fallow_matrix:
         groups = [(n, level, keys) for n, pairs in FALLOW_TREATMENTS.items()
                   for level, keys in zip(("Reference", "Reduced"), zip(*pairs), strict=True)]
@@ -317,25 +335,29 @@ def summarize(cases, annual, *, fallow_matrix=False):
     triplets = list(itertools.product(STATIONS, MAP_UNITS))
     expected = {(station, soil, treatment) for station, soil in triplets
                 for _, _, triple in groups for treatment in triple}
-    require(len(cases) == len(by_case) and set(by_case) == expected, f"Expected {len(expected)} unique cases")
+    failed = failed_identities(failed_cases)
+    require(len(cases) == len(by_case) and not failed.intersection(by_case) and (set(by_case) | failed) == expected,
+            f"Expected {len(expected)} unique cases across verified results and documented failures")
     comparisons = []
     scored = [r for r in annual if int(r["simulation_year"]) >= first]
     by_year = {(str(r["station"]), int(r["map_unit"]), str(r["treatment"]), int(r["simulation_year"])): r
                for r in scored}
-    expected_years = {(*key, y) for key in expected for y in range(first, 31)}
+    expected_years = {(*key, y) for key in by_case for y in range(first, 31)}
     require(len(scored) == len(by_year) and set(by_year) == expected_years,
             f"Expected {len(expected_years)} unique scored records")
     for station in STATIONS:
-        require(len({r["climate_hash"] for r in cases if str(r["station"]) == station}) == 1,
+        require(len({r["climate_hash"] for r in cases if str(r["station"]) == station}) <= 1,
                 f"Unmatched climate for station {station}")
     require(len({r["slope_hash"] for r in cases}) == 1, "Geometry varies across matrix")
     for soil in MAP_UNITS:
         require(len({(r["cokey"], r["survey_release"], r["soil_profile"]) for r in cases
-                     if int(r["map_unit"]) == soil}) == 1, f"Survey source varies for {soil}")
+                     if int(r["map_unit"]) == soil}) <= 1, f"Survey source varies for {soil}")
     if fallow_matrix:
         for station, soil in triplets:
             for pairs in FALLOW_TREATMENTS.values():
                 for ref, red in pairs:
+                    if any((station, soil, k) in failed for k in (ref, red)):
+                        continue
                     a, b = by_case[station, soil, ref], by_case[station, soil, red]
                     require(all(a[k] == b[k] for k in ("physical_management", "physical_soil", "area_ha",
                                                        "slope_hash", "climate_hash", "start_year")),
@@ -345,6 +367,8 @@ def summarize(cases, annual, *, fallow_matrix=False):
                         reduced = float(by_year[station, soil, red, year]["applied_n_kg_ha"])
                         require(math.isclose(n / 2, reduced, abs_tol=1e-6), "Rate pair differs from half N")
     for (station, soil), (count, level, keys) in itertools.product(triplets, groups):
+        if any((station, soil, k) in failed for k in keys):
+            continue
         triple = [by_case[station, soil, k] for k in keys]
         for shared in ("area_ha", "soil_profile", "start_year", "climate_hash", "slope_hash", "fertilizer_hash"):
             require(len({r[shared] for r in triple}) == 1, f"Unmatched {shared} for {station}/{soil}")
@@ -371,8 +395,8 @@ def summarize(cases, annual, *, fallow_matrix=False):
     return comparisons
 
 
-def publish(output, cases, annual, *, fallow_matrix=False):
-    comparisons = summarize(cases, annual, fallow_matrix=fallow_matrix)
+def publish(output, cases, annual, *, fallow_matrix=False, failed_cases=()):
+    comparisons = summarize(cases, annual, fallow_matrix=fallow_matrix, failed_cases=failed_cases)
     write_csv(output / "comparisons.csv", comparisons)
     lines = ["# Palouse tillage validation", "", "The comparison scores years 4–30 of the wheat, barley and fallow rotation. "
              "Each treatment includes its catalog field operations, residue management, reference fertilizer and soil conductivity.",
@@ -381,10 +405,16 @@ def publish(output, cases, annual, *, fallow_matrix=False):
     mean_label = "27-year mean"
     if fallow_matrix:
         mean_label = "20-year mean"
+        eligible = sum(r["simulation_year"] == 0 and r["metric"] == "runoff_mm" for r in comparisons)
+        status = (f"{len(failed_cases)} runs failed. Regional qualification is incomplete. "
+                  "Each comparison uses only station–soil combinations with all three tillage systems. "
+                  "The failed-case register identifies every excluded run and its failed stage."
+                  if failed_cases else "All regional runs completed.")
         lines = ["# Palouse fallow rotation tillage study", "",
                  "The study crosses three station climates, four SSURGO soils, three fallow frequencies, "
-                 "three tillage systems and two fertilizer rates. The 216 thirty-year runs cover 72 matched "
-                 "tillage comparisons. Results below use years 11–30, two complete ten-year cycles after "
+                 f"three tillage systems and two fertilizer rates. {len(cases)} of 216 thirty-year runs supplied "
+                 f"usable production outputs, yielding {eligible} of 72 matched tillage comparisons. {status} "
+                 "Results below use years 11–30, two complete ten-year cycles after "
                  "a ten-year warm-up. The native field operations and production surface conductivities "
                  "vary together across tillage systems.", "",
                  "| Outcome | Window | Strict order | Ordered with ties | Reversals |",
@@ -396,21 +426,28 @@ def publish(output, cases, annual, *, fallow_matrix=False):
             lines.append(f"| {label} | {period} | {counts['strict']} | {counts['ordered tie']} | {counts['reversal']} |")
     if fallow_matrix:
         lines += ["", "## Treatment means", "",
-                  "Each entry is the equally weighted mean across the twelve station–soil combinations. "
+                  "Entries average the same eligible station–soil combinations across the three tillage treatments within each frequency and N rate. "
                   "Annual N applications are grouped by calendar year. "
                   "Water and sediment refer to hillslope delivery. Surface N export combines dissolved "
                   "runoff and sediment-associated N, and vertical N is flux across the bottom soil layer.", "",
-                  "| Fallows per decade | N level | Tillage | N applied (kg/ha/yr) | Runoff (mm/yr) | "
+                  "| Fallows per decade | N level | Matched sites (of 12) | Tillage | N applied (kg/ha/yr) | Runoff (mm/yr) | "
                   "Sediment (t/ha/yr) | Plant N uptake (kg/ha/yr) | Surface N (kg/ha/yr) | Vertical N (kg/ha/yr) |",
-                  "|---:|---|---|---:|---:|---:|---:|---:|---:|"]
+                  "|---:|---|---:|---|---:|---:|---:|---:|---:|---:|"]
         for count, pairs in FALLOW_TREATMENTS.items():
             for level, keys in zip(("Reference", "Reduced"), zip(*pairs), strict=True):
+                sites = {(str(r["station"]), int(r["map_unit"])) for r in comparisons
+                         if not r["simulation_year"] and r["metric"] == "runoff_mm"
+                         and r["fallow_years_per_decade"] == count and r["n_level"] == level}
+                if not sites:
+                    lines.append(f"| {count} | {level} | 0 | — | — | — | — | — | — | — |")
+                    continue
                 for tillage, key in zip(("No-till", "Mulch", "Conventional"), keys, strict=True):
-                    rows = [r for r in cases if str(r["treatment"]) == key]
+                    rows = [r for r in cases if str(r["treatment"]) == key
+                            and (str(r["station"]), int(r["map_unit"])) in sites]
                     def avg(field):
                         return mean(float(r[field]) for r in rows)
                     surface_n = avg("runoff_n_kg_ha") + avg("sediment_n_kg_ha")
-                    lines.append(f"| {count} | {level} | {tillage} | {avg('applied_n_kg_ha'):.2f} | "
+                    lines.append(f"| {count} | {level} | {len(sites)} | {tillage} | {avg('applied_n_kg_ha'):.2f} | "
                                  f"{avg('runoff_mm'):.2f} | {avg('sediment_t_ha'):.4f} | "
                                  f"{avg('uptake_n_kg_ha'):.2f} | {surface_n:.3f} | {avg('vertical_n_kg_ha'):.3f} |")
     lines += ["", "### Largest annual reversals", ""]
@@ -432,6 +469,13 @@ def publish(output, cases, annual, *, fallow_matrix=False):
               "[signed comparisons and crop phases](comparisons.csv) and the [artifact manifest](manifest.json).",
               "", "The three station realizations share a fixed delineated hillslope. The comparison tests modeled treatment direction. "
               "Absolute field accuracy and the separate contribution of conductivity require independent observations."]
+    if failed_cases:
+        lines += ["", "## Cases with incomplete production outputs", "",
+                  "| Run | Failed stage | Reason |", "|---|---|---|"]
+        for record in failed_cases:
+            lines.append(f"| {record['runid']} | {record['stage']} | {record['reason']} |")
+        lines += ["", "The [failed-case register](failed-cases.json) retains individual receipts, "
+                  "including any independent checks possible on completed raw hillslope outputs."]
     (output / "report.md").write_text("\n".join(lines) + "\n")
 
 
@@ -439,14 +483,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--budget-checker", type=Path, help="check_wepp_wq_budget.py from the native release")
+    parser.add_argument("--failed-cases", type=Path,
+                        help="Explicit JSON register of failed cases with selection, stage and diagnostic")
     parser.add_argument("--fallow-tillage", action="store_true",
                         help="Collect the 216-case expanded matrix and score years 11–30")
     parser.add_argument("--witness", type=Path, help="Independent Pullman/68563/mulch queued project")
     parser.add_argument("--projects", nargs="+", type=Path)
     args = parser.parse_args()
+    register = args.failed_cases
+    if register is None and not args.projects and (args.output / "failed-cases.json").exists():
+        register = args.output / "failed-cases.json"
+    failures = json.loads(register.read_text()) if register is not None else []
     if not args.projects:
         with (args.output / "cases.csv").open() as c, (args.output / "annual.csv").open() as a:
-            publish(args.output, list(csv.DictReader(c)), list(csv.DictReader(a)), fallow_matrix=args.fallow_tillage)
+            publish(args.output, list(csv.DictReader(c)), list(csv.DictReader(a)), fallow_matrix=args.fallow_tillage, failed_cases=failures)
         return
     if args.fallow_tillage and not args.budget_checker:
         parser.error("--fallow-tillage with --projects requires --budget-checker")
@@ -457,11 +507,12 @@ def main():
         annual.extend(rows)
         manifest.append(record)
     save_study(args.output, cases, annual, manifest, args.projects, args.witness,
-               fallow_matrix=args.fallow_tillage, checker=args.budget_checker)
+               fallow_matrix=args.fallow_tillage, checker=args.budget_checker, failed_cases=failures)
+    require(not failures, f"Regional qualification incomplete. See {args.output / 'failed-cases.json'}")
 
 
-def save_study(output, cases, annual, manifest, projects, witness, *, fallow_matrix, checker):
-    summarize(cases, annual, fallow_matrix=fallow_matrix)
+def save_study(output, cases, annual, manifest, projects, witness, *, fallow_matrix, checker, failed_cases=()):
+    summarize(cases, annual, fallow_matrix=fallow_matrix, failed_cases=failed_cases)
     if witness is None:
         raise ValueError("A separate --witness project is required")
     witness_key = "241" if fallow_matrix else "82"
@@ -469,11 +520,13 @@ def save_study(output, cases, annual, manifest, projects, witness, *, fallow_mat
                     if (c["station"], c["map_unit"], c["treatment"]) == ("456789", 68563, witness_key))
     parity = compare_witness(sentinel.absolute(), witness.absolute(), checker)
     output.mkdir(parents=True, exist_ok=False)
+    if failed_cases:
+        (output / "failed-cases.json").write_text(json.dumps(failed_cases, indent=2) + "\n")
     (output / "witness.json").write_text(json.dumps(parity, indent=2) + "\n")
     write_csv(output / "cases.csv", cases)
     write_csv(output / "annual.csv", annual)
     (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
-    publish(output, cases, annual, fallow_matrix=fallow_matrix)
+    publish(output, cases, annual, fallow_matrix=fallow_matrix, failed_cases=failed_cases)
     if fallow_matrix:
         rejected = [(m["runid"], kind, result) for m in manifest
                     for kind, result in m["native_budget"]["closure"].items()
