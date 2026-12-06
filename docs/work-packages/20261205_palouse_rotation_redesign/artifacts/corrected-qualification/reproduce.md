@@ -59,3 +59,21 @@ python docs/work-packages/20261205_palouse_rotation_redesign/artifacts/corrected
 ```
 
 For the retained evidence, extract the revision 2 projects first and the revision 3 projects alongside them in the private study directory. Mount the combined `runs/` at `/wc1/runs`. The new IDs are `f3-frequency-*`, `r3-regional-*` and `r3-witness`. Regenerate the full revision 3 regional manifest using the regional report command above. The qualification receipt records the exact hashes of the matched tables and both raw archives. [Revision 3 results](beta5-revision3/results.md) · [Archive and executable identities](beta5-revision3/qualification.json)
+
+## Rerun after vendoring
+
+Mount the WEPPpy checkout read-only at `/workdir/wepppy` and expose the native extension required by the preset. Resolve the hillslope and watershed executables from `wepp_runner/bin` in that checkout. Record the source revision, submitted job IDs and the worker's UTC logs. The fresh submission prefixes in the retained rerun were `vf-frequency`, `vg-regional` and `vg-witness`. Run the frequency and regional report commands above on these projects. Keep the official budget checker paired to source commit `012b046940bfc80fb3465aa97d5135b56df88df1`.
+
+After the queue completes, use the following two checks. The first compares both daily constituents and both 30-year budgets on every regional treated hillslope. It also verifies that enabling the optional ledger reproduces the queued water, element and chemistry output bytes. The second checks all four actual executable traces per project and matches the native outputs from the fresh queue against the previous candidate.
+
+```bash
+P=docs/work-packages/20261205_palouse_rotation_redesign/artifacts/corrected-qualification/postvendor
+python "$P/regional_budgets.py" --projects /wc1/runs/vg/vg-regional-* \
+  --checker /study/check_wepp_wq_budget.py --ledgers /study/postvendor/ledgers \
+  --output /study/postvendor/regional-budgets.csv
+python "$P/verify_run_readback.py" --utc-date 2026-12-06 \
+  --candidate-projects /wc1/runs/r3/r3-* /wc1/runs/f3/f3-* \
+  --vendored-projects /wc1/runs/vg/vg-* /wc1/runs/vf/vf-* \
+  --vendor-dir /workdir/wepppy/wepp_runner/bin --worker-logs /study/postvendor/worker-*.log \
+  --output /study/postvendor/jobs.csv
+```

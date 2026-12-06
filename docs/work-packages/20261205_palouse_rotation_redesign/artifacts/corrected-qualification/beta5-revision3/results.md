@@ -1,5 +1,7 @@
 # Palouse qualification on WEPP-WQ beta 5 revision 3
 
+The release candidate results below are the comparison baseline for the full rerun from the vendored WEPPpy binaries. [Post-vendoring study report](../postvendor/results.md)
+
 All eight Pullman fallow and fertilizer cases passed the released checker's daily and cumulative nitrogen and phosphorus budgets over 30 years. The cumulative phosphorus residual for Reduced N alternate-year fallow (236) changed from +0.836324 kg/ha on revision 2 to −0.081884 kg/ha on revision 3. The native ledger covers 12.14946 ha. Each instrumented budget replay reproduced the queued daily water, element and chemistry outputs byte for byte. [Eight nutrient budgets and input hashes](frequency-results.json) · [Revision 2 baseline](../results.md)
 
 The 36 regional tillage cases and one independent queue repeat also completed. In all 12 station and soil combinations, mean delivered runoff and sediment increased from no-till through mulch till to conventional till. The duplicate produced the same accepted inputs and outputs as its primary. The fallow, crop, nutrient application, residue and regional direction tables are byte-identical across revisions. [Regional results and annual exceptions](../regional/report.md) · [Annual crop and application observations](../frequency-annual.csv) · [Residue samples](../frequency-state.csv) · [Table hashes, queue receipts and repeat check](qualification.json)
