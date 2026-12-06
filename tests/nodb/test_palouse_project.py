@@ -18,7 +18,8 @@ def test_palouse_snapshot_initializes_required_controllers(tmp_path, monkeypatch
     candidate = resolve_preset_snapshot("palouse-agriculture", {}, source_revision="test")
     cfg, _ = materialize_preset_snapshot(tmp_path, candidate)
     ron = Ron(wd, cfg.name)
-    assert {"omni", "treatments", "weppwq"} <= set(ron.mods)
+    assert {"omni", "treatments", "weppwq", "palouse_ag"} <= set(ron.mods)
+    assert (tmp_path / "palouse_ag.nodb").is_file()
     assert "disturbed" not in ron.mods
     assert not (Path(wd) / "disturbed.nodb").exists()
     assert management_owns_wq(WeppWq.for_run(wd))

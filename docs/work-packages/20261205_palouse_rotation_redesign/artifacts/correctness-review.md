@@ -1,13 +1,14 @@
-# Palouse rotation redesign correctness review
+# Palouse fallow-frequency qualification
 
-Status: pending implementation. Reviewer, revision, environment and UTC date to be recorded at review.
+Eight private beta projects ran the same Pullman climate and Palouse soil through the production RQ and native WEPP-WQ paths. The annual report and daily chemistry contained all 30 years. Both fertilizer programs gave the expected harvest years. Each pair shared physical input files and Reduced N supplied half the Reference N in every application year. Top-layer residue, available water, nitrate and ammonium were finite across the year 10 and 20 joins. [Per-run receipts](frequency-results.json)
 
-| User-visible case | Expected result | Evidence |
-| --- | --- | --- |
-| Generic 82 with unique watershed winner, tie or no coverage | Correct family on all generic hillslopes; annual fallback for tie or no votes; visible reason | Pending |
-| Explicit upload keys, no generic crop, or mixed cover | Preserve explicit crops and pasture; apply watershed default only to generic cropland | Pending |
-| Annual, two-fallow, three-fallow and alternating schedules | Expected phase order, dated autumn seeding and correct fallows over ten harvest years | Pending |
-| Reference versus reduced cereal N | Same physical calendar and non-N inputs, distinct intended cereal N, correct receiving harvest and costs | Pending |
-| Class edit, hillslope edit, reload, rebuild and Omni | Trace effective assignments and original footprint through native outputs and reports | Pending |
+| Fallow years per ten | Harvests per 30 years at each N level |
+| --- | --- |
+| 0 | 30 |
+| 2 | 24 |
+| 3 | 21 |
+| 5 | 15 |
 
-Record observed behavior, artifact paths, severity, disposition and recheck for each finding. Check real run status and partial-state behavior on failure. Close medium/high findings before release.
+A separate new project had 32 eligible annual pixels. Its generic cropland hillslope received 222, pasture retained its source assignment, and a manual change to 232 survived reload alongside the original vote. Synthetic raster tests cover mixed families, holes, explicit classes, ties and empty votes.
+
+Independent architecture review confirmed the real pixel count and identified a missing fingerprint for the boundary polygon. The source identity now includes the consumed boundary digest for classified projects. The review also found obsolete MVP and tracker statements, updated to match the active mapping. These runs verify model behavior at one site. Regional fertilizer calibration and browser acceptance on Forest remain unverified.
