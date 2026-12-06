@@ -1,0 +1,37 @@
+# Deployment and account readback
+
+Checked December 6, 2026 UTC. Each installation resolves the exact deployment-local identity `dev-agent@example.com`. Forest and wepp.cloud keep separate account and authorization records.
+
+| Installation | Application and account outcome |
+| --- | --- |
+| Forest | Serving source `41b0c57159ab5089a12b712a50c975e08da4f131`, migration `8bf54a19e326`. Account 9 holds one durable `full-feature-access` membership and the current Internal acknowledgment. |
+| wepp.cloud | Serving production source `0bd23d9811ed88bfd85d2110178acc68f48d78ea`, migration `b730d48ae926`. The new account 5750 has the ordinary User role. It signed in to the public application and acknowledged `internal-2026-10-01` on its own Profile. The application release and Admin grant are pending. |
+| Forest1 | Serving source `29868fe65b13e3efa4d61cdd89551510706bb519`, migration `e7a1c9d204bf`. The new account 8 has the ordinary User role. The public browser completed the CAP prompt, but the login POST returned the CAPTCHA verification error. Subject-session acknowledgment, release and Admin grant remain pending. |
+
+The two new accounts were absent before provisioning. The operator generated an independent credential on each target in its protected `docker/secrets/dev-agent.env`, created the confirmed local login through the Flask-Security datastore, and assigned its existing User role. Passwords, cookies and tokens were excluded from these receipts. Separate read-only PostgreSQL queries confirmed account identity, roles, statement records and memberships.
+
+## Forest
+
+The deployment parent was `17a57ad32a18706bf08ebdcf566bce45dad5af0b`. All runtime feature files in the deployed patch matched `20c01e4897df345fa7e69fdc3a7bdd830a6033cf`. The isolated PostgreSQL rehearsal ran the production Flask migration against a copy of Forest’s schema and prior group definitions. It produced ten registered groups and zero memberships in that empty-account test. The live migration added the tenth group and retained all 13 memberships and 27 prior events.
+
+The existing Forest Compose launcher restarted WEPPcloud, rq-engine, query-engine, browse, download and D-Tale. Public web and rq-engine health returned HTTP 200. The default, batch and fork/archive worker container IDs and start times matched before and after cutover while model jobs continued.
+
+In a genuine browser session, account 9 used its existing Admin authority to grant itself the umbrella through the normal CSRF-protected Admin route. A user token minted before that operation passed the serving RQ JWT, scope and account checks. With that same token, all nine registered feature decisions and group entitlements matched before the grant, immediately after the grant, and after replacing the nine temporary individual grants. The final database readback showed one permanent umbrella for account 9 and all four other-account memberships retained. The immutable grant event recorded actor 9 and subject 9. Verification completed at 04:08:28 UTC.
+
+Forest’s operator evidence is under `/var/tmp/wepp-feature-rollout.ZEY8Go01`, including the targeted pre-migration backup, migration and worker readbacks and sanitized decision comparisons. To revoke the new authority, an authenticated Admin removes the single umbrella membership in Admin → Feature Access. To restore the exact preceding nine-grant state, record the nine direct grants before removing the umbrella. For an application rollback, revert the scoped deployment commit and reload the same six consumers. Keep the additive definition and audit history.
+
+## Production release and grant
+
+Production’s account database on wepp1 serves the wepp.cloud deployment. wepp2 and wepp3 are worker hosts. A separate release tree, `f7394f4da03b69320af2221b59c302267352cef1`, applies only the 16 feature paths to the clean production predecessor. It excludes the Palouse release.
+
+The wepp1 Docker filesystem had 1.4 GiB free and zero build cache. Its active common image is 7.48 GB and contains individual 2.1 GB and 1.62 GB layers. Its installed full deployment plan builds eight services. The canonical build uses `--no-cache`. The second filesystem has 205 GiB free, but Docker uses the first. The protection and rollback status of existing images precludes treating their reported reclaimable space as available build space.
+
+The installed wepp2 and wepp3 build-only plans have 206 GiB and 39 GiB of Docker space. They cover the common worker and WEPPcloudR images, or the dedicated worker image, respectively. Neither covers the complete wepp1 image selection. The supported off-host import requires a complete, matching source receipt; the targeted web plan covers only WEPPcloud and rq-engine and currently fails closed for common-image activation. A full-selection retained build with sufficient Docker storage and a matching protected release approval would allow normal wepp1-first deployment. [Production deployment policy](../../../infrastructure/production-deployment-policy.md) · [Source-host receipt requirements](../../../infrastructure/dependency-security-evidence.md#reusing-a-source-hosts-retained-images)
+
+After the release and migration, a genuinely authenticated production Admin can select **dev-agent@example.com → Full feature access → Add membership**, enter the automation purpose and leave expiry blank. Recheck the subject’s Profile and effective access with an existing user token. The current account has no production grant. [Production Admin → Feature Access](https://wepp.cloud/weppcloud/admin/feature-access)
+
+## Forest1 and other installations
+
+Forest1 serves a separately configured, older common image. A feature-only transplant conflicts in the authorization schema, Admin route, Profile template and web adapter. Its migration graph also predates account identity, notifications and additional group migrations. Reusing the new migration ID with a different predecessor would misrepresent the installed schema on a future normal upgrade. Its targeted web deployment omits additional authorization consumers. Resolve the baseline port and migration graph, validate the public login and deploy through its installed homelab preset before granting the account. [Homelab deployment reference](../../../infrastructure/homelab-tailscale.md)
+
+For other installations that provision this account, use the ordinary authenticated Admin grant followed by the subject’s own Profile acknowledgment. No Kubernetes rollout or cluster account was verified from this environment.
