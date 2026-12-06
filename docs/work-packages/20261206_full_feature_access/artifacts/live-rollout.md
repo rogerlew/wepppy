@@ -20,6 +20,14 @@ In a genuine browser session, account 9 used its existing Admin authority to gra
 
 Forest’s operator evidence is under `/var/tmp/wepp-feature-rollout.ZEY8Go01`, including the targeted pre-migration backup, migration and worker readbacks and sanitized decision comparisons. To revoke the new authority, an authenticated Admin removes the single umbrella membership in Admin → Feature Access. To restore the exact preceding nine-grant state, record the nine direct grants before removing the umbrella. For an application rollback, revert the scoped deployment commit and reload the same six consumers. Keep the additive definition and audit history.
 
+### Forest service recovery on December 6
+
+At 04:38 UTC, Docker recorded removal of the serving containers. By 04:49:51 UTC, 26 services were running on their previous image references and both Go build helpers had exited successfully. Forest served the same application commit, `41b0c57159ab5089a12b712a50c975e08da4f131`. Both WEPP executables matched their revision 3 sidecars. PostgreSQL recovered on `docker_forest-postgres-ssd`. A database readback confirmed migration `8bf54a19e326` and the existing durable membership.
+
+The first restart resolved Redis to an older checkout. The operator corrected the launcher to mount `/home/workdir/wepppy-eu-run-recovery/.docker-data/redis` and the prior PostgreSQL backup directory at `/home/workdir/wepppy-eu-run-recovery/.docker-data/postgres-backups`. At 04:48:55 UTC Redis replayed the prior base and incremental files from AOF generation 77. The batch queue then held two queued jobs, two deferred jobs and four entries in the started registry.
+
+All six default, four batch and one fork/archive RQ workers registered under their new container hostnames. A Palouse scenario and a catalog job began running. Public proxy health, rq-engine health, the web home page, the Palouse guide and the revision 3 release notes passed HTTP 200 and content checks. The sanitized host receipt is `/var/tmp/wepp-feature-rollout.ZEY8Go01/forest-incident-recovery-receipt.json`. The study owner reconciles individual interrupted scenarios separately.
+
 ## Production release and grant
 
 Production’s account database on wepp1 serves the wepp.cloud deployment. wepp2 and wepp3 are worker hosts. A separate release tree, `f7394f4da03b69320af2221b59c302267352cef1`, applies only the 16 feature paths to the clean production predecessor. It excludes the Palouse release.
