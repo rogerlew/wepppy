@@ -43,3 +43,9 @@ Replaced both Mermaid diagrams with a single Graphviz branch/merge timeline. NSE
 Applied user correction: rename the teal lane FSWEPP/WEPP-UI; place Hall’s numerical fixes, Dun’s forest hydrology, and Dun’s storage correction there and show separate incorporation arrows into NSERL. Treat the lane as a collaboration grouping, not one historical code repository. Retain publication/source distinctions and the 2010 retention bound for the 2008 storage annotation. Regenerate and visually inspect figure, validate links/evidence IDs, and refresh the output copy.
 
 Validation complete: inspected the rendered PNG; all three contributions are on FSWEPP/WEPP-UI with separate arrows to NSERL. Evidence IDs, chronological ordering, SVG parsing, and whitespace checks passed. Label backgrounds keep text readable where satellite connections cross.
+
+## Historical branch anchors — December 7, 2026 Pacific
+
+Applied requested FSWEPP/WEPP-UI departure from WEPP 97.3 and added NSERL 2014.2 as the Forest branch anchor. E24 preserves user-supplied status for the 97.3 placement; E08 preserves the source-comparison support and unknown exact fork date for 2014.2. Removed the previous 2012.8-to-Forest baseline edge. Regenerate, visually inspect, validate, and commit the revised figure and narrative.
+
+Validation complete: inspected the regenerated PNG; checked requested branch edges and NSERL continuity, removal of the superseded 2012.8-to-Forest edge, chronological edge order, evidence references, SVG XML, and whitespace.

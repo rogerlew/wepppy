@@ -94,6 +94,14 @@
 <title>gridtop16&#45;&gt;gridbot16</title>
 <path fill="none" stroke="#edf0f4" stroke-width="0.7" d="M2720.36,-1408.36C2720.36,-1030.36 2720.36,-430.36 2720.36,-120.36"/>
 </g>
+<!-- n97&#45;&gt;hall -->
+<g id="edge53" class="edge">
+<title>n97&#45;&gt;hall</title>
+<g id="a_edge53"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E24">
+<path fill="none" stroke="#439589" stroke-width="1.5" stroke-dasharray="5,2" d="M280.36,-1160.36C366.76,-1160.36 373.96,-1020.36 460.36,-1020.36"/>
+</a>
+</g>
+</g>
 <!-- n97&#45;&gt;wtm -->
 <g id="edge25" class="edge">
 <title>n97&#45;&gt;wtm</title>
@@ -200,27 +208,19 @@
 </a>
 </g>
 </g>
-<!-- n12&#45;&gt;n23 -->
-<g id="edge23" class="edge">
-<title>n12&#45;&gt;n23</title>
-<g id="a_edge23"><a xlink:href="../evidence-ledger.md" xlink:title="lineage: E01 / E02 / E21">
-<path fill="none" stroke="#176b9a" stroke-width="3.6" d="M1230.36,-1160.36C1647.96,-1160.36 1682.76,-1160.36 2100.36,-1160.36"/>
-</a>
-</g>
-</g>
-<!-- n12&#45;&gt;f20 -->
-<g id="edge32" class="edge">
-<title>n12&#45;&gt;f20</title>
-<g id="a_edge32"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E08">
-<path fill="none" stroke="#7b3fac" stroke-width="1.5" stroke-dasharray="5,2" d="M1230.36,-1160.36C1542.36,-1160.36 1568.36,-870.36 1880.36,-870.36"/>
-</a>
-</g>
-</g>
 <!-- n12&#45;&gt;res18 -->
 <g id="edge43" class="edge">
 <title>n12&#45;&gt;res18</title>
 <g id="a_edge43"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E16">
 <path fill="none" stroke="#9c6478" stroke-width="1.5" stroke-dasharray="5,2" d="M1230.36,-1160.36C1540.36,-1160.36 1540.36,-180.36 1750.36,-180.36"/>
+</a>
+</g>
+</g>
+<!-- n12&#45;&gt;n14 -->
+<g id="edge23" class="edge">
+<title>n12&#45;&gt;n14</title>
+<g id="a_edge23"><a xlink:href="../evidence-ledger.md" xlink:title="lineage: E08 / E21">
+<path fill="none" stroke="#176b9a" stroke-width="3.6" d="M1230.36,-1160.36C1331.16,-1160.36 1339.56,-1160.36 1440.36,-1160.36"/>
 </a>
 </g>
 </g>
@@ -369,6 +369,22 @@
 <title>storage&#45;&gt;ui12</title>
 <g id="a_edge51"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E04 / E20 / E21">
 <path fill="none" stroke="#439589" stroke-width="1.5" stroke-dasharray="5,2" d="M1020.36,-1020.36C1121.16,-1020.36 1129.56,-1020.36 1230.36,-1020.36"/>
+</a>
+</g>
+</g>
+<!-- n14&#45;&gt;n23 -->
+<g id="edge52" class="edge">
+<title>n14&#45;&gt;n23</title>
+<g id="a_edge52"><a xlink:href="../evidence-ledger.md" xlink:title="lineage: E08 / E21">
+<path fill="none" stroke="#176b9a" stroke-width="3.6" d="M1440.36,-1160.36C1757.16,-1160.36 1783.56,-1160.36 2100.36,-1160.36"/>
+</a>
+</g>
+</g>
+<!-- n14&#45;&gt;f20 -->
+<g id="edge32" class="edge">
+<title>n14&#45;&gt;f20</title>
+<g id="a_edge32"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E08">
+<path fill="none" stroke="#7b3fac" stroke-width="1.5" stroke-dasharray="5,2" d="M1440.36,-1160.36C1651.56,-1160.36 1669.16,-870.36 1880.36,-870.36"/>
 </a>
 </g>
 </g>
@@ -1014,18 +1030,34 @@
 <text xml:space="preserve" text-anchor="middle" x="1020.36" y="-960.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">2008 code; seen in 2010.1</text>
 <text xml:space="preserve" text-anchor="middle" x="1020.36" y="-945.24" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E20 / E21</text>
 </g>
-<!-- legend -->
+<!-- n14 -->
 <g id="node124" class="node">
+<title>n14</title>
+<g id="a_node124"><a xlink:href="../evidence-ledger.md" xlink:title="2014: WEPP 2014.2 historical snapshot; E08" target="_top">
+<ellipse fill="#176b9a" stroke="#176b9a" stroke-width="2.2" cx="1440.36" cy="-1160.36" rx="6.12" ry="6.12"/>
+</a>
+</g>
+</g>
+<!-- label_n14 -->
+<g id="node125" class="node">
+<title>label_n14</title>
+<polygon fill="white" stroke="white" points="1504.39,-1239.14 1376.32,-1239.14 1376.32,-1187.57 1504.39,-1187.57 1504.39,-1239.14"/>
+<text xml:space="preserve" text-anchor="middle" x="1440.36" y="-1222.73" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">WEPP 2014.2</text>
+<text xml:space="preserve" text-anchor="middle" x="1440.36" y="-1206.98" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">historical snapshot</text>
+<text xml:space="preserve" text-anchor="middle" x="1440.36" y="-1191.23" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E08</text>
+</g>
+<!-- legend -->
+<g id="node126" class="node">
 <title>legend</title>
 <text xml:space="preserve" text-anchor="middle" x="1550.36" y="-74.91" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#243448">● &#160;Source milestone &#160;&#160;&#160;&#160;○ &#160;Publication / reported model &#160;&#160;&#160;&#160;━ &#160;Documented lineage &#160;&#160;&#160;&#160;→ &#160;Feature or component incorporation &#160;&#160;&#160;&#160;┄ &#160;Research link / uncertain ancestry</text>
 </g>
 <!-- footer -->
-<g id="node125" class="node">
+<g id="node127" class="node">
 <title>footer</title>
 <text xml:space="preserve" text-anchor="middle" x="1550.36" y="-37.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#526174">Chronological milestone columns; spacing is not proportional to elapsed time. Endpoints mean last evidence shown, not project termination.</text>
 </g>
 <!-- footer2 -->
-<g id="node126" class="node">
+<g id="node128" class="node">
 <title>footer2</title>
 <text xml:space="preserve" text-anchor="middle" x="1550.36" y="-13.98" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#526174">Year labels identify evidence milestones, not necessarily the first implementation. Baseflow is not in NSERL. E&#45;numbers refer to the evidence ledger.</text>
 </g>

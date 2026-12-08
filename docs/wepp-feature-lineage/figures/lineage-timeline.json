@@ -437,6 +437,18 @@
       ],
       "kind": "source",
       "below": true
+    },
+    {
+      "id": "n14",
+      "lane": "nserl",
+      "x": 1440,
+      "year": 2014,
+      "label": "WEPP 2014.2\nhistorical snapshot",
+      "refs": [
+        "E08"
+      ],
+      "kind": "source",
+      "below": false
     }
   ],
   "edges": [
@@ -497,10 +509,9 @@
     },
     {
       "source": "n12",
-      "target": "n23",
+      "target": "n14",
       "refs": [
-        "E01",
-        "E02",
+        "E08",
         "E21"
       ],
       "kind": "lineage",
@@ -587,7 +598,7 @@
       "via": null
     },
     {
-      "source": "n12",
+      "source": "n14",
       "target": "f20",
       "refs": [
         "E08"
@@ -771,6 +782,25 @@
         "E04",
         "E20",
         "E21"
+      ],
+      "kind": "uncertain",
+      "via": null
+    },
+    {
+      "source": "n14",
+      "target": "n23",
+      "refs": [
+        "E08",
+        "E21"
+      ],
+      "kind": "lineage",
+      "via": null
+    },
+    {
+      "source": "n97",
+      "target": "hall",
+      "refs": [
+        "E24"
       ],
       "kind": "uncertain",
       "via": null

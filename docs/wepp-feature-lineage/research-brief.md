@@ -145,3 +145,7 @@ Primary tool references: [Mermaid GitGraph](https://mermaid.js.org/syntax/gitgra
 ### Shared forest collaboration lane
 
 User correction, December 7, 2026 Pacific: label the timeline lane **FSWEPP/WEPP-UI**, reflecting shared collaborators. Place Hall’s numerical fixes, Dun’s forest hydrology, and Dun’s storage correction on that lane with separate incorporation arrows to NSERL. Preserve the distinction between a collaboration grouping and a single executable/repository; FSWEPP interfaces alone remain excluded from the source-variant inventory.
+
+### Historical branch anchors
+
+User correction, December 7, 2026 Pacific: branch FSWEPP/WEPP-UI from WEPP 97.3; add the NSERL WEPP 2014.2 snapshot and branch toward WEPP-Forest from it. The 97.3 placement is user-supplied pending independent archival verification. The 2014.2 relationship is supported by the Forest model-change history’s normalized source comparison; exact fork date remains unknown. Both relationships are drawn explicitly, with dashed ancestry connections preserving the evidence distinction.
