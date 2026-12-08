@@ -1,6 +1,6 @@
 {
   "title": "WEPP feature and fork lineage",
-  "width": 8430,
+  "width": 8880,
   "height": 3512,
   "lanes": [
     {
@@ -50,7 +50,7 @@
       "label": "FSWEPP/WEPP-UI",
       "y": 1212,
       "color": "#439589",
-      "contributors": "David Hall · Shuhui Dun · Joan Wu · Li Wang\nWilliam Elliot · Peter Robichaud\nJan Boll · Erin Brooks · Brian Crabtree\nTammo Steenhuis  [E01–E04, E27–E30]"
+      "contributors": "David Hall · Shuhui Dun · Joan Wu · Li Wang\nWilliam Elliot · Peter Robichaud\nJan Boll · Erin Brooks · Anurag Srivastava\nMariana Dobre · Brian Crabtree · Tammo Steenhuis\n[E01–E06, E27–E30]"
     },
     {
       "id": "forest",
@@ -202,7 +202,7 @@
     {
       "id": "n23",
       "lane": "nserl",
-      "x": 6738,
+      "x": 7188,
       "year": 2023,
       "label": "WEPP 2023.017\nsource snapshot",
       "refs": [
@@ -215,7 +215,7 @@
     {
       "id": "n24",
       "lane": "nserl",
-      "x": 7030,
+      "x": 7480,
       "year": 2024,
       "label": "WEPP 2024.204\nsource snapshot",
       "refs": [
@@ -255,7 +255,7 @@
     {
       "id": "dep24",
       "lane": "dep",
-      "x": 7143,
+      "x": 7593,
       "year": 2024,
       "label": "2024 import + patches\nHerzmann (akrherz)",
       "refs": [
@@ -291,14 +291,14 @@
       ],
       "kind": "publication",
       "below": true,
-      "label_dx": 156
+      "label_dx": -140
     },
     {
       "id": "bf13",
-      "lane": "forest",
-      "x": 5549,
+      "lane": "ui",
+      "x": 5076,
       "year": 2013,
-      "label": "Srivastava et al. baseflow\n2013 publication · Forest lineage",
+      "label": "Srivastava et al. baseflow\n2013 paper / dissertation",
       "refs": [
         "E05"
       ],
@@ -307,7 +307,7 @@
     },
     {
       "id": "bf16",
-      "lane": "forest",
+      "lane": "ui",
       "x": 6010,
       "year": 2016,
       "label": "Tahoe study\nbaseflow post-processing",
@@ -315,14 +315,14 @@
         "E06"
       ],
       "kind": "publication",
-      "below": true
+      "below": false
     },
     {
       "id": "f20",
       "lane": "forest",
-      "x": 6382,
+      "x": 6832,
       "year": 2020,
-      "label": "Integrated baseflow + P\nfirst source import, May 15",
+      "label": "Repository for WEPPcloud\nMay 15, 2020 source import\nIntegrated baseflow + P",
       "refs": [
         "E07"
       ],
@@ -332,7 +332,7 @@
     {
       "id": "f26",
       "lane": "forest",
-      "x": 7500,
+      "x": 7950,
       "year": 2026,
       "label": "Forest revisions\nhydrology / routing",
       "refs": [
@@ -345,7 +345,7 @@
     {
       "id": "fwq",
       "lane": "forest",
-      "x": 7970,
+      "x": 8420,
       "year": 2026,
       "label": "Optional Forest WQ host\nDecember 2026",
       "refs": [
@@ -370,7 +370,7 @@
     {
       "id": "wq23",
       "lane": "wq",
-      "x": 6738,
+      "x": 7188,
       "year": 2023,
       "label": "McGehee et al.\nexpanded WQ model",
       "refs": [
@@ -382,7 +382,7 @@
     {
       "id": "wq26",
       "lane": "wq",
-      "x": 7695,
+      "x": 8145,
       "year": 2026,
       "label": "Lew chemistry fork\nDecember 4–6",
       "refs": [
@@ -450,7 +450,7 @@
     {
       "id": "wq25",
       "lane": "wq",
-      "x": 7306,
+      "x": 7756,
       "year": 2025,
       "label": "McGehee source\nd9f5097 (2025)",
       "refs": [
@@ -624,7 +624,7 @@
     {
       "id": "range24",
       "lane": "range",
-      "x": 7030,
+      "x": 7480,
       "year": 2024,
       "label": "Legacy modules retained\nNSERL: rangeland not updated",
       "refs": [
@@ -672,7 +672,7 @@
     {
       "id": "rhem21",
       "lane": "rhem",
-      "x": 6420,
+      "x": 6870,
       "year": 2021,
       "label": "Public engine source\nARS-SWRC repositories",
       "refs": [
@@ -728,6 +728,18 @@
       "label": "DWEPP · Bulygina et al.\nonline 2006 / print 2007",
       "refs": [
         "E36"
+      ],
+      "kind": "publication",
+      "below": true
+    },
+    {
+      "id": "forest_merge",
+      "lane": "forest",
+      "x": 6382,
+      "year": "integration",
+      "label": "WEPP-Forest\nNSERL + baseflow / WEPP-UI",
+      "refs": [
+        "E08"
       ],
       "kind": "publication",
       "below": true
@@ -841,46 +853,6 @@
         "E30"
       ],
       "kind": "transfer",
-      "via": null
-    },
-    {
-      "source": "ui12",
-      "target": "ui15",
-      "refs": [
-        "E03",
-        "E04"
-      ],
-      "kind": "uncertain",
-      "via": null
-    },
-    {
-      "source": "ui15",
-      "target": "f20",
-      "refs": [
-        "E03",
-        "E07"
-      ],
-      "kind": "uncertain",
-      "via": null
-    },
-    {
-      "source": "bf13",
-      "target": "bf16",
-      "refs": [
-        "E05",
-        "E06"
-      ],
-      "kind": "uncertain",
-      "via": null
-    },
-    {
-      "source": "bf16",
-      "target": "f20",
-      "refs": [
-        "E06",
-        "E07"
-      ],
-      "kind": "uncertain",
       "via": null
     },
     {
@@ -1021,15 +993,6 @@
       ],
       "kind": "uncertain",
       "via": null
-    },
-    {
-      "source": "n14",
-      "target": "bf13",
-      "refs": [
-        "E05",
-        "E08"
-      ],
-      "kind": "uncertain"
     },
     {
       "source": "n97",
@@ -1254,6 +1217,59 @@
         "E33",
         "E36"
       ]
+    },
+    {
+      "source": "ui12",
+      "target": "bf13",
+      "kind": "uncertain",
+      "refs": [
+        "E04",
+        "E05"
+      ]
+    },
+    {
+      "source": "bf13",
+      "target": "ui15",
+      "kind": "uncertain",
+      "refs": [
+        "E05",
+        "E03"
+      ]
+    },
+    {
+      "source": "ui15",
+      "target": "bf16",
+      "kind": "uncertain",
+      "refs": [
+        "E03",
+        "E06"
+      ]
+    },
+    {
+      "source": "bf16",
+      "target": "forest_merge",
+      "kind": "transfer",
+      "refs": [
+        "E06",
+        "E08"
+      ]
+    },
+    {
+      "source": "n14",
+      "target": "forest_merge",
+      "kind": "transfer",
+      "refs": [
+        "E08"
+      ]
+    },
+    {
+      "source": "forest_merge",
+      "target": "f20",
+      "kind": "lineage",
+      "refs": [
+        "E07",
+        "E08"
+      ]
     }
   ],
   "ticks": [
@@ -1326,27 +1342,27 @@
       "2018"
     ],
     [
-      6382,
+      6832,
       "2020"
     ],
     [
-      6738,
+      7188,
       "2023"
     ],
     [
-      7030,
+      7480,
       "2024"
     ],
     [
-      7306,
+      7756,
       "2025"
     ],
     [
-      7743,
+      8193,
       "2026"
     ]
   ],
-  "note": "Schematic lineage layout; spacing is not proportional to elapsed time. Srivastava’s 2013 study is positioned after the 2014.2 source anchor for branch readability. The 1991 node is a publication anchor, not a release; external donor callouts are undated.",
+  "note": "Schematic lineage layout; spacing is not proportional to elapsed time. The WEPP-Forest junction represents integration, not a dated release. The 1991 node is a publication anchor; external donor callouts are undated.",
   "junctions": [
     {
       "id": "join_hall",

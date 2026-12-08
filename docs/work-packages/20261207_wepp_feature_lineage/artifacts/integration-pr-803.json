@@ -1,0 +1,12 @@
+{
+  "accepted_sha": "4b375ab98b6f9f3162f1fe8a416448614b5a879e",
+  "branch": "master",
+  "claim": "remote_integration_snapshot",
+  "integration_mode": "merge-preserving",
+  "observed_at": "2026-12-08T03:53:09.011044+00:00",
+  "observed_remote_sha": "6743eb2d1138f3edb847a6ebc41dc3b22a0255b4",
+  "remote": "origin",
+  "repository": "https://github.com/rogerlew/wepppy",
+  "schema_version": 1,
+  "validation_scope": "ancestry-only; not behavioral acceptance or release approval"
+}
