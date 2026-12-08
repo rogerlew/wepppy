@@ -6,6 +6,8 @@ Readers need a cited history of WEPP source variants and feature transfers, cent
 
 ## Progress
 
+- [x] (December 7, 2026 Pacific) Added cited Elliot–Wu Ohio State collaboration and Wu–Papanicolaou WSU overlap to report section 6.
+
 - [x] (December 7, 2026 Pacific) Added Papanicolaou collaboration coupling histories, six references, E25–E26, contributor/funding records and two diagram lanes.
 
 - [x] (2026-12-08 00:56 UTC) Prepared research brief and fetched-master worktree.
@@ -184,3 +186,17 @@ December 7 integration complete: PR #803 (https://github.com/rogerlew/wepppy/pul
 December 7 lineage correction: E05/E06 belong on FSWEPP/WEPP-UI. WEPP-Forest begins at the integration of NSERL 2014.2 changes into Anurag’s existing baseflow / WEPP-UI implementation, then continues to the May 2020 repository import supporting WEPPcloud. Integrator and repository-purpose attribution are user-supplied; specific inherited source changes are directly verified. The junction has no date or “date unknown” label. This supersedes the earlier 2014.2-to-E05 branch and the proposed 2012.8-to-E05 branch.
 
 Validation: regenerated and visually inspected Graphviz SVG/PNG; shifted the Boll label clear of the NSERL merge curve. Checked integration endpoints, E05/E06 lane placement, local file links and git diff --check. Refreshed output mirror; changes remain uncommitted.
+
+December 7: PR #804 (https://github.com/rogerlew/wepppy/pull/804) merged as d0b0799a2e74f3e9019911348c63fd86ff3e145c, preserving accepted head 2aa1a8ca572f6f3e52ffb8c4f903d697791591b6 and research commit d8a08e3a1. All five reported PR checks passed. Fresh remote ancestry verification passed at 2026-12-08T04:16:05Z; retained artifacts/integration-pr-804.json and artifacts/pr-804-checks.json in this subsequent local audit commit. No deployment claimed.
+
+December 7 contributor correction: distinguished Jan Boll’s University of Idaho period from his move to WSU in 2015, verified against WSU’s institutional biography. Recorded Boll → Brooks and Wu → Srivastava/Dobre major-professor relationships; distinguished user-supplied advising attributions from the independently documented Srivastava dissertation chair. Updated contributor rows and references. Figure unchanged. Checked whitespace and refreshed output mirror.
+
+December 7 advising-network addition: added the graduate advising and research mentorship subsection to report section 6, with six verified committee relationships spanning Dun, Wang, Srivastava, Wagenbrenner, Deval and Christensen. Added institutional references and Dun’s mentorship/data-support acknowledgments; upgraded Wu–Dobre supervision from user-supplied to independently supported by the WSU alumni account. Dobre’s Forest Service committee membership remains unverified. Figure unchanged because these are academic relationships, not software ancestry. Validated local reference anchors and git diff --check; refreshed output mirror. Uncommitted.
+
+December 7: added user-supplied Jan Boll and Erin Brooks committee roles for Kebebew to the section 6 advising table and references. Left degree details and chair unassigned pending institutional verification; retained the distinction that Kebebew did not make source-code changes. Checked table continuity, reference anchor and whitespace; refreshed output mirror. Uncommitted.
+
+December 7 institutional-network addition: documented the 1991–1993 Elliot affiliation transition, 1993 Elliot–Wu coauthorship, Wu’s 1994 PhD, and 1998–2003 WSU overlap with Papanicolaou. Decision: describe verified collaboration and institutional overlap without asserting an unverified dissertation advisor or code transfer. Added seven reference entries; figure unchanged. Checked citation anchors and whitespace, and refreshed the output mirror.
+
+December 7, 2026 Pacific: added Robichaud’s 1996 Idaho agricultural-engineering PhD and major professor Myron P. Molnau, citing the university catalog and commencement record. Recorded Lew’s proposed Elliot/Robichaud funding of Wu’s graduate students as an explicitly unverified funding-research hypothesis. Checked reference anchors and whitespace; refreshed output mirror.
+
+December 7 integration preparation: reviewed contributor/advising references and funding-hypothesis scope; local links/anchors and git diff --check passed. wctl is not on PATH. Local hook installer check reports unsupported /usr/bin/python3 (<3.10); no hook or shared-master ref changed. Integration will use GitHub PR merge and required remote governance checks.

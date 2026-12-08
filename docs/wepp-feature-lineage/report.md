@@ -159,11 +159,13 @@ Affiliations below are tied to the cited publication or repository period. They 
 | Dennis Flanagan; Jim Frankenberger | USDA-ARS NSERL, papers and source records spanning the forest collaboration and later releases | Maintenance, integration, and research contributions; association with a paper does not by itself establish release adoption. E01–E04, E17. |
 | Shuhui Dun; Joan Q. Wu | Washington State University, 2003 source annotations and 2006–2010 publications | Joint ET source authorship; Dun explicitly credited for recoding and frost changes; joint lateral-flow/winter development documented by NSERL. E02–E03, E20, E27–E28, E30. |
 | Li Wang; Wu; Dun; Elliot; Sergey Lapin; Fritz Fiedler; Flanagan | WSU, Forest Service RMRS, University of Idaho and NSERL, 2010 paper | Wang channel-routing implementation explicitly credited by NSERL; Wu dissertation advisor. Do not transfer this attribution to the separate WQ Wang record without identity evidence. E29. |
-| William J. Elliot; Peter Robichaud; Robert Brown | Forest Service RMRS, 2009 paper | Forest research and application collaboration. Do not assign all model edits to these authors. E02. |
+| William J. Elliot; Peter Robichaud; Robert Brown | Forest Service RMRS, 2009 paper | Forest research and application collaboration; Elliot and Robichaud also served on graduate committees and mentored researchers (see below). Do not assign all model edits to these authors. E02. |
 | David Hall | Forest Service, Moscow, source contributor record | Named numerical contributions retained upstream, March 2000. E01. |
-| Jan Boll; Erin Brooks; Brian Crabtree; Tammo Steenhuis | WEPP-UI publication team, 2015; individual institutional assignments require further verification | Hydrology formulation and evaluation; specific programming assignments beyond direct source credits remain to be audited. E03. |
-| Anurag Srivastava | Groundwater study team 2013; University of Idaho in 2021/2022 papers; source-import author 2020 | Direct baseflow/deep-seepage implementation credit and subsequent source changes. E05–E07, E09. |
-| Mariana Dobre | University of Idaho, Tahoe/WEPPcloud publications 2016/2022 | Model development/application and evaluation; publication role does not automatically establish Fortran edits. E06; Lew et al. 2022. |
+| Jan Boll | University of Idaho before 2015; Washington State University from 2015 | WEPP-UI hydrology formulation and evaluation; Erin Brooks’s major professor. [Affiliation and advising sources](references.md#forest-collaboration-affiliations-and-advising). E03. |
+| Erin Brooks | University of Idaho, forest watershed and WEPP-UI collaboration | WEPP-UI hydrology formulation and evaluation; advised by Jan Boll. Specific programming assignments beyond direct source credits remain to be audited. E03. |
+| Brian Crabtree; Tammo Steenhuis | WEPP-UI publication team, 2015; individual institutional assignments require further verification | Hydrology formulation and evaluation; specific programming assignments beyond direct source credits remain to be audited. E03. |
+| Anurag Srivastava | Groundwater study team 2013; University of Idaho in 2021/2022 papers; source-import author 2020 | Joan Q. Wu was his major professor at WSU. Direct baseflow/deep-seepage implementation credit and subsequent source changes. E05–E07, E09; [dissertation](references.md#srivastava-dissertation-2013). |
+| Mariana Dobre | University of Idaho, Tahoe/WEPPcloud publications 2016/2022 | Joan Q. Wu was her major professor. Model development/application and evaluation; publication role does not automatically establish Fortran edits. E06; Lew et al. 2022; [advising attribution](references.md#forest-collaboration-affiliations-and-advising). |
 | Roger Lew | University of Idaho, WEPPcloud paper 2022; Forest Git history 2020 onward | Platform development, directly recorded Forest source/build/release changes, and December 2026 WQ chemistry derivative. E09, E18, E23. |
 | Tekin Oztekin; Larry C. Brown; Norman R. Fausey | Ohio State/USDA drainage research, dissertation 2000 and follow-up 2004 | Oztekin documents implementation; Brown/Fausey research and advising roles require differentiation from individual coding credit. E11. |
 | J. C. Ascough II; Flanagan; C. C. Truman; O. David | USDA-ARS/OMS collaboration, 2011 | OMS-WWEM publication team; module-by-module author audit remains open. E12. |
@@ -175,6 +177,36 @@ Affiliations below are tied to the cited publication or repository period. They 
 | Papanicolaou; Philip Ellis; Dimitrios Dermisis; Benjamin Abban; Flanagan; Frankenberger | University of Iowa / IIHR and USDA-ARS NSERL, 2009–2011 proceedings | WEPP–3ST1D research/coupling team; individual coding roles not verified. E25. |
 | Kenneth Wacha; Papanicolaou; Christopher Wilson; Abban; Jerry Hatfield; Charles Stanier; Timothy Filley | Iowa, Tennessee, USDA-ARS Ames and Purdue collaboration, 2014–2015; Wilson et al. 2016 adds Sander, Freudenberg and Zhao | WEPP–CENTURY/ER research and follow-on assessment; authorship is not a file-level coding attribution. E26. |
 | Daryl Herzmann / DEP maintainers | Daily Erosion Project source history | Keep DEP-local modifications separate from inherited Hall `DEH` annotations. The inspected 2024 patches are by `akrherz`, November 6–7, 2024; distinguish from legacy Hall `DEH` changes. E10, E22. |
+
+The academic advising relationships connect the Idaho and WSU collaboration: Jan Boll was Erin Brooks’s major professor, and Joan Q. Wu was the major professor of Anurag Srivastava and Mariana Dobre. Boll moved from the University of Idaho to WSU in 2015. These relationships provide research context; they do not by themselves establish source authorship or code ancestry. [Affiliation and advising sources](references.md#forest-collaboration-affiliations-and-advising).
+
+### Earlier Ohio State and WSU connections
+
+William J. (Bill) Elliot and Joan Q. Wu had a WEPP research connection at Ohio State before the later forest collaboration. Elliot is identified as an Ohio State assistant professor in a 1991 WEPP paper and a March 1992 university seminar listing. Their 1993 paper, *Application of the WEPP Model to Surface Mine Reclamation*, lists Elliot at the Forest Service in Moscow and coauthor Wu Qiong as an Ohio State graduate research associate. Wu completed her Ohio State PhD in agricultural engineering in 1994. These records establish an early research collaboration across Elliot’s move to the Forest Service; his formal role as Wu’s dissertation advisor remains unverified. [Ohio State collaboration sources](references.md#elliot-and-wu-ohio-state-connection).
+
+Wu joined WSU in 1998. Athanasios (Thanos) Papanicolaou was an assistant professor of civil engineering there by September 1998 and moved to the University of Iowa in 2003, establishing a documented WSU overlap during 1998–2003. His exact WSU appointment start date has not been verified. This overlap provides institutional context for the WEPP research network, but does not establish when collaboration began or which source code was exchanged. [WSU overlap sources](references.md#wu-and-papanicolaou-wsu-overlap).
+
+Peter R. (Pete) Robichaud earned his PhD in agricultural engineering at the University of Idaho in 1996, with **Myron P. Molnau as major professor**. His dissertation addressed spatially varied erosion potential on harvested hillslopes after prescribed fire in the Interior Northwest. [Degree and major-professor records](references.md#robichaud-doctoral-training).
+
+### Graduate advising and research mentorship
+
+Graduate committees link the WSU and University of Idaho research groups with the Moscow Forest Service team. Formal major-advisor and committee roles are distinguished below; neither role alone establishes source-code authorship.
+
+| Researcher | Degree and institution | Major advisor / chair | Committee connection | Reference |
+| --- | --- | --- | --- | --- |
+| Shuhui Dun | PhD, WSU, 2008 | Joan Q. Wu | William J. Elliot | [Dun 2008](references.md#forest-graduate-committees-and-mentorship) |
+| Li Wang | PhD, WSU, 2012 | Joan Q. Wu | William J. Elliot | [Wang 2012](references.md#forest-graduate-committees-and-mentorship) |
+| Anurag Srivastava | PhD, WSU, 2013 | Joan Q. Wu | William J. Elliot | [Srivastava 2013](references.md#srivastava-dissertation-2013) |
+| Joseph W. Wagenbrenner | PhD, WSU, 2013 | Joan Q. Wu | Peter R. Robichaud | [Wagenbrenner 2013](references.md#forest-graduate-committees-and-mentorship) |
+| Chinmay Deval | PhD, University of Idaho, 2022 | Erin S. Brooks | William J. Elliot; Mariana Dobre | [Deval 2022](references.md#forest-graduate-committees-and-mentorship) |
+| Clayton K. Christensen | MS, University of Idaho, 2025 | Erin S. Brooks | Peter R. Robichaud; Mariana Dobre | [Christensen 2025](references.md#forest-graduate-committees-and-mentorship) |
+| Kebebew | Degree, institution and year not yet verified here | Not yet verified here | Jan Boll; Erin S. Brooks (user-supplied attribution) | [Project correspondence](references.md#kebebew-committee-attribution) |
+
+The committee column lists the connections relevant to this lineage, not complete committee rosters. Kebebew’s committee roles are recorded from Roger Lew’s correction; the institutional committee record has not yet been checked. This academic connection does not imply source-code changes: Kebebew is not identified as a source-code contributor in this report. Dun’s 2006 MS thesis also acknowledges research advice from both Elliot and Robichaud, and specifically credits Robichaud with providing much of the watershed field data. This documents mentorship and research support separately from formal committee service. [Dun 2006 acknowledgments, p. iii](references.md#forest-graduate-committees-and-mentorship).
+
+Mariana Dobre independently confirms that she joined Joan Wu’s WSU group in 2009 and completed her PhD in 2013, collaborating with Rocky Mountain Research Station scientists during her graduate research. Elliot’s or Robichaud’s formal membership on her committee has not been verified. [WSU departmental profile, p. 25](references.md#forest-collaboration-affiliations-and-advising).
+
+Together, these records support interpreting the forest-WEPP collaboration as a sustained graduate-training and research partnership, with later Brooks-led committees continuing the Forest Service connection at Idaho. That interpretation concerns the people and institutions; it does not add software ancestry or incorporation links to the figure.
 
 ### Funding evidence
 
@@ -189,6 +221,8 @@ Funding is recorded at the scope acknowledged by a source. An institutional affi
 | WEPP_CE channel-erosion research | **USDA-NRCS, ARS-NRCS Interagency Agreement 60-5020-8-003**, through USDA-ARS; Purdue Agricultural & Biological Engineering | Guo et al. 2021, funding acknowledgment. Amount and exact performance dates not recovered. |
 | WEPP–CENTURY follow-on management assessment | Leopold Center **XP-2013-10**; NASA EPSCoR **NNX10AN28A**; Iowa Space Grant **NNX10AK63H**; NSF IML-CZO **EAR1331906**; GAANN, Iowa NSF IGERT and Tennessee ORU support | [Wilson et al. 2016](references.md#wilson-et-al-2016), acknowledgments. This records support for the 2016 study, not a feature-specific allocation or funding for all coupling development. |
 | WEPP-UI, early forest-hydrology work, later Forest maintenance, DEP, WWEM, VIC–WEPP, WQ, WEPP–3ST1D, heterogeneous resistance | Not yet verified at award level in this draft | Their research is documented, but funding records remain open. Do not infer support from the USDA name or institutional employment. |
+
+Roger Lew proposes that Robichaud and Elliot helped secure or direct funding for Joan Wu’s graduate students working on WEPP development. This is a research hypothesis, not a verified funding attribution. The documented committee roles, research support and National Fire Plan support for the Priest River study establish a close partnership, but do not identify who funded each student or which awards paid for source-code development. Check graduate assistantship acknowledgments, Forest Service–WSU cooperative agreements and award records to test this connection. [Funding hypothesis provenance](references.md#forest-graduate-funding-hypothesis).
 
 The most useful next funding step is to recover acknowledgments and award/project records for each transition in the Forest lineage, especially the interval between the baseflow papers and the first source import. That would distinguish support for science development, field data, implementation, and ongoing maintenance.
 
