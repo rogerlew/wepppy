@@ -34,7 +34,10 @@ for i,(x,year) in enumerate(data['ticks']):
     node('gridbot'+str(i),x,1410,shape='point',width=0,label='',style='invis')
     lines.append(f'gridtop{i} -> gridbot{i} [pos="{x},{H-122} {x},{H-500} {x},{H-1100} {x},{H-1410}", color="#edf0f4", penwidth=0.7, arrowhead=none];')
 for lane in data['lanes']:
-    text('lane_'+lane['id'],125,lane['y'],lane['label'],19,lane['color'])
+    text('lane_'+lane['id'],data.get('label_x',125),lane['y'],lane['label'],19,lane['color'])
+    if lane.get('contributors'):
+        names=lane['contributors']
+        text('contributors_'+lane['id'],data.get('label_x',125),lane['y']+23+7*(len(names.splitlines())-1),names,13,'#526174')
 for item in data['nodes']:
     lane=lanes[item['lane']];x=item['x'];y=item.get('y',lane['y']);color=lane['color']
     ref=' / '.join(item['refs'])
