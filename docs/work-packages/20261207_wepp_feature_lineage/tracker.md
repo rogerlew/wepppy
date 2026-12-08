@@ -25,3 +25,7 @@ Completed the requested section in `docs/wepp-feature-lineage/usda-model-consoli
 ## Full-report draft milestone
 
 User corrections are durable in the research brief’s Source authorities section and report introduction: use verbatim DEP imports for NSERL, local Forest source and the pinned model-change history for Forest; baseflow is not in NSERL. Complete draft and evidence ledger added; bibliography expanded and software snapshots pinned. Local Markdown links/anchors, diagram edge IDs, and whitespace checks passed. No runtime tests were run for documentation. Documentation lint remains unavailable due to missing `typer`. A portable output copy accompanies the local commit; no push requested.
+
+## Direct source audit — December 7, 2026 Pacific
+
+Completed five-tree feature matrix and normalized `grna.for` comparison, direct DEP patch attribution, and WQ ancestry/build-contract inspection. Cloned McGehee WQ and Lew WQ derivative under `~/src/`; reused/fetched DEP without changing its checkout. Added `source-audit.md`, reproduction script, JSON evidence, and E21–E23. Tightened oldest observed NSERL source bounds to 2010.1 (Dun routine), 2012.8 (UI activation), and 2023.017 (CO₂/channel erodibility). Added the distinct Lew chemistry derivative to the inventory/diagram. Validated deterministic artifact regeneration, local links and anchors, diagram evidence IDs, and whitespace. No runtime tests or remote publication.

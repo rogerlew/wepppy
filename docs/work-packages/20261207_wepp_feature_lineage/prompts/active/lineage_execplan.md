@@ -13,6 +13,7 @@ Readers need a cited history of WEPP source variants and feature transfers, cent
 - [x] (2026-12-08 UTC) Prepared local commit after inspecting all nine staged paths and the matching LFS SHA-256 pointer.
 - [x] (2026-12-08 UTC) Added cited consolidation history and dated USDA/ARS open-science policy context.
 - [x] (2026-12-08 UTC) Completed all nine sections of the first full report draft, two Mermaid diagrams, twenty evidence records, and expanded bibliography.
+- [x] (December 7, 2026 Pacific) Completed reproducible five-tree source matrix, DEP patch audit, and WQ ancestry/build-pin audit.
 - [ ] Complete exhaustive historical source/first-release/funding audit for the explicitly unresolved records.
 
 ## Plan of work and milestones
@@ -31,6 +32,8 @@ Acceptance for this milestone is a reader-accessible detailed summary, full refe
 
 ## Surprises & Discoveries
 
+Direct audit found identical normalized `grna.for` content across DEP’s 2010.1, 2012.8, 2023, and 2024 imports. UI activation is already present in the release-labeled 2012.8 import; CO₂ and daily channel erodibility in verbatim 2023.017. The 2024 directory name differs from its internal 2024.204 banner. Forest consumes a separately modified Lew WQ source pin descended from McGehee HEAD, then applies three host patches.
+
 The April 7, 2026 DR 1020-006 supersedes the 2022 text still described by some NAL guidance. Its code provisions distinguish federal access from encouraged public sharing, with deployment and date conditions. The original contains inconsistent internal cross-references; cite actual subsections/pages.
 
 The filesystem has a pre-existing case-collision artifact unrelated to this task; never stage it. Appendix L uses inconsistent switch conventions and appears to contradict itself for upward-flux input. The root-depth prose may also require source clarification. Preserve these uncertainties rather than invent executable semantics.
@@ -44,6 +47,8 @@ On 2026-12-08 UTC, added the requested policy context using dated original autho
 On 2026-12-08 UTC, archive the user-provided dissertation unchanged with its existing notices and bibliographic provenance. Record funding only at the scope supported by its acknowledgment. Separate original-model evaluation, WEPP-WTM evaluation, and DRAINMOD modifications. This avoids transferring results or credit between distinct implementations.
 
 ## Outcomes & Retrospective
+
+Source-audit continuation completed December 7, 2026 Pacific: cloned the two WQ repositories under `~/src`, fetched existing DEP, and inspected pinned committed sources. Added reproducible script and retained JSON, source-audit chapter, and E21–E23 records; updated report bounds and WQ fork diagram. No existing working trees changed. Link/anchor, deterministic artifact, diagram ID, and whitespace checks passed. Historical first-release/funding gaps remain explicitly open.
 
 The complete report draft is now in `report.md`, with twenty diagram/claim records in `evidence-ledger.md`. All agreed sections are populated; unknown funding and source transitions are explicitly retained. Checked Forest import/history and NSERL UI, infiltration, CO₂, and channel-erodibility source locators. This milestone completes drafting, not the exhaustive evidence audit. Local links/anchors, diagram edge IDs, and whitespace validated; no runtime tests apply. A portable copy is placed in the session outputs directory.
 
@@ -60,3 +65,7 @@ Revision: 2026-12-08 UTC, expanded scope and completed consolidation/policy mile
 ## Full-report draft milestone
 
 User requested the rest of the report on 2026-12-08 UTC. Produce `report.md` with all nine accepted sections and `evidence-ledger.md` linking every diagram edge to dated publications or pinned source. Extend the existing bibliography. Inspect Forest Git history and the public DEP baseline to distinguish inherited code, later features, and NSERL incorporation. Keep incomplete funding and exact first-release dates explicit rather than omitting sections. A complete draft is the acceptance target; an exhaustive historical audit remains a separate research task. Validate local links, citation anchors, diagram IDs, and whitespace; commit task files locally and place a readable copy under the session outputs directory.
+
+## Source-audit continuation — December 7, 2026 Pacific
+
+User authorized clones in `~/src/` and asked to proceed. Reuse and fetch the existing DEP checkout without switching its working branch; clone upstream McGehee WQ and Roger Lew's WQ derivative separately. Inspect committed source, not working edits. Deliver a reproducible snapshot-marker matrix and a source-audit chapter covering oldest observed feature presence, DEP-local patch identities, and the exact WQ ancestry/build contract. Update report/ledger/references with stronger evidence while preserving the distinction between oldest inspected release and first release. Commit documentation and audit script/artifact only; do not rebuild model code or publish repositories.

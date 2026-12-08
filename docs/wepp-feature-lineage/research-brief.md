@@ -1,8 +1,8 @@
 # WEPP feature and fork lineage
 
-Status: first complete report draft delivered 2026-12-08 UTC. Detailed historical audit remains open.
+Status: complete report draft; direct source-audit update December 7, 2026 Pacific. Detailed historical audit remains open.
 
-[Full report](report.md) | [Evidence ledger](evidence-ledger.md) | [USDA consolidation and open science](usda-model-consolidation-and-open-science.md) | [WEPP-WTM detailed summary](variants/wepp-wtm.md) | [References](references.md) | [Dissertation archive](references/README.md)
+[Full report](report.md) | [Direct source audit](source-audit.md) | [Evidence ledger](evidence-ledger.md) | [USDA consolidation and open science](usda-model-consolidation-and-open-science.md) | [WEPP-WTM detailed summary](variants/wepp-wtm.md) | [References](references.md) | [Dissertation archive](references/README.md)
 
 Active plan: `docs/work-packages/20261207_wepp_feature_lineage/prompts/active/lineage_execplan.md`.
 

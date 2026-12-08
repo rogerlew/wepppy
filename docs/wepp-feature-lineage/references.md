@@ -121,3 +121,12 @@ Papanicolaou, A. N., Abban, B. K. B., Dermisis, D. C., Giannopoulos, C. P., Flan
 ## Moore 2004
 
 Moore, A. D. (2004). *Modeling erosion on construction sites*. PhD dissertation, North Carolina State University; directed by Richard A. McLaughlin and Keith Cassel. [Institutional PDF](https://repository.lib.ncsu.edu/server/api/core/bitstreams/64ee48c5-b260-41b8-9ea5-d90b61adecb8/content). Reviewed local copy `moore-wepp-dissertation.pdf`, abstract and model-application descriptions. The inspected evidence describes parameterization and evaluation; it does not establish that Moore changed WEPP source.
+
+
+## WQ derivative 2026
+
+Lew, R., building on McGehee, R. P., and WEPP-WQ contributors. (2026). *WEPP-WQ chemistry derivative*. Repository `rogerlew/WEPP-WQ`. [Forest-consumed source pin](https://github.com/rogerlew/WEPP-WQ/tree/3a0b1752d2a573333e77fb1235633625258124ff), December 6, 2026. [Ancestry comparison](https://github.com/rogerlew/WEPP-WQ/compare/d9f50977140e1f66618529a193024da3014ca085...3a0b1752d2a573333e77fb1235633625258124ff). Inspected December 7, 2026 Pacific from `~/src/WEPP-WQ-forest`; direct source changes after upstream HEAD date December 4–6, 2026. The repository license file is AGPLv3; inherited README describes excluded legacy WEPP source. This record does not infer licensing terms for missing source.
+
+## Source audit 2026
+
+WEPP lineage investigation. (2026, December 7 Pacific). *Source audit: NSERL, DEP, Forest, and water quality*. [Audit narrative](source-audit.md), [reproduction script](tools/audit_source_snapshots.py), and [retained results](artifacts/source-snapshot-audit.json). Primary evidence consists of the pinned Git trees, annotations, patches, and build scripts identified in those files. Model runtime behavior was not independently tested.
