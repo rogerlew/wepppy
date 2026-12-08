@@ -54,4 +54,25 @@ The integration check used the 18 final Pullman projects for map unit 68563. The
 2. Copy the native inputs into separate working directories for each case. Run the vendored `wepp_261204_wqbeta5_hill` with `p1.run`, `p2.run` and `p3.run` on standard input. Set `WEPP_WQ_CONFIG` to the absolute path of `p2.wq` and `WEPP_WQ_BUDGET_FILE` to a fresh ledger path only for hillslope 2. Run `wepp_261204_wqbeta5 < pw0.run` on the three newly generated hillslope passes and require the completion markers for all four simulations.
 3. Verify the harvest dates and positive yields with `check_harvests` in `tools/palouse_native_budget.py`. For every fallow year, check for positive LivBio in the treated hillslope's element file after model day 274. Apply `check_closure` with release revision 6 and the budget checker from Forest commit `cb4984d8a`. The checker evaluates every day and the complete 30-year period for each nutrient. The integration check covered 54 hillslope runs, 18 watershed runs, 360 harvests, and 180 fallow autumns.
 
-The [regional study](study-report.md) used revision 5. The revision 6 replay used the same final calendars at one of the 12 climate–soil combinations. The revision 6 binary hashes are recorded in the [release log](../../../binary-lifecycle.md#vendored-wepp-release-log).
+The original [regional study](study-report.md) used revision 5. This Pullman check preceded the full revision 6 regional replay below. The revision 6 binary hashes are recorded in the [release log](../../../binary-lifecycle.md#vendored-wepp-release-log).
+
+## Regenerate the regional release report
+
+The release replay uses the completed regional projects' native inputs, landuse assignments and source soil profiles. Each replay uses a fresh directory, regenerates and compares the treated management and fertilizer files, runs all three hillslopes and the watershed, converts the new outputs to Parquet and collects the same measurements as the queued study. The manifest's job ID identifies the archived input job. Its executable hashes identify the release used for the new outputs. A separate replay of the original witness checks repeatability.
+
+Run the following from the WEPPpy checkout with the matching wepppyo3 Python package and extension on the Python path. Set `REPORT_ROOT` to a writable directory and use new paths for `runs` and `report`. The watershed executable can require several GiB of memory per worker.
+
+```bash
+git -C /workdir/wepp-forest show cb4984d8a:tools/check_wepp_wq_budget.py > "$REPORT_ROOT/check_wepp_wq_budget.py"
+python docker/wepppyo3-interchange-preflight.py
+python -m tools.palouse_release_replay \
+    --projects /workdir/palouse-fallow-qualification-final-20261206/runs/ft \
+    --staging "$REPORT_ROOT/runs" --output "$REPORT_ROOT/report" \
+    --binary wepp_261204_wqbeta5 --budget-checker "$REPORT_ROOT/check_wepp_wq_budget.py" --workers 4
+```
+
+The [revision 6 report](revision6/regional/report.md) includes matched annual comparisons, long-term means, harvested grain and pulse yields, and nutrient export pathways. Its case and annual CSVs are sufficient to regenerate the tables and figure.
+
+```bash
+python -m tools.palouse_tillage_report --output "$REPORT_ROOT/report" --fallow-tillage
+```

@@ -24,7 +24,16 @@ def test_palouse_snapshot_initializes_required_controllers(tmp_path, monkeypatch
     assert not (Path(wd) / "disturbed.nodb").exists()
     assert management_owns_wq(WeppWq.for_run(wd))
     assert str(Watershed.getInstance(wd).delineation_backend.name).lower() == "wbt"
-    assert Landuse.getInstance(wd).agriculture_treatments()["82"].endswith("Reference N")
+    options = Landuse.getInstance(wd).agriculture_treatments()
+    assert options["82"].endswith("Reference N")
+    expected = {
+        f"{crop}, {frequency} fallows in 10, {till}, {level} N"
+        for frequency, crop in ((2, "Grain/lentil"), (3, "Grain"), (5, "Grain"))
+        for till in ("No-till", "Mulch till", "Conv. till")
+        for level in ("Reference", "Reduced")
+    }
+    keys = [*range(231, 237), *range(241, 253)]
+    assert {options[str(key)] for key in keys} == expected
     assert Wepp.getInstance(wd).wepp_bin == "wepp_261204_wqbeta5"
     assert Soils.getInstance(wd).ksflag == 1
     with ron.locked():

@@ -1,0 +1,3 @@
+station,map_unit,key,harvest_year,grain_t_ha,median_scored_wheat_t_ha,crop_season_precip_mm,median_scored_wheat_season_precip_mm,crop_season_transp_mm,crop_season_profile_N_uptake_kg_ha,crop_season_profile_denitrified_N_kg_ha
+454338,2487278,235,21,0.32,1.6099999999999999,236.0,356.9,118.21,5.084,1.015
+454338,2487278,236,21,0.3,0.865,236.0,356.9,113.51,4.708,0.866

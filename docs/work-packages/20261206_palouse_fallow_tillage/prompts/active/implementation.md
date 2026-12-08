@@ -39,3 +39,5 @@ The owner approved merging the native fixes and vendoring revision 5 on the Palo
 ### December 8 integration
 
 Recovered the qualified feature branch onto current WEPPpy with its vendored revision 6 pair. Verified fresh management rendering and dated fertilizer inputs for all 18 treatments and repeated the 30-year hillslope and watershed simulations at Pullman. The [replay procedure and results](../../artifacts/reproduce.md#revision-6-compatibility-replay) distinguish this check from the regional revision 5 study.
+
+The owner requested integration with the Palouse test harness and regeneration of the study with agronomic interpretation. The release replay uses the regional collector, report publisher and independent witness. All 216 regional cases completed on revision 6. The [report](../../artifacts/revision6/regional/report.md) gives the modeled tillage, nutrient and yield results. The [interpretation](../../artifacts/revision6/interpretation.md) documents low cereal yields and quantifies release sensitivity.

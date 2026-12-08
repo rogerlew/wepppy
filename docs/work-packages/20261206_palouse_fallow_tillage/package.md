@@ -1,6 +1,6 @@
 # Palouse fallow rotation tillage treatments
 
-[Study results for growers and project users](artifacts/study-report.md) · [Independent agronomy review](artifacts/agronomy-review.md) · [Regional qualification](artifacts/final/regional/report.md)
+[Revision 6 interpretation](artifacts/revision6/interpretation.md) · [Revision 6 regional report](artifacts/revision6/regional/report.md) · [Revision 5 study](artifacts/study-report.md) · [Independent agronomy review](artifacts/agronomy-review.md) · [Regional qualification](artifacts/final/regional/report.md)
 
 Provide mulch and conventional tillage for each existing two-, three- and five-fallow calendar, each with Reference and Reduced N. A grower can select them through Landuse and compare them through Agriculture scenarios. The geographic classifier continues assigning the original treatment keys. The [rotation contract](../../schemas/palouse-agriculture-rotations.md) and [parameterization decision](../../adrs/ADR-0174-palouse-fallow-tillage.md) govern these inputs.
 

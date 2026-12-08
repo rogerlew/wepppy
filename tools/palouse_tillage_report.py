@@ -120,6 +120,20 @@ def daily_evidence(directory, years, layer_count):
     return totals
 
 
+def scored_fallow_cover(directory, fallow_years):
+    """Give each scored fallow year equal weight despite uneven sampling of native element records."""
+    by_year = defaultdict(list)
+    rows = selected_rows(directory, "H.element", ["year", "month", "IntCov", "LivBio"])
+    for row in rows:
+        if row["year"] in fallow_years and 5 <= row["month"] <= 8:
+            require(row["LivBio"] == 0, "Live biomass during managed summer fallow")
+            cover = row["IntCov"]
+            require(math.isfinite(cover) and 0 <= cover <= 100, "Interrill cover outside 0–100 percent")
+            by_year[row["year"]].append(cover)
+    require(set(by_year) == set(fallow_years), "Missing summer fallow cover observations")
+    return mean(mean(values) for values in by_year.values())
+
+
 def read_soil_profiles(root, soil, tillage):
     """Verify the active soil profile produced by the production prep path."""
     runs = root / "wepp/runs"
@@ -144,13 +158,14 @@ def soil_digest(ofes):
     return hashlib.sha256(json.dumps(ofes, sort_keys=True).encode()).hexdigest()
 
 
-def qualify_fallow_budget(root, selection, checker):
+def qualify_fallow_budget(root, selection, checker, *, harvests=None):
     """Qualify raw hillslope N/P even when watershed interchange cannot publish."""
     key = str(selection["treatment"])
     runs = root / "wepp/runs"
     require(checker is not None and checker.is_file(), "Expanded matrix requires the paired WEPP budget checker")
-    count = next(n for n, pairs in FALLOW_TREATMENTS.items() if any(key in pair for pair in pairs))
-    _, harvests = check_harvests(runs, FALLOW_CYCLES[count])
+    if harvests is None:
+        count = next(n for n, pairs in FALLOW_TREATMENTS.items() if any(key in pair for pair in pairs))
+        _, harvests = check_harvests(runs, FALLOW_CYCLES[count])
     staged, _ = _applications(runs, 2)
     events = {day: dose for (day, _, _), dose in staged.items()}
     require(len(staged) == len(events), "Multiple fertilizers on one day")
@@ -211,8 +226,12 @@ def collect(root, checker=None):
         chemistry = chemistry_series(directory / "H.wq.daily.parquet", {2}).get(2, {})
         require(set(chemistry) == set(years), "Missing chemistry year")
     budget = {}
+    measured_harvests = {}
     if is_frequency:
-        applied, exported, budget = qualify_fallow_budget(root, selection, checker)
+        frequency = next(n for n, pairs in FALLOW_TREATMENTS.items() if any(key in pair for pair in pairs))
+        crops, yields = check_harvests(runs, FALLOW_CYCLES[frequency])
+        measured_harvests = {day.year: (crops[day], mass * 10) for day, mass in yields.items()}
+        applied, exported, budget = qualify_fallow_budget(root, selection, checker, harvests=yields)
     annual = []
     for i, year in enumerate(years):
         area, runoff = target.measures["runoff"][2, year]
@@ -231,6 +250,8 @@ def collect(root, checker=None):
                            event_wat_error_m3=diagnostic["event_wat_m3"] - v,
                            pass_sediment_error_kg=diagnostic["pass_kg"] - m))
         if is_frequency:
+            crop, grain_t_ha = measured_harvests.get(year, (None, None))
+            annual[-1].update(harvest_crop=crop, grain_t_ha=grain_t_ha)
             annual[-1]["uptake_n_kg_ha"] = diagnostic["uptake_n_kg_ha"]
             annual[-1]["harvested_n_kg_ha"] = sum(v for d, v in exported[1].items() if d.year == year)
             annual[-1]["harvested_p_kg_ha"] = sum(v for d, v in exported[2].items() if d.year == year)
@@ -262,6 +283,8 @@ def collect(root, checker=None):
                 runoff_mm=mean(r["runoff_mm"] for r in scored),
                 sediment_t_ha=mean(r["sediment_t_ha"] for r in scored))
     if is_frequency:
+        fallow_years = {r["year"] for r in scored if r["phase"] == "summer fallow"}
+        case["summer_fallow_interrill_cover_pct"] = scored_fallow_cover(directory, fallow_years)
         case.update(tillage=catalog[key]["SoilTillage"], physical_soil=soil_digest(final),
                     physical_management=hashes["wepp/runs/p2.man"])
         for metric in ("applied_n_kg_ha", "uptake_n_kg_ha", "harvested_n_kg_ha", "harvested_p_kg_ha", "runoff_n_kg_ha", "sediment_n_kg_ha", "vertical_n_kg_ha",
@@ -415,6 +438,116 @@ def summarize(cases, annual, *, fallow_matrix=False, failed_cases=()):
     return comparisons
 
 
+def harvest_summary(annual):
+    """Group measured harvests by climate and N level over two complete rotation decades."""
+    levels = {key: level for pairs in FALLOW_TREATMENTS.values() for pair in pairs
+              for key, level in zip(pair, ("Reference", "Reduced"), strict=True)}
+    names = {"winter wheat": "W", "spring barley": "B", "spring lentil": "L"}
+    grouped = defaultdict(list)
+    for row in annual:
+        if int(row["simulation_year"]) <= 10:
+            continue
+        crop, grain = row["harvest_crop"], row["grain_t_ha"]
+        if row["phase"] == "summer fallow":
+            require(crop in ("", None) and grain in ("", None), "Unexpected grain harvest during fallow")
+            continue
+        require(crop == names[row["phase"]] and grain not in ("", None), "Missing or mismatched grain harvest")
+        value = float(grain)
+        require(math.isfinite(value) and value > 0, "Invalid grain yield")
+        grouped[str(row["station"]), crop, levels[str(row["treatment"])]].append(value)
+    return grouped
+
+
+def append_harvest_results(lines, annual):
+    grouped = harvest_summary(annual)
+    lines.extend(["", "## Harvested grain and pulse yields", "",
+                  "Entries give the mean and range in metric tonnes per harvested hectare for years 11–30. "
+                  "Each simulated harvest counts once. Comparisons span the same soils, tillage treatments "
+                  "and crop years at both N levels. Fallow years contribute zero harvests.", "",
+                  "| Climate | Crop | Harvests per N level | Reference N, mean (range) | Reduced N, mean (range) |",
+                  "| --- | --- | ---: | --- | --- |"])
+    climates = {"454338": "LaCrosse", "456789": "Pullman", "106152": "Moscow"}
+    for station in STATIONS:
+        for code, crop in (("W", "Winter wheat"), ("B", "Spring barley"), ("L", "Spring lentil")):
+            cells = []
+            for level in ("Reference", "Reduced"):
+                values = grouped[station, code, level]
+                require(values, f"Missing scored harvests for {station}/{crop}/{level}")
+                cells.append(f"{mean(values):.2f} ({min(values):.2f}–{max(values):.2f})")
+            ref = grouped[station, code, "Reference"]
+            reduced = grouped[station, code, "Reduced"]
+            require(len(ref) == len(reduced), "Unpaired harvest counts")
+            lines.append(f"| {climates[station]} | {crop} | {len(ref)} | {cells[0]} | {cells[1]} |")
+    lines.extend(["", "Pacific Northwest Extension reports regional average winter wheat yields of about "
+                  "3.0–6.1 t/ha in the intermediate rainfall zone and 6.4–7.1 t/ha in the high rainfall zone. "
+                  "For spring barley the corresponding ranges are about 1.9–4.0 and 2.7–4.0 t/ha. "
+                  "These regional averages give context for the fixed simulated crop calendars and fertilizer rates. "
+                  "Individual harvests can fall outside them. "
+                  "[Pacific Northwest Extension, Table 1](https://wpcdn.web.wsu.edu/wp-ecommerce/uploads/sites/2/product-4475-sku-PNW730.pdf#page=6)"])
+
+
+def append_fertilizer_results(lines, cases):
+    by_key = {(str(r["station"]), int(r["map_unit"]), str(r["treatment"])): r for r in cases}
+    pairs = [(by_key[s, m, a], by_key[s, m, b]) for s in STATIONS for m in MAP_UNITS
+             for treatments in FALLOW_TREATMENTS.values() for a, b in treatments]
+    lines.extend(["", "## Response to halving cereal nitrogen", "",
+                  "Each pair shares climate, soil, crop sequence and tillage. Means weight all paired "
+                  "cases equally. The last column counts pairs with a higher 20-year mean under Reduced N.", "",
+                  "| Annual measure | Reference N | Reduced N | Higher under Reduced N |",
+                  "| --- | ---: | ---: | ---: |"])
+    measures = [
+        ("runoff_mm", "Runoff (mm/yr)"), ("sediment_t_ha", "Delivered sediment (t/ha/yr)"),
+        ("uptake_n_kg_ha", "Crop N uptake (kg/ha/yr)"),
+        ("runoff_n_kg_ha", "Dissolved N in runoff (kg/ha/yr)"),
+        ("sediment_n_kg_ha", "Sediment-associated N (kg/ha/yr)"),
+        ("vertical_n_kg_ha", "N crossing the bottom soil layer (kg/ha/yr)"),
+        ("runoff_p_kg_ha", "Dissolved P in runoff (kg/ha/yr)"),
+        ("sediment_p_kg_ha", "Sediment-associated P (kg/ha/yr)"),
+    ]
+    for metric, label in measures:
+        values = [(float(ref[metric]), float(red[metric])) for ref, red in pairs]
+        require(all(math.isfinite(x) and x >= 0 for pair in values for x in pair), f"Invalid {label}")
+        ref_mean, red_mean = (mean(column) for column in zip(*values))
+        higher = sum(red > ref for ref, red in values)
+        lines.append(f"| {label} | {ref_mean:.3f} | {red_mean:.3f} | {higher} / {len(pairs)} |")
+    lines.extend(["", "Sediment-associated nutrients move with eroded soil. A lower fertilizer dose can "
+                  "coincide with more sediment loss when modeled crop growth and ground cover decline. "
+                  "Dissolved runoff and deep drainage follow different pathways. These paired outcomes "
+                  "include the model's crop and water responses over two full decades."])
+
+
+def plot_fallow_comparisons(output, comparisons):
+    """Show modeled site-to-site spread beside the mean for each tillage and fertilizer combination."""
+    from matplotlib.figure import Figure
+
+    fig = Figure(figsize=(10.5, 6.5), layout="constrained")
+    axes = fig.subplots(2, 3, sharey="row", sharex=True)
+    means = [r for r in comparisons if r["simulation_year"] == 0]
+    columns = ("no_till", "mulch", "conventional")
+    for col, frequency in enumerate(FALLOW_TREATMENTS):
+        axes[0, col].set_title(f"{frequency} fallow years in 10")
+        for row, (metric, label) in enumerate((("runoff_mm", "Runoff (mm/year)"),
+                                              ("sediment_t_ha", "Delivered sediment (t/ha/year)"))):
+            axis = axes[row, col]
+            for level, offset, color in (("Reference", -0.07, "#195380"), ("Reduced", 0.07, "#ad4a17")):
+                sites = [r for r in means if r["metric"] == metric and r["fallow_years_per_decade"] == frequency
+                         and r["n_level"] == level]
+                x = [j + offset for j in range(3)]
+                for site in sites:
+                    axis.scatter(x, [site[key] for key in columns], color=color, s=12, alpha=0.3)
+                axis.plot(x, [mean(site[key] for site in sites) for key in columns],
+                          color=color, marker="D", linewidth=2, label=f"{level} N")
+            axis.set_xticks(range(3), ["No-till", "Mulch", "Conventional"])
+            axis.grid(axis="y", alpha=0.2)
+            if col == 0:
+                axis.set_ylabel(label)
+    if all(r[k] > 0 for r in means if r["metric"] == "sediment_t_ha" for k in columns):
+        axes[1, 0].set_yscale("log")
+        axes[1, 0].set_ylabel("Delivered sediment (t/ha/year, log scale)")
+    axes[0, 0].legend(frameon=False)
+    fig.savefig(output / "tillage-comparisons.png", dpi=155)
+
+
 def publish(output, cases, annual, *, fallow_matrix=False, failed_cases=()):
     comparisons = summarize(cases, annual, fallow_matrix=fallow_matrix, failed_cases=failed_cases)
     write_csv(output / "comparisons.csv", comparisons)
@@ -439,6 +572,14 @@ def publish(output, cases, annual, *, fallow_matrix=False, failed_cases=()):
                  "vary together across tillage systems.", "",
                  "| Outcome | Window | Strict order | Ordered with ties | Reversals |",
                  "|---|---|---:|---:|---:|"]
+    if cases and "replay_release" in cases[0]:
+        releases = {(r["replay_release"], str(r["release_revision"])) for r in cases}
+        require(len(releases) == 1, "Mixed native releases in the replay report")
+        binary, revision = releases.pop()
+        lines[2:2] = [f"**{binary}, revision {revision}.** Each case replays the regional project's prepared "
+                      "inputs with the vendored hillslope and watershed binaries. Climate and soil come from "
+                      "the archived project. Crop management and fertilizer schedules were regenerated from "
+                      "the selected catalog and checked against the prepared inputs.", ""]
     for metric, label in [("runoff_mm", "Runoff (mm)"), ("sediment_t_ha", "Sediment (t/ha)")]:
         for yearly, period in [(False, mean_label), (True, "Annual")]:
             counts = Counter(r["order"] for r in comparisons if r["metric"] == metric
@@ -496,6 +637,25 @@ def publish(output, cases, annual, *, fallow_matrix=False, failed_cases=()):
             lines.append(f"| {record['runid']} | {record['stage']} | {record['reason']} |")
         lines += ["", "The [failed-case register](failed-cases.json) retains individual receipts, "
                   "including any independent checks possible on completed raw hillslope outputs."]
+    if fallow_matrix and not failed_cases and any("grain_t_ha" in r for r in annual):
+        if all("summer_fallow_interrill_cover_pct" in c for c in cases):
+            cover = [mean(float(c["summer_fallow_interrill_cover_pct"]) for c in cases if c["tillage"] == till)
+                     for till in ("no-till", "mulch", "conventional")]
+            lines.extend(["", "## Summer fallow cover", "",
+                          f"Mean May–August interrill cover was {cover[0]:.1f}% for no-till, {cover[1]:.1f}% "
+                          f"for mulch till and {cover[2]:.1f}% for conventional till. These are observations "
+                          "from the model's element output on sampled days, averaged within fallow year and "
+                          "then across years and cases. Live aboveground biomass was zero at those observations. "
+                          "Surface residue protects soil from raindrop detachment. The upper 200 mm also uses "
+                          "a treatment-specific conductivity, so these results measure the combined response."])
+        plot_fallow_comparisons(output, comparisons)
+        lines.extend(["", "## Variation across climates and soils", "",
+                      "Each small dot is a 20-year mean for one of the twelve climate–soil combinations. "
+                      "Diamonds show their arithmetic mean at each tillage and N level.", "",
+                      "![Runoff and delivered sediment by fallow frequency, tillage and fertilizer rate]"
+                      "(tillage-comparisons.png)"])
+        append_fertilizer_results(lines, cases)
+        append_harvest_results(lines, annual)
     (output / "report.md").write_text("\n".join(lines) + "\n")
 
 

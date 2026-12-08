@@ -2,7 +2,7 @@ Implemented and qualified locally — [GridMET THREDDS fallback](docs/work-packa
 
 Active research — [WEPP feature and fork lineage](docs/work-packages/20261207_wepp_feature_lineage/package.md).
 
-Regionally qualified with WEPP-WQ beta 5 revision 5 — [Palouse fallow rotation tillage study](docs/work-packages/20261206_palouse_fallow_tillage/artifacts/study-report.md).
+Regionally qualified with WEPP-WQ beta 5 revision 6 — [Palouse fallow and tillage results, including cereal yield limitations](docs/work-packages/20261206_palouse_fallow_tillage/artifacts/revision6/interpretation.md).
 
 Qualified on Forest — [Palouse Agriculture regional boundary](docs/work-packages/20261206_palouse_aec_boundary/package.md).
 

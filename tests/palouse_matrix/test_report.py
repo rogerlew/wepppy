@@ -139,3 +139,17 @@ def test_witness_binds_native_outputs_and_limits_parallel_export_roundoff():
         compare_witness_records(base, dict(near, runoff_p_kg_ha=.11000000001))
     with pytest.raises(ValueError, match="runoff_mm differs"):
         compare_witness_records(base, dict(near, runoff_mm=nextafter(1.1, 2.0)))
+
+
+def test_harvest_summary_scores_harvested_hectares_and_handles_csv_readback():
+    from tools.palouse_tillage_report import harvest_summary
+
+    wheat = dict(station="456789", treatment="231", phase="winter wheat", simulation_year="11",
+                 harvest_crop="W", grain_t_ha="3.2")
+    fallow = dict(wheat, phase="summer fallow", harvest_crop="", grain_t_ha="", simulation_year="15")
+    rows = [dict(wheat, simulation_year="1", grain_t_ha="9.9"), fallow, wheat]
+    assert harvest_summary(rows) == {("456789", "W", "Reference"): [3.2]}
+    with pytest.raises(ValueError, match="during fallow"):
+        harvest_summary([dict(fallow, grain_t_ha=0)])
+    with pytest.raises(ValueError, match="mismatched grain harvest"):
+        harvest_summary([dict(wheat, harvest_crop="B")])

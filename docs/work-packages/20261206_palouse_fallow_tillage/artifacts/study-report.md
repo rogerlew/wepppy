@@ -1,5 +1,7 @@
 # Palouse fallow, tillage and fertilizer
 
+This report uses beta 5 revision 5. The later [revision 6 interpretation](revision6/interpretation.md) and [regenerated regional report](revision6/regional/report.md) use the same treatment set.
+
 On the modeled Palouse hillslope, soil loss increased from no-till to mulch till to conventional till in **72 of 72** matched 20-year comparisons. Runoff followed that same order in **72 of 72**. The comparisons cover two, three and five fallow years per decade. Each has a Reference and a Reduced nitrogen treatment. Across individual years, at least one step in that order reversed for soil loss in 296 of 1,440 comparisons and for runoff in 91 of 1,440.
 
 ## What changed with tillage?
