@@ -303,6 +303,14 @@ the Outlet form is absent. Reset Outlet mode only on pages hosting its control;
 report unit preferences still initialize normally. This avoids requiring map
 libraries merely to render a report (2026-10-10 observed deck.gl warning).
 
+The map queries the outlet marker and its report together after the worker
+finishes. If the first read finds no outlet, each route must briefly wait and
+retry against fresh watershed state. Return available data immediately.
+If the outlet is still absent, the query returns HTTP 200 with JSON `null`
+(the controller displays “Outlet location unavailable.”), and the report
+returns an empty fragment. This accounts for delayed visibility after a save
+and for runs where the user has yet to select an outlet.
+
 ## Declarative DEM v1 (conformance pending)
 
 See the [bounded DEM contract](../schemas/declarative-dem-v1-contract.md).
