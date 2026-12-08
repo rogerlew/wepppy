@@ -1,0 +1,126 @@
+# WEPP feature and fork lineage
+
+Status: research active; WEPP-WTM archival summary completed 2026-12-08 UTC. Broader historical evidence audit pending.
+
+[WEPP-WTM detailed summary](variants/wepp-wtm.md) | [References](references.md) | [Dissertation archive](references/README.md)
+
+Active plan: `docs/work-packages/20261207_wepp_feature_lineage/prompts/active/lineage_execplan.md`.
+
+## Purpose
+
+Document the lineage of WEPP features and source-code variants, with WEPP-Forest
+as the central focus. Track people, institutions, dates, funding, and the movement
+of features between research implementations and maintained model branches.
+
+## Required deliverables
+
+- A consolidated References section with full bibliographic entries and stable
+  citation keys. Use author-year citations throughout the narrative and tables,
+  linked to the corresponding reference entry. Include DOI or source URL and
+  page/section locators where they support specific claims. Cite software using
+  repository, version/commit, and access date. Diagram edges must reference
+  evidence-ledger entries that carry citations. Clearly label user-supplied
+  assumptions and unresolved claims rather than presenting them as published
+  evidence.
+- A sourced narrative of WEPP-Forest development and its relationship to NSERL.
+- A feature ledger with origin, implementation, adoption, and release evidence.
+- A fork inventory distinguishing source derivatives from interfaces and input
+  parameterizations.
+- People and institution records with roles and time-specific affiliations.
+- Funding records with sponsor, award/project identifier, supported work,
+  dates, and the exact acknowledgment or award source. Unknown funding remains
+  explicitly unknown; affiliation does not establish sponsorship.
+- A Mermaid lineage diagram showing forks and feature transfers into NSERL
+  and WEPP-Forest. Every adoption arrow must identify its destination branch;
+  avoid the ambiguous phrase "main branch" when multiple repositories exist.
+
+## Evidence model
+
+Each feature record should contain: stable ID, description, origin model/version,
+people and documented roles, institutions, implementation date or interval,
+publication date, funding references, source availability, destination
+model/branch/version, adoption date or interval, source files/commits, citations
+with page/line locators, confidence, and unresolved questions.
+
+Distinguish publication authorship, implementation credit, advising, maintenance,
+and funding. Publication dates are not automatically implementation dates.
+Ancestry or matching code establishes stronger adoption evidence than coauthorship.
+Distinguish historical incorporation from retention in a current release.
+
+Use explicit statuses: source-confirmed, publication-reported, user-supplied,
+inferred, and unresolved. Diagram edges must distinguish feature incorporation,
+fork ancestry, and conceptual influence; inferred edges should be dashed.
+
+## User-provided working assumptions and corrections
+
+- Center the forest lineage on WEPP-UI -> WEPP groundwater/baseflow ->
+  WEPP-Forest. This is a user-supplied lineage pending dated source references.
+- Treat Flanagan-associated papers as NSERL-associated for initial organization.
+  This grouping does not by itself prove that every feature entered a released
+  NSERL executable; verify adoption separately.
+- Disturbed WEPP denotes the Moscow Rocky Mountain Research Station online
+  interface; do not count the interface alone as a source-code fork.
+- Do not credit Mary Ellen Miller or Moore with source edits solely from
+  publication authorship, model application, or calibration.
+- Check Shuhui Dun's role in forest and infiltration changes; distinguish it
+  from Elliot's collaboration and publication roles.
+- Keep David Hall (DEH) distinct from other contributors who may use the same
+  initials, including in Daily Erosion Project code.
+
+## Starting sources and leads
+
+### Variant inventory corrections (user-supplied)
+
+- Include WEPP-HE / VIC–WEPP as a candidate coupled-model variant. Verify whether
+  the two names denote one implementation or related implementations, and whether
+  WEPP routines were modified, extracted, or coupled through an external driver.
+- Place WEPP-CO2 / WEPP_CE in the NSERL main-branch feature history for initial
+  organization, rather than counting it as a separate fork. The user believes
+  these changes are incorporated upstream; confirm the relationship between the
+  names and the first incorporating source version/release.
+- A coupled model can qualify as a distinct computational implementation even
+  when its extracted WEPP erosion routines retain their original equations.
+  Record coupling architecture separately from modifications to WEPP routines.
+
+- Local WEPP-Forest checkout: `/Users/roger/src/wepp-forest`.
+- [WEPP-Forest contributor record](https://github.com/wepp-in-the-woods/wepp-forest/commit/2257e5aab).
+- [Daily Erosion Project source](https://github.com/dailyerosion/dep/tree/main/src).
+- [Water Resources Research paper, DOI 10.1002/2017WR021109](https://doi.org/10.1002/2017WR021109).
+- [Moore dissertation](https://repository.lib.ncsu.edu/server/api/core/bitstreams/64ee48c5-b260-41b8-9ea5-d90b61adecb8/content).
+- Local dissertations: `/Users/roger/Downloads/moore-wepp-dissertation.pdf` and
+  `/Users/roger/Downloads/wepp-wtm-file_0ca39514.pdf`.
+- [Oztekin WEPP-WTM follow-up paper](https://elibrary.asabe.org/abstract.asp?aid=16450).
+- [WWEM 2011 development presentation](https://topsoil.nserl.purdue.edu/~flanagan/isele2011/presentations/11064-Ascough.pdf).
+- [WWEM 2011 paper](https://elibrary.asabe.org/abstract.asp?aid=39260).
+- [NSERL 2012 development report](https://library.wur.nl/ojs/index.php/AE2012/article/view/13159/12688).
+
+WEPP-WTM and the two WWEM prototype paths are research leads, not established
+ancestors of WEPP-Forest. Recheck previous conversational findings against these
+sources before promoting them into the feature ledger.
+
+## Next research steps
+
+1. Maintain the active work package and ExecPlan for the sustained investigation.
+2. Inventory existing WEPP-Forest history, contributor records, release notes,
+   publications, and acknowledgments in the fetched repository.
+3. Establish dated forest-lineage milestones and audit the source evidence for
+   transfers between NSERL and forest variants.
+4. Populate the feature, people/institution, funding, and fork records with
+   independently traceable citations.
+5. Build the diagram from the evidence ledger and review every adoption edge.
+
+This bootstrap changes documentation only. It makes no claim that the historical
+research, funding audit, or lineage diagram is complete.
+
+## Accepted document outline
+
+1. Scope and terminology.
+2. WEPP variant inventory.
+3. WEPP-Forest lineage.
+4. Feature origins and incorporation.
+5. Lineage and feature-transfer diagrams.
+6. People, institutions, and funding.
+7. Unresolved questions.
+8. References.
+
+Appendix: claim-level evidence ledger with source locators and confidence.
