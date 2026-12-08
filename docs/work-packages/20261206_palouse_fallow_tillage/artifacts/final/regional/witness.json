@@ -1,0 +1,107 @@
+{
+  "primary": "8f34f555-2512-4534-b0a1-56dd336f625b",
+  "witness": {
+    "runid": "ft-witness",
+    "revision": "6d4ce882e2ac90736b20fec034fe6bc350bfe838",
+    "station": "456789",
+    "map_unit": 68563,
+    "treatment": "241",
+    "job": "1119d606-28d5-4985-a5d0-2a4db2d8dfce",
+    "binary": "wepp_261204_wqbeta5",
+    "files": {
+      "config-manifest.json": "9272c82343d9d6565c6fd39b6e28da11adeafcc546ff00942c52dc4c215d20bd",
+      "palouse-agriculture.cfg": "4c4e1412848b551a9611765f4fb93b53859caeb48bbb6038af7633c78597a8b5",
+      "landuse/landuse.parquet": "c7f857b4b5d7307a96075fc804053488a35f729076b830b2a8eed1c89102c01e",
+      "watershed/hillslopes.parquet": "10444974ce4c181308647a653d9c10608925cbcee1d0c232d98cb70e7ec9a5be",
+      "soils/68563.sol": "b5aecf7230b34f05b14217dad281999c62b9bab9d34ee49eab9bbc853e162ff2",
+      "soils/68563.sol.provenance.json": "734fa77180f96ba587a645fa223e8a6f1b7eada6eebb5d288b1b3782f9f815cb",
+      "climate/wa456789.par": "75ac354bc437028003ab7f33914f46f19f49bc3a8ecf020c4651728a0b4235ea",
+      "wepp/runs/pw0.err": "dc6354d12a2492f10d1be9801becc8acd1288bd3be0ce7fe153f2d61c6050776",
+      "wepp/runs/pw0.run": "d67a6e923c00f2b20f9289f2298106ed43d6281cc08e04451036259dd52a20b4",
+      "wepp/runs/pmetpara.txt": "d9ceac6b32104fddb65e9f72f7553528c392ca4eb57c4496c6faed2ad4fdae98",
+      "wepp/runs/wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wepp/runs/p2.sol": "f9fe0e5d26b8ac3c3b773402297a6a978ae131771e8828ccba821349a6af8664",
+      "wepp/runs/p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+      "wepp/runs/p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+      "wepp/runs/p2.man": "53588cffa12c3f8d66704443404b6c985de2529bf34aacb53093dc23bb57af84",
+      "wepp/runs/p2.run": "17bd4b3b4a525a74833ee1fc50125cb9628d0dc3ad3ccefa372d1f5417c73fb9",
+      "wepp/runs/p2.wq": "71d93d8dcceec7ce36e016aa31335cb1fb34d2aad6088f519a41070dab9c610e",
+      "wepp/runs/p2.chm": "ab51cda61bb52d903fb7ed3fa35fa8951c4af14b989763f07943159e10ea51ff",
+      "wepp/runs/p2.chmmgt": "e8a5be7777c191cbddb15782d677d6109e277ec1ed46c132f9fdc061b2e03ee4",
+      "wepp/runs/p2.err": "1cf966a9517f939a7c514abbe96d2c0904f0120171db35c7fd45c1b8c3c2207c",
+      "wepp/runs/p2.wq.dailyChemicals.txt": "0af45318367f7f785522f2f548560252d2aa8e79663078fc890320e2cf918fda",
+      "wepp/runs/wq-selected-hillslopes.txt": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+      "wepp/runs/crop": "66ac6c2d5c05372b92cb240218674f765484917531d381b0babd6fe109142d1f",
+      "wepp/runs/fert": "a6a9dbe073df7f85c4332081a9d2fbcd7c99d67ceb8f77a9fa22a8da1ba0f976",
+      "wepp/runs/pest": "580ec8685a60a44552c976864aa142f8ff9d6426a3655c21714c3b84d3ccd623",
+      "wepp/runs/palouse.air": "c690a48abc263b2d702c31a486e20b5aa9a49672473c0b4cfc73d0420fc08e6e",
+      "wepp/runs/cropReferenceNumbers.dat": "a35ba64a8a82dedb0a6d9141ae7e6d1fde0508b0cb548302fb586ec3c2e057c7",
+      "wepp/output/H2.wat.dat": "7c435411b0482497dcabc1c65f4d2b41ee50f931c341a020ea5b107885f0e0e4",
+      "wepp/output/H2.hbp": "da985889ac63e456ca725aa23fd510d6afe07e9914fbc44c37358b2590b7c70a",
+      "wepp/output/loss_pw0.txt": "f11e62e693949f5f2499db4ba2a1c9edc4bd9c211d88a4d7d74b9f29ba2d0c8a",
+      "wepp/output/interchange/H.wq.daily.parquet": "f42f4c2d81f8d6c3f2287695a798d5850404c63283650c9799df9df55d43d454",
+      "wepp/output/interchange/H.wat.parquet": "17a0cec791d091de1e5329f75e1ff6d4941c409dfa257ce415de1641e60b9965",
+      "wepp/output/interchange/H.pass.parquet": "23136a07c009cc7ce1b858e9dfe7be602a6b9cabc19a1b5e332461fd82bf394d",
+      "wepp/output/interchange/loss_pw0.all_years.hill.parquet": "1975bf4c23fe986e17176fdfb096dccc7200b0a8cc9512856ed114740245f109",
+      "climate/cligen_wepp.log": "139608318dca0e407481372e1ef92588962827fad0bec412079639259e88abbf",
+      "climate/wepp.inp": "0ba8dde9510d87e33cbc325e247bddfa7211456165d79513afc1cc8ce11f12c4"
+    },
+    "native_budget": {
+      "ledger_sha256": "4c26aa158204a180345f6769bd60bba830c0a1cc279ede3d4550d21bfc8ea72a",
+      "checker_sha256": "8c745176bae51f0e0d5c7ae2632684bbe5cfd83f99f94afc1f76a1c3e476e07e",
+      "closure": {
+        "N": {
+          "daily": "passed",
+          "period": "passed",
+          "max_daily_abs_kg_ha": 1.3254938274531725e-05,
+          "period_residual_kg": -0.009513474615232553,
+          "external_burial": {
+            "checked_days": 10957,
+            "nonzero_days": 0
+          }
+        },
+        "P": {
+          "daily": "passed",
+          "period": "passed",
+          "max_daily_abs_kg_ha": 5.658542431774549e-05,
+          "period_residual_kg": -1.0712637437641206,
+          "external_burial": {
+            "checked_days": 10957,
+            "nonzero_days": 0
+          }
+        }
+      }
+    }
+  },
+  "exact_input_output_matches": [
+    "wepp/runs/p2.run",
+    "wepp/runs/p2.cli",
+    "wepp/runs/p2.man",
+    "wepp/runs/p2.slp",
+    "wepp/runs/p2.chm",
+    "wepp/runs/p2.chmmgt",
+    "wepp/runs/p2.wq",
+    "wepp/runs/wq-selected-hillslopes.txt",
+    "wepp/runs/p2.wq.dailyChemicals.txt",
+    "wepp/runs/pmetpara.txt",
+    "wepp/runs/wepp_ui.txt",
+    "wepp/output/H2.wat.dat",
+    "wepp/output/H2.hbp",
+    "wepp/output/loss_pw0.txt"
+  ],
+  "soil_ignored_comment": "# Build Date:",
+  "matched_annual_years": 30,
+  "max_derived_export_difference_kg_ha": {
+    "runoff_n_kg_ha": 6.938893903907228e-18,
+    "sediment_n_kg_ha": 0.0,
+    "vertical_n_kg_ha": 0.0,
+    "runoff_p_kg_ha": 6.938893903907228e-18,
+    "sediment_p_kg_ha": 0.0,
+    "vertical_p_kg_ha": 0.0
+  },
+  "max_abs_errors": {
+    "pass_volume_error_m3": 0.04963073600174539,
+    "event_wat_error_m3": 0.04953178765208577,
+    "pass_sediment_error_kg": 0.04526927021379379
+  }
+}

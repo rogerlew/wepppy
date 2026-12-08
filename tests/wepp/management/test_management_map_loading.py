@@ -133,6 +133,8 @@ def test_palouse_catalog_assigns_complete_rotations_and_dated_n():
     assert set(crops) == {
         "82", "201", "203", "211", "212", "213", "221", "222",
         "231", "232", "233", "234", "235", "236",
+        "241", "242", "243", "244", "245", "246",
+        "247", "248", "249", "250", "251", "252",
     }
     assert "FertilizerProgram" not in catalog["81"]
     for key in catalog:

@@ -42,3 +42,11 @@ Publish a reproducible Markdown report with case and annual tables, units, paire
 ## Run the validation
 
 Use the [reproduction instructions](../work-packages/20261205_palouse_tillage_validation/artifacts/reproduce.md) to submit new projects and regenerate the comparison. The first run uses a delineated hillslope, TOPAZ 22 / WEPP 2, with 12.149 ha modeled area, a 135.9 m flow path and a southeast aspect of 131.3°. Its slope decreases from 14.92% to 1.53%. The production CLIGEN realization starts in year 1.
+
+## Fallow rotation matrix
+
+Cross the three ten-year cropping systems, three tillage conditions and both N levels with the three stations and four map units above (216 cases). Compare years 11–30 after a ten-year warm-up. Compare like N levels within each rotation and compare N levels with the same physical management. Retain the mixed annual control in detailed Pullman qualification. Inspect the executed profiles, crop calendar, fertilizer and outcome from the production workflow. Record the interpretation of the agronomy review in the [fallow tillage work package](../work-packages/20261206_palouse_fallow_tillage/package.md).
+
+For the Forest beta 5 revision 5 residue correction, qualify the paired applications, actual aboveground and buried dry mass, harvest return, and external nutrient inputs independently of the algebraic budget. An implement that transfers field residue contributes zero external N and P on every native constituent-day. Compare both native revisions on the same source files and weather. The original revision 4 dataset remains a comparator with its known tillage credit and writer limit. [Residue accounting decision](../adrs/ADR-0173-forest-wq-tillage-residue-accounting.md)
+
+Check the prepared fallow and winter wheat phases separately. Volunteer control belongs to fallow. For each fallow autumn, retain the first observed live wheat growth after the October sowing, its day and mass, and the corresponding evidence for autumn uptake of N. Inspect missing or delayed establishment against weather. Maintain a matched native-only comparison on the original calendar and a separate corrected-calendar cohort so differences from the two repairs can be interpreted.
