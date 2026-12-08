@@ -112,3 +112,7 @@ Per explicit user direction, placed every Forest milestone on one horizontal lan
 ## Wider schematic — December 7, 2026 Pacific
 
 Expanded the canvas to 4500 points and increased horizontal event spacing, especially around 2014–2016. Positioned the Srivastava marker to the right of the NSERL 2014.2 anchor for a normal forward branch curve; preserved its 2013 publication date explicitly in the node label and explained the schematic placement in the figure footer and report. All Forest nodes remain on one lane.
+
+## NSERL release-only lane — December 7, 2026 Pacific
+
+Removed the Hall incorporation milestone from NSERL and labeled remaining visible nodes solely as releases or snapshots. Hall, Dun forest hydrology, Dun storage correction, and UI functionality now use curved transfer arrows into invisible junctions before the corresponding NSERL release/snapshot. Increased canvas width to 5400 points and spaced contributor milestones to accommodate the curves. Junction placements are schematic rather than new incorporation dates. Preserved the single Forest lane and direct 2014.2-to-Srivastava branch.

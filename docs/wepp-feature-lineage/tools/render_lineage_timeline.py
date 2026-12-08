@@ -8,7 +8,7 @@ FIG = BASE / 'figures'
 data = json.loads((FIG / 'lineage-timeline.json').read_text())
 H = data['height']
 lanes = {x['id']: x for x in data['lanes']}
-nodes = {x['id']: x for x in data['nodes']}
+nodes = {x['id']: x for x in data['nodes'] + data.get('junctions', [])}
 def q(value):
     return json.dumps(value, ensure_ascii=False)
 lines = ['digraph lineage {', 'graph [layout=neato, overlap=true, splines=true, outputorder=edgesfirst, bgcolor="white", pad="0.25", dpi=72];', 'node [fontname="Helvetica", fontsize=16, pin=true];', 'edge [arrowsize=0.6];']
@@ -41,6 +41,9 @@ for item in data['nodes']:
     label=item['label']+'\n'+ref
     node(item['id'],x,y,shape='circle',width=item.get('size',0.17),height=item.get('size',0.17),fixedsize='true',label='',color=color,penwidth=2.2,style='filled',fillcolor='white' if item['kind']=='publication' else color,tooltip=str(item['year'])+': '+item['label'].replace('\n',' ')+'; '+ref,URL='../evidence-ledger.md',target='_top')
     text('label_'+item['id'],x+item.get('label_dx',0),y+item.get('label_dy',53 if item['below'] else -53),label,item.get('font_size',15),background=True)
+# Invisible junctions let contributions enter a release line without extra milestones.
+for item in data.get('junctions', []):
+    node(item['id'],item['x'],lanes[item['lane']]['y'],shape='point',width=0,height=0,label='',style='invis')
 for i,edge in enumerate(data['edges']):
     a=nodes[edge['source']];b=nodes[edge['target']]
     x1=a['x'];y1=H-a.get('y',lanes[a['lane']]['y']);x2=b['x'];y2=H-b.get('y',lanes[b['lane']]['y'])

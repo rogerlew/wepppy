@@ -1,6 +1,6 @@
 {
   "title": "WEPP feature and fork lineage",
-  "width": 4500,
+  "width": 5400,
   "height": 1530,
   "lanes": [
     {
@@ -80,7 +80,7 @@
     {
       "id": "hall",
       "lane": "ui",
-      "x": 523,
+      "x": 572,
       "year": 2000,
       "label": "Hall numerical fixes\nMarch 2000",
       "refs": [
@@ -92,7 +92,7 @@
     {
       "id": "n04",
       "lane": "nserl",
-      "x": 780,
+      "x": 880,
       "year": 2004,
       "label": "WEPP 2004.7",
       "refs": [
@@ -105,7 +105,7 @@
     {
       "id": "dun",
       "lane": "ui",
-      "x": 1036,
+      "x": 947,
       "year": 2008,
       "label": "Dun forest hydrology\n2008",
       "refs": [
@@ -118,23 +118,22 @@
     {
       "id": "n10",
       "lane": "nserl",
-      "x": 1279,
+      "x": 1479,
       "year": 2010,
-      "label": "2010.1 snapshot\nstorage correction retained",
+      "label": "WEPP 2010.1\nsource snapshot",
       "refs": [
         "E20",
         "E21"
       ],
       "kind": "source",
-      "below": false,
-      "label_dx": 35
+      "below": false
     },
     {
       "id": "n12",
       "lane": "nserl",
-      "x": 1562,
+      "x": 1818,
       "year": 2012,
-      "label": "2012.8 snapshot\nUI activation present",
+      "label": "WEPP 2012.8\nsource snapshot",
       "refs": [
         "E04",
         "E21"
@@ -145,9 +144,9 @@
     {
       "id": "n23",
       "lane": "nserl",
-      "x": 3137,
+      "x": 3708,
       "year": 2023,
-      "label": "2023.017: CO₂ inputs\nand daily channel erodibility",
+      "label": "WEPP 2023.017\nsource snapshot",
       "refs": [
         "E17",
         "E21"
@@ -158,9 +157,9 @@
     {
       "id": "n24",
       "lane": "nserl",
-      "x": 3380,
+      "x": 4000,
       "year": 2024,
-      "label": "2024 snapshot\nfeatures retained",
+      "label": "WEPP 2024.204\nsource snapshot",
       "refs": [
         "E17",
         "E21"
@@ -171,7 +170,7 @@
     {
       "id": "wtm",
       "lane": "wtm",
-      "x": 523,
+      "x": 572,
       "year": 2000,
       "label": "Oztekin dissertation\ndrainage / water table",
       "refs": [
@@ -185,7 +184,7 @@
     {
       "id": "dep14",
       "lane": "dep",
-      "x": 1846,
+      "x": 2159,
       "year": 2014,
       "label": "2010.1 source imported\nDEP local changes",
       "refs": [
@@ -198,7 +197,7 @@
     {
       "id": "dep24",
       "lane": "dep",
-      "x": 3474,
+      "x": 4113,
       "year": 2024,
       "label": "2024 import + patches\nHerzmann (akrherz)",
       "refs": [
@@ -211,7 +210,7 @@
     {
       "id": "ui12",
       "lane": "ui",
-      "x": 1562,
+      "x": 1578,
       "year": 2012,
       "label": "UI functionality\npresent by 2012.8",
       "refs": [
@@ -226,7 +225,7 @@
     {
       "id": "ui15",
       "lane": "ui",
-      "x": 2340,
+      "x": 2752,
       "year": 2015,
       "label": "Boll et al. paper\nvariable source areas",
       "refs": [
@@ -239,7 +238,7 @@
     {
       "id": "bf13",
       "lane": "forest",
-      "x": 2146,
+      "x": 2519,
       "year": 2013,
       "label": "Srivastava et al. baseflow\n2013 publication · Forest lineage",
       "refs": [
@@ -251,7 +250,7 @@
     {
       "id": "bf16",
       "lane": "forest",
-      "x": 2530,
+      "x": 2980,
       "year": 2016,
       "label": "Tahoe study\nbaseflow post-processing",
       "refs": [
@@ -263,7 +262,7 @@
     {
       "id": "f20",
       "lane": "forest",
-      "x": 2840,
+      "x": 3352,
       "year": 2020,
       "label": "Integrated baseflow + P\nfirst source import, May 15",
       "refs": [
@@ -275,7 +274,7 @@
     {
       "id": "f26",
       "lane": "forest",
-      "x": 3772,
+      "x": 4470,
       "year": 2026,
       "label": "Forest revisions\nhydrology / routing",
       "refs": [
@@ -287,7 +286,7 @@
     {
       "id": "fwq",
       "lane": "forest",
-      "x": 4163,
+      "x": 4940,
       "year": 2026,
       "label": "Optional Forest WQ host\nDecember 2026",
       "refs": [
@@ -300,7 +299,7 @@
     {
       "id": "wq11",
       "lane": "wq",
-      "x": 1428,
+      "x": 1658,
       "year": 2011,
       "label": "Savabi et al.\nearly WQ development",
       "refs": [
@@ -312,7 +311,7 @@
     {
       "id": "wq23",
       "lane": "wq",
-      "x": 3137,
+      "x": 3708,
       "year": 2023,
       "label": "McGehee et al.\nexpanded WQ model",
       "refs": [
@@ -324,7 +323,7 @@
     {
       "id": "wq26",
       "lane": "wq",
-      "x": 3934,
+      "x": 4665,
       "year": 2026,
       "label": "Lew chemistry fork\nDecember 4–6",
       "refs": [
@@ -336,7 +335,7 @@
     {
       "id": "vic",
       "lane": "he",
-      "x": 1279,
+      "x": 1479,
       "year": 2010,
       "label": "WEPP-HE from v2004.7\nVIC–WEPP: 2010 paper",
       "refs": [
@@ -350,7 +349,7 @@
     {
       "id": "oms",
       "lane": "oms",
-      "x": 1428,
+      "x": 1658,
       "year": 2011,
       "label": "OMS integration\nWEPP + WEPS + RZWQM2",
       "refs": [
@@ -364,7 +363,7 @@
     {
       "id": "weps",
       "lane": "weps",
-      "x": 1562,
+      "x": 1818,
       "year": 2012,
       "label": "WEPS-based prototype\nreported in 2012",
       "refs": [
@@ -378,7 +377,7 @@
     {
       "id": "res18",
       "lane": "res",
-      "x": 2664,
+      "x": 3141,
       "year": 2018,
       "label": "Papanicolaou et al.\nvariable flow resistance",
       "refs": [
@@ -392,7 +391,7 @@
     {
       "id": "wq25",
       "lane": "wq",
-      "x": 3610,
+      "x": 4276,
       "year": 2025,
       "label": "McGehee source\nd9f5097 (2025)",
       "refs": [
@@ -403,23 +402,11 @@
       "below": false
     },
     {
-      "id": "nhall",
-      "lane": "nserl",
-      "x": 523,
-      "year": 2000,
-      "label": "Hall fixes incorporated",
-      "refs": [
-        "E01"
-      ],
-      "kind": "source",
-      "below": false
-    },
-    {
       "id": "ndun",
       "lane": "nserl",
-      "x": 1036,
+      "x": 1187,
       "year": 2008,
-      "label": "Forest hydrology\nWEPP v2008.9",
+      "label": "WEPP 2008.9\nrelease",
       "refs": [
         "E02"
       ],
@@ -429,7 +416,7 @@
     {
       "id": "storage",
       "lane": "ui",
-      "x": 1279,
+      "x": 1239,
       "year": 2010,
       "label": "Dun storage correction\n2008 code; seen in 2010.1",
       "refs": [
@@ -442,41 +429,17 @@
     {
       "id": "n14",
       "lane": "nserl",
-      "x": 1846,
+      "x": 2159,
       "year": 2014,
       "label": "WEPP 2014.2\nhistorical snapshot",
       "refs": [
         "E08"
       ],
       "kind": "source",
-      "below": false,
-      "size": 0.25,
-      "font_size": 17
+      "below": false
     }
   ],
   "edges": [
-    {
-      "source": "n97",
-      "target": "nhall",
-      "refs": [
-        "E01",
-        "E02",
-        "E21"
-      ],
-      "kind": "lineage",
-      "via": null
-    },
-    {
-      "source": "nhall",
-      "target": "n04",
-      "refs": [
-        "E01",
-        "E02",
-        "E21"
-      ],
-      "kind": "lineage",
-      "via": null
-    },
     {
       "source": "n04",
       "target": "ndun",
@@ -548,7 +511,7 @@
         "E21"
       ],
       "kind": "lineage",
-      "via": 1360
+      "via": 1576
     },
     {
       "source": "dep14",
@@ -572,7 +535,7 @@
     },
     {
       "source": "ui12",
-      "target": "n12",
+      "target": "join_ui12",
       "refs": [
         "E04",
         "E21"
@@ -655,7 +618,7 @@
         "E12"
       ],
       "kind": "uncertain",
-      "via": 1117
+      "via": 1284
     },
     {
       "source": "n04",
@@ -664,7 +627,7 @@
         "E13"
       ],
       "kind": "uncertain",
-      "via": 928
+      "via": 1058
     },
     {
       "source": "n04",
@@ -673,7 +636,7 @@
         "E15"
       ],
       "kind": "uncertain",
-      "via": 860
+      "via": 976
     },
     {
       "source": "wq11",
@@ -701,7 +664,7 @@
         "E16"
       ],
       "kind": "uncertain",
-      "via": 2381
+      "via": 2801
     },
     {
       "source": "wq23",
@@ -723,7 +686,7 @@
     },
     {
       "source": "hall",
-      "target": "nhall",
+      "target": "join_hall",
       "refs": [
         "E01"
       ],
@@ -732,7 +695,7 @@
     },
     {
       "source": "dun",
-      "target": "ndun",
+      "target": "join_dun",
       "refs": [
         "E02"
       ],
@@ -741,7 +704,7 @@
     },
     {
       "source": "storage",
-      "target": "n10",
+      "target": "join_storage",
       "refs": [
         "E20",
         "E21"
@@ -807,6 +770,15 @@
         "E08"
       ],
       "kind": "uncertain"
+    },
+    {
+      "source": "n97",
+      "target": "n04",
+      "refs": [
+        "E01",
+        "E02"
+      ],
+      "kind": "lineage"
     }
   ],
   "ticks": [
@@ -815,69 +787,95 @@
       "1997"
     ],
     [
-      523,
+      572,
       "2000"
     ],
     [
-      780,
+      880,
       "2004"
     ],
     [
-      1036,
+      1187,
       "2008"
     ],
     [
-      1279,
+      1479,
       "2010"
     ],
     [
-      1428,
+      1658,
       "2011"
     ],
     [
-      1562,
+      1818,
       "2012"
     ],
     [
-      1752,
+      2046,
       "2013"
     ],
     [
-      1846,
+      2159,
       "2014"
     ],
     [
-      2340,
+      2752,
       "2015"
     ],
     [
-      2530,
+      2980,
       "2016"
     ],
     [
-      2664,
+      3141,
       "2018"
     ],
     [
-      2840,
+      3352,
       "2020"
     ],
     [
-      3137,
+      3708,
       "2023"
     ],
     [
-      3380,
+      4000,
       "2024"
     ],
     [
-      3610,
+      4276,
       "2025"
     ],
     [
-      3974,
+      4713,
       "2026"
     ]
   ],
-  "note": "Schematic lineage layout; spacing is not proportional to elapsed time. Srivastava’s 2013 study is positioned after the 2014.2 source anchor for branch readability."
+  "note": "Schematic lineage layout; spacing is not proportional to elapsed time. Srivastava’s 2013 study is positioned after the 2014.2 source anchor for branch readability.",
+  "junctions": [
+    {
+      "id": "join_hall",
+      "lane": "nserl",
+      "x": 747,
+      "year": 2004
+    },
+    {
+      "id": "join_dun",
+      "lane": "nserl",
+      "x": 1122,
+      "year": 2008
+    },
+    {
+      "id": "join_storage",
+      "lane": "nserl",
+      "x": 1414,
+      "year": 2010
+    },
+    {
+      "id": "join_ui12",
+      "lane": "nserl",
+      "x": 1753,
+      "year": 2012
+    }
+  ]
 }
