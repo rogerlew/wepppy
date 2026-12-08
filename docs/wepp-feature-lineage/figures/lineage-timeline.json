@@ -460,7 +460,7 @@
     {
       "id": "f14",
       "lane": "forest",
-      "x": 1440,
+      "x": 1490,
       "year": 2014,
       "label": "WEPP-Forest\n2014.2 baseline",
       "refs": [
@@ -468,7 +468,7 @@
       ],
       "kind": "source",
       "below": false,
-      "label_dx": 110,
+      "label_dx": 90,
       "label_dy": -35,
       "size": 0.23
     }
@@ -627,7 +627,6 @@
       ],
       "kind": "uncertain",
       "via": null,
-      "penwidth": 3.6,
       "label": "2014.2 branch point\ninferred ancestry · E08",
       "label_x": 1570,
       "label_y": 435
@@ -640,8 +639,7 @@
         "E06"
       ],
       "kind": "uncertain",
-      "via": null,
-      "penwidth": 1.2
+      "via": null
     },
     {
       "source": "bf16",
@@ -839,8 +837,16 @@
         "E08",
         "E07"
       ],
-      "kind": "uncertain",
-      "penwidth": 3.6
+      "kind": "uncertain"
+    },
+    {
+      "source": "bf13",
+      "target": "f14",
+      "refs": [
+        "E05",
+        "E08"
+      ],
+      "kind": "uncertain"
     }
   ],
   "ticks": [

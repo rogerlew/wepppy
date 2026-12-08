@@ -278,7 +278,15 @@
 <g id="edge33" class="edge">
 <title>bf13&#45;&gt;bf16</title>
 <g id="a_edge33"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E05 / E06">
-<path fill="none" stroke="#7b3fac" stroke-width="1.2" stroke-dasharray="5,2" d="M1370.36,-785.36C1504.76,-785.36 1515.96,-785.36 1650.36,-785.36"/>
+<path fill="none" stroke="#7b3fac" stroke-width="1.5" stroke-dasharray="5,2" d="M1370.36,-785.36C1504.76,-785.36 1515.96,-785.36 1650.36,-785.36"/>
+</a>
+</g>
+</g>
+<!-- bf13&#45;&gt;f14 -->
+<g id="edge55" class="edge">
+<title>bf13&#45;&gt;f14</title>
+<g id="a_edge55"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E05 / E08">
+<path fill="none" stroke="#7b3fac" stroke-width="1.5" stroke-dasharray="5,2" d="M1370.36,-785.36C1427.96,-785.36 1432.76,-870.36 1490.36,-870.36"/>
 </a>
 </g>
 </g>
@@ -384,7 +392,7 @@
 <g id="edge32" class="edge">
 <title>n14&#45;&gt;f14</title>
 <g id="a_edge32"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E08">
-<path fill="none" stroke="#7b3fac" stroke-width="3.6" stroke-dasharray="5,2" d="M1440.36,-1160.36C1440.36,-1063.69 1440.36,-967.03 1440.36,-870.36"/>
+<path fill="none" stroke="#7b3fac" stroke-width="1.5" stroke-dasharray="5,2" d="M1440.36,-1160.36C1464.36,-1160.36 1466.36,-870.36 1490.36,-870.36"/>
 </a>
 </g>
 </g>
@@ -392,7 +400,7 @@
 <g id="edge54" class="edge">
 <title>f14&#45;&gt;f20</title>
 <g id="a_edge54"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E08 / E07">
-<path fill="none" stroke="#7b3fac" stroke-width="3.6" stroke-dasharray="5,2" d="M1440.36,-870.36C1651.56,-870.36 1669.16,-870.36 1880.36,-870.36"/>
+<path fill="none" stroke="#7b3fac" stroke-width="1.5" stroke-dasharray="5,2" d="M1490.36,-870.36C1677.56,-870.36 1693.16,-870.36 1880.36,-870.36"/>
 </a>
 </g>
 </g>
@@ -1058,17 +1066,17 @@
 <g id="node126" class="node">
 <title>f14</title>
 <g id="a_node126"><a xlink:href="../evidence-ledger.md" xlink:title="2014: WEPP&#45;Forest 2014.2 baseline; E08" target="_top">
-<ellipse fill="#7b3fac" stroke="#7b3fac" stroke-width="2.2" cx="1440.36" cy="-870.36" rx="8.28" ry="8.28"/>
+<ellipse fill="#7b3fac" stroke="#7b3fac" stroke-width="2.2" cx="1490.36" cy="-870.36" rx="8.28" ry="8.28"/>
 </a>
 </g>
 </g>
 <!-- label_f14 -->
 <g id="node127" class="node">
 <title>label_f14</title>
-<polygon fill="white" stroke="white" points="1605.02,-931.15 1495.7,-931.15 1495.7,-879.58 1605.02,-879.58 1605.02,-931.15"/>
-<text xml:space="preserve" text-anchor="middle" x="1550.36" y="-914.74" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">WEPP&#45;Forest</text>
-<text xml:space="preserve" text-anchor="middle" x="1550.36" y="-898.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">2014.2 baseline</text>
-<text xml:space="preserve" text-anchor="middle" x="1550.36" y="-883.24" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E08</text>
+<polygon fill="white" stroke="white" points="1635.02,-931.15 1525.7,-931.15 1525.7,-879.58 1635.02,-879.58 1635.02,-931.15"/>
+<text xml:space="preserve" text-anchor="middle" x="1580.36" y="-914.74" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">WEPP&#45;Forest</text>
+<text xml:space="preserve" text-anchor="middle" x="1580.36" y="-898.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">2014.2 baseline</text>
+<text xml:space="preserve" text-anchor="middle" x="1580.36" y="-883.24" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E08</text>
 </g>
 <!-- edge_label_14 -->
 <g id="node128" class="node">

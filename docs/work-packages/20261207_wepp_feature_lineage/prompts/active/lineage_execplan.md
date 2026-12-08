@@ -100,3 +100,7 @@ Renamed the lane WEPP-Forest. Enlarged the NSERL 2014.2 snapshot marker and labe
 ## Correct Forest branch geometry — December 7, 2026 Pacific
 
 Replaced the 2014-to-2020 diagonal with an explicit branch from NSERL 2014.2 down to a Forest baseline node in the same date column, followed by the Forest lane through 2020. Moved baseflow research markers below the source lane and moved the Boll label clear of the branch. Preserved inferred-ancestry status. Render inspected; branch endpoints, SVG XML, and whitespace validated.
+
+Linked Srivastava’s 2013 baseflow study directly to the Forest 2014.2 baseline node as a dashed research contribution (E05/E08), preserving publication and source-baseline dates without asserting a verified code merge. Regenerated the figure and checked the connection visually.
+
+Normalized branch line weights to the renderer’s shared evidence-style rules and gave the 2014.2 departure the same curved geometry as other branches. Retained the direct Srivastava-to-Forest baseline connection and dashed inferred ancestry.
