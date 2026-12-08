@@ -29,7 +29,7 @@
     },
     {
       "id": "forest",
-      "label": "Baseflow \u2192 Forest",
+      "label": "WEPP-Forest",
       "y": 660,
       "color": "#7b3fac"
     },
@@ -147,7 +147,7 @@
       "lane": "nserl",
       "x": 2100,
       "year": 2023,
-      "label": "2023.017: CO\u2082 inputs\nand daily channel erodibility",
+      "label": "2023.017: CO₂ inputs\nand daily channel erodibility",
       "refs": [
         "E17",
         "E21"
@@ -325,7 +325,7 @@
       "lane": "wq",
       "x": 2690,
       "year": 2026,
-      "label": "Lew chemistry fork\nDecember 4\u20136",
+      "label": "Lew chemistry fork\nDecember 4–6",
       "refs": [
         "E23"
       ],
@@ -337,7 +337,7 @@
       "lane": "he",
       "x": 1020,
       "year": 2010,
-      "label": "WEPP-HE from v2004.7\nVIC\u2013WEPP: 2010 paper",
+      "label": "WEPP-HE from v2004.7\nVIC–WEPP: 2010 paper",
       "refs": [
         "E14"
       ],
@@ -443,12 +443,14 @@
       "lane": "nserl",
       "x": 1440,
       "year": 2014,
-      "label": "WEPP 2014.2\nhistorical snapshot",
+      "label": "WEPP 2014.2 snapshot\nForest source baseline",
       "refs": [
         "E08"
       ],
       "kind": "source",
-      "below": false
+      "below": false,
+      "size": 0.25,
+      "font_size": 17
     }
   ],
   "edges": [
@@ -604,7 +606,11 @@
         "E08"
       ],
       "kind": "uncertain",
-      "via": null
+      "via": null,
+      "penwidth": 3.6,
+      "label": "2014.2 → WEPP-Forest\ninferred source ancestry · E08",
+      "label_x": 1730,
+      "label_y": 425
     },
     {
       "source": "bf13",

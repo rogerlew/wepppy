@@ -384,7 +384,7 @@
 <g id="edge32" class="edge">
 <title>n14&#45;&gt;f20</title>
 <g id="a_edge32"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E08">
-<path fill="none" stroke="#7b3fac" stroke-width="1.5" stroke-dasharray="5,2" d="M1440.36,-1160.36C1651.56,-1160.36 1669.16,-870.36 1880.36,-870.36"/>
+<path fill="none" stroke="#7b3fac" stroke-width="3.6" stroke-dasharray="5,2" d="M1440.36,-1160.36C1651.56,-1160.36 1669.16,-870.36 1880.36,-870.36"/>
 </a>
 </g>
 </g>
@@ -542,7 +542,7 @@
 <!-- lane_forest -->
 <g id="node60" class="node">
 <title>lane_forest</title>
-<text xml:space="preserve" text-anchor="middle" x="125.36" y="-863.94" font-family="Helvetica,sans-Serif" font-size="19.00" fill="#7b3fac">Baseflow → Forest</text>
+<text xml:space="preserve" text-anchor="middle" x="125.36" y="-862.06" font-family="Helvetica,sans-Serif" font-size="19.00" fill="#7b3fac">WEPP&#45;Forest</text>
 </g>
 <!-- lane_wq -->
 <g id="node61" class="node">
@@ -1033,31 +1033,38 @@
 <!-- n14 -->
 <g id="node124" class="node">
 <title>n14</title>
-<g id="a_node124"><a xlink:href="../evidence-ledger.md" xlink:title="2014: WEPP 2014.2 historical snapshot; E08" target="_top">
-<ellipse fill="#176b9a" stroke="#176b9a" stroke-width="2.2" cx="1440.36" cy="-1160.36" rx="6.12" ry="6.12"/>
+<g id="a_node124"><a xlink:href="../evidence-ledger.md" xlink:title="2014: WEPP 2014.2 snapshot Forest source baseline; E08" target="_top">
+<ellipse fill="#176b9a" stroke="#176b9a" stroke-width="2.2" cx="1440.36" cy="-1160.36" rx="9" ry="9"/>
 </a>
 </g>
 </g>
 <!-- label_n14 -->
 <g id="node125" class="node">
 <title>label_n14</title>
-<polygon fill="white" stroke="white" points="1504.39,-1239.14 1376.32,-1239.14 1376.32,-1187.57 1504.39,-1187.57 1504.39,-1239.14"/>
-<text xml:space="preserve" text-anchor="middle" x="1440.36" y="-1222.73" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">WEPP 2014.2</text>
-<text xml:space="preserve" text-anchor="middle" x="1440.36" y="-1206.98" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">historical snapshot</text>
-<text xml:space="preserve" text-anchor="middle" x="1440.36" y="-1191.23" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E08</text>
+<polygon fill="white" stroke="white" points="1533.27,-1242.52 1347.45,-1242.52 1347.45,-1184.2 1533.27,-1184.2 1533.27,-1242.52"/>
+<text xml:space="preserve" text-anchor="middle" x="1440.36" y="-1224.21" font-family="Helvetica,sans-Serif" font-size="17.00" fill="#243448">WEPP 2014.2 snapshot</text>
+<text xml:space="preserve" text-anchor="middle" x="1440.36" y="-1206.21" font-family="Helvetica,sans-Serif" font-size="17.00" fill="#243448">Forest source baseline</text>
+<text xml:space="preserve" text-anchor="middle" x="1440.36" y="-1188.21" font-family="Helvetica,sans-Serif" font-size="17.00" fill="#243448">E08</text>
+</g>
+<!-- edge_label_14 -->
+<g id="node126" class="node">
+<title>edge_label_14</title>
+<polygon fill="white" stroke="white" points="1840.52,-1125.52 1620.2,-1125.52 1620.2,-1085.2 1840.52,-1085.2 1840.52,-1125.52"/>
+<text xml:space="preserve" text-anchor="middle" x="1730.36" y="-1108.16" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#7b3fac">2014.2 → WEPP&#45;Forest</text>
+<text xml:space="preserve" text-anchor="middle" x="1730.36" y="-1088.66" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#7b3fac">inferred source ancestry · E08</text>
 </g>
 <!-- legend -->
-<g id="node126" class="node">
+<g id="node127" class="node">
 <title>legend</title>
 <text xml:space="preserve" text-anchor="middle" x="1550.36" y="-74.91" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#243448">● &#160;Source milestone &#160;&#160;&#160;&#160;○ &#160;Publication / reported model &#160;&#160;&#160;&#160;━ &#160;Documented lineage &#160;&#160;&#160;&#160;→ &#160;Feature or component incorporation &#160;&#160;&#160;&#160;┄ &#160;Research link / uncertain ancestry</text>
 </g>
 <!-- footer -->
-<g id="node127" class="node">
+<g id="node128" class="node">
 <title>footer</title>
 <text xml:space="preserve" text-anchor="middle" x="1550.36" y="-37.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#526174">Chronological milestone columns; spacing is not proportional to elapsed time. Endpoints mean last evidence shown, not project termination.</text>
 </g>
 <!-- footer2 -->
-<g id="node128" class="node">
+<g id="node129" class="node">
 <title>footer2</title>
 <text xml:space="preserve" text-anchor="middle" x="1550.36" y="-13.98" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#526174">Year labels identify evidence milestones, not necessarily the first implementation. Baseflow is not in NSERL. E&#45;numbers refer to the evidence ledger.</text>
 </g>

@@ -39,14 +39,17 @@ for item in data['nodes']:
     lane=lanes[item['lane']];x=item['x'];y=lane['y'];color=lane['color']
     ref=' / '.join(item['refs'])
     label=item['label']+'\n'+ref
-    node(item['id'],x,y,shape='circle',width=0.17,height=0.17,fixedsize='true',label='',color=color,penwidth=2.2,style='filled',fillcolor='white' if item['kind']=='publication' else color,tooltip=str(item['year'])+': '+item['label'].replace('\n',' ')+'; '+ref,URL='../evidence-ledger.md',target='_top')
-    text('label_'+item['id'],x+item.get('label_dx',0),y+item.get('label_dy',53 if item['below'] else -53),label,15,background=True)
+    node(item['id'],x,y,shape='circle',width=item.get('size',0.17),height=item.get('size',0.17),fixedsize='true',label='',color=color,penwidth=2.2,style='filled',fillcolor='white' if item['kind']=='publication' else color,tooltip=str(item['year'])+': '+item['label'].replace('\n',' ')+'; '+ref,URL='../evidence-ledger.md',target='_top')
+    text('label_'+item['id'],x+item.get('label_dx',0),y+item.get('label_dy',53 if item['below'] else -53),label,item.get('font_size',15),background=True)
 for i,edge in enumerate(data['edges']):
     a=nodes[edge['source']];b=nodes[edge['target']]
     x1=a['x'];y1=H-lanes[a['lane']]['y'];x2=b['x'];y2=H-lanes[b['lane']]['y']
     kind=edge['kind'];color=lanes[b['lane']]['color']
     style='dashed' if kind=='uncertain' else 'solid'
     width=1.5 if kind=='uncertain' else (3.6 if b['lane'] in {'nserl','forest'} else 2.4)
+    width=edge.get('penwidth',width)
+    if edge.get('label'):
+        text('edge_label_'+str(i),edge['label_x'],edge['label_y'],edge['label'],16,color,background=True)
     arrow='vee' if kind=='transfer' else 'none'
     # Explicit Bezier controls retain horizontal branch-lane entry/exit.
     if edge.get('via') is not None:

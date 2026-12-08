@@ -92,7 +92,7 @@ The “Miller fix” needs a narrower formulation. The inspected NSERL source re
 
 ## 5. Chronological branch and incorporation history
 
-The single figure below combines the model families and feature contributions into a Git-style history. **Read left to right through dated evidence milestones.** FSWEPP/WEPP-UI branches from WEPP 97.3, and the NSERL 2014.2 snapshot anchors the inferred branch toward WEPP-Forest. The blue lane is NSERL; the teal **FSWEPP/WEPP-UI** lane groups the shared Forest Service and university collaborators; the purple lane follows groundwater/baseflow research into the integrated Forest source. Groundwater/baseflow has no incorporation connection back to NSERL.
+The single figure below combines the model families and feature contributions into a Git-style history. **Read left to right through dated evidence milestones.** FSWEPP/WEPP-UI branches from WEPP 97.3, and the NSERL 2014.2 snapshot anchors the inferred branch toward WEPP-Forest. The blue lane is NSERL; the teal **FSWEPP/WEPP-UI** lane groups the shared Forest Service and university collaborators; the purple **WEPP-Forest** lane follows groundwater/baseflow research into the integrated Forest source. Groundwater/baseflow has no incorporation connection back to NSERL.
 
 ![WEPP timeline showing NSERL, Forest, and research branches, with documented incorporation and uncertain connections](figures/lineage-timeline.svg)
 
