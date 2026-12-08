@@ -219,8 +219,64 @@ Bulygina, N. S., Nearing, M. A., Stone, J. J., & Nichols, M. H. (2007). DWEPP: A
 
 ## Srivastava dissertation 2013
 
-Srivastava, A. (2013). *Modeling hydrological processes in three mountainous watersheds in the U.S. Pacific Northwest*. PhD dissertation, Washington State University, December 2013. Joan Q. Wu, chair. [WSU repository](https://hdl.handle.net/2376/5059). Chapter 2 corresponds to E05; Chapter 3 and conclusions identify the later v2012.8 implementation. The abstract instead names v2012.6; preserve this internal version discrepancy.
+Srivastava, A. (2013). *Modeling hydrological processes in three mountainous watersheds in the U.S. Pacific Northwest*. PhD dissertation, Washington State University, December 2013. Joan Q. Wu, chair; William J. Elliot, committee member. [WSU repository](https://hdl.handle.net/2376/5059). Chapter 2 corresponds to E05; Chapter 3 and conclusions identify the later v2012.8 implementation. The abstract instead names v2012.6; preserve this internal version discrepancy.
 
 ## NSERL historical source archive
 
 Frankenberger historical build archive, preserved at [rogerlew/jimf-weppbuild, d5a58da5](https://github.com/rogerlew/jimf-weppbuild/tree/d5a58da5/weppbuild). Compared `wepp2012.8-windows-release` and `wepp2014.2` with Forest import `48c4be0d5`, normalizing CRLF and filename case. The DEP initial 2012 import `ede650f8` differs from the archive’s 2012.8 source only in six dimension includes, so build capacities are not treated as release-wide feature changes. The archive banners identify August 30, 2012 and February 11, 2014.
+
+## Forest collaboration affiliations and advising
+
+Washington State University, State of Washington Water Research Center. *Jan Boll*. [Institutional biography](https://wrc.wsu.edu/person/boll-jan/), accessed December 7, 2026. Confirms that Boll joined WSU in 2015 after serving as a professor at the University of Idaho.
+
+Roger Lew, project correspondence, December 7, 2026: Jan Boll was Erin Brooks’s major professor; Joan Q. Wu was the major professor of Anurag Srivastava and Mariana Dobre. These are user-supplied advising attributions. Wu’s role for Srivastava is also documented by his [2013 WSU dissertation](#srivastava-dissertation-2013). The Boll–Brooks advising relationship has not yet been independently checked against dissertation records. Dobre’s account in the WSU departmental profile below independently confirms Wu’s supervision. Advising is distinguished from individual source-code authorship.
+
+Washington State University, Biological Systems Engineering (2021). *Departmental profile*, p. 25, Mariana Dobre’s alumni account. [Institutional PDF](https://s3.wp.wsu.edu/uploads/sites/888/2022/08/2021-BSEL-Profile-low.pdf#page=25). Dobre describes joining Wu’s group in 2009, completing her PhD in 2013, and collaborating with USDA Forest Service Rocky Mountain Research Station scientists. This confirms supervision and collaboration, but does not identify her full doctoral committee.
+
+## Forest graduate committees and mentorship
+
+Dun, S. (2008). *Modeling winter hydrological processes under differing climatic conditions: modifying WEPP*. PhD dissertation, Washington State University, December 2008. [Institutional record](https://rex.libraries.wsu.edu/esploro/outputs/doctoral/Modeling-winter-hydrological-processes-under-differing/99901055140801842). Lists Joan Q. Wu as chair and William J. Elliot as a committee member.
+
+Wang, L. (2012). *Channel Routing Using Discrete Hayami Convolution Method with Applications to the Water Erosion Prediction Project (WEPP) Model*. PhD dissertation, Washington State University. [Institutional record](https://hdl.handle.net/2376/4287). Lists Joan Q. Wu as advisor and William J. Elliot as a committee member. This is the channel-routing researcher, not an independently established identification with the WQ Wang record.
+
+Wagenbrenner, J. W. (2013). *Post-fire stream channel processes: Changes in runoff rates, sediment delivery across spatial scales, and mitigation effectiveness*. PhD dissertation, Washington State University. [Institutional record](https://rex.libraries.wsu.edu/esploro/outputs/doctoral/Post-fire-stream-channel-processes-Changes-in/99900581850101842). Lists Joan Q. Wu as advisor and Peter R. Robichaud as a committee member.
+
+Deval, C. (2022). *Assessing spatial and temporal impacts of forest management on water quality*. PhD dissertation, University of Idaho, May 2022. [Institutional PDF](https://objects.lib.uidaho.edu/etd/pdf/Deval_idaho_0089E_12336.pdf). Title page lists Erin S. Brooks as major professor and William J. Elliot and Mariana Dobre among the committee members.
+
+Christensen, C. K. (2025). *Dynamic Behavior in Soil Physical and Chemical Properties Following Wildfire*. MS thesis, University of Idaho, August 2025. [Institutional record](https://verso.uidaho.edu/esploro/outputs/graduate/Dynamic-Behavior-in-Soil-Physical-and/996825066101851). Lists Erin S. Brooks as advisor and Peter R. Robichaud and Mariana Dobre among the committee members.
+
+Dun, S. (2006). *Adapting WEPP (Water Erosion Prediction Project) for forest watershed erosion modeling*. MS thesis, Washington State University. [Institutional record and full text](https://hdl.handle.net/2376/565). Acknowledgments, p. iii, credit William J. Elliot and Pete R. Robichaud with research advice and Robichaud with providing much of the watershed field data. These acknowledgments establish mentorship and data support, not a complete formal committee roster.
+
+Committee and departmental records above were consulted December 7, 2026. They document academic relationships, not individual programming assignments.
+
+## Kebebew committee attribution
+
+Roger Lew, project correspondence, December 7, 2026: Jan Boll and Erin S. Brooks served on Kebebew’s committee. Recorded as user-supplied academic-history evidence; degree details, committee chair and the institutional record remain unverified here. Lew separately clarified that Kebebew did not make source-code changes. Committee membership is not treated as evidence of a WEPP fork or programming contribution.
+
+## Elliot and Wu Ohio State connection
+
+Laflen, J. M., Elliot, W. J., Simanton, J. R., Holzhey, C. S., & Kohl, K. D. (1991). WEPP: Soil erodibility experiments for rangeland and cropland soils. *Journal of Soil and Water Conservation*, 46(1), 39–44. [ARS-hosted paper](https://www.tucson.ars.ag.gov/unit/publications/PDFfiles/835.pdf). First-page affiliation identifies Elliot as assistant professor of agricultural engineering, Ohio State University.
+
+Ohio State University Water Resources Center. *Fiscal Year 1991 Program Report*, printed p. 38. [Institutional report](https://wrc.osu.edu/media/document/2025-02-19/fiscal-year-1991-program-report.pdf#page=42). Seminar table lists William Elliot as an Ohio State assistant professor presenting “Soil Erosion Prediction Technology: WEPP” on March 17, 1992; retain the listed event date separately from the report’s fiscal-year title.
+
+Elliot, W. J., Wu Qiong, & Elliot, A. V. (1993). Application of the WEPP Model to Surface Mine Reclamation. *Proceedings of the 10th National Meeting of the American Society for Surface Mining and Reclamation*, pp. 116–127. [Proceedings paper](https://www.asrs.us/Publications/Conference-Proceedings/1993/0116-Elliot.pdf). First-page footnote identifies Elliot as supervisory research engineer at the Forest Service Intermountain Research Station, Moscow, and Wu Qiong as a graduate research associate at Ohio State. Coauthorship and affiliations document collaboration, not a formal dissertation-advisor appointment.
+
+Washington State University, Biological Systems Engineering. *Departmental history*, faculty table, PDF p. 65. [Institutional history](https://s3.wp.wsu.edu/uploads/sites/888/2022/08/BSE-History-Book-v6d.pdf#page=65). Lists Wu’s Ohio State PhD in 1994; the table spells her given name “Jane Q.” Her institutional biography below identifies Joan Q. Wu and confirms the Ohio State degree.
+
+## Wu and Papanicolaou WSU overlap
+
+Washington State University, Biological Systems Engineering (2022, June 22). *Joan Wu honored by CAHNRS with Excellence in Advising Award*. [Institutional biography](https://bsyse.wsu.edu/2022/06/22/joan-wu-honored-by-cahnrs-with-excellence-in-advising-award/). Records Wu’s Ohio State PhD and arrival at WSU in 1998.
+
+US Environmental Protection Agency, Region 2 (1998). *Hudson River PCBs Site: Modeling Approach Peer Review*, September 9–10, 1998, reviewer roster. [EPA document](https://www3.epa.gov/hudson/pr1-pmcr-appendix.pdf#page=2). Lists Thanos Papanicolaou as assistant professor, Department of Civil Engineering, Washington State University. Establishes presence by September 1998, not an exact appointment start date.
+
+*Journal of Hydraulic Engineering* (2003, August), editorial, p. 561. [Contemporary editorial preserved at Colorado State](https://www.engr.colostate.edu/~pierre/ce_old/resume/Paperspdf/Editorial08-03.pdf). Reports that Papanicolaou had recently joined the University of Iowa as associate professor after several years at WSU. Together with Wu’s institutional biography and the EPA roster, supports the 1998–2003 WSU overlap; does not prove collaboration or software transfer during that interval.
+
+## Robichaud doctoral training
+
+University of Idaho. *General Catalog 2017–2018*, faculty entry for Peter R. Robichaud. [Institutional catalog, PDF p. 484](https://objects.lib.uidaho.edu/coursecatalogs/uicat_2017-2018.pdf#page=484). Lists his PhD from the University of Idaho in 1996.
+
+University of Idaho. *May 1997 Commencement*, printed p. 4. [Institutional program, PDF p. 6](https://objects.lib.uidaho.edu/commencement/commencement-may1997.pdf#page=6). Lists Peter Roland Robichaud under agricultural engineering, dissertation *Spatially-Varied Erosion Potentials from Harvested Hillslopes After Prescribed Fire in the Interior Northwest*, and explicitly names Myron P. Molnau as major professor. The ceremony year is distinguished from the 1996 degree year. Other committee members have not been verified.
+
+## Forest graduate funding hypothesis
+
+Roger Lew, project correspondence, December 7, 2026: proposes that Pete Robichaud and Bill Elliot funded Joan Wu’s PhD students for WEPP development. Recorded as an unverified hypothesis to investigate through student acknowledgments, cooperative agreements and award records. Existing committee membership and study-level support do not establish individual student funding or the scientists’ roles in securing or directing it.
