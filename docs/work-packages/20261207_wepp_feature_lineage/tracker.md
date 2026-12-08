@@ -53,3 +53,7 @@ Validation complete: inspected the regenerated PNG; checked requested branch edg
 ## Forest lane visibility — December 7, 2026 Pacific
 
 Renamed the lane WEPP-Forest. Enlarged the NSERL 2014.2 snapshot marker and label; emphasized its existing Forest branch with a heavier dashed stroke and an explicit ancestry label. Added optional label/size styling to the renderer. Regenerated and visually inspected PNG/SVG; SVG XML and whitespace checks passed.
+
+## Correct Forest branch geometry — December 7, 2026 Pacific
+
+Replaced the 2014-to-2020 diagonal with an explicit branch from NSERL 2014.2 down to a Forest baseline node in the same date column, followed by the Forest lane through 2020. Moved baseflow research markers below the source lane and moved the Boll label clear of the branch. Preserved inferred-ancestry status. Render inspected; branch endpoints, SVG XML, and whitespace validated.

@@ -233,7 +233,8 @@
         "E03"
       ],
       "kind": "publication",
-      "below": true
+      "below": true,
+      "label_dx": 125
     },
     {
       "id": "bf13",
@@ -245,7 +246,9 @@
         "E05"
       ],
       "kind": "publication",
-      "below": true
+      "below": true,
+      "y": 745,
+      "label_dy": 38
     },
     {
       "id": "bf16",
@@ -257,7 +260,9 @@
         "E06"
       ],
       "kind": "publication",
-      "below": true
+      "below": true,
+      "y": 745,
+      "label_dy": 38
     },
     {
       "id": "f20",
@@ -451,6 +456,21 @@
       "below": false,
       "size": 0.25,
       "font_size": 17
+    },
+    {
+      "id": "f14",
+      "lane": "forest",
+      "x": 1440,
+      "year": 2014,
+      "label": "WEPP-Forest\n2014.2 baseline",
+      "refs": [
+        "E08"
+      ],
+      "kind": "source",
+      "below": false,
+      "label_dx": 110,
+      "label_dy": -35,
+      "size": 0.23
     }
   ],
   "edges": [
@@ -601,16 +621,16 @@
     },
     {
       "source": "n14",
-      "target": "f20",
+      "target": "f14",
       "refs": [
         "E08"
       ],
       "kind": "uncertain",
       "via": null,
       "penwidth": 3.6,
-      "label": "2014.2 → WEPP-Forest\ninferred source ancestry · E08",
-      "label_x": 1730,
-      "label_y": 425
+      "label": "2014.2 branch point\ninferred ancestry · E08",
+      "label_x": 1570,
+      "label_y": 435
     },
     {
       "source": "bf13",
@@ -620,7 +640,8 @@
         "E06"
       ],
       "kind": "uncertain",
-      "via": null
+      "via": null,
+      "penwidth": 1.2
     },
     {
       "source": "bf16",
@@ -810,6 +831,16 @@
       ],
       "kind": "uncertain",
       "via": null
+    },
+    {
+      "source": "f14",
+      "target": "f20",
+      "refs": [
+        "E08",
+        "E07"
+      ],
+      "kind": "uncertain",
+      "penwidth": 3.6
     }
   ],
   "ticks": [

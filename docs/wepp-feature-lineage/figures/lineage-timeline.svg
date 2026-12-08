@@ -278,7 +278,7 @@
 <g id="edge33" class="edge">
 <title>bf13&#45;&gt;bf16</title>
 <g id="a_edge33"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E05 / E06">
-<path fill="none" stroke="#7b3fac" stroke-width="1.5" stroke-dasharray="5,2" d="M1370.36,-870.36C1504.76,-870.36 1515.96,-870.36 1650.36,-870.36"/>
+<path fill="none" stroke="#7b3fac" stroke-width="1.2" stroke-dasharray="5,2" d="M1370.36,-785.36C1504.76,-785.36 1515.96,-785.36 1650.36,-785.36"/>
 </a>
 </g>
 </g>
@@ -286,7 +286,7 @@
 <g id="edge34" class="edge">
 <title>bf16&#45;&gt;f20</title>
 <g id="a_edge34"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E06 / E07">
-<path fill="none" stroke="#7b3fac" stroke-width="1.5" stroke-dasharray="5,2" d="M1650.36,-870.36C1760.76,-870.36 1769.96,-870.36 1880.36,-870.36"/>
+<path fill="none" stroke="#7b3fac" stroke-width="1.5" stroke-dasharray="5,2" d="M1650.36,-785.36C1760.76,-785.36 1769.96,-870.36 1880.36,-870.36"/>
 </a>
 </g>
 </g>
@@ -380,11 +380,19 @@
 </a>
 </g>
 </g>
-<!-- n14&#45;&gt;f20 -->
+<!-- n14&#45;&gt;f14 -->
 <g id="edge32" class="edge">
-<title>n14&#45;&gt;f20</title>
+<title>n14&#45;&gt;f14</title>
 <g id="a_edge32"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E08">
-<path fill="none" stroke="#7b3fac" stroke-width="3.6" stroke-dasharray="5,2" d="M1440.36,-1160.36C1651.56,-1160.36 1669.16,-870.36 1880.36,-870.36"/>
+<path fill="none" stroke="#7b3fac" stroke-width="3.6" stroke-dasharray="5,2" d="M1440.36,-1160.36C1440.36,-1063.69 1440.36,-967.03 1440.36,-870.36"/>
+</a>
+</g>
+</g>
+<!-- f14&#45;&gt;f20 -->
+<g id="edge54" class="edge">
+<title>f14&#45;&gt;f20</title>
+<g id="a_edge54"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E08 / E07">
+<path fill="none" stroke="#7b3fac" stroke-width="3.6" stroke-dasharray="5,2" d="M1440.36,-870.36C1651.56,-870.36 1669.16,-870.36 1880.36,-870.36"/>
 </a>
 </g>
 </g>
@@ -770,42 +778,42 @@
 <!-- label_ui15 -->
 <g id="node91" class="node">
 <title>label_ui15</title>
-<polygon fill="white" stroke="white" points="1584.14,-993.14 1436.57,-993.14 1436.57,-941.58 1584.14,-941.58 1584.14,-993.14"/>
-<text xml:space="preserve" text-anchor="middle" x="1510.36" y="-976.74" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">Boll et al. paper</text>
-<text xml:space="preserve" text-anchor="middle" x="1510.36" y="-960.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">variable source areas</text>
-<text xml:space="preserve" text-anchor="middle" x="1510.36" y="-945.24" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E03</text>
+<polygon fill="white" stroke="white" points="1709.14,-993.14 1561.57,-993.14 1561.57,-941.58 1709.14,-941.58 1709.14,-993.14"/>
+<text xml:space="preserve" text-anchor="middle" x="1635.36" y="-976.74" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">Boll et al. paper</text>
+<text xml:space="preserve" text-anchor="middle" x="1635.36" y="-960.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">variable source areas</text>
+<text xml:space="preserve" text-anchor="middle" x="1635.36" y="-945.24" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E03</text>
 </g>
 <!-- bf13 -->
 <g id="node92" class="node">
 <title>bf13</title>
 <g id="a_node92"><a xlink:href="../evidence-ledger.md" xlink:title="2013: Srivastava et al. baseflow study; E05" target="_top">
-<ellipse fill="white" stroke="#7b3fac" stroke-width="2.2" cx="1370.36" cy="-870.36" rx="6.12" ry="6.12"/>
+<ellipse fill="white" stroke="#7b3fac" stroke-width="2.2" cx="1370.36" cy="-785.36" rx="6.12" ry="6.12"/>
 </a>
 </g>
 </g>
 <!-- label_bf13 -->
 <g id="node93" class="node">
 <title>label_bf13</title>
-<polygon fill="white" stroke="white" points="1426.14,-843.14 1314.57,-843.14 1314.57,-791.58 1426.14,-791.58 1426.14,-843.14"/>
-<text xml:space="preserve" text-anchor="middle" x="1370.36" y="-826.74" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">Srivastava et al.</text>
-<text xml:space="preserve" text-anchor="middle" x="1370.36" y="-810.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">baseflow study</text>
-<text xml:space="preserve" text-anchor="middle" x="1370.36" y="-795.24" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E05</text>
+<polygon fill="white" stroke="white" points="1426.14,-773.14 1314.57,-773.14 1314.57,-721.58 1426.14,-721.58 1426.14,-773.14"/>
+<text xml:space="preserve" text-anchor="middle" x="1370.36" y="-756.74" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">Srivastava et al.</text>
+<text xml:space="preserve" text-anchor="middle" x="1370.36" y="-740.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">baseflow study</text>
+<text xml:space="preserve" text-anchor="middle" x="1370.36" y="-725.24" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E05</text>
 </g>
 <!-- bf16 -->
 <g id="node94" class="node">
 <title>bf16</title>
 <g id="a_node94"><a xlink:href="../evidence-ledger.md" xlink:title="2016: Tahoe study baseflow post&#45;processing; E06" target="_top">
-<ellipse fill="white" stroke="#7b3fac" stroke-width="2.2" cx="1650.36" cy="-870.36" rx="6.12" ry="6.12"/>
+<ellipse fill="white" stroke="#7b3fac" stroke-width="2.2" cx="1650.36" cy="-785.36" rx="6.12" ry="6.12"/>
 </a>
 </g>
 </g>
 <!-- label_bf16 -->
 <g id="node95" class="node">
 <title>label_bf16</title>
-<polygon fill="white" stroke="white" points="1736.9,-843.14 1563.83,-843.14 1563.83,-791.58 1736.9,-791.58 1736.9,-843.14"/>
-<text xml:space="preserve" text-anchor="middle" x="1650.36" y="-826.74" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">Tahoe study</text>
-<text xml:space="preserve" text-anchor="middle" x="1650.36" y="-810.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">baseflow post&#45;processing</text>
-<text xml:space="preserve" text-anchor="middle" x="1650.36" y="-795.24" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E06</text>
+<polygon fill="white" stroke="white" points="1736.9,-773.14 1563.83,-773.14 1563.83,-721.58 1736.9,-721.58 1736.9,-773.14"/>
+<text xml:space="preserve" text-anchor="middle" x="1650.36" y="-756.74" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">Tahoe study</text>
+<text xml:space="preserve" text-anchor="middle" x="1650.36" y="-740.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">baseflow post&#45;processing</text>
+<text xml:space="preserve" text-anchor="middle" x="1650.36" y="-725.24" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E06</text>
 </g>
 <!-- f20 -->
 <g id="node96" class="node">
@@ -1046,25 +1054,41 @@
 <text xml:space="preserve" text-anchor="middle" x="1440.36" y="-1206.21" font-family="Helvetica,sans-Serif" font-size="17.00" fill="#243448">Forest source baseline</text>
 <text xml:space="preserve" text-anchor="middle" x="1440.36" y="-1188.21" font-family="Helvetica,sans-Serif" font-size="17.00" fill="#243448">E08</text>
 </g>
-<!-- edge_label_14 -->
+<!-- f14 -->
 <g id="node126" class="node">
+<title>f14</title>
+<g id="a_node126"><a xlink:href="../evidence-ledger.md" xlink:title="2014: WEPP&#45;Forest 2014.2 baseline; E08" target="_top">
+<ellipse fill="#7b3fac" stroke="#7b3fac" stroke-width="2.2" cx="1440.36" cy="-870.36" rx="8.28" ry="8.28"/>
+</a>
+</g>
+</g>
+<!-- label_f14 -->
+<g id="node127" class="node">
+<title>label_f14</title>
+<polygon fill="white" stroke="white" points="1605.02,-931.15 1495.7,-931.15 1495.7,-879.58 1605.02,-879.58 1605.02,-931.15"/>
+<text xml:space="preserve" text-anchor="middle" x="1550.36" y="-914.74" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">WEPP&#45;Forest</text>
+<text xml:space="preserve" text-anchor="middle" x="1550.36" y="-898.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">2014.2 baseline</text>
+<text xml:space="preserve" text-anchor="middle" x="1550.36" y="-883.24" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E08</text>
+</g>
+<!-- edge_label_14 -->
+<g id="node128" class="node">
 <title>edge_label_14</title>
-<polygon fill="white" stroke="white" points="1840.52,-1125.52 1620.2,-1125.52 1620.2,-1085.2 1840.52,-1085.2 1840.52,-1125.52"/>
-<text xml:space="preserve" text-anchor="middle" x="1730.36" y="-1108.16" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#7b3fac">2014.2 → WEPP&#45;Forest</text>
-<text xml:space="preserve" text-anchor="middle" x="1730.36" y="-1088.66" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#7b3fac">inferred source ancestry · E08</text>
+<polygon fill="white" stroke="white" points="1653.9,-1114.02 1486.83,-1114.02 1486.83,-1076.7 1653.9,-1076.7 1653.9,-1114.02"/>
+<text xml:space="preserve" text-anchor="middle" x="1570.36" y="-1096.66" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#7b3fac">2014.2 branch point</text>
+<text xml:space="preserve" text-anchor="middle" x="1570.36" y="-1080.16" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#7b3fac">inferred ancestry · E08</text>
 </g>
 <!-- legend -->
-<g id="node127" class="node">
+<g id="node129" class="node">
 <title>legend</title>
 <text xml:space="preserve" text-anchor="middle" x="1550.36" y="-74.91" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#243448">● &#160;Source milestone &#160;&#160;&#160;&#160;○ &#160;Publication / reported model &#160;&#160;&#160;&#160;━ &#160;Documented lineage &#160;&#160;&#160;&#160;→ &#160;Feature or component incorporation &#160;&#160;&#160;&#160;┄ &#160;Research link / uncertain ancestry</text>
 </g>
 <!-- footer -->
-<g id="node128" class="node">
+<g id="node130" class="node">
 <title>footer</title>
 <text xml:space="preserve" text-anchor="middle" x="1550.36" y="-37.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#526174">Chronological milestone columns; spacing is not proportional to elapsed time. Endpoints mean last evidence shown, not project termination.</text>
 </g>
 <!-- footer2 -->
-<g id="node129" class="node">
+<g id="node131" class="node">
 <title>footer2</title>
 <text xml:space="preserve" text-anchor="middle" x="1550.36" y="-13.98" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#526174">Year labels identify evidence milestones, not necessarily the first implementation. Baseflow is not in NSERL. E&#45;numbers refer to the evidence ledger.</text>
 </g>
