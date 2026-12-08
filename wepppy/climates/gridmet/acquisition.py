@@ -29,6 +29,10 @@ class GridMetAcquisitionError(RuntimeError):
     """GridMET could not provide a validated response within policy bounds."""
 
 
+class GridMetRetriesExhausted(GridMetAcquisitionError):
+    """All upstream attempts failed with retryable errors."""
+
+
 class GridMetPayloadError(ValueError):
     """An upstream response did not contain the requested GridMET payload."""
 
@@ -50,7 +54,7 @@ def _retry_or_raise(
     cause: BaseException | None = None,
 ) -> None:
     if attempt + 1 >= MAX_ATTEMPTS:
-        error = GridMetAcquisitionError(
+        error = GridMetRetriesExhausted(
             f"GridMET {operation} failed after {MAX_ATTEMPTS} attempts: {reason}"
         )
         if cause is None or isinstance(cause, requests.exceptions.RequestException):
@@ -179,9 +183,25 @@ def request_single_location_json(
     sleep: Callable[[float], None] | None = None,
     admission: GridMetAdmissionConfig | None = None,
 ) -> Mapping[str, Any]:
+    def decode(content):
+        try:
+            payload = json.loads(content)
+        except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+            raise GridMetPayloadError("invalid JSON response") from exc
+        return validate_single_location_payload(
+            payload, required_series, start_date=start_date, end_date=end_date
+        )
+
+    return request_point_payload(
+        url, operation="single-location request", accept="application/json",
+        decode=decode, admission=admission, get=get, sleep=sleep,
+    )
+
+
+def request_point_payload(url, *, operation, accept, decode, admission, get=None, sleep=None):
+    """Fetch and decode one bounded response under the shared point retry policy."""
     get = requests.get if get is None else get
     sleep = time.sleep if sleep is None else sleep
-    operation = "single-location request"
     controller = _prepare_admission(admission, SINGLE_LOCATION_TIMEOUT)
     for attempt in range(MAX_ATTEMPTS):
         try:
@@ -190,7 +210,7 @@ def request_single_location_json(
                 url,
                 controller=controller,
                 request_kind="point",
-                headers={"Accept": "application/json", "referer": "https://wepp.cloud"},
+                headers={"Accept": accept, "referer": "https://wepp.cloud"},
                 timeout=SINGLE_LOCATION_TIMEOUT,
                 allow_redirects=False,
                 stream=True,
@@ -207,7 +227,7 @@ def request_single_location_json(
                     try:
                         if int(declared_length) > MAX_SINGLE_LOCATION_BYTES:
                             raise GridMetPayloadError(
-                                f"JSON response exceeds {MAX_SINGLE_LOCATION_BYTES} byte limit"
+                                f"point response exceeds {MAX_SINGLE_LOCATION_BYTES} byte limit"
                             )
                     except ValueError as exc:
                         raise GridMetPayloadError("invalid Content-Length header") from exc
@@ -218,19 +238,10 @@ def request_single_location_json(
                     content.extend(chunk)
                     if len(content) > MAX_SINGLE_LOCATION_BYTES:
                         raise GridMetPayloadError(
-                            f"JSON response exceeds {MAX_SINGLE_LOCATION_BYTES} byte limit"
+                            f"point response exceeds {MAX_SINGLE_LOCATION_BYTES} byte limit"
                         )
             # Parsing and validation do not occupy an upstream connection.
-            try:
-                payload = json.loads(content)
-            except (json.JSONDecodeError, UnicodeDecodeError) as exc:
-                raise GridMetPayloadError("invalid JSON response") from exc
-            return validate_single_location_payload(
-                payload,
-                required_series,
-                start_date=start_date,
-                end_date=end_date,
-            )
+            return decode(content)
         except GridMetPayloadError as exc:
             _retry_or_raise(
                 attempt=attempt,
