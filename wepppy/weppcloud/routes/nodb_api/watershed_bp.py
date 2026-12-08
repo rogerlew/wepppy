@@ -2,6 +2,7 @@
 
 import math
 import logging
+from time import sleep
 from pathlib import Path
 from typing import Any, Mapping
 
@@ -274,15 +275,24 @@ def report_channel(runid, config):
     )
 
 
+def _read_outlet(wd: str):
+    outlet = Watershed.getInstance(wd).outlet
+    for delay in (0.1, 0.2):
+        if outlet is not None:
+            break
+        sleep(delay)
+        outlet = Watershed.load_detached(wd).outlet
+    return outlet
+
+
 @watershed_bp.route('/runs/<string:runid>/<config>/query/outlet')
 @watershed_bp.route('/runs/<string:runid>/<config>/query/outlet/')
 @authorize_and_handle_with_exception_factory
 def query_outlet(runid, config):
     ctx = load_run_context(runid, config)
     wd = str(ctx.active_root)
-    return jsonify(Watershed.getInstance(wd)
-                        .outlet
-                        .as_dict())
+    outlet = _read_outlet(wd)
+    return jsonify(outlet.as_dict() if outlet is not None else None)
 
 
 @watershed_bp.route('/runs/<string:runid>/<config>/report/outlet')
@@ -292,8 +302,11 @@ def query_outlet(runid, config):
 def report_outlet(runid, config):
     ctx = load_run_context(runid, config)
     wd = str(ctx.active_root)
+    outlet = _read_outlet(wd)
+    if outlet is None:
+        return ''
     return render_template('reports/outlet.htm', runid=runid, config=config,
-                           outlet=Watershed.getInstance(wd).outlet,
+                           outlet=outlet,
                            ron=Ron.getInstance(wd))
 
 
