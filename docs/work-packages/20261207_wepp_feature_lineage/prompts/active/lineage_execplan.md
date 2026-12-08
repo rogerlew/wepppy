@@ -11,13 +11,16 @@ Readers need a cited history of WEPP source variants and feature transfers, cent
 - [x] (2026-12-08 UTC) Archived unchanged dissertation; authored detailed summary, funding record, bibliography, and provenance.
 - [x] (2026-12-08 UTC) Validated PDF byte identity, 315-page readback, critical-page rendering, and 31 local links/anchors.
 - [x] (2026-12-08 UTC) Prepared local commit after inspecting all nine staged paths and the matching LFS SHA-256 pointer.
+- [x] (2026-12-08 UTC) Added cited consolidation history and dated USDA/ARS open-science policy context.
 - [ ] Complete broader variant inventory and forest-centered source/feature/funding investigation.
 
 ## Plan of work and milestones
 
+The current added milestone documents USDA consolidation objectives and software/public-access/scientific-integrity policy in `docs/wepp-feature-lineage/usda-model-consolidation-and-open-science.md`, with full entries in `references.md`. Use original dated regulations, statutes, and agency research reports. Distinguish model integration from shared interfaces, public release from federal reuse, and requirements from aspirations. Resolve the newly found April 7, 2026 revision of DR 1020-006 against older NAL guidance; do not apply current rules retroactively to historical forks. Validate citations and internal links, update this plan and tracker, and commit this bounded documentation addition locally.
+
 The first milestone archives `/Users/roger/Downloads/wepp-wtm-file_0ca39514.pdf` as `docs/wepp-feature-lineage/references/oztekin-2000-wepp-wtm-dissertation.pdf`. Write provenance and checksum metadata, a consolidated `references.md`, and `variants/wepp-wtm.md`. Cover source files, hourly water balance, runoff, drainage/subirrigation, water table, capillary rise, root/ET choices, input changes, evaluation, limitations, people, institutions, financial supporters, and availability. Use the dissertation's printed page numbers with PDF page anchors; printed Arabic page n is PDF page n+25. Source code has not been recovered, so describe changes as dissertation-reported.
 
-The next milestone builds a provisional inventory before filling in all variants. Use the agreed eight-part outline in the package. Audit source and publications for each forest-lineage stage and feature transfer, then add people and funding records and cited Mermaid diagrams. Solid incorporation arrows require evidence; user assumptions and conceptual influence must be identified separately. Do not treat a Flanagan coauthorship as proof of inclusion in a particular released binary.
+The next milestone builds a provisional inventory before filling in all variants. Use the expanded nine-part outline in the package. Audit source and publications for each forest-lineage stage and feature transfer, then add people and funding records and cited Mermaid diagrams. Solid incorporation arrows require evidence; user assumptions and conceptual influence must be identified separately. Do not treat a Flanagan coauthorship as proof of inclusion in a particular released binary.
 
 ## Concrete steps and validation
 
@@ -27,18 +30,24 @@ Acceptance for this milestone is a reader-accessible detailed summary, full refe
 
 ## Surprises & Discoveries
 
+The April 7, 2026 DR 1020-006 supersedes the 2022 text still described by some NAL guidance. Its code provisions distinguish federal access from encouraged public sharing, with deployment and date conditions. The original contains inconsistent internal cross-references; cite actual subsections/pages.
+
 The filesystem has a pre-existing case-collision artifact unrelated to this task; never stage it. Appendix L uses inconsistent switch conventions and appears to contradict itself for upward-flux input. The root-depth prose may also require source clarification. Preserve these uncertainties rather than invent executable semantics.
 
 ## Decision Log
+
+On 2026-12-08 UTC, added the requested policy context using dated original authorities. Separate WWEM integration, IET/service delivery, and strategic objectives; none alone proves source ancestry. Distinguish the historical OMB pilot from current federal sharing requirements and avoid retrospective compliance judgments.
 
 On 2026-12-08 UTC, archive the user-provided dissertation unchanged with its existing notices and bibliographic provenance. Record funding only at the scope supported by its acknowledgment. Separate original-model evaluation, WEPP-WTM evaluation, and DRAINMOD modifications. This avoids transferring results or credit between distinct implementations.
 
 ## Outcomes & Retrospective
 
-Immediate archival and summary deliverables are complete locally. The source archive matches SHA-256 `ff8ed70f3f5f7a104439c18444b62d13725df69530a0f82de515a65f5c04ffc9`. Link/anchor and whitespace checks passed. Documentation lint could not run because the host interpreter lacks `typer`. Full lineage research is not complete.
+The consolidation/policy section and eleven new reference entries are complete; local links and whitespace were checked. Immediate archival and summary deliverables are complete locally. The source archive matches SHA-256 `ff8ed70f3f5f7a104439c18444b62d13725df69530a0f82de515a65f5c04ffc9`. Link/anchor and whitespace checks passed. Documentation lint could not run because the host interpreter lacks `typer`. Full lineage research is not complete.
 
 ## Idempotence, recovery, and dependencies
 
 Use existing Python, Poppler, Git, and Git LFS. Recopy only the task archive if checksum verification fails. Do not reset other files or worktrees. Stage explicit paths rather than the entire checkout. No new services or dependencies are required.
 
 Revision: 2026-12-08 UTC, initial plan for the accepted lineage scope and immediate WEPP-WTM archival milestone.
+
+Revision: 2026-12-08 UTC, expanded scope and completed consolidation/policy milestone at user request; broader lineage investigation remains open.

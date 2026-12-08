@@ -1,8 +1,8 @@
 # WEPP feature and fork lineage
 
-Status: research active; WEPP-WTM archival summary completed 2026-12-08 UTC. Broader historical evidence audit pending.
+Status: research active; WEPP-WTM archival summary completed 2026-12-08 UTC. USDA consolidation and open-science context added. Broader historical evidence audit pending.
 
-[WEPP-WTM detailed summary](variants/wepp-wtm.md) | [References](references.md) | [Dissertation archive](references/README.md)
+[USDA consolidation and open science](usda-model-consolidation-and-open-science.md) | [WEPP-WTM detailed summary](variants/wepp-wtm.md) | [References](references.md) | [Dissertation archive](references/README.md)
 
 Active plan: `docs/work-packages/20261207_wepp_feature_lineage/prompts/active/lineage_execplan.md`.
 
@@ -33,6 +33,10 @@ of features between research implementations and maintained model branches.
 - A Mermaid lineage diagram showing forks and feature transfers into NSERL
   and WEPP-Forest. Every adoption arrow must identify its destination branch;
   avoid the ambiguous phrase "main branch" when multiple repositories exist.
+
+- Dated USDA model-consolidation initiatives and objectives, plus federal, USDA,
+  and ARS software-sharing, transparency, and reproducibility policies. Distinguish
+  requirements from strategies and public release from federal reuse.
 
 ## Evidence model
 
@@ -120,7 +124,8 @@ research, funding audit, or lineage diagram is complete.
 4. Feature origins and incorporation.
 5. Lineage and feature-transfer diagrams.
 6. People, institutions, and funding.
-7. Unresolved questions.
-8. References.
+7. USDA model consolidation and open-science policy context.
+8. Unresolved questions.
+9. References.
 
 Appendix: claim-level evidence ledger with source locators and confidence.
