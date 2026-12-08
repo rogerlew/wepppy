@@ -1,0 +1,74 @@
+"""Render the evidence-backed lineage dataset using fixed-position Graphviz."""
+import json
+from pathlib import Path
+import subprocess
+
+BASE = Path(__file__).resolve().parents[1]
+FIG = BASE / 'figures'
+data = json.loads((FIG / 'lineage-timeline.json').read_text())
+H = data['height']
+lanes = {x['id']: x for x in data['lanes']}
+nodes = {x['id']: x for x in data['nodes']}
+def q(value):
+    return json.dumps(value, ensure_ascii=False)
+lines = ['digraph lineage {', 'graph [layout=neato, overlap=true, splines=true, outputorder=edgesfirst, bgcolor="white", pad="0.25", dpi=72];', 'node [fontname="Helvetica", fontsize=16, pin=true];', 'edge [arrowsize=0.6];']
+
+
+def node(id, x, y, **attrs):
+    attrs['pos'] = f'{x},{H-y}!'
+    lines.append(f'{id} [' + ','.join(f'{k}={q(str(v))}' for k,v in attrs.items()) + '];')
+
+
+def text(id, x, y, label, size=16, color='#243448'):
+    node(id,x,y,label=label,shape='plaintext',fontsize=size,fontcolor=color)
+
+# Invisible corner nodes retain a stable canvas across revisions.
+node('corner_a',0,0,shape='point',width=0,label='',style='invis')
+node('corner_b',data['width'],H,shape='point',width=0,label='',style='invis')
+text('title',data['width']/2,28,data['title'],30)
+text('subtitle',data['width']/2,64,'NSERL contributions and research derivatives • Forest lineage emphasized • Evidence through December 7, 2026',17,'#526174')
+for i,(x,year) in enumerate(data['ticks']):
+    text('year'+str(i),x,105,year,16,'#58677b')
+    node('gridtop'+str(i),x,122,shape='point',width=0,label='',style='invis')
+    node('gridbot'+str(i),x,1410,shape='point',width=0,label='',style='invis')
+    lines.append(f'gridtop{i} -> gridbot{i} [pos="{x},{H-122} {x},{H-500} {x},{H-1100} {x},{H-1410}", color="#edf0f4", penwidth=0.7, arrowhead=none];')
+for lane in data['lanes']:
+    text('lane_'+lane['id'],125,lane['y'],lane['label'],19,lane['color'])
+for item in data['nodes']:
+    lane=lanes[item['lane']];x=item['x'];y=lane['y'];color=lane['color']
+    ref=' / '.join(item['refs'])
+    label=item['label']+'\n'+ref
+    node(item['id'],x,y,shape='circle',width=0.17,height=0.17,fixedsize='true',label='',color=color,penwidth=2.2,style='filled',fillcolor='white' if item['kind']=='publication' else color,tooltip=str(item['year'])+': '+item['label'].replace('\n',' ')+'; '+ref,URL='../evidence-ledger.md',target='_top')
+    text('label_'+item['id'],x+item.get('label_dx',0),y+item.get('label_dy',53 if item['below'] else -53),label,15)
+for i,edge in enumerate(data['edges']):
+    a=nodes[edge['source']];b=nodes[edge['target']]
+    x1=a['x'];y1=H-lanes[a['lane']]['y'];x2=b['x'];y2=H-lanes[b['lane']]['y']
+    kind=edge['kind'];color=lanes[b['lane']]['color']
+    style='dashed' if kind=='uncertain' else 'solid'
+    width=1.5 if kind=='uncertain' else (3.6 if b['lane'] in {'nserl','forest'} else 2.4)
+    arrow='vee' if kind=='transfer' else 'none'
+    # Explicit Bezier controls retain horizontal branch-lane entry/exit.
+    if edge.get('via') is not None:
+        via=edge['via'];points=[(x1,y1),(via,y1),(via,y2),(x2,y2)]
+    elif x1==x2:
+        points=[(x1,y1),(x1,y1+(y2-y1)/3),(x2,y1+2*(y2-y1)/3),(x2,y2)]
+    else:
+        d=(x2-x1)*0.48;points=[(x1,y1),(x1+d,y1),(x2-d,y2),(x2,y2)]
+    tip = ''
+    if kind=='transfer':
+        dx=x2-points[-2][0];dy=y2-points[-2][1];length=(dx*dx+dy*dy)**0.5
+        ux=dx/length;uy=dy/length
+        points[-1]=(x2-14*ux,y2-14*uy)
+        tip=f'e,{x2-6*ux},{y2-6*uy} '
+    pos=tip+' '.join(f'{x:.2f},{y:.2f}' for x,y in points)
+    refs=' / '.join(edge['refs'])
+    lines.append(f'{a["id"]} -> {b["id"]} [pos={q(pos)},color={q(color)},style={q(style)},penwidth={width},arrowhead={q(arrow)},tooltip={q(kind+": "+refs)},URL="../evidence-ledger.md"];')
+text('legend',data['width']/2,1450,'●  Source milestone     ○  Publication / reported model     ━  Documented lineage     →  Feature or component incorporation     ┄  Research link / uncertain ancestry',16)
+text('footer',data['width']/2,1486,data['note'],15,'#526174')
+text('footer2',data['width']/2,1510,'Year labels identify evidence milestones, not necessarily the first implementation. Baseflow is not in NSERL. E-numbers refer to the evidence ledger.',15,'#526174')
+lines.append('}')
+(FIG/'lineage-timeline.dot').write_text('\n'.join(lines)+'\n')
+for fmt in ['svg','png']:
+    subprocess.run(['neato','-n2','-T'+fmt,str(FIG/'lineage-timeline.dot'),'-o',str(FIG/('lineage-timeline.'+fmt))],check=True)
+print(subprocess.check_output(['neato','-V'],stderr=subprocess.STDOUT,text=True).strip())
+print('Rendered',FIG/'lineage-timeline.svg')

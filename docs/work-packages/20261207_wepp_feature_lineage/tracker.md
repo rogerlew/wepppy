@@ -33,3 +33,7 @@ Completed five-tree feature matrix and normalized `grna.for` comparison, direct 
 ## Section 5 diagram direction — December 7, 2026 Pacific
 
 Recorded user requirement for one dated Git-style branch/merge diagram. Compared official Mermaid gitGraph documentation with Graphviz lineage/positioning/SVG capabilities; recommend Graphviz as a standalone authoring candidate, not a runtime dependency. Existing two flowcharts remain until the replacement is authored and visually checked. No packages installed.
+
+## Unified section 5 figure — December 7, 2026 Pacific
+
+Replaced both Mermaid diagrams with a single Graphviz branch/merge timeline. NSERL and Forest lanes are prominent; source/publication markers, incorporation arrows, uncertain links, and endpoints are explained. Retained JSON, DOT, renderer, SVG and PNG. Visually inspected final image after correcting Unicode escaping and label collisions; renderer produces no warnings. Validated evidence IDs, chronological edge ordering, local links and SVG XML; regenerated artifact hashes matched. No application dependencies or model code changed.

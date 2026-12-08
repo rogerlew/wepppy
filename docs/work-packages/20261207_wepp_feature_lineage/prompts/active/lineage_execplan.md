@@ -14,6 +14,7 @@ Readers need a cited history of WEPP source variants and feature transfers, cent
 - [x] (2026-12-08 UTC) Added cited consolidation history and dated USDA/ARS open-science policy context.
 - [x] (2026-12-08 UTC) Completed all nine sections of the first full report draft, two Mermaid diagrams, twenty evidence records, and expanded bibliography.
 - [x] (December 7, 2026 Pacific) Completed reproducible five-tree source matrix, DEP patch audit, and WQ ancestry/build-pin audit.
+- [x] (December 7, 2026 Pacific) Replaced section 5 with one Graphviz timeline; retained JSON/DOT/generator and visually checked SVG/PNG output.
 - [ ] Complete exhaustive historical source/first-release/funding audit for the explicitly unresolved records.
 
 ## Plan of work and milestones
@@ -73,3 +74,9 @@ User authorized clones in `~/src/` and asked to proceed. Reuse and fetch the exi
 ## Timeline design correction — December 7, 2026 Pacific
 
 User now wants one chronological Git-style branch/merge diagram in section 5, replacing the two draft flowcharts. Tool research favors Graphviz for an exportable dated figure with independent uncertainty/feature-transfer edge styling; Mermaid gitGraph is the simpler alternative. Requirement and official references are durable in the research brief. No renderer installed and no replacement figure claimed complete. Next diagram milestone: create a dated event/edge dataset from the ledger, generate one figure, visually verify labels/paths/date alignment, then replace section 5. Avoid fabricating merge dates or a baseflow-to-NSERL transfer.
+
+## Unified timeline implementation — December 7, 2026 Pacific
+
+Graphviz 16.1.2 is installed with user authorization. Replace section 5 with one SVG/PNG figure generated from a versioned event/edge dataset. Use ordered year columns (explicitly not a proportional elapsed-time scale), Git-style branch lanes, strong NSERL/Forest emphasis, and source/publication/uncertainty styling. Keep evidence IDs on milestones and in edge metadata. Date research milestones separately from integrated source; do not invent fork dates or imply that an endpoint means abandonment. Render and visually inspect the actual artifact before delivery, validate evidence links and generator reproducibility, then commit the figure, sources, and tracking updates.
+
+Unified-timeline outcome: section 5 now contains one figure plus a reading guide. Retained JSON event/edge evidence, generated DOT, SVG, PNG, and generator. Corrected Unicode escaping and label/connector overlaps after visual inspection. Graphviz rendering completes without warnings. Evidence IDs, chronological edge ordering, local links, SVG parsing, and deterministic regeneration checked. No runtime model changes.

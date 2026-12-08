@@ -90,48 +90,21 @@ WEPPcloud is the surrounding modeling platform. Its published model description 
 
 The “Miller fix” needs a narrower formulation. The inspected NSERL source retains Dun's dynamic-storage changes, and the entire `grna.for` is unchanged across four preserved snapshots. E21. Dobre et al. (2022), however, still discuss an infiltration flag identified by Miller et al. (2011) as a possible contributor to wet-climate runoff overprediction. Presence of one correction therefore does not prove complete resolution of every saturation-related infiltration problem. Credit the code author supported by source, and retain the exact correspondence between the paper's issue and the source correction as unresolved. E20.
 
-## 5. Lineage and feature-transfer diagrams
+## 5. Chronological branch and incorporation history
 
-Solid arrows below indicate source or publication evidence of an implementation relationship; the label identifies which. Dotted arrows indicate scientific contribution or unresolved historical ancestry. An arrow does not mean that the entire source tree was merged. Every edge has an evidence-ledger ID.
+The single figure below combines the model families and feature contributions into a Git-style history. **Read left to right through dated evidence milestones.** The blue lane is NSERL; the purple lane follows groundwater/baseflow research into the integrated Forest source. Groundwater/baseflow has no incorporation connection back to NSERL.
 
-```mermaid
-flowchart TD
-  N["NSERL WEPP family"]
-  DH["Hall numerical contributions, 2000"]
-  DH -->|"E01 source: retained in 2024"| N
-  D["Dun forest hydrology, 2008/2009"]
-  D -->|"E02 paper: WEPP v2008.9"| N
-  UI["WEPP-UI hydrology, published 2015"]
-  UI -->|"E04/E21 UI path by inspected 2012.8"| N
-  UI -.->|"E03/E07 shared path; exact ancestry unresolved"| F0
-  B["Baseflow research, 2013 and 2016"]
-  B -.->|"E05/E06 science; integration date unresolved"| F0
-  F0["Srivastava integrated source, May 2020"]
-  N -.->|"E08 baseline correspondence; fork point unresolved"| F0
-  F0 -->|"E07/E09 Git history"| F["WEPP-Forest maintained source"]
-  N -->|"E10 imported source plus local changes"| DEP["Daily Erosion Project WEPP"]
-  CE["WEPP_CE and CO2: separate features"]
-  CE -->|"E17/E21 source capabilities by 2023.017"| N
-  WQ["WEPP-WQ chemistry lineage"]
-  WQ -->|"E23 Git ancestry"| WQD["Lew WQ chemistry derivative, Dec 2026"]
-  WQD -->|"E18/E23 pinned source plus host patches"| FW["Forest optional WQ build, 2026"]
-  F -->|"E18 Forest host"| FW
-```
+![WEPP timeline showing NSERL, Forest, and research branches, with documented incorporation and uncertain connections](figures/lineage-timeline.svg)
 
-The satellite diagram identifies additional implementation branches without implying they are ancestors of Forest:
+[Open the full-size SVG](figures/lineage-timeline.svg) · [PNG version](figures/lineage-timeline.png) · [Evidence ledger](evidence-ledger.md)
 
-```mermaid
-flowchart LR
-  N97["WEPP 97.3"] -->|"E11 dissertation-reported"| WTM["WEPP-WTM, 2000"]
-  N04["WEPP 2004.7"] -->|"E14 paper: extracted routines"| HE["WEPP-HE"]
-  HE -->|"E14 paper: coupling"| VIC["VIC-WEPP, 2010"]
-  NC["WEPP components"] -->|"E12 paper: modular integration"| OMS["OMS-WWEM"]
-  NC -->|"E13 project report: integration"| WP["WEPS-based WWEM"]
-  NW["WEPP plus SWAT routines"] -->|"E15 publications and repository"| WQ["WEPP-WQ"]
-  NF["WEPP hydraulics"] -.->|"E16 paper; source package unresolved"| FR["Heterogeneous flow-resistance variant"]
-```
+**How to read the history.** Filled circles identify inspected source or source-attributed changes; hollow circles identify publications or reported model versions. Solid connections indicate documented lineage or component derivation. Arrowheads identify incorporation into another implementation, including NSERL features, DEP source updates, and the optional Forest WQ host. Dashed connections indicate a research relationship or unresolved source ancestry. These symbols describe software history; they do not claim that every historical change was a literal Git merge.
 
-No return arrow is drawn from WTM or WWEM to NSERL or Forest because incorporation has not been established. The absence of an arrow is an evidence gap, not proof that no exchange occurred.
+**Dates and uncertainty.** Horizontal spacing is arranged for readability, not proportional elapsed time; multiple late-2026 milestones occupy an expanded final interval. A year identifies the evidence milestone, not necessarily the first implementation. The 2012.8 UI marker and the 2023 CO₂/channel-erodibility marker are oldest-inspected-source bounds. Dashed departures from the NSERL lane identify the source family; their attachment points do not establish a parent release or fork date. Endpoints for WTM and WWEM mean the last evidence shown, not termination or abandonment. The WEPP-HE extraction and VIC coupling share one 2010 publication marker but remain distinct computational objects.
+
+**Principal relationships.** Hall's safeguards and Dun's forest hydrology appear on the NSERL lane as incorporated contributions. WEPP-UI functionality is present in the inspected 2012.8 source, while its 2015 paper is a separate milestone. The 2013 and 2016 groundwater studies lead to the May 2020 integrated Forest source through dashed research links: the exact integration date remains unresolved. The later Forest line is source-confirmed, including the December 2026 WQ host consuming Lew's chemistry derivative of McGehee WQ. No return merge from WTM or WWEM is asserted. Evidence IDs on milestones and in SVG connection tooltips link this synthesis to [E01–E23](evidence-ledger.md).
+
+The figure is reproducible from the [event and edge dataset](figures/lineage-timeline.json) using the [Graphviz renderer](tools/render_lineage_timeline.py); the generated [DOT source](figures/lineage-timeline.dot) is also retained. Rendering uses Graphviz 16.1.2 and fixed positions so revisions preserve lane and date alignment.
 
 ## 6. People, institutions, dates, and funding
 

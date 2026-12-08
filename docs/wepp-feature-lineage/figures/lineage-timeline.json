@@ -1,0 +1,752 @@
+{
+  "title": "WEPP feature and fork lineage",
+  "width": 3100,
+  "height": 1530,
+  "lanes": [
+    {
+      "id": "wtm",
+      "label": "WEPP-WTM",
+      "y": 150,
+      "color": "#826641"
+    },
+    {
+      "id": "dep",
+      "label": "Daily Erosion",
+      "y": 260,
+      "color": "#64748b"
+    },
+    {
+      "id": "nserl",
+      "label": "NSERL WEPP",
+      "y": 370,
+      "color": "#176b9a"
+    },
+    {
+      "id": "ui",
+      "label": "WEPP-UI",
+      "y": 510,
+      "color": "#439589"
+    },
+    {
+      "id": "forest",
+      "label": "Baseflow \u2192 Forest",
+      "y": 660,
+      "color": "#7b3fac"
+    },
+    {
+      "id": "wq",
+      "label": "WEPP-WQ",
+      "y": 830,
+      "color": "#b57920"
+    },
+    {
+      "id": "he",
+      "label": "WEPP-HE / VIC",
+      "y": 990,
+      "color": "#427997"
+    },
+    {
+      "id": "oms",
+      "label": "OMS-WWEM",
+      "y": 1110,
+      "color": "#737b48"
+    },
+    {
+      "id": "weps",
+      "label": "WEPS-based WWEM",
+      "y": 1230,
+      "color": "#737b48"
+    },
+    {
+      "id": "res",
+      "label": "Flow resistance",
+      "y": 1350,
+      "color": "#9c6478"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "n97",
+      "lane": "nserl",
+      "x": 280,
+      "year": 1997,
+      "label": "WEPP 97.3",
+      "refs": [
+        "E11"
+      ],
+      "kind": "publication",
+      "below": false
+    },
+    {
+      "id": "hall",
+      "lane": "nserl",
+      "x": 460,
+      "year": 2000,
+      "label": "Hall numerical fixes",
+      "refs": [
+        "E01"
+      ],
+      "kind": "source",
+      "below": false
+    },
+    {
+      "id": "n04",
+      "lane": "nserl",
+      "x": 650,
+      "year": 2004,
+      "label": "WEPP 2004.7",
+      "refs": [
+        "E02",
+        "E14"
+      ],
+      "kind": "publication",
+      "below": false
+    },
+    {
+      "id": "dun",
+      "lane": "nserl",
+      "x": 840,
+      "year": 2008,
+      "label": "Dun forest hydrology\nv2008.9",
+      "refs": [
+        "E02"
+      ],
+      "kind": "publication",
+      "below": false
+    },
+    {
+      "id": "n10",
+      "lane": "nserl",
+      "x": 1020,
+      "year": 2010,
+      "label": "2010.1 snapshot\nDun storage correction",
+      "refs": [
+        "E20",
+        "E21"
+      ],
+      "kind": "source",
+      "below": true
+    },
+    {
+      "id": "n12",
+      "lane": "nserl",
+      "x": 1230,
+      "year": 2012,
+      "label": "2012.8 snapshot\nUI activation present",
+      "refs": [
+        "E04",
+        "E21"
+      ],
+      "kind": "source",
+      "below": false
+    },
+    {
+      "id": "n23",
+      "lane": "nserl",
+      "x": 2100,
+      "year": 2023,
+      "label": "2023.017: CO\u2082 inputs\nand daily channel erodibility",
+      "refs": [
+        "E17",
+        "E21"
+      ],
+      "kind": "source",
+      "below": false
+    },
+    {
+      "id": "n24",
+      "lane": "nserl",
+      "x": 2280,
+      "year": 2024,
+      "label": "2024 snapshot\nfeatures retained",
+      "refs": [
+        "E17",
+        "E21"
+      ],
+      "kind": "source",
+      "below": true
+    },
+    {
+      "id": "wtm",
+      "lane": "wtm",
+      "x": 460,
+      "year": 2000,
+      "label": "Oztekin dissertation\ndrainage / water table",
+      "refs": [
+        "E11"
+      ],
+      "kind": "publication",
+      "below": true,
+      "label_dx": 170,
+      "label_dy": 0
+    },
+    {
+      "id": "dep14",
+      "lane": "dep",
+      "x": 1440,
+      "year": 2014,
+      "label": "2010.1 source imported\nDEP local changes",
+      "refs": [
+        "E10",
+        "E21"
+      ],
+      "kind": "source",
+      "below": false
+    },
+    {
+      "id": "dep24",
+      "lane": "dep",
+      "x": 2350,
+      "year": 2024,
+      "label": "2024 import + patches\nHerzmann (akrherz)",
+      "refs": [
+        "E10",
+        "E22"
+      ],
+      "kind": "source",
+      "below": false
+    },
+    {
+      "id": "ui12",
+      "lane": "ui",
+      "x": 1230,
+      "year": 2012,
+      "label": "UI functionality\npresent by 2012.8",
+      "refs": [
+        "E04",
+        "E21"
+      ],
+      "kind": "source",
+      "below": false,
+      "label_dx": -135,
+      "label_dy": 0
+    },
+    {
+      "id": "ui15",
+      "lane": "ui",
+      "x": 1510,
+      "year": 2015,
+      "label": "Boll et al. paper\nvariable source areas",
+      "refs": [
+        "E03"
+      ],
+      "kind": "publication",
+      "below": true
+    },
+    {
+      "id": "bf13",
+      "lane": "forest",
+      "x": 1370,
+      "year": 2013,
+      "label": "Srivastava et al.\nbaseflow study",
+      "refs": [
+        "E05"
+      ],
+      "kind": "publication",
+      "below": true
+    },
+    {
+      "id": "bf16",
+      "lane": "forest",
+      "x": 1650,
+      "year": 2016,
+      "label": "Tahoe study\nbaseflow post-processing",
+      "refs": [
+        "E06"
+      ],
+      "kind": "publication",
+      "below": true
+    },
+    {
+      "id": "f20",
+      "lane": "forest",
+      "x": 1880,
+      "year": 2020,
+      "label": "Integrated baseflow + P\nfirst source import, May 15",
+      "refs": [
+        "E07"
+      ],
+      "kind": "source",
+      "below": false
+    },
+    {
+      "id": "f26",
+      "lane": "forest",
+      "x": 2570,
+      "year": 2026,
+      "label": "Forest revisions\nhydrology / routing",
+      "refs": [
+        "E09"
+      ],
+      "kind": "source",
+      "below": true
+    },
+    {
+      "id": "fwq",
+      "lane": "forest",
+      "x": 2860,
+      "year": 2026,
+      "label": "Optional Forest WQ host\nDecember 2026",
+      "refs": [
+        "E18",
+        "E23"
+      ],
+      "kind": "source",
+      "below": false
+    },
+    {
+      "id": "wq11",
+      "lane": "wq",
+      "x": 1130,
+      "year": 2011,
+      "label": "Savabi et al.\nearly WQ development",
+      "refs": [
+        "E15"
+      ],
+      "kind": "publication",
+      "below": true
+    },
+    {
+      "id": "wq23",
+      "lane": "wq",
+      "x": 2100,
+      "year": 2023,
+      "label": "McGehee et al.\nexpanded WQ model",
+      "refs": [
+        "E15"
+      ],
+      "kind": "publication",
+      "below": true
+    },
+    {
+      "id": "wq26",
+      "lane": "wq",
+      "x": 2690,
+      "year": 2026,
+      "label": "Lew chemistry fork\nDecember 4\u20136",
+      "refs": [
+        "E23"
+      ],
+      "kind": "source",
+      "below": true
+    },
+    {
+      "id": "vic",
+      "lane": "he",
+      "x": 1020,
+      "year": 2010,
+      "label": "WEPP-HE from v2004.7\nVIC\u2013WEPP: 2010 paper",
+      "refs": [
+        "E14"
+      ],
+      "kind": "publication",
+      "below": false,
+      "label_dx": 170,
+      "label_dy": 0
+    },
+    {
+      "id": "oms",
+      "lane": "oms",
+      "x": 1130,
+      "year": 2011,
+      "label": "OMS integration\nWEPP + WEPS + RZWQM2",
+      "refs": [
+        "E12"
+      ],
+      "kind": "publication",
+      "below": false,
+      "label_dx": 170,
+      "label_dy": 0
+    },
+    {
+      "id": "weps",
+      "lane": "weps",
+      "x": 1230,
+      "year": 2012,
+      "label": "WEPS-based prototype\nreported in 2012",
+      "refs": [
+        "E13"
+      ],
+      "kind": "publication",
+      "below": false,
+      "label_dx": 170,
+      "label_dy": 0
+    },
+    {
+      "id": "res18",
+      "lane": "res",
+      "x": 1750,
+      "year": 2018,
+      "label": "Papanicolaou et al.\nvariable flow resistance",
+      "refs": [
+        "E16"
+      ],
+      "kind": "publication",
+      "below": false,
+      "label_dx": 170,
+      "label_dy": 0
+    },
+    {
+      "id": "wq25",
+      "lane": "wq",
+      "x": 2450,
+      "year": 2025,
+      "label": "McGehee source\nd9f5097 (2025)",
+      "refs": [
+        "E15",
+        "E23"
+      ],
+      "kind": "source",
+      "below": false
+    }
+  ],
+  "edges": [
+    {
+      "source": "n97",
+      "target": "hall",
+      "refs": [
+        "E01",
+        "E02",
+        "E21"
+      ],
+      "kind": "lineage",
+      "via": null
+    },
+    {
+      "source": "hall",
+      "target": "n04",
+      "refs": [
+        "E01",
+        "E02",
+        "E21"
+      ],
+      "kind": "lineage",
+      "via": null
+    },
+    {
+      "source": "n04",
+      "target": "dun",
+      "refs": [
+        "E01",
+        "E02",
+        "E21"
+      ],
+      "kind": "lineage",
+      "via": null
+    },
+    {
+      "source": "dun",
+      "target": "n10",
+      "refs": [
+        "E01",
+        "E02",
+        "E21"
+      ],
+      "kind": "lineage",
+      "via": null
+    },
+    {
+      "source": "n10",
+      "target": "n12",
+      "refs": [
+        "E01",
+        "E02",
+        "E21"
+      ],
+      "kind": "lineage",
+      "via": null
+    },
+    {
+      "source": "n12",
+      "target": "n23",
+      "refs": [
+        "E01",
+        "E02",
+        "E21"
+      ],
+      "kind": "lineage",
+      "via": null
+    },
+    {
+      "source": "n23",
+      "target": "n24",
+      "refs": [
+        "E01",
+        "E02",
+        "E21"
+      ],
+      "kind": "lineage",
+      "via": null
+    },
+    {
+      "source": "n97",
+      "target": "wtm",
+      "refs": [
+        "E11"
+      ],
+      "kind": "reported",
+      "via": null
+    },
+    {
+      "source": "n10",
+      "target": "dep14",
+      "refs": [
+        "E10",
+        "E21"
+      ],
+      "kind": "lineage",
+      "via": 1080
+    },
+    {
+      "source": "dep14",
+      "target": "dep24",
+      "refs": [
+        "E10",
+        "E22"
+      ],
+      "kind": "lineage",
+      "via": null
+    },
+    {
+      "source": "n24",
+      "target": "dep24",
+      "refs": [
+        "E10",
+        "E22"
+      ],
+      "kind": "transfer",
+      "via": null
+    },
+    {
+      "source": "ui12",
+      "target": "n12",
+      "refs": [
+        "E04",
+        "E21"
+      ],
+      "kind": "transfer",
+      "via": null
+    },
+    {
+      "source": "ui12",
+      "target": "ui15",
+      "refs": [
+        "E03",
+        "E04"
+      ],
+      "kind": "uncertain",
+      "via": null
+    },
+    {
+      "source": "ui15",
+      "target": "f20",
+      "refs": [
+        "E03",
+        "E07"
+      ],
+      "kind": "uncertain",
+      "via": null
+    },
+    {
+      "source": "n12",
+      "target": "f20",
+      "refs": [
+        "E08"
+      ],
+      "kind": "uncertain",
+      "via": null
+    },
+    {
+      "source": "bf13",
+      "target": "bf16",
+      "refs": [
+        "E05",
+        "E06"
+      ],
+      "kind": "uncertain",
+      "via": null
+    },
+    {
+      "source": "bf16",
+      "target": "f20",
+      "refs": [
+        "E06",
+        "E07"
+      ],
+      "kind": "uncertain",
+      "via": null
+    },
+    {
+      "source": "f20",
+      "target": "f26",
+      "refs": [
+        "E07",
+        "E09"
+      ],
+      "kind": "lineage",
+      "via": null
+    },
+    {
+      "source": "f26",
+      "target": "fwq",
+      "refs": [
+        "E18"
+      ],
+      "kind": "lineage",
+      "via": null
+    },
+    {
+      "source": "n04",
+      "target": "vic",
+      "refs": [
+        "E14"
+      ],
+      "kind": "reported",
+      "via": null
+    },
+    {
+      "source": "n04",
+      "target": "oms",
+      "refs": [
+        "E12"
+      ],
+      "kind": "uncertain",
+      "via": 900
+    },
+    {
+      "source": "n04",
+      "target": "weps",
+      "refs": [
+        "E13"
+      ],
+      "kind": "uncertain",
+      "via": 760
+    },
+    {
+      "source": "n04",
+      "target": "wq11",
+      "refs": [
+        "E15"
+      ],
+      "kind": "uncertain",
+      "via": 710
+    },
+    {
+      "source": "wq11",
+      "target": "wq23",
+      "refs": [
+        "E15"
+      ],
+      "kind": "uncertain",
+      "via": null
+    },
+    {
+      "source": "wq26",
+      "target": "fwq",
+      "refs": [
+        "E18",
+        "E23"
+      ],
+      "kind": "transfer",
+      "via": null
+    },
+    {
+      "source": "n12",
+      "target": "res18",
+      "refs": [
+        "E16"
+      ],
+      "kind": "uncertain",
+      "via": 1540
+    },
+    {
+      "source": "wq23",
+      "target": "wq25",
+      "refs": [
+        "E15"
+      ],
+      "kind": "uncertain",
+      "via": null
+    },
+    {
+      "source": "wq25",
+      "target": "wq26",
+      "refs": [
+        "E23"
+      ],
+      "kind": "lineage",
+      "via": null
+    }
+  ],
+  "ticks": [
+    [
+      280,
+      "1997"
+    ],
+    [
+      460,
+      "2000"
+    ],
+    [
+      650,
+      "2004"
+    ],
+    [
+      840,
+      "2008"
+    ],
+    [
+      1020,
+      "2010"
+    ],
+    [
+      1130,
+      "2011"
+    ],
+    [
+      1230,
+      "2012"
+    ],
+    [
+      1370,
+      "2013"
+    ],
+    [
+      1440,
+      "2014"
+    ],
+    [
+      1510,
+      "2015"
+    ],
+    [
+      1650,
+      "2016"
+    ],
+    [
+      1750,
+      "2018"
+    ],
+    [
+      1880,
+      "2020"
+    ],
+    [
+      2100,
+      "2023"
+    ],
+    [
+      2280,
+      "2024"
+    ],
+    [
+      2450,
+      "2025"
+    ],
+    [
+      2720,
+      "2026"
+    ]
+  ],
+  "note": "Chronological milestone columns; spacing is not proportional to elapsed time. Endpoints mean last evidence shown, not project termination."
+}
