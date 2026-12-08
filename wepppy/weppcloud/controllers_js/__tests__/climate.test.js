@@ -694,6 +694,31 @@ describe("Climate controller", () => {
         expect(document.querySelector("[data-climate-current-cli] code").textContent).toBe("new&safe.cli");
     });
 
+    test.each(["build", "upload_cli"])("%s ignores the previous completion before enqueue returns", async action => {
+        const submit = action === "build" ? postJsonMock : requestMock;
+        let accept;
+        submit.mockImplementationOnce(() => new Promise(resolve => { accept = resolve; }));
+        controlBaseInstance.set_rq_job_id.mockImplementation((self, jobId) => { self.rq_job_id = jobId; });
+        climate.rq_job_id = "previous";
+        document.getElementById("info").textContent = "Previous report";
+
+        climate[action]();
+        climate.triggerEvent("CLIMATE_BUILD_TASK_COMPLETED", { job_id: "previous" });
+        await Promise.resolve();
+        expect(document.getElementById("info").textContent).toBe("");
+        expect(requestMock.mock.calls.filter(([url]) => url === "report/climate/")).toHaveLength(0);
+
+        accept({ body: { job_id: "replacement" } });
+        await Promise.resolve();
+        climate.report();
+        climate.triggerEvent("CLIMATE_BUILD_TASK_COMPLETED", { job_id: "previous" });
+        await Promise.resolve();
+        expect(document.getElementById("info").textContent).toBe("");
+        climate.triggerEvent("CLIMATE_BUILD_TASK_COMPLETED", { job_id: "replacement" });
+        await Promise.resolve();
+        expect(document.getElementById("info").textContent).toBe("Report");
+    });
+
     test("accepted upload invalidates the report from a previous completion", async () => {
         let finishOlder;
         document.getElementById("info").textContent = "Previous accepted climate";

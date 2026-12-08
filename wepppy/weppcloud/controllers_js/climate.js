@@ -266,6 +266,13 @@ var Climate = (function () {
         var statusAdapter = createLegacyAdapter(statusElement);
         var stacktraceAdapter = createLegacyAdapter(stacktraceElement);
         var reportRequest = 0;
+        var pendingReport = null;
+
+        function beginClimateSubmission() {
+            reportRequest += 1;
+            pendingReport = { jobId: null };
+            return pendingReport;
+        }
 
         climate.on_job_details_unavailable = function () {
             if (rqJobElement) {
@@ -1019,6 +1026,9 @@ var Climate = (function () {
         };
 
         climate.report = function () {
+            if (pendingReport) {
+                return;
+            }
             var requestId = ++reportRequest;
             var project = window.Project && typeof window.Project.getInstance === "function" ? window.Project.getInstance() : null;
             http.request(url_for_run("report/climate/"), { params: {}, method: "GET" })
@@ -1107,7 +1117,7 @@ var Climate = (function () {
             climate.connect_status_stream(climate);
 
             var taskMsg = "Building climate";
-            reportRequest += 1;
+            var submission = beginClimateSubmission();
             climate.reset_panel_state(climate, { taskMessage: taskMsg });
 
             var payload = climate.mergeYearBoundsPayload(forms.serializeForm(formElement, { format: "json" }));
@@ -1119,10 +1129,11 @@ var Climate = (function () {
                 { form: formElement }
             )
                 .then(function (response) {
+                    if (pendingReport !== submission) { return; }
                     var body = response.body || {};
                     if (body.job_id) {
                         resetCompletionSeen();
-                        reportRequest += 1;
+                        submission.jobId = body.job_id;
                         var message = "build_climate job submitted: " + body.job_id;
                         statusAdapter.html(message);
                         climate.appendStatus(message);
@@ -1135,6 +1146,7 @@ var Climate = (function () {
                     climate.events.emit("climate:build:failed", { payload: payload, response: body });
                 })
                 .catch(function (error) {
+                    if (pendingReport !== submission) { return; }
                     handleError(error);
                     climate.events.emit("climate:build:failed", { payload: payload, error: error });
                 });
@@ -1147,7 +1159,7 @@ var Climate = (function () {
             climate.connect_status_stream(climate);
 
             var taskMsg = "Uploading climate CLI";
-            reportRequest += 1;
+            var submission = beginClimateSubmission();
             climate.reset_panel_state(climate, { taskMessage: taskMsg, hintTarget: climate.hintUpload });
             var formData = new FormData(formElement);
             http.requestWithSessionToken(url_for_run("tasks/upload-cli/", { prefix: "/rq-engine/api" }), {
@@ -1155,10 +1167,11 @@ var Climate = (function () {
                 body: formData,
                 form: formElement
             }).then(function (response) {
+                if (pendingReport !== submission) { return; }
                 var body = response.body || {};
                 resetCompletionSeen();
                 if (body.job_id) {
-                    reportRequest += 1;
+                    submission.jobId = body.job_id;
                     var message = "upload_cli job submitted: " + body.job_id;
                     statusAdapter.html(message);
                     climate.appendStatus(message);
@@ -1172,10 +1185,12 @@ var Climate = (function () {
                     climate.events.emit("climate:upload:completed", { job_id: body.job_id });
                     return;
                 }
+                pendingReport = null;
                 climate.appendStatus("User-defined climate uploaded successfully.");
                 climate.triggerEvent("CLIMATE_BUILD_TASK_COMPLETED", body);
                 climate.events.emit("climate:upload:completed", body);
             }).catch(function (error) {
+                if (pendingReport !== submission) { return; }
                 handleError(error);
                 climate.events.emit("climate:upload:failed", { error: error });
             });
@@ -1301,6 +1316,13 @@ var Climate = (function () {
             } else if (normalized === "CLIMATE_SETSTATION_TASK_COMPLETED") {
                 climate.viewStationMonthlies();
             } else if (normalized === "CLIMATE_BUILD_TASK_COMPLETED" || normalized === "CLIMATE_BUILD_COMPLETE") {
+                if (pendingReport) {
+                    if (!pendingReport.jobId || pendingReport.jobId !== climate.rq_job_id ||
+                        (payload && payload.job_id && payload.job_id !== pendingReport.jobId)) {
+                        return;
+                    }
+                    pendingReport = null;
+                }
                 if (climate._completion_seen) {
                     return baseTriggerEvent(eventName, payload);
                 }
