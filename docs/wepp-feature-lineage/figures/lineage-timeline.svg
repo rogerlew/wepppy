@@ -95,9 +95,9 @@
 <path fill="none" stroke="#edf0f4" stroke-width="0.7" d="M2720.36,-1408.36C2720.36,-1030.36 2720.36,-430.36 2720.36,-120.36"/>
 </g>
 <!-- n97&#45;&gt;hall -->
-<g id="edge53" class="edge">
+<g id="edge52" class="edge">
 <title>n97&#45;&gt;hall</title>
-<g id="a_edge53"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E24">
+<g id="a_edge52"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E24">
 <path fill="none" stroke="#439589" stroke-width="1.5" stroke-dasharray="5,2" d="M280.36,-1160.36C366.76,-1160.36 373.96,-1020.36 460.36,-1020.36"/>
 </a>
 </g>
@@ -119,50 +119,50 @@
 </g>
 </g>
 <!-- hall&#45;&gt;dun -->
-<g id="edge49" class="edge">
+<g id="edge48" class="edge">
 <title>hall&#45;&gt;dun</title>
-<g id="a_edge49"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E01 / E02">
+<g id="a_edge48"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E01 / E02">
 <path fill="none" stroke="#439589" stroke-width="1.5" stroke-dasharray="5,2" d="M460.36,-1020.36C642.76,-1020.36 657.96,-1020.36 840.36,-1020.36"/>
 </a>
 </g>
 </g>
 <!-- hall&#45;&gt;nhall -->
-<g id="edge46" class="edge">
+<g id="edge45" class="edge">
 <title>hall&#45;&gt;nhall</title>
-<g id="a_edge46"><a xlink:href="../evidence-ledger.md" xlink:title="transfer: E01">
+<g id="a_edge45"><a xlink:href="../evidence-ledger.md" xlink:title="transfer: E01">
 <path fill="none" stroke="#176b9a" stroke-width="3.6" d="M460.36,-1020.36C460.36,-1067.03 460.36,-1113.69 460.36,-1146.36"/>
 <polygon fill="#176b9a" stroke="#176b9a" stroke-width="3.6" points="460.36,-1151.14 456.31,-1145.14 459.06,-1151.36 459.06,-1145.14 460.36,-1145.14 461.66,-1145.14 461.66,-1151.36 464.41,-1145.14 460.36,-1151.14"/>
 </a>
 </g>
 </g>
 <!-- n04&#45;&gt;wq11 -->
-<g id="edge40" class="edge">
+<g id="edge39" class="edge">
 <title>n04&#45;&gt;wq11</title>
-<g id="a_edge40"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E15">
+<g id="a_edge39"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E15">
 <path fill="none" stroke="#b57920" stroke-width="1.5" stroke-dasharray="5,2" d="M650.36,-1160.36C710.36,-1160.36 710.36,-700.36 1130.36,-700.36"/>
 </a>
 </g>
 </g>
 <!-- n04&#45;&gt;vic -->
-<g id="edge37" class="edge">
+<g id="edge36" class="edge">
 <title>n04&#45;&gt;vic</title>
-<g id="a_edge37"><a xlink:href="../evidence-ledger.md" xlink:title="reported: E14">
+<g id="a_edge36"><a xlink:href="../evidence-ledger.md" xlink:title="reported: E14">
 <path fill="none" stroke="#427997" stroke-width="2.4" d="M650.36,-1160.36C827.96,-1160.36 842.76,-540.36 1020.36,-540.36"/>
 </a>
 </g>
 </g>
 <!-- n04&#45;&gt;oms -->
-<g id="edge38" class="edge">
+<g id="edge37" class="edge">
 <title>n04&#45;&gt;oms</title>
-<g id="a_edge38"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E12">
+<g id="a_edge37"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E12">
 <path fill="none" stroke="#737b48" stroke-width="1.5" stroke-dasharray="5,2" d="M650.36,-1160.36C900.36,-1160.36 900.36,-420.36 1130.36,-420.36"/>
 </a>
 </g>
 </g>
 <!-- n04&#45;&gt;weps -->
-<g id="edge39" class="edge">
+<g id="edge38" class="edge">
 <title>n04&#45;&gt;weps</title>
-<g id="a_edge39"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E13">
+<g id="a_edge38"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E13">
 <path fill="none" stroke="#737b48" stroke-width="1.5" stroke-dasharray="5,2" d="M650.36,-1160.36C760.36,-1160.36 760.36,-300.36 1230.36,-300.36"/>
 </a>
 </g>
@@ -176,18 +176,18 @@
 </g>
 </g>
 <!-- dun&#45;&gt;ndun -->
-<g id="edge47" class="edge">
+<g id="edge46" class="edge">
 <title>dun&#45;&gt;ndun</title>
-<g id="a_edge47"><a xlink:href="../evidence-ledger.md" xlink:title="transfer: E02">
+<g id="a_edge46"><a xlink:href="../evidence-ledger.md" xlink:title="transfer: E02">
 <path fill="none" stroke="#176b9a" stroke-width="3.6" d="M840.36,-1020.36C840.36,-1067.03 840.36,-1113.69 840.36,-1146.36"/>
 <polygon fill="#176b9a" stroke="#176b9a" stroke-width="3.6" points="840.36,-1151.14 836.31,-1145.14 839.06,-1151.36 839.06,-1145.14 840.36,-1145.14 841.66,-1145.14 841.66,-1151.36 844.41,-1145.14 840.36,-1151.14"/>
 </a>
 </g>
 </g>
 <!-- dun&#45;&gt;storage -->
-<g id="edge50" class="edge">
+<g id="edge49" class="edge">
 <title>dun&#45;&gt;storage</title>
-<g id="a_edge50"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E02 / E20">
+<g id="a_edge49"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E02 / E20">
 <path fill="none" stroke="#439589" stroke-width="1.5" stroke-dasharray="5,2" d="M840.36,-1020.36C926.76,-1020.36 933.96,-1020.36 1020.36,-1020.36"/>
 </a>
 </g>
@@ -209,9 +209,9 @@
 </g>
 </g>
 <!-- n12&#45;&gt;res18 -->
-<g id="edge43" class="edge">
+<g id="edge42" class="edge">
 <title>n12&#45;&gt;res18</title>
-<g id="a_edge43"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E16">
+<g id="a_edge42"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E16">
 <path fill="none" stroke="#9c6478" stroke-width="1.5" stroke-dasharray="5,2" d="M1230.36,-1160.36C1540.36,-1160.36 1540.36,-180.36 1750.36,-180.36"/>
 </a>
 </g>
@@ -275,74 +275,66 @@
 </g>
 </g>
 <!-- bf13&#45;&gt;bf16 -->
-<g id="edge33" class="edge">
+<g id="edge32" class="edge">
 <title>bf13&#45;&gt;bf16</title>
-<g id="a_edge33"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E05 / E06">
-<path fill="none" stroke="#7b3fac" stroke-width="1.5" stroke-dasharray="5,2" d="M1370.36,-785.36C1504.76,-785.36 1515.96,-785.36 1650.36,-785.36"/>
-</a>
-</g>
-</g>
-<!-- bf13&#45;&gt;f14 -->
-<g id="edge55" class="edge">
-<title>bf13&#45;&gt;f14</title>
-<g id="a_edge55"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E05 / E08">
-<path fill="none" stroke="#7b3fac" stroke-width="1.5" stroke-dasharray="5,2" d="M1370.36,-785.36C1427.96,-785.36 1432.76,-870.36 1490.36,-870.36"/>
+<g id="a_edge32"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E05 / E06">
+<path fill="none" stroke="#7b3fac" stroke-width="1.5" stroke-dasharray="5,2" d="M1370.36,-870.36C1504.76,-870.36 1515.96,-870.36 1650.36,-870.36"/>
 </a>
 </g>
 </g>
 <!-- bf16&#45;&gt;f20 -->
-<g id="edge34" class="edge">
+<g id="edge33" class="edge">
 <title>bf16&#45;&gt;f20</title>
-<g id="a_edge34"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E06 / E07">
-<path fill="none" stroke="#7b3fac" stroke-width="1.5" stroke-dasharray="5,2" d="M1650.36,-785.36C1760.76,-785.36 1769.96,-870.36 1880.36,-870.36"/>
+<g id="a_edge33"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E06 / E07">
+<path fill="none" stroke="#7b3fac" stroke-width="1.5" stroke-dasharray="5,2" d="M1650.36,-870.36C1760.76,-870.36 1769.96,-870.36 1880.36,-870.36"/>
 </a>
 </g>
 </g>
 <!-- f20&#45;&gt;f26 -->
-<g id="edge35" class="edge">
+<g id="edge34" class="edge">
 <title>f20&#45;&gt;f26</title>
-<g id="a_edge35"><a xlink:href="../evidence-ledger.md" xlink:title="lineage: E07 / E09">
+<g id="a_edge34"><a xlink:href="../evidence-ledger.md" xlink:title="lineage: E07 / E09">
 <path fill="none" stroke="#7b3fac" stroke-width="3.6" d="M1880.36,-870.36C2211.56,-870.36 2239.16,-870.36 2570.36,-870.36"/>
 </a>
 </g>
 </g>
 <!-- f26&#45;&gt;fwq -->
-<g id="edge36" class="edge">
+<g id="edge35" class="edge">
 <title>f26&#45;&gt;fwq</title>
-<g id="a_edge36"><a xlink:href="../evidence-ledger.md" xlink:title="lineage: E18">
+<g id="a_edge35"><a xlink:href="../evidence-ledger.md" xlink:title="lineage: E18">
 <path fill="none" stroke="#7b3fac" stroke-width="3.6" d="M2570.36,-870.36C2709.56,-870.36 2721.16,-870.36 2860.36,-870.36"/>
 </a>
 </g>
 </g>
 <!-- wq11&#45;&gt;wq23 -->
-<g id="edge41" class="edge">
+<g id="edge40" class="edge">
 <title>wq11&#45;&gt;wq23</title>
-<g id="a_edge41"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E15">
+<g id="a_edge40"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E15">
 <path fill="none" stroke="#b57920" stroke-width="1.5" stroke-dasharray="5,2" d="M1130.36,-700.36C1595.96,-700.36 1634.76,-700.36 2100.36,-700.36"/>
 </a>
 </g>
 </g>
 <!-- wq23&#45;&gt;wq25 -->
-<g id="edge44" class="edge">
+<g id="edge43" class="edge">
 <title>wq23&#45;&gt;wq25</title>
-<g id="a_edge44"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E15">
+<g id="a_edge43"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E15">
 <path fill="none" stroke="#b57920" stroke-width="1.5" stroke-dasharray="5,2" d="M2100.36,-700.36C2268.36,-700.36 2282.36,-700.36 2450.36,-700.36"/>
 </a>
 </g>
 </g>
 <!-- wq26&#45;&gt;fwq -->
-<g id="edge42" class="edge">
+<g id="edge41" class="edge">
 <title>wq26&#45;&gt;fwq</title>
-<g id="a_edge42"><a xlink:href="../evidence-ledger.md" xlink:title="transfer: E18 / E23">
+<g id="a_edge41"><a xlink:href="../evidence-ledger.md" xlink:title="transfer: E18 / E23">
 <path fill="none" stroke="#7b3fac" stroke-width="3.6" d="M2690.36,-700.36C2771.96,-700.36 2778.76,-870.36 2846.36,-870.36"/>
 <polygon fill="#7b3fac" stroke="#7b3fac" stroke-width="3.6" points="2851.14,-870.36 2845.14,-874.41 2851.36,-871.66 2845.14,-871.66 2845.14,-870.36 2845.14,-869.06 2851.36,-869.06 2845.14,-866.31 2851.14,-870.36"/>
 </a>
 </g>
 </g>
 <!-- wq25&#45;&gt;wq26 -->
-<g id="edge45" class="edge">
+<g id="edge44" class="edge">
 <title>wq25&#45;&gt;wq26</title>
-<g id="a_edge45"><a xlink:href="../evidence-ledger.md" xlink:title="lineage: E23">
+<g id="a_edge44"><a xlink:href="../evidence-ledger.md" xlink:title="lineage: E23">
 <path fill="none" stroke="#b57920" stroke-width="2.4" d="M2450.36,-700.36C2565.56,-700.36 2575.16,-700.36 2690.36,-700.36"/>
 </a>
 </g>
@@ -364,43 +356,35 @@
 </g>
 </g>
 <!-- storage&#45;&gt;n10 -->
-<g id="edge48" class="edge">
+<g id="edge47" class="edge">
 <title>storage&#45;&gt;n10</title>
-<g id="a_edge48"><a xlink:href="../evidence-ledger.md" xlink:title="transfer: E20 / E21">
+<g id="a_edge47"><a xlink:href="../evidence-ledger.md" xlink:title="transfer: E20 / E21">
 <path fill="none" stroke="#176b9a" stroke-width="3.6" d="M1020.36,-1020.36C1020.36,-1067.03 1020.36,-1113.69 1020.36,-1146.36"/>
 <polygon fill="#176b9a" stroke="#176b9a" stroke-width="3.6" points="1020.36,-1151.14 1016.31,-1145.14 1019.06,-1151.36 1019.06,-1145.14 1020.36,-1145.14 1021.66,-1145.14 1021.66,-1151.36 1024.41,-1145.14 1020.36,-1151.14"/>
 </a>
 </g>
 </g>
 <!-- storage&#45;&gt;ui12 -->
-<g id="edge51" class="edge">
+<g id="edge50" class="edge">
 <title>storage&#45;&gt;ui12</title>
-<g id="a_edge51"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E04 / E20 / E21">
+<g id="a_edge50"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E04 / E20 / E21">
 <path fill="none" stroke="#439589" stroke-width="1.5" stroke-dasharray="5,2" d="M1020.36,-1020.36C1121.16,-1020.36 1129.56,-1020.36 1230.36,-1020.36"/>
 </a>
 </g>
 </g>
 <!-- n14&#45;&gt;n23 -->
-<g id="edge52" class="edge">
+<g id="edge51" class="edge">
 <title>n14&#45;&gt;n23</title>
-<g id="a_edge52"><a xlink:href="../evidence-ledger.md" xlink:title="lineage: E08 / E21">
+<g id="a_edge51"><a xlink:href="../evidence-ledger.md" xlink:title="lineage: E08 / E21">
 <path fill="none" stroke="#176b9a" stroke-width="3.6" d="M1440.36,-1160.36C1757.16,-1160.36 1783.56,-1160.36 2100.36,-1160.36"/>
 </a>
 </g>
 </g>
-<!-- n14&#45;&gt;f14 -->
-<g id="edge32" class="edge">
-<title>n14&#45;&gt;f14</title>
-<g id="a_edge32"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E08">
-<path fill="none" stroke="#7b3fac" stroke-width="1.5" stroke-dasharray="5,2" d="M1440.36,-1160.36C1464.36,-1160.36 1466.36,-870.36 1490.36,-870.36"/>
-</a>
-</g>
-</g>
-<!-- f14&#45;&gt;f20 -->
-<g id="edge54" class="edge">
-<title>f14&#45;&gt;f20</title>
-<g id="a_edge54"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E08 / E07">
-<path fill="none" stroke="#7b3fac" stroke-width="1.5" stroke-dasharray="5,2" d="M1490.36,-870.36C1677.56,-870.36 1693.16,-870.36 1880.36,-870.36"/>
+<!-- n14&#45;&gt;bf13 -->
+<g id="edge53" class="edge">
+<title>n14&#45;&gt;bf13</title>
+<g id="a_edge53"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E05 / E08">
+<path fill="none" stroke="#7b3fac" stroke-width="1.5" stroke-dasharray="5,2" d="M1440.36,-1160.36C1406.76,-1160.36 1403.96,-870.36 1370.36,-870.36"/>
 </a>
 </g>
 </g>
@@ -794,34 +778,34 @@
 <!-- bf13 -->
 <g id="node92" class="node">
 <title>bf13</title>
-<g id="a_node92"><a xlink:href="../evidence-ledger.md" xlink:title="2013: Srivastava et al. baseflow study; E05" target="_top">
-<ellipse fill="white" stroke="#7b3fac" stroke-width="2.2" cx="1370.36" cy="-785.36" rx="6.12" ry="6.12"/>
+<g id="a_node92"><a xlink:href="../evidence-ledger.md" xlink:title="2013: Srivastava et al. baseflow study (2013); E05" target="_top">
+<ellipse fill="white" stroke="#7b3fac" stroke-width="2.2" cx="1370.36" cy="-870.36" rx="6.12" ry="6.12"/>
 </a>
 </g>
 </g>
 <!-- label_bf13 -->
 <g id="node93" class="node">
 <title>label_bf13</title>
-<polygon fill="white" stroke="white" points="1426.14,-773.14 1314.57,-773.14 1314.57,-721.58 1426.14,-721.58 1426.14,-773.14"/>
-<text xml:space="preserve" text-anchor="middle" x="1370.36" y="-756.74" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">Srivastava et al.</text>
-<text xml:space="preserve" text-anchor="middle" x="1370.36" y="-740.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">baseflow study</text>
-<text xml:space="preserve" text-anchor="middle" x="1370.36" y="-725.24" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E05</text>
+<polygon fill="white" stroke="white" points="1446.02,-843.14 1294.7,-843.14 1294.7,-791.58 1446.02,-791.58 1446.02,-843.14"/>
+<text xml:space="preserve" text-anchor="middle" x="1370.36" y="-826.74" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">Srivastava et al.</text>
+<text xml:space="preserve" text-anchor="middle" x="1370.36" y="-810.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">baseflow study (2013)</text>
+<text xml:space="preserve" text-anchor="middle" x="1370.36" y="-795.24" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E05</text>
 </g>
 <!-- bf16 -->
 <g id="node94" class="node">
 <title>bf16</title>
 <g id="a_node94"><a xlink:href="../evidence-ledger.md" xlink:title="2016: Tahoe study baseflow post&#45;processing; E06" target="_top">
-<ellipse fill="white" stroke="#7b3fac" stroke-width="2.2" cx="1650.36" cy="-785.36" rx="6.12" ry="6.12"/>
+<ellipse fill="white" stroke="#7b3fac" stroke-width="2.2" cx="1650.36" cy="-870.36" rx="6.12" ry="6.12"/>
 </a>
 </g>
 </g>
 <!-- label_bf16 -->
 <g id="node95" class="node">
 <title>label_bf16</title>
-<polygon fill="white" stroke="white" points="1736.9,-773.14 1563.83,-773.14 1563.83,-721.58 1736.9,-721.58 1736.9,-773.14"/>
-<text xml:space="preserve" text-anchor="middle" x="1650.36" y="-756.74" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">Tahoe study</text>
-<text xml:space="preserve" text-anchor="middle" x="1650.36" y="-740.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">baseflow post&#45;processing</text>
-<text xml:space="preserve" text-anchor="middle" x="1650.36" y="-725.24" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E06</text>
+<polygon fill="white" stroke="white" points="1736.9,-843.14 1563.83,-843.14 1563.83,-791.58 1736.9,-791.58 1736.9,-843.14"/>
+<text xml:space="preserve" text-anchor="middle" x="1650.36" y="-826.74" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">Tahoe study</text>
+<text xml:space="preserve" text-anchor="middle" x="1650.36" y="-810.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">baseflow post&#45;processing</text>
+<text xml:space="preserve" text-anchor="middle" x="1650.36" y="-795.24" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E06</text>
 </g>
 <!-- f20 -->
 <g id="node96" class="node">
@@ -1049,7 +1033,7 @@
 <!-- n14 -->
 <g id="node124" class="node">
 <title>n14</title>
-<g id="a_node124"><a xlink:href="../evidence-ledger.md" xlink:title="2014: WEPP 2014.2 snapshot Forest source baseline; E08" target="_top">
+<g id="a_node124"><a xlink:href="../evidence-ledger.md" xlink:title="2014: WEPP 2014.2 historical snapshot; E08" target="_top">
 <ellipse fill="#176b9a" stroke="#176b9a" stroke-width="2.2" cx="1440.36" cy="-1160.36" rx="9" ry="9"/>
 </a>
 </g>
@@ -1057,46 +1041,23 @@
 <!-- label_n14 -->
 <g id="node125" class="node">
 <title>label_n14</title>
-<polygon fill="white" stroke="white" points="1533.27,-1242.52 1347.45,-1242.52 1347.45,-1184.2 1533.27,-1184.2 1533.27,-1242.52"/>
-<text xml:space="preserve" text-anchor="middle" x="1440.36" y="-1224.21" font-family="Helvetica,sans-Serif" font-size="17.00" fill="#243448">WEPP 2014.2 snapshot</text>
-<text xml:space="preserve" text-anchor="middle" x="1440.36" y="-1206.21" font-family="Helvetica,sans-Serif" font-size="17.00" fill="#243448">Forest source baseline</text>
+<polygon fill="white" stroke="white" points="1513.39,-1242.52 1367.32,-1242.52 1367.32,-1184.2 1513.39,-1184.2 1513.39,-1242.52"/>
+<text xml:space="preserve" text-anchor="middle" x="1440.36" y="-1224.21" font-family="Helvetica,sans-Serif" font-size="17.00" fill="#243448">WEPP 2014.2</text>
+<text xml:space="preserve" text-anchor="middle" x="1440.36" y="-1206.21" font-family="Helvetica,sans-Serif" font-size="17.00" fill="#243448">historical snapshot</text>
 <text xml:space="preserve" text-anchor="middle" x="1440.36" y="-1188.21" font-family="Helvetica,sans-Serif" font-size="17.00" fill="#243448">E08</text>
 </g>
-<!-- f14 -->
-<g id="node126" class="node">
-<title>f14</title>
-<g id="a_node126"><a xlink:href="../evidence-ledger.md" xlink:title="2014: WEPP&#45;Forest 2014.2 baseline; E08" target="_top">
-<ellipse fill="#7b3fac" stroke="#7b3fac" stroke-width="2.2" cx="1490.36" cy="-870.36" rx="8.28" ry="8.28"/>
-</a>
-</g>
-</g>
-<!-- label_f14 -->
-<g id="node127" class="node">
-<title>label_f14</title>
-<polygon fill="white" stroke="white" points="1635.02,-931.15 1525.7,-931.15 1525.7,-879.58 1635.02,-879.58 1635.02,-931.15"/>
-<text xml:space="preserve" text-anchor="middle" x="1580.36" y="-914.74" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">WEPP&#45;Forest</text>
-<text xml:space="preserve" text-anchor="middle" x="1580.36" y="-898.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">2014.2 baseline</text>
-<text xml:space="preserve" text-anchor="middle" x="1580.36" y="-883.24" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E08</text>
-</g>
-<!-- edge_label_14 -->
-<g id="node128" class="node">
-<title>edge_label_14</title>
-<polygon fill="white" stroke="white" points="1653.9,-1114.02 1486.83,-1114.02 1486.83,-1076.7 1653.9,-1076.7 1653.9,-1114.02"/>
-<text xml:space="preserve" text-anchor="middle" x="1570.36" y="-1096.66" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#7b3fac">2014.2 branch point</text>
-<text xml:space="preserve" text-anchor="middle" x="1570.36" y="-1080.16" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#7b3fac">inferred ancestry · E08</text>
-</g>
 <!-- legend -->
-<g id="node129" class="node">
+<g id="node126" class="node">
 <title>legend</title>
 <text xml:space="preserve" text-anchor="middle" x="1550.36" y="-74.91" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#243448">● &#160;Source milestone &#160;&#160;&#160;&#160;○ &#160;Publication / reported model &#160;&#160;&#160;&#160;━ &#160;Documented lineage &#160;&#160;&#160;&#160;→ &#160;Feature or component incorporation &#160;&#160;&#160;&#160;┄ &#160;Research link / uncertain ancestry</text>
 </g>
 <!-- footer -->
-<g id="node130" class="node">
+<g id="node127" class="node">
 <title>footer</title>
 <text xml:space="preserve" text-anchor="middle" x="1550.36" y="-37.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#526174">Chronological milestone columns; spacing is not proportional to elapsed time. Endpoints mean last evidence shown, not project termination.</text>
 </g>
 <!-- footer2 -->
-<g id="node131" class="node">
+<g id="node128" class="node">
 <title>footer2</title>
 <text xml:space="preserve" text-anchor="middle" x="1550.36" y="-13.98" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#526174">Year labels identify evidence milestones, not necessarily the first implementation. Baseflow is not in NSERL. E&#45;numbers refer to the evidence ledger.</text>
 </g>

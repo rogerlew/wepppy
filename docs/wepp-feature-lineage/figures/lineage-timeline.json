@@ -241,14 +241,12 @@
       "lane": "forest",
       "x": 1370,
       "year": 2013,
-      "label": "Srivastava et al.\nbaseflow study",
+      "label": "Srivastava et al.\nbaseflow study (2013)",
       "refs": [
         "E05"
       ],
       "kind": "publication",
-      "below": true,
-      "y": 745,
-      "label_dy": 38
+      "below": true
     },
     {
       "id": "bf16",
@@ -260,9 +258,7 @@
         "E06"
       ],
       "kind": "publication",
-      "below": true,
-      "y": 745,
-      "label_dy": 38
+      "below": true
     },
     {
       "id": "f20",
@@ -448,7 +444,7 @@
       "lane": "nserl",
       "x": 1440,
       "year": 2014,
-      "label": "WEPP 2014.2 snapshot\nForest source baseline",
+      "label": "WEPP 2014.2\nhistorical snapshot",
       "refs": [
         "E08"
       ],
@@ -456,21 +452,6 @@
       "below": false,
       "size": 0.25,
       "font_size": 17
-    },
-    {
-      "id": "f14",
-      "lane": "forest",
-      "x": 1490,
-      "year": 2014,
-      "label": "WEPP-Forest\n2014.2 baseline",
-      "refs": [
-        "E08"
-      ],
-      "kind": "source",
-      "below": false,
-      "label_dx": 90,
-      "label_dy": -35,
-      "size": 0.23
     }
   ],
   "edges": [
@@ -618,18 +599,6 @@
       ],
       "kind": "uncertain",
       "via": null
-    },
-    {
-      "source": "n14",
-      "target": "f14",
-      "refs": [
-        "E08"
-      ],
-      "kind": "uncertain",
-      "via": null,
-      "label": "2014.2 branch point\ninferred ancestry · E08",
-      "label_x": 1570,
-      "label_y": 435
     },
     {
       "source": "bf13",
@@ -831,17 +800,8 @@
       "via": null
     },
     {
-      "source": "f14",
-      "target": "f20",
-      "refs": [
-        "E08",
-        "E07"
-      ],
-      "kind": "uncertain"
-    },
-    {
-      "source": "bf13",
-      "target": "f14",
+      "source": "n14",
+      "target": "bf13",
       "refs": [
         "E05",
         "E08"

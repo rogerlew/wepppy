@@ -61,3 +61,7 @@ Replaced the 2014-to-2020 diagonal with an explicit branch from NSERL 2014.2 dow
 Linked Srivastava’s 2013 baseflow study directly to the Forest 2014.2 baseline node as a dashed research contribution (E05/E08), preserving publication and source-baseline dates without asserting a verified code merge. Regenerated the figure and checked the connection visually.
 
 Normalized branch line weights to the renderer’s shared evidence-style rules and gave the 2014.2 departure the same curved geometry as other branches. Retained the direct Srivastava-to-Forest baseline connection and dashed inferred ancestry.
+
+## Simplify Forest lineage — December 7, 2026 Pacific
+
+Per explicit user direction, placed every Forest milestone on one horizontal lane, removed the synthetic Forest 2014.2 baseline node and its edges, and connected NSERL 2014.2 directly to Srivastava baseflow. Kept the 2013 publication date explicit; this backward-date schematic connection does not assert a chronological code derivation.
