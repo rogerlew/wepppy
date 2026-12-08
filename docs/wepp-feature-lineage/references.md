@@ -130,3 +130,89 @@ Lew, R., building on McGehee, R. P., and WEPP-WQ contributors. (2026). *WEPP-WQ 
 ## Source audit 2026
 
 WEPP lineage investigation. (2026, December 7 Pacific). *Source audit: NSERL, DEP, Forest, and water quality*. [Audit narrative](source-audit.md), [reproduction script](tools/audit_source_snapshots.py), and [retained results](artifacts/source-snapshot-audit.json). Primary evidence consists of the pinned Git trees, annotations, patches, and build scripts identified in those files. Model runtime behavior was not independently tested.
+
+## Papanicolaou and Ellis 2009
+
+Papanicolaou, A. N., & Ellis, P. (2009). The Connectivity of Upland and Instream Processes. *World Environmental and Water Resources Congress 2009: Great Rivers*. [DOI and publisher record](https://doi.org/10.1061/41036%28342%29361). Abstract proposes WEPP–3ST1D integration. Use the proceedings year, not the later publisher online-posting date. Iowa/IIHR affiliations; source package not established.
+
+## Dermisis et al. 2011
+
+Dermisis, D., Papanicolaou, A. N., Abban, B., Flanagan, D. C., & Frankenberger, J. R. (2011). The Coupling of WEPP and 3ST1D Numerical Models for Improved Estimation of Runoff and Sediment Yield at Watershed Scales. *World Environmental and Water Resources Congress 2011*, 4749–4758. [DOI](https://doi.org/10.1061/41173%28414%29493). Coupling development description; distinguish the conference year from later online posting and from the separate RCEM contribution below.
+
+## Abban et al. 2011
+
+Abban, B., Papanicolaou, A., Dermisis, D., Flanagan, D. C., & Frankenberger, J. R. (2011). Coupling WEPP and 3ST1D models for improved prediction of flow and sediment transport at watershed scales. *7th IAHR Symposium on River, Coastal and Estuarine Morphodynamics*, Beijing, September 6–8, 10 pp. [Official ARS record, publication 277792](https://www.ars.usda.gov/research/publications/publication/?seqNo115=277792). Technical abstract reports preliminary coupled-model application, supporting implemented research coupling rather than only a proposal. Does not supply source or a parent WEPP version.
+
+## Wacha et al. 2014
+
+Wacha, K., Papanicolaou, T., & Wilson, C. (2014). Redistribution Effects on Changes in Soil Carbon Storage Potential in Intensely Managed Landscapes. *World Environmental and Water Resources Congress 2014*, 1262–1271. [DOI and publisher abstract](https://doi.org/10.1061/9780784413548.127). Describes an off-the-shelf WEPP–CENTURY coupling; affiliations identify Iowa/IIHR and Tennessee. Evidence for a coupled architecture, not by itself a WEPP-core source fork.
+
+## Papanicolaou et al. 2015
+
+Papanicolaou, A. N., Wacha, K. M., Abban, B. K., Wilson, C. G., Hatfield, J. L., Stanier, C. O., & Filley, T. R. (2015). From soilscapes to landscapes: A landscape-oriented approach to simulate soil organic carbon dynamics in intensively managed landscapes. *Journal of Geophysical Research: Biogeosciences*, 120, 2375–2401. [DOI and full text](https://doi.org/10.1002/2015JG003078). Figures 2–3 and the ER-module methods describe the WEPP/ER/CENTURY architecture and selective soil-carbon redistribution. No complete public source package verified in this investigation.
+
+## Wilson et al. 2016
+
+Wilson, C. G., Wacha, K. M., Papanicolaou, A. N., Sander, H. A., Freudenberg, V. B., Abban, B. K. B., & Zhao, C. (2016). Dynamic Assessment of Current Management in an Intensively Managed Agroecosystem. *Journal of Contemporary Water Research & Education*, 158(1), 148–171. [DOI and full text](https://doi.org/10.1111/j.1936-704X.2016.03225.x). Figure 2 / p. 156 identifies loose coupling of WEPP and CENTURY 4.6; acknowledgments document the study's sponsors. Follow-on framework evidence, not proof of another independent core-source fork.
+
+## Dun 2006
+
+Dun, S. (2006). *Adapting WEPP (Water Erosion Prediction Project) for forest watershed erosion modeling*. MS thesis, Washington State University; supervisor Joan Q. Wu. [Institutional record and full text](https://hdl.handle.net/2376/565). Printed p. 2 reports corrected water balance and Penman–Monteith ET incorporated into v2004.7. This is historical publication evidence; the corresponding 2004.7 source archive was not independently audited here.
+
+## Dun-Wu ET source
+
+Dun, S., & Wu, J. Q. (2003 annotations; preserved NSERL snapshot 2024). FAO Penman–Monteith implementation. [`pmetcoef.for`, lines 1–15](https://github.com/dailyerosion/dep/blob/5e746b578e8999044727fc6a4a50302ccf605bae/src/wepp20240930/pmetcoef.for#L1) credits both authors and Dun recoding on 04/11/2003; [`evappm.for`, lines 1–14](https://github.com/dailyerosion/dep/blob/5e746b578e8999044727fc6a4a50302ccf605bae/src/wepp20240930/evappm.for#L1) credits Dun recoding on 04/10/2003. Inspected directly at the pinned DEP-preserved NSERL commit; annotations are not independent proof of the first public release.
+
+## Dun and Wu 2008
+
+Dun, S., & Wu, J. Q. (2008, July 1). *Modifications of Winter Hydrology Subroutines in WEPP*. [NSERL technical summary](https://www.ars.usda.gov/ARSUserFiles/50201000/WEPP/winter2008short.pdf). Describes winter-process changes included in NSERL's 2008.907 release notes. Later [`frostn.for`](https://github.com/dailyerosion/dep/blob/5e746b578e8999044727fc6a4a50302ccf605bae/src/wepp20240930/frostn.for#L11) retains Dun's February 20, 2008 fine-resolution discretization annotation.
+
+## Dun et al. 2010
+
+Dun, S., Wu, J. Q., McCool, D. K., Frankenberger, J. R., & Flanagan, D. C. (2010). Improving frost-simulation subroutines of the Water Erosion Prediction Project (WEPP) model. *Transactions of the ASABE*, 53(5), 1399–1411. [DOI](https://doi.org/10.13031/2013.34896), [official ARS record](https://www.ars.usda.gov/research/publications/publication/?seqNo115=242512). Compares v2006.5 with modified v2010.1; distinguish the paper's evaluated version from the earlier 2008.907 winter release.
+
+## Wang et al. 2010
+
+Wang, L., Wu, J. Q., Elliot, W. J., Dun, S., Lapin, S., Fiedler, F. R., & Flanagan, D. C. (2010). Implementation of channel-routing routines in the Water Erosion Prediction Project (WEPP) model. *Proceedings of the SIAM Conference on Mathematics for Industry: Challenges and Frontiers*, 120–127; meeting October 9–10, 2009. [Forest Service record](https://research.fs.usda.gov/treesearch/40457), [full text](https://research.fs.usda.gov/download/treesearch/40457.pdf). Page 121 identifies the research host as v2008.9; p. 120 credits USDA CSREES CEAP grant 2008-48686-04903. Official release incorporation followed in 2012.8.
+
+## Wang 2012
+
+Wang, L. (2012). *Channel Routing Using Discrete Hayami Convolution Method with Applications to the Water Erosion Prediction Project (WEPP) Model*. PhD dissertation, Washington State University; advisor Joan Q. Wu. [Institutional record and full text](https://hdl.handle.net/2376/4287). Abstract reports incorporation of linear kinematic-wave, constant-parameter Muskingum–Cunge and modified three-point variable-parameter Muskingum–Cunge. The dissertation title alone does not establish that Hayami convolution became a standard WEPP option.
+
+## NSERL release notes
+
+USDA-ARS NSERL. *WEPP Release Notes*. [Official release history](https://www.ars.usda.gov/midwest-area/west-lafayette-in/national-soil-erosion-research/docs/wepp/wepp-release-notes/), accessed December 7, 2026 Pacific. Relevant sections: 2006.5 (May 18, 2006), Dun/Wu lateral-flow integration; 2008.907 (October 3, 2008), Dun/Wu winter changes; 2010.1 (January 28, 2010), follow-up fixes; 2012.8 (October 3, 2012), Wang channel routing and Brooks hourly percolation. These are official release statements, distinct from the pinned source observations.
+
+## NSERL channel routing 2017
+
+USDA-ARS NSERL. (2017, October 23). *WEPP chan.inp Input File*. [Official technical note](https://www.ars.usda.gov/ARSUserFiles/50201000/WEPP/WEPP_CHAN.pdf). Explicitly dates the new routing input to 2012.8, lists routing choices, and links Wang et al. 2010. The documentation date is not the implementation date.
+
+## WEPP rangeland source and status
+
+USDA-ARS NSERL. (2024). *WEPP User Summary*, printed p. 31. [Official manual](https://www.ars.usda.gov/ARSUserFiles/50201000/WEPP/usersum2024.pdf). States that rangeland formatting remains accepted but the model has not been updated for rangeland applications; recommends adapted cropland scenarios or RHEM. [1995 plant-growth documentation](https://www.ars.usda.gov/ARSUserFiles/50201000/WEPP/chap8.pdf) describes separate rangeland growth and management submodels.
+
+[Daily Erosion source snapshot inspected](https://github.com/dailyerosion/dep/tree/ad436eb3c2698c120a91d87c0ca095582bb4a28b/src/wepp20240930): `range.for` credits Weltz and Meyer, with March–April 1993 recoding from WEPP 92.25; `rngint.for` credits Kidwell/Weltz changes in March 1995. `rgraze`, `rburn`, `rherb`, rangeland soil/roughness branches, Makefile inclusion and calls from water-balance routines establish retained implementation. Comparing 2010.1 and 2024 after normalizing line endings finds unchanged `rngint`, `rgraze`, `rburn`, a `range` call-signature adjustment, and three `rherb` initializations. No runtime validation performed.
+
+## Nearing et al. 2011 RHEM
+
+Nearing, M. A., Wei, H., Stone, J. J., Pierson, F. B., Spaeth, K. E., Weltz, M. A., Flanagan, D. C., & Hernandez, M. (2011). A Rangeland Hydrology and Erosion Model. *Transactions of the ASABE*, 54(3). [ARS-hosted manuscript](https://apps.tucson.ars.ag.gov/rhem/assets/docs/RHEM_Manuscript_April_2011.pdf). Describes extraction of WEPP algorithms, removal of cropland-specific relationships and rangeland parameterization using WEPP/IRWET data. Does not identify a parent source release or establish direct inheritance of the legacy rangeland growth modules.
+
+## Hernandez et al. 2017 RHEM
+
+Hernandez, M., et al. (2017). The Rangeland Hydrology and Erosion Model: A Dynamic Approach for Predicting Soil Loss on Rangelands. *Water Resources Research*, 53, 9368–9391. [DOI and full text](https://doi.org/10.1002/2017WR020651). Dates RHEM 1.0 development to 2006 and distinguishes dynamic 2.x erosion from the earlier steady-state formulation. The 2015 and 2017 publications are development milestones, not recovered Git merge dates.
+
+## RHEM public source
+
+USDA-ARS Southwest Watershed Research Center. [Official source and executable directory](https://apps.tucson.ars.ag.gov/rhem/docs); [single-storm source](https://github.com/ARS-SWRC/rhem_engine_singlestorm); [CLIGEN source](https://github.com/ARS-SWRC/rhem_engine_cligen). Repositories inspected December 7, 2026. Initial code imports are dated May 3, 2021; this is an observed publication/import milestone, not a proven first public availability date. The [single-storm sediment header at commit 98dfddc](https://github.com/ARS-SWRC/rhem_engine_singlestorm/blob/98dfddc68d60b122b6e7015cbf158fca068fe8ba/src/kinsed_rhem.for#L1-L13) credits R. Smith, N. Bulygina's WEPP-like adaptation, and Mariano Hernandez's RHEM adaptation. The KINEROS shell and Smith/DRHEM dispatcher establish additional implementation ancestry. Bulygina, N. S., Nearing, M. A., Stone, J. J., & Nichols, M. H. (2007), *DWEPP: A dynamic soil erosion model based on WEPP source terms*, provides the related [ARS-hosted paper](https://www.tucson.ars.ag.gov/unit/publications/PDFfiles/1819.pdf).
+
+## Laflen et al. 1991
+
+Laflen, J. M., Lane, L. J., & Foster, G. R. (1991). WEPP: A new generation of erosion prediction technology. *Journal of Soil and Water Conservation*, 46(1), 34–38. [ARS-hosted article](https://www.tucson.ars.ag.gov/unit/publications/PDFfiles/865.pdf), [DOI](https://doi.org/10.1080/00224561.1991.12456572). The original publication year is 1991; the publisher's 2025 online date is not the model milestone. Author affiliations: USDA-ARS NSERL (Laflen), USDA-ARS Aridland Watershed Management Research Unit, Tucson (Lane), and University of Minnesota (Foster).
+
+## KINEROS release history
+
+Semmens, D. J., Goodrich, D. C., Unkrich, C. L., Smith, R. E., Woolhiser, D. A., & Miller, S. N. *KINEROS2 and the AGWA modelling framework*. [Developer history](https://www.tucson.ars.ag.gov/unit/publications/PDFfiles/2013.pdf) explicitly dates KINEROS release to 1990. USDA-ARS, [FY 2000 performance report](https://www.ars.usda.gov/research/docs/2000-ars-annual-performance-report/page-5/), goal 4.3.2.2, records the KINEROS2 Internet-release objective and accomplished download availability. This is a web-release milestone, not first development: Smith, R. E., Goodrich, D. C., & Unkrich, C. L. (1999), *Simulation of selected events on the Catsop catchment by KINEROS2*, Catena 37, 457–475, already [describes applications](https://www.tucson.ars.ag.gov/unit/publications/PDFfiles/1221.pdf).
+
+## Bulygina et al. 2007 DWEPP
+
+Bulygina, N. S., Nearing, M. A., Stone, J. J., & Nichols, M. H. (2007). DWEPP: A dynamic soil erosion model based on WEPP source terms. *Earth Surface Processes and Landforms*, 32, 998–1012. [DOI](https://doi.org/10.1002/esp.1467), [ARS full text](https://www.tucson.ars.ag.gov/unit/publications/PDFfiles/1819.pdf). Published online December 5, 2006. Methods, p. 999, explicitly report reuse of the KINEROS2 overland-flow runoff module and implementation of WEPP erosion source/sink terms in a dynamic sediment solution. This establishes code reuse from KINEROS2 and specification/parameterization use from WEPP; it does not establish whether the authors lacked WEPP source access. [Goodrich et al. 2012, KINEROS2/AGWA](https://www.tucson.ars.ag.gov/unit/publications/PDFfiles/2175.pdf) subsequently documents DWEPP as a selectable KINEROS2 erosion option.

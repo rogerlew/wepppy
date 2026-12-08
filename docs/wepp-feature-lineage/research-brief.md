@@ -153,3 +153,23 @@ User correction, December 7, 2026 Pacific: branch FSWEPP/WEPP-UI from WEPP 97.3;
 ### Report and accepted diagram consistency
 
 December 7, 2026 Pacific: the user accepted the diagram and requested reconciliation of the report to it. Preserve the figure while matching the ten-lane inventory, FSWEPP/WEPP-UI collaboration grouping, NSERL release/snapshot-only nodes and contribution returns, the 2014.2-to-baseflow Forest ancestry, one Forest lane, and the WQ derivative/host relationship. Preserve evidence distinctions between scientific publication, source baseline, integration and release dates.
+
+## Papanicolaou coupling additions
+
+At the user's request, add WEPP–3ST1D and WEPP–CENTURY to the report, references and figure. Track them as publication-reported coupled variants, with core-source edits, parent versions and upstream incorporation unresolved. Keep the accepted Forest geometry. Include contributor labels, dated publication milestones and E25–E26 evidence records. Do not infer that the 2018 resistance model is the source ancestor of either coupling.
+
+## Lab grouping and unresolved branching
+
+User correction: Papanicolaou represents a lab and collaborators, not an individual code branch. Group Flow resistance, WEPP–3ST1D and WEPP–CENTURY visually and narratively. The branching provenance of Flow resistance and WEPP–CENTURY is unknown: they could derive through WEPP–3ST1D or directly from NSERL. Remove their assumed NSERL parent edges rather than drawing competing speculative branches. This supersedes their earlier schematic parent placements.
+
+## Additional shared feature histories
+
+User approved Dun/Wu Penman–Monteith ET, winter hydrology, and Li Wang channel routing as additions. Represent them within FSWEPP/WEPP-UI, with source/release-qualified returns to NSERL. Add 2006.5 and correct the first documented lateral-flow incorporation; preserve 2008.907 as the winter release. Kebebew's OFE discretization work is not a source-code modification and is excluded from the source-feature lineage. Do not add other search candidates without further direction.
+
+Approved December 7, 2026: include WEPP Rangeland and RHEM; distinguish source-code access/adaptation from ancestry/incorporation. Use the same dotted open-arrow symbol for WEPP Rangeland → RHEM and SWAT → WEPP-WQ. Preserve exact RHEM parent uncertainty and show later KINEROS/DWEPP contribution.
+
+Layout revision: order WEPP-Forest, WEPP Rangeland, RHEM, WEPP-WQ. Add first WEPP node for Laflen–Lane–Foster (1991), explicitly a publication, and branch Rangeland from it. Preserve source-access edge semantics.
+
+Approved: separate KINEROS 1990, KINEROS2 FY 2000 web release and DWEPP 2006/2007 nodes. Explicit KINEROS2 → DWEPP runoff-code reuse and WEPP → DWEPP specification-utilized link; exact WEPP release unresolved.
+
+Final accepted layout (December 7): WEPS-based WWEM, WEPP-HE / VIC, OMS-WWEM, WEPP-WTM, Daily Erosion, NSERL WEPP, FSWEPP/WEPP-UI, WEPP-Forest, WEPP-WQ, WEPP Rangeland, RHEM, KINEROS / DWEPP, Flow resistance, WEPP–3ST1D, WEPP–CENTURY. This supersedes earlier row-order notes. All text uses 1.75 times the original font sizes; the wrapped provenance note sits beneath the Papanicolaou lab label.
