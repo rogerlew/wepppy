@@ -1,10 +1,33 @@
 # WEPP-WQ beta 5 for Linux
 
-Select the matched `wepp_261204_wqbeta5` release for continuous hillslope water-quality runs. The revision 4 executables share Forest revision `5e0e9702e012ca0b2f92590c3e41fbda172c6a76` and pinned WEPP-WQ chemistry revision `316eb7f3a4f74a78b52fd57aac4235ec45945f65`. Use the paired watershed executable for routing and regenerate hillslope passes when switching release pairs.
+Select the matched `wepp_261204_wqbeta5` release for continuous hillslope water-quality runs. The revision 6 executables share Forest default-branch revision `cb4984d8a0d6fcf962e8d97efb3b36ca9886bc2a` and WEPP-WQ revision `f2a99bf7906db066763f27a8f0bbb65ce84750c3`. Use the paired watershed executable for routing and regenerate hillslope passes when switching release pairs.
 
 The hillslope now reads its crop reference table once per process and dispatches dated management events from a per-OFE index. Invalid operation dates, unsupported operation codes and malformed required atmospheric fields produce explicit errors. Correct the input named in the diagnostic before retrying. Sparse pesticide identities are tracked from the first summary, including high-count cases that previously exceeded the summary dimensions. The emitted daily chemistry fields and binary Gregorian pass format follow the beta 4 contracts.
 
 Use the ledger for per-OFE mass reconciliation. Revision 2 rejects malformed required soil parameters and fertilizer or pesticide database numbers before daily chemistry output. The diagnostic identifies the file, record, field and offending input. Forest continues to use strict handling of invalid profile geometry.
+
+## Revision 6
+
+Dry soil could convert ammonium to nitrate at the full wet-soil rate, even at the wilting point. Revision 6 restores a gradual increase from zero at wilting to full activity one quarter of the way to field capacity. In the Cook Farm conventional-tillage simulation, modeled gaseous N loss during ten rain-free days fell from 84.29 to 14.35 kg N/ha. Across the full 56 days the totals were 178.86 and 176.66 kg N/ha. This comparison isolates the change in timing. Cook has no measured gas series for those dates.
+
+Tile drainage now respects the installed daily capacity on an hourly step. A continuous wet band reaching the pipe can also feed a free outlet above a deeper water table. The fix uses the active management drainage system and limits pipe flow to the available liquid water. In a controlled test with installed capacity of 1 mm/day, the old hourly calculation drained 0.272 mm in one hour. The corrected calculation limited that step to 0.0417 mm. Controlled profiles also verified activation and water removal. The magnitude of perched drainage in a particular field still requires site observations. This release uses the qualified nitrification and drainage equations. The exploratory carbon and denitrification formulations failed their acceptance criteria.
+
+The final Linux pair was rebuilt from the merged sources with system GNU Fortran 13.3.0. Release binaries have their own hashes, recorded in their JSON sidecars. The build embeds source paths in diagnostic strings. The release reproduced all 54 plot predictions, 20 regional evapotranspiration comparisons and both Cook loss windows from the qualified build. The five-year tile water files matched the qualified build byte for byte in both daily and hourly modes. [Moisture equation and regression test](https://github.com/rogerlew/WEPP-WQ/blob/f2a99bf7906db066763f27a8f0bbb65ce84750c3/docs/decisions/nitrification-moisture.md)
+
+The native suite finished with 1910 passed, 2 warnings. Both the standard and WQ builds passed all 34 watchlist cases. The pinned Python 3.12 interchange reader recovered all 25,570 unique Cook daily layer records for 2010–2016.
+
+Regenerate hillslope passes and routed outputs together. To reproduce Forest revision 5, restore the executable pair and both sidecars from `6560e6aee`. [Moisture and field qualification](https://github.com/wepp-in-the-woods/wepp-forest/blob/cb4984d8a0d6fcf962e8d97efb3b36ca9886bc2a/docs/work-packages/20261206_weppwq_measured_fields/residue-carbon/results.md) · [Tile hydraulic controls](https://github.com/wepp-in-the-woods/wepp-forest/blob/cb4984d8a0d6fcf962e8d97efb3b36ca9886bc2a/docs/ablation/20261207_tile_drain_hydraulics/incident.md)
+
+## Revision 5
+
+Revision 5 corrects the handling of crop nutrients after harvest. In one 30-year Palouse run an autumn chisel buried about 6.7 metric tons of existing barley residue per hectare. The preceding harvest had already returned the straw's nutrients. The model then credited another 403.25 kg N/ha and 35.62 kg P/ha when the chisel buried it. It used the nutrient requirements of a young crop for harvested straw. The earlier budget could close because it recorded the artificial addition as an external source.
+
+The corrected model still buries dry residue. It returns plant nutrients at harvest and adds zero external N and P during tillage. Holding soil, weather, crop calendar and fertilizer fixed, daily and full-period nutrient budgets closed, the artificial nutrient input disappeared, and the simulated year-19 barley harvest changed from 4.91 to 3.06 t/ha. A separate change to the daily output lets users read buried soil residue above 9,999.999 kg/ha. That field is the current stock in one soil layer, in kg/ha.
+
+Affected runs can include direct drilling as well as mulch and conventional tillage. Rerun hillslopes and watershed routing before interpreting nutrient loss, erosion, crop yield or fertilizer comparisons. The correction establishes the source of the nutrients. Independent regional observations are still needed for calibration of grain and straw yields, particularly when fixed harvest dates differ from local crop maturity. [Palouse regional comparison and agronomy review](https://github.com/rogerlew/wepppy/blob/bc3385412a12ea842e07be56e5836463450923b6/docs/work-packages/20261206_palouse_fallow_tillage/artifacts/study-report.md)
+
+All 216 regional cases passed daily and 30-year nitrogen and phosphorus checks. Both default-branch executables are byte-identical to the study pair. To reproduce revision 4, restore both executables and their JSON sidecars from Forest commit `533174884`.
+
 
 ## Revision 4
 
