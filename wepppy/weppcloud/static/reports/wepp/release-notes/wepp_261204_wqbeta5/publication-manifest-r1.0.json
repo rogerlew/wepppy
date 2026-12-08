@@ -1,0 +1,17 @@
+{
+  "schema": "wepp-release-notes-v1",
+  "release_tag": "wepp_261204_wqbeta5",
+  "document_revision": "1.0",
+  "publication_status": "approved",
+  "pdf_filename": "wepp_261204_wqbeta5_release-notes-r1.0.pdf",
+  "pdf_sha256": "4ca07c903f4d50d0927b4a1334d87621e33aa02b267102bd68dd8bfd0b9cc263",
+  "model_source_identity": "cb4984d8a0d6fcf962e8d97efb3b36ca9886bc2a",
+  "binary_sha256": {
+    "wepp_261204_wqbeta5": "322c0cdf00605a8e1b60d75d723f46a9962d5a63059194d36075f3368a44b6d7",
+    "wepp_261204_wqbeta5_hill": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7"
+  },
+  "pages": 14,
+  "figures": 2,
+  "approved_on": "2026-12-08",
+  "approval_record": "Release owner approved revision 1.0 and requested removal of the draft designation."
+}

@@ -8,6 +8,8 @@ Use the ledger for per-OFE mass reconciliation. Revision 2 rejects malformed req
 
 ## Revision 6
 
+[WEPP-WQ beta 5 scientific and engineering release report (PDF)](/weppcloud/static/reports/wepp/release-notes/wepp_261204_wqbeta5/wepp_261204_wqbeta5_release-notes-r1.0.pdf) covers revisions 1–6, including the Indiana before-and-after calibration and the regional field comparisons.
+
 Dry soil could convert ammonium to nitrate at the full wet-soil rate, even at the wilting point. Revision 6 restores a gradual increase from zero at wilting to full activity one quarter of the way to field capacity. In the Cook Farm conventional-tillage simulation, modeled gaseous N loss during ten rain-free days fell from 84.29 to 14.35 kg N/ha. Across the full 56 days the totals were 178.86 and 176.66 kg N/ha. This comparison isolates the change in timing. Cook has no measured gas series for those dates.
 
 Tile drainage now respects the installed daily capacity on an hourly step. A continuous wet band reaching the pipe can also feed a free outlet above a deeper water table. The fix uses the active management drainage system and limits pipe flow to the available liquid water. In a controlled test with installed capacity of 1 mm/day, the old hourly calculation drained 0.272 mm in one hour. The corrected calculation limited that step to 0.0417 mm. Controlled profiles also verified activation and water removal. The magnitude of perched drainage in a particular field still requires site observations. This release uses the qualified nitrification and drainage equations. The exploratory carbon and denitrification formulations failed their acceptance criteria.
