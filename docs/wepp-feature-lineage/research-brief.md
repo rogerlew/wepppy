@@ -149,3 +149,7 @@ User correction, December 7, 2026 Pacific: label the timeline lane **FSWEPP/WEPP
 ### Historical branch anchors
 
 User correction, December 7, 2026 Pacific: branch FSWEPP/WEPP-UI from WEPP 97.3; add the NSERL WEPP 2014.2 snapshot and branch toward WEPP-Forest from it. The 97.3 placement is user-supplied pending independent archival verification. The 2014.2 relationship is supported by the Forest model-change history’s normalized source comparison; exact fork date remains unknown. Both relationships are drawn explicitly, with dashed ancestry connections preserving the evidence distinction.
+
+### Report and accepted diagram consistency
+
+December 7, 2026 Pacific: the user accepted the diagram and requested reconciliation of the report to it. Preserve the figure while matching the ten-lane inventory, FSWEPP/WEPP-UI collaboration grouping, NSERL release/snapshot-only nodes and contribution returns, the 2014.2-to-baseflow Forest ancestry, one Forest lane, and the WQ derivative/host relationship. Preserve evidence distinctions between scientific publication, source baseline, integration and release dates.
