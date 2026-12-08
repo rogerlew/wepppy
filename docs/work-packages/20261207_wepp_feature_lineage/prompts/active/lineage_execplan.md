@@ -1,0 +1,130 @@
+# WEPP feature lineage research plan
+
+## Purpose and context
+
+Readers need a cited history of WEPP source variants and feature transfers, centered on the user-supplied WEPP-UI -> groundwater/baseflow -> WEPP-Forest lineage. A variant is a distinct computational implementation, including coupled models; an interface alone is not a variant. The worktree is `/Users/roger/src/wepppy-worktrees/wepp-feature-lineage`, branch `docs/wepp-feature-lineage`. Durable scope and sources are in `docs/wepp-feature-lineage/research-brief.md`.
+
+## Progress
+
+- [x] (2026-12-08 00:56 UTC) Prepared research brief and fetched-master worktree.
+- [x] (2026-12-08 00:56 UTC) Read dissertation methods, acknowledgments, evaluation, and input specifications.
+- [x] (2026-12-08 UTC) Archived unchanged dissertation; authored detailed summary, funding record, bibliography, and provenance.
+- [x] (2026-12-08 UTC) Validated PDF byte identity, 315-page readback, critical-page rendering, and 31 local links/anchors.
+- [x] (2026-12-08 UTC) Prepared local commit after inspecting all nine staged paths and the matching LFS SHA-256 pointer.
+- [x] (2026-12-08 UTC) Added cited consolidation history and dated USDA/ARS open-science policy context.
+- [x] (2026-12-08 UTC) Completed all nine sections of the first full report draft, two Mermaid diagrams, twenty evidence records, and expanded bibliography.
+- [x] (December 7, 2026 Pacific) Completed reproducible five-tree source matrix, DEP patch audit, and WQ ancestry/build-pin audit.
+- [x] (December 7, 2026 Pacific) Replaced section 5 with one Graphviz timeline; retained JSON/DOT/generator and visually checked SVG/PNG output.
+- [ ] Complete exhaustive historical source/first-release/funding audit for the explicitly unresolved records.
+
+## Plan of work and milestones
+
+The current added milestone documents USDA consolidation objectives and software/public-access/scientific-integrity policy in `docs/wepp-feature-lineage/usda-model-consolidation-and-open-science.md`, with full entries in `references.md`. Use original dated regulations, statutes, and agency research reports. Distinguish model integration from shared interfaces, public release from federal reuse, and requirements from aspirations. Resolve the newly found April 7, 2026 revision of DR 1020-006 against older NAL guidance; do not apply current rules retroactively to historical forks. Validate citations and internal links, update this plan and tracker, and commit this bounded documentation addition locally.
+
+The first milestone archives `/Users/roger/Downloads/wepp-wtm-file_0ca39514.pdf` as `docs/wepp-feature-lineage/references/oztekin-2000-wepp-wtm-dissertation.pdf`. Write provenance and checksum metadata, a consolidated `references.md`, and `variants/wepp-wtm.md`. Cover source files, hourly water balance, runoff, drainage/subirrigation, water table, capillary rise, root/ET choices, input changes, evaluation, limitations, people, institutions, financial supporters, and availability. Use the dissertation's printed page numbers with PDF page anchors; printed Arabic page n is PDF page n+25. Source code has not been recovered, so describe changes as dissertation-reported.
+
+The next milestone builds a provisional inventory before filling in all variants. Use the expanded nine-part outline in the package. Audit source and publications for each forest-lineage stage and feature transfer, then add people and funding records and cited Mermaid diagrams. Solid incorporation arrows require evidence; user assumptions and conceptual influence must be identified separately. Do not treat a Flanagan coauthorship as proof of inclusion in a particular released binary.
+
+## Concrete steps and validation
+
+Work only in this task worktree. Copy the PDF without modifying it; compare SHA-256 with the supplied file and run `pdfinfo`. Use `pdftotext` for reading and `pdftoppm` for critical scanned pages. Compare citations against complete sections, including evaluation limitations. Run `wctl doc-lint --path docs/wepp-feature-lineage` if available and record unavailability honestly. Check local Markdown links, whitespace, and the staged file list. Inspect the staged PDF for a Git LFS pointer with the original SHA-256, then create a local documentation commit. No push is requested for this milestone.
+
+Acceptance for this milestone is a reader-accessible detailed summary, full reference entry, unchanged 315-page dissertation archive, and commit containing only research files and tracking updates. No model execution tests are required because no model code changes.
+
+## Surprises & Discoveries
+
+Direct audit found identical normalized `grna.for` content across DEP’s 2010.1, 2012.8, 2023, and 2024 imports. UI activation is already present in the release-labeled 2012.8 import; CO₂ and daily channel erodibility in verbatim 2023.017. The 2024 directory name differs from its internal 2024.204 banner. Forest consumes a separately modified Lew WQ source pin descended from McGehee HEAD, then applies three host patches.
+
+The April 7, 2026 DR 1020-006 supersedes the 2022 text still described by some NAL guidance. Its code provisions distinguish federal access from encouraged public sharing, with deployment and date conditions. The original contains inconsistent internal cross-references; cite actual subsections/pages.
+
+The filesystem has a pre-existing case-collision artifact unrelated to this task; never stage it. Appendix L uses inconsistent switch conventions and appears to contradict itself for upward-flux input. The root-depth prose may also require source clarification. Preserve these uncertainties rather than invent executable semantics.
+
+## Decision Log
+
+On 2026-12-08 UTC, incorporated user corrections: NSERL source authority is DEP’s verbatim imports; groundwater/baseflow is absent from NSERL; local Forest source and `docs/nserl-model-change-history.md` are the Forest references. The report names both authorities prominently. Publication research and source integration have separate milestones because the 2016 Tahoe study explicitly used post-processing. WEPP_CE denotes channel erosion and is distinct from CO₂.
+
+On 2026-12-08 UTC, added the requested policy context using dated original authorities. Separate WWEM integration, IET/service delivery, and strategic objectives; none alone proves source ancestry. Distinguish the historical OMB pilot from current federal sharing requirements and avoid retrospective compliance judgments.
+
+On 2026-12-08 UTC, archive the user-provided dissertation unchanged with its existing notices and bibliographic provenance. Record funding only at the scope supported by its acknowledgment. Separate original-model evaluation, WEPP-WTM evaluation, and DRAINMOD modifications. This avoids transferring results or credit between distinct implementations.
+
+## Outcomes & Retrospective
+
+Source-audit continuation completed December 7, 2026 Pacific: cloned the two WQ repositories under `~/src`, fetched existing DEP, and inspected pinned committed sources. Added reproducible script and retained JSON, source-audit chapter, and E21–E23 records; updated report bounds and WQ fork diagram. No existing working trees changed. Link/anchor, deterministic artifact, diagram ID, and whitespace checks passed. Historical first-release/funding gaps remain explicitly open.
+
+The complete report draft is now in `report.md`, with twenty diagram/claim records in `evidence-ledger.md`. All agreed sections are populated; unknown funding and source transitions are explicitly retained. Checked Forest import/history and NSERL UI, infiltration, CO₂, and channel-erodibility source locators. This milestone completes drafting, not the exhaustive evidence audit. Local links/anchors, diagram edge IDs, and whitespace validated; no runtime tests apply. A portable copy is placed in the session outputs directory.
+
+The consolidation/policy section and eleven new reference entries are complete; local links and whitespace were checked. Immediate archival and summary deliverables are complete locally. The source archive matches SHA-256 `ff8ed70f3f5f7a104439c18444b62d13725df69530a0f82de515a65f5c04ffc9`. Link/anchor and whitespace checks passed. Documentation lint could not run because the host interpreter lacks `typer`. Full lineage research is not complete.
+
+## Idempotence, recovery, and dependencies
+
+Use existing Python, Poppler, Git, and Git LFS. Recopy only the task archive if checksum verification fails. Do not reset other files or worktrees. Stage explicit paths rather than the entire checkout. No new services or dependencies are required.
+
+Revision: 2026-12-08 UTC, initial plan for the accepted lineage scope and immediate WEPP-WTM archival milestone.
+
+Revision: 2026-12-08 UTC, expanded scope and completed consolidation/policy milestone at user request; broader lineage investigation remains open.
+
+## Full-report draft milestone
+
+User requested the rest of the report on 2026-12-08 UTC. Produce `report.md` with all nine accepted sections and `evidence-ledger.md` linking every diagram edge to dated publications or pinned source. Extend the existing bibliography. Inspect Forest Git history and the public DEP baseline to distinguish inherited code, later features, and NSERL incorporation. Keep incomplete funding and exact first-release dates explicit rather than omitting sections. A complete draft is the acceptance target; an exhaustive historical audit remains a separate research task. Validate local links, citation anchors, diagram IDs, and whitespace; commit task files locally and place a readable copy under the session outputs directory.
+
+## Source-audit continuation — December 7, 2026 Pacific
+
+User authorized clones in `~/src/` and asked to proceed. Reuse and fetch the existing DEP checkout without switching its working branch; clone upstream McGehee WQ and Roger Lew's WQ derivative separately. Inspect committed source, not working edits. Deliver a reproducible snapshot-marker matrix and a source-audit chapter covering oldest observed feature presence, DEP-local patch identities, and the exact WQ ancestry/build contract. Update report/ledger/references with stronger evidence while preserving the distinction between oldest inspected release and first release. Commit documentation and audit script/artifact only; do not rebuild model code or publish repositories.
+
+## Timeline design correction — December 7, 2026 Pacific
+
+User now wants one chronological Git-style branch/merge diagram in section 5, replacing the two draft flowcharts. Tool research favors Graphviz for an exportable dated figure with independent uncertainty/feature-transfer edge styling; Mermaid gitGraph is the simpler alternative. Requirement and official references are durable in the research brief. No renderer installed and no replacement figure claimed complete. Next diagram milestone: create a dated event/edge dataset from the ledger, generate one figure, visually verify labels/paths/date alignment, then replace section 5. Avoid fabricating merge dates or a baseflow-to-NSERL transfer.
+
+## Unified timeline implementation — December 7, 2026 Pacific
+
+Graphviz 16.1.2 is installed with user authorization. Replace section 5 with one SVG/PNG figure generated from a versioned event/edge dataset. Use ordered year columns (explicitly not a proportional elapsed-time scale), Git-style branch lanes, strong NSERL/Forest emphasis, and source/publication/uncertainty styling. Keep evidence IDs on milestones and in edge metadata. Date research milestones separately from integrated source; do not invent fork dates or imply that an endpoint means abandonment. Render and visually inspect the actual artifact before delivery, validate evidence links and generator reproducibility, then commit the figure, sources, and tracking updates.
+
+Unified-timeline outcome: section 5 now contains one figure plus a reading guide. Retained JSON event/edge evidence, generated DOT, SVG, PNG, and generator. Corrected Unicode escaping and label/connector overlaps after visual inspection. Graphviz rendering completes without warnings. Evidence IDs, chronological edge ordering, local links, SVG parsing, and deterministic regeneration checked. No runtime model changes.
+
+## Shared forest collaboration lane — December 7, 2026 Pacific
+
+Applied user correction: rename the teal lane FSWEPP/WEPP-UI; place Hall’s numerical fixes, Dun’s forest hydrology, and Dun’s storage correction there and show separate incorporation arrows into NSERL. Treat the lane as a collaboration grouping, not one historical code repository. Retain publication/source distinctions and the 2010 retention bound for the 2008 storage annotation. Regenerate and visually inspect figure, validate links/evidence IDs, and refresh the output copy.
+
+Validation complete: inspected the rendered PNG; all three contributions are on FSWEPP/WEPP-UI with separate arrows to NSERL. Evidence IDs, chronological ordering, SVG parsing, and whitespace checks passed. Label backgrounds keep text readable where satellite connections cross.
+
+## Historical branch anchors — December 7, 2026 Pacific
+
+Applied requested FSWEPP/WEPP-UI departure from WEPP 97.3 and added NSERL 2014.2 as the Forest branch anchor. E24 preserves user-supplied status for the 97.3 placement; E08 preserves the source-comparison support and unknown exact fork date for 2014.2. Removed the previous 2012.8-to-Forest baseline edge. Regenerate, visually inspect, validate, and commit the revised figure and narrative.
+
+Validation complete: inspected the regenerated PNG; checked requested branch edges and NSERL continuity, removal of the superseded 2012.8-to-Forest edge, chronological edge order, evidence references, SVG XML, and whitespace.
+
+## Forest lane visibility — December 7, 2026 Pacific
+
+Renamed the lane WEPP-Forest. Enlarged the NSERL 2014.2 snapshot marker and label; emphasized its existing Forest branch with a heavier dashed stroke and an explicit ancestry label. Added optional label/size styling to the renderer. Regenerated and visually inspected PNG/SVG; SVG XML and whitespace checks passed.
+
+## Correct Forest branch geometry — December 7, 2026 Pacific
+
+Replaced the 2014-to-2020 diagonal with an explicit branch from NSERL 2014.2 down to a Forest baseline node in the same date column, followed by the Forest lane through 2020. Moved baseflow research markers below the source lane and moved the Boll label clear of the branch. Preserved inferred-ancestry status. Render inspected; branch endpoints, SVG XML, and whitespace validated.
+
+Linked Srivastava’s 2013 baseflow study directly to the Forest 2014.2 baseline node as a dashed research contribution (E05/E08), preserving publication and source-baseline dates without asserting a verified code merge. Regenerated the figure and checked the connection visually.
+
+Normalized branch line weights to the renderer’s shared evidence-style rules and gave the 2014.2 departure the same curved geometry as other branches. Retained the direct Srivastava-to-Forest baseline connection and dashed inferred ancestry.
+
+## Simplify Forest lineage — December 7, 2026 Pacific
+
+Per explicit user direction, placed every Forest milestone on one horizontal lane, removed the synthetic Forest 2014.2 baseline node and its edges, and connected NSERL 2014.2 directly to Srivastava baseflow. Kept the 2013 publication date explicit; this backward-date schematic connection does not assert a chronological code derivation.
+
+## Wider schematic — December 7, 2026 Pacific
+
+Expanded the canvas to 4500 points and increased horizontal event spacing, especially around 2014–2016. Positioned the Srivastava marker to the right of the NSERL 2014.2 anchor for a normal forward branch curve; preserved its 2013 publication date explicitly in the node label and explained the schematic placement in the figure footer and report. All Forest nodes remain on one lane.
+
+## NSERL release-only lane — December 7, 2026 Pacific
+
+Removed the Hall incorporation milestone from NSERL and labeled remaining visible nodes solely as releases or snapshots. Hall, Dun forest hydrology, Dun storage correction, and UI functionality now use curved transfer arrows into invisible junctions before the corresponding NSERL release/snapshot. Increased canvas width to 5400 points and spaced contributor milestones to accommodate the curves. Junction placements are schematic rather than new incorporation dates. Preserved the single Forest lane and direct 2014.2-to-Srivastava branch.
+
+## Contributor labels — December 7, 2026 Pacific
+
+Added selected major contributors beneath every variant/lane name, with evidence IDs. Expanded the left label column without compressing event spacing. Distinguished research collaborators from verified code authors in the caption and labeled the WEPS-WWEM names as its reporting team.
+
+December 7, 2026 Pacific: removed the “Items not promoted to forks” subsection and both paragraphs at the user’s request. Verified section 3 follows the retained variant inventory.
+
+## Report reconciliation — December 7, 2026 Pacific
+
+Revised the report around the accepted ten-lane diagram without editing its dataset or rendered files. Consolidated baseflow within Forest and the chemistry derivative within WQ; aligned FSWEPP/WEPP-UI naming, NSERL contribution returns, and the inferred 2014.2 Forest branch anchor. Rewrote section 5 as a reading guide and reconciled contributor roles, including the WEPS-WWEM reporting team. Incorporated the established Savabi–Wang–McGehee succession and updated bibliography/E15 so it is no longer listed as unresolved ancestry. Exact historical packages remain an open audit item.
+
+Validation: all ten inventory rows match diagram lane names and order; diagram evidence IDs and 64 local Markdown links/anchors pass; removed subsection remains absent; git diff confirms no figure changes; whitespace check passed. Full documentation lint remains unavailable under the previously recorded missing-typer environment limitation.
