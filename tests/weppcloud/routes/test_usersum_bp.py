@@ -55,6 +55,18 @@ def set_usersum_current_user(monkeypatch: pytest.MonkeyPatch):
     return _set
 
 
+def test_water_balance_brief_is_linkable_but_unlisted(usersum_client) -> None:
+    doc_url = "/usersum/doc/usersum.weppcloud.wepp_forest_modernizing_water_balance_brief"
+    vendor_url = "/usersum/vendor/wepp-forest/docs/20260504-stakeholder-watbalance.md"
+    index = usersum_client.get("/usersum/")
+    assert index.status_code == 200
+    assert doc_url not in index.get_data(as_text=True)
+    for url in (doc_url, vendor_url):
+        brief = usersum_client.get(url)
+        assert brief.status_code == 200
+        assert b"Water-Balance Modernization" in brief.data
+
+
 def test_forest_summary_bookmark_and_model_history(usersum_client) -> None:
     summary_url = "/usersum/doc/usersum.weppcloud.wepp_usersum_2024"
     history_url = "/usersum/doc/usersum.weppcloud.wepp_forest_model_history"

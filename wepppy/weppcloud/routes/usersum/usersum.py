@@ -486,7 +486,8 @@ def _render_with_usersum_shell(
         catalog.nav_tree,
         docs_by_id={
             doc_id: doc for doc_id, doc in catalog.docs_by_id.items()
-            if _is_doc_visible(doc, discovery_role_ceiling)
+            if doc_id != "usersum.weppcloud.wepp_forest_modernizing_water_balance_brief"
+            and _is_doc_visible(doc, discovery_role_ceiling)
         },
         caller_max_role=discovery_role_ceiling,
         active_doc_id=active_doc["doc_id"] if active_doc else None,
