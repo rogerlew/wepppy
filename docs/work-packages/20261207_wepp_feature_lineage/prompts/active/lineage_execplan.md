@@ -6,6 +6,8 @@ Readers need a cited history of WEPP source variants and feature transfers, cent
 
 ## Progress
 
+- [x] (December 7, 2026 Pacific) Added Papanicolaou collaboration coupling histories, six references, E25–E26, contributor/funding records and two diagram lanes.
+
 - [x] (2026-12-08 00:56 UTC) Prepared research brief and fetched-master worktree.
 - [x] (2026-12-08 00:56 UTC) Read dissertation methods, acknowledgments, evaluation, and input specifications.
 - [x] (2026-12-08 UTC) Archived unchanged dissertation; authored detailed summary, funding record, bibliography, and provenance.
@@ -33,6 +35,8 @@ Acceptance for this milestone is a reader-accessible detailed summary, full refe
 
 ## Surprises & Discoveries
 
+WEPP–3ST1D has a 2009 proposal and 2011 preliminary application; WEPP–CENTURY has explicit off-the-shelf/loose-coupling descriptions. These support additional coupled variants without proving separate WEPP-core forks.
+
 Direct audit found identical normalized `grna.for` content across DEP’s 2010.1, 2012.8, 2023, and 2024 imports. UI activation is already present in the release-labeled 2012.8 import; CO₂ and daily channel erodibility in verbatim 2023.017. The 2024 directory name differs from its internal 2024.204 banner. Forest consumes a separately modified Lew WQ source pin descended from McGehee HEAD, then applies three host patches.
 
 The April 7, 2026 DR 1020-006 supersedes the 2022 text still described by some NAL guidance. Its code provisions distinguish federal access from encouraged public sharing, with deployment and date conditions. The original contains inconsistent internal cross-references; cite actual subsections/pages.
@@ -41,6 +45,8 @@ The filesystem has a pre-existing case-collision artifact unrelated to this task
 
 ## Decision Log
 
+December 7, 2026 Pacific: extend the accepted diagram to twelve lanes, preserving Forest geometry. Use schematic dashed WEPP-family departures for the two new couplings and label unknown parent versions; no upstream-return or flow-resistance ancestry claim.
+
 On 2026-12-08 UTC, incorporated user corrections: NSERL source authority is DEP’s verbatim imports; groundwater/baseflow is absent from NSERL; local Forest source and `docs/nserl-model-change-history.md` are the Forest references. The report names both authorities prominently. Publication research and source integration have separate milestones because the 2016 Tahoe study explicitly used post-processing. WEPP_CE denotes channel erosion and is distinct from CO₂.
 
 On 2026-12-08 UTC, added the requested policy context using dated original authorities. Separate WWEM integration, IET/service delivery, and strategic objectives; none alone proves source ancestry. Distinguish the historical OMB pilot from current federal sharing requirements and avoid retrospective compliance judgments.
@@ -48,6 +54,8 @@ On 2026-12-08 UTC, added the requested policy context using dated original autho
 On 2026-12-08 UTC, archive the user-provided dissertation unchanged with its existing notices and bibliographic provenance. Record funding only at the scope supported by its acknowledgment. Separate original-model evaluation, WEPP-WTM evaluation, and DRAINMOD modifications. This avoids transferring results or credit between distinct implementations.
 
 ## Outcomes & Retrospective
+
+Papanicolaou coupling extension: Validated twelve inventory lanes against the diagram, evidence IDs, preserved Forest branch/geometry, generated SVG labels/XML, and 129 local Markdown links/anchors. Render visually reviewed; Graphviz completed without warnings. Documentation lint remains unavailable because local Python lacks typer. No model runtime tests apply.
 
 Source-audit continuation completed December 7, 2026 Pacific: cloned the two WQ repositories under `~/src`, fetched existing DEP, and inspected pinned committed sources. Added reproducible script and retained JSON, source-audit chapter, and E21–E23 records; updated report bounds and WQ fork diagram. No existing working trees changed. Link/anchor, deterministic artifact, diagram ID, and whitespace checks passed. Historical first-release/funding gaps remain explicitly open.
 
@@ -128,3 +136,45 @@ December 7, 2026 Pacific: removed the “Items not promoted to forks” subsecti
 Revised the report around the accepted ten-lane diagram without editing its dataset or rendered files. Consolidated baseflow within Forest and the chemistry derivative within WQ; aligned FSWEPP/WEPP-UI naming, NSERL contribution returns, and the inferred 2014.2 Forest branch anchor. Rewrote section 5 as a reading guide and reconciled contributor roles, including the WEPS-WWEM reporting team. Incorporated the established Savabi–Wang–McGehee succession and updated bibliography/E15 so it is no longer listed as unresolved ancestry. Exact historical packages remain an open audit item.
 
 Validation: all ten inventory rows match diagram lane names and order; diagram evidence IDs and 64 local Markdown links/anchors pass; removed subsection remains absent; git diff confirms no figure changes; whitespace check passed. Full documentation lint remains unavailable under the previously recorded missing-typer environment limitation.
+
+## Remote integration — December 7, 2026 Pacific
+
+Research report and accepted figure merged through [PR #802](https://github.com/rogerlew/wepppy/pull/802), preserving source commit `bea41a3c6eff74da3328c7fb4757025f7a0ca33f` in merge commit `c2a5bdd7ea05f925cee7a722077357496e34d3e4`. All PR checks passed, including docs-quality, markdown-doc, broad-exception-guards, code-quality-observability, integration-governance and integration-governance-policy. The local missing-typer lint limitation was covered by successful CI documentation checks. The local hook check reported unsupported macOS system Python; merging used GitHub protection and did not change local master.
+
+Fresh remote fetch and ancestry verification passed. The immutable receipt is `artifacts/integration-pr-802.json`; check evidence is `artifacts/pr-802-checks.json`. Receipt scope is ancestry, with PR validation recorded separately. This subsequent audit commit retains the receipt locally, outside its subject commit. No deployment or model runtime validation is claimed. Historical research questions remain open; the requested report integration is complete.
+
+Revision: December 7, 2026 Pacific, user-requested Papanicolaou report/reference/figure extension. Local documentation update; historical source recovery remains open.
+
+## Lab provenance correction — December 7, 2026 Pacific
+
+Grouped the three Papanicolaou lab developments without assigning sole programming credit. Removed NSERL-to-Flow-resistance and NSERL-to-CENTURY edges; their ancestry may run through WEPP–3ST1D or directly from NSERL. Updated the report, evidence ledger and durable brief. This supersedes the earlier schematic parent placements for these two developments.
+
+Validation: regenerated SVG/PNG, checked the absence of both assumed parent edges, lab annotation text and preserved Forest connection; SVG parsing and whitespace checks passed.
+
+December 7, 2026 Pacific: moved the Papanicolaou lab label immediately right of the grouping bar, vertically centered at its midpoint, per user direction. Regenerated and inspected the figure; coordinate and whitespace checks passed.
+
+## Dun/Wu and Wang feature additions — December 7, 2026 Pacific
+
+Added the three user-approved source-feature histories, eight bibliography records, E27–E30, contributor and routing-funding records. Corrected lateral-flow incorporation to official 2006.5 and named the winter release 2008.907. Expanded early timeline spacing, with curved contribution returns and release-only NSERL nodes. ET's 2004.7 bound is thesis-reported, corroborated by later source; routing enters the official line at 2012.8. Excluded Kebebew's non-core discretization workflow and other unapproved candidates.
+
+Validation: regenerated SVG/PNG with Graphviz 16.1.2 and visually inspected the widened diagram; corrected all return arrows to point forward. Checked 147 local links/anchors, edge evidence IDs and endpoints, twelve lanes, and unresolved Papanicolaou parentage. `git diff --check` passed. Updated output mirror. Changes remain uncommitted.
+
+### Source-code access connections — December 7, 2026
+
+Decision: add a dotted open-arrow source-access/adaptation relation shared by WEPP Rangeland → RHEM and SWAT → WEPP-WQ, plus the later KINEROS/DWEPP contribution. It does not assert exact source parentage. Added two variant lanes and E31–E33; reconciled inventory, reading guide and references. Discovery: public dynamic RHEM source credits Smith/Bulygina/Hernandez. Validation: Graphviz rendered SVG/PNG; visual inspection prompted extra footer space. All 156 local links/anchors, evidence IDs, forward directed edges and 14 lanes checked; git diff --check passed. Changes remain local.
+
+December 7 layout revision complete: moved Rangeland/RHEM immediately after Forest; added the verified Laflen–Lane–Foster 1991 publication node and direct branch to the 1993 rangeland implementation. Extended early timeline and updated inventory, reading guide, E34 and references. Regenerated and visually inspected PNG/SVG; lane order, branch endpoints and evidence IDs validated; git diff --check passed.
+
+December 7: added KINEROS (1990), KINEROS2 (FY 2000 web release), and distinct DWEPP (online 2006/print 2007) nodes. KINEROS2 → DWEPP is runoff-code reuse; WEPP → DWEPP is a separate specification-utilized edge with exact parent version unresolved. Replaced combined donor with DWEPP → dynamic RHEM. Updated report, E35–E36 and references. Graphviz PNG/SVG rendered and layout inspected; corrected chronological tick placement. Validated 161 local links/anchors, edge evidence/endpoints, forward arrows and year ordering; git diff --check passed. Uncommitted.
+
+Moved the specification label onto the terminal WEPP → DWEPP curve just above DWEPP, and named both endpoints in the label. Detailed provenance qualification remains in E36/report. Regenerated figure; whitespace check passed.
+
+December 7 typography/layout revision: enlarged all figure text by 40%, with scaled label offsets and footer spacing. Moved WEPP-WQ immediately below WEPP-Forest; moved WEPP-HE / VIC, OMS-WWEM and WEPS-based WWEM above NSERL WEPP, as requested. Repositioned related donor/edge labels and expanded vertical canvas. Regenerated and visually inspected SVG/PNG; checked lane ordering and git diff --check. Refreshed output mirror.
+
+December 7 follow-up: placed Daily Erosion directly above WEPP-WTM, directly above NSERL WEPP. Increased all fonts a further 25% (1.75 times original), expanded vertical spacing and adjusted crowded label offsets. Regenerated figure, visually reviewed layout, verified requested order and refreshed output mirror.
+
+December 7 layout refinement: moved WEPS-based WWEM to the first lane, above WEPP-HE / VIC. Moved the Flow resistance / WEPP–CENTURY provenance note beneath the Papanicolaou lab heading, centered as a wrapped five-line block to the right of the grouping bar. Retained provenance qualifications and evidence IDs. Regenerated and visually inspected the figure; lane order/alignment assertions and git diff --check passed. Refreshed output mirror.
+
+December 7: swapped WEPP-WTM and Daily Erosion lanes at user request; order is now WEPP-WTM, Daily Erosion, NSERL WEPP. Regenerated and visually inspected SVG/PNG; git diff --check passed. Refreshed output mirror.
+
+December 7 integration preparation: reconciled the report inventory with the final fifteen-lane figure and recorded the final layout in the research brief. Validated edge endpoints, evidence IDs, 160 local file links, rendered artifacts and git diff --check. Local doc-lint remains unavailable because typer is missing; the protected PR documentation checks will supply lint evidence. Hook check reports macOS system Python below 3.10; use GitHub protected merge without changing local master. Exclude the unrelated raster case-collision artifact.

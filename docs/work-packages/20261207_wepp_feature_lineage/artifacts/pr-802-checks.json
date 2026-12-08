@@ -1,0 +1,74 @@
+{
+  "statusCheckRollup": [
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-08T02:29:05Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/rogerlew/wepppy/actions/runs/47971146277/job/147157269502",
+      "name": "broad-exception-guards",
+      "startedAt": "2026-12-08T02:28:55Z",
+      "status": "COMPLETED",
+      "workflowName": "Broad Exception Guards"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-08T02:30:04Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/rogerlew/wepppy/actions/runs/47971146294/job/147157269786",
+      "name": "code-quality-observability",
+      "startedAt": "2026-12-08T02:29:40Z",
+      "status": "COMPLETED",
+      "workflowName": "Code Quality Observability"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-08T02:29:39Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/rogerlew/wepppy/actions/runs/47971146308/job/147157269768",
+      "name": "docs-quality",
+      "startedAt": "2026-12-08T02:29:06Z",
+      "status": "COMPLETED",
+      "workflowName": "Docs Quality"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-08T02:30:46Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/rogerlew/wepppy/actions/runs/47971146280/job/147157269650",
+      "name": "integration-governance",
+      "startedAt": "2026-12-08T02:28:56Z",
+      "status": "COMPLETED",
+      "workflowName": "Integration Governance"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-08T02:30:34Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/rogerlew/wepppy/actions/runs/47971146319/job/147157269552",
+      "name": "Evaluate base-owned integration policy",
+      "startedAt": "2026-12-08T02:28:56Z",
+      "status": "COMPLETED",
+      "workflowName": "Integration Policy"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-08T02:30:38Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/rogerlew/wepppy/actions/runs/47971146319/job/147158046517",
+      "name": "integration-governance-policy",
+      "startedAt": "2026-12-08T02:30:36Z",
+      "status": "COMPLETED",
+      "workflowName": "Integration Policy"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-08T02:29:31Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/rogerlew/wepppy/runs/147157529869",
+      "name": "markdown-doc",
+      "startedAt": "2026-12-08T02:29:28Z",
+      "status": "COMPLETED",
+      "workflowName": ""
+    }
+  ]
+}
