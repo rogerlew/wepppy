@@ -139,3 +139,7 @@ incident investigation citing the
 [queue recovery package](../work-packages/20260909_gridmet_queue_recovery/package.md).
 Record pre/post failure counts, queue depth and recovery logs without credentials.
 Historical infrastructure latency for the September 9 incident is not proven.
+
+## Point service outage
+
+A warning containing `trying public THREDDS` means a climate job exhausted primary point retries and automatically switched providers for that acquisition. Allow the job to finish. A terminal `THREDDS <variable> point request` error identifies the failed fallback variable. Both services may be unavailable at the same time. Admission failures still surface immediately. See the [point fallback contract](../schemas/gridmet-redis-admission-contract.md#single-location-thredds-fallback).

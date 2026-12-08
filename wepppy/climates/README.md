@@ -24,6 +24,8 @@ The `wepppy.climates` package integrates diverse climate data sources into a uni
 
 ## GridMET queue behavior
 
+Point requests for daily precipitation, supplemental wind and full weather histories automatically try public THREDDS when the primary point service exhausts its retries. Both paths return the same daily columns and units.
+
 When shared GridMET admission is enabled, requests wait in FIFO order until
 capacity becomes available or the job is canceled. Busy capacity does not cause
 a 15-minute admission failure. Transient Redis connection delays recover while

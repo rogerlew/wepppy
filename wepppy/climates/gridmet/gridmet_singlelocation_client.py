@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 from datetime import date, datetime, timedelta
+import logging
 from typing import TYPE_CHECKING
 import numpy as np
 import pandas as pd
@@ -16,10 +17,19 @@ import pandas as pd
 from metpy.calc import dewpoint_from_relative_humidity
 from metpy.units import units
 
-from wepppy.climates.gridmet.acquisition import request_single_location_json
+from wepppy.climates.gridmet.acquisition import GridMetRetriesExhausted, request_single_location_json
+from wepppy.climates.gridmet.thredds import request_thredds_point
 
 if TYPE_CHECKING:
     from wepppy.climates.gridmet.admission import GridMetAdmissionConfig
+
+
+def _request_point(url, lon, lat, **options):
+    try:
+        return request_single_location_json(url, **options)
+    except GridMetRetriesExhausted as exc:
+        logging.getLogger(__name__).warning("%s; trying public THREDDS", exc)
+    return request_thredds_point(lon, lat, **options)
 
 
 def retrieve_historical_precip(
@@ -36,8 +46,8 @@ def retrieve_historical_precip(
           f"data-path=PATH_TO_DODS/agg_met_pr_1979_CurrentYear_CONUS.nc&variable=precipitation_amount&variable-name=pr&start-date={start_year}-01-01&end-date={end_date}&"\
           f"filename=gridmet_ts.shaw"
 
-    data = request_single_location_json(
-        url,
+    data = _request_point(
+        url, lon, lat,
         required_series=('pr(mm)',),
         start_date=date(start_year, 1, 1),
         end_date=date.fromisoformat(end_date),
@@ -66,8 +76,8 @@ def retrieve_historical_wind(
           f"data-path=PATH_TO_DODS/agg_met_th_1979_CurrentYear_CONUS.nc&variable=daily_mean_wind_direction&variable-name=th&start-date={start_year}-01-01&end-date={end_date}&"\
           f"filename=gridmet_ts.shaw"
 
-    data = request_single_location_json(
-        url,
+    data = _request_point(
+        url, lon, lat,
         required_series=('vs(m/s)', 'th(DegreesClockwisefromnorth)'),
         start_date=date(start_year, 1, 1),
         end_date=date.fromisoformat(end_date),
@@ -107,8 +117,8 @@ def retrieve_historical_timeseries(
 #          f"data-path=PATH_TO_DODS/agg_met_sph_1979_CurrentYear_CONUS.nc&variable=daily_mean_specific_humidity&variable-name=sph&start-date={start_year}-01-01&end-date={end_date}&"\
 #          f"data-path=PATH_TO_DODS/agg_met_vpd_1979_CurrentYear_CONUS.nc&variable=daily_mean_vapor_pressure_deficit&variable-name=vpd&start-date={start_year}-01-01&end-date={end_date}&"\
 
-    data = request_single_location_json(
-        url,
+    data = _request_point(
+        url, lon, lat,
         required_series=(
             'pr(mm)',
             'srad(Wm-2)',

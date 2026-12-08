@@ -235,3 +235,9 @@ recreates the same affected Forest workers, then verifies fresh configuration
 resolves to `None`. Drain existing clients before deleting any exact namespace.
 Forest acceptance excludes batches, production Compose, registry builds, and
 Kubernetes deployment. The later openwepp.org batch remains operator-owned.
+
+## Single-location THREDDS fallback
+
+Precipitation, wind and full daily point acquisition first use the single-location JSON API. After its three retryable upstream attempts are exhausted, WEPPpy logs the reason and reads each requested variable sequentially from public THREDDS. Each HTTP attempt acquires a fresh point permit and uses the same timeout, byte ceiling, redirect refusal and retry policy. Admission errors and terminal primary HTTP responses propagate immediately. Partial fallback series are discarded.
+
+The fallback selects the nearest GridMET cell and validates complete daily coverage, units, packing metadata and finite unmasked values before returning the primary response field names. See [ADR-0172](../adrs/ADR-0172-gridmet-point-fallback.md).

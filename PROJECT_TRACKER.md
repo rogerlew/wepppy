@@ -1,3 +1,5 @@
+Implemented and qualified locally — [GridMET THREDDS fallback](docs/work-packages/20261208_gridmet_thredds_fallback/package.md).
+
 Active research — [WEPP feature and fork lineage](docs/work-packages/20261207_wepp_feature_lineage/package.md).
 
 Qualified on Forest — [Palouse Agriculture regional boundary](docs/work-packages/20261206_palouse_aec_boundary/package.md).
