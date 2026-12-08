@@ -1,6 +1,6 @@
 {
   "title": "WEPP feature and fork lineage",
-  "width": 3100,
+  "width": 4500,
   "height": 1530,
   "lanes": [
     {
@@ -80,7 +80,7 @@
     {
       "id": "hall",
       "lane": "ui",
-      "x": 460,
+      "x": 523,
       "year": 2000,
       "label": "Hall numerical fixes\nMarch 2000",
       "refs": [
@@ -92,7 +92,7 @@
     {
       "id": "n04",
       "lane": "nserl",
-      "x": 650,
+      "x": 780,
       "year": 2004,
       "label": "WEPP 2004.7",
       "refs": [
@@ -105,7 +105,7 @@
     {
       "id": "dun",
       "lane": "ui",
-      "x": 840,
+      "x": 1036,
       "year": 2008,
       "label": "Dun forest hydrology\n2008",
       "refs": [
@@ -118,7 +118,7 @@
     {
       "id": "n10",
       "lane": "nserl",
-      "x": 1020,
+      "x": 1279,
       "year": 2010,
       "label": "2010.1 snapshot\nstorage correction retained",
       "refs": [
@@ -132,7 +132,7 @@
     {
       "id": "n12",
       "lane": "nserl",
-      "x": 1230,
+      "x": 1562,
       "year": 2012,
       "label": "2012.8 snapshot\nUI activation present",
       "refs": [
@@ -145,7 +145,7 @@
     {
       "id": "n23",
       "lane": "nserl",
-      "x": 2100,
+      "x": 3137,
       "year": 2023,
       "label": "2023.017: CO₂ inputs\nand daily channel erodibility",
       "refs": [
@@ -158,7 +158,7 @@
     {
       "id": "n24",
       "lane": "nserl",
-      "x": 2280,
+      "x": 3380,
       "year": 2024,
       "label": "2024 snapshot\nfeatures retained",
       "refs": [
@@ -171,7 +171,7 @@
     {
       "id": "wtm",
       "lane": "wtm",
-      "x": 460,
+      "x": 523,
       "year": 2000,
       "label": "Oztekin dissertation\ndrainage / water table",
       "refs": [
@@ -185,7 +185,7 @@
     {
       "id": "dep14",
       "lane": "dep",
-      "x": 1440,
+      "x": 1846,
       "year": 2014,
       "label": "2010.1 source imported\nDEP local changes",
       "refs": [
@@ -198,7 +198,7 @@
     {
       "id": "dep24",
       "lane": "dep",
-      "x": 2350,
+      "x": 3474,
       "year": 2024,
       "label": "2024 import + patches\nHerzmann (akrherz)",
       "refs": [
@@ -211,7 +211,7 @@
     {
       "id": "ui12",
       "lane": "ui",
-      "x": 1230,
+      "x": 1562,
       "year": 2012,
       "label": "UI functionality\npresent by 2012.8",
       "refs": [
@@ -226,7 +226,7 @@
     {
       "id": "ui15",
       "lane": "ui",
-      "x": 1510,
+      "x": 2340,
       "year": 2015,
       "label": "Boll et al. paper\nvariable source areas",
       "refs": [
@@ -239,9 +239,9 @@
     {
       "id": "bf13",
       "lane": "forest",
-      "x": 1370,
+      "x": 2146,
       "year": 2013,
-      "label": "Srivastava et al.\nbaseflow study (2013)",
+      "label": "Srivastava et al. baseflow\n2013 publication · Forest lineage",
       "refs": [
         "E05"
       ],
@@ -251,7 +251,7 @@
     {
       "id": "bf16",
       "lane": "forest",
-      "x": 1650,
+      "x": 2530,
       "year": 2016,
       "label": "Tahoe study\nbaseflow post-processing",
       "refs": [
@@ -263,7 +263,7 @@
     {
       "id": "f20",
       "lane": "forest",
-      "x": 1880,
+      "x": 2840,
       "year": 2020,
       "label": "Integrated baseflow + P\nfirst source import, May 15",
       "refs": [
@@ -275,7 +275,7 @@
     {
       "id": "f26",
       "lane": "forest",
-      "x": 2570,
+      "x": 3772,
       "year": 2026,
       "label": "Forest revisions\nhydrology / routing",
       "refs": [
@@ -287,7 +287,7 @@
     {
       "id": "fwq",
       "lane": "forest",
-      "x": 2860,
+      "x": 4163,
       "year": 2026,
       "label": "Optional Forest WQ host\nDecember 2026",
       "refs": [
@@ -300,7 +300,7 @@
     {
       "id": "wq11",
       "lane": "wq",
-      "x": 1130,
+      "x": 1428,
       "year": 2011,
       "label": "Savabi et al.\nearly WQ development",
       "refs": [
@@ -312,7 +312,7 @@
     {
       "id": "wq23",
       "lane": "wq",
-      "x": 2100,
+      "x": 3137,
       "year": 2023,
       "label": "McGehee et al.\nexpanded WQ model",
       "refs": [
@@ -324,7 +324,7 @@
     {
       "id": "wq26",
       "lane": "wq",
-      "x": 2690,
+      "x": 3934,
       "year": 2026,
       "label": "Lew chemistry fork\nDecember 4–6",
       "refs": [
@@ -336,7 +336,7 @@
     {
       "id": "vic",
       "lane": "he",
-      "x": 1020,
+      "x": 1279,
       "year": 2010,
       "label": "WEPP-HE from v2004.7\nVIC–WEPP: 2010 paper",
       "refs": [
@@ -350,7 +350,7 @@
     {
       "id": "oms",
       "lane": "oms",
-      "x": 1130,
+      "x": 1428,
       "year": 2011,
       "label": "OMS integration\nWEPP + WEPS + RZWQM2",
       "refs": [
@@ -364,7 +364,7 @@
     {
       "id": "weps",
       "lane": "weps",
-      "x": 1230,
+      "x": 1562,
       "year": 2012,
       "label": "WEPS-based prototype\nreported in 2012",
       "refs": [
@@ -378,7 +378,7 @@
     {
       "id": "res18",
       "lane": "res",
-      "x": 1750,
+      "x": 2664,
       "year": 2018,
       "label": "Papanicolaou et al.\nvariable flow resistance",
       "refs": [
@@ -392,7 +392,7 @@
     {
       "id": "wq25",
       "lane": "wq",
-      "x": 2450,
+      "x": 3610,
       "year": 2025,
       "label": "McGehee source\nd9f5097 (2025)",
       "refs": [
@@ -405,7 +405,7 @@
     {
       "id": "nhall",
       "lane": "nserl",
-      "x": 460,
+      "x": 523,
       "year": 2000,
       "label": "Hall fixes incorporated",
       "refs": [
@@ -417,7 +417,7 @@
     {
       "id": "ndun",
       "lane": "nserl",
-      "x": 840,
+      "x": 1036,
       "year": 2008,
       "label": "Forest hydrology\nWEPP v2008.9",
       "refs": [
@@ -429,7 +429,7 @@
     {
       "id": "storage",
       "lane": "ui",
-      "x": 1020,
+      "x": 1279,
       "year": 2010,
       "label": "Dun storage correction\n2008 code; seen in 2010.1",
       "refs": [
@@ -442,7 +442,7 @@
     {
       "id": "n14",
       "lane": "nserl",
-      "x": 1440,
+      "x": 1846,
       "year": 2014,
       "label": "WEPP 2014.2\nhistorical snapshot",
       "refs": [
@@ -548,7 +548,7 @@
         "E21"
       ],
       "kind": "lineage",
-      "via": 1080
+      "via": 1360
     },
     {
       "source": "dep14",
@@ -655,7 +655,7 @@
         "E12"
       ],
       "kind": "uncertain",
-      "via": 900
+      "via": 1117
     },
     {
       "source": "n04",
@@ -664,7 +664,7 @@
         "E13"
       ],
       "kind": "uncertain",
-      "via": 760
+      "via": 928
     },
     {
       "source": "n04",
@@ -673,7 +673,7 @@
         "E15"
       ],
       "kind": "uncertain",
-      "via": 710
+      "via": 860
     },
     {
       "source": "wq11",
@@ -701,7 +701,7 @@
         "E16"
       ],
       "kind": "uncertain",
-      "via": 1540
+      "via": 2381
     },
     {
       "source": "wq23",
@@ -815,69 +815,69 @@
       "1997"
     ],
     [
-      460,
+      523,
       "2000"
     ],
     [
-      650,
+      780,
       "2004"
     ],
     [
-      840,
+      1036,
       "2008"
     ],
     [
-      1020,
+      1279,
       "2010"
     ],
     [
-      1130,
+      1428,
       "2011"
     ],
     [
-      1230,
+      1562,
       "2012"
     ],
     [
-      1370,
+      1752,
       "2013"
     ],
     [
-      1440,
+      1846,
       "2014"
     ],
     [
-      1510,
+      2340,
       "2015"
     ],
     [
-      1650,
+      2530,
       "2016"
     ],
     [
-      1750,
+      2664,
       "2018"
     ],
     [
-      1880,
+      2840,
       "2020"
     ],
     [
-      2100,
+      3137,
       "2023"
     ],
     [
-      2280,
+      3380,
       "2024"
     ],
     [
-      2450,
+      3610,
       "2025"
     ],
     [
-      2720,
+      3974,
       "2026"
     ]
   ],
-  "note": "Chronological milestone columns; spacing is not proportional to elapsed time. Endpoints mean last evidence shown, not project termination."
+  "note": "Schematic lineage layout; spacing is not proportional to elapsed time. Srivastava’s 2013 study is positioned after the 2014.2 source anchor for branch readability."
 }
