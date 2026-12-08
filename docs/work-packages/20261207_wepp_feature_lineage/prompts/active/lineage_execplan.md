@@ -120,3 +120,5 @@ Removed the Hall incorporation milestone from NSERL and labeled remaining visibl
 ## Contributor labels — December 7, 2026 Pacific
 
 Added selected major contributors beneath every variant/lane name, with evidence IDs. Expanded the left label column without compressing event spacing. Distinguished research collaborators from verified code authors in the caption and labeled the WEPS-WWEM names as its reporting team.
+
+December 7, 2026 Pacific: removed the “Items not promoted to forks” subsection and both paragraphs at the user’s request. Verified section 3 follows the retained variant inventory.

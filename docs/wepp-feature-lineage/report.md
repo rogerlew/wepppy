@@ -37,12 +37,6 @@ The inventory groups related generations; it does not count every release as a n
 
 Two named developments are better tracked initially as **NSERL feature histories**: **WEPP_CE** concerns temporally variable channel erosion parameters, whereas **WEPP-CO₂** concerns crop response to atmospheric CO₂. They are not synonyms. Direct inspection finds both capabilities in the 2023.017 NSERL import, retained in 2024, but the exact first incorporating release and equivalence to each experimental code remain to be established. [Guo et al. 2021](references.md#guo-et-al-2021), [NSERL documentation 2024](references.md#nserl-documentation-2024), E17.
 
-### Items not promoted to forks
-
-Disturbed WEPP is the Moscow Forest Service online interface identified by the user. Mary Ellen Miller is not credited here as a programmer merely because her research diagnosed a model issue. Amber Dawn Moore's 2004 dissertation describes construction-site parameterization, evaluation, and scenarios; the reviewed material does not establish source modification. Its changed soil profile and critical-shear inputs therefore do not create a “Moore fork.” [Moore 2004](references.md#moore-2004), E19–E20.
-
-WEPP-Mine, additional pesticide couplings, and WEPP-HE applications beyond VIC merit follow-up. They are not added to the confirmed inventory solely on model names or search snippets. The present list is a defensible starting inventory, not an assertion that no other variants exist.
-
 ## 3. WEPP-Forest lineage
 
 ### Forest hydrology contributed to the shared model
