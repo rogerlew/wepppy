@@ -1228,3 +1228,26 @@ def test_imported_images_skip_build_and_never_activate(tmp_path: Path, rejected:
     assert ('retained|create' in commands) == (not rejected)
     assert not any('build --no-cache' in command or 'builder prune' in command or
                    ' up -d ' in command or _RQ_SUSPEND in command for command in commands)
+
+
+def test_retry_stopped_converter_and_activate_profiled_services(tmp_path: Path) -> None:
+    services = _full_services_with_shape_converter()
+    services["soil-api"] = {**_service("soil:test"), "profiles": ["soil-data"]}
+    result, commands = _run_deploy(tmp_path, services, new_service="shape-converter", stopped_new_service=True)
+    assert result.returncode == 0, result.stdout + result.stderr
+    activation = next(cmd for cmd in commands if "up -d --force-recreate --no-build --pull never" in cmd)
+    assert {"shape-converter", "soil-api"} <= set(activation.split())
+    rows = (tmp_path / "state/retained-images.tsv").read_text()
+    assert f"shape-converter\tsha256:{1:064d}\t0\n" in rows
+
+
+def test_second_rollback_preserves_stopped_converter(tmp_path: Path) -> None:
+    result, commands = _run_deploy(
+        tmp_path, _full_services_with_shape_converter(), new_service="shape-converter",
+        stopped_new_service=True, candidate_mismatch=True,
+    )
+    assert result.returncode != 0
+    stops = [cmd for cmd in commands if "docker|ps -q --filter label=com.docker.compose.service=shape-converter" in cmd]
+    assert stops and all("label=com.docker.compose.project=docker" in cmd for cmd in stops)
+    assert any("Resumed global RQ dequeue" in line for line in result.stdout.splitlines())
+    assert not any("rm --stop --force shape-converter" in cmd for cmd in commands)

@@ -8,12 +8,12 @@ start the former GDAL/Fiona implementation or any other parser fallback.
 
 1. Confirm the installed deployment intent with `wctl show-compose-files`. The
    full-stack host must include `docker/docker-compose.prod.yml`.
-2. Find only this checkout's converter containers:
+2. Find only the production Compose project's converter containers:
 
    ```bash
    docker ps -a \
      --filter label=com.docker.compose.service=shape-converter \
-     --filter label=com.docker.compose.project.working_dir=/workdir/wepppy/docker
+     --filter label=com.docker.compose.project=docker
    ```
 
 3. Stop each returned container ID with `docker stop --time 30 ID`. If stop
@@ -42,3 +42,5 @@ prevent a dependency from restarting the unreviewed parser. RQ resumes only
 after retained workloads pass health and worker-registration checks. If stopping
 the converter cannot be verified, exit `88` retains the RQ fence even if those
 other workloads recover successfully.
+
+A retained retry accepts one exited converter whose immutable image matches the approved candidate. The deployment checks that state again before cutover. A second failure leaves the converter stopped. Activation explicitly names every service in the receipt so profile-controlled services, including the soil API and database, receive their approved images.

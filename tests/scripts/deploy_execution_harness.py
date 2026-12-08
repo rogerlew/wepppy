@@ -128,11 +128,11 @@ def run_deploy(
     controller_target = tmp_path / "controllers-gl.js"
     controller_target.write_text("known-good controllers", encoding="utf-8")
     fake_receipt = state_dir / "receipt.json"
-    fake_receipt.write_text("{}\n", encoding="utf-8")
+    fake_receipt.write_text(json.dumps({"source_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()}), encoding="utf-8")
     fake_approval = state_dir / "approval.json"
     fake_approval.write_text("{}\n", encoding="utf-8")
     fake_activation = state_dir / "activation-compose.json"
-    fake_activation.write_text(json.dumps({"services": services}), encoding="utf-8")
+    fake_activation.write_text(json.dumps({"name": "docker", "services": services}), encoding="utf-8")
     fake_override = state_dir / "image-override.json"
     fake_override.write_text(
         json.dumps(

@@ -5,6 +5,7 @@ if [ "${1:-}" = "inspect" ]; then
     format="${3:-}"
     container="${4:-}"
     case "${format}" in
+        *State.Status*) printf 'exited\n' ;;
         *State.Running*) printf 'true\n' ;;
         *RestartCount*) printf 'container-%s 0\n' "${container}" ;;
         *Image*)

@@ -9,6 +9,7 @@ set -Eeuo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 ORIGINAL_ARGS=("$@")
+SHAPE_COMPOSE_PROJECT=docker
 
 # Harden compose passthrough calls against occasional docker compose hangs.
 WCTL_COMPOSE_TIMEOUT_SECONDS="${WCTL_COMPOSE_TIMEOUT_SECONDS:-180}"
@@ -230,7 +231,7 @@ stop_shape_converter_fail_closed() {
     if ! container_ids="$(
         docker ps -aq \
             --filter "label=com.docker.compose.service=shape-converter" \
-            --filter "label=com.docker.compose.project.working_dir=${PROJECT_ROOT}/docker"
+            --filter "label=com.docker.compose.project=${SHAPE_COMPOSE_PROJECT}"
     )"; then
         echo "✗ SHAPE_CONVERTER_FAIL_CLOSED_FAILED: unable to discover service containers" >&2
         return 88
@@ -245,7 +246,7 @@ stop_shape_converter_fail_closed() {
     if ! running_container="$(
         docker ps -q \
             --filter "label=com.docker.compose.service=shape-converter" \
-            --filter "label=com.docker.compose.project.working_dir=${PROJECT_ROOT}/docker"
+            --filter "label=com.docker.compose.project=${SHAPE_COMPOSE_PROJECT}"
     )"; then
         echo "✗ SHAPE_CONVERTER_FAIL_CLOSED_FAILED: unable to verify service state" >&2
         return 88
@@ -273,9 +274,13 @@ fail_shape_release_preflight() {
 configure_shape_parser_release_provenance() {
     ensure_shape_converter_build_inputs_clean || return $?
     SHAPE_PARSER_SOURCE_REVISION="$(git rev-parse HEAD)" || return $?
+    if [ -n "${RESUME_RETAINED_CANDIDATE:-}" ]; then
+        # The gate below validates the receipt and source equivalence before activation.
+        SHAPE_PARSER_SOURCE_REVISION="$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["source_revision"])' "${RESUME_RETAINED_CANDIDATE}")" || return 1
+    fi
+    [[ "${SHAPE_PARSER_SOURCE_REVISION}" =~ ^[a-f0-9]{40}$ ]] || return 1
     SHAPE_PARSER_RELEASE_LABEL="wepppy-${SHAPE_PARSER_SOURCE_REVISION:0:12}"
-    SHAPE_PARSER_BUILT_UTC="$(git show -s --format=%cI HEAD)" || return $?
-    [[ "${SHAPE_PARSER_SOURCE_REVISION}" =~ ^[a-f0-9]{40}$ ]] || return $?
+    SHAPE_PARSER_BUILT_UTC="$(git show -s --format=%cI "${SHAPE_PARSER_SOURCE_REVISION}")" || return $?
     export SHAPE_PARSER_SOURCE_REVISION SHAPE_PARSER_RELEASE_LABEL SHAPE_PARSER_BUILT_UTC
     echo "    Shape parser release revision: ${SHAPE_PARSER_SOURCE_REVISION}"
 }
@@ -900,6 +905,7 @@ run_retained_candidate_check() {
     RETAINED_ACTIVATION_CONFIG="$(
         python3 -c 'import json,sys; print(json.load(sys.stdin)["activation_config"])' <<< "${result}"
     )"
+    SHAPE_COMPOSE_PROJECT="$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["name"])' "${RETAINED_ACTIVATION_CONFIG}")" || return 1
     RETAINED_IMAGE_OVERRIDE="$(
         python3 -c 'import json,sys; print(json.load(sys.stdin)["image_override"])' <<< "${result}"
     )"
@@ -1240,6 +1246,14 @@ KNOWN_GOOD_OVERRIDE=""
 KNOWN_GOOD_ROWS=""
 CUTOVER_STARTED=false
 
+stopped_shape_image() {
+    local cid
+    cid="$(wctl docker compose ps --all -q shape-converter)" || return 1
+    [ -n "${cid}" ] && [[ "${cid}" != *$'\n'* ]] || return 1
+    [ "$(docker inspect --format '{{.State.Status}}' "${cid}")" = exited ] || return 1
+    docker inspect --format '{{.Image}}' "${cid}"
+}
+
 capture_known_good_state() {
     local container_ids all_container_ids
     KNOWN_GOOD_DIR="$(mktemp -d "${DEPLOY_STATE_DIR%/}/wepppy-known-good.XXXXXX")"
@@ -1258,6 +1272,13 @@ capture_known_good_state() {
     for service in "${RECREATED_SERVICES[@]}"; do
         container_ids="$(wctl docker compose ps -q "${service}")" || return 1
         if [ -z "${container_ids}" ]; then
+            if [ "${service}" = shape-converter ] && [ "${SHAPE_CONVERTER_FAIL_CLOSED}" = true ]; then
+                expected_id="$(retained_image_for_service "${service}")" || return 1
+                if [[ "${expected_id}" =~ ^sha256:[a-f0-9]{64}$ ]] && [ "$(stopped_shape_image)" = "${expected_id}" ]; then
+                    printf '%s\t%s\t0\n' "${service}" "${expected_id}" >> "${KNOWN_GOOD_ROWS}"
+                    continue
+                fi
+            fi
             if ! printf '%s\n' "${NEW_SERVICES[@]}" | grep -Fxq -- "${service}"; then
                 echo "✗ Cannot retain known-good state: ${service} has no container; declare first installation with --new-service." >&2
                 return 1
@@ -1305,6 +1326,10 @@ assert_known_good_state_unchanged() {
     while IFS=$'\t' read -r service expected_id expected_count; do
         [ -n "${service}" ] || continue
         if [ "${expected_count}" -eq 0 ]; then
+            if [ "${service}" = shape-converter ] && [ "${expected_id}" != - ]; then
+                [ "$(stopped_shape_image)" = "${expected_id}" ] || return 1
+                continue
+            fi
             container_ids="$(wctl docker compose ps --all -q "${service}")" || return 1
             if [ -n "${container_ids}" ]; then
                 echo "✗ ${service} appeared after absence was captured." >&2
@@ -1365,14 +1390,14 @@ verify_known_good_state_once() {
     local container_ids
     while IFS=$'\t' read -r service expected_id expected_count; do
         [ -n "${service}" ] || continue
-        if [ "${expected_count}" -eq 0 ]; then
-            container_ids="$(wctl docker compose ps --all -q "${service}")" || return 1
+        if [ "${SHAPE_CONVERTER_FAIL_CLOSED}" = true ] && [ "${service}" = shape-converter ] && [ "${expected_id}" != - ]; then
+            container_ids="$(wctl docker compose ps -q "${service}")" || return 1
             [ -z "${container_ids}" ] || return 1
             continue
         fi
-        # A failed shape release must remain stopped, even while the other
-        # workloads recover their retained image map.
-        if [ "${SHAPE_CONVERTER_FAIL_CLOSED}" = true ] && [ "${service}" = shape-converter ]; then
+        if [ "${expected_count}" -eq 0 ]; then
+            container_ids="$(wctl docker compose ps --all -q "${service}")" || return 1
+            [ -z "${container_ids}" ] || return 1
             continue
         fi
         expected_args+=(--expected-service "${service}")
@@ -1500,11 +1525,11 @@ recover_targeted_cap() {
         local service expected_id expected_count
         while IFS=$'\t' read -r service expected_id expected_count; do
             [ -n "${service}" ] || continue
-            if [ "${expected_count}" -eq 0 ]; then
-                introduced_services+=("${service}")
+            if [ "${service}" = shape-converter ] && [ "${expected_id}" != - ] && [ "${SHAPE_CONVERTER_FAIL_CLOSED}" = true ]; then
                 continue
             fi
-            if [ "${SHAPE_CONVERTER_FAIL_CLOSED}" = true ] && [ "${service}" = shape-converter ]; then
+            if [ "${expected_count}" -eq 0 ]; then
+                introduced_services+=("${service}")
                 continue
             fi
             recovery_services+=("${service}")
@@ -1960,7 +1985,7 @@ else
         run_with_timeout "${WCTL_COMPOSE_TIMEOUT_SECONDS}" \
             docker compose -f "${RETAINED_ACTIVATION_CONFIG}" \
                 -f "${RETAINED_IMAGE_OVERRIDE}" \
-                up -d --force-recreate --no-build --pull never
+                up -d --force-recreate --no-build --pull never "${RECREATED_SERVICES[@]}"
     else
         run_wctl_with_retry \
             "${WCTL_COMPOSE_TIMEOUT_SECONDS}" \

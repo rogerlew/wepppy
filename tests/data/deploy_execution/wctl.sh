@@ -41,6 +41,9 @@ elif [[ "${args}" == *" ps "* && "${args}" == *" -q "* ]] \
     service="${!#}"
     if [ -n "${FAKE_NEW_SERVICE}" ] && [ "${service}" = "${FAKE_NEW_SERVICE}" ]; then
         if [ "${FAKE_NEW_INVENTORY_FAILURE}" = 1 ]; then exit 82; fi
+        if [ "${service}" = shape-converter ] && [ -f "${FAKE_SHAPE_STOPPED_MARKER}" ] && [[ "$*" != *" --all "* ]]; then
+            exit 0
+        fi
         if [ -f "${FAKE_NEW_MARKER}" ]; then printf 'cid-%s\n' "${service}"; fi
         if [[ "$*" == *" --all "* ]] && [ "${FAKE_STOPPED_NEW_SERVICE}" = 1 ]; then
             printf 'cid-stopped-%s\n' "${service}"
