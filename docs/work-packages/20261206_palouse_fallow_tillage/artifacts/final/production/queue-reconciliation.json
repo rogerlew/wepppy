@@ -1,0 +1,136 @@
+{
+  "a901bf4f-2d82-4b80-84a7-fdeb7d68f8ba": {
+    "run": "ft-456789-2487278-252",
+    "stage": "wepppy.rq.wepp_rq._prep_managements_rq('ft-456789-2487278-252')",
+    "final_job": "042b2b89-692c-403c-86ff-6a6f9109ee77",
+    "final": "finished",
+    "last_registry_status": "failed",
+    "log_receipts": [
+      {
+        "log": "worker-15.log",
+        "line": 8,
+        "event": "StartedJobRegistry cleanup: a901bf4f-2d82-4b80-84a7-fdeb7d68f8ba Moved to FailedJobRegistry, due to AbandonedJobError, at 2026-12-06 22:38:56.162682+00:00"
+      },
+      {
+        "log": "worker-4.log",
+        "line": 981,
+        "event": "22:36:36 Worker 9f6b177e860b484b8b6de6875c821404: default: Job OK (a901bf4f-2d82-4b80-84a7-fdeb7d68f8ba)"
+      }
+    ]
+  },
+  "ada5a386-af63-43cc-a240-a8b823c16edc": {
+    "run": "ft-106152-68563-243",
+    "stage": "wepppy.rq.wepp_rq._prep_managements_rq('ft-106152-68563-243')",
+    "final_job": "1db1ee93-702e-40ec-b5ae-e6d781d963bb",
+    "final": "finished",
+    "last_registry_status": "failed",
+    "log_receipts": [
+      {
+        "log": "worker-15.log",
+        "line": 1171,
+        "event": "StartedJobRegistry cleanup: ada5a386-af63-43cc-a240-a8b823c16edc Moved to FailedJobRegistry, due to AbandonedJobError, at 2026-12-06 22:48:57.911878+00:00"
+      },
+      {
+        "log": "worker-4.log",
+        "line": 1799,
+        "event": "22:41:32 Worker 9f6b177e860b484b8b6de6875c821404: default: Job OK (ada5a386-af63-43cc-a240-a8b823c16edc)"
+      }
+    ]
+  },
+  "413bd63e-c3df-4af8-9452-8ad0466c39b8": {
+    "run": "ft-456789-68483-235",
+    "stage": "wepppy.rq.wepp_rq._run_hillslope_watbal_rq('ft-456789-68483-235')",
+    "final_job": "9a154a9a-b648-4e75-b21a-a6ca1dcdcd4d",
+    "final": "finished",
+    "last_registry_status": "finished",
+    "log_receipts": [
+      {
+        "log": "worker-15.log",
+        "line": 1172,
+        "event": "StartedJobRegistry cleanup: 413bd63e-c3df-4af8-9452-8ad0466c39b8 Moved to FailedJobRegistry, due to AbandonedJobError, at 2026-12-06 22:48:57.914236+00:00"
+      },
+      {
+        "log": "worker-1.log",
+        "line": 2513,
+        "event": "22:46:30 Worker dbe8102520df43aaa865a8081d094cb2: default: Job OK (413bd63e-c3df-4af8-9452-8ad0466c39b8)"
+      },
+      {
+        "log": "worker-6.log",
+        "line": 3020,
+        "event": "22:53:45 Worker 470e84365be6406f816026e54e629b69: default: Job OK (413bd63e-c3df-4af8-9452-8ad0466c39b8)"
+      }
+    ]
+  },
+  "8bbb12b2-9056-44d0-91d3-c89113199d26": {
+    "run": "ft-454338-68563-245",
+    "stage": "wepppy.rq.wepp_rq._post_run_cleanup_out_rq('ft-454338-68563-245')",
+    "final_job": "6ca47b27-eb96-49d1-a996-9c4eb936c408",
+    "final": "finished",
+    "last_registry_status": "finished",
+    "log_receipts": [
+      {
+        "log": "worker-15.log",
+        "line": 1895,
+        "event": "StartedJobRegistry cleanup: 8bbb12b2-9056-44d0-91d3-c89113199d26 Moved to FailedJobRegistry, due to AbandonedJobError, at 2026-12-06 22:59:02.764171+00:00"
+      },
+      {
+        "log": "worker-1.log",
+        "line": 3200,
+        "event": "22:56:05 Worker dbe8102520df43aaa865a8081d094cb2: default: Job OK (8bbb12b2-9056-44d0-91d3-c89113199d26)"
+      },
+      {
+        "log": "worker-15.log",
+        "line": 2081,
+        "event": "23:01:16 Worker 8579068c3fae4feb8c30b3922ab665e6: default: Job OK (8bbb12b2-9056-44d0-91d3-c89113199d26)"
+      }
+    ]
+  },
+  "d918492c-9377-4741-b0c6-1fff35480ab2": {
+    "run": "ft-454338-68497-245",
+    "stage": "wepppy.rq.wepp_rq._run_hillslope_watbal_rq('ft-454338-68497-245')",
+    "final_job": "851f4eb4-e696-4799-9513-e21ce6ee3448",
+    "final": "finished",
+    "last_registry_status": "finished",
+    "log_receipts": [
+      {
+        "log": "worker-15.log",
+        "line": 1896,
+        "event": "StartedJobRegistry cleanup: d918492c-9377-4741-b0c6-1fff35480ab2 Moved to FailedJobRegistry, due to AbandonedJobError, at 2026-12-06 22:59:02.766709+00:00"
+      },
+      {
+        "log": "worker-4.log",
+        "line": 3443,
+        "event": "22:57:25 Worker 9f6b177e860b484b8b6de6875c821404: default: Job OK (d918492c-9377-4741-b0c6-1fff35480ab2)"
+      },
+      {
+        "log": "worker-15.log",
+        "line": 2087,
+        "event": "23:01:16 Worker 8579068c3fae4feb8c30b3922ab665e6: default: Job OK (d918492c-9377-4741-b0c6-1fff35480ab2)"
+      }
+    ]
+  },
+  "7d409130-029f-471d-bea5-20b239a0ada1": {
+    "run": "ft-106152-2487278-234",
+    "stage": "wepppy.rq.wepp_rq._post_make_loss_grid_rq('ft-106152-2487278-234')",
+    "final_job": "6ee5aa08-c2d8-4167-9f42-b9bc31c5d6d6",
+    "final": "finished",
+    "last_registry_status": "finished",
+    "log_receipts": [
+      {
+        "log": "worker-15.log",
+        "line": 1897,
+        "event": "StartedJobRegistry cleanup: 7d409130-029f-471d-bea5-20b239a0ada1 Moved to FailedJobRegistry, due to AbandonedJobError, at 2026-12-06 22:59:02.768923+00:00"
+      },
+      {
+        "log": "worker-4.log",
+        "line": 3508,
+        "event": "22:57:33 Worker 9f6b177e860b484b8b6de6875c821404: default: Job OK (7d409130-029f-471d-bea5-20b239a0ada1)"
+      },
+      {
+        "log": "worker-7.log",
+        "line": 3281,
+        "event": "23:01:17 Worker a6546739ffa24f0696cb49b3d0359020: default: Job OK (7d409130-029f-471d-bea5-20b239a0ada1)"
+      }
+    ]
+  }
+}

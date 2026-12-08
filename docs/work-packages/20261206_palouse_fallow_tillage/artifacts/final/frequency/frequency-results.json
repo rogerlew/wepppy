@@ -1,0 +1,1304 @@
+[
+  {
+    "key": "231",
+    "soil_profile": "c43e0b7834def6e204aafb66f56e0b7c7e043a649853291356fb28d04ef200e4",
+    "tillage": "no-till",
+    "project": "ft-456789-68563-231",
+    "job": "9bfa37bd-73e5-4ea2-a7c9-51270f4e4095",
+    "station": "456789",
+    "map_unit": 68563,
+    "source_deck": "Palouse/grain_2_fallow_in_10_nt.man",
+    "harvests": 24,
+    "fallow_years": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30
+    ],
+    "n_kg_ha_30yr": 1203.7941055297852,
+    "physical": {
+      "p2.man": "15265f8072fbc16b9bbec3b9d580c1f01cb68e52a2a4ba05f355a0fff6c314d8",
+      "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+      "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+      "p2.run": "17bd4b3b4a525a74833ee1fc50125cb9628d0dc3ad3ccefa372d1f5417c73fb9",
+      "p2.sol_excluding_build_timestamp": "bb4fd1d622f74f8615b9fafff69233f9ed0ed8d9a0aa200fc5a697fbb007c1a4"
+    },
+    "nutrient_ledger_sha256": "492652281998f63938fe9bef37c62293e571d2d12cfed8175a0e0e7dacc06ac7",
+    "crop_geometry_m": {
+      "28": [
+        0.1905,
+        0.02438
+      ],
+      "31": [
+        0.1905,
+        0.02709
+      ],
+      "32": [
+        0.1905,
+        0.04064
+      ]
+    },
+    "native_budget_closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.4908553566783667e-05,
+        "period_residual_kg": -0.010080171250592684,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 5.285372753860429e-05,
+        "period_residual_kg": -1.075199838505796,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    },
+    "budget_checker_sha256": "8c745176bae51f0e0d5c7ae2632684bbe5cfd83f99f94afc1f76a1c3e476e07e"
+  },
+  {
+    "key": "232",
+    "soil_profile": "c43e0b7834def6e204aafb66f56e0b7c7e043a649853291356fb28d04ef200e4",
+    "tillage": "no-till",
+    "project": "ft-456789-68563-232",
+    "job": "37f73b73-ff7f-472e-9af9-832575113131",
+    "station": "456789",
+    "map_unit": 68563,
+    "source_deck": "Palouse/grain_2_fallow_in_10_nt.man",
+    "harvests": 24,
+    "fallow_years": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30
+    ],
+    "n_kg_ha_30yr": 601.8970527648926,
+    "physical": {
+      "p2.man": "15265f8072fbc16b9bbec3b9d580c1f01cb68e52a2a4ba05f355a0fff6c314d8",
+      "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+      "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+      "p2.run": "17bd4b3b4a525a74833ee1fc50125cb9628d0dc3ad3ccefa372d1f5417c73fb9",
+      "p2.sol_excluding_build_timestamp": "bb4fd1d622f74f8615b9fafff69233f9ed0ed8d9a0aa200fc5a697fbb007c1a4"
+    },
+    "nutrient_ledger_sha256": "8f3003069ffdaa4eb71e314548b9a4110dead2d60e91221217b1a2a54c29037d",
+    "crop_geometry_m": {
+      "28": [
+        0.1905,
+        0.02438
+      ],
+      "31": [
+        0.1905,
+        0.02709
+      ],
+      "32": [
+        0.1905,
+        0.04064
+      ]
+    },
+    "native_budget_closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.1643700418062508e-05,
+        "period_residual_kg": -0.01680551265781105,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 4.449914558790624e-05,
+        "period_residual_kg": -1.049555719737782,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    },
+    "budget_checker_sha256": "8c745176bae51f0e0d5c7ae2632684bbe5cfd83f99f94afc1f76a1c3e476e07e"
+  },
+  {
+    "key": "241",
+    "soil_profile": "c43e0b7834def6e204aafb66f56e0b7c7e043a649853291356fb28d04ef200e4",
+    "tillage": "mulch",
+    "project": "ft-456789-68563-241",
+    "job": "8f34f555-2512-4534-b0a1-56dd336f625b",
+    "station": "456789",
+    "map_unit": 68563,
+    "source_deck": "Palouse/grain_2_fallow_in_10_mt.man",
+    "harvests": 24,
+    "fallow_years": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30
+    ],
+    "n_kg_ha_30yr": 1203.7941055297852,
+    "physical": {
+      "p2.man": "53588cffa12c3f8d66704443404b6c985de2529bf34aacb53093dc23bb57af84",
+      "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+      "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+      "p2.run": "17bd4b3b4a525a74833ee1fc50125cb9628d0dc3ad3ccefa372d1f5417c73fb9",
+      "p2.sol_excluding_build_timestamp": "0b6c20edab4590037a5671e5dd88d852e80f58dbfcce8b359d8c6beeee06fdd7"
+    },
+    "nutrient_ledger_sha256": "4c26aa158204a180345f6769bd60bba830c0a1cc279ede3d4550d21bfc8ea72a",
+    "crop_geometry_m": {
+      "28": [
+        0.1905,
+        0.02438
+      ],
+      "31": [
+        0.1905,
+        0.02709
+      ],
+      "32": [
+        0.1905,
+        0.04064
+      ]
+    },
+    "native_budget_closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.3254938274531725e-05,
+        "period_residual_kg": -0.009513474615232553,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 5.658542431774549e-05,
+        "period_residual_kg": -1.0712637437641206,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    },
+    "budget_checker_sha256": "8c745176bae51f0e0d5c7ae2632684bbe5cfd83f99f94afc1f76a1c3e476e07e"
+  },
+  {
+    "key": "242",
+    "soil_profile": "c43e0b7834def6e204aafb66f56e0b7c7e043a649853291356fb28d04ef200e4",
+    "tillage": "mulch",
+    "project": "ft-456789-68563-242",
+    "job": "5b409ff8-93a9-49db-8b51-cb01d94177e0",
+    "station": "456789",
+    "map_unit": 68563,
+    "source_deck": "Palouse/grain_2_fallow_in_10_mt.man",
+    "harvests": 24,
+    "fallow_years": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30
+    ],
+    "n_kg_ha_30yr": 601.8970527648926,
+    "physical": {
+      "p2.man": "53588cffa12c3f8d66704443404b6c985de2529bf34aacb53093dc23bb57af84",
+      "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+      "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+      "p2.run": "17bd4b3b4a525a74833ee1fc50125cb9628d0dc3ad3ccefa372d1f5417c73fb9",
+      "p2.sol_excluding_build_timestamp": "0b6c20edab4590037a5671e5dd88d852e80f58dbfcce8b359d8c6beeee06fdd7"
+    },
+    "nutrient_ledger_sha256": "e8ceab7840d2c81ab1bd5f4b127cd6b0983d10e2af761adcc07cded53fd39a66",
+    "crop_geometry_m": {
+      "28": [
+        0.1905,
+        0.02438
+      ],
+      "31": [
+        0.1905,
+        0.02709
+      ],
+      "32": [
+        0.1905,
+        0.04064
+      ]
+    },
+    "native_budget_closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.3315191608853638e-05,
+        "period_residual_kg": -0.008499471392497071,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 5.8265468396712095e-05,
+        "period_residual_kg": -1.049981572363322,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    },
+    "budget_checker_sha256": "8c745176bae51f0e0d5c7ae2632684bbe5cfd83f99f94afc1f76a1c3e476e07e"
+  },
+  {
+    "key": "243",
+    "soil_profile": "c43e0b7834def6e204aafb66f56e0b7c7e043a649853291356fb28d04ef200e4",
+    "tillage": "conventional",
+    "project": "ft-456789-68563-243",
+    "job": "f07483a5-d9a5-4963-9e66-f4663c4070c1",
+    "station": "456789",
+    "map_unit": 68563,
+    "source_deck": "Palouse/grain_2_fallow_in_10_ct.man",
+    "harvests": 24,
+    "fallow_years": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30
+    ],
+    "n_kg_ha_30yr": 1203.7941055297852,
+    "physical": {
+      "p2.man": "a84e544d9e59bf032f5430fa99c340819394060d32d0effe038156d0b591e6f7",
+      "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+      "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+      "p2.run": "17bd4b3b4a525a74833ee1fc50125cb9628d0dc3ad3ccefa372d1f5417c73fb9",
+      "p2.sol_excluding_build_timestamp": "4c913d61c5c66cdff53da2bbd95c3ad6242379594f83f4f8f9d6a69476eec474"
+    },
+    "nutrient_ledger_sha256": "a421e892af2ef39cffc534bf9474b9fcce1919786f92d512696893fad9e1e0da",
+    "crop_geometry_m": {
+      "28": [
+        0.1905,
+        0.02438
+      ],
+      "31": [
+        0.1905,
+        0.02709
+      ],
+      "32": [
+        0.1905,
+        0.04064
+      ]
+    },
+    "native_budget_closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.3596226267509337e-05,
+        "period_residual_kg": -0.011476825475256192,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.830341590102762e-05,
+        "period_residual_kg": -1.0467530379105483,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    },
+    "budget_checker_sha256": "8c745176bae51f0e0d5c7ae2632684bbe5cfd83f99f94afc1f76a1c3e476e07e"
+  },
+  {
+    "key": "244",
+    "soil_profile": "c43e0b7834def6e204aafb66f56e0b7c7e043a649853291356fb28d04ef200e4",
+    "tillage": "conventional",
+    "project": "ft-456789-68563-244",
+    "job": "25248640-f8f8-4d72-aaea-1092b1da969b",
+    "station": "456789",
+    "map_unit": 68563,
+    "source_deck": "Palouse/grain_2_fallow_in_10_ct.man",
+    "harvests": 24,
+    "fallow_years": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30
+    ],
+    "n_kg_ha_30yr": 601.8970527648926,
+    "physical": {
+      "p2.man": "a84e544d9e59bf032f5430fa99c340819394060d32d0effe038156d0b591e6f7",
+      "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+      "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+      "p2.run": "17bd4b3b4a525a74833ee1fc50125cb9628d0dc3ad3ccefa372d1f5417c73fb9",
+      "p2.sol_excluding_build_timestamp": "4c913d61c5c66cdff53da2bbd95c3ad6242379594f83f4f8f9d6a69476eec474"
+    },
+    "nutrient_ledger_sha256": "5aa2911652db288ef5b77c74083f6901b57e4f5fb4b2ba7f0d1529ee91afd6e5",
+    "crop_geometry_m": {
+      "28": [
+        0.1905,
+        0.02438
+      ],
+      "31": [
+        0.1905,
+        0.02709
+      ],
+      "32": [
+        0.1905,
+        0.04064
+      ]
+    },
+    "native_budget_closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.215976953972131e-05,
+        "period_residual_kg": -0.0006881232002342585,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.592890349566005e-05,
+        "period_residual_kg": -1.0392147139737062,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    },
+    "budget_checker_sha256": "8c745176bae51f0e0d5c7ae2632684bbe5cfd83f99f94afc1f76a1c3e476e07e"
+  },
+  {
+    "key": "233",
+    "soil_profile": "c43e0b7834def6e204aafb66f56e0b7c7e043a649853291356fb28d04ef200e4",
+    "tillage": "no-till",
+    "project": "ft-456789-68563-233",
+    "job": "b0119905-ec70-4623-bd73-aad38d66103d",
+    "station": "456789",
+    "map_unit": 68563,
+    "source_deck": "Palouse/grain_3_fallow_in_10_nt.man",
+    "harvests": 21,
+    "fallow_years": [
+      3,
+      6,
+      10,
+      13,
+      16,
+      20,
+      23,
+      26,
+      30
+    ],
+    "n_kg_ha_30yr": 1462.7107315063477,
+    "physical": {
+      "p2.man": "19f3696790446603a105fc9cdd0117142fbf071d05717676068c75612d4b6d9f",
+      "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+      "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+      "p2.run": "17bd4b3b4a525a74833ee1fc50125cb9628d0dc3ad3ccefa372d1f5417c73fb9",
+      "p2.sol_excluding_build_timestamp": "bb4fd1d622f74f8615b9fafff69233f9ed0ed8d9a0aa200fc5a697fbb007c1a4"
+    },
+    "nutrient_ledger_sha256": "5473c97e89f26b8b2c47bb8dac3088d0f41d2c86f9de4bb9c558eb52f961418e",
+    "crop_geometry_m": {
+      "28": [
+        0.1905,
+        0.02438
+      ],
+      "31": [
+        0.1905,
+        0.02709
+      ]
+    },
+    "native_budget_closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.4324319636216387e-05,
+        "period_residual_kg": -0.020806538064789493,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 5.491594856721349e-05,
+        "period_residual_kg": -1.0391262721218482,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    },
+    "budget_checker_sha256": "8c745176bae51f0e0d5c7ae2632684bbe5cfd83f99f94afc1f76a1c3e476e07e"
+  },
+  {
+    "key": "234",
+    "soil_profile": "c43e0b7834def6e204aafb66f56e0b7c7e043a649853291356fb28d04ef200e4",
+    "tillage": "no-till",
+    "project": "ft-456789-68563-234",
+    "job": "dfa3aaf9-45ab-493b-ad55-6d4a49ac9c22",
+    "station": "456789",
+    "map_unit": 68563,
+    "source_deck": "Palouse/grain_3_fallow_in_10_nt.man",
+    "harvests": 21,
+    "fallow_years": [
+      3,
+      6,
+      10,
+      13,
+      16,
+      20,
+      23,
+      26,
+      30
+    ],
+    "n_kg_ha_30yr": 731.3553657531738,
+    "physical": {
+      "p2.man": "19f3696790446603a105fc9cdd0117142fbf071d05717676068c75612d4b6d9f",
+      "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+      "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+      "p2.run": "17bd4b3b4a525a74833ee1fc50125cb9628d0dc3ad3ccefa372d1f5417c73fb9",
+      "p2.sol_excluding_build_timestamp": "bb4fd1d622f74f8615b9fafff69233f9ed0ed8d9a0aa200fc5a697fbb007c1a4"
+    },
+    "nutrient_ledger_sha256": "b616b8a8d8b5b3a331ebc19416bbb80b02bb063b53e51c2f8dd39e4284907a82",
+    "crop_geometry_m": {
+      "28": [
+        0.1905,
+        0.02438
+      ],
+      "31": [
+        0.1905,
+        0.02709
+      ]
+    },
+    "native_budget_closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.634538421058096e-05,
+        "period_residual_kg": -0.016238118352703168,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 5.5168911785585806e-05,
+        "period_residual_kg": -1.0214068839139827,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    },
+    "budget_checker_sha256": "8c745176bae51f0e0d5c7ae2632684bbe5cfd83f99f94afc1f76a1c3e476e07e"
+  },
+  {
+    "key": "245",
+    "soil_profile": "c43e0b7834def6e204aafb66f56e0b7c7e043a649853291356fb28d04ef200e4",
+    "tillage": "mulch",
+    "project": "ft-456789-68563-245",
+    "job": "90ab0d42-fc19-4bbf-9f56-47a3f8d50558",
+    "station": "456789",
+    "map_unit": 68563,
+    "source_deck": "Palouse/grain_3_fallow_in_10_mt.man",
+    "harvests": 21,
+    "fallow_years": [
+      3,
+      6,
+      10,
+      13,
+      16,
+      20,
+      23,
+      26,
+      30
+    ],
+    "n_kg_ha_30yr": 1462.7107315063477,
+    "physical": {
+      "p2.man": "613842bbd8f7616ae1ec95f6704444dbb4b68f85d4e28ce02a3d738fda1320ce",
+      "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+      "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+      "p2.run": "17bd4b3b4a525a74833ee1fc50125cb9628d0dc3ad3ccefa372d1f5417c73fb9",
+      "p2.sol_excluding_build_timestamp": "0b6c20edab4590037a5671e5dd88d852e80f58dbfcce8b359d8c6beeee06fdd7"
+    },
+    "nutrient_ledger_sha256": "675700e77f7b4180a42c73e84f7c70ff40b59aeba1081de4453cfd7b9ae51075",
+    "crop_geometry_m": {
+      "28": [
+        0.1905,
+        0.02438
+      ],
+      "31": [
+        0.1905,
+        0.02709
+      ]
+    },
+    "native_budget_closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.391916157444939e-05,
+        "period_residual_kg": -0.020057035060744965,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.309566015261225e-05,
+        "period_residual_kg": -1.0244214136193932,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    },
+    "budget_checker_sha256": "8c745176bae51f0e0d5c7ae2632684bbe5cfd83f99f94afc1f76a1c3e476e07e"
+  },
+  {
+    "key": "246",
+    "soil_profile": "c43e0b7834def6e204aafb66f56e0b7c7e043a649853291356fb28d04ef200e4",
+    "tillage": "mulch",
+    "project": "ft-456789-68563-246",
+    "job": "451e6031-7dd2-46f6-ae8a-37636b96b02c",
+    "station": "456789",
+    "map_unit": 68563,
+    "source_deck": "Palouse/grain_3_fallow_in_10_mt.man",
+    "harvests": 21,
+    "fallow_years": [
+      3,
+      6,
+      10,
+      13,
+      16,
+      20,
+      23,
+      26,
+      30
+    ],
+    "n_kg_ha_30yr": 731.3553657531738,
+    "physical": {
+      "p2.man": "613842bbd8f7616ae1ec95f6704444dbb4b68f85d4e28ce02a3d738fda1320ce",
+      "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+      "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+      "p2.run": "17bd4b3b4a525a74833ee1fc50125cb9628d0dc3ad3ccefa372d1f5417c73fb9",
+      "p2.sol_excluding_build_timestamp": "0b6c20edab4590037a5671e5dd88d852e80f58dbfcce8b359d8c6beeee06fdd7"
+    },
+    "nutrient_ledger_sha256": "aedfca6fabea99f857fa4f1b9aeaac47a761c29e30a93fdc3a3635645a6fe0c9",
+    "crop_geometry_m": {
+      "28": [
+        0.1905,
+        0.02438
+      ],
+      "31": [
+        0.1905,
+        0.02709
+      ]
+    },
+    "native_budget_closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.531710586277768e-05,
+        "period_residual_kg": -0.014685531210488989,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.234053944353946e-05,
+        "period_residual_kg": -1.0287563623887763,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    },
+    "budget_checker_sha256": "8c745176bae51f0e0d5c7ae2632684bbe5cfd83f99f94afc1f76a1c3e476e07e"
+  },
+  {
+    "key": "247",
+    "soil_profile": "c43e0b7834def6e204aafb66f56e0b7c7e043a649853291356fb28d04ef200e4",
+    "tillage": "conventional",
+    "project": "ft-456789-68563-247",
+    "job": "dca67c6f-ddf4-49f8-a7c9-a27d93560db7",
+    "station": "456789",
+    "map_unit": 68563,
+    "source_deck": "Palouse/grain_3_fallow_in_10_ct.man",
+    "harvests": 21,
+    "fallow_years": [
+      3,
+      6,
+      10,
+      13,
+      16,
+      20,
+      23,
+      26,
+      30
+    ],
+    "n_kg_ha_30yr": 1462.7107315063477,
+    "physical": {
+      "p2.man": "f5e7ed31e91e120f16ad827dc383d0d1adfb89107eae640c42e2a53ec0dcd826",
+      "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+      "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+      "p2.run": "17bd4b3b4a525a74833ee1fc50125cb9628d0dc3ad3ccefa372d1f5417c73fb9",
+      "p2.sol_excluding_build_timestamp": "4c913d61c5c66cdff53da2bbd95c3ad6242379594f83f4f8f9d6a69476eec474"
+    },
+    "nutrient_ledger_sha256": "30a0129630611cf9fe46cbd1f02653b9318bff7ae86f2cfbf4dc3772fe750980",
+    "crop_geometry_m": {
+      "28": [
+        0.1905,
+        0.02438
+      ],
+      "31": [
+        0.1905,
+        0.02709
+      ]
+    },
+    "native_budget_closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.2736614735331386e-05,
+        "period_residual_kg": -0.024491973155818414,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 7.941512541265183e-05,
+        "period_residual_kg": -1.0354446192948217,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    },
+    "budget_checker_sha256": "8c745176bae51f0e0d5c7ae2632684bbe5cfd83f99f94afc1f76a1c3e476e07e"
+  },
+  {
+    "key": "248",
+    "soil_profile": "c43e0b7834def6e204aafb66f56e0b7c7e043a649853291356fb28d04ef200e4",
+    "tillage": "conventional",
+    "project": "ft-456789-68563-248",
+    "job": "16582801-5ba1-4d60-bb85-17a66a29f048",
+    "station": "456789",
+    "map_unit": 68563,
+    "source_deck": "Palouse/grain_3_fallow_in_10_ct.man",
+    "harvests": 21,
+    "fallow_years": [
+      3,
+      6,
+      10,
+      13,
+      16,
+      20,
+      23,
+      26,
+      30
+    ],
+    "n_kg_ha_30yr": 731.3553657531738,
+    "physical": {
+      "p2.man": "f5e7ed31e91e120f16ad827dc383d0d1adfb89107eae640c42e2a53ec0dcd826",
+      "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+      "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+      "p2.run": "17bd4b3b4a525a74833ee1fc50125cb9628d0dc3ad3ccefa372d1f5417c73fb9",
+      "p2.sol_excluding_build_timestamp": "4c913d61c5c66cdff53da2bbd95c3ad6242379594f83f4f8f9d6a69476eec474"
+    },
+    "nutrient_ledger_sha256": "76d3fb9e5e66594d1a2f19d571dc971c7d9b46245db5da5f32e6d3d91c738916",
+    "crop_geometry_m": {
+      "28": [
+        0.1905,
+        0.02438
+      ],
+      "31": [
+        0.1905,
+        0.02709
+      ]
+    },
+    "native_budget_closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.3632339687319472e-05,
+        "period_residual_kg": -0.023916828713481664,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 5.894053174415603e-05,
+        "period_residual_kg": -1.0118920350660119,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    },
+    "budget_checker_sha256": "8c745176bae51f0e0d5c7ae2632684bbe5cfd83f99f94afc1f76a1c3e476e07e"
+  },
+  {
+    "key": "235",
+    "soil_profile": "c43e0b7834def6e204aafb66f56e0b7c7e043a649853291356fb28d04ef200e4",
+    "tillage": "no-till",
+    "project": "ft-456789-68563-235",
+    "job": "09c49d7b-ac05-4bc8-a14d-ff216ddb4f55",
+    "station": "456789",
+    "map_unit": 68563,
+    "source_deck": "Palouse/grain_5_fallow_in_10_nt.man",
+    "harvests": 15,
+    "fallow_years": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30
+    ],
+    "n_kg_ha_30yr": 1092.8298568725586,
+    "physical": {
+      "p2.man": "4ed9563f6388e29c05f474f4627455eb519b869aa0008657e11218b61ded7a7e",
+      "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+      "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+      "p2.run": "17bd4b3b4a525a74833ee1fc50125cb9628d0dc3ad3ccefa372d1f5417c73fb9",
+      "p2.sol_excluding_build_timestamp": "bb4fd1d622f74f8615b9fafff69233f9ed0ed8d9a0aa200fc5a697fbb007c1a4"
+    },
+    "nutrient_ledger_sha256": "0a83b32bd8de53c267da431d264a185c26ab1dc65c741bf9e35b4d8cae41aba8",
+    "crop_geometry_m": {
+      "28": [
+        0.1905,
+        0.02438
+      ],
+      "31": [
+        0.1905,
+        0.02709
+      ]
+    },
+    "native_budget_closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.2872945262643043e-05,
+        "period_residual_kg": -0.019735691497771768,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 5.8608504332369193e-05,
+        "period_residual_kg": -0.9725719146410938,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    },
+    "budget_checker_sha256": "8c745176bae51f0e0d5c7ae2632684bbe5cfd83f99f94afc1f76a1c3e476e07e"
+  },
+  {
+    "key": "236",
+    "soil_profile": "c43e0b7834def6e204aafb66f56e0b7c7e043a649853291356fb28d04ef200e4",
+    "tillage": "no-till",
+    "project": "ft-456789-68563-236",
+    "job": "3453e5f4-affa-448b-b348-2b9107583df3",
+    "station": "456789",
+    "map_unit": 68563,
+    "source_deck": "Palouse/grain_5_fallow_in_10_nt.man",
+    "harvests": 15,
+    "fallow_years": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30
+    ],
+    "n_kg_ha_30yr": 546.4149284362793,
+    "physical": {
+      "p2.man": "4ed9563f6388e29c05f474f4627455eb519b869aa0008657e11218b61ded7a7e",
+      "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+      "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+      "p2.run": "17bd4b3b4a525a74833ee1fc50125cb9628d0dc3ad3ccefa372d1f5417c73fb9",
+      "p2.sol_excluding_build_timestamp": "bb4fd1d622f74f8615b9fafff69233f9ed0ed8d9a0aa200fc5a697fbb007c1a4"
+    },
+    "nutrient_ledger_sha256": "87e2e4fedb036b869fb302fffe7398689743626ec98244afa84c94910ab9e8e0",
+    "crop_geometry_m": {
+      "28": [
+        0.1905,
+        0.02438
+      ],
+      "31": [
+        0.1905,
+        0.02709
+      ]
+    },
+    "native_budget_closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.2159267498645931e-05,
+        "period_residual_kg": -0.011909773713341565,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 5.41755034646485e-05,
+        "period_residual_kg": -1.0032795971804944,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    },
+    "budget_checker_sha256": "8c745176bae51f0e0d5c7ae2632684bbe5cfd83f99f94afc1f76a1c3e476e07e"
+  },
+  {
+    "key": "249",
+    "soil_profile": "c43e0b7834def6e204aafb66f56e0b7c7e043a649853291356fb28d04ef200e4",
+    "tillage": "mulch",
+    "project": "ft-456789-68563-249",
+    "job": "21b61767-599f-4ac7-b7d5-be88c8a7e3ed",
+    "station": "456789",
+    "map_unit": 68563,
+    "source_deck": "Palouse/grain_5_fallow_in_10_mt.man",
+    "harvests": 15,
+    "fallow_years": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30
+    ],
+    "n_kg_ha_30yr": 1092.8298568725586,
+    "physical": {
+      "p2.man": "efd5fbba1e151b50eccf8a9fd3e2d051f272eaeec186b45cc649e89882519b4b",
+      "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+      "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+      "p2.run": "17bd4b3b4a525a74833ee1fc50125cb9628d0dc3ad3ccefa372d1f5417c73fb9",
+      "p2.sol_excluding_build_timestamp": "0b6c20edab4590037a5671e5dd88d852e80f58dbfcce8b359d8c6beeee06fdd7"
+    },
+    "nutrient_ledger_sha256": "d72339c8236e9c812f284b352b13eb02f169efff3a3c611e994fa5a16f0034e0",
+    "crop_geometry_m": {
+      "28": [
+        0.1905,
+        0.02438
+      ],
+      "31": [
+        0.1905,
+        0.02709
+      ]
+    },
+    "native_budget_closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.558011283009364e-05,
+        "period_residual_kg": -0.015245658665662631,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 5.8322054769632814e-05,
+        "period_residual_kg": -1.0069409036505022,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    },
+    "budget_checker_sha256": "8c745176bae51f0e0d5c7ae2632684bbe5cfd83f99f94afc1f76a1c3e476e07e"
+  },
+  {
+    "key": "250",
+    "soil_profile": "c43e0b7834def6e204aafb66f56e0b7c7e043a649853291356fb28d04ef200e4",
+    "tillage": "mulch",
+    "project": "ft-456789-68563-250",
+    "job": "96163902-a990-43d6-83f0-7e098d4139b1",
+    "station": "456789",
+    "map_unit": 68563,
+    "source_deck": "Palouse/grain_5_fallow_in_10_mt.man",
+    "harvests": 15,
+    "fallow_years": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30
+    ],
+    "n_kg_ha_30yr": 546.4149284362793,
+    "physical": {
+      "p2.man": "efd5fbba1e151b50eccf8a9fd3e2d051f272eaeec186b45cc649e89882519b4b",
+      "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+      "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+      "p2.run": "17bd4b3b4a525a74833ee1fc50125cb9628d0dc3ad3ccefa372d1f5417c73fb9",
+      "p2.sol_excluding_build_timestamp": "0b6c20edab4590037a5671e5dd88d852e80f58dbfcce8b359d8c6beeee06fdd7"
+    },
+    "nutrient_ledger_sha256": "4b794bf8841811ce42ae2cbd89736ae2f69593d64618d2c0bd71271edb96c663",
+    "crop_geometry_m": {
+      "28": [
+        0.1905,
+        0.02438
+      ],
+      "31": [
+        0.1905,
+        0.02709
+      ]
+    },
+    "native_budget_closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.2887565389974043e-05,
+        "period_residual_kg": -0.013661973895068513,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 5.678185698343441e-05,
+        "period_residual_kg": -1.015757469254254,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    },
+    "budget_checker_sha256": "8c745176bae51f0e0d5c7ae2632684bbe5cfd83f99f94afc1f76a1c3e476e07e"
+  },
+  {
+    "key": "251",
+    "soil_profile": "c43e0b7834def6e204aafb66f56e0b7c7e043a649853291356fb28d04ef200e4",
+    "tillage": "conventional",
+    "project": "ft-456789-68563-251",
+    "job": "315de34b-2178-4043-abe7-f90316606a6e",
+    "station": "456789",
+    "map_unit": 68563,
+    "source_deck": "Palouse/grain_5_fallow_in_10_ct.man",
+    "harvests": 15,
+    "fallow_years": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30
+    ],
+    "n_kg_ha_30yr": 1092.8298568725586,
+    "physical": {
+      "p2.man": "166036b4261c80b52148d329b9d03b791228c50ee96e6a3f45cfaed2f5a76bf7",
+      "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+      "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+      "p2.run": "17bd4b3b4a525a74833ee1fc50125cb9628d0dc3ad3ccefa372d1f5417c73fb9",
+      "p2.sol_excluding_build_timestamp": "4c913d61c5c66cdff53da2bbd95c3ad6242379594f83f4f8f9d6a69476eec474"
+    },
+    "nutrient_ledger_sha256": "74c43da67c21abbc0394301d69050b2cc688af141d10f7a6b07b4f8de48cba09",
+    "crop_geometry_m": {
+      "28": [
+        0.1905,
+        0.02438
+      ],
+      "31": [
+        0.1905,
+        0.02709
+      ]
+    },
+    "native_budget_closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.2158896424807608e-05,
+        "period_residual_kg": -0.017060991161997663,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.77885655022692e-05,
+        "period_residual_kg": -1.007890166404195,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    },
+    "budget_checker_sha256": "8c745176bae51f0e0d5c7ae2632684bbe5cfd83f99f94afc1f76a1c3e476e07e"
+  },
+  {
+    "key": "252",
+    "soil_profile": "c43e0b7834def6e204aafb66f56e0b7c7e043a649853291356fb28d04ef200e4",
+    "tillage": "conventional",
+    "project": "ft-456789-68563-252",
+    "job": "cd704d89-8a54-447d-84ad-a3b521bfa37f",
+    "station": "456789",
+    "map_unit": 68563,
+    "source_deck": "Palouse/grain_5_fallow_in_10_ct.man",
+    "harvests": 15,
+    "fallow_years": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30
+    ],
+    "n_kg_ha_30yr": 546.4149284362793,
+    "physical": {
+      "p2.man": "166036b4261c80b52148d329b9d03b791228c50ee96e6a3f45cfaed2f5a76bf7",
+      "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+      "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+      "p2.run": "17bd4b3b4a525a74833ee1fc50125cb9628d0dc3ad3ccefa372d1f5417c73fb9",
+      "p2.sol_excluding_build_timestamp": "4c913d61c5c66cdff53da2bbd95c3ad6242379594f83f4f8f9d6a69476eec474"
+    },
+    "nutrient_ledger_sha256": "f73e9d7ed774f073267cbb58ffe474e08761af756b9e8bc43eb42ad0a97255db",
+    "crop_geometry_m": {
+      "28": [
+        0.1905,
+        0.02438
+      ],
+      "31": [
+        0.1905,
+        0.02709
+      ]
+    },
+    "native_budget_closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.1216325219720602e-05,
+        "period_residual_kg": -0.011080891104938928,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 5.9926074754912406e-05,
+        "period_residual_kg": -0.9877344711337628,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    },
+    "budget_checker_sha256": "8c745176bae51f0e0d5c7ae2632684bbe5cfd83f99f94afc1f76a1c3e476e07e"
+  },
+  {
+    "key": "222",
+    "soil_profile": "c43e0b7834def6e204aafb66f56e0b7c7e043a649853291356fb28d04ef200e4",
+    "tillage": "mixed",
+    "project": "ft-456789-68563-222",
+    "job": "4716e265-dcc7-4c9d-8798-19bba04b45df",
+    "station": "456789",
+    "map_unit": 68563,
+    "source_deck": "Palouse/spring_lentil_nt_winter_wheat_mt_1.man",
+    "harvests": 30,
+    "fallow_years": [],
+    "n_kg_ha_30yr": 1513.1490325927734,
+    "physical": {
+      "p2.man": "9c13dc405e6c08b40eb48e766850e73b49dd524dbd52ba6f701a526a4dea2c6b",
+      "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+      "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+      "p2.run": "17bd4b3b4a525a74833ee1fc50125cb9628d0dc3ad3ccefa372d1f5417c73fb9",
+      "p2.sol_excluding_build_timestamp": "bb4fd1d622f74f8615b9fafff69233f9ed0ed8d9a0aa200fc5a697fbb007c1a4"
+    },
+    "nutrient_ledger_sha256": "7f7bb2a6af1ff0bbc8ffdaec36fcb3037ad4ed5a800d5fd6661601b22bf8f215",
+    "crop_geometry_m": {
+      "32": [
+        0.254,
+        0.03048
+      ],
+      "28": [
+        0.254,
+        0.01829
+      ]
+    },
+    "native_budget_closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.4175104297464713e-05,
+        "period_residual_kg": -0.0007730558900220785,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.211611980688758e-05,
+        "period_residual_kg": -1.0502453336180224,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    },
+    "budget_checker_sha256": "8c745176bae51f0e0d5c7ae2632684bbe5cfd83f99f94afc1f76a1c3e476e07e"
+  },
+  {
+    "key": "221",
+    "soil_profile": "c43e0b7834def6e204aafb66f56e0b7c7e043a649853291356fb28d04ef200e4",
+    "tillage": "mixed",
+    "project": "ft-456789-68563-221",
+    "job": "63e1c488-0f26-42ef-857a-997ce90b3694",
+    "station": "456789",
+    "map_unit": 68563,
+    "source_deck": "Palouse/spring_lentil_nt_winter_wheat_mt_1.man",
+    "harvests": 30,
+    "fallow_years": [],
+    "n_kg_ha_30yr": 756.5745162963867,
+    "physical": {
+      "p2.man": "9c13dc405e6c08b40eb48e766850e73b49dd524dbd52ba6f701a526a4dea2c6b",
+      "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+      "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+      "p2.run": "17bd4b3b4a525a74833ee1fc50125cb9628d0dc3ad3ccefa372d1f5417c73fb9",
+      "p2.sol_excluding_build_timestamp": "bb4fd1d622f74f8615b9fafff69233f9ed0ed8d9a0aa200fc5a697fbb007c1a4"
+    },
+    "nutrient_ledger_sha256": "dc9b693c8d4062990f90b9500a4cabd955913279653b6b609f285e029b07f7b6",
+    "crop_geometry_m": {
+      "32": [
+        0.254,
+        0.03048
+      ],
+      "28": [
+        0.254,
+        0.01829
+      ]
+    },
+    "native_budget_closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.2875975244242e-05,
+        "period_residual_kg": 0.012136130961152958,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 5.13093254994601e-05,
+        "period_residual_kg": -1.0615552107992698,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    },
+    "budget_checker_sha256": "8c745176bae51f0e0d5c7ae2632684bbe5cfd83f99f94afc1f76a1c3e476e07e"
+  }
+]

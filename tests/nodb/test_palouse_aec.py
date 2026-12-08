@@ -55,7 +55,10 @@ def test_only_original_generic_hillslopes_receive_reference(monkeypatch):
 
 
 @pytest.mark.parametrize(("reference", "reduced", "fallow"), [
-    ("222", "221", 0), ("231", "232", 2), ("233", "234", 3), ("235", "236", 5),
+    ("222", "221", 0),
+    ("231", "232", 2), ("241", "242", 2), ("243", "244", 2),
+    ("233", "234", 3), ("245", "246", 3), ("247", "248", 3),
+    ("235", "236", 5), ("249", "250", 5), ("251", "252", 5),
 ])
 def test_fertilizer_pairs_cover_the_same_calendar(reference, reduced, fallow):
     from wepppy.wepp.management.managements import load_map
@@ -73,7 +76,7 @@ def test_fertilizer_pairs_cover_the_same_calendar(reference, reduced, fallow):
             assert dict(app, n_lb_ac=app["n_lb_ac"] / 2) == reduced_app
 
 
-@pytest.mark.parametrize("key", [82, 201, 203, 222, 231, 233, 235])
+@pytest.mark.parametrize("key", [82, 201, 203, 222, 231, 233, 235, 241, 243, 245, 247, 249, 251])
 def test_drill_geometry_matches_crop_stand(key):
     from wepppy.wepp.management.managements import get_management_summary
 
@@ -99,3 +102,28 @@ def test_two_fallow_calendar_credits_barley_after_harvested_pulse():
     doses = [65, 60, 0, 54, 0]
     assert [phase["crop"] for phase in phases] == crops * 2
     assert [sum(app["n_lb_ac"] for app in phase["applications"]) for phase in phases] == doses * 2
+
+
+@pytest.mark.parametrize(("original", "mulch", "conventional"), [
+    (231, 241, 243), (233, 245, 247), (235, 249, 251),
+])
+def test_fallow_tillage_edits_keep_n_program_and_use_distinct_operation_days(original, mulch, conventional):
+    from wepppy.wepp.management.managements import get_management_summary, load_map
+
+    catalog = load_map("palouse-agriculture")
+    for key, tillage in ((mulch, "mulch"), (conventional, "conventional")):
+        for offset in (0, 1):
+            record = catalog[str(key + offset)]
+            assert record["SoilTillage"] == tillage
+            assert record["FertilizerProgram"] == catalog[str(original + offset)]["FertilizerProgram"]
+        management = get_management_summary(key, "palouse-agriculture").get_management()
+        schedules = [[(op.mdate.julian, op.op.loop_name) for op in effect.data] for effect in management.surfs]
+        for schedule in schedules:
+            days = [day for day, _ in schedule]
+            assert days == sorted(set(days))  # WEPP advances strictly past the last tillage day.
+        if tillage == "mulch":
+            assert schedules[2] == [(115, "CHISELSW"), (274, "DRDDO")]
+        else:
+            assert schedules[1][:2] == [(114, "HASP"), (115, "DRDDO")]
+            assert schedules[2] == [(115, "FIEL0001"), (145, "HASP"), (176, "RORRP"),
+                                    (206, "RORRP"), (237, "RORRP"), (274, "DRDDO")]

@@ -21,7 +21,16 @@ from wepppy.rq.wepp_rq import run_wepp_rq
 STATIONS = ("454338", "456789", "106152")
 MAP_UNITS = (68497, 68563, 68483, 2487278)
 TREATMENTS = ("203", "82", "201")
-FREQUENCY_PAIRS = (("222", "221"), ("231", "232"), ("233", "234"), ("235", "236"))
+# Within each row, no-till, mulch and conventional each have Reference and Reduced N.
+FALLOW_TREATMENTS = {
+    2: (("231", "232"), ("241", "242"), ("243", "244")),
+    3: (("233", "234"), ("245", "246"), ("247", "248")),
+    5: (("235", "236"), ("249", "250"), ("251", "252")),
+}
+FALLOW_PAIRS = tuple(pair for treatments in FALLOW_TREATMENTS.values() for pair in treatments)
+FREQUENCY_PAIRS = (("222", "221"), *FALLOW_PAIRS)
+FALLOW_KEYS = tuple(itertools.chain.from_iterable(FALLOW_PAIRS))
+
 
 
 def create_study_project(runid, donor, revision):
@@ -90,7 +99,9 @@ def main():
     parser.add_argument("--revision", required=True)
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--matrix", action="store_true", help="Submit the regional tillage matrix")
-    group.add_argument("--frequency-matrix", action="store_true", help="Submit the eight Pullman rotation cases")
+    group.add_argument("--fallow-tillage-matrix", action="store_true",
+                       help="Submit all 216 regional fallow/tillage/fertilizer cases")
+    group.add_argument("--frequency-matrix", action="store_true", help="Submit the 20 Pullman rotation cases")
     parser.add_argument("--station", choices=STATIONS)
     parser.add_argument("--map-unit", type=int, choices=MAP_UNITS)
     parser.add_argument("--treatment", choices=TREATMENTS + tuple(itertools.chain.from_iterable(FREQUENCY_PAIRS)))
@@ -98,11 +109,13 @@ def main():
     if not args.runid.isascii() or not args.runid.replace("-", "").isalnum() or len(args.runid) < 2:
         parser.error("Supply an alphanumeric run ID with optional hyphens.")
     single = (args.station, args.map_unit, args.treatment)
-    matrix = args.matrix or args.frequency_matrix
+    matrix = args.matrix or args.frequency_matrix or args.fallow_tillage_matrix
     if (matrix and any(single)) or (not matrix and not all(single)):
         parser.error("Choose either a matrix or one station, map unit and treatment.")
     if args.matrix:
         cases = itertools.product(STATIONS, MAP_UNITS, TREATMENTS)
+    elif args.fallow_tillage_matrix:
+        cases = itertools.product(STATIONS, MAP_UNITS, FALLOW_KEYS)
     elif args.frequency_matrix:
         cases = itertools.product(("456789",), (68563,), itertools.chain.from_iterable(FREQUENCY_PAIRS))
     else:

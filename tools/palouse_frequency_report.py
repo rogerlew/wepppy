@@ -1,155 +1,23 @@
-"""Qualify the eight Palouse fallow-frequency cases through native and report outputs."""
+"""Qualify the Palouse fallow-frequency cases through native and report outputs."""
 
 import argparse
-import csv
 import hashlib
 import json
 import math
-import re
-import shutil
-import subprocess
-import sys
 from bisect import bisect_left, bisect_right
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
 import pyarrow.parquet as pq
 
-from tools.palouse_tillage_report import digest, require, selected_rows, verify_drill_geometry, write_csv
-from tools.palouse_tillage_validation import FREQUENCY_PAIRS
-from wepp_runner.wepp_runner import _hillslope_environment, _resolve_wepp_cmd
+from tools.palouse_native_budget import (
+    FALLOW_CYCLES, PERIOD, YEARS, check_harvests, digest, model_date, require, verify_native_ledger,
+)
+from tools.palouse_tillage_report import read_soil_profiles, selected_rows, soil_digest, verify_drill_geometry, write_csv
+from tools.palouse_tillage_validation import FALLOW_TREATMENTS, FREQUENCY_PAIRS
 from wepppy.wepp.management.managements import load_map
 from wepppy.wepp.reports.agriculture import _assignments
-from wepppy.wepp.soils.utils import WeppSoilUtil
-from wepppy.wepp.reports.agriculture_fertilizer import _applications, _calendar, fertilizer_series
-
-# Harvest-year acceptance criteria, independent of the catalog's fertilizer labels.
-ROTATIONS = ("LW", "WBLBFWBLBF", "WBFWBFWBBF", "WF")
-PLANTS = {"L": {"L97_Pea_"}, "W": {"Whe_27068", "SEG2_L166_Whea"}, "B": {"Bar_9949"}}
-HARVEST_DAY = {"L": 237, "W": 227, "B": 227}
-YEARS = range(1, 31)
-PERIOD = [date(1, 1, 1) + timedelta(days=i) for i in range(10957)]
-
-
-def model_date(year, day):
-    return date(year, 1, 1) + timedelta(days=day - 1)
-
-
-def check_harvests(runs, rotation):
-    calendar = _calendar(runs / "p2.man")
-    require(len(calendar) == len(YEARS), "Incomplete prepared management")
-    expected = {}
-    for year, operations in zip(YEARS, calendar, strict=True):
-        phase = rotation[(year - 1) % len(rotation)]
-        if phase != "F":
-            plant, mode, _, harvest_day = operations[0]
-            require(plant in PLANTS[phase] and mode == 1 and int(harvest_day) == HARVEST_DAY[phase],
-                    f"Wrong prepared harvest in year {year}")
-            expected[model_date(year, int(harvest_day))] = phase
-
-    harvests = {}
-    year = None
-    text = (runs / "p2.err").read_text()
-    require(text.count("WEPP COMPLETED HILLSLOPE SIMULATION SUCCESSFULLY") == 1, "Hillslope incomplete")
-    for line in text.splitlines():
-        if match := re.search(r"SIMULATION YEAR\s*=\s*(\d+)", line):
-            year = int(match[1])
-        if match := re.search(r"ANNUAL CROP HARVEST DATE\s+(\d+).*yield\s+([\d.]+)", line):
-            day = model_date(year, int(match[1]))
-            require(day not in harvests and float(match[2]) > 0, f"Invalid physical harvest {day}")
-            harvests[day] = float(match[2])
-    require(harvests.keys() == expected.keys(), "Executed harvest dates differ from the required crop years")
-    return expected, harvests
-
-
-def check_closure(ledger, checker):
-    """Use the paired Forest budget checker independently for each constituent."""
-    with ledger.open() as stream:
-        reader = csv.DictReader(stream)
-        header = reader.fieldnames
-        rows = list(reader)
-    closure = {}
-    for species, name in ((1, "N"), (2, "P")):
-        source = ledger.with_name(f"budget-{name}.csv")
-        with source.open("w", newline="") as out:
-            writer = csv.DictWriter(out, fieldnames=header)
-            writer.writeheader()
-            writer.writerows(r for r in rows if int(r["species"]) == species)
-        cmd = [sys.executable, str(checker), str(source), "--start", PERIOD[0].isoformat(),
-               "--end", PERIOD[-1].isoformat(), "--ofes", "1", "--species", str(species)]
-        result = subprocess.run(cmd, text=True, capture_output=True, timeout=60)
-        if result.returncode:
-            message = result.stderr.strip().splitlines()[-1]
-            if not message.startswith("ValueError: "):
-                raise RuntimeError(result.stderr)
-            closure[name] = {"daily": "passed" if "Period residual" in message else "unverified",
-                             "period": "failed", "diagnostic": message}
-        else:
-            metrics = json.loads(result.stdout)[str(species)]
-            closure[name] = {"daily": "passed", "period": "passed",
-                             "max_daily_abs_kg_ha": metrics["max_daily_abs_kg_ha"],
-                             "period_residual_kg": metrics["residual_kg"]}
-    return closure
-
-
-def verify_native_ledger(root, binary, events, harvests, checker, ledger_dir):
-    """Replay the exact hillslope in isolation with the optional native nutrient ledger."""
-    runs = root / "wepp/runs"
-    cmd = _resolve_wepp_cmd(binary, prefer_hill=True)
-    log = (runs / "p2.err").read_text()
-    require(f"binary_sha256={digest(Path(cmd[0]))}" in log, "Replay binary differs from the queued run")
-    with TemporaryDirectory(prefix="palouse-ledger-") as temp:
-        stage = Path(temp) / "runs"
-        stage.mkdir()
-        (stage.parent / "output").mkdir()
-        for name in ("crop", "fert", "pest", "p2.run", "p2.slp", "p2.man", "p2.cli", "p2.sol", "p2.wq",
-                     "p2.chm", "p2.chmmgt", "cropReferenceNumbers.dat", "palouse.air",
-                     "pmetpara.txt", "wepp_ui.txt", "gwcoeff.txt", "tc.txt"):
-            shutil.copyfile(runs / name, stage / name)
-        for name in ("chan.inp", "chntyp.txt", "snow.txt"):
-            if (runs / name).is_file():
-                shutil.copyfile(runs / name, stage / name)
-        ledger = stage / "budget.csv"
-        env = _hillslope_environment(cmd, stage, stage / "p2.run", "p2.wq")
-        env["WEPP_WQ_BUDGET_FILE"] = str(ledger)
-        with (stage / "p2.run").open() as control:
-            replay = subprocess.run(cmd, cwd=stage, stdin=control, capture_output=True, env=env,
-                                    timeout=180, check=True)
-        require(b"WEPP COMPLETED HILLSLOPE SIMULATION SUCCESSFULLY" in replay.stdout, "Native replay incomplete")
-        for artifact in ("runs/p2.wq.dailyChemicals.txt", "output/H2.wat.dat", "output/H2.element.dat"):
-            require(digest(stage.parent / artifact) == digest(root / "wepp" / artifact),
-                    f"Diagnostic replay differs from queued {artifact}")
-        applied = {}
-        exports = {1: {}, 2: {}}
-        dates = {1: [], 2: []}
-        with ledger.open() as stream:
-            for row in csv.DictReader(stream):
-                species = int(row["species"])
-                if species not in dates:
-                    continue
-                require(row["ofe"] == "1", "Unexpected ledger OFE")
-                day = date(*[int(row[k]) for k in ("year", "month", "day")])
-                dates[species].append(day)
-                dose, mass = float(row["applied"]), float(row["harvest"])
-                require(math.isfinite(dose) and math.isfinite(mass) and min(dose, mass) >= 0,
-                        f"Invalid applied or harvested nutrient on {day}")
-                if dose:
-                    require(species == 1, f"Unexpected purchased phosphorus on {day}")
-                    applied[day] = dose
-                if mass:
-                    exports[species][day] = mass
-        require(all(days == PERIOD for days in dates.values()), "Incomplete or duplicate daily N/P ledger")
-        require(all(values.keys() == harvests.keys() for values in exports.values()),
-                "Harvest N/P export dates differ from physical harvests")
-        require(events.keys() == applied.keys() and all(math.isclose(v, applied[d], rel_tol=2e-6)
-                                                        for d, v in events.items()),
-                "Native N application dates or doses differ from prepared fertilizer")
-        if ledger_dir:
-            ledger_dir.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(ledger, ledger_dir / f"{root.name}.csv")
-        return applied, exports, digest(ledger), check_closure(ledger, checker)
-
+from wepppy.wepp.reports.agriculture_fertilizer import _applications, fertilizer_series
 
 def surface_state(root, rotation, key):
     output = root / "wepp/output/interchange"
@@ -238,9 +106,11 @@ def qualify(root, record, rotation, checker, ledger_dir):
     require("456789.par" in header[4] and "-r26109" in header[4], "Wrong weather station or seed")
     source_soil = root / "soils/68563.sol"
     provenance = json.loads(source_soil.with_suffix(".sol.provenance.json").read_text())
-    require(provenance["mukey"] == 68563 and provenance["soil_sha256"] == digest(source_soil)
-            and WeppSoilUtil(str(source_soil)).obj["ofes"] == WeppSoilUtil(str(runs / "p2.sol")).obj["ofes"],
-            "Wrong source soil or prepared no-till/mixed-tillage profile")
+    require(provenance["mukey"] == 68563 and provenance["soil_sha256"] == digest(source_soil),
+            "Wrong source SSURGO profile")
+    source, prepared = read_soil_profiles(root, 68563, record.get("SoilTillage"))
+    if record.get("SoilTillage") in (None, "no-till"):
+        require(prepared == source, "No-till or mixed-tillage treatment changed the soil")
     geometry = verify_drill_geometry(runs, key)
     expected, harvests = check_harvests(runs, rotation)
     staged, _ = _applications(runs, 2)
@@ -283,7 +153,7 @@ def qualify(root, record, rotation, checker, ledger_dir):
                             harvested_n_kg_ha=round(exports[1].get(day, 0), 6),
                             harvested_p_kg_ha=round(exports[2].get(day, 0), 6),
                             applied_n_kg_ha=json.dumps(doses, separators=(",", ":"))))
-    summary = dict(key=key, project=root.name, job=selection["job"], station=selection["station"], map_unit=68563,
+    summary = dict(key=key, soil_profile=soil_digest(source), tillage=record.get("SoilTillage", "mixed"), project=root.name, job=selection["job"], station=selection["station"], map_unit=68563,
                    source_deck=record["ManagementFile"], harvests=len(harvests),
                    fallow_years=[r["year"] for r in history if r["crop"] == "F"],
                    n_kg_ha_30yr=sum(applied.values()), physical=physical, nutrient_ledger_sha256=ledger_hash,
@@ -300,10 +170,12 @@ def main():
     args = parser.parse_args()
     catalog = load_map("palouse-agriculture")
     by_key = {json.loads((p / "validation-selection.json").read_text())["treatment"]: p for p in args.projects}
-    require(len(by_key) == len(args.projects) == 8 and set(by_key) == {k for pair in FREQUENCY_PAIRS for k in pair},
+    require(len(by_key) == len(args.projects) == 2 * len(FREQUENCY_PAIRS) and set(by_key) == {k for pair in FREQUENCY_PAIRS for k in pair},
             "Supply exactly one project per frequency and fertilizer treatment")
     summaries, annual, observations = [], [], []
-    for pair, rotation in zip(FREQUENCY_PAIRS, ROTATIONS, strict=True):
+    cycles = {pair: FALLOW_CYCLES[count] for count, pairs in FALLOW_TREATMENTS.items() for pair in pairs}
+    cycles[("222", "221")] = "LW"
+    for pair, rotation in cycles.items():
         reference, reduced = [qualify(by_key[key], catalog[key], rotation, args.budget_checker, args.ledgers) for key in pair]
         require(reference[0]["physical"] == reduced[0]["physical"], "Paired physical files differ")
         a, b = reference[3], reduced[3]
@@ -313,7 +185,11 @@ def main():
             summaries.append(summary)
             annual.extend(history)
             observations.extend(snapshots)
-    for filename in ("p2.cli", "p2.slp", "p2.sol_excluding_build_timestamp"):
+    require(len({s["soil_profile"] for s in summaries}) == 1, "Unmatched source soil")
+    for tillage in {s["tillage"] for s in summaries}:
+        soils = {s["physical"]["p2.sol_excluding_build_timestamp"] for s in summaries if s["tillage"] == tillage}
+        require(len(soils) == 1, f"Unmatched prepared soil within {tillage}")
+    for filename in ("p2.cli", "p2.slp"):
         require(len({s["physical"][filename] for s in summaries}) == 1, f"Unmatched {filename} across rotations")
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "frequency-results.json").write_text(json.dumps(summaries, indent=2, allow_nan=False) + "\n")
