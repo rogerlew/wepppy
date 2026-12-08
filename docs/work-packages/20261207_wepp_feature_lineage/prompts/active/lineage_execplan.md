@@ -69,3 +69,7 @@ User requested the rest of the report on 2026-12-08 UTC. Produce `report.md` wit
 ## Source-audit continuation — December 7, 2026 Pacific
 
 User authorized clones in `~/src/` and asked to proceed. Reuse and fetch the existing DEP checkout without switching its working branch; clone upstream McGehee WQ and Roger Lew's WQ derivative separately. Inspect committed source, not working edits. Deliver a reproducible snapshot-marker matrix and a source-audit chapter covering oldest observed feature presence, DEP-local patch identities, and the exact WQ ancestry/build contract. Update report/ledger/references with stronger evidence while preserving the distinction between oldest inspected release and first release. Commit documentation and audit script/artifact only; do not rebuild model code or publish repositories.
+
+## Timeline design correction — December 7, 2026 Pacific
+
+User now wants one chronological Git-style branch/merge diagram in section 5, replacing the two draft flowcharts. Tool research favors Graphviz for an exportable dated figure with independent uncertainty/feature-transfer edge styling; Mermaid gitGraph is the simpler alternative. Requirement and official references are durable in the research brief. No renderer installed and no replacement figure claimed complete. Next diagram milestone: create a dated event/edge dataset from the ledger, generate one figure, visually verify labels/paths/date alignment, then replace section 5. Avoid fabricating merge dates or a baseflow-to-NSERL transfer.

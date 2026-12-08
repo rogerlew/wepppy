@@ -29,3 +29,7 @@ User corrections are durable in the research brief’s Source authorities sectio
 ## Direct source audit — December 7, 2026 Pacific
 
 Completed five-tree feature matrix and normalized `grna.for` comparison, direct DEP patch attribution, and WQ ancestry/build-contract inspection. Cloned McGehee WQ and Lew WQ derivative under `~/src/`; reused/fetched DEP without changing its checkout. Added `source-audit.md`, reproduction script, JSON evidence, and E21–E23. Tightened oldest observed NSERL source bounds to 2010.1 (Dun routine), 2012.8 (UI activation), and 2023.017 (CO₂/channel erodibility). Added the distinct Lew chemistry derivative to the inventory/diagram. Validated deterministic artifact regeneration, local links and anchors, diagram evidence IDs, and whitespace. No runtime tests or remote publication.
+
+## Section 5 diagram direction — December 7, 2026 Pacific
+
+Recorded user requirement for one dated Git-style branch/merge diagram. Compared official Mermaid gitGraph documentation with Graphviz lineage/positioning/SVG capabilities; recommend Graphviz as a standalone authoring candidate, not a runtime dependency. Existing two flowcharts remain until the replacement is authored and visually checked. No packages installed.

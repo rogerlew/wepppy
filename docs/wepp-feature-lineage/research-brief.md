@@ -30,9 +30,11 @@ of features between research implementations and maintained model branches.
 - Funding records with sponsor, award/project identifier, supported work,
   dates, and the exact acknowledgment or award source. Unknown funding remains
   explicitly unknown; affiliation does not establish sponsorship.
-- A Mermaid lineage diagram showing forks and feature transfers into NSERL
-  and WEPP-Forest. Every adoption arrow must identify its destination branch;
-  avoid the ambiguous phrase "main branch" when multiple repositories exist.
+- One dated branch-and-merge timeline in section 5, styled like a Git history,
+  showing forks and feature transfers into NSERL and WEPP-Forest. This supersedes
+  the draft’s two separate Mermaid flowcharts. Every adoption arrow must identify
+  its destination branch; avoid the ambiguous phrase "main branch". Distinguish
+  whole-lineage forks/merges from individual feature transfers and uncertain links.
 
 - Dated USDA model-consolidation initiatives and objectives, plus federal, USDA,
   and ARS software-sharing, transparency, and reproducibility policies. Distinguish
@@ -133,3 +135,9 @@ research, funding audit, or lineage diagram is complete.
 9. References.
 
 Appendix: claim-level evidence ledger with source locators and confidence.
+
+## Timeline rendering direction — December 7, 2026 Pacific
+
+User requested a single Git-style branch/merge timeline for section 5 and a software-package recommendation. Graphviz is the preferred candidate for the final static figure: explicit year columns or fixed positions, named branch lanes, different edge styles for adoption versus uncertain ancestry, and SVG export. Mermaid `gitGraph` is a lower-effort option already compatible with the draft’s text-diagram approach, but its documented ordering is command-based, not a proportional calendar axis. This is a tool-selection recommendation; replacement diagram remains to be authored and visually validated. No new dependency installed or runtime integration proposed.
+
+Primary tool references: [Mermaid GitGraph](https://mermaid.js.org/syntax/gitgraph.html), [Graphviz historical UNIX lineage example](https://graphviz.org/Gallery/directed/unix.html), [Graphviz node positioning](https://graphviz.org/docs/attrs/pos/), [Graphviz SVG export](https://graphviz.org/docs/outputs/svg/). Graphviz is not on the current host PATH. Dependency precedent registry has no prior Graphviz evaluation; any use would be an isolated documentation renderer, with installation/version checks still pending.
