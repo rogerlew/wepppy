@@ -10,6 +10,8 @@ Members of the WEPP-WQ group who have acknowledged Internal access on their Prof
 
 The worker writes the saved input as `p<ID>.wq` in the scenario's runs directory. Hillslopes without entries run normally. Disabling WEPP-WQ preserves saved settings and turns off manifest selection. A contrast replays the source hillslope passes. Channel water-quality routing and single-storm chemistry are outside this beta.
 
+The [WEPP-WQ beta 5 release report (PDF)](/weppcloud/static/reports/wepp/release-notes/wepp_261204_wqbeta5/wepp_261204_wqbeta5_release-notes-r1.0.pdf) covers revisions 1–6, including the Palouse management assumptions and the Indiana results before and after calibration. [Publication manifest](/weppcloud/static/reports/wepp/release-notes/wepp_261204_wqbeta5/publication-manifest-r1.0.json).
+
 [WEPP-WQ scientific release report, revision 2.6 (PDF)](/weppcloud/static/reports/wepp/release-notes/wepp_261201_wqbeta2/wepp_261201_wqbeta2_release-notes-r2.6.pdf) explains how the team traced the nitrogen imbalance, corrected it and checked the result over 39 years. It also covers the native Windows and Forest nitrate comparisons and field measurements. [Publication manifest](/weppcloud/static/reports/wepp/release-notes/wepp_261201_wqbeta2/publication-manifest-r2.6.json).
 
 ## Palouse Agriculture

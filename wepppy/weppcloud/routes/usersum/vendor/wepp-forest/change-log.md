@@ -18,6 +18,7 @@ burned-event peak/sediment consequences remain disclosed; see the release notes.
 
 | Date | Commit Hash | Compiler | Version | Notes |
 | --- | --- | --- | --- | --- |
+| 2026-12-08 | Documentation | — | WEPP-WQ beta 5 | [WEPP-WQ beta 5 scientific and engineering release report (PDF)](/weppcloud/static/reports/wepp/release-notes/wepp_261204_wqbeta5/wepp_261204_wqbeta5_release-notes-r1.0.pdf). Covers revisions 1–6, field calibration, Palouse management assumptions, and the evidence for the nutrient and drainage corrections. |
 | 2026-12-07 | Forest `cb4984d8a0` | system GNU Fortran | [WEPP 261207 Linux alias](release/wepp_261207_release_notes.md) | Watershed breakpoint rainfall repair for runs with rain and snowmelt on different channels. Uses the beta 5 revision 6 executable pair with WEPP-WQ disabled in both release sidecars. |
 | 2026-12-07 | Forest `cb4984d8a0` | system GNU Fortran | [WQ beta 5 Linux pair, revision 6](release/wepp_261204_wqbeta5_release_notes.md#revision-6) | Restores moisture-limited nitrification in dry soil and corrects hourly tile capacity and pipe-connected perched drainage. |
 | 2026-12-06 | Forest `0e106128b7` | system GNU Fortran | [WQ beta 5 Linux pair, revision 5](release/wepp_261204_wqbeta5_release_notes.md#revision-5) | Preserves the harvest nutrient return and removes the duplicate nitrogen and phosphorus credit when tillage buries crop residue. Large buried-residue stocks print numerically. Both binaries match the 216-case regional qualification. |
