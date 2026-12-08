@@ -1,8 +1,8 @@
 # WEPP feature and fork lineage
 
-Status: research active; WEPP-WTM archival summary completed 2026-12-08 UTC. USDA consolidation and open-science context added. Broader historical evidence audit pending.
+Status: first complete report draft delivered 2026-12-08 UTC. Detailed historical audit remains open.
 
-[USDA consolidation and open science](usda-model-consolidation-and-open-science.md) | [WEPP-WTM detailed summary](variants/wepp-wtm.md) | [References](references.md) | [Dissertation archive](references/README.md)
+[Full report](report.md) | [Evidence ledger](evidence-ledger.md) | [USDA consolidation and open science](usda-model-consolidation-and-open-science.md) | [WEPP-WTM detailed summary](variants/wepp-wtm.md) | [References](references.md) | [Dissertation archive](references/README.md)
 
 Active plan: `docs/work-packages/20261207_wepp_feature_lineage/prompts/active/lineage_execplan.md`.
 
@@ -55,6 +55,10 @@ Use explicit statuses: source-confirmed, publication-reported, user-supplied,
 inferred, and unresolved. Diagram edges must distinguish feature incorporation,
 fork ancestry, and conceptual influence; inferred edges should be dashed.
 
+## Source authorities
+
+Use Daily Erosion’s verbatim NSERL source imports as the NSERL reference, separating DEP-local patches. Use `~/src/wepp-forest` and its `docs/nserl-model-change-history.md` for Forest source/history. The user confirms that groundwater/baseflow is not in NSERL WEPP; record it as a Forest-lineage addition.
+
 ## User-provided working assumptions and corrections
 
 - Center the forest lineage on WEPP-UI -> WEPP groundwater/baseflow ->
@@ -78,10 +82,10 @@ fork ancestry, and conceptual influence; inferred edges should be dashed.
 - Include WEPP-HE / VIC–WEPP as a candidate coupled-model variant. Verify whether
   the two names denote one implementation or related implementations, and whether
   WEPP routines were modified, extracted, or coupled through an external driver.
-- Place WEPP-CO2 / WEPP_CE in the NSERL main-branch feature history for initial
+- Place WEPP-CO2 and WEPP_CE in the NSERL main-branch feature history for initial
   organization, rather than counting it as a separate fork. The user believes
-  these changes are incorporated upstream; confirm the relationship between the
-  names and the first incorporating source version/release.
+  these changes are incorporated upstream; the literature establishes that CE means channel erosion and is distinct from CO2.
+  Confirm the first incorporating source version/release for each.
 - A coupled model can qualify as a distinct computational implementation even
   when its extracted WEPP erosion routines retain their original equations.
   Record coupling architecture separately from modifications to WEPP routines.
@@ -113,7 +117,7 @@ sources before promoting them into the feature ledger.
    independently traceable citations.
 5. Build the diagram from the evidence ledger and review every adoption edge.
 
-This bootstrap changes documentation only. It makes no claim that the historical
+This report changes documentation only. It makes no claim that the historical
 research, funding audit, or lineage diagram is complete.
 
 ## Accepted document outline

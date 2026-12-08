@@ -1,0 +1,193 @@
+# WEPP features and forks: a research lineage
+
+**First complete draft — December 8, 2026 UTC.** Central focus: WEPP-UI, groundwater/baseflow development, and WEPP-Forest. This is an evidence-based working history, not a complete census of every private WEPP modification. Source availability and maintenance statements describe the inspected snapshots. The [evidence ledger](evidence-ledger.md) records the support and limits of the principal claims.
+
+WEPP's history is a network of contributions rather than a sequence of independent replacements. Forest hydrology work entered the NSERL line, university researchers developed additional hydrologic behavior, and later source trees retained different combinations of features. The clearest Forest repository milestone is its May 15, 2020 source import: it already contains groundwater/baseflow and phosphorus handling. Subsequent commits establish a separately maintained Forest implementation. [Forest repository 2026](references.md#forest-repository-2026), [Dun et al. 2009](references.md#dun-et-al-2009).
+
+**Source references:** NSERL is represented by [Daily Erosion’s verbatim source imports](references.md#dep-source-2026); Forest is represented by the local `~/src/wepp-forest` checkout at pinned commits. The [Forest-versus-NSERL model-change history](https://github.com/wepp-in-the-woods/wepp-forest/blob/2257e5aab/docs/nserl-model-change-history.md) is the detailed companion to this synthesis. Groundwater/baseflow is a Forest-lineage addition and is not in NSERL WEPP; the report does not draw an upstream-incorporation arrow for it.
+
+## 1. Scope and terminology
+
+A **variant** is a computational implementation with changed source, extracted WEPP routines, or a distinct coupling architecture. A **fork** is a source-development lineage; it need not have originated as a GitHub fork. A research variant may later be incorporated into an upstream release and cease to be a useful separate distribution category.
+
+An interface, scenario database, or input-parameter adjustment does not alone establish a source variant. Disturbed WEPP, GeoWEPP, and WEPPcloud should be recorded as application/interface layers unless a particular underlying executable is identified. WEPP-UI here means **University of Idaho**, not simply “user interface.”
+
+Four dates should be kept separate: implementation, publication, source import, and release. “Main branch” must name its repository: NSERL's model line and the WEPP-Forest default branch are different destinations. Authorship, programming, scientific design, evaluation, and funding are different roles. A paper's author list is not a list of programmers.
+
+Evidence labels used here are **source-confirmed**, **publication-reported**, **repository-reported**, **user-supplied**, and **unresolved**. Source confirmation establishes presence in an inspected snapshot; it does not necessarily establish the first implementation date or equivalence to the published experiment.
+
+## 2. Variant inventory
+
+The inventory groups related generations; it does not count every release as a new fork.
+
+| Line or implementation | Distinguishing work and period | Classification and availability |
+| --- | --- | --- |
+| NSERL WEPP | USDA-ARS baseline and successive hydrology, crop, management, erosion, and numerical updates | Maintained upstream reference family. Historical snapshots are publicly inspectable in DEP; do not confuse a DEP-modified tree with its verbatim import. [DEP source 2026](references.md#dep-source-2026). |
+| WEPP-UI | Lateral flow, variable source areas, and timestep/OFE treatment, published 2015 | Research source variant and a contribution stream into later implementations. `wepp_ui.txt` occurs in both Forest and the inspected 2024 NSERL snapshot. [Boll et al. 2015](references.md#boll-et-al-2015); E03–E04. |
+| Groundwater/baseflow WEPP | Reservoir-based baseflow studies in 2013 and 2016; integrated source present by May 2020 | Distinguish post-processing research from the later integrated executable. Principal precursor to the tracked Forest tree. E05–E07. |
+| WEPP-Forest / historical wepp-lt | Integrated forest hydrology followed by sustained soil, runoff, routing, capacity, numerical, and optional chemistry development, Git history from 2020 | Confirmed maintained source lineage in the inspected repository. “Lake Tahoe” names the first import; it is not a separate additional fork in this inventory. E07–E09, E18. |
+| Daily Erosion Project WEPP | Output changes, dimensions, operational fixes, and a frozen-soil workaround around imported NSERL releases | Confirmed operational derivative, even though much of the delta is small. Public source and local-change README. E10. |
+| WEPP-WTM | Water-table, drainage, subirrigation, capillary rise, and revised water balance, dissertation 2000 | Substantial publication-reported source variant based on WEPP 97.3. Dissertation archived; complete modified source and upstream adoption not established. [Detailed treatment](variants/wepp-wtm.md). E11. |
+| OMS-WWEM | WEPP/WEPS/RZWQM2 components assembled through OMS, reported 2011 | Distinct modular coupled implementation. Present maintenance and complete source availability unresolved. E12. |
+| WEPS-based WWEM | WEPP water-erosion components incorporated into a WEPS framework, reported alongside OMS work in 2012 | Separate integration path, not a synonym for OMS-WWEM. Release and subsequent maintenance unresolved. E13. |
+| WEPP-HE and VIC–WEPP | Stand-alone erosion component extracted from WEPP 2004.7; coupled to VIC hydrology, published 2010 | Related but different objects: WEPP-HE is a reusable component; VIC–WEPP is a coupled system. Qualifies as a variant even without wholesale rewriting of erosion equations. E14. |
+| WEPP-WQ | SWAT-derived chemical processes adapted to WEPP; early work in 2011 and expanded implementation published 2023 | Distinct research source variant. McGehee's repository provides a partial source distribution and executables, with documented restrictions and limited maintenance support. Forest's later optional WQ host is a further integration, not proof that the original WQ package entered every NSERL release. E15, E18. |
+| Heterogeneous flow-resistance WEPP | Space/time-varying resistance treatment, Papanicolaou and colleagues, 2018 | Publication-reported model modification; retain as a candidate distinct research implementation until its source package and released destination are identified. NSERL association does not establish release adoption. E16. |
+
+Two named developments are better tracked initially as **NSERL feature histories**: **WEPP_CE** concerns temporally variable channel erosion parameters, whereas **WEPP-CO₂** concerns crop response to atmospheric CO₂. They are not synonyms. The 2024 documentation/source comparison supports the presence of both capabilities in the NSERL line, but the exact first incorporating release and equivalence to each experimental code remain to be established. [Guo et al. 2021](references.md#guo-et-al-2021), [NSERL documentation 2024](references.md#nserl-documentation-2024), E17.
+
+### Items not promoted to forks
+
+Disturbed WEPP is the Moscow Forest Service online interface identified by the user. Mary Ellen Miller is not credited here as a programmer merely because her research diagnosed a model issue. Amber Dawn Moore's 2004 dissertation describes construction-site parameterization, evaluation, and scenarios; the reviewed material does not establish source modification. Its changed soil profile and critical-shear inputs therefore do not create a “Moore fork.” [Moore 2004](references.md#moore-2004), E19–E20.
+
+WEPP-Mine, additional pesticide couplings, and WEPP-HE applications beyond VIC merit follow-up. They are not added to the confirmed inventory solely on model names or search snippets. The present list is a defensible starting inventory, not an assertion that no other variants exist.
+
+## 3. WEPP-Forest lineage
+
+### Forest hydrology contributed to the shared model
+
+Dun and colleagues modified WEPP 2004.7's percolation and subsurface lateral-flow treatment; their paper identifies the resulting model as v2008.9. Restrictive-layer conductivity, anisotropy, and delivery of lateral flow to channels were important to representing forest watersheds. The paper also states a remaining limitation: deep groundwater did not exchange with streamflow. Thus, these changes should not be relabeled as the later groundwater/baseflow addition. [Dun et al. 2009](references.md#dun-et-al-2009), pp. 46, 53; E02.
+
+Source attribution supports Shuhui Dun's implementation role, with Joan Wu, Elliot, NSERL staff, and other collaborators contributing to the wider research program. That attribution is stronger than inferring a programmer from first or corresponding authorship. David Hall's numerical contributions provide another example of Forest Service work incorporated into NSERL: explicit March 2000 annotations survive in `contin.for`, `grow.for`, and `watdst.for`. They establish contributions, not a separately maintained Hall fork. E01.
+
+### WEPP-UI and baseflow were overlapping development streams
+
+The 2015 WEPP-UI study addressed variable-source-area hydrology, lateral flow, and the consequences of using multiple OFEs with daily versus shorter timesteps. The published date does not imply all implementation began in 2015. The `wepp_ui.txt` activation path survives in the 2020 Forest import and in the inspected 2024 NSERL `main.for`. This confirms shared functionality; it does not show that every later Forest change to that path was incorporated upstream. [Boll et al. 2015](references.md#boll-et-al-2015); E03–E04.
+
+Srivastava and colleagues' 2013 work supplied a groundwater-reservoir approach for streamflow simulation. The Lake Tahoe study subsequently used baseflow post-processing and explicitly recommended moving it inside WEPP. Consequently, the papers establish a scientific development sequence, while the repository establishes a later implementation milestone. Do not draw a literal 2015-code → 2013-code chronological chain. [Srivastava et al. 2013](references.md#srivastava-et-al-2013), [Brooks et al. 2016](references.md#brooks-et-al-2016), pp. 400–401; E05–E06.
+
+### Integrated groundwater is present at the first Git import
+
+Commit `48c4be0d5` on May 15, 2020 imports `WEPP_Lake_Tahoe_5_15_2020/`. Its `main.for` reads `gwcoeff.txt`, `phosphorus.txt`, and `wepp_ui.txt`; `contin.for` contains explicit A. Srivastava annotations for groundwater storage, baseflow, deep seepage, and hillslope-pass accounting. These are direct source observations. They establish integration **by** that date, not the exact date the routines were first written. [Forest repository 2026](references.md#forest-repository-2026); E07.
+
+A repository-maintained comparison reports strong correspondence between the initial import and Jim Frankenberger's 2014.2 archive. This is useful evidence of a shared baseline, but file similarity alone does not date the common ancestor. The draft therefore identifies 2014.2 as a comparator, not a conclusively proven exclusive fork point. E08.
+
+### Forest becomes a separately maintained implementation
+
+The 2020 history records source changes by Srivastava and Roger Lew, including soil-profile mapping, seepage, snow controls, climate handling, and build integration. Later releases add capacity and numerical repairs, burn-severity and revegetation behavior, more explicit runoff components, and channel-water/sediment accounting. The repository's historical comparison documents these changes against NSERL snapshots through Forest release 261121; it should be read as a pinned comparison, not a claim that every later release behaves identically. E09.
+
+By the inspected December 2026 snapshot, Forest also has an optional WQ build with a pinned external chemistry source and its own coupling patches. The host documentation distinguishes hillslope chemistry from watershed water/sediment routing. It would be inaccurate to describe that build simply as complete watershed nutrient routing or as the original WEPP-WQ executable. E18.
+
+WEPPcloud is the surrounding modeling platform. Its published model description explains automated input creation and application workflows; the platform and Forest executable need separate version records. A change in a soil lookup, climate product, watershed delineation, or orchestration code can alter a result without changing the WEPP source. [Lew et al. 2022](references.md#lew-et-al-2022).
+
+## 4. Feature origins and incorporation
+
+| Feature | Origin/credit and dates | NSERL incorporation | Forest incorporation | Evidence |
+| --- | --- | --- | --- | --- |
+| Numerical safeguards | David Hall; integration annotations by Flanagan, March 2000 | Present in inspected 2024 source; distinguish active statements from commented alternatives | Retained source attributions | E01 |
+| Forest percolation and lateral-flow routing | Dun and collaborators; v2008.9, paper 2009 | Publication identifies revised WEPP version | Part of inherited forest-hydrology background; exact initial merge requires historical audit | E02 |
+| Hourly/UI hydrology | Boll, Brooks, Crabtree, Dun, Steenhuis; paper 2015 | `wepp_ui.txt` reader present in 2024 import | Reader present in May 2020 import; later Forest path diverges | E03–E04 |
+| Dynamic infiltration storage during percolation | Explicit S. Dun source annotation dated `08/11/2008` | Active code retained in 2024 `grna.for` | Related inherited hydrology; exact behavior must be compared by version | E20 |
+| Groundwater storage/baseflow/deep seepage | Srivastava source attribution; scientific studies 2013/2016 | **Not in NSERL WEPP.** Use the verbatim DEP baseline; its entry point lacks the Forest groundwater interface | Source-confirmed by May 2020 | E05–E07 |
+| Concentration-based phosphorus handling | Already in May 2020 import; implementation details recorded in Forest history | Same coefficient reader not found in inspected NSERL `main.for` | Inherited, later routing/mass corrections; distinct from full WQ chemistry | E07, E09 |
+| Post-fire conductivity, revegetation, runoff timing and channel repairs | Forest source/release histories, especially 2020–2026 | No general upstream-adoption claim | Documented Forest features and fixes; identify exact release for comparisons | E09 |
+| Controlled drainage, subirrigation, water table and capillary rise | Oztekin 2000, WEPP-WTM | Not established; similar later drainage research is not proof of transfer | Not established | E11 |
+| Extracted erosion engine | WEPP-HE from v2004.7; Mao et al. 2010 coupling | Extraction of an existing engine, not evidence of reintegration | No transfer established | E14 |
+| Chemical sourcing/transport | Savabi team 2011; McGehee et al. 2023, SWAT-derived routines | NSERL-associated development; complete package adoption into a particular standard release not established | Optional later integration source-confirmed, with scope limits | E15, E18 |
+| Dynamic channel erodibility and critical shear | Guo, Srivastava, Flanagan 2021, WEPP_CE | 2024 capability documented; first release unresolved | Do not assume equivalence to Forest's separate channel changes | E17 |
+| CO₂-sensitive crop response | NSERL experimental feature documented in 2024 | Optional `wepp-co2.txt`; documented multi-OFE limitation | Comparison reports entry points absent in Forest 261121 | E17 |
+
+The “Miller fix” needs a narrower formulation. The inspected NSERL source unquestionably retains Dun's dynamic-storage changes. Dobre et al. (2022), however, still discuss an infiltration flag identified by Miller et al. (2011) as a possible contributor to wet-climate runoff overprediction. Presence of one correction therefore does not prove complete resolution of every saturation-related infiltration problem. Credit the code author supported by source, and retain the exact correspondence between the paper's issue and the source correction as unresolved. E20.
+
+## 5. Lineage and feature-transfer diagrams
+
+Solid arrows below indicate source or publication evidence of an implementation relationship; the label identifies which. Dotted arrows indicate scientific contribution or unresolved historical ancestry. An arrow does not mean that the entire source tree was merged. Every edge has an evidence-ledger ID.
+
+```mermaid
+flowchart TD
+  N["NSERL WEPP family"]
+  DH["Hall numerical contributions, 2000"]
+  DH -->|"E01 source: retained in 2024"| N
+  D["Dun forest hydrology, 2008/2009"]
+  D -->|"E02 paper: WEPP v2008.9"| N
+  UI["WEPP-UI hydrology, published 2015"]
+  UI -->|"E04 source: UI path in NSERL 2024"| N
+  UI -.->|"E03/E07 shared path; exact ancestry unresolved"| F0
+  B["Baseflow research, 2013 and 2016"]
+  B -.->|"E05/E06 science; integration date unresolved"| F0
+  F0["Srivastava integrated source, May 2020"]
+  N -.->|"E08 baseline correspondence; fork point unresolved"| F0
+  F0 -->|"E07/E09 Git history"| F["WEPP-Forest maintained source"]
+  N -->|"E10 imported source plus local changes"| DEP["Daily Erosion Project WEPP"]
+  CE["WEPP_CE and CO2: separate features"]
+  CE -->|"E17 documented capabilities by 2024"| N
+  WQ["WEPP-WQ chemistry lineage"]
+  WQ -->|"E18 pinned chemistry source and host patches"| FW["Forest optional WQ build, 2026"]
+  F -->|"E18 Forest host"| FW
+```
+
+The satellite diagram identifies additional implementation branches without implying they are ancestors of Forest:
+
+```mermaid
+flowchart LR
+  N97["WEPP 97.3"] -->|"E11 dissertation-reported"| WTM["WEPP-WTM, 2000"]
+  N04["WEPP 2004.7"] -->|"E14 paper: extracted routines"| HE["WEPP-HE"]
+  HE -->|"E14 paper: coupling"| VIC["VIC-WEPP, 2010"]
+  NC["WEPP components"] -->|"E12 paper: modular integration"| OMS["OMS-WWEM"]
+  NC -->|"E13 project report: integration"| WP["WEPS-based WWEM"]
+  NW["WEPP plus SWAT routines"] -->|"E15 publications and repository"| WQ["WEPP-WQ"]
+  NF["WEPP hydraulics"] -.->|"E16 paper; source package unresolved"| FR["Heterogeneous flow-resistance variant"]
+```
+
+No return arrow is drawn from WTM or WWEM to NSERL or Forest because incorporation has not been established. The absence of an arrow is an evidence gap, not proof that no exchange occurred.
+
+## 6. People, institutions, dates, and funding
+
+### Contributor map
+
+Affiliations below are tied to the cited publication or repository period. They should not be read as current employment records.
+
+| People | Institution/period supported here | Role and attribution boundary |
+| --- | --- | --- |
+| Dennis Flanagan; Jim Frankenberger | USDA-ARS NSERL, papers and source records spanning the forest collaboration and later releases | Maintenance, integration, and research contributions; association with a paper does not by itself establish release adoption. E01–E04, E17. |
+| Shuhui Dun; Joan Q. Wu | Washington State University, 2009 paper | Dun has direct source-edit attributions; Wu is a research collaborator and appears in source authorship/verification records. E02–E03, E20. |
+| William J. Elliot; Peter Robichaud; Robert Brown | Forest Service RMRS, 2009 paper | Forest research and application collaboration. Do not assign all model edits to these authors. E02. |
+| David Hall | Forest Service, Moscow, source contributor record | Named numerical contributions retained upstream, March 2000. E01. |
+| Jan Boll; Erin Brooks; Brian Crabtree; Tammo Steenhuis | WEPP-UI publication team, 2015; individual institutional assignments require further verification | Hydrology formulation and evaluation; specific programming assignments beyond direct source credits remain to be audited. E03. |
+| Anurag Srivastava | Groundwater study team 2013; University of Idaho in 2021/2022 papers; source-import author 2020 | Direct baseflow/deep-seepage implementation credit and subsequent source changes. E05–E07, E09. |
+| Mariana Dobre | University of Idaho, Tahoe/WEPPcloud publications 2016/2022 | Model development/application and evaluation; publication role does not automatically establish Fortran edits. E06; Lew et al. 2022. |
+| Roger Lew | University of Idaho, WEPPcloud paper 2022; Forest Git history 2020 onward | Platform development and directly recorded Forest source/build/release changes. E09, E18. |
+| Tekin Oztekin; Larry C. Brown; Norman R. Fausey | Ohio State/USDA drainage research, dissertation 2000 and follow-up 2004 | Oztekin documents implementation; Brown/Fausey research and advising roles require differentiation from individual coding credit. E11. |
+| J. C. Ascough II; Flanagan; C. C. Truman; O. David | USDA-ARS/OMS collaboration, 2011 | WWEM publication team; module-by-module author audit remains open. E12–E13. |
+| Dazhi Mao; Keith Cherkauer; Flanagan | Purdue/NSERL, 2010; Mao paper notes subsequent Waterborne Environmental affiliation | WEPP-HE/VIC coupling research. E14. |
+| M. Reza Savabi and early WQ team; Ryan McGehee, Flanagan, Bernard Engel | USDA-ARS/Purdue, 2011–2023 publication lineage | Early WQ development and later expanded implementation; McGehee's repository explicitly identifies his new-code contribution. E15. |
+| Tian Guo; Srivastava; Flanagan | Purdue, Idaho, NSERL, 2021 | Channel-erosion modification study. E17. |
+| Papanicolaou, Abban, Dermisis, Giannopoulos, Flanagan, Frankenberger, Wacha | Tennessee, McNeese State, NSERL, USDA laboratory in Ames, 2018 paper | Heterogeneous-resistance research team; exact coding responsibilities unresolved. E16. |
+| Daryl Herzmann / DEP maintainers | Daily Erosion Project source history | Keep DEP-local modifications separate from inherited Hall `DEH` annotations. Exact author/date per local patch remains to be audited. E10. |
+
+### Funding evidence
+
+Funding is recorded at the scope acknowledged by a source. An institutional affiliation, repository owner, or coauthor is not evidence of sponsorship. Publication year is not an award period.
+
+| Supported work | Sponsor/program and identifier | Date evidence and limitations |
+| --- | --- | --- |
+| WEPP-WTM dissertation research | Gaziosmanpasa University; OARDC **Hatch H-965**; Ohio State department; Ohio Sea Grant; North Central Regional Water Resources Research Institute; International Program for Water Management in Agriculture; Overholt program | Acknowledgments, dissertation p. v, 2000. No amounts, award periods, or feature-specific allocations recovered. [Full funding record](variants/wepp-wtm.md#acknowledged-financial-support). |
+| Priest River groundwater/baseflow study | **USFS National Fire Plan** | Srivastava et al. 2013, p. 609. RMRS data provision is separately acknowledged. Award number and period not stated in the inspected passage. |
+| Lake Tahoe study | **Southern Nevada Public Land Management Act, Round 7** | Brooks et al. 2016, p. 401, acknowledgment. Do not extend this support automatically to all later Forest maintenance. |
+| WEPP_CE channel-erosion research | **USDA-NRCS, ARS-NRCS Interagency Agreement 60-5020-8-003**, through USDA-ARS; Purdue Agricultural & Biological Engineering | Guo et al. 2021, funding acknowledgment. Amount and exact performance dates not recovered. |
+| WEPP-UI, early forest-hydrology work, later Forest maintenance, DEP, WWEM, VIC–WEPP, WQ, heterogeneous resistance | Not yet verified at award level in this draft | Their research is documented, but funding records remain open. Do not infer support from the USDA name or institutional employment. |
+
+The most useful next funding step is to recover acknowledgments and award/project records for each transition in the Forest lineage, especially the interval between the baseflow papers and the first source import. That would distinguish support for science development, field data, implementation, and ongoing maintenance.
+
+## 7. USDA consolidation and open-science context
+
+The [completed companion section](usda-model-consolidation-and-open-science.md) traces the combined wind/water initiative, the two WWEM paths, shared services/IET, and ARS's broader integration strategy. It also documents federal, USDA, and ARS software-sharing and reproducibility policy with effective dates and a consolidated bibliography.
+
+For lineage purposes, distinguish consolidation of scientific components from consolidation of interfaces and databases. Similarly, federal access to code, public source availability, reuse permissions, and reproducibility are separate questions. Neither a policy objective nor an agency-affiliated paper demonstrates that an implementation was publicly released. The WQ repository's historical distribution constraints illustrate why release status must be documented per package and date. E15.
+
+## 8. Unresolved questions and next audit
+
+1. **Exact Forest ancestry:** recover pre-2020 source packages and correspondence that date integration of UI hydrology, groundwater, and phosphorus. Preserve the distinction between the research sequence and Git history.
+2. **First NSERL releases:** determine the first incorporating versions for UI hydrology, Dun's infiltration changes, WEPP_CE, and CO₂; check retention in subsequent releases rather than extrapolating from one snapshot.
+3. **Miller issue:** identify the exact published test/version and compare its saturation flag with the active Dun correction. The current evidence supports Dun's code attribution and upstream retention, not a universal “fixed” verdict.
+4. **WTM recovery:** locate Oztekin's modified source and any distribution agreement; compare later tile-drainage implementations before asserting adoption.
+5. **WWEM fate:** locate repositories, final reports, delivery records, or an explicit termination/supersession statement. Publication silence does not establish abandonment.
+6. **Research variants:** recover the heterogeneous-resistance package, VIC coupling source, and other reported modifications such as pesticide transport. Determine which are independent executable lineages versus extensions incorporated upstream.
+7. **WQ transitions:** document the distinct early WQ, McGehee, and Forest-host generations and their validated scopes; do not equate partial public source with a complete reproducible build.
+8. **Funding and credit:** complete award-level attribution and distinguish implementation from science, evaluation, maintenance, and interface development.
+
+## 9. References and supporting evidence
+
+The [consolidated bibliography](references.md) supplies publication details, URLs, and pinned software references. The [claim and diagram ledger](evidence-ledger.md) supplies locators and confidence. The [WEPP-WTM chapter](variants/wepp-wtm.md) includes the detailed algorithmic summary and links to the unchanged [archived dissertation](references/oztekin-2000-wepp-wtm-dissertation.pdf).
+
+This draft contains the full agreed report structure. Items labeled unresolved are research findings about the present evidence boundary, not completed historical or compliance determinations.

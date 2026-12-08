@@ -1,13 +1,14 @@
 # WEPP feature lineage tracker
 
-Last updated: 2026-12-08 UTC. Status: active research; security impact none.
+Last updated: 2026-12-08 UTC. Status: complete first draft; historical audit open; security impact none.
 
 ## Progress
 
 - Worktree and research brief prepared.
 - WEPP-WTM detailed summary, bibliography, provenance record, and unchanged dissertation archive completed locally.
 - Added consolidation timeline (WWEM, services/IET, ARS strategy), dated federal/USDA/ARS policy table, WEPP-Forest evidence criteria, and eleven bibliography entries.
-- Remaining: variant inventory, forest-lineage source audit, feature transfers, funding audit, and overall diagrams.
+- Completed first report draft, variant inventory, Forest-centered narrative, feature table, two diagrams, contributor/funding tables, and twenty-entry evidence ledger.
+- Remaining audit: pre-2020 source recovery, first-incorporating releases, unresolved variant source packages, award-level funding, and WWEM maintenance history.
 
 ## Decisions
 
@@ -20,3 +21,7 @@ Archive SHA-256 and byte equality match the supplied file; pdfinfo confirms 315 
 ## Consolidation and policy milestone
 
 Completed the requested section in `docs/wepp-feature-lineage/usda-model-consolidation-and-open-science.md`. The expanded outline is durable in the research brief. Verified the April 2026 regulation supersedes the 2022 version; distinguish its code scope and federal access minimum from encouraged public sharing. No compliance judgment or unverified source-ancestry arrow is asserted. Local link/anchor and whitespace validation passed; the existing documentation-lint dependency limitation remains. Commit only the six task Markdown files; no push requested.
+
+## Full-report draft milestone
+
+User corrections are durable in the research brief’s Source authorities section and report introduction: use verbatim DEP imports for NSERL, local Forest source and the pinned model-change history for Forest; baseflow is not in NSERL. Complete draft and evidence ledger added; bibliography expanded and software snapshots pinned. Local Markdown links/anchors, diagram edge IDs, and whitespace checks passed. No runtime tests were run for documentation. Documentation lint remains unavailable due to missing `typer`. A portable output copy accompanies the local commit; no push requested.

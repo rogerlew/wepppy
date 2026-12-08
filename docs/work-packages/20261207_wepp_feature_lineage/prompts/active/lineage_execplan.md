@@ -12,7 +12,8 @@ Readers need a cited history of WEPP source variants and feature transfers, cent
 - [x] (2026-12-08 UTC) Validated PDF byte identity, 315-page readback, critical-page rendering, and 31 local links/anchors.
 - [x] (2026-12-08 UTC) Prepared local commit after inspecting all nine staged paths and the matching LFS SHA-256 pointer.
 - [x] (2026-12-08 UTC) Added cited consolidation history and dated USDA/ARS open-science policy context.
-- [ ] Complete broader variant inventory and forest-centered source/feature/funding investigation.
+- [x] (2026-12-08 UTC) Completed all nine sections of the first full report draft, two Mermaid diagrams, twenty evidence records, and expanded bibliography.
+- [ ] Complete exhaustive historical source/first-release/funding audit for the explicitly unresolved records.
 
 ## Plan of work and milestones
 
@@ -36,11 +37,15 @@ The filesystem has a pre-existing case-collision artifact unrelated to this task
 
 ## Decision Log
 
+On 2026-12-08 UTC, incorporated user corrections: NSERL source authority is DEP’s verbatim imports; groundwater/baseflow is absent from NSERL; local Forest source and `docs/nserl-model-change-history.md` are the Forest references. The report names both authorities prominently. Publication research and source integration have separate milestones because the 2016 Tahoe study explicitly used post-processing. WEPP_CE denotes channel erosion and is distinct from CO₂.
+
 On 2026-12-08 UTC, added the requested policy context using dated original authorities. Separate WWEM integration, IET/service delivery, and strategic objectives; none alone proves source ancestry. Distinguish the historical OMB pilot from current federal sharing requirements and avoid retrospective compliance judgments.
 
 On 2026-12-08 UTC, archive the user-provided dissertation unchanged with its existing notices and bibliographic provenance. Record funding only at the scope supported by its acknowledgment. Separate original-model evaluation, WEPP-WTM evaluation, and DRAINMOD modifications. This avoids transferring results or credit between distinct implementations.
 
 ## Outcomes & Retrospective
+
+The complete report draft is now in `report.md`, with twenty diagram/claim records in `evidence-ledger.md`. All agreed sections are populated; unknown funding and source transitions are explicitly retained. Checked Forest import/history and NSERL UI, infiltration, CO₂, and channel-erodibility source locators. This milestone completes drafting, not the exhaustive evidence audit. Local links/anchors, diagram edge IDs, and whitespace validated; no runtime tests apply. A portable copy is placed in the session outputs directory.
 
 The consolidation/policy section and eleven new reference entries are complete; local links and whitespace were checked. Immediate archival and summary deliverables are complete locally. The source archive matches SHA-256 `ff8ed70f3f5f7a104439c18444b62d13725df69530a0f82de515a65f5c04ffc9`. Link/anchor and whitespace checks passed. Documentation lint could not run because the host interpreter lacks `typer`. Full lineage research is not complete.
 
@@ -51,3 +56,7 @@ Use existing Python, Poppler, Git, and Git LFS. Recopy only the task archive if 
 Revision: 2026-12-08 UTC, initial plan for the accepted lineage scope and immediate WEPP-WTM archival milestone.
 
 Revision: 2026-12-08 UTC, expanded scope and completed consolidation/policy milestone at user request; broader lineage investigation remains open.
+
+## Full-report draft milestone
+
+User requested the rest of the report on 2026-12-08 UTC. Produce `report.md` with all nine accepted sections and `evidence-ledger.md` linking every diagram edge to dated publications or pinned source. Extend the existing bibliography. Inspect Forest Git history and the public DEP baseline to distinguish inherited code, later features, and NSERL incorporation. Keep incomplete funding and exact first-release dates explicit rather than omitting sections. A complete draft is the acceptance target; an exhaustive historical audit remains a separate research task. Validate local links, citation anchors, diagram IDs, and whitespace; commit task files locally and place a readable copy under the session outputs directory.

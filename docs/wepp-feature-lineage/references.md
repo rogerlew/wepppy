@@ -57,3 +57,67 @@ USDA. (2026, April 7). *Public Access to Scholarly Publications and Digital Scie
 ## USDA-NAL n.d.
 
 USDA National Agricultural Library. (n.d.). *Data Management Planning*. [Official guidance](https://www.nal.usda.gov/services/data-management-planning). Accessed December 8, 2026 UTC. The “Create a DMP” section identifies P&P 630, *Data Management & Public Access Requirements for ARS*, and its six-section plan structure. This investigation has not independently recovered the current full P&P text; the citation supports the publicly documented ARS workflow, not every provision or subsequent amendment.
+
+## Forest repository 2026
+
+WEPP-Forest contributors. (2020–2026). *WEPP-Forest source and development history*. Repository `wepp-in-the-woods/wepp-forest`, inspected December 8, 2026 UTC from `/Users/roger/src/wepp-forest`, HEAD `2257e5aab`; configured default branch at this snapshot: `wepp_260430_negmeltfix_comparator`. [Pinned repository](https://github.com/wepp-in-the-woods/wepp-forest/tree/2257e5aab). [First source import, May 15, 2020](https://github.com/wepp-in-the-woods/wepp-forest/tree/48c4be0d57cc895ef43e3cc920ae623e54839455/WEPP_Lake_Tahoe_5_15_2020). [Contributor record](https://github.com/wepp-in-the-woods/wepp-forest/blob/2257e5aab/CONTRIBUTORS.md). [Maintainer source comparison](https://github.com/wepp-in-the-woods/wepp-forest/blob/2257e5aab/docs/nserl-model-change-history.md). [Optional WQ host contract](https://github.com/wepp-in-the-woods/wepp-forest/blob/2257e5aab/docs/specs/source/palouse-wq-host.md). Comparison-document claims are distinguished from source independently inspected for this report. Git authorship dates do not date all inherited code.
+
+## DEP source 2026
+
+Daily Erosion Project contributors. (2026 access). *WEPP source imports and DEP modifications*. Repository `dailyerosion/dep`, accessed December 8, 2026 UTC. [Verbatim NSERL September 2024 import](https://github.com/dailyerosion/dep/tree/5e746b578e8999044727fc6a4a50302ccf605bae/src/wepp20240930), commit `5e746b578e8999044727fc6a4a50302ccf605bae`; [2023 import](https://github.com/dailyerosion/dep/tree/29c9807f/src/wepp20230117). [DEP modifications README at inspected HEAD](https://github.com/dailyerosion/dep/blob/c09a9b01f220e01af18580a3d046b204bbe61c51/src/README.md). Use the verbatim import for NSERL claims, and later commits for DEP-local changes. Public source availability is distinct from a separately audited licensing determination.
+
+## Dun et al. 2009
+
+Dun, S., Wu, J. Q., Elliot, W. J., Robichaud, P. R., Flanagan, D. C., Frankenberger, J. R., Brown, R. E., & Xu, A. C. (2009). Adapting the Water Erosion Prediction Project (WEPP) model for forest applications. *Journal of Hydrology*, 366, 46–54. [DOI: 10.1016/j.jhydrol.2008.12.019](https://doi.org/10.1016/j.jhydrol.2008.12.019). [Forest Service full text](https://www.fs.usda.gov/rm/pubs_other/rmrs_2009_dun_s001.pdf). Use the journal's volume/page metadata; some catalog summaries contain inconsistent volume/page fields. Relevant locators: abstract and affiliations p. 46; limitations and conclusions p. 53.
+
+## Boll et al. 2015
+
+Boll, J., Brooks, E. S., Crabtree, B., Dun, S., & Steenhuis, T. S. (2015). Variable Source Area Hydrology Modeling with the Water Erosion Prediction Project Model. *Journal of the American Water Resources Association*, 51(2), 330–342. [DOI and publisher record: 10.1111/1752-1688.12294](https://doi.org/10.1111/1752-1688.12294). Supports the WEPP-UI hydrology research identity; source incorporation is evaluated separately against DEP and Forest snapshots.
+
+## Srivastava et al. 2013
+
+Srivastava, A., Dobre, M., Wu, J. Q., Elliot, W. J., Bruner, E. A., Dun, S., Brooks, E. S., & Miller, I. S. (2013). Modifying WEPP to improve streamflow simulation in a Pacific Northwest watershed. *Transactions of the ASABE*, 56(2), 603–611. [Forest Service full text](https://www.fs.usda.gov/rm/pubs_other/rmrs_2013_srivastava_a001.pdf). Relevant locators: abstract p. 603, baseflow methods, conclusions and National Fire Plan acknowledgment p. 609. I. S. Miller in this author list must not be conflated with Mary Ellen Miller.
+
+## Brooks et al. 2016
+
+Brooks, E. S., Dobre, M., Elliot, W. J., Wu, J. Q., & Boll, J. (2016). Watershed-scale evaluation of the Water Erosion Prediction Project (WEPP) model in the Lake Tahoe basin. *Journal of Hydrology*, 533, 389–402. [Forest Service full text](https://research.fs.usda.gov/download/treesearch/50802.pdf). Relevant locators: affiliations p. 389; summary identifies post-processing p. 400; recommendation to incorporate baseflow and Round 7 funding acknowledgment p. 401. Do not treat this paper as proof that its baseflow was already integrated into the WEPP executable.
+
+## Lew et al. 2022
+
+Lew, R., Dobre, M., Srivastava, A., Brooks, E. S., Elliot, W. J., Robichaud, P. R., & Flanagan, D. C. (2022). WEPPcloud: An online watershed-scale hydrologic modeling tool. Part I. Model description. *Journal of Hydrology*, 608, 127603. [DOI: 10.1016/j.jhydrol.2022.127603](https://doi.org/10.1016/j.jhydrol.2022.127603). [Forest Service full text](https://www.fs.usda.gov/rm/pubs_journals/2022/rmrs_2022_lew_r001.pdf). Platform/application evidence; distinguish from executable source history.
+
+## Dobre et al. 2022
+
+Dobre, M., Srivastava, A., Lew, R., Deval, C., Brooks, E. S., Elliot, W. J., & Robichaud, P. R. (2022). WEPPcloud: An online watershed-scale hydrologic modeling tool. Part II. Model performance assessment and applications to forest management and wildfires. *Journal of Hydrology*, 610, 127776. [DOI: 10.1016/j.jhydrol.2022.127776](https://doi.org/10.1016/j.jhydrol.2022.127776). [Forest Service full text](https://forest.moscowfsl.wsu.edu/engr/library/2022/Dobre2022d/%28D%29Dobre_et_al._2022_J_Hydrology_WEPPcloud_Part_II.pdf). Relevant locator: PDF p. 8, discussion of infiltration flag and Miller et al. (2011). Miller's finding is a secondary attribution here; the original test/version and precise correspondence to source changes remain to be audited.
+
+## Mao et al. 2010
+
+Mao, D., Cherkauer, K. A., & Flanagan, D. C. (2010). Development of a coupled soil erosion and large-scale hydrology modeling system. *Water Resources Research*, 46. [DOI and full text: 10.1029/2009WR008268](https://doi.org/10.1029/2009WR008268). Relevant locator: paragraph 11 describes WEPP-HE extraction from WEPP 2004.7; coupling methods distinguish the component from the VIC-driven system.
+
+## Savabi et al. 2011
+
+Savabi, M. R., Flanagan, D. C., Frankenberger, J. R., Hubbard, R. K., Bosch, D. D., & Potter, T. L. (2011). *Development of a WEPP-Water Quality (WEPP-WQ) Model*. International Symposium on Erosion and Landscape Evolution, paper 11146. [DOI: 10.13031/2013.39201](https://doi.org/10.13031/2013.39201). [Official ARS publication record](https://www.ars.usda.gov/research/publications/publication/?seqNo115=270682). Establishes an earlier WQ development generation; source identity relative to later implementations remains to be audited.
+
+## McGehee et al. 2023
+
+McGehee, R. P., Flanagan, D. C., & Engel, B. A. (2023). A WEPP-Water Quality model for simulating nonpoint source pollutants in nonuniform agricultural hillslopes: Model development and sensitivity. *International Soil and Water Conservation Research*, 11(3), 455–469. [DOI: 10.1016/j.iswcr.2023.02.002](https://doi.org/10.1016/j.iswcr.2023.02.002). [Publisher record](https://www.sciencedirect.com/science/article/pii/S2095633923000096). Reports extensive modification and adaptation of SWAT chemical routines to multiple WEPP OFEs; validation and later Forest coupling require separate evidence.
+
+## McGehee software 2026
+
+McGehee, R. P. (2026 access). *WEPP-WQ*. [Author repository README](https://github.com/ryanpmcg/WEPP-WQ/blob/d9f50977140e1f66618529a193024da3014ca085/README.md), accessed December 8, 2026 UTC; describes model version 2022.05.10 and a Windows executable created in 2023. The README states that only source files outside the original WEPP publication restriction are included, identifies McGehee's new-code contribution, and describes financial limits on continuing executable maintenance. This is a dated observation of the author's distribution statement, not a general determination of the legal status of all WEPP code. Inspected repository HEAD: `d9f50977140e1f66618529a193024da3014ca085`.
+
+## Guo et al. 2021
+
+Guo, T., Srivastava, A., & Flanagan, D. C. (2021). Improving and calibrating channel erosion simulation in the Water Erosion Prediction Project (WEPP) model. *Journal of Environmental Management*, 291, 112616. [DOI: 10.1016/j.jenvman.2021.112616](https://doi.org/10.1016/j.jenvman.2021.112616). [Publisher record and funding statement](https://www.sciencedirect.com/science/article/pii/S0301479721006782). Defines WEPP_CE as channel-erodibility/critical-shear development, distinct from CO₂ response. Acknowledges NRCS support through ARS-NRCS agreement 60-5020-8-003 and Purdue Agricultural & Biological Engineering.
+
+## NSERL documentation 2024
+
+USDA-ARS National Soil Erosion Research Laboratory. (2024). *WEPP User Summary*, July 1995/August 2024 edition. [Official PDF](https://www.ars.usda.gov/ARSUserFiles/50201000/WEPP/usersum2024.pdf). Relevant locator: `wepp-co2.txt` section, PDF p. 102, describes the optional experimental feature and multi-OFE limitation. Pair documentation with the [DEP-preserved NSERL source](#dep-source-2026) when asserting source incorporation; this manual does not establish identity with every published CO₂ research implementation.
+
+## Papanicolaou et al. 2018
+
+Papanicolaou, A. N., Abban, B. K. B., Dermisis, D. C., Giannopoulos, C. P., Flanagan, D. C., Frankenberger, J. R., & Wacha, K. M. (2018). Flow Resistance Interactions on Hillslopes With Heterogeneous Attributes: Effects on Runoff Hydrograph Characteristics. *Water Resources Research*, 54(1), 359–380. [DOI and publisher text: 10.1002/2017WR021109](https://doi.org/10.1002/2017WR021109). The reported addition of space/time-varying resistance relationships supports a research modification; full source availability and incorporation into a named release are unresolved.
+
+## Moore 2004
+
+Moore, A. D. (2004). *Modeling erosion on construction sites*. PhD dissertation, North Carolina State University; directed by Richard A. McLaughlin and Keith Cassel. [Institutional PDF](https://repository.lib.ncsu.edu/server/api/core/bitstreams/64ee48c5-b260-41b8-9ea5-d90b61adecb8/content). Reviewed local copy `moore-wepp-dissertation.pdf`, abstract and model-application descriptions. The inspected evidence describes parameterization and evaluation; it does not establish that Moore changed WEPP source.
