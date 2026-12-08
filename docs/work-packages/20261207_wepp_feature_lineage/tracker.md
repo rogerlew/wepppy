@@ -37,3 +37,9 @@ Recorded user requirement for one dated Git-style branch/merge diagram. Compared
 ## Unified section 5 figure — December 7, 2026 Pacific
 
 Replaced both Mermaid diagrams with a single Graphviz branch/merge timeline. NSERL and Forest lanes are prominent; source/publication markers, incorporation arrows, uncertain links, and endpoints are explained. Retained JSON, DOT, renderer, SVG and PNG. Visually inspected final image after correcting Unicode escaping and label collisions; renderer produces no warnings. Validated evidence IDs, chronological edge ordering, local links and SVG XML; regenerated artifact hashes matched. No application dependencies or model code changed.
+
+## Shared forest collaboration lane — December 7, 2026 Pacific
+
+Applied user correction: rename the teal lane FSWEPP/WEPP-UI; place Hall’s numerical fixes, Dun’s forest hydrology, and Dun’s storage correction there and show separate incorporation arrows into NSERL. Treat the lane as a collaboration grouping, not one historical code repository. Retain publication/source distinctions and the 2010 retention bound for the 2008 storage annotation. Regenerate and visually inspect figure, validate links/evidence IDs, and refresh the output copy.
+
+Validation complete: inspected the rendered PNG; all three contributions are on FSWEPP/WEPP-UI with separate arrows to NSERL. Evidence IDs, chronological ordering, SVG parsing, and whitespace checks passed. Label backgrounds keep text readable where satellite connections cross.

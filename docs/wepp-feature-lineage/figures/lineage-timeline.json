@@ -23,7 +23,7 @@
     },
     {
       "id": "ui",
-      "label": "WEPP-UI",
+      "label": "FSWEPP/WEPP-UI",
       "y": 510,
       "color": "#439589"
     },
@@ -79,15 +79,15 @@
     },
     {
       "id": "hall",
-      "lane": "nserl",
+      "lane": "ui",
       "x": 460,
       "year": 2000,
-      "label": "Hall numerical fixes",
+      "label": "Hall numerical fixes\nMarch 2000",
       "refs": [
         "E01"
       ],
       "kind": "source",
-      "below": false
+      "below": true
     },
     {
       "id": "n04",
@@ -104,28 +104,30 @@
     },
     {
       "id": "dun",
-      "lane": "nserl",
+      "lane": "ui",
       "x": 840,
       "year": 2008,
-      "label": "Dun forest hydrology\nv2008.9",
+      "label": "Dun forest hydrology\n2008",
       "refs": [
         "E02"
       ],
       "kind": "publication",
-      "below": false
+      "below": true,
+      "label_dx": -30
     },
     {
       "id": "n10",
       "lane": "nserl",
       "x": 1020,
       "year": 2010,
-      "label": "2010.1 snapshot\nDun storage correction",
+      "label": "2010.1 snapshot\nstorage correction retained",
       "refs": [
         "E20",
         "E21"
       ],
       "kind": "source",
-      "below": true
+      "below": false,
+      "label_dx": 35
     },
     {
       "id": "n12",
@@ -218,8 +220,8 @@
       ],
       "kind": "source",
       "below": false,
-      "label_dx": -135,
-      "label_dy": 0
+      "label_dx": 30,
+      "label_dy": 53
     },
     {
       "id": "ui15",
@@ -398,12 +400,49 @@
       ],
       "kind": "source",
       "below": false
+    },
+    {
+      "id": "nhall",
+      "lane": "nserl",
+      "x": 460,
+      "year": 2000,
+      "label": "Hall fixes incorporated",
+      "refs": [
+        "E01"
+      ],
+      "kind": "source",
+      "below": false
+    },
+    {
+      "id": "ndun",
+      "lane": "nserl",
+      "x": 840,
+      "year": 2008,
+      "label": "Forest hydrology\nWEPP v2008.9",
+      "refs": [
+        "E02"
+      ],
+      "kind": "publication",
+      "below": false
+    },
+    {
+      "id": "storage",
+      "lane": "ui",
+      "x": 1020,
+      "year": 2010,
+      "label": "Dun storage correction\n2008 code; seen in 2010.1",
+      "refs": [
+        "E20",
+        "E21"
+      ],
+      "kind": "source",
+      "below": true
     }
   ],
   "edges": [
     {
       "source": "n97",
-      "target": "hall",
+      "target": "nhall",
       "refs": [
         "E01",
         "E02",
@@ -413,7 +452,7 @@
       "via": null
     },
     {
-      "source": "hall",
+      "source": "nhall",
       "target": "n04",
       "refs": [
         "E01",
@@ -425,7 +464,7 @@
     },
     {
       "source": "n04",
-      "target": "dun",
+      "target": "ndun",
       "refs": [
         "E01",
         "E02",
@@ -435,7 +474,7 @@
       "via": null
     },
     {
-      "source": "dun",
+      "source": "ndun",
       "target": "n10",
       "refs": [
         "E01",
@@ -675,6 +714,65 @@
         "E23"
       ],
       "kind": "lineage",
+      "via": null
+    },
+    {
+      "source": "hall",
+      "target": "nhall",
+      "refs": [
+        "E01"
+      ],
+      "kind": "transfer",
+      "via": null
+    },
+    {
+      "source": "dun",
+      "target": "ndun",
+      "refs": [
+        "E02"
+      ],
+      "kind": "transfer",
+      "via": null
+    },
+    {
+      "source": "storage",
+      "target": "n10",
+      "refs": [
+        "E20",
+        "E21"
+      ],
+      "kind": "transfer",
+      "via": null
+    },
+    {
+      "source": "hall",
+      "target": "dun",
+      "refs": [
+        "E01",
+        "E02"
+      ],
+      "kind": "uncertain",
+      "via": null
+    },
+    {
+      "source": "dun",
+      "target": "storage",
+      "refs": [
+        "E02",
+        "E20"
+      ],
+      "kind": "uncertain",
+      "via": null
+    },
+    {
+      "source": "storage",
+      "target": "ui12",
+      "refs": [
+        "E04",
+        "E20",
+        "E21"
+      ],
+      "kind": "uncertain",
       "via": null
     }
   ],

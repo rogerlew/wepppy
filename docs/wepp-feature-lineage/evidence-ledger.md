@@ -48,3 +48,7 @@ git log --reverse --format='%h %ad %an %s' --date=short -- WEPP_Lake_Tahoe_5_15_
 ```
 
 For the NSERL side, use DEP commit `5e746b578e8999044727fc6a4a50302ccf605bae`, not current `main`, and inspect `src/wepp20240930/main.for`, `grna.for`, and the files named above. Searches for `gwcoeff.txt`, `lr_bf`, and baseflow accounting are useful locators, but absence of one string alone is not a complete whole-program behavior audit.
+
+## Diagram collaboration grouping
+
+At the user’s direction, the teal lane is labeled **FSWEPP/WEPP-UI** to group shared Forest Service/university collaborators. Hall (E01), Dun forest hydrology (E02), and Dun storage changes (E20–E21) appear there with explicit incorporation arrows to NSERL. This grouping does not establish a single historical repository. Dashed within-lane links express the collaboration/research sequence, not proven Git ancestry. The 2010 storage milestone means retention of the 2008-attributed correction in the inspected 2010.1 snapshot, not a 2010 implementation date.

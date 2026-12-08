@@ -19,8 +19,9 @@ def node(id, x, y, **attrs):
     lines.append(f'{id} [' + ','.join(f'{k}={q(str(v))}' for k,v in attrs.items()) + '];')
 
 
-def text(id, x, y, label, size=16, color='#243448'):
-    node(id,x,y,label=label,shape='plaintext',fontsize=size,fontcolor=color)
+def text(id, x, y, label, size=16, color='#243448', background=False):
+    attrs = dict(shape='box', style='filled', fillcolor='white', color='white', margin='0.03', width=0, height=0) if background else dict(shape='plaintext')
+    node(id,x,y,label=label,fontsize=size,fontcolor=color,**attrs)
 
 # Invisible corner nodes retain a stable canvas across revisions.
 node('corner_a',0,0,shape='point',width=0,label='',style='invis')
@@ -39,7 +40,7 @@ for item in data['nodes']:
     ref=' / '.join(item['refs'])
     label=item['label']+'\n'+ref
     node(item['id'],x,y,shape='circle',width=0.17,height=0.17,fixedsize='true',label='',color=color,penwidth=2.2,style='filled',fillcolor='white' if item['kind']=='publication' else color,tooltip=str(item['year'])+': '+item['label'].replace('\n',' ')+'; '+ref,URL='../evidence-ledger.md',target='_top')
-    text('label_'+item['id'],x+item.get('label_dx',0),y+item.get('label_dy',53 if item['below'] else -53),label,15)
+    text('label_'+item['id'],x+item.get('label_dx',0),y+item.get('label_dy',53 if item['below'] else -53),label,15,background=True)
 for i,edge in enumerate(data['edges']):
     a=nodes[edge['source']];b=nodes[edge['target']]
     x1=a['x'];y1=H-lanes[a['lane']]['y'];x2=b['x'];y2=H-lanes[b['lane']]['y']

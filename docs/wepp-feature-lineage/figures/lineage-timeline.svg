@@ -94,14 +94,6 @@
 <title>gridtop16&#45;&gt;gridbot16</title>
 <path fill="none" stroke="#edf0f4" stroke-width="0.7" d="M2720.36,-1408.36C2720.36,-1030.36 2720.36,-430.36 2720.36,-120.36"/>
 </g>
-<!-- n97&#45;&gt;hall -->
-<g id="edge18" class="edge">
-<title>n97&#45;&gt;hall</title>
-<g id="a_edge18"><a xlink:href="../evidence-ledger.md" xlink:title="lineage: E01 / E02 / E21">
-<path fill="none" stroke="#176b9a" stroke-width="3.6" d="M280.36,-1160.36C366.76,-1160.36 373.96,-1160.36 460.36,-1160.36"/>
-</a>
-</g>
-</g>
 <!-- n97&#45;&gt;wtm -->
 <g id="edge25" class="edge">
 <title>n97&#45;&gt;wtm</title>
@@ -110,19 +102,28 @@
 </a>
 </g>
 </g>
-<!-- hall&#45;&gt;n04 -->
-<g id="edge19" class="edge">
-<title>hall&#45;&gt;n04</title>
-<g id="a_edge19"><a xlink:href="../evidence-ledger.md" xlink:title="lineage: E01 / E02 / E21">
-<path fill="none" stroke="#176b9a" stroke-width="3.6" d="M460.36,-1160.36C551.56,-1160.36 559.16,-1160.36 650.36,-1160.36"/>
+<!-- n97&#45;&gt;nhall -->
+<g id="edge18" class="edge">
+<title>n97&#45;&gt;nhall</title>
+<g id="a_edge18"><a xlink:href="../evidence-ledger.md" xlink:title="lineage: E01 / E02 / E21">
+<path fill="none" stroke="#176b9a" stroke-width="3.6" d="M280.36,-1160.36C366.76,-1160.36 373.96,-1160.36 460.36,-1160.36"/>
 </a>
 </g>
 </g>
-<!-- n04&#45;&gt;dun -->
-<g id="edge20" class="edge">
-<title>n04&#45;&gt;dun</title>
-<g id="a_edge20"><a xlink:href="../evidence-ledger.md" xlink:title="lineage: E01 / E02 / E21">
-<path fill="none" stroke="#176b9a" stroke-width="3.6" d="M650.36,-1160.36C741.56,-1160.36 749.16,-1160.36 840.36,-1160.36"/>
+<!-- hall&#45;&gt;dun -->
+<g id="edge49" class="edge">
+<title>hall&#45;&gt;dun</title>
+<g id="a_edge49"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E01 / E02">
+<path fill="none" stroke="#439589" stroke-width="1.5" stroke-dasharray="5,2" d="M460.36,-1020.36C642.76,-1020.36 657.96,-1020.36 840.36,-1020.36"/>
+</a>
+</g>
+</g>
+<!-- hall&#45;&gt;nhall -->
+<g id="edge46" class="edge">
+<title>hall&#45;&gt;nhall</title>
+<g id="a_edge46"><a xlink:href="../evidence-ledger.md" xlink:title="transfer: E01">
+<path fill="none" stroke="#176b9a" stroke-width="3.6" d="M460.36,-1020.36C460.36,-1067.03 460.36,-1113.69 460.36,-1146.36"/>
+<polygon fill="#176b9a" stroke="#176b9a" stroke-width="3.6" points="460.36,-1151.14 456.31,-1145.14 459.06,-1151.36 459.06,-1145.14 460.36,-1145.14 461.66,-1145.14 461.66,-1151.36 464.41,-1145.14 460.36,-1151.14"/>
 </a>
 </g>
 </g>
@@ -158,11 +159,28 @@
 </a>
 </g>
 </g>
-<!-- dun&#45;&gt;n10 -->
-<g id="edge21" class="edge">
-<title>dun&#45;&gt;n10</title>
-<g id="a_edge21"><a xlink:href="../evidence-ledger.md" xlink:title="lineage: E01 / E02 / E21">
-<path fill="none" stroke="#176b9a" stroke-width="3.6" d="M840.36,-1160.36C926.76,-1160.36 933.96,-1160.36 1020.36,-1160.36"/>
+<!-- n04&#45;&gt;ndun -->
+<g id="edge20" class="edge">
+<title>n04&#45;&gt;ndun</title>
+<g id="a_edge20"><a xlink:href="../evidence-ledger.md" xlink:title="lineage: E01 / E02 / E21">
+<path fill="none" stroke="#176b9a" stroke-width="3.6" d="M650.36,-1160.36C741.56,-1160.36 749.16,-1160.36 840.36,-1160.36"/>
+</a>
+</g>
+</g>
+<!-- dun&#45;&gt;ndun -->
+<g id="edge47" class="edge">
+<title>dun&#45;&gt;ndun</title>
+<g id="a_edge47"><a xlink:href="../evidence-ledger.md" xlink:title="transfer: E02">
+<path fill="none" stroke="#176b9a" stroke-width="3.6" d="M840.36,-1020.36C840.36,-1067.03 840.36,-1113.69 840.36,-1146.36"/>
+<polygon fill="#176b9a" stroke="#176b9a" stroke-width="3.6" points="840.36,-1151.14 836.31,-1145.14 839.06,-1151.36 839.06,-1145.14 840.36,-1145.14 841.66,-1145.14 841.66,-1151.36 844.41,-1145.14 840.36,-1151.14"/>
+</a>
+</g>
+</g>
+<!-- dun&#45;&gt;storage -->
+<g id="edge50" class="edge">
+<title>dun&#45;&gt;storage</title>
+<g id="a_edge50"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E02 / E20">
+<path fill="none" stroke="#439589" stroke-width="1.5" stroke-dasharray="5,2" d="M840.36,-1020.36C926.76,-1020.36 933.96,-1020.36 1020.36,-1020.36"/>
 </a>
 </g>
 </g>
@@ -321,6 +339,39 @@
 </a>
 </g>
 </g>
+<!-- nhall&#45;&gt;n04 -->
+<g id="edge19" class="edge">
+<title>nhall&#45;&gt;n04</title>
+<g id="a_edge19"><a xlink:href="../evidence-ledger.md" xlink:title="lineage: E01 / E02 / E21">
+<path fill="none" stroke="#176b9a" stroke-width="3.6" d="M460.36,-1160.36C551.56,-1160.36 559.16,-1160.36 650.36,-1160.36"/>
+</a>
+</g>
+</g>
+<!-- ndun&#45;&gt;n10 -->
+<g id="edge21" class="edge">
+<title>ndun&#45;&gt;n10</title>
+<g id="a_edge21"><a xlink:href="../evidence-ledger.md" xlink:title="lineage: E01 / E02 / E21">
+<path fill="none" stroke="#176b9a" stroke-width="3.6" d="M840.36,-1160.36C926.76,-1160.36 933.96,-1160.36 1020.36,-1160.36"/>
+</a>
+</g>
+</g>
+<!-- storage&#45;&gt;n10 -->
+<g id="edge48" class="edge">
+<title>storage&#45;&gt;n10</title>
+<g id="a_edge48"><a xlink:href="../evidence-ledger.md" xlink:title="transfer: E20 / E21">
+<path fill="none" stroke="#176b9a" stroke-width="3.6" d="M1020.36,-1020.36C1020.36,-1067.03 1020.36,-1113.69 1020.36,-1146.36"/>
+<polygon fill="#176b9a" stroke="#176b9a" stroke-width="3.6" points="1020.36,-1151.14 1016.31,-1145.14 1019.06,-1151.36 1019.06,-1145.14 1020.36,-1145.14 1021.66,-1145.14 1021.66,-1151.36 1024.41,-1145.14 1020.36,-1151.14"/>
+</a>
+</g>
+</g>
+<!-- storage&#45;&gt;ui12 -->
+<g id="edge51" class="edge">
+<title>storage&#45;&gt;ui12</title>
+<g id="a_edge51"><a xlink:href="../evidence-ledger.md" xlink:title="uncertain: E04 / E20 / E21">
+<path fill="none" stroke="#439589" stroke-width="1.5" stroke-dasharray="5,2" d="M1020.36,-1020.36C1121.16,-1020.36 1129.56,-1020.36 1230.36,-1020.36"/>
+</a>
+</g>
+</g>
 <!-- corner_a -->
 <!-- corner_b -->
 <!-- title -->
@@ -470,7 +521,7 @@
 <!-- lane_ui -->
 <g id="node59" class="node">
 <title>lane_ui</title>
-<text xml:space="preserve" text-anchor="middle" x="125.36" y="-1012.06" font-family="Helvetica,sans-Serif" font-size="19.00" fill="#439589">WEPP&#45;UI</text>
+<text xml:space="preserve" text-anchor="middle" x="125.36" y="-1012.06" font-family="Helvetica,sans-Serif" font-size="19.00" fill="#439589">FSWEPP/WEPP&#45;UI</text>
 </g>
 <!-- lane_forest -->
 <g id="node60" class="node">
@@ -513,22 +564,25 @@
 <!-- label_n97 -->
 <g id="node67" class="node">
 <title>label_n97</title>
+<polygon fill="white" stroke="white" points="320.77,-1231.27 239.95,-1231.27 239.95,-1195.45 320.77,-1195.45 320.77,-1231.27"/>
 <text xml:space="preserve" text-anchor="middle" x="280.36" y="-1214.86" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">WEPP 97.3</text>
 <text xml:space="preserve" text-anchor="middle" x="280.36" y="-1199.11" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E11</text>
 </g>
 <!-- hall -->
 <g id="node68" class="node">
 <title>hall</title>
-<g id="a_node68"><a xlink:href="../evidence-ledger.md" xlink:title="2000: Hall numerical fixes; E01" target="_top">
-<ellipse fill="#176b9a" stroke="#176b9a" stroke-width="2.2" cx="460.36" cy="-1160.36" rx="6.12" ry="6.12"/>
+<g id="a_node68"><a xlink:href="../evidence-ledger.md" xlink:title="2000: Hall numerical fixes March 2000; E01" target="_top">
+<ellipse fill="#439589" stroke="#439589" stroke-width="2.2" cx="460.36" cy="-1020.36" rx="6.12" ry="6.12"/>
 </a>
 </g>
 </g>
 <!-- label_hall -->
 <g id="node69" class="node">
 <title>label_hall</title>
-<text xml:space="preserve" text-anchor="middle" x="460.36" y="-1214.86" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">Hall numerical fixes</text>
-<text xml:space="preserve" text-anchor="middle" x="460.36" y="-1199.11" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E01</text>
+<polygon fill="white" stroke="white" points="527.02,-993.14 393.7,-993.14 393.7,-941.58 527.02,-941.58 527.02,-993.14"/>
+<text xml:space="preserve" text-anchor="middle" x="460.36" y="-976.74" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">Hall numerical fixes</text>
+<text xml:space="preserve" text-anchor="middle" x="460.36" y="-960.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">March 2000</text>
+<text xml:space="preserve" text-anchor="middle" x="460.36" y="-945.24" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E01</text>
 </g>
 <!-- n04 -->
 <g id="node70" class="node">
@@ -541,28 +595,30 @@
 <!-- label_n04 -->
 <g id="node71" class="node">
 <title>label_n04</title>
+<polygon fill="white" stroke="white" points="699.02,-1231.27 601.7,-1231.27 601.7,-1195.45 699.02,-1195.45 699.02,-1231.27"/>
 <text xml:space="preserve" text-anchor="middle" x="650.36" y="-1214.86" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">WEPP 2004.7</text>
 <text xml:space="preserve" text-anchor="middle" x="650.36" y="-1199.11" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E02 / E14</text>
 </g>
 <!-- dun -->
 <g id="node72" class="node">
 <title>dun</title>
-<g id="a_node72"><a xlink:href="../evidence-ledger.md" xlink:title="2008: Dun forest hydrology v2008.9; E02" target="_top">
-<ellipse fill="white" stroke="#176b9a" stroke-width="2.2" cx="840.36" cy="-1160.36" rx="6.12" ry="6.12"/>
+<g id="a_node72"><a xlink:href="../evidence-ledger.md" xlink:title="2008: Dun forest hydrology 2008; E02" target="_top">
+<ellipse fill="white" stroke="#439589" stroke-width="2.2" cx="840.36" cy="-1020.36" rx="6.12" ry="6.12"/>
 </a>
 </g>
 </g>
 <!-- label_dun -->
 <g id="node73" class="node">
 <title>label_dun</title>
-<text xml:space="preserve" text-anchor="middle" x="840.36" y="-1222.73" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">Dun forest hydrology</text>
-<text xml:space="preserve" text-anchor="middle" x="840.36" y="-1206.98" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">v2008.9</text>
-<text xml:space="preserve" text-anchor="middle" x="840.36" y="-1191.23" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E02</text>
+<polygon fill="white" stroke="white" points="881.89,-993.14 738.83,-993.14 738.83,-941.58 881.89,-941.58 881.89,-993.14"/>
+<text xml:space="preserve" text-anchor="middle" x="810.36" y="-976.74" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">Dun forest hydrology</text>
+<text xml:space="preserve" text-anchor="middle" x="810.36" y="-960.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">2008</text>
+<text xml:space="preserve" text-anchor="middle" x="810.36" y="-945.24" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E02</text>
 </g>
 <!-- n10 -->
 <g id="node74" class="node">
 <title>n10</title>
-<g id="a_node74"><a xlink:href="../evidence-ledger.md" xlink:title="2010: 2010.1 snapshot Dun storage correction; E20 / E21" target="_top">
+<g id="a_node74"><a xlink:href="../evidence-ledger.md" xlink:title="2010: 2010.1 snapshot storage correction retained; E20 / E21" target="_top">
 <ellipse fill="#176b9a" stroke="#176b9a" stroke-width="2.2" cx="1020.36" cy="-1160.36" rx="6.12" ry="6.12"/>
 </a>
 </g>
@@ -570,9 +626,10 @@
 <!-- label_n10 -->
 <g id="node75" class="node">
 <title>label_n10</title>
-<text xml:space="preserve" text-anchor="middle" x="1020.36" y="-1116.74" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">2010.1 snapshot</text>
-<text xml:space="preserve" text-anchor="middle" x="1020.36" y="-1100.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">Dun storage correction</text>
-<text xml:space="preserve" text-anchor="middle" x="1020.36" y="-1085.24" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E20 / E21</text>
+<polygon fill="white" stroke="white" points="1147.15,-1239.14 963.58,-1239.14 963.58,-1187.57 1147.15,-1187.57 1147.15,-1239.14"/>
+<text xml:space="preserve" text-anchor="middle" x="1055.36" y="-1222.73" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">2010.1 snapshot</text>
+<text xml:space="preserve" text-anchor="middle" x="1055.36" y="-1206.98" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">storage correction retained</text>
+<text xml:space="preserve" text-anchor="middle" x="1055.36" y="-1191.23" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E20 / E21</text>
 </g>
 <!-- n12 -->
 <g id="node76" class="node">
@@ -585,6 +642,7 @@
 <!-- label_n12 -->
 <g id="node77" class="node">
 <title>label_n12</title>
+<polygon fill="white" stroke="white" points="1301.14,-1239.14 1159.57,-1239.14 1159.57,-1187.57 1301.14,-1187.57 1301.14,-1239.14"/>
 <text xml:space="preserve" text-anchor="middle" x="1230.36" y="-1222.73" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">2012.8 snapshot</text>
 <text xml:space="preserve" text-anchor="middle" x="1230.36" y="-1206.98" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">UI activation present</text>
 <text xml:space="preserve" text-anchor="middle" x="1230.36" y="-1191.23" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E04 / E21</text>
@@ -600,6 +658,7 @@
 <!-- label_n23 -->
 <g id="node79" class="node">
 <title>label_n23</title>
+<polygon fill="white" stroke="white" points="2193.64,-1239.14 2007.08,-1239.14 2007.08,-1187.57 2193.64,-1187.57 2193.64,-1239.14"/>
 <text xml:space="preserve" text-anchor="middle" x="2100.36" y="-1222.73" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">2023.017: CO₂ inputs</text>
 <text xml:space="preserve" text-anchor="middle" x="2100.36" y="-1206.98" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">and daily channel erodibility</text>
 <text xml:space="preserve" text-anchor="middle" x="2100.36" y="-1191.23" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E17 / E21</text>
@@ -615,6 +674,7 @@
 <!-- label_n24 -->
 <g id="node81" class="node">
 <title>label_n24</title>
+<polygon fill="white" stroke="white" points="2339.14,-1133.15 2221.58,-1133.15 2221.58,-1081.58 2339.14,-1081.58 2339.14,-1133.15"/>
 <text xml:space="preserve" text-anchor="middle" x="2280.36" y="-1116.74" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">2024 snapshot</text>
 <text xml:space="preserve" text-anchor="middle" x="2280.36" y="-1100.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">features retained</text>
 <text xml:space="preserve" text-anchor="middle" x="2280.36" y="-1085.24" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E17 / E21</text>
@@ -630,6 +690,7 @@
 <!-- label_wtm -->
 <g id="node83" class="node">
 <title>label_wtm</title>
+<polygon fill="white" stroke="white" points="704.89,-1406.15 555.83,-1406.15 555.83,-1354.58 704.89,-1354.58 704.89,-1406.15"/>
 <text xml:space="preserve" text-anchor="middle" x="630.36" y="-1389.74" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">Oztekin dissertation</text>
 <text xml:space="preserve" text-anchor="middle" x="630.36" y="-1373.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">drainage / water table</text>
 <text xml:space="preserve" text-anchor="middle" x="630.36" y="-1358.24" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E11</text>
@@ -645,6 +706,7 @@
 <!-- label_dep14 -->
 <g id="node85" class="node">
 <title>label_dep14</title>
+<polygon fill="white" stroke="white" points="1521.64,-1349.14 1359.07,-1349.14 1359.07,-1297.57 1521.64,-1297.57 1521.64,-1349.14"/>
 <text xml:space="preserve" text-anchor="middle" x="1440.36" y="-1332.73" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">2010.1 source imported</text>
 <text xml:space="preserve" text-anchor="middle" x="1440.36" y="-1316.98" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">DEP local changes</text>
 <text xml:space="preserve" text-anchor="middle" x="1440.36" y="-1301.23" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E10 / E21</text>
@@ -660,6 +722,7 @@
 <!-- label_dep24 -->
 <g id="node87" class="node">
 <title>label_dep24</title>
+<polygon fill="white" stroke="white" points="2427.52,-1349.14 2273.2,-1349.14 2273.2,-1297.57 2427.52,-1297.57 2427.52,-1349.14"/>
 <text xml:space="preserve" text-anchor="middle" x="2350.36" y="-1332.73" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">2024 import + patches</text>
 <text xml:space="preserve" text-anchor="middle" x="2350.36" y="-1316.98" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">Herzmann (akrherz)</text>
 <text xml:space="preserve" text-anchor="middle" x="2350.36" y="-1301.23" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E10 / E22</text>
@@ -675,9 +738,10 @@
 <!-- label_ui12 -->
 <g id="node89" class="node">
 <title>label_ui12</title>
-<text xml:space="preserve" text-anchor="middle" x="1095.36" y="-1029.74" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">UI functionality</text>
-<text xml:space="preserve" text-anchor="middle" x="1095.36" y="-1013.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">present by 2012.8</text>
-<text xml:space="preserve" text-anchor="middle" x="1095.36" y="-998.24" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E04 / E21</text>
+<polygon fill="white" stroke="white" points="1322.89,-993.14 1197.82,-993.14 1197.82,-941.58 1322.89,-941.58 1322.89,-993.14"/>
+<text xml:space="preserve" text-anchor="middle" x="1260.36" y="-976.74" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">UI functionality</text>
+<text xml:space="preserve" text-anchor="middle" x="1260.36" y="-960.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">present by 2012.8</text>
+<text xml:space="preserve" text-anchor="middle" x="1260.36" y="-945.24" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E04 / E21</text>
 </g>
 <!-- ui15 -->
 <g id="node90" class="node">
@@ -690,6 +754,7 @@
 <!-- label_ui15 -->
 <g id="node91" class="node">
 <title>label_ui15</title>
+<polygon fill="white" stroke="white" points="1584.14,-993.14 1436.57,-993.14 1436.57,-941.58 1584.14,-941.58 1584.14,-993.14"/>
 <text xml:space="preserve" text-anchor="middle" x="1510.36" y="-976.74" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">Boll et al. paper</text>
 <text xml:space="preserve" text-anchor="middle" x="1510.36" y="-960.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">variable source areas</text>
 <text xml:space="preserve" text-anchor="middle" x="1510.36" y="-945.24" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E03</text>
@@ -705,6 +770,7 @@
 <!-- label_bf13 -->
 <g id="node93" class="node">
 <title>label_bf13</title>
+<polygon fill="white" stroke="white" points="1426.14,-843.14 1314.57,-843.14 1314.57,-791.58 1426.14,-791.58 1426.14,-843.14"/>
 <text xml:space="preserve" text-anchor="middle" x="1370.36" y="-826.74" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">Srivastava et al.</text>
 <text xml:space="preserve" text-anchor="middle" x="1370.36" y="-810.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">baseflow study</text>
 <text xml:space="preserve" text-anchor="middle" x="1370.36" y="-795.24" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E05</text>
@@ -720,6 +786,7 @@
 <!-- label_bf16 -->
 <g id="node95" class="node">
 <title>label_bf16</title>
+<polygon fill="white" stroke="white" points="1736.9,-843.14 1563.83,-843.14 1563.83,-791.58 1736.9,-791.58 1736.9,-843.14"/>
 <text xml:space="preserve" text-anchor="middle" x="1650.36" y="-826.74" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">Tahoe study</text>
 <text xml:space="preserve" text-anchor="middle" x="1650.36" y="-810.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">baseflow post&#45;processing</text>
 <text xml:space="preserve" text-anchor="middle" x="1650.36" y="-795.24" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E06</text>
@@ -735,6 +802,7 @@
 <!-- label_f20 -->
 <g id="node97" class="node">
 <title>label_f20</title>
+<polygon fill="white" stroke="white" points="1972.14,-949.15 1788.57,-949.15 1788.57,-897.58 1972.14,-897.58 1972.14,-949.15"/>
 <text xml:space="preserve" text-anchor="middle" x="1880.36" y="-932.74" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">Integrated baseflow + P</text>
 <text xml:space="preserve" text-anchor="middle" x="1880.36" y="-916.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">first source import, May 15</text>
 <text xml:space="preserve" text-anchor="middle" x="1880.36" y="-901.24" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E07</text>
@@ -750,6 +818,7 @@
 <!-- label_f26 -->
 <g id="node99" class="node">
 <title>label_f26</title>
+<polygon fill="white" stroke="white" points="2634.39,-843.14 2506.33,-843.14 2506.33,-791.58 2634.39,-791.58 2634.39,-843.14"/>
 <text xml:space="preserve" text-anchor="middle" x="2570.36" y="-826.74" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">Forest revisions</text>
 <text xml:space="preserve" text-anchor="middle" x="2570.36" y="-810.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">hydrology / routing</text>
 <text xml:space="preserve" text-anchor="middle" x="2570.36" y="-795.24" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E09</text>
@@ -765,6 +834,7 @@
 <!-- label_fwq -->
 <g id="node101" class="node">
 <title>label_fwq</title>
+<polygon fill="white" stroke="white" points="2945.77,-949.15 2774.95,-949.15 2774.95,-897.58 2945.77,-897.58 2945.77,-949.15"/>
 <text xml:space="preserve" text-anchor="middle" x="2860.36" y="-932.74" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">Optional Forest WQ host</text>
 <text xml:space="preserve" text-anchor="middle" x="2860.36" y="-916.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">December 2026</text>
 <text xml:space="preserve" text-anchor="middle" x="2860.36" y="-901.24" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E18 / E23</text>
@@ -780,6 +850,7 @@
 <!-- label_wq11 -->
 <g id="node103" class="node">
 <title>label_wq11</title>
+<polygon fill="white" stroke="white" points="1209.02,-673.14 1051.7,-673.14 1051.7,-621.58 1209.02,-621.58 1209.02,-673.14"/>
 <text xml:space="preserve" text-anchor="middle" x="1130.36" y="-656.74" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">Savabi et al.</text>
 <text xml:space="preserve" text-anchor="middle" x="1130.36" y="-640.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">early WQ development</text>
 <text xml:space="preserve" text-anchor="middle" x="1130.36" y="-625.24" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E15</text>
@@ -795,6 +866,7 @@
 <!-- label_wq23 -->
 <g id="node105" class="node">
 <title>label_wq23</title>
+<polygon fill="white" stroke="white" points="2173.02,-673.14 2027.7,-673.14 2027.7,-621.58 2173.02,-621.58 2173.02,-673.14"/>
 <text xml:space="preserve" text-anchor="middle" x="2100.36" y="-656.74" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">McGehee et al.</text>
 <text xml:space="preserve" text-anchor="middle" x="2100.36" y="-640.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">expanded WQ model</text>
 <text xml:space="preserve" text-anchor="middle" x="2100.36" y="-625.24" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E15</text>
@@ -810,6 +882,7 @@
 <!-- label_wq26 -->
 <g id="node107" class="node">
 <title>label_wq26</title>
+<polygon fill="white" stroke="white" points="2755.52,-673.14 2625.2,-673.14 2625.2,-621.58 2755.52,-621.58 2755.52,-673.14"/>
 <text xml:space="preserve" text-anchor="middle" x="2690.36" y="-656.74" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">Lew chemistry fork</text>
 <text xml:space="preserve" text-anchor="middle" x="2690.36" y="-640.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">December 4–6</text>
 <text xml:space="preserve" text-anchor="middle" x="2690.36" y="-625.24" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E23</text>
@@ -825,6 +898,7 @@
 <!-- label_vic -->
 <g id="node109" class="node">
 <title>label_vic</title>
+<polygon fill="white" stroke="white" points="1273.52,-566.14 1107.2,-566.14 1107.2,-514.58 1273.52,-514.58 1273.52,-566.14"/>
 <text xml:space="preserve" text-anchor="middle" x="1190.36" y="-549.74" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">WEPP&#45;HE from v2004.7</text>
 <text xml:space="preserve" text-anchor="middle" x="1190.36" y="-533.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">VIC–WEPP: 2010 paper</text>
 <text xml:space="preserve" text-anchor="middle" x="1190.36" y="-518.24" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E14</text>
@@ -840,6 +914,7 @@
 <!-- label_oms -->
 <g id="node111" class="node">
 <title>label_oms</title>
+<polygon fill="white" stroke="white" points="1397.02,-446.14 1203.7,-446.14 1203.7,-394.57 1397.02,-394.57 1397.02,-446.14"/>
 <text xml:space="preserve" text-anchor="middle" x="1300.36" y="-429.73" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">OMS integration</text>
 <text xml:space="preserve" text-anchor="middle" x="1300.36" y="-413.98" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">WEPP + WEPS + RZWQM2</text>
 <text xml:space="preserve" text-anchor="middle" x="1300.36" y="-398.23" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E12</text>
@@ -855,6 +930,7 @@
 <!-- label_weps -->
 <g id="node113" class="node">
 <title>label_weps</title>
+<polygon fill="white" stroke="white" points="1480.89,-326.15 1319.82,-326.15 1319.82,-274.57 1480.89,-274.57 1480.89,-326.15"/>
 <text xml:space="preserve" text-anchor="middle" x="1400.36" y="-309.74" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">WEPS&#45;based prototype</text>
 <text xml:space="preserve" text-anchor="middle" x="1400.36" y="-293.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">reported in 2012</text>
 <text xml:space="preserve" text-anchor="middle" x="1400.36" y="-278.24" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E13</text>
@@ -870,6 +946,7 @@
 <!-- label_res18 -->
 <g id="node115" class="node">
 <title>label_res18</title>
+<polygon fill="white" stroke="white" points="2000.15,-206.14 1840.58,-206.14 1840.58,-154.57 2000.15,-154.57 2000.15,-206.14"/>
 <text xml:space="preserve" text-anchor="middle" x="1920.36" y="-189.73" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">Papanicolaou et al.</text>
 <text xml:space="preserve" text-anchor="middle" x="1920.36" y="-173.98" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">variable flow resistance</text>
 <text xml:space="preserve" text-anchor="middle" x="1920.36" y="-158.23" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E16</text>
@@ -885,22 +962,70 @@
 <!-- label_wq25 -->
 <g id="node117" class="node">
 <title>label_wq25</title>
+<polygon fill="white" stroke="white" points="2509.89,-779.15 2390.83,-779.15 2390.83,-727.58 2509.89,-727.58 2509.89,-779.15"/>
 <text xml:space="preserve" text-anchor="middle" x="2450.36" y="-762.74" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">McGehee source</text>
 <text xml:space="preserve" text-anchor="middle" x="2450.36" y="-746.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">d9f5097 (2025)</text>
 <text xml:space="preserve" text-anchor="middle" x="2450.36" y="-731.24" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E15 / E23</text>
 </g>
-<!-- legend -->
+<!-- nhall -->
 <g id="node118" class="node">
+<title>nhall</title>
+<g id="a_node118"><a xlink:href="../evidence-ledger.md" xlink:title="2000: Hall fixes incorporated; E01" target="_top">
+<ellipse fill="#176b9a" stroke="#176b9a" stroke-width="2.2" cx="460.36" cy="-1160.36" rx="6.12" ry="6.12"/>
+</a>
+</g>
+</g>
+<!-- label_nhall -->
+<g id="node119" class="node">
+<title>label_nhall</title>
+<polygon fill="white" stroke="white" points="536.39,-1231.27 384.33,-1231.27 384.33,-1195.45 536.39,-1195.45 536.39,-1231.27"/>
+<text xml:space="preserve" text-anchor="middle" x="460.36" y="-1214.86" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">Hall fixes incorporated</text>
+<text xml:space="preserve" text-anchor="middle" x="460.36" y="-1199.11" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E01</text>
+</g>
+<!-- ndun -->
+<g id="node120" class="node">
+<title>ndun</title>
+<g id="a_node120"><a xlink:href="../evidence-ledger.md" xlink:title="2008: Forest hydrology WEPP v2008.9; E02" target="_top">
+<ellipse fill="white" stroke="#176b9a" stroke-width="2.2" cx="840.36" cy="-1160.36" rx="6.12" ry="6.12"/>
+</a>
+</g>
+</g>
+<!-- label_ndun -->
+<g id="node121" class="node">
+<title>label_ndun</title>
+<polygon fill="white" stroke="white" points="898.39,-1239.14 782.33,-1239.14 782.33,-1187.57 898.39,-1187.57 898.39,-1239.14"/>
+<text xml:space="preserve" text-anchor="middle" x="840.36" y="-1222.73" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">Forest hydrology</text>
+<text xml:space="preserve" text-anchor="middle" x="840.36" y="-1206.98" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">WEPP v2008.9</text>
+<text xml:space="preserve" text-anchor="middle" x="840.36" y="-1191.23" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E02</text>
+</g>
+<!-- storage -->
+<g id="node122" class="node">
+<title>storage</title>
+<g id="a_node122"><a xlink:href="../evidence-ledger.md" xlink:title="2010: Dun storage correction 2008 code; seen in 2010.1; E20 / E21" target="_top">
+<ellipse fill="#439589" stroke="#439589" stroke-width="2.2" cx="1020.36" cy="-1020.36" rx="6.12" ry="6.12"/>
+</a>
+</g>
+</g>
+<!-- label_storage -->
+<g id="node123" class="node">
+<title>label_storage</title>
+<polygon fill="white" stroke="white" points="1111.02,-993.14 929.7,-993.14 929.7,-941.58 1111.02,-941.58 1111.02,-993.14"/>
+<text xml:space="preserve" text-anchor="middle" x="1020.36" y="-976.74" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">Dun storage correction</text>
+<text xml:space="preserve" text-anchor="middle" x="1020.36" y="-960.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">2008 code; seen in 2010.1</text>
+<text xml:space="preserve" text-anchor="middle" x="1020.36" y="-945.24" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#243448">E20 / E21</text>
+</g>
+<!-- legend -->
+<g id="node124" class="node">
 <title>legend</title>
 <text xml:space="preserve" text-anchor="middle" x="1550.36" y="-74.91" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#243448">● &#160;Source milestone &#160;&#160;&#160;&#160;○ &#160;Publication / reported model &#160;&#160;&#160;&#160;━ &#160;Documented lineage &#160;&#160;&#160;&#160;→ &#160;Feature or component incorporation &#160;&#160;&#160;&#160;┄ &#160;Research link / uncertain ancestry</text>
 </g>
 <!-- footer -->
-<g id="node119" class="node">
+<g id="node125" class="node">
 <title>footer</title>
 <text xml:space="preserve" text-anchor="middle" x="1550.36" y="-37.99" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#526174">Chronological milestone columns; spacing is not proportional to elapsed time. Endpoints mean last evidence shown, not project termination.</text>
 </g>
 <!-- footer2 -->
-<g id="node120" class="node">
+<g id="node126" class="node">
 <title>footer2</title>
 <text xml:space="preserve" text-anchor="middle" x="1550.36" y="-13.98" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#526174">Year labels identify evidence milestones, not necessarily the first implementation. Baseflow is not in NSERL. E&#45;numbers refer to the evidence ledger.</text>
 </g>
