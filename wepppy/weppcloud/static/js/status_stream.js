@@ -1490,8 +1490,9 @@
             return;
         }
 
+        var renderedMessage = body.firstChild;
         fetcher(jobId).then(function (text) {
-            if (text && (!config.filterMessage || config.filterMessage(message))) {
+            if (text && body.firstChild === renderedMessage && (!config.filterMessage || config.filterMessage(message))) {
                 renderStacktraceBody(body, text, stacktraceTargets.allowHtml);
             }
         }).catch(function (error) {

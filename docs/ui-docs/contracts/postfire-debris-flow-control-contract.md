@@ -323,3 +323,5 @@ The **Required project data** readiness list uses the same `wc-summary-pane`
 definition-list structure. Each prerequisite is a summary item with its project
 data label as the term and its ready state or existing preparation link as the
 definition. Model changes replace its rows without changing the component.
+
+Clear the result Summary body and Exceptions on task submission. The accepted input map table and the link to the last available likelihood report remain available during replacement.

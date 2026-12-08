@@ -1467,6 +1467,7 @@ var AgFields = (function () {
             setButtonBusy(button, true, busyLabel);
             setChip(chip, busyLabel, "info");
             controller.connect_status_stream(controller);
+            controller.clear_task_panels(controller);
             return authorizedPost(path, payload).then(function (response) {
                 if (!response || !response.job_id) {
                     throw new Error("The job response did not include a job id.");
@@ -1509,6 +1510,7 @@ var AgFields = (function () {
             setButtonBusy(controller.nodes.plantdbUploadButton, true, "Uploading…");
             setChip(controller.nodes.plantdbStatus, "Uploading and checking plant files…", "info");
             controller.connect_status_stream(controller);
+            controller.clear_task_panels(controller);
             authorizedRequest("agfields/plant-database", {
                 method: "POST",
                 body: formData,
@@ -1883,6 +1885,7 @@ var AgFields = (function () {
             setButtonBusy(controller.nodes.integrationRunButton, true, busyLabel);
             setChip(controller.nodes.integrationStatus, busyLabel, "info");
             controller.connect_status_stream(controller);
+            controller.clear_task_panels(controller);
             authorizedPost("agfields/run-watershed", { scheme: scheme }).then(function (response) {
                 if (!response || !response.job_id) {
                     throw new Error("The job response did not include a job id.");

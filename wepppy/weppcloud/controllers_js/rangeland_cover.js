@@ -525,6 +525,7 @@ var RangelandCover = (function () {
                 rangeland.connect_status_stream(rangeland);
             }
 
+            rangeland.clear_task_panels(rangeland);
             http.postJson(url_for_run("tasks/build_rangeland_cover/"), {
                 rap_year: state.rapYear,
                 defaults: state.defaults

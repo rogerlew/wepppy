@@ -2042,8 +2042,7 @@ same neutral status.
 An accepted browser submission selects its returned job ID. Rejected requests
 do not select an ID. Once a job is selected, obsolete tagged messages must not
 change its status, details, or report. Untagged informational messages may still
-be displayed. Keep the current rendered filename and report during submission
-and while the replacement is pending. Refresh them from the report returned
+be displayed. Keep the current rendered input filename during submission. Clear the previous report and exceptions at dispatch and refresh the Summary from the report returned
 after the selected job completes. Discard report responses that are older than a
 newer summary request. On reload, request the current climate summary
 independently under its existing climate availability check. This status protocol does not
@@ -2052,10 +2051,9 @@ explicit build-climate step continues to track the build operation itself.
 
 ## Uploaded landuse attempts
 
-Landuse Options displays the incompatible source/map error from the build response and keeps the last
-usable report accessible during rejection and pending work. Display the
+Landuse Options displays the incompatible source/map error from the build response and clears the previous Summary and Exceptions when a build is submitted. Display the
 tracked job only for accepted asynchronous work. A rejected or unaccepted
-attempt does not replace the report or indicate that a build completed.
+attempt displays its own feedback.
 Batch input configuration without delineation returns a settings-only
 acknowledgement, which Landuse Options shows in its status area. An older
 submission rejection cannot replace a newer submission's feedback. Apply the [European land cover and mapping contract](european-landuse-mapping-contract.md#uploaded-raster-compatibility).

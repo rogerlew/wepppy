@@ -1107,7 +1107,8 @@ var Climate = (function () {
             climate.connect_status_stream(climate);
 
             var taskMsg = "Building climate";
-            climate.reset_panel_state(climate, { taskMessage: taskMsg, preserveSummary: true });
+            reportRequest += 1;
+            climate.reset_panel_state(climate, { taskMessage: taskMsg });
 
             var payload = climate.mergeYearBoundsPayload(forms.serializeForm(formElement, { format: "json" }));
             climate.events.emit("climate:build:started", { payload: payload });
@@ -1146,7 +1147,8 @@ var Climate = (function () {
             climate.connect_status_stream(climate);
 
             var taskMsg = "Uploading climate CLI";
-            climate.reset_panel_state(climate, { taskMessage: taskMsg, hintTarget: climate.hintUpload, preserveSummary: true });
+            reportRequest += 1;
+            climate.reset_panel_state(climate, { taskMessage: taskMsg, hintTarget: climate.hintUpload });
             var formData = new FormData(formElement);
             http.requestWithSessionToken(url_for_run("tasks/upload-cli/", { prefix: "/rq-engine/api" }), {
                 method: "POST",

@@ -1297,6 +1297,7 @@ var Omni = (function () {
                 contrastController.connect_status_stream(contrastController);
             }
 
+            contrastController.clear_task_panels(contrastController);
             http.requestWithSessionToken(
                 url_for_run("delete-omni-contrasts", { prefix: "/rq-engine/api" }),
                 {
@@ -2487,6 +2488,7 @@ var Omni = (function () {
                 omniEvents.emit("omni:run:started", { scenarios: payload.scenarios });
             }
 
+            omni.clear_task_panels(omni);
             http.requestWithSessionToken(
                 url_for_run("run-omni", { prefix: "/rq-engine/api" }),
                 {
@@ -2627,6 +2629,7 @@ var Omni = (function () {
                 }
             }
 
+            contrastController.clear_task_panels(contrastController);
             http.requestWithSessionToken(
                 url_for_run("run-omni-contrasts", { prefix: "/rq-engine/api" }),
                 {

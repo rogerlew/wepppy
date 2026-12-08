@@ -466,7 +466,7 @@
   {% if body_html %}
     {{ body_html | safe }}
   {% else %}
-  <div id="{{ summary_id }}" class="wc-control__panel-summary"></div>
+  <div id="{{ summary_id }}" data-task-summary class="wc-control__panel-summary"></div>
   {% endif %}
 </section>
 {%- endmacro %}

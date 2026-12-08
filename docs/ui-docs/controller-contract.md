@@ -33,7 +33,7 @@
 
 ### Status stream + stacktrace
 
-The Climate panel uses the [climate operation selection contract](../schemas/rq-controller-state-contract.md#climate-operation-selection-on-reload). Its run-scoped status stream accepts tagged events only for the selected job. A message filter runs before display, details, or trigger effects and again before asynchronous detail enrichment. Climate retains its rendered summary while a new operation is pending. These options are opt-in for other controllers.
+The Climate panel uses the [climate operation selection contract](../schemas/rq-controller-state-contract.md#climate-operation-selection-on-reload). Its run-scoped status stream accepts tagged events only for the selected job. A message filter runs before display, details, or trigger effects and again before asynchronous detail enrichment. These options are opt-in for other controllers.
 
 Traceback content follows the [safe traceback contract](../schemas/safe-traceback-contract.md) (implementation pending). Existing fields and panel behavior stay unchanged; credential material is filtered before publication.
 - Always call `attach_status_stream` with `channel`, `runId`, `spinner`, and `stacktrace: { element, body? }`.
@@ -157,7 +157,7 @@ Traceback content follows the [safe traceback contract](../schemas/safe-tracebac
   deferred job before it records the replacement. `queued`, `started`, and
   `scheduled` retain their existing active/disabled behavior.
 - **Split hint vs. status:** Reserve the job hint element for the RQ dashboard link only. Use a separate `<p>` in the status panel meta (e.g., `#<control>_message`) for human-readable status/errors so the link is never overwritten by `"py/state"` or other payloads.
-- **Clear before enqueue:** When handling a run click, immediately clear status text and stacktrace content before posting so stale errors disappear. Do not clear the job hint if a job id is present—`set_rq_job_id` will refresh it.
+- **Clear before enqueue:** When a Pure run control submits a new RQ task, clear the submitting control’s Summary and Exceptions bodies before dispatch. Continue clearing prior task status text. Use the shared controlBase reset so a pending or rejected request cannot leave the previous result or error on display. Preserve panel structure, controls, saved inputs and sibling panels. Job restoration, polling and settings-only actions do not initiate this reset. Do not clear the job hint if a job id is present—`set_rq_job_id` will refresh it.
 
 ## Minimal template skeleton
 ```html

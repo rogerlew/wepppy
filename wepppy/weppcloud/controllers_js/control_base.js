@@ -386,10 +386,11 @@ function controlBase() {
         }
 
         const jobId = self.rq_job_id || (statusObj && statusObj.job_id) || null;
+        const generation = self._panelGeneration;
         const errorPayload = { error: { message: `Job ${status}.` } };
 
         function emitFailure() {
-            if (self.rq_job_id !== jobId) { return; }
+            if (self.rq_job_id !== jobId || self._panelGeneration !== generation) { return; }
             try {
                 self.triggerEvent("job:error", {
                     job_id: jobId,
@@ -421,7 +422,7 @@ function controlBase() {
 
         Promise.resolve(fetchJobInfo)
             .then(function (payload) {
-                if (self.rq_job_id !== jobId) { return; }
+                if (self.rq_job_id !== jobId || self._panelGeneration !== generation) { return; }
                 if (payload && payload.error && typeof payload.error === "object" && payload.error.message) {
                     clearStacktrace(self.stacktrace);
                     renderControlledErrorSummary(self, {
@@ -441,7 +442,7 @@ function controlBase() {
                 emitFailure();
             })
             .catch(function (error) {
-                if (self.rq_job_id !== jobId) { return; }
+                if (self.rq_job_id !== jobId || self._panelGeneration !== generation) { return; }
                 self.pushErrorStacktrace(self, error, status, errorPayload.error.message);
                 emitFailure();
             });
@@ -1048,6 +1049,7 @@ function controlBase() {
         job_status_poll_interval_ms: DEFAULT_POLL_INTERVAL_MS,
         _job_status_poll_interval_active_ms: DEFAULT_POLL_INTERVAL_MS,
         _job_status_poll_timeout: null,
+        _panelGeneration: 0,
         _job_status_stacktrace_timeout: null,
         _job_status_fetch_inflight: false,
         _job_status_error: null,
@@ -1290,19 +1292,24 @@ function controlBase() {
             self._job_status_fetch_inflight = true;
             const http = ensureHttp();
             const requestedJobId = self.rq_job_id;
+            const generation = self._panelGeneration;
             const primaryUrl = `/rq-engine/api/jobstatus/${encodeURIComponent(requestedJobId)}`;
             const fetchJobStatus = fetchJobJson(self, http, primaryUrl, { _: Date.now() });
 
             fetchJobStatus
                 .then(function (data) {
-                    if (self.rq_job_id === requestedJobId) { self.handle_job_status_response(self, data); }
+                    if (self.rq_job_id === requestedJobId && self._panelGeneration === generation) { self.handle_job_status_response(self, data); }
                 })
                 .catch(function (error) {
-                    if (self.rq_job_id === requestedJobId) { self.handle_job_status_error(self, error); }
+                    if (self.rq_job_id === requestedJobId && self._panelGeneration === generation) { self.handle_job_status_error(self, error); }
                 })
                 .finally(function () {
                     self._job_status_fetch_inflight = false;
-                    if (self.rq_job_id && self.rq_job_id !== requestedJobId) { self.fetch_job_status(self); }
+                    if (self.rq_job_id && self.rq_job_id !== requestedJobId) {
+                        self.fetch_job_status(self);
+                    } else if (self._panelGeneration !== generation && self.should_continue_polling(self)) {
+                        self.schedule_job_status_poll(self);
+                    }
                 });
         },
 
@@ -1829,13 +1836,42 @@ function controlBase() {
             }
         },
 
+        clear_task_panels: function clear_task_panels(self, options) {
+            const opts = options || {};
+            const form = unwrapElement(self.form);
+            self._panelGeneration += 1;
+            self.clear_stacktrace_backfill(self);
+            self._job_status_stacktrace_from_poll = false;
+            if (opts.preserveSummary !== true) {
+                const summaries = [opts.summaryTarget, opts.summaryTargets, self.summary,
+                    self.summaryElement, self.info, self.infoElement].flat().filter(Boolean);
+                if (form && !opts.skipFormLookup) {
+                    summaries.push(...form.querySelectorAll("[data-task-summary], #info"));
+                }
+                new Set(summaries).forEach(clearContent);
+            }
+            const traces = [opts.stacktraceTarget, opts.stacktraceTargets, self.stacktrace,
+                self.stacktraceElement, self.stacktracePanelEl].flat().filter(Boolean);
+            if (form && !opts.skipFormLookup) {
+                traces.push(...form.querySelectorAll("[data-stacktrace-body]"));
+            }
+            new Set(traces).forEach(function (target) {
+                const node = resolveElement(target);
+                if (node && node.matches("[data-stacktrace-panel]")) {
+                    const body = node.querySelector("[data-stacktrace-body]");
+                    if (body) { clearContent(body); }
+                } else {
+                    clearContent(target);
+                }
+            });
+        },
+
         reset_panel_state: function reset_panel_state(self, options) {
             var opts = options || {};
             var message = opts.message || opts.taskMessage || null;
             var preserveJobHint = Boolean(self && self.rq_job_id && opts.clearJobHint !== true);
 
-            var summaryTargets = [];
-            var stackTargets = [];
+            self.clear_task_panels(self, opts);
             var hintTargets = [];
             var resultsTargets = [];
 
@@ -1862,27 +1898,6 @@ function controlBase() {
                 pushUnique(targets, candidate);
             }
 
-            collectTargets(summaryTargets, opts.summaryTarget);
-            collectTargets(summaryTargets, opts.summaryTargets);
-            collectTargets(summaryTargets, self.summary);
-            collectTargets(summaryTargets, self.summaryElement);
-            collectTargets(summaryTargets, self.info);
-            collectTargets(summaryTargets, self.infoElement);
-            if (self.form && opts.skipFormLookup !== true) {
-                try {
-                    var summaryEl = self.form.querySelector("#info");
-                    collectTargets(summaryTargets, summaryEl);
-                } catch (err) {
-                    /* ignore */
-                }
-            }
-
-            collectTargets(stackTargets, opts.stacktraceTarget);
-            collectTargets(stackTargets, opts.stacktraceTargets);
-            collectTargets(stackTargets, self.stacktrace);
-            collectTargets(stackTargets, self.stacktraceElement);
-            collectTargets(stackTargets, self.stacktracePanelEl);
-
             collectTargets(hintTargets, opts.hintTarget);
             collectTargets(hintTargets, opts.hintTargets);
             collectTargets(hintTargets, self.hint);
@@ -1891,32 +1906,6 @@ function controlBase() {
             collectTargets(resultsTargets, opts.resultsTargets);
             collectTargets(resultsTargets, self.results);
             collectTargets(resultsTargets, self.resultsContainer);
-
-            try {
-                stackTargets.forEach(function (target) {
-                    var resolved = resolveElement(target);
-                    if (resolved && resolved.hasAttribute && resolved.hasAttribute("data-stacktrace-panel")) {
-                        var body = resolved.querySelector("[data-stacktrace-body]");
-                        if (body) {
-                            clearContent(body);
-                            return;
-                        }
-                    }
-                    clearContent(target);
-                });
-            } catch (err) {
-                /* ignore */
-            }
-
-            if (opts.preserveSummary !== true) {
-                try {
-                    summaryTargets.forEach(function (target) {
-                        clearContent(target);
-                    });
-                } catch (err) {
-                    /* ignore */
-                }
-            }
 
             if (opts.clearStatus !== false && typeof self.clear_status_messages === "function") {
                 self.clear_status_messages(self);
