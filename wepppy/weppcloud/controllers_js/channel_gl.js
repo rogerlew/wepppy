@@ -1699,6 +1699,7 @@ var ChannelDelineation = (function () {
                 payload: payload
             });
 
+            channel.clear_task_panels(channel);
             return http.requestWithSessionToken(
                 window.url_for_run("fetch-dem-and-build-channels", { prefix: "/rq-engine/api" }),
                 {

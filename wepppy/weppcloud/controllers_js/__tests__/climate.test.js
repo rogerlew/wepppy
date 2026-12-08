@@ -161,6 +161,8 @@ describe("Climate controller", () => {
             </form>
         `;
 
+        await import("../control_base.js");
+        const realBase = window.controlBase();
         const createControlBaseStub = require("./helpers/control_base_stub");
         ({ base: controlBaseInstance } = createControlBaseStub({
             triggerEvent: jest.fn(),
@@ -173,7 +175,9 @@ describe("Climate controller", () => {
             connect_status_stream: jest.fn(),
             disconnect_status_stream: jest.fn(),
             reset_status_spinner: jest.fn(),
-            reset_panel_state: jest.fn()
+            clear_task_panels: realBase.clear_task_panels,
+            clear_stacktrace_backfill: jest.fn(),
+            reset_panel_state: jest.fn(realBase.reset_panel_state)
         }));
 
         global.controlBase = jest.fn(() => Object.assign({}, controlBaseInstance));
@@ -665,14 +669,14 @@ describe("Climate controller", () => {
         expect(climate.report).toHaveBeenCalled();
     });
 
-    test("pending upload preserves the previous report and filename", async () => {
+    test("pending upload clears the previous report and keeps the input filename", async () => {
         document.getElementById("info").textContent = "Previous climate report";
         climate.upload_cli();
         await Promise.resolve();
 
-        expect(controlBaseInstance.reset_panel_state).toHaveBeenCalledWith(climate, expect.objectContaining({ preserveSummary: true }));
+        expect(controlBaseInstance.reset_panel_state).toHaveBeenCalledWith(climate, expect.objectContaining({ taskMessage: "Uploading climate CLI" }));
         expect(controlBaseInstance.set_rq_job_id).toHaveBeenCalledWith(climate, "job-456");
-        expect(document.getElementById("info").textContent).toBe("Previous climate report");
+        expect(document.getElementById("info").textContent).toBe("");
         expect(document.querySelector("[data-climate-current-cli] code").textContent).toBe("previous.cli");
     });
 
@@ -700,7 +704,7 @@ describe("Climate controller", () => {
         finishOlder({ body: '<a data-climate-active-filename>outdated.cli</a>' });
         await Promise.resolve();
 
-        expect(document.getElementById("info").textContent).toBe("Previous accepted climate");
+        expect(document.getElementById("info").textContent).toBe("");
         expect(document.querySelector("[data-climate-current-cli] code").textContent).toBe("previous.cli");
     });
 });

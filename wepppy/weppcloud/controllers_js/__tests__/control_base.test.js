@@ -40,6 +40,34 @@ describe("controlBase job status error handling", () => {
         jest.clearAllMocks();
     });
 
+    test("task reset clears only the submitting form's feedback bodies", () => {
+        document.body.innerHTML = `
+            <form><div data-task-summary>Prior result</div><div data-task-summary>Prior link</div>
+            <details data-stacktrace-panel><summary>Exceptions</summary>
+            <pre data-stacktrace-body>Prior error</pre></details><input value="saved"></form>
+            <form><div data-task-summary>Sibling result</div></form>`;
+        base.form = document.forms[0];
+        base.stacktrace = base.form.querySelector("details");
+        base.clear_task_panels(base);
+        expect(Array.from(base.form.querySelectorAll("[data-task-summary], [data-stacktrace-body]"),
+            node => node.textContent)).toEqual(["", "", ""]);
+        expect(base.form.querySelector("summary").textContent).toBe("Exceptions");
+        expect(base.form.querySelector("input").value).toBe("saved");
+        expect(document.forms[1].textContent).toBe("Sibling result");
+    });
+
+    test("old job details cannot refill the panel while a new submission is pending", async () => {
+        let finish;
+        window.WCHttp = { request: jest.fn(), getJson: () => new Promise(resolve => { finish = resolve; }) };
+        base.rq_job_id = "old";
+        base.handle_job_status_response(base, { status: "failed" });
+        base.clear_task_panels(base);
+        finish({ exc_info: "old exception" });
+        await flushPromises();
+        expect(base.stacktrace.textContent).toBe("");
+        expect(base.info.textContent).toBe("");
+    });
+
     test.each(['resolve', 'reject'])('late old-job status %s cannot replace the retry', async (mode) => {
         let resolveOld, rejectOld;
         const pending = new Promise((resolve,reject) => { resolveOld=resolve; rejectOld=reject; });

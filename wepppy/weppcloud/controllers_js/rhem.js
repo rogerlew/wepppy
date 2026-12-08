@@ -280,6 +280,7 @@ var Rhem = (function () {
 
         function submitRunRequest() {
             var payload = forms.serializeForm(formElement, { format: "object" }) || {};
+            rhem.clear_task_panels(rhem);
             http.postJsonWithSessionToken(
                 url_for_run("run-rhem", { prefix: "/rq-engine/api" }),
                 payload,

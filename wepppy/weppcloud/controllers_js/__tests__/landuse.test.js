@@ -230,7 +230,7 @@ describe("Landuse controller", () => {
         );
     });
 
-    test("selecting an upload and rejecting its map preserves the applied summary", async () => {
+    test("settings keep the summary and submitting a rejected build clears it", async () => {
         landuse.setMode(4);
         await flushPromises();
         httpRequestMock.mockRejectedValueOnce({
@@ -241,7 +241,7 @@ describe("Landuse controller", () => {
         await flushPromises();
 
         const resets = baseInstance.reset_panel_state.mock.calls.slice(-2);
-        expect(resets.map(([, options]) => options.preserveSummary)).toEqual([true, true]);
+        expect(resets.map(([, options]) => options.preserveSummary)).toEqual([true, false]);
         expect(baseInstance.set_rq_job_id).not.toHaveBeenCalled();
         expect(baseInstance.pushResponseStacktrace).not.toHaveBeenCalled();
         const alert = document.querySelector("[data-landuse-build-error]");

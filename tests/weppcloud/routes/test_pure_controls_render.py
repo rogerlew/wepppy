@@ -239,6 +239,22 @@ def test_pure_control_renders(template_name: str, jinja_env: Environment) -> Non
     template.render()
 
 
+@pytest.mark.parametrize(("template_name", "selectors"), [
+    ("ag_fields_pure.htm", ["#ag_fields_summary"]),
+    ("path_cost_effective_pure.htm", ["#path_ce_summary", "#path_ce_links"]),
+    ("features_export_pure.htm", [
+        '[data-features-export-region="result-state"]', '[data-features-export-region="download"]',
+        '[data-features-export-region="artifact-meta"]', '[data-features-export-region="warnings"]',
+    ]),
+    ("postfire_debris_flow_pure.htm", ["[data-pfdf-result-summary]"]),
+])
+def test_task_reset_targets_only_result_content(jinja_env, template_name, selectors):
+    html = jinja_env.get_template(f"controls/{template_name}").render()
+    form = BeautifulSoup(html, "html.parser").select_one("form")
+    assert form.select_one("[data-stacktrace-body]") is not None
+    assert form.select("[data-task-summary]") == [form.select_one(selector) for selector in selectors]
+
+
 def test_readme_editor_renders_fixed_actions_state_and_safe_bootstrap(
     jinja_env: Environment,
 ) -> None:
