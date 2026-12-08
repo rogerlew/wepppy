@@ -411,6 +411,7 @@ var Treatments = (function () {
 
             var formData = new FormData(formElement);
 
+            treatments.clear_task_panels(treatments);
             http.requestWithSessionToken(
                 url_for_run("build-treatments", { prefix: "/rq-engine/api" }),
                 {

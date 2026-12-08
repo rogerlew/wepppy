@@ -28,6 +28,11 @@ test("filtered status messages cannot append, trigger, or enrich stale details",
     expect(onTrigger).not.toHaveBeenCalled();
     send("rq:old EXCEPTION old job");
     expect(fetchJobInfo).toHaveBeenCalledWith("old");
+    body.replaceChildren();
+    finishDetails("Details requested before reset");
+    await Promise.resolve();
+    expect(body.textContent).toBe("");
+    send("rq:old EXCEPTION previous job");
     selected = "new";
     body.textContent = "Current diagnostics";
     finishDetails("Old details");

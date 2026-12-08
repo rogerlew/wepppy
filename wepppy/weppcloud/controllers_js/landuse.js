@@ -371,6 +371,7 @@ var Landuse = (function () {
         };
 
         function resetStatus(taskMsg, preserveSummary) {
+            if (!preserveSummary) { reportRequest += 1; }
             landuse.reset_panel_state(landuse, { taskMessage: taskMsg, preserveSummary: preserveSummary === true });
         }
 
@@ -480,6 +481,7 @@ var Landuse = (function () {
         var buildError = dom.qs("[data-landuse-build-error]", formElement);
         var buildErrorText = buildError ? buildError.querySelector(".wc-alert__body") : null;
 
+        var reportRequest = 0;
         var buildRequest = 0;
         var lastAcceptedBuildRequest = 0;
 
@@ -499,7 +501,7 @@ var Landuse = (function () {
         landuse.build = function () {
             var requestId = ++buildRequest;
             var taskMsg = "Building landuse";
-            resetStatus(taskMsg, true);
+            resetStatus(taskMsg);
             if (buildErrorText) {
                 buildError.hidden = true;
                 buildErrorText.textContent = "";
@@ -821,10 +823,12 @@ var Landuse = (function () {
         };
 
         landuse.report = function () {
+            var requestId = ++reportRequest;
             http.request(url_for_run("report/landuse/"), {
                 method: "GET",
                 headers: { Accept: "text/html,application/xhtml+xml" }
             }).then(function (result) {
+                if (requestId !== reportRequest) { return; }
                 var html = typeof result.body === "string" ? result.body : "";
                 if (infoAdapter && typeof infoAdapter.html === "function") {
                     infoAdapter.html(html);
@@ -844,7 +848,9 @@ var Landuse = (function () {
                         console.warn("[Landuse] Failed to update unitizer fields", error);
                     });
                 }
-            }).catch(handleError);
+            }).catch(function (error) {
+                if (requestId === reportRequest) { handleError(error); }
+            });
         };
 
         landuse.restore = function (mode, singleSelection) {

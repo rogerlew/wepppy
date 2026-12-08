@@ -122,7 +122,7 @@
             else { message((next.required || []).filter(function (item) {return !item.ready;}).map(function (item) {return item.message;}).join('. ')); }
             node('result-panel').hidden = !next.results;
             node('result-summary').replaceChildren();
-            if (next.results) {
+            if (next.results && !submitting && !uploadBusy && !runBusy) {
                 var resultRows = [
                     ['Assessment', next.results.current ? 'Current result' : 'Previous run'],
                     ['Model', next.results.model || 'M1'],
@@ -194,7 +194,7 @@
         }
         async function submit(action) {
             if (submitting || saving || !state || state.readonly) { return; }
-            controller.reset_panel_state(controller, {clearSummary:false});
+            controller.reset_panel_state(controller);
             submitting=action; render(state);
             var failure = null;
             try {

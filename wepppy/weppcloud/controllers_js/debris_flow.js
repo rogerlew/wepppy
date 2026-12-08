@@ -259,6 +259,7 @@ var DebrisFlow = (function () {
 
             debris.connect_status_stream(debris);
 
+            debris.clear_task_panels(debris);
             http.postJsonWithSessionToken(
                 url_for_run("run-debris-flow", { prefix: "/rq-engine/api" }),
                 cleanPayload,

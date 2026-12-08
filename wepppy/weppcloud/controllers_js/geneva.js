@@ -891,6 +891,7 @@ var Geneva = (function () {
             return controller.ensureConfigSyncedBeforeQueue().then(function () {
                 controller.clearTransientUi();
                 controller.appendStatus("Submitting Geneva workflow…", { phase: "pending" });
+                controller.clear_task_panels(controller);
                 return controller.http.postJsonWithSessionToken(
                     config.run_workflow_url,
                     controller.buildWorkflowPayload(),

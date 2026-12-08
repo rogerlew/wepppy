@@ -689,6 +689,7 @@ var Ash = (function () {
                 }
             }
 
+            ash.clear_task_panels(ash);
             http.requestWithSessionToken(
                 url_for_run("run-ash", { prefix: "/rq-engine/api" }),
                 {

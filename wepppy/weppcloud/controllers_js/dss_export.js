@@ -555,6 +555,7 @@ var DssExport = (function () {
 
             controller.connect_status_stream(controller);
 
+            controller.clear_task_panels(controller);
             http.postJsonWithSessionToken(
                 url_for_run("post-dss-export-rq", { prefix: "/rq-engine/api" }),
                 payload,

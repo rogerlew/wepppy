@@ -650,6 +650,7 @@ var Outlet = (function () {
                 job_id: null
             };
 
+            outlet.clear_task_panels(outlet);
             return http.requestWithSessionToken(
                 url_for_run("set-outlet", { prefix: "/rq-engine/api" }),
                 {

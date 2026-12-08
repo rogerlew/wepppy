@@ -2590,6 +2590,7 @@ var FeaturesExport = (function () {
                 return;
             }
 
+            controller.clear_task_panels(controller);
             resetSubmitState();
             controller._completion_seen = false;
             controller._completion_jobinfo_job_id = null;

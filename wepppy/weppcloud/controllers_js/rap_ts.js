@@ -504,6 +504,7 @@ var RAP_TS = (function () {
                 controller.disconnect_status_stream(controller);
             }
 
+            controller.clear_task_panels(controller);
             http.postJsonWithSessionToken(
                 url_for_run("acquire-rap-ts", { prefix: "/rq-engine/api" }),
                 submission,
