@@ -326,6 +326,7 @@ Implemented UX behavior:
 - search label is uppercase `SEARCH` and sits above the search input for field consistency with `THEMES`.
 - header includes a conditional `ROLE` selector to the left of `SEARCH` for authenticated `PowerUser`/`Admin`/`Root` callers.
 - the `ROLE` selector uses the same select/input classes as the shared theme selector for visual consistency.
+- The Water-Balance Modernization brief remains searchable and directly addressable for historical release-note links. Omit it from the index and sidebar table of contents.
 - left sidebar is sticky and supports collapsible nav sections.
 - breadcrumbs render above page content.
 - doc view pages self-report active doc role as `Role: <min_role>` directly under breadcrumbs.
