@@ -216,3 +216,11 @@ Semmens, D. J., Goodrich, D. C., Unkrich, C. L., Smith, R. E., Woolhiser, D. A.,
 ## Bulygina et al. 2007 DWEPP
 
 Bulygina, N. S., Nearing, M. A., Stone, J. J., & Nichols, M. H. (2007). DWEPP: A dynamic soil erosion model based on WEPP source terms. *Earth Surface Processes and Landforms*, 32, 998–1012. [DOI](https://doi.org/10.1002/esp.1467), [ARS full text](https://www.tucson.ars.ag.gov/unit/publications/PDFfiles/1819.pdf). Published online December 5, 2006. Methods, p. 999, explicitly report reuse of the KINEROS2 overland-flow runoff module and implementation of WEPP erosion source/sink terms in a dynamic sediment solution. This establishes code reuse from KINEROS2 and specification/parameterization use from WEPP; it does not establish whether the authors lacked WEPP source access. [Goodrich et al. 2012, KINEROS2/AGWA](https://www.tucson.ars.ag.gov/unit/publications/PDFfiles/2175.pdf) subsequently documents DWEPP as a selectable KINEROS2 erosion option.
+
+## Srivastava dissertation 2013
+
+Srivastava, A. (2013). *Modeling hydrological processes in three mountainous watersheds in the U.S. Pacific Northwest*. PhD dissertation, Washington State University, December 2013. Joan Q. Wu, chair. [WSU repository](https://hdl.handle.net/2376/5059). Chapter 2 corresponds to E05; Chapter 3 and conclusions identify the later v2012.8 implementation. The abstract instead names v2012.6; preserve this internal version discrepancy.
+
+## NSERL historical source archive
+
+Frankenberger historical build archive, preserved at [rogerlew/jimf-weppbuild, d5a58da5](https://github.com/rogerlew/jimf-weppbuild/tree/d5a58da5/weppbuild). Compared `wepp2012.8-windows-release` and `wepp2014.2` with Forest import `48c4be0d5`, normalizing CRLF and filename case. The DEP initial 2012 import `ede650f8` differs from the archive’s 2012.8 source only in six dimension includes, so build capacities are not treated as release-wide feature changes. The archive banners identify August 30, 2012 and February 11, 2014.
