@@ -89,3 +89,46 @@ test('landing keyboard accessibility on the canonical home', async ({ page }) =>
     }
   }
 });
+
+test('theme palette previews and keyboard selection', async ({ page }) => {
+  await page.goto(buildUrl(withSitePrefix('/')), { waitUntil: 'domcontentloaded' });
+  const trigger = page.getByRole('button', { name: 'Interface theme', exact: true });
+  const menu = page.getByRole('listbox', { name: 'Interface theme' });
+  const option = (name) => menu.getByRole('option', { name, exact: true });
+  const root = page.locator('html');
+
+  await trigger.click();
+  await expect(menu).toBeVisible();
+  await option('Default (Light)').click();
+  await trigger.click();
+  await expect(menu).toBeVisible();
+  await trigger.click();
+  await expect(menu).toBeHidden();
+
+  await trigger.focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(option('Default (Light)')).toBeFocused();
+  await page.keyboard.type('ayu mir');
+  await expect(option('Ayu Mirage')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
+  await expect(root).not.toHaveAttribute('data-theme', /.+/);
+
+  await trigger.click();
+  const defaultRow = option('Default (Light)');
+  const preview = defaultRow.locator('[data-theme-preview]');
+  const colors = (element) => ['--wc-color-page', '--wc-color-primary'].map(
+    (token) => getComputedStyle(element).getPropertyValue(token).trim()
+  );
+  const initialColors = await root.evaluate(colors);
+  await option('Ayu Mirage').click();
+  await page.reload();
+  await expect(root).toHaveAttribute('data-theme', 'ayu-mirage');
+  await trigger.click();
+  const selected = menu.getByRole('option', { selected: true });
+  await expect(selected).toHaveAccessibleName('Ayu Mirage');
+  expect(await selected.locator('[data-theme-preview]').evaluate(colors)).toEqual(await root.evaluate(colors));
+  expect(await preview.evaluate(colors)).toEqual(initialColors);
+  await defaultRow.click();
+  await expect(root).not.toHaveAttribute('data-theme', /.+/);
+});

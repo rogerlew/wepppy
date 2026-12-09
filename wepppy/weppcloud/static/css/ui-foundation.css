@@ -16,7 +16,7 @@
  * See theme-system.md for complete documentation on adding themes and configurable mapping.
  */
 
-:root {
+:root, [data-theme-preview="default"] {
   /* Typography */
   --wc-font-sans: "Source Sans 3", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --wc-font-mono: "Source Code Pro", "SFMono-Regular", Menlo, Consolas, monospace;
@@ -1549,7 +1549,8 @@ h5:first-child {
   border-radius: var(--wc-radius-sm);
 }
 
-/* The native select owns the full hit area, popup and keyboard interaction. */
+/* Both the enhanced trigger and the native fallback use the icon's full hit area. */
+.wc-theme-picker__trigger,
 .wc-theme-picker select {
   position: absolute;
   inset: 0;
@@ -1567,12 +1568,12 @@ h5:first-child {
   background: var(--wc-color-surface-alt);
 }
 
-.wc-theme-picker:has(select:focus-visible) {
+.wc-theme-picker:has(> :is(select, .wc-theme-picker__trigger):focus-visible) {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
 
-.wc-theme-switcher:has(:is(.wc-notification-bell, select):is(:hover, :focus-visible)) {
+.wc-theme-switcher:has(:is(.wc-notification-bell, .wc-theme-picker__trigger, select):is(:hover, :focus-visible)) {
   color: var(--wc-color-link-hover);
 }
 
@@ -1583,6 +1584,83 @@ h5:first-child {
 
 @media (forced-colors: active) {
   .wc-theme-switcher svg { color: LinkText; }
+}
+
+.wc-theme-menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: min(20rem, calc(100vw - 16px));
+  padding: 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--wc-color-border-strong);
+  border-radius: var(--wc-radius-md);
+  background: var(--wc-color-surface);
+  color: var(--wc-color-text);
+  box-shadow: var(--wc-shadow-md);
+}
+
+/* Browsers using the native select leave the preview list empty. */
+.wc-theme-menu:empty {
+  display: none;
+}
+
+.wc-theme-menu__option {
+  display: grid;
+  grid-template-columns: auto 1fr 12px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 34px;
+  padding: 5px 9px;
+  border: 0;
+  border-radius: var(--wc-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.wc-theme-menu__option:hover,
+.wc-theme-menu__option:focus-visible {
+  background: var(--wc-color-surface-alt);
+}
+
+.wc-theme-menu__option:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.wc-theme-menu__option[aria-selected="true"]::after {
+  content: "";
+  width: 6px;
+  height: 11px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.wc-theme-menu [data-theme-preview] {
+  display: grid;
+  grid-template-columns: repeat(2, 14px);
+  gap: 3px;
+}
+
+.wc-theme-menu [data-theme-preview]::before,
+.wc-theme-menu [data-theme-preview]::after {
+  content: "";
+  height: 14px;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: 3px;
+  background-color: var(--wc-color-page);
+  forced-color-adjust: none;
+}
+
+/* Composite translucent primary colors on the previewed theme's own page. */
+.wc-theme-menu [data-theme-preview]::after {
+  background-image: linear-gradient(var(--wc-color-primary), var(--wc-color-primary));
 }
 
 .wc-theme-switcher__select {

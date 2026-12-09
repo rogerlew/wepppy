@@ -1,10 +1,10 @@
-/* Generated from Cursor-Dark-Midnight-color-theme.json on 2026-03-31T19:23:12.237313+00:00 */
-:root[data-theme="cursor-dark-midnight"] {
+/* Generated from Cursor-Dark-Midnight-color-theme.json on 2026-12-09T04:15:17.342938+00:00 */
+:root[data-theme="cursor-dark-midnight"], [data-theme-preview="cursor-dark-midnight"] {
+  --wc-button-disabled-text: #D8DEE9;
   --wc-color-accent: #8FBCBB;
   --wc-color-accent-soft: rgba(143, 188, 187, 0.22);
   --wc-color-attention: #88c0d0;
   --wc-color-attention-soft: rgba(136, 192, 208, 0.220);
-  --wc-button-disabled-text: #D8DEE9;
   --wc-color-border: #272c36;
   --wc-color-border-strong: rgba(123, 136, 161, 0.550);
   --wc-color-critical: #d8dee9;

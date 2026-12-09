@@ -98,6 +98,146 @@
         emitThemeChange(theme);
     }
 
+    function bindPalettePicker(select) {
+        var picker = select.closest(".wc-theme-picker");
+        if (!picker) {
+            return; // The Theme Lab uses a regular select.
+        }
+        var menu = picker.querySelector("[popover]");
+        if (!menu || typeof menu.showPopover !== "function") {
+            return; // Keep the native select usable on browsers without popovers.
+        }
+        var trigger = picker.querySelector("[popovertarget]");
+        var template = picker.querySelector("template");
+        var rows = Array.from(select.options, function (option) {
+            var row = template.content.firstElementChild.cloneNode(true);
+            row.value = option.value;
+            row.querySelector("[data-theme-preview]").dataset.themePreview = option.value;
+            row.querySelector("[data-theme-name]").textContent = option.text;
+            menu.appendChild(row);
+            return row;
+        });
+
+        function markSelection() {
+            var selected = select.selectedOptions[0];
+            if (selected) {
+                trigger.setAttribute("aria-description", selected.text);
+            }
+            rows.forEach(function (row) {
+                row.setAttribute("aria-selected", String(row.value === select.value));
+            });
+        }
+
+        function positionMenu(event) {
+            if (event && event.target === menu) {
+                return;
+            }
+            var anchor = trigger.getBoundingClientRect();
+            var height = root.clientHeight;
+            var gutter = 6;
+            var below = height - anchor.bottom - 2 * gutter;
+            var above = anchor.top - 2 * gutter;
+            if (anchor.bottom <= 0 || anchor.top >= height) {
+                menu.hidePopover();
+                return;
+            }
+            var openUp = below < Math.min(menu.scrollHeight, above);
+            menu.style.top = openUp ? "auto" : (anchor.bottom + gutter) + "px";
+            menu.style.bottom = openUp ? (height - anchor.top + gutter) + "px" : "auto";
+            menu.style.maxHeight = Math.max(0, openUp ? above : below) + "px";
+            menu.style.right = Math.max(gutter, Math.min(root.clientWidth - anchor.right,
+                root.clientWidth - menu.offsetWidth - gutter)) + "px";
+        }
+
+        var tabbingOut = false;
+        var search = "";
+        var lastKeyTime = 0;
+        menu.addEventListener("toggle", function () {
+            if (menu.matches(":popover-open")) {
+                tabbingOut = false;
+                search = "";
+                positionMenu();
+                rows[select.selectedIndex].focus();
+                global.addEventListener("resize", positionMenu);
+                global.addEventListener("scroll", positionMenu, true);
+            } else {
+                global.removeEventListener("resize", positionMenu);
+                global.removeEventListener("scroll", positionMenu, true);
+            }
+        });
+        trigger.addEventListener("keydown", function (event) {
+            if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                event.preventDefault();
+                menu.showPopover();
+            }
+        });
+        menu.addEventListener("click", function (event) {
+            var row = event.target.closest("[role=option]");
+            if (!row) {
+                return;
+            }
+            if (row.value !== select.value) {
+                select.value = row.value;
+                select.dispatchEvent(new Event("change", { bubbles: true }));
+            }
+            menu.hidePopover();
+            trigger.focus({ preventScroll: true });
+        });
+        menu.addEventListener("focusout", function (event) {
+            // The invoker handles its own pointer toggle. Tab can also leave the document.
+            if (tabbingOut || (event.relatedTarget && event.relatedTarget !== trigger && !menu.contains(event.relatedTarget))) {
+                menu.hidePopover();
+            }
+        });
+
+        menu.addEventListener("keydown", function (event) {
+            var index = rows.indexOf(event.target);
+            var next;
+            var continuing = search.length > 0 && event.timeStamp - lastKeyTime < 650;
+            switch (event.key) {
+            case "ArrowDown": next = (index + 1) % rows.length; break;
+            case "ArrowUp": next = (index + rows.length - 1) % rows.length; break;
+            case "Home": next = 0; break;
+            case "End": next = rows.length - 1; break;
+            case "Tab":
+                tabbingOut = true;
+                return;
+            case "Escape":
+                event.preventDefault();
+                menu.hidePopover();
+                trigger.focus({ preventScroll: true });
+                return;
+            default:
+                if (event.key.length !== 1 || (event.key === " " && !continuing) || event.ctrlKey || event.metaKey || event.altKey) {
+                    return;
+                }
+                var key = event.key.toLowerCase();
+                var extend = continuing && search !== key;
+                search = extend ? search + key : key;
+                lastKeyTime = event.timeStamp;
+                var first = extend ? 0 : 1;
+                for (var step = first; step < first + rows.length; step += 1) {
+                    var candidate = (index + step) % rows.length;
+                    if (select.options[candidate].text.toLowerCase().startsWith(search)) {
+                        next = candidate;
+                        break;
+                    }
+                }
+            }
+            if (event.key.length > 1) {
+                search = "";
+            }
+            event.preventDefault();
+            if (next !== undefined) {
+                rows[next].focus();
+            }
+        });
+        global.document.addEventListener("wc-theme:change", markSelection);
+        markSelection();
+        select.hidden = true;
+        trigger.hidden = false;
+    }
+
     function init() {
         if (!root || !global.document) {
             return;
@@ -116,6 +256,7 @@
         }
         applyTheme(initial);
         syncSelects(initial);
+        selects.forEach(bindPalettePicker);
         emitThemeChange(initial);
 
         global.document.addEventListener("change", handleChange, { passive: true });

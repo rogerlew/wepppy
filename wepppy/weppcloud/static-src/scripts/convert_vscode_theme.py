@@ -199,9 +199,10 @@ def build_variable_map(
     theme_colors: Dict[str, str],
     theme_overrides: Optional[Dict[str, str]] = None,
 ) -> Tuple[Dict[str, str], List[str]]:
-    assignments: Dict[str, str] = {}
-    missing: List[str] = []
     overrides = theme_overrides or {}
+    # Some theme-specific tokens (such as disabled button colors) have no global mapping.
+    assignments = dict(overrides)
+    missing: List[str] = []
 
     for var_name, spec in mapping.variables.items():
         value = overrides.get(var_name)
@@ -225,7 +226,7 @@ def build_variable_map(
 
 
 def format_css_block(theme_slug: str, assignments: Dict[str, str]) -> str:
-    lines = [f":root[data-theme=\"{theme_slug}\"] {{"]
+    lines = [f':root[data-theme="{theme_slug}"], [data-theme-preview="{theme_slug}"] {{']
     for key in sorted(assignments.keys()):
         lines.append(f"  {key}: {assignments[key]};")
     lines.append("}")

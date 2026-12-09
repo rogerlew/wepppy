@@ -1,5 +1,5 @@
-/* Generated from OneDark.json on 2026-03-31T19:23:12.123415+00:00 */
-:root[data-theme="onedark"] {
+/* Generated from OneDark.json on 2026-12-09T04:15:17.337389+00:00 */
+:root[data-theme="onedark"], [data-theme-preview="onedark"] {
   --wc-color-accent: #528BFF;
   --wc-color-accent-soft: rgba(82, 139, 255, 0.180);
   --wc-color-attention: #528BFF;
@@ -39,8 +39,8 @@
   box-shadow: none;
 }
 
-/* Generated from ayu-dark.json on 2026-03-31T19:23:12.231693+00:00 */
-:root[data-theme="ayu-dark"] {
+/* Generated from ayu-dark.json on 2026-12-09T04:15:17.338226+00:00 */
+:root[data-theme="ayu-dark"], [data-theme-preview="ayu-dark"] {
   --wc-color-accent: #e6b450b3;
   --wc-color-accent-soft: rgba(230, 180, 80, 0.180);
   --wc-color-attention: #e6b45033;
@@ -80,8 +80,8 @@
   box-shadow: none;
 }
 
-/* Generated from ayu-dark-bordered.json on 2026-03-31T19:23:12.232507+00:00 */
-:root[data-theme="ayu-dark-bordered"] {
+/* Generated from ayu-dark-bordered.json on 2026-12-09T04:15:17.338864+00:00 */
+:root[data-theme="ayu-dark-bordered"], [data-theme-preview="ayu-dark-bordered"] {
   --wc-color-accent: #e6b450b3;
   --wc-color-accent-soft: rgba(230, 180, 80, 0.180);
   --wc-color-attention: #e6b45033;
@@ -120,8 +120,8 @@
   box-shadow: none;
 }
 
-/* Generated from ayu-light.json on 2026-03-31T19:23:12.233220+00:00 */
-:root[data-theme="ayu-light"] {
+/* Generated from ayu-light.json on 2026-12-09T04:15:17.339450+00:00 */
+:root[data-theme="ayu-light"], [data-theme-preview="ayu-light"] {
   --wc-color-accent: #ffaa33b3;
   --wc-color-accent-soft: rgba(255, 170, 51, 0.180);
   --wc-color-attention: #ffaa3333;
@@ -157,8 +157,8 @@
   --wc-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.08);
 }
 
-/* Generated from ayu-light-bordered.json on 2026-03-31T19:23:12.233943+00:00 */
-:root[data-theme="ayu-light-bordered"] {
+/* Generated from ayu-light-bordered.json on 2026-12-09T04:15:17.340087+00:00 */
+:root[data-theme="ayu-light-bordered"], [data-theme-preview="ayu-light-bordered"] {
   --wc-color-accent: #ffaa33b3;
   --wc-color-accent-soft: rgba(255, 170, 51, 0.180);
   --wc-color-attention: #ffaa3333;
@@ -197,15 +197,15 @@
   box-shadow: none;
 }
 
-/* Generated from ayu-mirage.json on 2026-03-31T19:23:12.234707+00:00 */
-:root[data-theme="ayu-mirage"] {
+/* Generated from ayu-mirage.json on 2026-12-09T04:15:17.340705+00:00 */
+:root[data-theme="ayu-mirage"], [data-theme-preview="ayu-mirage"] {
+  --wc-button-disabled-bg: #545E6E;
+  --wc-button-disabled-border: #545E6E;
+  --wc-button-disabled-text: #FFFFFF;
   --wc-color-accent: #ffcc66b3;
   --wc-color-accent-soft: rgba(255, 204, 102, 0.180);
   --wc-color-attention: #ffcc6633;
   --wc-color-attention-soft: rgba(255, 204, 102, 0.220);
-  --wc-button-disabled-bg: #545E6E;
-  --wc-button-disabled-border: #545E6E;
-  --wc-button-disabled-text: #FFFFFF;
   --wc-color-border: #707a8c45;
   --wc-color-border-strong: rgba(204, 202, 194, 0.550);
   --wc-color-critical: #242936;
@@ -241,15 +241,15 @@
   box-shadow: none;
 }
 
-/* Generated from ayu-mirage-bordered.json on 2026-03-31T19:23:12.235462+00:00 */
-:root[data-theme="ayu-mirage-bordered"] {
+/* Generated from ayu-mirage-bordered.json on 2026-12-09T04:15:17.341307+00:00 */
+:root[data-theme="ayu-mirage-bordered"], [data-theme-preview="ayu-mirage-bordered"] {
+  --wc-button-disabled-bg: #545E6E;
+  --wc-button-disabled-border: #545E6E;
+  --wc-button-disabled-text: #FFFFFF;
   --wc-color-accent: #ffcc66b3;
   --wc-color-accent-soft: rgba(255, 204, 102, 0.180);
   --wc-color-attention: #ffcc6633;
   --wc-color-attention-soft: rgba(255, 204, 102, 0.220);
-  --wc-button-disabled-bg: #545E6E;
-  --wc-button-disabled-border: #545E6E;
-  --wc-button-disabled-text: #FFFFFF;
   --wc-color-border: #707a8c45;
   --wc-color-border-strong: rgba(204, 202, 194, 0.550);
   --wc-color-critical: #242936;
@@ -284,8 +284,8 @@
   box-shadow: none;
 }
 
-/* Generated from Cursor-Dark-Anysphere-color-theme.json on 2026-03-31T19:23:12.236541+00:00 */
-:root[data-theme="cursor-dark-anysphere"] {
+/* Generated from Cursor-Dark-Anysphere-color-theme.json on 2026-12-09T04:15:17.342261+00:00 */
+:root[data-theme="cursor-dark-anysphere"], [data-theme-preview="cursor-dark-anysphere"] {
   --wc-color-accent: #30373a;
   --wc-color-accent-soft: rgba(48, 55, 58, 0.180);
   --wc-color-attention: #88C0D0;
@@ -325,13 +325,13 @@
   box-shadow: none;
 }
 
-/* Generated from Cursor-Dark-Midnight-color-theme.json on 2026-03-31T19:23:12.237313+00:00 */
-:root[data-theme="cursor-dark-midnight"] {
+/* Generated from Cursor-Dark-Midnight-color-theme.json on 2026-12-09T04:15:17.342938+00:00 */
+:root[data-theme="cursor-dark-midnight"], [data-theme-preview="cursor-dark-midnight"] {
+  --wc-button-disabled-text: #D8DEE9;
   --wc-color-accent: #8FBCBB;
   --wc-color-accent-soft: rgba(143, 188, 187, 0.22);
   --wc-color-attention: #88c0d0;
   --wc-color-attention-soft: rgba(136, 192, 208, 0.220);
-  --wc-button-disabled-text: #D8DEE9;
   --wc-color-border: #272c36;
   --wc-color-border-strong: rgba(123, 136, 161, 0.550);
   --wc-color-critical: #d8dee9;
@@ -367,8 +367,8 @@
   box-shadow: none;
 }
 
-/* Generated from Cursor-Dark-High-Contrast-color-theme.json on 2026-03-31T19:23:12.238210+00:00 */
-:root[data-theme="cursor-dark-high-contrast"] {
+/* Generated from Cursor-Dark-High-Contrast-color-theme.json on 2026-12-09T04:15:17.343800+00:00 */
+:root[data-theme="cursor-dark-high-contrast"], [data-theme-preview="cursor-dark-high-contrast"] {
   --wc-color-accent: #88C0D0;
   --wc-color-accent-soft: rgba(136, 192, 208, 0.22);
   --wc-color-attention: #88C0D0;
@@ -408,8 +408,8 @@
   box-shadow: none;
 }
 
-/* Generated from Cursor-Light-color-theme.json on 2026-03-31T19:23:12.239195+00:00 */
-:root[data-theme="cursor-light"] {
+/* Generated from Cursor-Light-color-theme.json on 2026-12-09T04:15:17.344627+00:00 */
+:root[data-theme="cursor-light"], [data-theme-preview="cursor-light"] {
   --wc-color-accent: #FCFCFC00;
   --wc-color-accent-soft: rgba(252, 252, 252, 0.180);
   --wc-color-attention: #F3F3F4;
@@ -448,13 +448,13 @@
   box-shadow: none;
 }
 
-/* Generated from light-high-contrast-theme.json on 2026-03-31T19:23:12.239870+00:00 */
-:root[data-theme="light-high-contrast"] {
+/* Generated from light-high-contrast-theme.json on 2026-12-09T04:15:17.345214+00:00 */
+:root[data-theme="light-high-contrast"], [data-theme-preview="light-high-contrast"] {
+  --wc-button-disabled-text: #E2ECFF;
   --wc-color-accent: #0050A4;
   --wc-color-accent-soft: rgba(0, 80, 164, 0.180);
   --wc-color-attention: #C25A00;
   --wc-color-attention-soft: rgba(194, 90, 0, 0.220);
-  --wc-button-disabled-text: #E2ECFF;
   --wc-color-border: #0F3A5F;
   --wc-color-border-strong: rgba(5, 21, 38, 0.550);
   --wc-color-critical: #B00020;
@@ -489,8 +489,8 @@
   font-size: calc(var(--wc-font-size-base) * 1.15);
 }
 
-/* Generated from dark_modern.json on 2026-03-31T19:23:12.240487+00:00 */
-:root[data-theme="dark-modern"] {
+/* Generated from dark_modern.json on 2026-12-09T04:15:17.345778+00:00 */
+:root[data-theme="dark-modern"], [data-theme-preview="dark-modern"] {
   --wc-color-accent: #0078D4;
   --wc-color-accent-soft: rgba(0, 120, 212, 0.180);
   --wc-color-attention: #616161;

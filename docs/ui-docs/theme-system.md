@@ -71,7 +71,7 @@ Key tooling (`wepppy/weppcloud/static-src/scripts/convert_vscode_theme.py`):
 
 ### Runtime Behavior
 - `controllers_js/theme.js` reads/writes `wc-theme`, applies `data-theme`, and dispatches `wc-theme:change`.
-- The far-right half-filled circle exposes a native dropdown. The header and Theme Lab share their option list.
+- The far-right half-filled circle opens the theme list. Each row previews its own `--wc-color-page` and `--wc-color-primary` tokens. Transparent primary colors are drawn over the corresponding page color. The header and Theme Lab share their native option source. On browsers with popover support, the header enhances those options with the two swatches and a selection checkmark.
 - Themes are derived from `<select data-theme-select>` options; selects are kept in sync.
 - Default theme removes `data-theme` and clears `localStorage`.
 - `base_pure.htm` applies the stored theme before stylesheet evaluation for pages that inherit the base template.

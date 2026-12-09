@@ -1,13 +1,23 @@
 <div class="wc-theme-switcher" data-theme-switcher>
   {% include 'header/_notifications.htm' %}
-  <span class="wc-theme-picker">
+  <div class="wc-theme-picker">
     <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
       <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/>
     </svg>
+    <button class="wc-theme-picker__trigger" type="button" hidden
+            popovertarget="wc-theme-menu" aria-haspopup="listbox" aria-controls="wc-theme-menu"
+            aria-label="Interface theme" title="Interface theme"></button>
+    <div id="wc-theme-menu" class="wc-theme-menu" popover role="listbox" aria-label="Interface theme"></div>
+    <template>
+      <button type="button" role="option" tabindex="-1" class="wc-theme-menu__option">
+        <span data-theme-preview aria-hidden="true" title="Page background · Primary color"></span>
+        <span data-theme-name></span>
+      </button>
+    </template>
     <select id="wc-theme-switcher-select" data-theme-select
             aria-label="Interface theme" title="Interface theme">
       {% include 'header/_theme_options.htm' %}
     </select>
-  </span>
+  </div>
 </div>

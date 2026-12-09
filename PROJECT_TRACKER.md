@@ -1940,6 +1940,8 @@ the remaining-run controller plan has no next controller milestone.
 
 - [Public Utilities on Interfaces](docs/work-packages/20261204_interfaces_utilities/package.md) — Deployed and verified on Forest. Operator confirmed Word paste.
 
+Completed locally — [Theme dropdown palette swatches](docs/work-packages/20261208_theme_swatches/package.md).
+
 Completed locally — [Shared header theme picker and visual verification](docs/work-packages/20261208_header_theme_picker/package.md).
 
 ### Agriculture scenario comparison report

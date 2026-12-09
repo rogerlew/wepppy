@@ -248,6 +248,7 @@ Archives are stored inside your project directory. Use them to preserve mileston
 ## Theme Selector
 
 Open the half-filled circle at the far right of the header and choose a theme.
+The two swatches beside each name show its page background and primary color, from left to right.
 Your browser remembers your choice across WEPPcloud pages and visits.
 Choose **Default (Light)** to restore the original appearance.
 
