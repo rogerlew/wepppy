@@ -45,7 +45,7 @@ def test_only_original_generic_hillslopes_receive_reference(monkeypatch):
     controller = object.__new__(PalouseAg)
     catalog = load_map("palouse-agriculture")
     source = {"21": "82", "22": "234", "23": "81"}
-    for family, key in [("annual", "222"), ("occasional-fallow", "233"),
+    for family, key in [("annual", "223"), ("occasional-fallow", "233"),
                         ("alternate-year-fallow", "235")]:
         monkeypatch.setattr(PalouseAg, "classify", lambda *args: {"family": family})
         vote, applied = controller.resolve(None, source, catalog)
@@ -55,7 +55,7 @@ def test_only_original_generic_hillslopes_receive_reference(monkeypatch):
 
 
 @pytest.mark.parametrize(("reference", "reduced", "fallow"), [
-    ("222", "221", 0),
+    ("222", "221", 0), ("223", "224", 0), ("225", "226", 0), ("227", "228", 0),
     ("231", "232", 2), ("241", "242", 2), ("243", "244", 2),
     ("233", "234", 3), ("245", "246", 3), ("247", "248", 3),
     ("235", "236", 5), ("249", "250", 5), ("251", "252", 5),

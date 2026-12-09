@@ -1,0 +1,507 @@
+98.4
+#
+#
+#
+#
+
+1 # number of OFE's
+30 # (total) years in simulation
+
+#######################
+# Plant Section       #
+#######################
+
+3  # Number of plant scenarios
+
+
+Whe_27068
+`Wheat; Winter - for State of Washington
+JML, 3-28-01
+(null)
+1  #landuse
+WeppWillSet
+5.20000 3.00000 35.00196 3.00000 5.40026 60.00000 0.00000 0.15200 1.00000 0.00640
+0.80000 1.00000 0.65000 0.99000 3.00000 1700.00000 0.40000 1.00001
+2  # mfo - <non fragile>
+0.00850 0.00850 15.00000 0.25000 0.00500 1.49989 0.25000 0.00000 14 0.00000
+0.00000 5.00000 0.00000
+
+Bar_8319
+Barley
+JML, 3/28/01
+(null)
+1  #landuse
+WeppWillSet
+5.20000 3.00000 35.00000 4.00000 6.40000 60.00000 0.00000 0.15200 1.00000 0.00640
+0.80000 1.00000 0.65000 0.99000 3.00000 1700.00000 0.42000 1.00000
+2  # mfo - <non fragile>
+0.00850 0.00850 15.00000 0.25000 0.00500 1.50000 0.25000 0.00000 14 0.00000
+0.00000 5.00000 0.00000
+
+Pea_17971
+Peas
+JML, 3/28/01
+(null)
+1  #landuse
+WeppWillSet
+14.00000 3.00000 25.00000 9.00000 7.20000 60.00000 0.00000 0.15000 0.35000 0.01000
+0.90000 0.10000 0.45000 0.99000 0.00000 1150.00000 0.60000 0.60000
+2  # mfo - <non fragile>
+0.01010 0.01010 20.00000 0.25000 0.05000 1.00000 0.25000 0.00000 14 0.00000
+0.00000 5.00000 0.00000
+
+#######################
+# Operation Section   #
+#######################
+
+6  # Number of operation scenarios
+
+
+CHIS0006
+`Chisel Plow'
+Buries 70 percent of surface residues
+Maximum tillage depth of 20 cm  (about 8 inches)
+1  #landuse
+0.7000 0.7000 0
+4 # pcode - other
+0.0500 0.3600 0.7000 0.7000 0.0200 1.0000 0.1500
+
+FIEL0001
+`Field Cultivation'
+From converted V92.2 file `ANSI1.MAN'
+NOTE: MFO values are the min and max of original values.
+1  #landuse
+0.2500 0.2500 0
+4 # pcode - other
+0.0250 0.1500 0.2500 0.2500 0.0150 1.0000 0.1000
+
+ANHYDROS
+`Anhydrous applicator'
+(from WEPP distribution database)
+
+1  #landuse
+0.4500 0.2000 0
+4 # pcode - other
+0.0250 0.7500 0.4500 0.2000 0.0130 0.1500 0.0000
+
+DRDDO
+`Drill with double disk opener'
+(from WEPP distribution database)
+
+1  #landuse
+0.3000 0.1000 20
+2 # pcode - drill
+0.0250 0.2000 0.3000 0.1000 0.0120 0.8500 0.0250
+
+HASPTCT
+`Harrow-springtooth (coil tine)'
+(from WEPP distribution database)
+
+1  #landuse
+0.2500 0.1500 0
+4 # pcode - other
+0.0250 0.0500 0.2500 0.1500 0.0150 1.0000 0.0250
+
+Cul_15823
+smoothes groung, packs surface
+jml 3/28/01
+(null)
+1  #landuse
+0.0500 0.0200 0
+4 # pcode - other
+0.0100 0.2000 0.0500 0.0200 0.0060 1.0000 0.0060
+
+
+
+###############################
+# Initial Conditions Section  #
+###############################
+
+1  # Number of initial scenarios
+
+
+Aft_11389
+For continuous winter wheat, no till.  Wheat was planted Oct 1
+90 residue cover
+175 mm of rain since last tillage in fall prior
+1  #landuse
+1.10000 0.20000 90 150 0.00000 0.20000
+1 # iresd  <Whe_27068>
+1 # mang annual
+175.00000 0.02000 0.20000 0.01000 0.00000
+1  # rtyp - temporary
+0.00000 0.00000 0.10000 0.20000 0.00000
+0.40000 0.10000
+
+
+
+
+############################
+# Surface Effects Section  #
+############################
+
+3  # Number of Surface Effects Scenarios
+
+
+#
+#   Surface Effects Scenario 1 of 3
+#
+Year 1
+From WEPP database
+Your name, phone
+
+1  # landuse  - cropland
+1 # ntill - number of operations
+  288  # mdate  --- 10 / 15
+  1  # op --- CHIS0006
+      0.050  # depth
+      2  # type
+
+#
+#   Surface Effects Scenario 2 of 3
+#
+Year 2
+From WEPP database
+Your name, phone
+
+1  # landuse  - cropland
+4 # ntill - number of operations
+  102  # mdate  --- 4 / 12
+  2  # op --- FIEL0001
+      0.050  # depth
+      2  # type
+  104  # mdate  --- 4 / 14
+  3  # op --- ANHYDROS
+      0.050  # depth
+      2  # type
+  110  # mdate  --- 4 / 20
+  4  # op --- DRDDO
+      0.050  # depth
+      2  # type
+  285  # mdate  --- 10 / 12
+  1  # op --- CHIS0006
+      0.050  # depth
+      2  # type
+
+#
+#   Surface Effects Scenario 3 of 3
+#
+Year 3
+From WEPP database
+Your name, phone
+
+1  # landuse  - cropland
+4 # ntill - number of operations
+  102  # mdate  --- 4 / 12
+  5  # op --- HASPTCT
+      0.050  # depth
+      2  # type
+  110  # mdate  --- 4 / 20
+  2  # op --- FIEL0001
+      0.050  # depth
+      2  # type
+  128  # mdate  --- 5 / 8
+  6  # op --- Cul_15823
+      0.050  # depth
+      2  # type
+  265  # mdate  --- 9 / 22
+  3  # op --- ANHYDROS
+      0.050  # depth
+      2  # type
+
+
+#######################
+# Contouring Section  #
+#######################
+
+0  # Number of contour scenarios
+
+
+#######################
+# Drainage Section    #
+#######################
+
+0  # Number of drainage scenarios
+
+
+#######################
+# Yearly Section      #
+#######################
+
+6  # looper; number of Yearly Scenarios
+#
+# Yearly scenario 1 of 6
+#
+Year 1
+
+
+
+1  # landuse <cropland>
+1  # plant growth scenario
+1  # surface effect scenario
+0  # contour scenario
+0  # drainage scenario
+1 # management <annual>
+   227  # harvest date --- 8 / 15
+   271  # planting date --- 9 /28
+   0.8000  # row width
+   6   # residue man - <none>
+#
+# Yearly scenario 2 of 6
+#
+Year 2
+
+
+
+1  # landuse <cropland>
+1  # plant growth scenario
+1  # surface effect scenario
+0  # contour scenario
+0  # drainage scenario
+3 # management <fallow>
+   365  # harvest date --- 12 / 31
+   228  # planting date --- 8 /16
+   0.8000  # row width
+   6   # residue man - <none>
+#
+# Yearly scenario 3 of 6
+#
+Year 3
+
+
+
+1  # landuse <cropland>
+2  # plant growth scenario
+2  # surface effect scenario
+0  # contour scenario
+0  # drainage scenario
+1 # management <annual>
+   232  # harvest date --- 8 / 20
+   110  # planting date --- 4 /20
+   1.2000  # row width
+   6   # residue man - <none>
+#
+# Yearly scenario 4 of 6
+#
+Year 4
+
+
+
+1  # landuse <cropland>
+3  # plant growth scenario
+3  # surface effect scenario
+0  # contour scenario
+0  # drainage scenario
+3 # management <fallow>
+   124  # harvest date --- 5 / 4
+   1  # planting date --- 1 /1
+   0.8000  # row width
+   6   # residue man - <none>
+#
+# Yearly scenario 5 of 6
+#
+Year 5
+
+
+
+1  # landuse <cropland>
+3  # plant growth scenario
+3  # surface effect scenario
+0  # contour scenario
+0  # drainage scenario
+1 # management <annual>
+   222  # harvest date --- 8 / 10
+   125  # planting date --- 5 /5
+   1.2000  # row width
+   6   # residue man - <none>
+#
+# Yearly scenario 6 of 6
+#
+Year 6
+
+
+
+1  # landuse <cropland>
+1  # plant growth scenario
+3  # surface effect scenario
+0  # contour scenario
+0  # drainage scenario
+1 # management <annual>
+   227  # harvest date --- 8 / 15
+   271  # planting date --- 9 /28
+   0.8000  # row width
+   6   # residue man - <none>
+
+
+#######################
+# Management Section  #
+#######################
+
+Manage
+description 1
+description 2
+description 3
+1   # number of OFE's
+    1   # initial condition index
+10  # rotation repeats
+3  # years in rotation
+
+#
+# Rotation 1: year 1 to 3
+#
+
+   2	#  <plants/yr 1> - OFE: 1>
+      1	# year index
+      2	# year index
+#-----------------------------------
+   1	#  <plants/yr 2> - OFE: 1>
+      3	# year index
+#-----------------------------------
+   3	#  <plants/yr 3> - OFE: 1>
+      4	# year index
+      5	# year index
+      6	# year index
+
+#
+# Rotation 2: year 4 to 6
+#
+
+   2	#  <plants/yr 1> - OFE: 1>
+      1	# year index
+      2	# year index
+#-----------------------------------
+   1	#  <plants/yr 2> - OFE: 1>
+      3	# year index
+#-----------------------------------
+   3	#  <plants/yr 3> - OFE: 1>
+      4	# year index
+      5	# year index
+      6	# year index
+
+#
+# Rotation 3: year 7 to 9
+#
+
+   2	#  <plants/yr 1> - OFE: 1>
+      1	# year index
+      2	# year index
+#-----------------------------------
+   1	#  <plants/yr 2> - OFE: 1>
+      3	# year index
+#-----------------------------------
+   3	#  <plants/yr 3> - OFE: 1>
+      4	# year index
+      5	# year index
+      6	# year index
+
+#
+# Rotation 4: year 10 to 12
+#
+
+   2	#  <plants/yr 1> - OFE: 1>
+      1	# year index
+      2	# year index
+#-----------------------------------
+   1	#  <plants/yr 2> - OFE: 1>
+      3	# year index
+#-----------------------------------
+   3	#  <plants/yr 3> - OFE: 1>
+      4	# year index
+      5	# year index
+      6	# year index
+
+#
+# Rotation 5: year 13 to 15
+#
+
+   2	#  <plants/yr 1> - OFE: 1>
+      1	# year index
+      2	# year index
+#-----------------------------------
+   1	#  <plants/yr 2> - OFE: 1>
+      3	# year index
+#-----------------------------------
+   3	#  <plants/yr 3> - OFE: 1>
+      4	# year index
+      5	# year index
+      6	# year index
+
+#
+# Rotation 6: year 16 to 18
+#
+
+   2	#  <plants/yr 1> - OFE: 1>
+      1	# year index
+      2	# year index
+#-----------------------------------
+   1	#  <plants/yr 2> - OFE: 1>
+      3	# year index
+#-----------------------------------
+   3	#  <plants/yr 3> - OFE: 1>
+      4	# year index
+      5	# year index
+      6	# year index
+
+#
+# Rotation 7: year 19 to 21
+#
+
+   2	#  <plants/yr 1> - OFE: 1>
+      1	# year index
+      2	# year index
+#-----------------------------------
+   1	#  <plants/yr 2> - OFE: 1>
+      3	# year index
+#-----------------------------------
+   3	#  <plants/yr 3> - OFE: 1>
+      4	# year index
+      5	# year index
+      6	# year index
+
+#
+# Rotation 8: year 22 to 24
+#
+
+   2	#  <plants/yr 1> - OFE: 1>
+      1	# year index
+      2	# year index
+#-----------------------------------
+   1	#  <plants/yr 2> - OFE: 1>
+      3	# year index
+#-----------------------------------
+   3	#  <plants/yr 3> - OFE: 1>
+      4	# year index
+      5	# year index
+      6	# year index
+
+#
+# Rotation 9: year 25 to 27
+#
+
+   2	#  <plants/yr 1> - OFE: 1>
+      1	# year index
+      2	# year index
+#-----------------------------------
+   1	#  <plants/yr 2> - OFE: 1>
+      3	# year index
+#-----------------------------------
+   3	#  <plants/yr 3> - OFE: 1>
+      4	# year index
+      5	# year index
+      6	# year index
+
+#
+# Rotation 10: year 28 to 30
+#
+
+   2	#  <plants/yr 1> - OFE: 1>
+      1	# year index
+      2	# year index
+#-----------------------------------
+   1	#  <plants/yr 2> - OFE: 1>
+      3	# year index
+#-----------------------------------
+   3	#  <plants/yr 3> - OFE: 1>
+      4	# year index
+      5	# year index
+      6	# year index

@@ -1,0 +1,2378 @@
+[
+  {
+    "station": "454338",
+    "map_unit": 68497,
+    "treatment": 223,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "e28776aacadaf53d0dd5d6d352c85d482ab6b20ac675528ad7c3ce6498b42384",
+    "fertilizer": "36bdb868914408f0ffe72d87ac93a29cf617a332069983fcd6f84a961c2e712c",
+    "soil": "073b5bf2b8e286744e376e2645f62d6757d994d6d0a9f1a750f0095446dc05fc",
+    "climate": "fbb2c6ce37ce3ec3377d3d3a2ee48446d6975e8c722f427c95c662e97f622fc4",
+    "ledger": "2f22077cb94cfa2e10e22e71b4f95fb35f4b2376e7c4cd40d27052dbba92581d",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.0901073185086716e-05,
+        "period_residual_kg": -0.052676020852231886,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.532244879053906e-05,
+        "period_residual_kg": -1.0962906067065887,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "454338",
+    "map_unit": 68497,
+    "treatment": 224,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "e28776aacadaf53d0dd5d6d352c85d482ab6b20ac675528ad7c3ce6498b42384",
+    "fertilizer": "f32969181fccabe99f69acecd982a657ba94d5b4f7dbcf2e49caa1b6b7c4b487",
+    "soil": "073b5bf2b8e286744e376e2645f62d6757d994d6d0a9f1a750f0095446dc05fc",
+    "climate": "fbb2c6ce37ce3ec3377d3d3a2ee48446d6975e8c722f427c95c662e97f622fc4",
+    "ledger": "3d51dd68ee263146518eb0e59ce900056d5a5779b454c8848ac6b949c8b0133d",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.757631889631739e-05,
+        "period_residual_kg": -0.028343372516246745,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 7.084416256475379e-05,
+        "period_residual_kg": -1.0703625467158417,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "454338",
+    "map_unit": 68497,
+    "treatment": 225,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "e660dc145c915ee940abbed8870c693f290e8f715fe7c7d8127e9a7d13d733b5",
+    "fertilizer": "9b4b7503e1406ad605b81135658c4f247dc13f3593df5b8282120b876640ab08",
+    "soil": "49e19bc88ff7c64f536b51e20d329ecec0713c8ff2bc096d1b4d3559a0eb4d3b",
+    "climate": "fbb2c6ce37ce3ec3377d3d3a2ee48446d6975e8c722f427c95c662e97f622fc4",
+    "ledger": "7b115f9061f92af63d7fcefccf73cf2c985d90b1787f13e45fc74df828bcf121",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.9348411115061026e-05,
+        "period_residual_kg": -0.04392109513719333,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 5.516276723938063e-05,
+        "period_residual_kg": -1.081361245179778,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "454338",
+    "map_unit": 68497,
+    "treatment": 226,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "e660dc145c915ee940abbed8870c693f290e8f715fe7c7d8127e9a7d13d733b5",
+    "fertilizer": "83642447c4e6ad3e3f2021ed09d30dd7cdd4e870b2cabc8d27b4d9cc6fbab0a8",
+    "soil": "49e19bc88ff7c64f536b51e20d329ecec0713c8ff2bc096d1b4d3559a0eb4d3b",
+    "climate": "fbb2c6ce37ce3ec3377d3d3a2ee48446d6975e8c722f427c95c662e97f622fc4",
+    "ledger": "459147025d709618ada7d9f0dfcfda054cad2f8d3ab7ad04f7855da016884978",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.922935916809365e-05,
+        "period_residual_kg": -0.018018022430624114,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 4.652083953260444e-05,
+        "period_residual_kg": -1.082240534192124,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "454338",
+    "map_unit": 68497,
+    "treatment": 227,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "4c10996254f7abe0facf546209f91d6bc2e8128867d703b875359c0707fa6933",
+    "fertilizer": "71cdf75b2fd6eb1bab83abb07ab2023f9614b9a4c9f9e9829b32ebf8daf590d9",
+    "soil": "9feba4662e2321a434f85f60053f1d824b942ac1e7ab70fa735aa7124d775b23",
+    "climate": "fbb2c6ce37ce3ec3377d3d3a2ee48446d6975e8c722f427c95c662e97f622fc4",
+    "ledger": "7413dd1808955126cb48f7a1c9f29587c2d75dc82e7da965bcb691bfd665e806",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.8015514797298238e-05,
+        "period_residual_kg": -0.04812237845908385,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 4.073065792908892e-05,
+        "period_residual_kg": -1.0721778637573607,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "454338",
+    "map_unit": 68497,
+    "treatment": 228,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "4c10996254f7abe0facf546209f91d6bc2e8128867d703b875359c0707fa6933",
+    "fertilizer": "6b436884498c9f91b0d0278a8efb5f8cdfb26f3363a8b9720bf91d97cf187173",
+    "soil": "9feba4662e2321a434f85f60053f1d824b942ac1e7ab70fa735aa7124d775b23",
+    "climate": "fbb2c6ce37ce3ec3377d3d3a2ee48446d6975e8c722f427c95c662e97f622fc4",
+    "ledger": "02919b2ea86923a66976447fea9b9b20ae79d026245713e5d19344dbc1c67d75",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.183596870963811e-05,
+        "period_residual_kg": -0.016375783998228144,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.633697194047272e-05,
+        "period_residual_kg": -1.0881406756063825,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "454338",
+    "map_unit": 68563,
+    "treatment": 223,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "e28776aacadaf53d0dd5d6d352c85d482ab6b20ac675528ad7c3ce6498b42384",
+    "fertilizer": "36bdb868914408f0ffe72d87ac93a29cf617a332069983fcd6f84a961c2e712c",
+    "soil": "50df73ceccce6d2a32164ff36073a6af011752f95338d19db6bc03c389eaf567",
+    "climate": "fbb2c6ce37ce3ec3377d3d3a2ee48446d6975e8c722f427c95c662e97f622fc4",
+    "ledger": "0ec032e6910ecf83d508db4c8921f77d10f48f3b82fac078a436bd57523ba2ee",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.179289367632009e-05,
+        "period_residual_kg": -0.0609232270217035,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.370539267663844e-05,
+        "period_residual_kg": -0.9613093277098415,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "454338",
+    "map_unit": 68563,
+    "treatment": 224,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "e28776aacadaf53d0dd5d6d352c85d482ab6b20ac675528ad7c3ce6498b42384",
+    "fertilizer": "f32969181fccabe99f69acecd982a657ba94d5b4f7dbcf2e49caa1b6b7c4b487",
+    "soil": "50df73ceccce6d2a32164ff36073a6af011752f95338d19db6bc03c389eaf567",
+    "climate": "fbb2c6ce37ce3ec3377d3d3a2ee48446d6975e8c722f427c95c662e97f622fc4",
+    "ledger": "b053a44c0a7d78fa0c619ed56cce91470b22b25d6b15f5cc0d925a8e113d26f6",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.9334009266458452e-05,
+        "period_residual_kg": -0.02448652642124216,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 5.687254156327981e-05,
+        "period_residual_kg": -0.9901212051099719,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "454338",
+    "map_unit": 68563,
+    "treatment": 225,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "e660dc145c915ee940abbed8870c693f290e8f715fe7c7d8127e9a7d13d733b5",
+    "fertilizer": "9b4b7503e1406ad605b81135658c4f247dc13f3593df5b8282120b876640ab08",
+    "soil": "4c609624b37a3df0cf8f205415a962c8fd4cbe195892460c52b656469976628e",
+    "climate": "fbb2c6ce37ce3ec3377d3d3a2ee48446d6975e8c722f427c95c662e97f622fc4",
+    "ledger": "ab183e9c1c51dd676b39a0cb6d7fe4484dc93ceeee550056374ca362bef6bdd1",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.9695587980095297e-05,
+        "period_residual_kg": -0.04561417352670105,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 5.7773762819124386e-05,
+        "period_residual_kg": -1.0442714620423885,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "454338",
+    "map_unit": 68563,
+    "treatment": 226,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "e660dc145c915ee940abbed8870c693f290e8f715fe7c7d8127e9a7d13d733b5",
+    "fertilizer": "83642447c4e6ad3e3f2021ed09d30dd7cdd4e870b2cabc8d27b4d9cc6fbab0a8",
+    "soil": "4c609624b37a3df0cf8f205415a962c8fd4cbe195892460c52b656469976628e",
+    "climate": "fbb2c6ce37ce3ec3377d3d3a2ee48446d6975e8c722f427c95c662e97f622fc4",
+    "ledger": "c164b8b869bbb5b64b63de66d49bf196c441f14282f60896529d79892281b586",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.839129618019797e-05,
+        "period_residual_kg": -0.022368327023286838,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.0926009609829634e-05,
+        "period_residual_kg": -1.0418720378368107,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "454338",
+    "map_unit": 68563,
+    "treatment": 227,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "4c10996254f7abe0facf546209f91d6bc2e8128867d703b875359c0707fa6933",
+    "fertilizer": "71cdf75b2fd6eb1bab83abb07ab2023f9614b9a4c9f9e9829b32ebf8daf590d9",
+    "soil": "14f0bebbb717fed633214825b272b62523e422252f196c172ad9e8461d727b14",
+    "climate": "fbb2c6ce37ce3ec3377d3d3a2ee48446d6975e8c722f427c95c662e97f622fc4",
+    "ledger": "b5ff576f4a132c2de85083f8f0cb797f351d69fdf0806d5a78cf15adee71664d",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.6683792637195438e-05,
+        "period_residual_kg": -0.04683598750125384,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 4.4620515836868435e-05,
+        "period_residual_kg": -1.0365587936300926,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "454338",
+    "map_unit": 68563,
+    "treatment": 228,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "4c10996254f7abe0facf546209f91d6bc2e8128867d703b875359c0707fa6933",
+    "fertilizer": "6b436884498c9f91b0d0278a8efb5f8cdfb26f3363a8b9720bf91d97cf187173",
+    "soil": "14f0bebbb717fed633214825b272b62523e422252f196c172ad9e8461d727b14",
+    "climate": "fbb2c6ce37ce3ec3377d3d3a2ee48446d6975e8c722f427c95c662e97f622fc4",
+    "ledger": "30c0216ccab05e332a42e9a489d59b7c9651ea355eca597f61abee30ebbe459b",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.889290433609858e-05,
+        "period_residual_kg": -0.028026716769090854,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 4.680180791183375e-05,
+        "period_residual_kg": -1.0254817523725706,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "454338",
+    "map_unit": 68483,
+    "treatment": 223,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "60f39d00684dab3f93cbc31f008a3dca43a24b4ea77dc3c759ac88e7e90a169e",
+    "fertilizer": "36bdb868914408f0ffe72d87ac93a29cf617a332069983fcd6f84a961c2e712c",
+    "soil": "9fc343b310050840ee3bcf5f9d95682009fc1aec1868291a7d2d3a956ad7a5e0",
+    "climate": "fbb2c6ce37ce3ec3377d3d3a2ee48446d6975e8c722f427c95c662e97f622fc4",
+    "ledger": "0d5b49b36f9c630fb00e76156238a61e1f85d0e674560a720998f9a836594bfc",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.995397699123714e-05,
+        "period_residual_kg": -0.04478753585135564,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.163570651551709e-05,
+        "period_residual_kg": -1.0284705903113718,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "454338",
+    "map_unit": 68483,
+    "treatment": 224,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "60f39d00684dab3f93cbc31f008a3dca43a24b4ea77dc3c759ac88e7e90a169e",
+    "fertilizer": "f32969181fccabe99f69acecd982a657ba94d5b4f7dbcf2e49caa1b6b7c4b487",
+    "soil": "9fc343b310050840ee3bcf5f9d95682009fc1aec1868291a7d2d3a956ad7a5e0",
+    "climate": "fbb2c6ce37ce3ec3377d3d3a2ee48446d6975e8c722f427c95c662e97f622fc4",
+    "ledger": "958c0690178d6e40669afc9b9e17ac5a9c1214bb2aa60c0d86c197d008dd000f",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.826032414304791e-05,
+        "period_residual_kg": -0.016728466336644487,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.585191295016557e-05,
+        "period_residual_kg": -1.0230705886174292,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "454338",
+    "map_unit": 68483,
+    "treatment": 225,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "075684d915793c9db7e6162a82c60f5ae0a50226e85e0efff22f141c8711c283",
+    "fertilizer": "9b4b7503e1406ad605b81135658c4f247dc13f3593df5b8282120b876640ab08",
+    "soil": "c0e6226f938d355cdb729fe164a9bd16289f2709d18b6534421f1468206d6586",
+    "climate": "fbb2c6ce37ce3ec3377d3d3a2ee48446d6975e8c722f427c95c662e97f622fc4",
+    "ledger": "2ed0dad30a26eb6ba79b6ab622635bfb3b36e172e47486a33a804bc1fccd441c",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.9938030365883606e-05,
+        "period_residual_kg": -0.06082907394738868,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.271213351283222e-05,
+        "period_residual_kg": -1.0842941085159055,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "454338",
+    "map_unit": 68483,
+    "treatment": 226,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "075684d915793c9db7e6162a82c60f5ae0a50226e85e0efff22f141c8711c283",
+    "fertilizer": "83642447c4e6ad3e3f2021ed09d30dd7cdd4e870b2cabc8d27b4d9cc6fbab0a8",
+    "soil": "c0e6226f938d355cdb729fe164a9bd16289f2709d18b6534421f1468206d6586",
+    "climate": "fbb2c6ce37ce3ec3377d3d3a2ee48446d6975e8c722f427c95c662e97f622fc4",
+    "ledger": "bf4d6513c226b6614e3beca3a00eeacc89b154433674dad2460a83657ed9dfec",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 3.001974255312234e-05,
+        "period_residual_kg": -0.030498043466650415,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.961992767173797e-05,
+        "period_residual_kg": -1.0758802187165202,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "454338",
+    "map_unit": 68483,
+    "treatment": 227,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "8981a7f4c718a6424272e39ae91d834a8c5932c6c5796c1e36d1ca1d413a27ad",
+    "fertilizer": "71cdf75b2fd6eb1bab83abb07ab2023f9614b9a4c9f9e9829b32ebf8daf590d9",
+    "soil": "3ff70eca4bdef36d0697b1685b28858b58fb936373355da5c7d5a10b194df4d5",
+    "climate": "fbb2c6ce37ce3ec3377d3d3a2ee48446d6975e8c722f427c95c662e97f622fc4",
+    "ledger": "84e6f8ca46efc0e3fc4d41e02bd029a7a1c324d13cedf5fe403e19f6525c1ada",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.7927283554163296e-05,
+        "period_residual_kg": -0.061797105670848396,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.801056588301435e-05,
+        "period_residual_kg": -1.081358643307567,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "454338",
+    "map_unit": 68483,
+    "treatment": 228,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "8981a7f4c718a6424272e39ae91d834a8c5932c6c5796c1e36d1ca1d413a27ad",
+    "fertilizer": "6b436884498c9f91b0d0278a8efb5f8cdfb26f3363a8b9720bf91d97cf187173",
+    "soil": "3ff70eca4bdef36d0697b1685b28858b58fb936373355da5c7d5a10b194df4d5",
+    "climate": "fbb2c6ce37ce3ec3377d3d3a2ee48446d6975e8c722f427c95c662e97f622fc4",
+    "ledger": "970f7f645123c5fc6aaa0268f0f5b0f6d9c65916d1219186d0d0096857716d68",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.5094048396567814e-05,
+        "period_residual_kg": -0.002953447987238178,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 5.8819990954361856e-05,
+        "period_residual_kg": -1.0643231170138279,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "454338",
+    "map_unit": 2487278,
+    "treatment": 223,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "b256cbccc6f16a786bbdaef088e4eca2162d5b028e0ab610b1f126124b3af161",
+    "fertilizer": "36bdb868914408f0ffe72d87ac93a29cf617a332069983fcd6f84a961c2e712c",
+    "soil": "0430a426126942ae107a79f2bab802890f7b9d2aef494c4b11b83b14c936e039",
+    "climate": "fbb2c6ce37ce3ec3377d3d3a2ee48446d6975e8c722f427c95c662e97f622fc4",
+    "ledger": "1bd70ef6d48aafb9429fa63a19e28f7e3475aeb99e3411f2f3e1f59f0d017cf4",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.9026312656933442e-05,
+        "period_residual_kg": -0.04969886020262493,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.183017103467137e-05,
+        "period_residual_kg": -1.0663851414456076,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "454338",
+    "map_unit": 2487278,
+    "treatment": 224,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "b256cbccc6f16a786bbdaef088e4eca2162d5b028e0ab610b1f126124b3af161",
+    "fertilizer": "f32969181fccabe99f69acecd982a657ba94d5b4f7dbcf2e49caa1b6b7c4b487",
+    "soil": "0430a426126942ae107a79f2bab802890f7b9d2aef494c4b11b83b14c936e039",
+    "climate": "fbb2c6ce37ce3ec3377d3d3a2ee48446d6975e8c722f427c95c662e97f622fc4",
+    "ledger": "3ac0b47d3942e2bc8c71b46fbd00f5204cd37803ead066779bdee237dbafc9d1",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.921697548823431e-05,
+        "period_residual_kg": -0.031954921963915695,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 7.305204053409398e-05,
+        "period_residual_kg": -1.0896713666111282,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "454338",
+    "map_unit": 2487278,
+    "treatment": 225,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "27aee68076140f8163bd07bf4fa67d5ea794cda2e717b91ce6ba07f45ef30ba7",
+    "fertilizer": "9b4b7503e1406ad605b81135658c4f247dc13f3593df5b8282120b876640ab08",
+    "soil": "f79e66a112c8637130678c18ba629c291247d74cd20ec9b32dc371ce50a7b409",
+    "climate": "fbb2c6ce37ce3ec3377d3d3a2ee48446d6975e8c722f427c95c662e97f622fc4",
+    "ledger": "72c9ec46a4784cbd24249b6e385fa4f4f9223acdd6584deb5f8cd0a2373547fe",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.1638155885739252e-05,
+        "period_residual_kg": -0.04226702508458402,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 5.674069689121097e-05,
+        "period_residual_kg": -1.091285927255285,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "454338",
+    "map_unit": 2487278,
+    "treatment": 226,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "27aee68076140f8163bd07bf4fa67d5ea794cda2e717b91ce6ba07f45ef30ba7",
+    "fertilizer": "83642447c4e6ad3e3f2021ed09d30dd7cdd4e870b2cabc8d27b4d9cc6fbab0a8",
+    "soil": "f79e66a112c8637130678c18ba629c291247d74cd20ec9b32dc371ce50a7b409",
+    "climate": "fbb2c6ce37ce3ec3377d3d3a2ee48446d6975e8c722f427c95c662e97f622fc4",
+    "ledger": "adb135dfb8d9abee9b3df38490a43907f408c0a4c1002663031d074405bccc37",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.2287709725787863e-05,
+        "period_residual_kg": -0.02659827415482141,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 5.3438016038853675e-05,
+        "period_residual_kg": -1.0945020232652496,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "454338",
+    "map_unit": 2487278,
+    "treatment": 227,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "d867bff5bf19be8147a181dcdcaeaeb50832a80454bc05c24e68bc46c41b34ca",
+    "fertilizer": "71cdf75b2fd6eb1bab83abb07ab2023f9614b9a4c9f9e9829b32ebf8daf590d9",
+    "soil": "661e25c13b8da041d129cd9facc1e2208b00bdb03d2965d5c9189ada0175d027",
+    "climate": "fbb2c6ce37ce3ec3377d3d3a2ee48446d6975e8c722f427c95c662e97f622fc4",
+    "ledger": "3df1e4f6853c538ef13328e87c2cfec98ac6ca74b41aada64d3af1e5f00f59ff",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.7711499822326005e-05,
+        "period_residual_kg": -0.053761245937494095,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 5.168679490452632e-05,
+        "period_residual_kg": -1.0656481248195178,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "454338",
+    "map_unit": 2487278,
+    "treatment": 228,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "d867bff5bf19be8147a181dcdcaeaeb50832a80454bc05c24e68bc46c41b34ca",
+    "fertilizer": "6b436884498c9f91b0d0278a8efb5f8cdfb26f3363a8b9720bf91d97cf187173",
+    "soil": "661e25c13b8da041d129cd9facc1e2208b00bdb03d2965d5c9189ada0175d027",
+    "climate": "fbb2c6ce37ce3ec3377d3d3a2ee48446d6975e8c722f427c95c662e97f622fc4",
+    "ledger": "7eb233da2b19f74470a98973ffb4a205caa6fe1625f39d253c882bfdcbc45107",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.1412077330751345e-05,
+        "period_residual_kg": -0.039131489291321486,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.638633203692734e-05,
+        "period_residual_kg": -1.04663267723231,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "456789",
+    "map_unit": 68497,
+    "treatment": 223,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "e28776aacadaf53d0dd5d6d352c85d482ab6b20ac675528ad7c3ce6498b42384",
+    "fertilizer": "36bdb868914408f0ffe72d87ac93a29cf617a332069983fcd6f84a961c2e712c",
+    "soil": "477bf4e298671cd8ea4def4095c3784287513d3fc5da1ea317803016c624155e",
+    "climate": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+    "ledger": "fb5d202d5f7ba516c50883d60c5c1d538329df9a666e0f90ee210d44db1546ae",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.6953941869578557e-05,
+        "period_residual_kg": -0.060085009688918944,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 5.042268821853213e-05,
+        "period_residual_kg": -1.0824816739905145,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "456789",
+    "map_unit": 68497,
+    "treatment": 224,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "e28776aacadaf53d0dd5d6d352c85d482ab6b20ac675528ad7c3ce6498b42384",
+    "fertilizer": "f32969181fccabe99f69acecd982a657ba94d5b4f7dbcf2e49caa1b6b7c4b487",
+    "soil": "477bf4e298671cd8ea4def4095c3784287513d3fc5da1ea317803016c624155e",
+    "climate": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+    "ledger": "aa5939857893af15e764aca61bebc67a0ae417eabf22c5da9f390754b86711d2",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.9286759197711945e-05,
+        "period_residual_kg": -0.03417338425060734,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.497661888715811e-05,
+        "period_residual_kg": -1.0672742043454946,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "456789",
+    "map_unit": 68497,
+    "treatment": 225,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "e660dc145c915ee940abbed8870c693f290e8f715fe7c7d8127e9a7d13d733b5",
+    "fertilizer": "9b4b7503e1406ad605b81135658c4f247dc13f3593df5b8282120b876640ab08",
+    "soil": "349a06e09122940dc1c1add4ac597eae40b7dc88546b6fdd0a891eda341b838e",
+    "climate": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+    "ledger": "5473a53b52e96b028712602217e81601be946661fe16e612e765c5b5f8ff82e5",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.563876978456392e-05,
+        "period_residual_kg": -0.05401635817543138,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 5.868242078577168e-05,
+        "period_residual_kg": -1.1297639847061873,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "456789",
+    "map_unit": 68497,
+    "treatment": 226,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "e660dc145c915ee940abbed8870c693f290e8f715fe7c7d8127e9a7d13d733b5",
+    "fertilizer": "83642447c4e6ad3e3f2021ed09d30dd7cdd4e870b2cabc8d27b4d9cc6fbab0a8",
+    "soil": "349a06e09122940dc1c1add4ac597eae40b7dc88546b6fdd0a891eda341b838e",
+    "climate": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+    "ledger": "c232ecf750511b253924c06e9d003d89b223a93079c4467572a22cdd5be4595e",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.9816884105239296e-05,
+        "period_residual_kg": -0.03657801917142933,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.274011411733227e-05,
+        "period_residual_kg": -1.0976720451153597,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "456789",
+    "map_unit": 68497,
+    "treatment": 227,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "4c10996254f7abe0facf546209f91d6bc2e8128867d703b875359c0707fa6933",
+    "fertilizer": "71cdf75b2fd6eb1bab83abb07ab2023f9614b9a4c9f9e9829b32ebf8daf590d9",
+    "soil": "8df0b8449da730811feb34370984a170989babe93644f277e3e933e8a5d357d2",
+    "climate": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+    "ledger": "cb4ebb1991730da8759f167e085575fdae0ec0f44b204615acd1eb3a2e84ef5c",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.9423710909904912e-05,
+        "period_residual_kg": -0.06539989442535443,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.13821430306416e-05,
+        "period_residual_kg": -1.117442624699379,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "456789",
+    "map_unit": 68497,
+    "treatment": 228,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "4c10996254f7abe0facf546209f91d6bc2e8128867d703b875359c0707fa6933",
+    "fertilizer": "6b436884498c9f91b0d0278a8efb5f8cdfb26f3363a8b9720bf91d97cf187173",
+    "soil": "8df0b8449da730811feb34370984a170989babe93644f277e3e933e8a5d357d2",
+    "climate": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+    "ledger": "78c7398125013aa3e72d1c53c11c22f237653fbe4783cba0a2b604ea1b05864d",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.9076735043199733e-05,
+        "period_residual_kg": -0.02468830265570432,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 5.624087498290464e-05,
+        "period_residual_kg": -1.1331035482276093,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "456789",
+    "map_unit": 68563,
+    "treatment": 223,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "e28776aacadaf53d0dd5d6d352c85d482ab6b20ac675528ad7c3ce6498b42384",
+    "fertilizer": "36bdb868914408f0ffe72d87ac93a29cf617a332069983fcd6f84a961c2e712c",
+    "soil": "7fa7527deb2aa95c42f2871818539b4c361df2a6a4edc2b48ed6394b1defbe05",
+    "climate": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+    "ledger": "1bf4e25dc6a9673881d671df06058d87c959cb1f153f14b3a02a2d6af8020874",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.7038739062845707e-05,
+        "period_residual_kg": -0.06266291050997097,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.300879613263533e-05,
+        "period_residual_kg": -1.0208470017687432,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "456789",
+    "map_unit": 68563,
+    "treatment": 224,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "e28776aacadaf53d0dd5d6d352c85d482ab6b20ac675528ad7c3ce6498b42384",
+    "fertilizer": "f32969181fccabe99f69acecd982a657ba94d5b4f7dbcf2e49caa1b6b7c4b487",
+    "soil": "7fa7527deb2aa95c42f2871818539b4c361df2a6a4edc2b48ed6394b1defbe05",
+    "climate": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+    "ledger": "65b6c6fd433b37cee37d8364553f4c51ae5453bae3c3ec5c90cfd8a04bbbef50",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.4735854822210968e-05,
+        "period_residual_kg": -0.02713277153816307,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.63840510242153e-05,
+        "period_residual_kg": -1.0135439739708545,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "456789",
+    "map_unit": 68563,
+    "treatment": 225,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "e660dc145c915ee940abbed8870c693f290e8f715fe7c7d8127e9a7d13d733b5",
+    "fertilizer": "9b4b7503e1406ad605b81135658c4f247dc13f3593df5b8282120b876640ab08",
+    "soil": "998d4cca2440f33179581c906f4212c63118c67d888fc790879c62fcb7c313d1",
+    "climate": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+    "ledger": "12f4a29e183c0b5ed8b72840f7d8b85b7a55b935a746a852df1947b9b8514b58",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.6445937692187726e-05,
+        "period_residual_kg": -0.07340118363208603,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.19865495536942e-05,
+        "period_residual_kg": -1.0304181550311569,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "456789",
+    "map_unit": 68563,
+    "treatment": 226,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "e660dc145c915ee940abbed8870c693f290e8f715fe7c7d8127e9a7d13d733b5",
+    "fertilizer": "83642447c4e6ad3e3f2021ed09d30dd7cdd4e870b2cabc8d27b4d9cc6fbab0a8",
+    "soil": "998d4cca2440f33179581c906f4212c63118c67d888fc790879c62fcb7c313d1",
+    "climate": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+    "ledger": "38e5a6ebeeb6cb5bcb97c883f3ca6034a4d07f5c9f995e0bd9662f63f08611f2",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.6049811073347584e-05,
+        "period_residual_kg": -0.02319680633081589,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.047792703611776e-05,
+        "period_residual_kg": -1.041503737883204,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "456789",
+    "map_unit": 68563,
+    "treatment": 227,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "4c10996254f7abe0facf546209f91d6bc2e8128867d703b875359c0707fa6933",
+    "fertilizer": "71cdf75b2fd6eb1bab83abb07ab2023f9614b9a4c9f9e9829b32ebf8daf590d9",
+    "soil": "cf553af94ca33fb54a9d1c8cbef4d659f6f6f45256ab4a264681aa240b9259ce",
+    "climate": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+    "ledger": "5c142cd8101b93083b64a31339e04786263faf816128368103e9b185639e115c",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.1654777810908854e-05,
+        "period_residual_kg": -0.06322374280716758,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.110226968303323e-05,
+        "period_residual_kg": -1.0331052312092197,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "456789",
+    "map_unit": 68563,
+    "treatment": 228,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "4c10996254f7abe0facf546209f91d6bc2e8128867d703b875359c0707fa6933",
+    "fertilizer": "6b436884498c9f91b0d0278a8efb5f8cdfb26f3363a8b9720bf91d97cf187173",
+    "soil": "cf553af94ca33fb54a9d1c8cbef4d659f6f6f45256ab4a264681aa240b9259ce",
+    "climate": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+    "ledger": "895babbac551697777d14cec9e53bbaec2a4270dfb7405728959115e0a369188",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 1.9384450411052967e-05,
+        "period_residual_kg": -0.028970146231586114,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 5.906836213398492e-05,
+        "period_residual_kg": -1.0338461686503706,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "456789",
+    "map_unit": 68483,
+    "treatment": 223,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "60f39d00684dab3f93cbc31f008a3dca43a24b4ea77dc3c759ac88e7e90a169e",
+    "fertilizer": "36bdb868914408f0ffe72d87ac93a29cf617a332069983fcd6f84a961c2e712c",
+    "soil": "8b33f80b33c676c38edf061e20123fe8ad52e759d92acfebace3cb3556a52ed2",
+    "climate": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+    "ledger": "acc2351db114372882f50127924e486aefccfbdd8efc908b283e7ac0a645999c",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 3.5017423215322196e-05,
+        "period_residual_kg": -0.06828769161074888,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 5.4797799293737626e-05,
+        "period_residual_kg": -1.0341125960935642,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "456789",
+    "map_unit": 68483,
+    "treatment": 224,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "60f39d00684dab3f93cbc31f008a3dca43a24b4ea77dc3c759ac88e7e90a169e",
+    "fertilizer": "f32969181fccabe99f69acecd982a657ba94d5b4f7dbcf2e49caa1b6b7c4b487",
+    "soil": "8b33f80b33c676c38edf061e20123fe8ad52e759d92acfebace3cb3556a52ed2",
+    "climate": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+    "ledger": "c05d3ee2e7181179b72b1e7eddd0d0b265c6839e9255c8ad321e920fd41c398d",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 3.15488432534039e-05,
+        "period_residual_kg": -0.02835168825549772,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 7.25819991203025e-05,
+        "period_residual_kg": -1.0547912958938923,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "456789",
+    "map_unit": 68483,
+    "treatment": 225,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "075684d915793c9db7e6162a82c60f5ae0a50226e85e0efff22f141c8711c283",
+    "fertilizer": "9b4b7503e1406ad605b81135658c4f247dc13f3593df5b8282120b876640ab08",
+    "soil": "624729533245770111236b5ef33f42e3174842f3694390ffeca4c4240fd2a457",
+    "climate": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+    "ledger": "6139dbc473efdf7e22014c1720da940172bb5023151dab953b2771df3aa0f381",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 3.526059754221933e-05,
+        "period_residual_kg": -0.05787895253888564,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.065593333914876e-05,
+        "period_residual_kg": -1.0691528077520616,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "456789",
+    "map_unit": 68483,
+    "treatment": 226,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "075684d915793c9db7e6162a82c60f5ae0a50226e85e0efff22f141c8711c283",
+    "fertilizer": "83642447c4e6ad3e3f2021ed09d30dd7cdd4e870b2cabc8d27b4d9cc6fbab0a8",
+    "soil": "624729533245770111236b5ef33f42e3174842f3694390ffeca4c4240fd2a457",
+    "climate": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+    "ledger": "cde1208a26d1972d79ad3182715d53830ef972289ef504aba23d9dde5ec29ae5",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 3.340969851706177e-05,
+        "period_residual_kg": -0.031235739756084513,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 5.671961116604507e-05,
+        "period_residual_kg": -1.0590733454096153,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "456789",
+    "map_unit": 68483,
+    "treatment": 227,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "8981a7f4c718a6424272e39ae91d834a8c5932c6c5796c1e36d1ca1d413a27ad",
+    "fertilizer": "71cdf75b2fd6eb1bab83abb07ab2023f9614b9a4c9f9e9829b32ebf8daf590d9",
+    "soil": "6b196bab69fa3ceecdc05405440ef2d62329235065736c27397aa66548d51f52",
+    "climate": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+    "ledger": "2dc8a1ddbe231f4d71030fa6d4046df994e88bf375a76242e797f621eba2b06c",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 3.6015065205230457e-05,
+        "period_residual_kg": -0.04567100454005413,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.264803960220888e-05,
+        "period_residual_kg": -1.051639249978507,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "456789",
+    "map_unit": 68483,
+    "treatment": 228,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "8981a7f4c718a6424272e39ae91d834a8c5932c6c5796c1e36d1ca1d413a27ad",
+    "fertilizer": "6b436884498c9f91b0d0278a8efb5f8cdfb26f3363a8b9720bf91d97cf187173",
+    "soil": "6b196bab69fa3ceecdc05405440ef2d62329235065736c27397aa66548d51f52",
+    "climate": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+    "ledger": "4801e5c4d8cad34c0da821c95f68e01202e42239e7a553e96b86523ea151e1f1",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.7403792046243325e-05,
+        "period_residual_kg": -0.03885302279377356,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 7.432136771967635e-05,
+        "period_residual_kg": -1.0745164311736062,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "456789",
+    "map_unit": 2487278,
+    "treatment": 223,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "b256cbccc6f16a786bbdaef088e4eca2162d5b028e0ab610b1f126124b3af161",
+    "fertilizer": "36bdb868914408f0ffe72d87ac93a29cf617a332069983fcd6f84a961c2e712c",
+    "soil": "ca58dac9457f01f81abb91a5ee7fb48d3894487a1b645146d0abaa731504d6db",
+    "climate": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+    "ledger": "07b21b07c8fa5c09986b4ed357ac157fdba38244b65874b9d8cfb7379b395cfa",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.6700974558480084e-05,
+        "period_residual_kg": -0.08450729487958597,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.194839806994423e-05,
+        "period_residual_kg": -1.0604365582921673,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "456789",
+    "map_unit": 2487278,
+    "treatment": 224,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "b256cbccc6f16a786bbdaef088e4eca2162d5b028e0ab610b1f126124b3af161",
+    "fertilizer": "f32969181fccabe99f69acecd982a657ba94d5b4f7dbcf2e49caa1b6b7c4b487",
+    "soil": "ca58dac9457f01f81abb91a5ee7fb48d3894487a1b645146d0abaa731504d6db",
+    "climate": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+    "ledger": "625bffb2a204ed7b42c4fef13449010bd82b515823af29f16badf320c2a832ad",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.3708689695922658e-05,
+        "period_residual_kg": -0.0358971023815684,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.144923827378079e-05,
+        "period_residual_kg": -1.08155974906731,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "456789",
+    "map_unit": 2487278,
+    "treatment": 225,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "27aee68076140f8163bd07bf4fa67d5ea794cda2e717b91ce6ba07f45ef30ba7",
+    "fertilizer": "9b4b7503e1406ad605b81135658c4f247dc13f3593df5b8282120b876640ab08",
+    "soil": "cb913d18b6aa5d0b2decd9d69ab7934550411332cf7d2cbd205f13c20be2bf44",
+    "climate": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+    "ledger": "a28ca4b7ac2a2bcfa1889633929dd00a3723867d74d037012c0a055220563898",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.5849114535958506e-05,
+        "period_residual_kg": -0.0557903775916202,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.264974513214838e-05,
+        "period_residual_kg": -1.0997882417491383,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "456789",
+    "map_unit": 2487278,
+    "treatment": 226,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "27aee68076140f8163bd07bf4fa67d5ea794cda2e717b91ce6ba07f45ef30ba7",
+    "fertilizer": "83642447c4e6ad3e3f2021ed09d30dd7cdd4e870b2cabc8d27b4d9cc6fbab0a8",
+    "soil": "cb913d18b6aa5d0b2decd9d69ab7934550411332cf7d2cbd205f13c20be2bf44",
+    "climate": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+    "ledger": "3483d10010cdb3dcd1e51370524771f7c663e3c13d6bd76881281bb07a168eb4",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.514304651413113e-05,
+        "period_residual_kg": -0.03560668936552247,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.833042425569147e-05,
+        "period_residual_kg": -1.0883402018807828,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "456789",
+    "map_unit": 2487278,
+    "treatment": 227,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "d867bff5bf19be8147a181dcdcaeaeb50832a80454bc05c24e68bc46c41b34ca",
+    "fertilizer": "71cdf75b2fd6eb1bab83abb07ab2023f9614b9a4c9f9e9829b32ebf8daf590d9",
+    "soil": "c00551fd653688d325db6d3ee81f6871d95cd0ae2f8806f139d89f62522a473a",
+    "climate": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+    "ledger": "a00d8fa4c858a0ba6a99493b7ccfe424d01f0367e81c050d6fdec554890aa1fc",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.7469417545944452e-05,
+        "period_residual_kg": -0.05312058336130576,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.014552491251379e-05,
+        "period_residual_kg": -1.0992150454735565,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "456789",
+    "map_unit": 2487278,
+    "treatment": 228,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "d867bff5bf19be8147a181dcdcaeaeb50832a80454bc05c24e68bc46c41b34ca",
+    "fertilizer": "6b436884498c9f91b0d0278a8efb5f8cdfb26f3363a8b9720bf91d97cf187173",
+    "soil": "c00551fd653688d325db6d3ee81f6871d95cd0ae2f8806f139d89f62522a473a",
+    "climate": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+    "ledger": "f51b5a3b53b5e6894ac2c44a24a0da5e61874d1d0af22a8644ed8213de26949e",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.4750670206685754e-05,
+        "period_residual_kg": -0.020190025221381802,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.198150367708877e-05,
+        "period_residual_kg": -1.0919192918324825,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "106152",
+    "map_unit": 68497,
+    "treatment": 223,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "e28776aacadaf53d0dd5d6d352c85d482ab6b20ac675528ad7c3ce6498b42384",
+    "fertilizer": "36bdb868914408f0ffe72d87ac93a29cf617a332069983fcd6f84a961c2e712c",
+    "soil": "f5672388809b2e587741c518c6daad5eb98d8d8fe50b7e81045fe4bbec1b5f9d",
+    "climate": "f75b249b969e099734044a355a54aa08594e89a49e6ca893e759d7bfcb299986",
+    "ledger": "2db2ff03db1b5d7669cd55c5351d133c3f4dbe2e3411bd7feb3c5c34d43f9d27",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.737331890878547e-05,
+        "period_residual_kg": -0.03700252497947076,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.424734237953089e-05,
+        "period_residual_kg": -1.0972552939097113,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "106152",
+    "map_unit": 68497,
+    "treatment": 224,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "e28776aacadaf53d0dd5d6d352c85d482ab6b20ac675528ad7c3ce6498b42384",
+    "fertilizer": "f32969181fccabe99f69acecd982a657ba94d5b4f7dbcf2e49caa1b6b7c4b487",
+    "soil": "f5672388809b2e587741c518c6daad5eb98d8d8fe50b7e81045fe4bbec1b5f9d",
+    "climate": "f75b249b969e099734044a355a54aa08594e89a49e6ca893e759d7bfcb299986",
+    "ledger": "c9d7b652eb311409e48806e4c4d7c5c5fbdc08f21d40167b52584a103b0aff74",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.0494433329076855e-05,
+        "period_residual_kg": -0.02222158976655919,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.582001378774294e-05,
+        "period_residual_kg": -1.1054582084907452,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "106152",
+    "map_unit": 68497,
+    "treatment": 225,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "e660dc145c915ee940abbed8870c693f290e8f715fe7c7d8127e9a7d13d733b5",
+    "fertilizer": "9b4b7503e1406ad605b81135658c4f247dc13f3593df5b8282120b876640ab08",
+    "soil": "61055653195de18f9b66907bc88e76d5d41a052dc90b6dd950cbd2fdb9d4253a",
+    "climate": "f75b249b969e099734044a355a54aa08594e89a49e6ca893e759d7bfcb299986",
+    "ledger": "336d5b4235b18e27e3f8025244e8de50c876c8e2f807d808372e2ddbced427ac",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.2793036205115413e-05,
+        "period_residual_kg": -0.02554623291507596,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 4.524788892013021e-05,
+        "period_residual_kg": -1.151193621140692,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "106152",
+    "map_unit": 68497,
+    "treatment": 226,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "e660dc145c915ee940abbed8870c693f290e8f715fe7c7d8127e9a7d13d733b5",
+    "fertilizer": "83642447c4e6ad3e3f2021ed09d30dd7cdd4e870b2cabc8d27b4d9cc6fbab0a8",
+    "soil": "61055653195de18f9b66907bc88e76d5d41a052dc90b6dd950cbd2fdb9d4253a",
+    "climate": "f75b249b969e099734044a355a54aa08594e89a49e6ca893e759d7bfcb299986",
+    "ledger": "0c4eae46dca41c8d23bcb5d35e40beddda646541f6aa7270ee2a4c65ed1f45d8",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.1242266825538536e-05,
+        "period_residual_kg": -0.023931029514642432,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 7.135282794479281e-05,
+        "period_residual_kg": -1.1270896134240047,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "106152",
+    "map_unit": 68497,
+    "treatment": 227,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "4c10996254f7abe0facf546209f91d6bc2e8128867d703b875359c0707fa6933",
+    "fertilizer": "71cdf75b2fd6eb1bab83abb07ab2023f9614b9a4c9f9e9829b32ebf8daf590d9",
+    "soil": "d64b10a98f212d097fb0fba6000f6b211edeef99cddb84689048b6bf25d85cfb",
+    "climate": "f75b249b969e099734044a355a54aa08594e89a49e6ca893e759d7bfcb299986",
+    "ledger": "107fc263468d4c511dfa251113058393ed51d4cf623dbe351d54c25d40db42d4",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.169174945265695e-05,
+        "period_residual_kg": -0.02248810855235206,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 4.554681072477251e-05,
+        "period_residual_kg": -1.1039148175068476,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "106152",
+    "map_unit": 68497,
+    "treatment": 228,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "4c10996254f7abe0facf546209f91d6bc2e8128867d703b875359c0707fa6933",
+    "fertilizer": "6b436884498c9f91b0d0278a8efb5f8cdfb26f3363a8b9720bf91d97cf187173",
+    "soil": "d64b10a98f212d097fb0fba6000f6b211edeef99cddb84689048b6bf25d85cfb",
+    "climate": "f75b249b969e099734044a355a54aa08594e89a49e6ca893e759d7bfcb299986",
+    "ledger": "9559725c1c8069a7b03ee48c2bbb5fe6c53a16b41996960269b644cff8b6cf97",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.0843092215727665e-05,
+        "period_residual_kg": -0.02757949368970003,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 4.308310235501267e-05,
+        "period_residual_kg": -1.108170559163682,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "106152",
+    "map_unit": 68563,
+    "treatment": 223,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "e28776aacadaf53d0dd5d6d352c85d482ab6b20ac675528ad7c3ce6498b42384",
+    "fertilizer": "36bdb868914408f0ffe72d87ac93a29cf617a332069983fcd6f84a961c2e712c",
+    "soil": "0f8a51f20e1a5bd0d992802e1ed8b7e9b498ef47e78a59a5f1ad52f26613490c",
+    "climate": "f75b249b969e099734044a355a54aa08594e89a49e6ca893e759d7bfcb299986",
+    "ledger": "21b849824807a6fb41582faa2bf8835d884b6ad744d716b527e9300889fef1ac",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.5448936639804742e-05,
+        "period_residual_kg": -0.042113396877539344,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.933300028322265e-05,
+        "period_residual_kg": -1.0490334221212834,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "106152",
+    "map_unit": 68563,
+    "treatment": 224,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "e28776aacadaf53d0dd5d6d352c85d482ab6b20ac675528ad7c3ce6498b42384",
+    "fertilizer": "f32969181fccabe99f69acecd982a657ba94d5b4f7dbcf2e49caa1b6b7c4b487",
+    "soil": "0f8a51f20e1a5bd0d992802e1ed8b7e9b498ef47e78a59a5f1ad52f26613490c",
+    "climate": "f75b249b969e099734044a355a54aa08594e89a49e6ca893e759d7bfcb299986",
+    "ledger": "054f450c50e74a6c407feaf29b9951cd9118dc73efb021db2a65fcea9b9db2fa",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.68284093181137e-05,
+        "period_residual_kg": -0.020835279203311075,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.767195736756548e-05,
+        "period_residual_kg": -1.0189704902963967,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "106152",
+    "map_unit": 68563,
+    "treatment": 225,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "e660dc145c915ee940abbed8870c693f290e8f715fe7c7d8127e9a7d13d733b5",
+    "fertilizer": "9b4b7503e1406ad605b81135658c4f247dc13f3593df5b8282120b876640ab08",
+    "soil": "2d88811c32cce351d5b2ba11511162405cf64294ea6ec8fca6a3aa3a524c60c4",
+    "climate": "f75b249b969e099734044a355a54aa08594e89a49e6ca893e759d7bfcb299986",
+    "ledger": "4faa264e0cfed750108965aaa3146e3f659537b400f0b97a2ff80af8c49deaba",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.4930736799433362e-05,
+        "period_residual_kg": -0.03502290094183991,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 5.4765223467256874e-05,
+        "period_residual_kg": -1.0986446800870908,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "106152",
+    "map_unit": 68563,
+    "treatment": 226,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "e660dc145c915ee940abbed8870c693f290e8f715fe7c7d8127e9a7d13d733b5",
+    "fertilizer": "83642447c4e6ad3e3f2021ed09d30dd7cdd4e870b2cabc8d27b4d9cc6fbab0a8",
+    "soil": "2d88811c32cce351d5b2ba11511162405cf64294ea6ec8fca6a3aa3a524c60c4",
+    "climate": "f75b249b969e099734044a355a54aa08594e89a49e6ca893e759d7bfcb299986",
+    "ledger": "8cb1eb238dacb8d28b7056f1f4d57d5084b76018b6c99d1f6421ba4149c1d1db",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.5345912035845686e-05,
+        "period_residual_kg": -0.025817733607254922,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 7.128915603971109e-05,
+        "period_residual_kg": -1.0690304431411732,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "106152",
+    "map_unit": 68563,
+    "treatment": 227,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "4c10996254f7abe0facf546209f91d6bc2e8128867d703b875359c0707fa6933",
+    "fertilizer": "71cdf75b2fd6eb1bab83abb07ab2023f9614b9a4c9f9e9829b32ebf8daf590d9",
+    "soil": "492a4824585b285ad85e4b0e5330976783265d2944f13b6763bde75fa2894f1c",
+    "climate": "f75b249b969e099734044a355a54aa08594e89a49e6ca893e759d7bfcb299986",
+    "ledger": "bb1b929224adda0c4e6eda7700d657ab6f910e52ab093375c3f91790ef30945a",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.327999436602113e-05,
+        "period_residual_kg": -0.027896936539036687,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.835443127783947e-05,
+        "period_residual_kg": -1.0774291618172356,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "106152",
+    "map_unit": 68563,
+    "treatment": 228,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "4c10996254f7abe0facf546209f91d6bc2e8128867d703b875359c0707fa6933",
+    "fertilizer": "6b436884498c9f91b0d0278a8efb5f8cdfb26f3363a8b9720bf91d97cf187173",
+    "soil": "492a4824585b285ad85e4b0e5330976783265d2944f13b6763bde75fa2894f1c",
+    "climate": "f75b249b969e099734044a355a54aa08594e89a49e6ca893e759d7bfcb299986",
+    "ledger": "0d6585995ae8fab14c2c16436769eae29a58a64d954465005dd9d4459ebaf9cb",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.021186810452491e-05,
+        "period_residual_kg": -0.021963277002214454,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.188494808156975e-05,
+        "period_residual_kg": -1.0441903993769301,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "106152",
+    "map_unit": 68483,
+    "treatment": 223,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "60f39d00684dab3f93cbc31f008a3dca43a24b4ea77dc3c759ac88e7e90a169e",
+    "fertilizer": "36bdb868914408f0ffe72d87ac93a29cf617a332069983fcd6f84a961c2e712c",
+    "soil": "24cf66058d159ca73ae47cf5c9ad9953bb5a31992cbd8fd80b1b68b2b0f6f7dc",
+    "climate": "f75b249b969e099734044a355a54aa08594e89a49e6ca893e759d7bfcb299986",
+    "ledger": "58013ac122369f0deb2b46bc54c04ef68172a257d54b40b7905c01dc7bdb2ba5",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 3.2506541174370795e-05,
+        "period_residual_kg": -0.007766094458929729,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.061831663828343e-05,
+        "period_residual_kg": -1.0626979378289434,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "106152",
+    "map_unit": 68483,
+    "treatment": 224,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "60f39d00684dab3f93cbc31f008a3dca43a24b4ea77dc3c759ac88e7e90a169e",
+    "fertilizer": "f32969181fccabe99f69acecd982a657ba94d5b4f7dbcf2e49caa1b6b7c4b487",
+    "soil": "24cf66058d159ca73ae47cf5c9ad9953bb5a31992cbd8fd80b1b68b2b0f6f7dc",
+    "climate": "f75b249b969e099734044a355a54aa08594e89a49e6ca893e759d7bfcb299986",
+    "ledger": "6bc5969682eb5ecfcecee476bddecdf957d77bd0bc4a5ee8ef1b68abaf8f0f25",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 3.395483190615778e-05,
+        "period_residual_kg": -0.003778356527618598,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.756567881893716e-05,
+        "period_residual_kg": -1.0759986068828766,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "106152",
+    "map_unit": 68483,
+    "treatment": 225,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "075684d915793c9db7e6162a82c60f5ae0a50226e85e0efff22f141c8711c283",
+    "fertilizer": "9b4b7503e1406ad605b81135658c4f247dc13f3593df5b8282120b876640ab08",
+    "soil": "38e2c60f56bc6b07998f6a2a5e0244362a0c62f4bc3216fda4c3a57ec3102649",
+    "climate": "f75b249b969e099734044a355a54aa08594e89a49e6ca893e759d7bfcb299986",
+    "ledger": "0bbc908c6fe634283fc4dd9c84a3c08df899a1e77b5a691585873031e7589034",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 3.443045079620788e-05,
+        "period_residual_kg": -0.034852106698963325,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.124542414909229e-05,
+        "period_residual_kg": -1.1130432929498966,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "106152",
+    "map_unit": 68483,
+    "treatment": 226,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "075684d915793c9db7e6162a82c60f5ae0a50226e85e0efff22f141c8711c283",
+    "fertilizer": "83642447c4e6ad3e3f2021ed09d30dd7cdd4e870b2cabc8d27b4d9cc6fbab0a8",
+    "soil": "38e2c60f56bc6b07998f6a2a5e0244362a0c62f4bc3216fda4c3a57ec3102649",
+    "climate": "f75b249b969e099734044a355a54aa08594e89a49e6ca893e759d7bfcb299986",
+    "ledger": "ec925d062a37e81edeffacd7516fe35940177c0fde2d8c1171379bf50c8c878b",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 3.353985084686428e-05,
+        "period_residual_kg": -0.008308638047310524,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 5.781282379757613e-05,
+        "period_residual_kg": -1.0990269266055748,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "106152",
+    "map_unit": 68483,
+    "treatment": 227,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "8981a7f4c718a6424272e39ae91d834a8c5932c6c5796c1e36d1ca1d413a27ad",
+    "fertilizer": "71cdf75b2fd6eb1bab83abb07ab2023f9614b9a4c9f9e9829b32ebf8daf590d9",
+    "soil": "d3be12654f28f72723ad27af2a6f43646c2091a470f8071e10292ef26b69c57e",
+    "climate": "f75b249b969e099734044a355a54aa08594e89a49e6ca893e759d7bfcb299986",
+    "ledger": "650d8b5882688265a97986e940746ef09134e783f7dd942bad6913d8d0ffa6e7",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 3.3453674404881895e-05,
+        "period_residual_kg": -0.03732219939411152,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 4.984132101526484e-05,
+        "period_residual_kg": -1.160016552928937,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "106152",
+    "map_unit": 68483,
+    "treatment": 228,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "8981a7f4c718a6424272e39ae91d834a8c5932c6c5796c1e36d1ca1d413a27ad",
+    "fertilizer": "6b436884498c9f91b0d0278a8efb5f8cdfb26f3363a8b9720bf91d97cf187173",
+    "soil": "d3be12654f28f72723ad27af2a6f43646c2091a470f8071e10292ef26b69c57e",
+    "climate": "f75b249b969e099734044a355a54aa08594e89a49e6ca893e759d7bfcb299986",
+    "ledger": "f7dcedfa0a1bb778a6bf41a8e91f0c36acca802113fc16e2e01cae89034bd22f",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 3.5448709240881726e-05,
+        "period_residual_kg": -0.01636062954639783,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 7.939370334497653e-05,
+        "period_residual_kg": -1.106610467532164,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "106152",
+    "map_unit": 2487278,
+    "treatment": 223,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "b256cbccc6f16a786bbdaef088e4eca2162d5b028e0ab610b1f126124b3af161",
+    "fertilizer": "36bdb868914408f0ffe72d87ac93a29cf617a332069983fcd6f84a961c2e712c",
+    "soil": "480cd5afc48d1a2c23c965095826d5a747735b41c5d491ee49a067b839c4eb13",
+    "climate": "f75b249b969e099734044a355a54aa08594e89a49e6ca893e759d7bfcb299986",
+    "ledger": "5fc4d007815ec54b48c0f6963f8d99770d3503c743487d4eb53302eb011eef5d",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.7017151296604425e-05,
+        "period_residual_kg": -0.025753125148185063,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.932654650881886e-05,
+        "period_residual_kg": -1.1074686931897304,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "106152",
+    "map_unit": 2487278,
+    "treatment": 224,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "b256cbccc6f16a786bbdaef088e4eca2162d5b028e0ab610b1f126124b3af161",
+    "fertilizer": "f32969181fccabe99f69acecd982a657ba94d5b4f7dbcf2e49caa1b6b7c4b487",
+    "soil": "480cd5afc48d1a2c23c965095826d5a747735b41c5d491ee49a067b839c4eb13",
+    "climate": "f75b249b969e099734044a355a54aa08594e89a49e6ca893e759d7bfcb299986",
+    "ledger": "f89c36891c95a83d483a2673949b593a65e3ddc1fd68cd62436bbd52a3f0164f",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.7417842829891015e-05,
+        "period_residual_kg": -0.019525934498233255,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 7.0664391387254e-05,
+        "period_residual_kg": -1.0712679933353684,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "106152",
+    "map_unit": 2487278,
+    "treatment": 225,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "27aee68076140f8163bd07bf4fa67d5ea794cda2e717b91ce6ba07f45ef30ba7",
+    "fertilizer": "9b4b7503e1406ad605b81135658c4f247dc13f3593df5b8282120b876640ab08",
+    "soil": "7f2fdcedc97be3fbb47eb867f467f16719258b4c8b983f07fd94cf0bc8029f60",
+    "climate": "f75b249b969e099734044a355a54aa08594e89a49e6ca893e759d7bfcb299986",
+    "ledger": "aa1dc957bec0d280911c6cec477345fb2134bf9b68bd15feebd0789c1b246438",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.9420973305605003e-05,
+        "period_residual_kg": -0.03735599004721735,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.290190368929416e-05,
+        "period_residual_kg": -1.1421779976576545,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "106152",
+    "map_unit": 2487278,
+    "treatment": 226,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "27aee68076140f8163bd07bf4fa67d5ea794cda2e717b91ce6ba07f45ef30ba7",
+    "fertilizer": "83642447c4e6ad3e3f2021ed09d30dd7cdd4e870b2cabc8d27b4d9cc6fbab0a8",
+    "soil": "7f2fdcedc97be3fbb47eb867f467f16719258b4c8b983f07fd94cf0bc8029f60",
+    "climate": "f75b249b969e099734044a355a54aa08594e89a49e6ca893e759d7bfcb299986",
+    "ledger": "c01dd9cf6b38291f04865cbf08779f4e8407fb76d7bff29d63abd74dc814380e",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.5588446760593797e-05,
+        "period_residual_kg": -0.0166953716907301,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 6.69774772177334e-05,
+        "period_residual_kg": -1.1041803321845691,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "106152",
+    "map_unit": 2487278,
+    "treatment": 227,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "d867bff5bf19be8147a181dcdcaeaeb50832a80454bc05c24e68bc46c41b34ca",
+    "fertilizer": "71cdf75b2fd6eb1bab83abb07ab2023f9614b9a4c9f9e9829b32ebf8daf590d9",
+    "soil": "4f26ae459ad0c93b24624c2f59b775483243023caed504104dcaa3e4d39e57d3",
+    "climate": "f75b249b969e099734044a355a54aa08594e89a49e6ca893e759d7bfcb299986",
+    "ledger": "1aafe8ad63de89aaede4508a5809a908ee8ff937cc4aa4177ae040ad12b532c3",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.4720026885916013e-05,
+        "period_residual_kg": -0.026751312863780186,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 4.1487757243885426e-05,
+        "period_residual_kg": -1.1515740030235975,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  },
+  {
+    "station": "106152",
+    "map_unit": 2487278,
+    "treatment": 228,
+    "binary": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+    "management": "d867bff5bf19be8147a181dcdcaeaeb50832a80454bc05c24e68bc46c41b34ca",
+    "fertilizer": "6b436884498c9f91b0d0278a8efb5f8cdfb26f3363a8b9720bf91d97cf187173",
+    "soil": "4f26ae459ad0c93b24624c2f59b775483243023caed504104dcaa3e4d39e57d3",
+    "climate": "f75b249b969e099734044a355a54aa08594e89a49e6ca893e759d7bfcb299986",
+    "ledger": "4a99b68946b1d5c5c2579c3b00366f7ccffed2ed7a7cc9e3190242f6c9a283ee",
+    "closure": {
+      "N": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 2.9635833016072866e-05,
+        "period_residual_kg": -0.03222151706722798,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      },
+      "P": {
+        "daily": "passed",
+        "period": "passed",
+        "max_daily_abs_kg_ha": 7.33583565306617e-05,
+        "period_residual_kg": -1.0732781300421266,
+        "external_burial": {
+          "checked_days": 10957,
+          "nonzero_days": 0
+        }
+      }
+    }
+  }
+]

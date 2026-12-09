@@ -1,4 +1,38 @@
-# Palouse fallow rotation tillage study
+# Palouse Agriculture crop rotation study
+
+## Annual cropping · winter wheat, spring barley and field pea
+
+Each case begins with winter wheat. Means include ten harvests of each crop over 30 years, including the initial wheat. Reference applies 90 lb N/ac to wheat after pea and 60 to barley after wheat. Reduced applies 45 and 30. Pea receives zero direct N. The wheat rates are provisional.
+
+### Regional means across twelve climate–soil combinations
+
+| Key | Tillage | N | Wheat (t/ha) | Barley (t/ha) | Pea (t/ha) | Runoff (mm/yr) | Sediment (t/ha/yr) |
+|---:|---|---|---:|---:|---:|---:|---:|
+| 223 | conventional | Reference | 3.72 | 1.25 | 1.48 | 70.2 | 0.796 |
+| 224 | conventional | Reduced | 2.91 | 0.73 | 1.52 | 74.0 | 0.978 |
+| 225 | mulch | Reference | 4.14 | 1.13 | 1.52 | 51.2 | 0.090 |
+| 226 | mulch | Reduced | 3.32 | 0.63 | 1.57 | 54.8 | 0.179 |
+| 227 | no-till | Reference | 3.98 | 1.28 | 2.77 | 24.0 | 0.003 |
+| 228 | no-till | Reduced | 3.12 | 0.72 | 2.80 | 28.8 | 0.003 |
+
+### Pullman on SSURGO map unit 68563
+
+| Key | Tillage | N | Wheat (t/ha) | Barley (t/ha) | Pea (t/ha) | Runoff (mm/yr) | Sediment (t/ha/yr) |
+|---:|---|---|---:|---:|---:|---:|---:|
+| 223 | conventional | Reference | 4.04 | 0.85 | 0.86 | 86.3 | 0.462 |
+| 224 | conventional | Reduced | 3.21 | 0.53 | 0.88 | 89.1 | 0.571 |
+| 225 | mulch | Reference | 4.60 | 0.72 | 0.88 | 62.2 | 0.192 |
+| 226 | mulch | Reduced | 3.71 | 0.43 | 0.89 | 65.8 | 0.269 |
+| 227 | no-till | Reference | 4.53 | 0.87 | 1.91 | 29.0 | 0.005 |
+| 228 | no-till | Reduced | 3.59 | 0.51 | 1.91 | 34.4 | 0.005 |
+
+Of 2,160 harvests, 2,160 produced measurable grain and exported N and P. 144 of 144 nutrient checks passed both daily and full-period tolerances. After pea harvest, wheat showed autumn growth in 720 of 720 seasons. Runoff and sediment are 30-year means from event output at the hillslope outlet. PCW cropped rows are 0.8–1.2 m wide. The regional fallow decks use narrower drills. Sowing dates and geometry vary with tillage, and the modeled yields lack field calibration. [Annual harvests](pcw-annual.csv) · [Native receipts](pcw-receipts.json)
+
+## Annual cropping · spring lentil and winter wheat
+
+The Hangman mixed-tillage pair remains a separate annual option (222 Reference, 221 Reduced). The earlier yield investigation found that the original calendar planted and harvested wheat on the same simulated day. Correcting the calendar restored wheat yield. The regional PCW comparison above uses the supplied three-crop sequence.
+
+## Regional study of cropping with managed fallow
 
 **wepp_261204_wqbeta5, revision 6.** Each case replays the regional project's prepared inputs with the vendored hillslope and watershed binaries. Climate and soil come from the archived project. Crop management and fertilizer schedules were regenerated from the selected catalog and checked against the prepared inputs.
 
@@ -11,9 +45,11 @@ The study crosses three station climates, four SSURGO soils, three fallow freque
 | Sediment (t/ha) | 20-year mean | 72 | 0 | 0 |
 | Sediment (t/ha) | Annual | 496 | 616 | 328 |
 
-## Treatment means
+## Treatment means by crop rotation
 
 Entries average the same eligible station–soil combinations across the three tillage treatments within each frequency and N rate. Annual N applications are grouped by calendar year. Water and sediment refer to hillslope delivery. Surface N export combines dissolved runoff and sediment-associated N, and vertical N is flux across the bottom soil layer.
+
+### Wheat, barley, lentil, barley and fallow · two fallows in ten
 
 | Fallows per decade | N level | Matched sites (of 12) | Tillage | N applied (kg/ha/yr) | Runoff (mm/yr) | Sediment (t/ha/yr) | Plant N uptake (kg/ha/yr) | Surface N (kg/ha/yr) | Vertical N (kg/ha/yr) |
 |---:|---|---:|---|---:|---:|---:|---:|---:|---:|
@@ -23,12 +59,22 @@ Entries average the same eligible station–soil combinations across the three t
 | 2 | Reduced | 12 | No-till | 20.06 | 38.43 | 0.0393 | 11.30 | 0.202 | 0.072 |
 | 2 | Reduced | 12 | Mulch | 20.06 | 53.18 | 0.1120 | 11.48 | 0.459 | 0.050 |
 | 2 | Reduced | 12 | Conventional | 20.06 | 61.19 | 0.5806 | 11.47 | 1.570 | 0.035 |
+
+### Wheat and barley · three fallows in ten
+
+| Fallows per decade | N level | Matched sites (of 12) | Tillage | N applied (kg/ha/yr) | Runoff (mm/yr) | Sediment (t/ha/yr) | Plant N uptake (kg/ha/yr) | Surface N (kg/ha/yr) | Vertical N (kg/ha/yr) |
+|---:|---|---:|---|---:|---:|---:|---:|---:|---:|
 | 3 | Reference | 12 | No-till | 48.76 | 28.10 | 0.0080 | 26.05 | 0.081 | 0.031 |
 | 3 | Reference | 12 | Mulch | 48.76 | 41.26 | 0.0527 | 26.20 | 0.247 | 0.022 |
 | 3 | Reference | 12 | Conventional | 48.76 | 59.22 | 0.4775 | 25.39 | 1.516 | 0.012 |
 | 3 | Reduced | 12 | No-till | 24.38 | 38.24 | 0.0309 | 13.71 | 0.176 | 0.049 |
 | 3 | Reduced | 12 | Mulch | 24.38 | 51.46 | 0.1129 | 13.83 | 0.470 | 0.035 |
 | 3 | Reduced | 12 | Conventional | 24.38 | 64.62 | 0.6836 | 13.61 | 1.990 | 0.022 |
+
+### Winter wheat alternating with fallow · five fallows in ten
+
+| Fallows per decade | N level | Matched sites (of 12) | Tillage | N applied (kg/ha/yr) | Runoff (mm/yr) | Sediment (t/ha/yr) | Plant N uptake (kg/ha/yr) | Surface N (kg/ha/yr) | Vertical N (kg/ha/yr) |
+|---:|---|---:|---|---:|---:|---:|---:|---:|---:|
 | 5 | Reference | 12 | No-till | 36.43 | 34.85 | 0.0274 | 22.34 | 0.169 | 0.023 |
 | 5 | Reference | 12 | Mulch | 36.43 | 47.85 | 0.1218 | 22.76 | 0.489 | 0.017 |
 | 5 | Reference | 12 | Conventional | 36.43 | 70.28 | 0.7802 | 21.84 | 2.289 | 0.009 |

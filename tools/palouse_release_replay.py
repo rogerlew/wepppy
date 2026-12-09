@@ -6,9 +6,10 @@ import json
 from pathlib import Path
 import shutil
 
+from tools.palouse_annual_trial import run_matrix as run_annual_matrix
 from tools.palouse_establishment_report import collect as establishment
 from tools.palouse_native_budget import digest, require
-from tools.palouse_tillage_report import collect, save_study, write_csv
+from tools.palouse_tillage_report import collect, publish, save_study, write_csv
 from tools.palouse_tillage_validation import FALLOW_TREATMENTS, MAP_UNITS, STATIONS
 from wepp_runner.wepp_runner import run_hillslope, run_watershed, wepp_bin_dir
 from wepppy.nodb.mods.weppwq.fertilizer import chemical_management
@@ -116,6 +117,9 @@ def main():
     cases, years, manifest, autumns = zip(*results[:-1], strict=True)
     save_study(args.output, list(cases), [row for rows in years for row in rows], list(manifest),
                [staging / name for name in names], staging / "ft-witness", fallow_matrix=True, checker=checker)
+    if args.binary == "wepp_261204_wqbeta5" and int(cases[0]["release_revision"]) == 6:
+        run_annual_matrix(staging, staging / "annual", args.output, checker, args.workers)
+        publish(args.output, list(cases), [row for rows in years for row in rows], fallow_matrix=True)
     write_csv(args.output / "autumns.csv", [row for case in autumns for row in case])
 
 
