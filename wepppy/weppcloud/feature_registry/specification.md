@@ -460,3 +460,5 @@ Palouse Agriculture is a WBT Internal Beta with its own group (`palouse-agricult
 ## Internal membership communications
 
 Administrators supply a recipient-visible reason for additions and removals. The affected account can manage future membership messages in Profile. New Internal statement acceptances receive an account receipt. The [notification contract](../../../docs/schemas/user-notifications-contract.md#internal-access-events) defines channels and scope.
+
+The Palouse Agriculture card permits the optional `wepp.multi_ofe` boolean at creation on the same group-protected preset. The default is single OFE. Selecting multiple OFEs exposes the parent-project buffer settings and retains the same Internal acknowledgment and group checks.

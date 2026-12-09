@@ -50,6 +50,8 @@ Reference and Reduced N are paired management assumptions for comparing modeled 
 
 The historical audit used a Forest WEPP-WQ release that could credit incorporated straw with additional N and P. That mechanism confounds earlier estimates of fertilizer response and denitrification. Rerun affected tillage scenarios on the corrected pair before interpreting absolute losses. The [residue accounting decision](../adrs/ADR-0173-forest-wq-tillage-residue-accounting.md) documents the diagnostic mass balance. The independent [agronomy review](../work-packages/20261206_palouse_fallow_tillage/artifacts/agronomy-review.md) records the fixed barley harvest date and simulated straw-to-grain ratio as field-calibration limits.
 
-## Parent and Omni toe buffers (planned multi-OFE preset)
+## Parent and Omni toe buffers
 
 Use the single-OFE hillslope classification for the parent. On hillslopes with a buffer, apply the selected buffer management to the terminal OFE and exclude it from agricultural rotations and their fertilizer schedules. Each Omni Agriculture scenario inherits the parent’s buffer management and geometry, including the OFE count and every segment length. This keeps the treated area comparable when testing rotation, tillage, or fertilizer. A strip-width comparison requires separate parent projects.
+
+The optional multi-OFE setting on the Palouse Agriculture creation form uses the same preset and access group. Landuse selects catalog key 200 (established perennial grass). Subcatchments controls buffer placement and length. Use the requested length on the terminal OFE, or the whole profile when it is shorter. Only eligible side hillslopes receive buffers.
