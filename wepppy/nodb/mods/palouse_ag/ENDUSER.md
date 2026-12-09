@@ -48,6 +48,14 @@ Each crop treatment bundles the crop sequence, field operations, and dated ferti
 
 Omni uses the original cropland selection from **Build Landuse** for both scenarios. For example, if you change an NLCD pasture hillslope to wheat in **Modify Landuse**, it keeps that wheat treatment in both scenarios. To change which hillslopes receive the alternative, correct the source landcover and rebuild.
 
+### Comparing treatments with a toe buffer
+
+The current Palouse Agriculture beta models one overland flow element (OFE) per hillslope. In the planned multi-OFE workflow, the parent project controls the buffer at the foot of the hillslope. **Subcatchments → Target buffer length (m)** sets the distance runoff travels through the strip. **Landuse → Select landuse for buffer** sets its cover.
+
+Every Omni Agriculture scenario inherits the parent’s buffer cover and length and uses the same OFE count and lengths. The selected rotation, tillage, and fertilizer apply only to the agricultural area upslope of the buffer. The toe keeps its buffer management and receives none of the crop rotation’s fertilizer applications.
+
+**Use separate projects to compare strip widths.** For example, set up one parent with a 10 m buffer and another with a 20 m buffer. Use the same watershed, buffer cover, climate, soils, and crop treatment in both. Within either project, use Omni to compare rotations, tillage, or fertilizer rates at that project’s fixed strip width.
+
 ## Read costs and losses on the same area
 
 The comparison report is in beta. Feedback is welcome, especially if a treatment label is unclear or a result differs from what you see in the field. Include the treatments you compared, the reporting years, and the value and units in question. [Contact details for the WEPPcloud team](../../../weppcloud/routes/usersum/weppcloud/user-guide.md#help-and-feedback)
