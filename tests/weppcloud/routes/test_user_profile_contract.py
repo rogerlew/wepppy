@@ -78,6 +78,7 @@ def profile_renderer() -> tuple[Flask, Environment]:
                 "weppcloud_site.diagnostics": "/diagnostics/",
                 "user.mint_profile_token": "/profile/mint-token",
                 "user.preferences": "/preferences",
+                "user.profile": "/profile",
                 "user.internal_access_acknowledge": "/profile/internal-access/acknowledge",
                 "user.poweruser_onboarding": "/profile/poweruser",
                 "user.notification_preferences": "/profile/notifications",
