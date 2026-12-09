@@ -47,6 +47,7 @@ _FALSE_VALUES = frozenset({"", "0", "false", "no", "off"})
 _PRESET_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]*$")
 _OVERRIDE_VALIDATORS: Mapping[str, tuple[str, frozenset[str]]] = MappingProxyType(
     {
+        "wepp.multi_ofe": ("boolean", frozenset({"true", "false"})),
         "general.dem_db": ("string", frozenset({"ned1/2016"})),
         "unitizer.is_english": ("boolean", frozenset({"true", "false"})),
         "watershed.delineation_backend": ("string", frozenset({"wbt"})),

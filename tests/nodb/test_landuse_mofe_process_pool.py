@@ -563,3 +563,21 @@ def test_corine_mofe_synthesis_does_not_reuse_an_upload_management_with_the_same
     assert "Broad-leaved forest" in (run_dir / "landuse" / "hill_101.mofe.man").read_text()
     assert previous.desc != landuse.managements["23"].desc
     assert landuse.managements["25"].desc == "Mixed forest"
+
+
+def test_palouse_parent_and_treatment_keep_buffer_only_on_side_hills(tmp_path, monkeypatch):
+    raster = {hill: {"1": "81", "2": "81"} for hill in ("21", "22")}
+    managers = {key: _ManagementSummaryStub(key) for key in ("81", "200", "223", "224")}
+    landuse, _ = _make_landuse_fixture(
+        tmp_path, monkeypatch, run_name="palouse", domlc_d=raster, managements=managers,
+        mods=["palouse_ag"], mofe_buffer=True, buffer_selection=200,
+    )
+    monkeypatch.setattr(landuse_module, "_write_mofe_management_file_task", _write_task_snapshot)
+    monkeypatch.setattr(landuse_module, "createProcessPoolExecutor", lambda **kwargs: _InlineProcessPoolExecutor())
+    landuse.domlc_d = {"21": "223", "22": "223"}
+    landuse._build_multiple_ofe()
+    assert landuse.domlc_mofe_d == {"21": {"1": "223", "2": "223"}, "22": {"1": "223", "2": "200"}}
+
+    treated = {hill: {"1": "224", "2": "224"} for hill in raster}
+    landuse._build_multiple_ofe(domlc_mofe_override=treated)
+    assert landuse.domlc_mofe_d == {"21": {"1": "224", "2": "224"}, "22": {"1": "224", "2": "200"}}

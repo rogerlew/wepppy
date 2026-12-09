@@ -1338,7 +1338,8 @@ def test_palouse_captcha_cannot_create_project(create_client, monkeypatch):
 
 
 @pytest.mark.parametrize("writer", ["0", "1"])
-def test_palouse_direct_creation_uses_current_group_and_acknowledgment(create_client, monkeypatch, writer):
+@pytest.mark.parametrize("multi_ofe", [False, True])
+def test_palouse_direct_creation_uses_current_group_and_acknowledgment(create_client, monkeypatch, writer, multi_ofe):
     from wepppy.microservices.rq_engine import feature_access
     from wepppy.weppcloud.utils import feature_access_runtime
     from wepppy.weppcloud.utils.feature_access import VerifiedPrincipal
@@ -1361,6 +1362,7 @@ def test_palouse_direct_creation_uses_current_group_and_acknowledgment(create_cl
     monkeypatch.setattr(feature_access_runtime._LazyStore, "membership", membership)
     def submit():
         return client.post("/create/", data={"config": "palouse-agriculture", "rq_token": "verified",
+                                              **({"wepp:multi_ofe": "true"} if multi_ofe else {}),
                                               "creation_idempotency_key": "12345678-1234-4234-9234-123456789abc"},
                            follow_redirects=False)
 
@@ -1370,7 +1372,14 @@ def test_palouse_direct_creation_uses_current_group_and_acknowledgment(create_cl
     assert not captured
     state = (True, True)
     assert submit().status_code == 303
-    assert captured["cfg"] == "palouse-agriculture.cfg"
+    if writer == "1":
+        assert captured["cfg"] == "palouse-agriculture.cfg"
+        resolved = Path(captured["wd"]) / captured["cfg"]
+        from wepppy.project_config_serialization import parse_config_text
+        assert parse_config_text(resolved.read_text())["wepp"]["multi_ofe"] is multi_ofe
+    else:
+        suffix = "?wepp:multi_ofe=true" if multi_ofe else ""
+        assert captured["cfg"] == f"palouse-agriculture.cfg{suffix}"
     assert captured["overlays"][0]["id"] == "caf-aec-2017"
     captured.clear()
     state = (False, True)

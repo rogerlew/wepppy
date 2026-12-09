@@ -382,7 +382,7 @@ overrides = ["general.dem_db", "unitizer.is_english", "watershed.delineation_bac
 
 [[presets]]
 id = "palouse-agriculture"
-overrides = ["general.dem_db", "unitizer.is_english", "nodb.apply_nodir"]
+overrides = ["wepp.multi_ofe", "general.dem_db", "unitizer.is_english", "nodb.apply_nodir"]
 
 [[presets]]
 id = "palouse"

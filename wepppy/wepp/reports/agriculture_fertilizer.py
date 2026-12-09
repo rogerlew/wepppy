@@ -1,4 +1,4 @@
-"""Recover purchased nitrogen from executed single-OFE Palouse inputs."""
+"""Recover purchased nitrogen from executed Palouse inputs."""
 
 from __future__ import annotations
 
@@ -21,10 +21,51 @@ def _local_file(directory: Path, name: str) -> Path:
     return path
 
 
-def _applications(runs: Path, hill_id: int):
+def _strip_layout(runs: Path, hill_id: int, manifest):
+    """Validate the homogeneous cropped area and optional terminal grass strip."""
+    count = int(manifest[16])
+    if count < 1 or len(manifest) != 17 + 6 * count:
+        raise ValueError("Incomplete Palouse OFE manifest.")
+    schedules = [_local_file(runs, manifest[20 + 6 * index].strip()).read_text().splitlines()
+                 for index in range(count)]
+    grass = schedules[-1][2] == "Unfertilized grass"
+    cropped = count - int(grass)
+    if not cropped or any(schedule != schedules[0] for schedule in schedules[:cropped]):
+        raise ValueError("Expected one common crop treatment on the cropped area.")
+    if count > 1:
+        physical, originals = _read_prepared_management(_local_file(runs, f"p{hill_id}.man"))
+        if physical.nofe != count:
+            raise ValueError("Management and chemistry have different OFE counts.")
+        yearly = {loop.name: loop.data for loop in physical.years}
+        for rotation in physical.man.loops:
+            for year in rotation.years:
+                crop = [r.loop_name for r in year[0].manindx]
+                if any([r.loop_name for r in segment.manindx] != crop for segment in year[1:cropped]):
+                    raise ValueError("Management differs across cropped OFEs.")
+                if grass:
+                    for ref in year[-1].manindx:
+                        operation = yearly[ref.loop_name]
+                        plant = operation.itype.loop_name
+                        original = originals.get(plant, plant)
+                        if operation.imngmt != 2 or original not in ("bromegr1", f"OFE{count}_bromegr1"):
+                            raise ValueError("Expected an established grass toe in the executed management.")
+    fraction = 1.0
+    if grass:
+        if len(schedules[-1]) != 10 or int(schedules[-1][6]) != 0:
+            raise ValueError("Expected zero fertilizer operations on the toe.")
+        from wepppy.topo.watershed_abstraction.slope_file import mofe_distance_fractions
+        boundaries = mofe_distance_fractions(_local_file(runs, f"p{hill_id}.slp"))
+        if len(boundaries) != count + 1 or not all(b > a for a, b in zip(boundaries, boundaries[1:])):
+            raise ValueError("Invalid filter strip geometry.")
+        fraction = float(boundaries[cropped])
+    return schedules[0], fraction
+
+
+def _applications(runs: Path, hill_id: int, cropped_fractions=None):
     manifest = _local_file(runs, f"p{hill_id}.wq").read_text().splitlines()
-    if len(manifest) != 23 or int(manifest[16]) != 1:
-        raise ValueError("Expected a single-OFE Palouse manifest.")
+    schedule, fraction = _strip_layout(runs, hill_id, manifest)
+    if cropped_fractions is not None:
+        cropped_fractions[hill_id] = fraction
     grades = {}
     analyses = {}
     for index, line in enumerate(_local_file(runs, manifest[8].strip()).read_text().splitlines()[10:], 1):
@@ -38,7 +79,6 @@ def _applications(runs: Path, hill_id: int):
         grades[index] = mineral_n + organic_n
         analyses[index] = tuple(columns[1:])
 
-    schedule = _local_file(runs, manifest[20].strip()).read_text().splitlines()
     if len(schedule) < 10 or int(schedule[6]) != len(schedule) - 10:
         raise ValueError("Incomplete dated fertilizer schedule.")
     events = {}
@@ -89,12 +129,14 @@ def _year_signatures(management):
 def _calendar(path, year_signatures=None):
     """Identify the actual plant, planting and harvest for each scenario in each year."""
     management, identities = _read_prepared_management(path)
-    if management.nofe != 1:
-        raise ValueError("Expected a single-OFE physical management.")
     if year_signatures is not None:
         year_signatures.extend(_year_signatures(management))
     years_by_name = {}
+    used = {ref.loop_name for rotation in management.man.loops
+            for year in rotation.years for ref in year[0].manindx}
     for year in management.years:
+        if year.name not in used:
+            continue
         operation = year.data
         plant = operation.itype.loop_name
         years_by_name[year.name] = (
@@ -228,10 +270,11 @@ def fertilizer_series(
     wd: Path, hill_id: int, treatment: dict, years: list[int],
     *, phase_identities: dict[tuple[int, str], str] | None = None,
     annual_identities: dict[int, str] | None = None,
+    cropped_fractions: dict[int, float] | None = None,
 ) -> tuple[dict[int, float], dict[tuple[int, str], float], str | None]:
     """Return kg N/ha per calendar year and complete receiving-crop occurrence.
 
-    Only single-OFE Palouse catalog treatments have a defined material budget.
+    Rates describe the cropped area of a uniform Palouse treatment.
     Missing or malformed inputs yield missing economics. Annual expenditure can
     still be verified when the crop phase or physical management is ambiguous.
     Optional identities describe the physical management and fertilizer operations
@@ -246,7 +289,7 @@ def fertilizer_series(
     if (wd / "wepp").is_symlink() or runs.is_symlink() or not years:
         return {}, {}, None
     try:
-        events, analyses = _applications(runs, hill_id)
+        events, analyses = _applications(runs, hill_id, cropped_fractions)
     except (OSError, UnicodeError, ValueError, IndexError, KeyError):
         return {}, {}, None
     annual = dict.fromkeys(years, 0.0)

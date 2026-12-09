@@ -125,7 +125,7 @@ def test_selection_receipt_supersedes_retained_chemistry_and_schedule(tmp_path, 
     observed_schedules = []
     observed_chemistry = []
 
-    def economics(root, hill, treatment, years, *, phase_identities, annual_identities):
+    def economics(root, hill, treatment, years, *, phase_identities, annual_identities, cropped_fractions):
         observed_schedules.append(hill)
         return {2009: 50.}, {}, None
 
@@ -146,7 +146,7 @@ def test_selection_receipt_supersedes_retained_chemistry_and_schedule(tmp_path, 
 def test_general_management_ignores_unmatched_hills_and_years(tmp_path, monkeypatch):
     from wepppy.wepp.reports import agriculture
 
-    def fertilizer(root, hill, treatment, years, *, phase_identities, annual_identities):
+    def fertilizer(root, hill, treatment, years, *, phase_identities, annual_identities, cropped_fractions):
         for year in years:
             annual_identities[year] = "wheat" if (hill, year) == (1, 2009) else "other"
         return dict.fromkeys(years, 60.), {}, "whole-run"

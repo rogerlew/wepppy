@@ -251,18 +251,22 @@ def _build_mofe_map_labels_python_legacy(
 
 
 def _segment_hillslope_mofe_task(
-    task_args: Tuple[str, str, float, bool, float, int]
+    task_args: Tuple[str, str, float, bool, float, int, bool]
 ) -> Tuple[str, int, float]:
     """Run MOFE slope segmentation for a single hillslope."""
-    topaz_id, slp_fn, target_length, apply_buffer, buffer_length, max_ofes = task_args
+    topaz_id, slp_fn, target_length, apply_buffer, buffer_length, max_ofes, palouse = task_args
     started = time.time()
     slope_file = SlopeFile(slp_fn)
-    n_segments = slope_file.segmented_multiple_ofe(
-        target_length=target_length,
-        apply_buffer=apply_buffer,
-        buffer_length=buffer_length,
-        max_ofes=max_ofes,
-    )
+    if apply_buffer and palouse:
+        from wepppy.nodb.mods.palouse_ag.buffer import segment_toe
+        n_segments = segment_toe(slope_file, target_length, buffer_length, max_ofes)
+    else:
+        n_segments = slope_file.segmented_multiple_ofe(
+            target_length=target_length,
+            apply_buffer=apply_buffer,
+            buffer_length=buffer_length,
+            max_ofes=max_ofes,
+        )
     elapsed = round(time.time() - started, 3)
     return topaz_id, int(n_segments), elapsed
 
@@ -729,7 +733,7 @@ class WatershedOperationsMixin:
             if int(_id) > 0
         }
 
-        task_args_list: List[Tuple[str, str, float, bool, float, int]] = []
+        task_args_list: List[Tuple[str, str, float, bool, float, int, bool]] = []
         for topaz_id, wat_ss in self.subs_summary.items():
             topaz_id_s = str(topaz_id)
             not_top = not str(topaz_id).endswith("1")
@@ -762,6 +766,7 @@ class WatershedOperationsMixin:
                     bool(self.mofe_buffer and not_top),
                     float(self.mofe_buffer_length),
                     int(max_ofes),
+                    "palouse_ag" in (getattr(self, "mods", ()) or ()),
                 )
             )
 

@@ -837,6 +837,7 @@
         {% if can_create_project %}
         <form class="wc-run-form" method="post" action="{{ create_action }}">
           <input type="hidden" name="config" value="palouse-agriculture">
+          <label><input type="checkbox" name="wepp:multi_ofe" value="true"> Model multiple OFEs per hillslope for toe buffers</label>
           <input type="hidden" name="unitizer:is_english" value="" data-unitizer-input>
           <button type="submit" class="pure-button wc-run-button" data-run-menu data-run-action="{{ create_action }}">Start Palouse Agriculture run</button>
         </form>

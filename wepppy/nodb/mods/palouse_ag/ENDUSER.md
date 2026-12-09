@@ -50,9 +50,9 @@ Omni uses the original cropland selection from **Build Landuse** for both scenar
 
 ### Comparing treatments with a toe buffer
 
-The current Palouse Agriculture beta models one overland flow element (OFE) per hillslope. In the planned multi-OFE workflow, the parent project controls the buffer at the foot of the hillslope. **Subcatchments → Target buffer length (m)** sets the distance runoff travels through the strip. **Landuse → Select landuse for buffer** sets its cover.
+To include a buffer, check **Model multiple OFEs per hillslope for toe buffers** before starting the project. An overland flow element (OFE) is a section of the hillslope. In the parent’s **Subcatchments** control, select **Apply buffers** before building subcatchments and set **Target buffer length (m)** to the distance runoff travels through the strip. The strip occupies the foot of each eligible side hillslope. A side hillslope shorter than the requested strip is entirely grass. **Landuse → Select landuse for buffer** sets its cover. The default, **Established perennial grass filter strip**, represents existing bromegrass with no mowing, grazing, tillage, or fertilizer applications.
 
-Every Omni Agriculture scenario inherits the parent’s buffer cover and length and uses the same OFE count and lengths. The selected rotation, tillage, and fertilizer apply only to the agricultural area upslope of the buffer. The toe keeps its buffer management and receives none of the crop rotation’s fertilizer applications.
+Every Omni Agriculture scenario inherits the parent’s buffer cover and length and uses the same OFE count and lengths. The selected rotation, tillage, and fertilizer apply only to the agricultural area upslope of the buffer. The toe keeps its buffer management and receives none of the crop rotation’s fertilizer applications. Fertilizer costs use cropped acres. Runoff, sediment and water-quality results use the full matched hillslope area, including the grass.
 
 **Use separate projects to compare strip widths.** For example, set up one parent with a 10 m buffer and another with a 20 m buffer. Use the same watershed, buffer cover, climate, soils, and crop treatment in both. Within either project, use Omni to compare rotations, tillage, or fertilizer rates at that project’s fixed strip width.
 

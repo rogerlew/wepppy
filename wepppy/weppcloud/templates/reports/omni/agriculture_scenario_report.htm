@@ -118,7 +118,7 @@
         {{ figure('annual', 'Annual fertilizer material cost') }}
         <div class="wc-table-wrapper">
           <table class="wc-table wc-table--dense wc-table--striped">
-            <caption>Annual average per matched agricultural area</caption>
+            <caption>Annual average per matched cropped area</caption>
             <thead><tr><th scope="col">Scenario and treatment</th><th scope="col">Applied N</th>
               <th scope="col">Material cost</th>{% if report.targets|length > 1 %}<th scope="col">Savings from reference</th>{% endif %}</tr></thead>
             <tbody>
@@ -170,7 +170,7 @@
       </section>
       <section class="wc-stack-sm" aria-labelledby="ag-wq-heading">
         <h2 id="ag-wq-heading">Water quality</h2>
-        <p>Modeled losses per agricultural area at the hillslope. A positive reduction means the scenario loses less than the reference.</p>
+        <p>Modeled losses per hectare or acre of matched agricultural hillslope, including any toe buffer. A positive reduction means the scenario loses less than the reference.</p>
         {{ measure_table('Nitrogen losses as N', [
           ('runoff_n','Nitrate-N in surface runoff','kg/ha/yr','sm-surface-density-annual'),
           ('sediment_n','Organic N carried by sediment','kg/ha/yr','sm-surface-density-annual'),

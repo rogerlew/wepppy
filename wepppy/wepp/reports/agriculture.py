@@ -167,19 +167,20 @@ def _read_target(args, catalog):
             supported_years[hill].append(year)
     for hill, years in supported_years.items():
         signatures = {}
+        cropped_fractions = {}
         yearly = {}
         annual, phases, _ = fertilizer_series(
             root, hill, target.assignments[hill], sorted(years),
-            phase_identities=signatures, annual_identities=yearly,
+            phase_identities=signatures, annual_identities=yearly, cropped_fractions=cropped_fractions,
         )
         for year, rate in annual.items():
             if (hill, year) in areas:
-                target.measures["applied_n"][hill, year] = areas[hill, year], rate
+                target.measures["applied_n"][hill, year] = areas[hill, year] * cropped_fractions.get(hill, 1.0), rate
                 if year in yearly:
                     target.management[hill, year] = yearly[year]
         for (year, crop), rate in phases.items():
             if (hill, year) in areas:
-                target.phases[crop][hill, year] = areas[hill, year], rate
+                target.phases[crop][hill, year] = areas[hill, year] * cropped_fractions.get(hill, 1.0), rate
                 if (year, crop) in signatures:
                     target.phase_management[crop][hill, year] = signatures[year, crop]
     return target

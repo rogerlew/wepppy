@@ -199,5 +199,7 @@ def test_interfaces_renders_palouse_for_beta_users(monkeypatch, authenticated, r
     assert image.mimetype == "image/jpeg"
     form = card.select_one('form[method="post"][action="/rq-engine/create/"]')
     assert form.select_one('input[name="config"]')["value"] == "palouse-agriculture"
+    switch = form.select_one('input[type="checkbox"][name="wepp:multi_ofe"]')
+    assert switch["value"] == "true" and not switch.has_attr("checked")
     assert form.select_one('input[name="unitizer:is_english"][data-unitizer-input]')
     assert form.select_one('button[data-run-menu][data-run-action="/rq-engine/create/"]')

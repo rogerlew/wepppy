@@ -1,0 +1,65 @@
+{
+  "binary_sha256": "3679bc0e6b9d33338d1e6f7ca3cc6799e6f3c4f41692b4c922874fda961e2ef7",
+  "cases": [
+    {
+      "treatment": 223,
+      "buffer_m": 10,
+      "days_per_ofe": 1095,
+      "crop_length_m": 125.9,
+      "harvests": 3,
+      "cropped_applied_n_kg_ha": 168.12767791748047,
+      "toe_applied_n_kg_ha": 0,
+      "slope_sha256": "def2373a37cec57781141ed3b2971e9023a1c6aa0cd319551a0e57f8c011ea35",
+      "ledger_sha256": "17bc30fbbd406d0c99c7fda1729c5762b9175761aeea566944fa1b316a01ecc9",
+      "budget_residual_kg": {
+        "N": 0.0003191607211192604,
+        "P": -0.11829056481465727
+      }
+    },
+    {
+      "treatment": 224,
+      "buffer_m": 10,
+      "days_per_ofe": 1095,
+      "crop_length_m": 125.9,
+      "harvests": 3,
+      "cropped_applied_n_kg_ha": 84.06383895874023,
+      "toe_applied_n_kg_ha": 0,
+      "slope_sha256": "def2373a37cec57781141ed3b2971e9023a1c6aa0cd319551a0e57f8c011ea35",
+      "ledger_sha256": "75405f8ef6546b8cfd50111161b363bdbe232b2eb29b49b3f35a152712807628",
+      "budget_residual_kg": {
+        "N": -0.0015338054627136444,
+        "P": -0.1201179104388359
+      }
+    },
+    {
+      "treatment": 223,
+      "buffer_m": 20,
+      "days_per_ofe": 1095,
+      "crop_length_m": 115.9,
+      "harvests": 3,
+      "cropped_applied_n_kg_ha": 168.12767791748047,
+      "toe_applied_n_kg_ha": 0,
+      "slope_sha256": "935028c62ed99028eee3d82caeed2b34589e42d45184f9ef7a8f89d354e63940",
+      "ledger_sha256": "48e5279b1fc32a4a5e23dc989e06e23db822ef39e9e062be14bbc712bcc1695b",
+      "budget_residual_kg": {
+        "N": -0.00029037697186140576,
+        "P": -0.12178815885492611
+      }
+    },
+    {
+      "treatment": 224,
+      "buffer_m": 20,
+      "days_per_ofe": 1095,
+      "crop_length_m": 115.9,
+      "harvests": 3,
+      "cropped_applied_n_kg_ha": 84.06383895874023,
+      "toe_applied_n_kg_ha": 0,
+      "slope_sha256": "935028c62ed99028eee3d82caeed2b34589e42d45184f9ef7a8f89d354e63940",
+      "ledger_sha256": "e284431393b9437567366670d7cc938015b77a34ab23834adf8ecc266d054d0a",
+      "budget_residual_kg": {
+        "N": -0.001087855786408909,
+        "P": -0.11842587090909262
+      }
+    }
+  ]
+}
