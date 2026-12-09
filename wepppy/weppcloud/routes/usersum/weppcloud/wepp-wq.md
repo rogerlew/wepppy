@@ -21,7 +21,7 @@ Use the manual **WEPP-WQ** editor when you have chemical management and soil che
 
 1. Open **Mods → WEPP-WQ**, then find **WEPP-WQ** in the **WEPP** panel. Check the project or Omni scenario shown there.
 2. Choose **New hillslope input**. Enter the **WEPP hillslope ID** and paste the control text that lists the files for that hillslope. WEPP and TOPAZ use different hillslope numbers. [Find the WEPP hillslope ID](wepp-model.md#topaz-ids-and-wepp-ids)
-3. Place the referenced files where the model can read them. The saved control file is `wepp/runs/p<ID>.wq` in the project or scenario you selected. Relative paths start in that file’s directory. Put `cropReferenceNumbers.dat` there as well so the model can match crop names to the crop database.
+3. Place the referenced files where the model can read them. When preparing the run, WEPPcloud writes the control file to `wepp/runs/p<ID>.wq` in the selected project or scenario. Relative paths start in that file’s directory. Put `cropReferenceNumbers.dat` there as well so the model can match crop names to the crop database.
 4. Choose **Save hillslope input**. Its ID appears under **Saved hillslope inputs**, where you can select it to make changes. **Remove saved input** removes the selection for that hillslope. Turning off the module keeps the saved settings.
 5. In **WEPP Advanced Options → WEPP Exec**, select the water-quality executable **wepp_261204_wqbeta5** and choose **Run WEPP**. The model checks the listed files and soil layers when the run starts. Hillslopes without a saved input still produce ordinary WEPP results.
 
