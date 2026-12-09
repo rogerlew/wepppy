@@ -12,8 +12,7 @@ stores notification content and per-user read state alongside existing accounts.
 The schema supports other kinds, including planned maintenance, without adding
 a maintenance administration UI in this release.
 
-The bell and unread count are the only attention cue. There are no toasts,
-popups, emails, push messages, dismissal controls, or separate alerted state.
+The bell and unread count are the only attention cue. Project deletion notices are delivered only in the inbox.
 Opening the inbox does not mark anything read. Delivery is informational and
 does not guarantee 14 days of notice, extend retention, or gate garbage collection.
 Users who do not return to the site will not see an in-app notification.
@@ -220,3 +219,11 @@ The operator chose nightly RQ, server-side read state, badge-only attention,
 and keep the workflow simple. Flask reuses account sessions; a separate service,
 rq-engine endpoint, real-time transport, reminder escalation and alert preference
 are unnecessary for that outcome.
+
+## Internal access events
+
+A newly accepted version of the Internal statement, an actual group addition, and an actual group removal each produce a private inbox message and a transactional email for the affected account. Membership messages identify the group and include the administrator’s recipient-visible reason. The grant explains where to acknowledge access. The acceptance receipt identifies the statement version. The membership editor discloses reason visibility before submission. Existing grants, date-only edits, repeated submissions and earlier acceptances do not generate these messages.
+
+Profile → Notifications lets an authenticated user disable or re-enable both email and inbox delivery for future group additions and removals. Delivery defaults on, including accounts without a preference row. The preference leaves existing inbox history, access decisions, and statement acceptance receipts intact. Acceptance is personal and applies across groups. The preference is limited to membership changes because a submitted statement warrants an account receipt.
+
+Generate private inbox entries with the access change. Use the established account contact resolution and transactional email mechanism after commit. Keep reasons plain text in the inbox and text email, and escape them in HTML. Notification links use trusted application routes. An account without a deliverable contact can still receive inbox messages. Profile sections use consistent cards and an accessible contents list on the right on wide screens and above the cards on narrow screens.
