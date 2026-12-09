@@ -1,0 +1,35 @@
+{% from "security/email/_components.html" import action, paragraph, note, recovery_action, fallback_url %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>{% block subject %}{% endblock %}</title>
+</head>
+<body style="margin:0;background-color:#f6f8fa;font-family:'Source Sans 3','Segoe UI','Helvetica Neue',Arial,sans-serif;color:#1f2328;">
+  {# Default (Light) values are mirrored from static/css/ui-foundation.css. #}
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#f6f8fa">
+    <tr>
+      <td align="center" style="padding:24px 12px;">
+        <!--[if mso]><table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0"><tr><td><![endif]-->
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#ffffff"
+               style="max-width:600px;border:1px solid #d0d7de;border-radius:8px;">
+          <tr>
+            <td style="padding:16px 24px;border-bottom:1px solid #d0d7de;font-family:'Source Sans 3','Segoe UI','Helvetica Neue',Arial,sans-serif;font-size:18px;line-height:1.5;font-weight:700;color:#0d4bcf;">
+              WEPPcloud
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:24px;font-family:'Source Sans 3','Segoe UI','Helvetica Neue',Arial,sans-serif;color:#1f2328;overflow-wrap:anywhere;word-wrap:break-word;">
+              <h1 style="margin:0 0 16px;font-size:24px;line-height:1.25;font-weight:700;">{{ self.subject() }}</h1>
+              {% block message %}{% endblock %}
+            </td>
+          </tr>
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

@@ -45,6 +45,11 @@ def retained_ledger(tmp_path, monkeypatch):
     prefix = "vector-upload-retention:" + filesystem_id
     monkeypatch.setenv("VECTOR_UPLOAD_RUN_FILESYSTEM_ID", filesystem_id)
     monkeypatch.setenv("VECTOR_UPLOAD_RUN_FILESYSTEM_ROOT", str(tmp_path))
+    # Exercise real reservations and writes without depending on free space on the CI runner.
+    free_bytes = vectors._GLOBAL_LIMIT + vectors._FREE_SPACE_RESERVE
+    monkeypatch.setattr(vectors, "shutil", SimpleNamespace(
+        disk_usage=lambda _path: SimpleNamespace(free=free_bytes),
+    ))
     kwargs = redis_connection_kwargs(RedisDB.LOCK, decode_responses=True)
     password_path = Path(os.getenv("REDIS_PASSWORD_FILE", "/run/secrets/redis_password"))
     if password_path.exists():
