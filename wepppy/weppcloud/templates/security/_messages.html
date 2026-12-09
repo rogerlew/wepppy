@@ -1,5 +1,5 @@
 {% from "security/_macros.html" import render_message %}
-{% with messages = get_flashed_messages(with_categories=true) %}
+{% with messages = get_flashed_messages(with_categories=true) | rejectattr(0, 'equalto', excluded_flash_category | default(none)) | list %}
   {% if messages %}
     <div class="wc-auth-messages">
       {% for category, message in messages %}

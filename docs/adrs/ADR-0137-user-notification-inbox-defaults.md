@@ -60,3 +60,9 @@ activation while retaining tables/read state. Never flush Redis or change GC.
 
 No new dependencies, services or queues. Validate real database concurrency,
 non-mutating TTL reads, account boundaries, browser actions and scheduled execution.
+
+## Internal access amendment, 2026-12-09
+
+The requesting operator identified a gap in onboarding. An administrator could grant access while the recipient had no indication that they needed to open Profile and accept the statement. The operator requested inbox and transactional email notices for grants, removals and acceptance, with a membership opt-out. Codex implemented the change using the existing inbox and mail transport.
+
+Group additions and removals default to delivery in both channels and include the administrator's recipient-visible reason. One Profile preference controls both channels for future membership changes. Accepting a new statement version always produces an account receipt. Project deletion continues to use its existing inbox-only policy. The [event contract](../schemas/user-notifications-contract.md#internal-access-events) and [acceptance evidence](../work-packages/20261209_internal_access_notifications/artifacts/acceptance.md) record the scope and outcomes.

@@ -245,6 +245,7 @@ def test_migration_roundtrip_constraints(database):
 def client(database, monkeypatch):
     from flask import Flask, jsonify
     from flask_login import LoginManager, UserMixin
+    from flask_security.utils import set_request_attr
     from flask_wtf.csrf import CSRFProtect, generate_csrf, CSRFError
     from wepppy.weppcloud.routes import notifications as routes
     # Exercise the existing global handler, including middleware precedence.
@@ -257,7 +258,10 @@ def client(database, monkeypatch):
         def __init__(self, identifier):
             self.id = identifier
 
-    manager.user_loader(lambda identifier: Account(identifier))
+    @manager.user_loader
+    def session_account(identifier):
+        set_request_attr("fs_authn_via", "session")
+        return Account(identifier)
     manager.unauthorized_handler(lambda: ("Login", 302))
     CSRFProtect(app)
     app.register_error_handler(CSRFError, _handle_csrf_error)
@@ -277,6 +281,16 @@ def sign_in(client, identifier=1):
         session["_user_id"] = str(identifier)
         session["_fresh"] = True
     return client.get("/token").json["token"]
+
+
+def test_inbox_requires_a_browser_session(client, monkeypatch):
+    from wepppy.weppcloud.routes import notifications as routes
+
+    assert client.get("/notifications").status_code == 302
+    sign_in(client)
+    assert client.get("/api/notifications/unread-count").status_code == 200
+    monkeypatch.setattr(routes, "get_request_attr", lambda name: None)
+    assert client.get("/api/notifications/unread-count").status_code == 401
 
 
 def test_real_routes_csrf_auth_atomicity_and_escaping(database, client):

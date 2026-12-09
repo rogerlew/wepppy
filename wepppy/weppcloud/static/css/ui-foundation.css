@@ -2718,6 +2718,31 @@ a.wc-maturity-pill:focus-visible {
   flex: 0 0 auto;
 }
 
+/* Feature access includes long account labels and scrollable audit tables. */
+.wc-feature-access,
+.wc-feature-access > .wc-stack {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.wc-feature-access fieldset {
+  min-inline-size: 0;
+}
+
+@media (max-width: 768px) {
+  .wc-feature-access .wc-field__inline-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wc-feature-access .wc-field__control--text {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .wc-feature-access .wc-field__unit--spacer {
+    display: none;
+  }
+}
+
 .wc-field__meta {
   margin: 0;
   font-size: 0.875rem;

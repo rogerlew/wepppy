@@ -1,0 +1,14 @@
+{{ title }}
+
+Hello {{ address }},
+
+{{ message }}
+{% if reason %}
+Reason from your administrator
+{{ reason }}
+{% endif %}
+{% if profile_url %}View internal access on Profile
+{{ profile_url }}{% else %}Open Profile in WEPPcloud and go to Internal feature access.{% endif %}
+{% if reason %}
+You can turn off group membership notifications in the Notifications section of your Profile.
+{% endif %}

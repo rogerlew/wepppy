@@ -1,5 +1,6 @@
 """Transactional account access records. No request parsing or Flask imports."""
 
+from contextlib import contextmanager
 from datetime import datetime, timezone
 
 import sqlalchemy as sa
@@ -7,7 +8,9 @@ from sqlalchemy.dialects.postgresql import insert
 
 from wepppy.weppcloud.feature_registry.schema import FULL_FEATURE_ACCESS_GROUP
 
-from .feature_access_schema import acceptances, events, groups, memberships, roles, roles_users, users
+from wepppy.weppcloud.notifications.internal_access import acceptance_notice, membership_notice
+
+from .feature_access_schema import acceptances, events, groups, memberships, roles, roles_users, user_preferences, users
 
 
 class FeatureAccessValidationError(ValueError):
@@ -38,6 +41,14 @@ def _date(value):
     return value.astimezone(timezone.utc) if value is not None else None
 
 
+def membership_notifications_enabled(connection, user_id):
+    """Absent preferences use the opt-in default for existing and new accounts."""
+    enabled = connection.scalar(sa.select(
+        user_preferences.c.internal_access_membership_notifications,
+    ).where(user_preferences.c.user_id == user_id))
+    return True if enabled is None else enabled
+
+
 class FeatureAccessStore:
     """Use the existing account engine (Flask db.engine or service-owned engine).
 
@@ -46,8 +57,27 @@ class FeatureAccessStore:
     hit the database; instances hold no membership or identity cache.
     """
 
-    def __init__(self, engine):
+    def __init__(self, engine, *, send_notice_email=None):
         self.engine = engine
+        self.send_notice_email = send_notice_email
+
+    @contextmanager
+    def _notice_transaction(self):
+        notices = []
+        with self.engine.begin() as connection:
+            yield connection, notices
+            for notice in notices:
+                try:
+                    notice.publish(connection)
+                except sa.exc.SQLAlchemyError as exc:
+                    # SQL parameters and PostgreSQL DETAIL can contain the
+                    # recipient's private reason. Keep only diagnostic identifiers.
+                    raise FeatureAccessUnavailableError(
+                        f"Inbox write failed for {notice.source_key} ({type(exc).__name__})"
+                    ) from None
+        if self.send_notice_email:
+            for notice in notices:
+                self.send_notice_email(notice)
 
     def seed_groups(self, features):
         """Idempotently create registered definitions; never seed memberships."""
@@ -100,9 +130,9 @@ class FeatureAccessStore:
     def change_membership_status(self, *, actor_id, user_id, group_key, operation, reason,
                                  features, review_at=None, expires_at=None):
         """Return changed/effective status inside the mutation transaction."""
-        with self.engine.begin() as connection:
+        with self._notice_transaction() as (connection, notices):
             changed = self._change_membership(
-                connection, actor_id=actor_id, user_id=user_id, group_key=group_key,
+                connection, notices, actor_id=actor_id, user_id=user_id, group_key=group_key,
                 operation=operation, reason=reason, features=features,
                 review_at=review_at, expires_at=expires_at,
             )
@@ -113,7 +143,7 @@ class FeatureAccessStore:
                     memberships.c.expires_at > sa.func.clock_timestamp()))).first() is not None
             return {"changed": changed, "member": effective}
 
-    def _change_membership(self, connection, *, actor_id, user_id, group_key, operation,
+    def _change_membership(self, connection, notices, *, actor_id, user_id, group_key, operation,
                            reason, features, review_at=None, expires_at=None):
         _identifier(actor_id)
         _identifier(user_id)
@@ -164,11 +194,13 @@ class FeatureAccessStore:
                 return False
             review_at, expires_at = member.review_at, member.expires_at
             connection.execute(memberships.delete().where(predicate))
-        connection.execute(events.insert().values(
+        event_id = connection.scalar(events.insert().values(
             actor_id=actor_id, user_id=user_id, group_id=group.id, group_key=group.key,
             feature_scope=scope, action=operation, reason=reason.strip(), created_at=now,
             review_at=review_at, expires_at=expires_at,
-        ))
+        ).returning(events.c.id))
+        if membership_notifications_enabled(connection, user_id):
+            notices.append(membership_notice(user_id, event_id, operation, group.label, reason.strip()))
         return True
 
     def acknowledge_internal(self, user_id, statement_version):
@@ -176,7 +208,7 @@ class FeatureAccessStore:
         _identifier(user_id)
         if not isinstance(statement_version, str) or not statement_version.strip():
             raise FeatureAccessValidationError("Statement version is required")
-        with self.engine.begin() as connection:
+        with self._notice_transaction() as (connection, notices):
             user = connection.execute(sa.select(users.c.id).where(
                 users.c.id == user_id, users.c.active.is_(True),
             ).with_for_update()).first()
@@ -187,7 +219,10 @@ class FeatureAccessStore:
             ).on_conflict_do_nothing(index_elements=[
                 acceptances.c.user_id, acceptances.c.statement_kind, acceptances.c.statement_version,
             ]).returning(acceptances.c.id))
-            return result.scalar_one_or_none() is not None
+            acceptance_id = result.scalar_one_or_none()
+            if acceptance_id is not None:
+                notices.append(acceptance_notice(user_id, acceptance_id, statement_version))
+            return acceptance_id is not None
 
     def approve_poweruser(self, user_id, statement_version, decision_rule):
         """Record an explicit acceptance and ensure PowerUser in one transaction."""
@@ -243,7 +278,7 @@ class FeatureAccessStore:
         """
         _identifier(user_id)
         keys = ("batch_runner", "openet_ts")
-        with self.engine.begin() as connection:
+        with self._notice_transaction() as (connection, notices):
             connection.execute(sa.select(users.c.id).where(users.c.id == user_id).with_for_update()).first()
             for key in keys:
                 group_id = connection.execute(sa.select(groups.c.id).where(
@@ -257,14 +292,33 @@ class FeatureAccessStore:
                 if any(row.user_id != user_id or row.expires_at is not None or row.review_at is not None for row in rows):
                     raise FeatureAccessConflict("Initialization requires empty groups or the unchanged sole maintainer")
             return {key: self._change_membership(
-                connection, actor_id=user_id, user_id=user_id, group_key=key,
+                connection, notices, actor_id=user_id, user_id=user_id, group_key=key,
                 operation="add", reason=reason, features=features,
             ) for key in keys}
+
+    def set_membership_notifications(self, user_id, enabled):
+        """Serialize the preference with membership decisions for this account."""
+        _identifier(user_id)
+        if type(enabled) is not bool:
+            raise FeatureAccessValidationError("Choose whether to receive membership notifications.")
+        with self.engine.begin() as connection:
+            user = connection.execute(sa.select(users.c.id).where(
+                users.c.id == user_id, users.c.active.is_(True),
+            ).with_for_update()).first()
+            if user is None:
+                raise FeatureAccessValidationError("Unknown or inactive user")
+            connection.execute(insert(user_preferences).values(
+                user_id=user_id, internal_access_membership_notifications=enabled,
+            ).on_conflict_do_update(
+                index_elements=[user_preferences.c.user_id],
+                set_={"internal_access_membership_notifications": enabled, "updated_at": sa.func.now()},
+            ))
 
     def account_status(self, user_id, statement_version, *, poweruser_statement_version=None):
         """Own membership status only; no event reasons or other account data."""
         _identifier(user_id)
         with self.engine.connect() as connection:
+            notifications = membership_notifications_enabled(connection, user_id)
             acknowledged = connection.execute(sa.select(acceptances.c.id).where(
                 acceptances.c.user_id == user_id, acceptances.c.statement_kind == "internal",
                 acceptances.c.statement_version == statement_version,
@@ -292,7 +346,8 @@ class FeatureAccessStore:
                         acceptances.c.statement_version == poweruser_statement_version,
                     )).first() is not None,
                 }
-        return {"acknowledged": acknowledged, "memberships": rows, "poweruser": poweruser}
+        return {"acknowledged": acknowledged, "memberships": rows, "poweruser": poweruser,
+                "internal_access_membership_notifications": notifications}
 
     def administration(self, *, before_event_id=None):
         """Admin adapter's inventory; page retained history without dropping old events."""

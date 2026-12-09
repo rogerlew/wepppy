@@ -1,0 +1,17 @@
+{% extends "security/email/_layout.html" %}
+{% block subject %}{{ title }}{% endblock %}
+{% block message %}
+  {% call paragraph() %}Hello {{ address }},{% endcall %}
+  {% call paragraph() %}{{ message }}{% endcall %}
+  {% if reason %}
+    {% call paragraph() %}<strong>Reason from your administrator</strong><br><span style="white-space:pre-line;overflow-wrap:anywhere;word-break:break-word;">{{ reason }}</span>{% endcall %}
+  {% endif %}
+  {% if profile_url %}
+    {{ action('View internal access on Profile', profile_url) }}
+  {% else %}
+    {% call paragraph() %}Open Profile in WEPPcloud and go to Internal feature access.{% endcall %}
+  {% endif %}
+  {% if reason %}
+    {% call note() %}You can turn off group membership notifications in the Notifications section of your Profile.{% endcall %}
+  {% endif %}
+{% endblock %}

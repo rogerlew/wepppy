@@ -1,3 +1,5 @@
+Completed and verified locally — [Internal access notifications and Profile](docs/work-packages/20261209_internal_access_notifications/package.md).
+
 Completed locally — [Transactional email theme](docs/work-packages/20261209_transactional_email_theme/package.md).
 
 Implemented and qualified locally — [GridMET THREDDS fallback](docs/work-packages/20261208_gridmet_thredds_fallback/package.md).

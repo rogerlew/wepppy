@@ -56,6 +56,14 @@ def feature_access_tables(metadata):
 
 metadata = sa.MetaData()
 users = sa.Table("user", metadata, sa.Column("id", sa.Integer, primary_key=True), sa.Column("active", sa.Boolean))
+# The account preference model owns the full table. Access decisions only use
+# this projection when querying with the service-owned SQLAlchemy engine.
+user_preferences = sa.Table(
+    "user_preferences", metadata,
+    sa.Column("user_id", sa.Integer, primary_key=True),
+    sa.Column("internal_access_membership_notifications", sa.Boolean, nullable=False, server_default=sa.true()),
+    sa.Column("updated_at", sa.DateTime(timezone=True), nullable=False, server_default=sa.func.now()),
+)
 roles = sa.Table("role", metadata, sa.Column("id", sa.Integer, primary_key=True), sa.Column("name", sa.String))
 roles_users = sa.Table("roles_users", metadata, sa.Column("user_id", sa.Integer), sa.Column("role_id", sa.Integer))
 groups, memberships, events, acceptances = feature_access_tables(metadata)

@@ -4,8 +4,9 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-from flask import Blueprint, Flask, url_for
-from jinja2 import DictLoader, Environment, select_autoescape
+from bs4 import BeautifulSoup
+from flask import Blueprint, Flask, get_flashed_messages, url_for
+from jinja2 import ChoiceLoader, DictLoader, Environment, FileSystemLoader, select_autoescape
 from werkzeug.middleware.proxy_fix import ProxyFix
 
 pytestmark = pytest.mark.routes
@@ -53,22 +54,16 @@ def profile_renderer() -> tuple[Flask, Environment]:
     app = Flask(__name__)
     app.config["SECRET_KEY"] = "profile-render-test"
     env = Environment(
-        loader=DictLoader(
-            {
-                "base_pure.htm": "{% block body %}{% endblock %}",
-                "security/_messages.html": "",
-                "security/_macros.html": (
-                    "{% macro render_field_with_errors() %}{% endmacro %}"
-                    "{% macro render_checkbox_with_errors() %}{% endmacro %}"
-                    "{% macro render_field() %}{% endmacro %}"
-                ),
-                "user/profile.html": PROFILE_TEMPLATE.read_text(encoding="utf-8"),
-            }
-        ),
+        loader=ChoiceLoader([
+            DictLoader({"base_pure.htm": "{% block body %}{% endblock %}"}),
+            FileSystemLoader(PROFILE_TEMPLATE.parent.parent),
+        ]),
         autoescape=select_autoescape(("html",)),
     )
     env.globals.update(
         csrf_token=lambda: "csrf-value",
+        get_flashed_messages=get_flashed_messages,
+        usersum_doc_link=lambda category, filename, label: label,
         account_display_email=lambda user:user.email,
         account_mailbox_verified=lambda user:False,
         url_for=lambda endpoint, **values: (
@@ -83,6 +78,10 @@ def profile_renderer() -> tuple[Flask, Environment]:
                 "weppcloud_site.diagnostics": "/diagnostics/",
                 "user.mint_profile_token": "/profile/mint-token",
                 "user.preferences": "/preferences",
+                "user.profile": "/profile",
+                "user.internal_access_acknowledge": "/profile/internal-access/acknowledge",
+                "user.poweruser_onboarding": "/profile/poweruser",
+                "user.notification_preferences": "/profile/notifications",
             }[endpoint]
         ),
     )
@@ -94,6 +93,7 @@ def _render_profile(
     user: _User,
     *,
     can_mint_profile_token: bool,
+    **context: object,
 ) -> str:
     app, env = profile_renderer
     with app.test_request_context("/profile"):
@@ -104,6 +104,7 @@ def _render_profile(
                 "google": SimpleNamespace(name="Google"),
             },
             can_mint_profile_token=can_mint_profile_token,
+            **context,
         )
 
 
@@ -180,6 +181,32 @@ def test_profile_escapes_role_provider_and_provider_email(
     assert hostile not in rendered
     assert "&lt;svg onload=" in rendered
     assert "window.pwned=true" in rendered
+
+
+@pytest.mark.parametrize("can_mint", [False, True])
+def test_profile_contents_match_visible_cards_and_controls_have_unique_ids(profile_renderer, can_mint):
+    rendered = _render_profile(
+        profile_renderer,
+        _User(),
+        can_mint_profile_token=can_mint,
+        internal_access=dict(
+            memberships=[], acknowledged=False, statement="Internal", version="v1",
+            poweruser=dict(has_role=False), poweruser_statement="PowerUser", poweruser_version="v1",
+            internal_access_membership_notifications=True,
+        ),
+    )
+    page = BeautifulSoup(rendered, "html.parser")
+    titles = page.select("section[aria-labelledby] > header > h2[id]")
+    links = page.select('nav[aria-labelledby="profile-toc-title"] a')
+    assert [(link["href"], link.get_text(strip=True)) for link in links] == [
+        ("#" + title["id"], title.get_text(strip=True)) for title in titles
+    ]
+    assert len(links) == (6 if can_mint else 5)
+    assert page.select_one("#notifications-heading")
+    assert (page.select_one("#api-token-heading") is not None) is can_mint
+    assert len(page.select('input[name="accepts_training"]')) == 2
+    ids = [element["id"] for element in page.select("[id]")]
+    assert len(ids) == len(set(ids))
 
 
 def test_profile_password_link_uses_prefix_aware_security_endpoint() -> None:

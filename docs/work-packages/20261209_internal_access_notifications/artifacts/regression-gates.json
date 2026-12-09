@@ -1,0 +1,144 @@
+{
+  "source": "14e196580",
+  "platform": "Private Docker services on forest with PostgreSQL 16 and Redis 7, a schema-only PostgreSQL baseline and the application Alembic upgrade to c6bc707d4e32.",
+  "npm": {
+    "lint": "passed",
+    "jest": {
+      "passed": 1137,
+      "suites": 130
+    },
+    "node": {
+      "passed": 9
+    }
+  },
+  "pytest": {
+    "focused": {
+      "checkout": "qualified",
+      "receipt": "95bf8cb4cf204ab0a55bde9727c0fa4a",
+      "receipt_sha256": "4d3d02c60b647d4085e315a1730bc8ca053dc8b8c7c8c65a708124a7e28bd0cc",
+      "head": "14e1965808cca9af750770be2f9536cc66d9a35f",
+      "profile": "broad",
+      "prerequisites": {
+        "controllers": true,
+        "browser": true,
+        "shape_parser_cli": true,
+        "geoparquet_parser_cli": true,
+        "database": true
+      },
+      "started_utc": "2026-12-09T21:14:58.290129+00:00",
+      "args": [
+        "tests/weppcloud/routes/test_feature_access_routes.py",
+        "tests/weppcloud/routes/test_poweruser_onboarding_presentation.py",
+        "tests/weppcloud/routes/test_pure_controls_render.py",
+        "tests/weppcloud/routes/test_user_profile_contract.py",
+        "tests/weppcloud/routes/test_user_profile_token.py",
+        "tests/weppcloud/test_feature_access.py",
+        "tests/weppcloud/test_notifications.py",
+        "tests/weppcloud/test_security_email_templates.py",
+        "tests/weppcloud/test_user_preferences.py",
+        "tests/weppcloud/test_user_preferences_migration.py",
+        "tests/weppcloud/test_user_preferences_postgres.py",
+        "-q",
+        "--disable-warnings"
+      ],
+      "tests_started": true,
+      "pytest_exitstatus": 0,
+      "status": "passed",
+      "runtime_changes": [],
+      "source_changes": [],
+      "result": "576 passed, 9 warnings in 142.79s (0:02:22)",
+      "failed": []
+    },
+    "broad": {
+      "checkout": "final",
+      "receipt": "444079499ea540ffbd72f78ccb656661",
+      "receipt_sha256": "32fb002cb4e0e367ad7c76b5f53fb24c72a48e67c14c3e8c33ca027ac90b52cb",
+      "head": "2e2356a2b3ab36977909c9b39dbfb40fbed929a1",
+      "profile": "broad",
+      "prerequisites": {
+        "controllers": true,
+        "browser": true,
+        "shape_parser_cli": true,
+        "geoparquet_parser_cli": true,
+        "database": true
+      },
+      "started_utc": "2026-12-09T21:11:56.587641+00:00",
+      "args": [
+        "tests",
+        "--maxfail=1"
+      ],
+      "tests_started": true,
+      "pytest_exitstatus": 2,
+      "status": "failed",
+      "runtime_changes": [],
+      "source_changes": [],
+      "result": "3117 passed, 155 skipped, 99 deselected, 200 warnings in 414.65s (0:06:54)",
+      "failed": []
+    },
+    "late_partition": {
+      "checkout": "late",
+      "receipt": "04759917a03746b3aec434ddf3676623",
+      "receipt_sha256": "22284a63e829f8ff6c91a48ce13b520f197033f203e30a3c3312936df25c2cfc",
+      "head": "14e1965808cca9af750770be2f9536cc66d9a35f",
+      "profile": "broad",
+      "prerequisites": {
+        "controllers": true,
+        "browser": true,
+        "shape_parser_cli": true,
+        "geoparquet_parser_cli": true,
+        "database": true
+      },
+      "started_utc": "2026-12-09T21:17:45.050196+00:00",
+      "args": [
+        "tests/rq",
+        "tests/services",
+        "tests/soils",
+        "tests/tools",
+        "tests/topo",
+        "tests/wepp",
+        "tests/wepp_runner",
+        "tests/weppcloud",
+        "--maxfail=1"
+      ],
+      "tests_started": true,
+      "pytest_exitstatus": 1,
+      "status": "failed",
+      "runtime_changes": [],
+      "source_changes": [],
+      "result": "1 failed, 18 passed, 36 skipped, 11 warnings in 36.52s",
+      "failed": [
+        "FAILED tests/rq/test_batch_rq_delete_batch.py::test_delete_batch_rq_handles_missing_workspace"
+      ]
+    },
+    "baseline_comparison": {
+      "checkout": "baseline",
+      "receipt": "16479142391b42f4aaf17d3c43147bc0",
+      "receipt_sha256": "0c9fae92177feff9ebfcdcf9025e1d3bc3d744a6e55278ff0936bf3e756edb50",
+      "head": "a0786bec38c1ec16912823c260e389a8a7a664ff",
+      "profile": "broad",
+      "prerequisites": {
+        "controllers": true,
+        "browser": true,
+        "shape_parser_cli": true,
+        "geoparquet_parser_cli": true,
+        "database": true
+      },
+      "started_utc": "2026-12-09T21:17:45.122664+00:00",
+      "args": [
+        "tests/rq/test_batch_rq_delete_batch.py::test_delete_batch_rq_handles_missing_workspace",
+        "--maxfail=1"
+      ],
+      "tests_started": true,
+      "pytest_exitstatus": 1,
+      "status": "failed",
+      "runtime_changes": [],
+      "source_changes": [],
+      "result": "1 failed, 2 warnings in 9.66s",
+      "failed": [
+        "FAILED tests/rq/test_batch_rq_delete_batch.py::test_delete_batch_rq_handles_missing_workspace"
+      ]
+    }
+  },
+  "broad_checkout": "The broad checkout contained commit 2e2356a2b and the Profile test fixture correction in 14e196580. git diff --exit-code 14e196580 -- wepppy tests returned zero before execution.",
+  "disposition": "The full serial run was interrupted at 20 percent after the later partition and the unchanged upstream revision both failed the missing-workspace batch deletion test. Both expected one catalog lock and found two. The full suite is incomplete. The 576 focused tests completed."
+}

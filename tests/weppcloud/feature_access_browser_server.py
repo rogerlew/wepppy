@@ -40,6 +40,8 @@ def main():
         from wepppy.weppcloud.utils.feature_access_runtime import decide, resource_context
         from werkzeug.serving import make_server
         features = tuple(access_registry_by_id().values())
+        # Keep generated access receipts inside the disposable browser fixture.
+        app.extensions['mail'].suppress = True
         app.config['SERVER_NAME'] = None
         app.config['SESSION_KEY_PREFIX'] = schema + ':'
         app.session_interface.key_prefix = schema + ':'

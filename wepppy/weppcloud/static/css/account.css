@@ -1,17 +1,174 @@
-/* Account pages: allow header controls and profile cards to fit narrow screens. */
+/* Account pages share the site header and its theme controls. */
 .wc-header__tools {
   min-width: 0;
   max-width: 100%;
 }
 
-.wc-profile { max-width: none; min-width: 0; overflow-wrap: anywhere; }
-.wc-profile .wc-panel { margin-block: 1.5rem; padding: 1rem; border: 1px solid var(--wc-color-border, #ccc); border-radius: .25rem; }
-.wc-profile-token .wc-field__input-row { flex-wrap: wrap; }
-.wc-profile-token textarea { min-width: 0 !important; max-width: 100%; box-sizing: border-box; }
-.wc-profile input, .wc-profile textarea { max-width: 100%; box-sizing: border-box; }
-.wc-profile-providers__item { flex-wrap: wrap; gap: .75rem; }
-.wc-profile-providers__meta, .wc-profile-providers__text { min-width: 0; }
-@media (max-width: 40rem) { .wc-profile-details__row { display: block; } .wc-profile-details__value { margin-left: 0; } }
+.wc-profile-page {
+  max-width: 68rem;
+}
 
-.wc-profile-token [hidden] { display: none; }
-.wc-profile .wc-panel form { margin-block: .75rem; }
+.wc-profile-page > h1 {
+  margin: 0 0 var(--wc-space-xl);
+}
+
+.wc-profile-layout {
+  display: grid;
+  grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
+  grid-template-areas: "contents sections";
+  gap: var(--wc-space-xl);
+  align-items: start;
+}
+
+.wc-profile-toc {
+  grid-area: contents;
+  position: sticky;
+  top: var(--wc-space-lg);
+  max-height: calc(100vh - 2 * var(--wc-space-lg));
+  overflow-y: auto;
+  padding: var(--wc-space-lg);
+  border: 1px solid var(--wc-color-border);
+  border-radius: var(--wc-radius-sm);
+  background: var(--wc-color-surface);
+}
+
+.wc-profile-toc p {
+  margin: 0 0 var(--wc-space-sm);
+  font-weight: 600;
+}
+
+.wc-profile-toc ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wc-profile-toc a {
+  display: block;
+  padding-block: var(--wc-space-xs);
+}
+
+.wc-profile {
+  grid-area: sections;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--wc-space-xl);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.wc-profile .pure-button {
+  max-width: 100%;
+  white-space: normal;
+}
+
+.wc-profile .wc-card__title {
+  scroll-margin-block-start: var(--wc-space-xl);
+}
+
+.wc-profile .wc-card__body {
+  line-height: 1.55;
+}
+
+.wc-profile :is(p, ul, h3, form, details) {
+  margin-block: 0;
+}
+
+.wc-profile :is(.wc-card__body, .wc-profile__subsection, .wc-profile__section-content, details, [data-profile-token-root]) > * + * {
+  margin-block-start: var(--wc-space-md);
+}
+
+.wc-profile h3 {
+  font-size: 1rem;
+}
+
+.wc-profile .wc-profile__subsection + .wc-profile__subsection {
+  margin-block-start: var(--wc-space-lg);
+  padding-block-start: var(--wc-space-lg);
+  border-top: 1px solid var(--wc-color-border);
+}
+
+.wc-profile .wc-profile__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wc-space-sm) var(--wc-space-lg);
+  margin-block-start: var(--wc-space-lg);
+}
+
+.wc-profile .pure-form-stacked label.wc-choice--checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--wc-space-sm);
+  margin: 0;
+}
+
+.wc-profile .wc-choice--checkbox input[type="checkbox"] {
+  flex: 0 0 auto;
+  margin: 0.3em 0 0;
+}
+
+.wc-profile summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.wc-profile .wc-profile-providers__empty {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-style: normal;
+  text-align: start;
+}
+
+.wc-profile-providers__item,
+.wc-profile .wc-field__input-row {
+  flex-wrap: wrap;
+  gap: var(--wc-space-md);
+}
+
+.wc-profile-providers__meta,
+.wc-profile-providers__text {
+  min-width: 0;
+}
+
+.wc-profile :is(input, textarea) {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.wc-profile textarea[data-profile-token-field] {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+
+.wc-profile [hidden] {
+  display: none;
+}
+
+@media (max-width: 48rem) {
+  .wc-profile-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "contents" "sections";
+  }
+
+  .wc-profile-toc {
+    position: static;
+    max-height: none;
+  }
+
+  .wc-profile-toc ul {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    column-gap: var(--wc-space-md);
+  }
+}
+
+@media (max-width: 40rem) {
+  .wc-profile-details__row {
+    display: block;
+  }
+
+  .wc-profile-details__value {
+    margin-left: 0;
+  }
+}

@@ -3,15 +3,17 @@
 from wepppy.observability.safe_traceback import safe_text
 from wepppy.observability.safe_logging import current_profile
 from wepppy.observability.secret_profiles import WEB
+from contextlib import nullcontext
 from datetime import datetime, timedelta
 from functools import wraps
 from uuid import uuid4
 
 import flask
 import flask_security
-from flask_security.utils import get_request_attr
+from flask_security.utils import get_request_attr, send_mail
 from sqlalchemy.exc import SQLAlchemyError
 
+from wepppy.weppcloud.account_security import account_email, mailbox_verified, normalize_email
 from wepppy.weppcloud.feature_registry import FeatureRegistryValidationError
 from wepppy.weppcloud.feature_registry.schema import FULL_FEATURE_ACCESS_GROUP
 from wepppy.weppcloud.feature_registry.runtime import access_registry_by_id
@@ -58,8 +60,44 @@ POWERUSER_STATEMENT = (
 )
 
 
+def _access_notice_email(notice):
+    """Deliver only to the affected account, using its current contact at send time."""
+    app = flask.current_app
+    # The access change and private inbox item have committed. Transport, mail
+    # rendering and its app-provided template processors can all fail independently.
+    try:
+        datastore = app.extensions["security"].datastore
+        user = datastore.db.session.get(datastore.user_model, notice.user_id, populate_existing=True)
+        address = normalize_email(account_email(user)) if user is not None else None
+        if not address or (
+            (user.account_kind == "cilogon" or user.local_credential_state == "pending")
+            and not mailbox_verified(user)
+        ):
+            app.logger.info("Internal access email skipped: no eligible mailbox event=%s", notice.source_key)
+            return
+
+        # Build from the configured deployment host/prefix, including under the
+        # initializer CLI. The event request's Host and proxy headers are untrusted.
+        host = app.config.get("OAUTH_REDIRECT_HOST")
+        profile_url = None
+        if host:
+            urls = app.url_map.bind(host, script_name=app.config.get("SITE_PREFIX") or "/",
+                                    url_scheme=app.config.get("OAUTH_REDIRECT_SCHEME") or "https")
+            profile_url = urls.build("user.profile", force_external=True) + "#internal-access-heading"
+        # The initializer runs without a browser. The existing transactional
+        # renderer also executes WEPPcloud's request-scoped template processors.
+        render_context = nullcontext() if flask.has_request_context() else app.test_request_context("/")
+        with render_context:
+            send_mail(notice.title, address, "internal_access_notice", title=notice.title,
+                      address=address, message=notice.message, reason=notice.reason, profile_url=profile_url)
+    except Exception as exc:  # broad-except: post-commit mail delivery boundary
+        # Do not log SMTP responses, content, addresses, or SQL parameters.
+        app.logger.error("Internal access email failed event=%s error_type=%s",
+                         notice.source_key, type(exc).__name__)
+
+
 def access_store():
-    return FeatureAccessStore(flask.current_app.extensions["sqlalchemy"].engine)
+    return FeatureAccessStore(flask.current_app.extensions["sqlalchemy"].engine, send_notice_email=_access_notice_email)
 
 
 def access_error(code, message, status, *, error_id=None):

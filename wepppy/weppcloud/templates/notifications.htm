@@ -26,12 +26,16 @@
     <li class="wc-notifications-item">
       <input type="checkbox" data-notification-id="{{ item.id }}" aria-labelledby="notification-title-{{ item.id }}">
       <div>
+        {% set internal_access_notice = item.kind in ('internal_membership_add', 'internal_membership_remove', 'internal_statement_accepted') %}
         <h2 id="notification-title-{{ item.id }}">{{ item.title }}</h2>
         <p class="wc-text-muted">{{ 'Read' if item.read_at else 'Unread' }} · {{ {'active': 'Active', 'resolved': 'Resolved', 'unavailable': 'Status unavailable'}[item.state] }} · <time datetime="{{ item.created_at.isoformat() }}">{{ item.created_at.strftime('%b %d, %Y, %H:%M UTC') }}</time></p>
-        <p>{% if item.kind == 'project_ttl' and item.state != 'active' and item.runid %}Earlier notice: {% endif %}{{ item.body }}</p>
+        <p{% if internal_access_notice %} class="wc-notifications-access-message"{% endif %}>{% if item.kind == 'project_ttl' and item.state != 'active' and item.runid %}Earlier notice: {% endif %}{{ item.body }}</p>
         {% if item.state == 'unavailable' %}<p>The current deletion status could not be checked. This does not mean your project is protected.</p>{% endif %}
         {% if item.state == 'resolved' and item.runid %}<p>This warning is no longer active.</p>{% endif %}
         {% if item.project_url %}<a href="{{ item.project_url }}">Open project</a> · {% endif %}
+        {% if internal_access_notice %}
+        <a href="{{ url_for('user.profile', _anchor='internal-access-heading') }}">View internal feature access</a>
+        {% endif %}
         {% if item.kind == 'project_ttl' %}<a href="{{ url_for('usersum.view_doc', doc_id='usersum.weppcloud.run_ttl_deletion') }}">How to keep your project</a>{% endif %}
       </div>
     </li>

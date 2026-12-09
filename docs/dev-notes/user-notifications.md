@@ -6,6 +6,14 @@ read state, pagination and warning episodes. PostgreSQL tables `notification` an
 Migration `f6b8d27a901c` adds them without scanning projects. Apply it before new
 web readers or the population task run. Runtime rollback retains these tables.
 
+## Internal access notices
+
+Feature access changes create a private inbox item for the affected account. Membership additions and removals include the reason entered in **Admin → Feature Access**. Write the explanation for the recipient and keep private administrative notes elsewhere. Profile → Notifications controls future membership messages in both channels. Newly accepted Internal statement versions always generate a receipt.
+
+Apply the additive preference migration before running the new application. Existing accounts default to receiving membership messages. The previous application can run against the expanded schema. Access messages are event-driven and independent of the nightly project-deletion sweep.
+
+The database transaction writes the access decision, inbox item and recipient together. Email uses the established account mail transport after commit. Check the application log for an email skip or failure using the event reference. An SMTP failure leaves the saved membership, acknowledgment and inbox receipt intact. Repeating a saved decision does not resend mail. If email delivery fails, restore the mail transport and direct the account holder to the saved inbox notice through your established support channel.
+
 ## Background population
 
 `wepppy.rq.notifications_rq.populate_notifications` runs on the existing batch

@@ -3,7 +3,7 @@
 {% block title %}Feature access{% endblock %}
 {% block body_container_class %}wc-container wc-container--fluid{% endblock %}
 {% block body %}
-<section class="wc-stack wc-table-page">
+<section class="wc-stack wc-table-page wc-feature-access">
   <header class="wc-stack">
     <h1>Feature access</h1>
     <p>Assign one person's access to a feature group. Each change records your identity, reason and UTC time. Group access also requires the person's acknowledgment on Profile before actions.</p>
@@ -21,7 +21,7 @@
       {{ ui.select_field('user_id', 'Person (account ID)', account_options, attrs={'required': true}) }}
       {{ ui.select_field('group_key', 'Feature group', group_options, attrs={'required': true}) }}
       {{ ui.select_field('operation', 'Decision', [('add', 'Add membership'), ('remove', 'Remove membership')], selected='add') }}
-      {{ ui.textarea_field('reason', 'Reason (required)', attrs={'required': true}, help='Document the approved purpose and any consultation or continuing-access expectations.') }}
+      {{ ui.textarea_field('reason', 'Reason (required)', attrs={'required': true}, help='Explain to this person why you are adding or removing access. They can see your reason in their WEPPcloud notification and email.') }}
       <fieldset data-access-dates>
         <legend>Optional dates for adding membership</legend>
         {{ ui.text_field('review_at', 'Review date (UTC)', placeholder='2027-01-01T00:00:00Z', help='Review dates are reminders; they do not end access.') }}

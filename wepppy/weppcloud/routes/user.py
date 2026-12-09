@@ -1026,6 +1026,18 @@ def runs_map_data():
         return exception_factory()
 
 
+@user_bp.route('/profile/notifications', methods=['POST'])
+@feature_access_web.access_boundary()
+def notification_preferences():
+    field = 'internal_access_membership_notifications'
+    values = request.form.getlist(field)
+    if set(request.form) - {field, 'csrf_token'} or values not in (['off'], ['off', 'on']):
+        return feature_access_web.access_error('validation_error', 'Choose a notification preference.', 400)
+    feature_access_web.access_store().set_membership_notifications(current_user.id, 'on' in values)
+    flash('Notification preference saved.', 'notification-preference-saved')
+    return redirect(url_for('user.profile', _anchor='notifications-heading'), code=303)
+
+
 @user_bp.route('/profile/internal-access/acknowledge', methods=['POST'])
 @feature_access_web.access_boundary()
 def internal_access_acknowledge():
