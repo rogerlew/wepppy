@@ -84,7 +84,7 @@ docs:
   - doc_id: usersum.weppcloud.wepp_wq
     source: local
     rel_path: wepppy/weppcloud/routes/usersum/weppcloud/wepp-wq.md
-    title: Prepare WEPP-WQ hillslope inputs
+    title: Model hillslope water quality with WEPP-WQ
     min_role: developer
     category: weppcloud
     audience_tags: [user]
