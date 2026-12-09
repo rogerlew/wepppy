@@ -1,0 +1,29 @@
+{% macro paragraph() %}
+<p style="margin:0 0 16px;font-size:16px;line-height:1.5;">{{ caller() }}</p>
+{% endmacro %}
+
+{% macro note() %}
+<p style="margin:0;font-size:14px;line-height:1.5;color:#4b5563;">{{ caller() }}</p>
+{% endmacro %}
+
+{% macro action(label, url) %}
+<table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 16px;">
+  <tr>
+    <td bgcolor="#0d4bcf" style="background-color:#0d4bcf;border-radius:6px;mso-padding-alt:12px 16px;">
+      <a href="{{ url }}" style="display:inline-block;padding:12px 16px;font-family:'Source Sans 3','Segoe UI','Helvetica Neue',Arial,sans-serif;font-size:16px;line-height:1.5;font-weight:700;color:#ffffff;text-decoration:underline;mso-padding-alt:0;">{{ label }}</a>
+    </td>
+  </tr>
+</table>
+{{ fallback_url(url, 'If the button does not work, copy this link into your browser:') }}
+{% endmacro %}
+
+{% macro recovery_action(url) -%}
+<a href="{{ url }}" style="color:#0d4bcf;text-decoration:underline;">reset your password</a>
+{%- endmacro %}
+
+{% macro fallback_url(url, instruction) %}
+<p style="margin:0;font-size:14px;line-height:1.5;color:#4b5563;">{{ instruction }}</p>
+<p style="margin:0 0 16px;font-size:14px;line-height:1.5;word-break:break-all;">
+  <a href="{{ url }}" style="color:#0d4bcf;text-decoration:underline;word-break:break-all;">{{ url }}</a>
+</p>
+{% endmacro %}

@@ -1,3 +1,5 @@
+Completed locally — [Transactional email theme](docs/work-packages/20261209_transactional_email_theme/package.md).
+
 Implemented and qualified locally — [GridMET THREDDS fallback](docs/work-packages/20261208_gridmet_thredds_fallback/package.md).
 
 Active research — [WEPP feature and fork lineage](docs/work-packages/20261207_wepp_feature_lineage/package.md).

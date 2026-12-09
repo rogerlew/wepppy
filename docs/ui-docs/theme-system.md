@@ -21,6 +21,20 @@ The weppcloud theme system reuses curated VS Code themes to populate CSS custom 
 - Default palette is the no-attribute state in `ui-foundation.css`; themes override variables in `all-themes.css`.
 - FOUC prevention is applied in `base_pure.htm` via an inline `wc-theme` bootstrap before CSS loads, so most theme-aware pages paint with the persisted theme.
 
+### Transactional email
+
+WEPPcloud account emails use the Default (Light) palette from `ui-foundation.css`.
+The shared email layout uses a text WEPPcloud wordmark, a single message heading,
+a white card and the default blue accent. The darker default blue keeps the
+white action label readable. Primary actions retain descriptive labels and a
+copyable fallback URL. The matching plain-text bodies remain available.
+
+Keep the email colors in sync with the default tokens when they change. Email
+clients receive inline styles and presentation tables because external CSS, web
+fonts and browser preferences are unavailable in many inboxes. Keep account
+security links, conditional actions and notification copy tied to their existing
+flows.
+
 ## Architecture
 
 ### Mapping Workflow

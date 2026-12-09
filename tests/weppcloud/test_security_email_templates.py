@@ -26,9 +26,13 @@ def test_security_email_templates_render() -> None:
         "recovery_link": "https://wepp.cloud/weppcloud/forgot",
         "email": "new-user@example.com",
         "username": "existing_user",
+        "verification_link": "https://wepp.cloud/weppcloud/account/email/confirm/demo-token",
+        "setup_password": False,
     }
 
     templates = [
+        "security/email/account_verification.html",
+        "security/email/account_verification.txt",
         "security/email/change_notice.html",
         "security/email/change_notice.txt",
         "security/email/confirmation_instructions.html",
@@ -49,6 +53,22 @@ def test_security_email_templates_render() -> None:
         for template_name in templates:
             rendered = render_template(template_name, **context)
             assert rendered.strip()
+            if template_name.endswith(".html"):
+                assert rendered.count("<h1 ") == 1
+                assert ">WEPPcloud<" in "".join(rendered.split())
+
+        for setup, action_label in ((False, "Verify email"), (True, "Verify email and set password")):
+            rendered = render_template(
+                "security/email/account_verification.html", **(context | {"setup_password": setup})
+            )
+            assert f">{action_label}</a>" in rendered
+            url = context["verification_link"]
+            assert rendered.count(f'href="{url}"') == 2
+            assert f">{url}</a>" in rendered
+            text = render_template(
+                "security/email/account_verification.txt", **(context | {"setup_password": setup})
+            )
+            assert url in text and "Opening the link alone does not make any changes." in text
 
 
 def test_security_html_email_templates_escape_identity_values() -> None:
