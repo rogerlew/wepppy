@@ -14,8 +14,8 @@
 
 .wc-profile-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(12rem, 15rem);
-  grid-template-areas: "sections contents";
+  grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
+  grid-template-areas: "contents sections";
   gap: var(--wc-space-xl);
   align-items: start;
 }
