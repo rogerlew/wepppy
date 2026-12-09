@@ -45,3 +45,19 @@ The Palouse preset now selects the locally qualified, vendored `wepp_261202_wqbe
 The beta 3 timing review reproduced delayed daily upstream runon and month 13 in the daily PASS export. The replacement candidate passed physical-date checks for the mixed parent and all eight Agriculture children. Raw chemistry interchange is queued separately. [Timing review](artifacts/20261202_timing_review.md) · [WEPP-WQ output interchange](../20261202_wepp_wq_output_interchange/package.md)
 
 Beta 4 was built from Forest `eb48e97e1`, packaged in `3ad0fd36b` and paired with wepppyo3 `4b2828d46`. The native suite passed 1,836 tests and the watchlist passed 31/31. The mixed parent and eight final RQ children reproduced the native daily chemistry and outlet events. All nine PASS exports contained 6,576 physical rows. [Final timing audit](artifacts/20261202_timing_review.md#reproducing-the-release-check)
+
+## End-user guide review
+
+The [Palouse Agriculture guide](../../../wepppy/nodb/mods/palouse_ag/ENDUSER.md) follows the wheat–lentil Reference N and Reduced N comparison from project creation to the fertilizer partial budget. Readers can reach it from the gated Interfaces card, the user-role Help navigation under Workflows and Modules, and Help search. The [interface contract](../../schemas/palouse-agriculture-mvp.md#project-configuration) records these entry points.
+
+| Independent review | Finding | Disposition |
+| --- | --- | --- |
+| Correctness | A reader selecting two scenarios must submit the selection. | Named **Apply selection** and directed the reader to clear the project run before choosing the reference. |
+| Correctness | Tillage changes surface conductivity. The separate three-year wheat/barley/fallow treatment and the three-fallows-in-ten calendar both appear in the catalog. | Identified the shared weather and hillslopes, explained the soil change, and distinguished the two calendars. |
+| Correctness | The regional comparison covered 18 treatments across 12 climate and soil combinations. | Used the 216-run denominator and retained the field-yield and annual-variation limits. |
+| Accessibility | The acronym and report sections were difficult to locate or interpret through heading navigation. | Defined WEPP-WQ on first use and added headings for fertilizer cost, runoff and sediment, and water quality. |
+| Accessibility | The source path widened the mobile guide to 345 pixels at a 320-pixel viewport. The active document link exposed its state only visually. | Wrapped the source path on narrow screens and exposed the selected navigation link with the current-page attribute in the shared Help layout. |
+
+The accessibility reviewer repeated the checks in Chrome 157 against the candidate templates and a simulated member. Tab, Shift+Tab and Enter reached the guide and adjacent launch control. The guide exposed one main heading, three result subheadings and two table column headers. Card and guide fit at 320 and 1200 CSS pixels. Scoped axe checks reported zero WCAG 2/2.1 A/AA violations in the default theme. Spoken screen-reader and production testing remain outside this evidence.
+
+The 121 focused Interfaces and Usersum route, contract, index, and template tests passed. The rendered card opened the guide under the site prefix, and the user-role search returned it. Usersum link lint reported zero warnings. The default test image lacked the pinned Comrak renderer, so the successful isolated wctl run used the installed web image with the renderer.

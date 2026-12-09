@@ -833,6 +833,7 @@
           {{ maturity_badge('palouse-agriculture') }}
         </div>
         <p>Compare erosion and hillslope nutrients across crop rotations, tillage practices and fertilizer rates in the Palouse Hills.</p>
+        <p><a href="{{ url_for_run('usersum.view_doc', doc_id='usersum.source.palouse_agriculture') }}">Palouse Agriculture guide to rotations, tillage, and nitrogen rates</a></p>
         {% if can_create_project %}
         <form class="wc-run-form" method="post" action="{{ create_action }}">
           <input type="hidden" name="config" value="palouse-agriculture">

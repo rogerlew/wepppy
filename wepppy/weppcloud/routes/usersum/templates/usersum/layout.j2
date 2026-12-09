@@ -20,6 +20,7 @@
           <a
             class="wc-usersum-nav-link {% if node.is_active %}is-active{% endif %}"
             href="{{ url_for_run('usersum.view_doc', doc_id=node.doc_id) }}"
+            {% if node.is_active %}aria-current="page"{% endif %}
           >
             {{ node.title }}
           </a>
@@ -399,6 +400,12 @@
     .wc-usersum-doc-footer {
       align-items: flex-start;
       flex-direction: column;
+    }
+
+    .wc-usersum-doc-path {
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
 
     .wc-usersum-search-row {
