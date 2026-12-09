@@ -11,6 +11,9 @@ from flask import Flask, url_for
 import wepppy.weppcloud.routes.weppcloud_site as site_module
 from wepppy.weppcloud._jinja_filters import usersum_doc_link
 from wepppy.weppcloud.feature_registry.schema import ConfigSpec
+from wepppy.weppcloud.routes.usersum import usersum_bp
+from wepppy.weppcloud.routes.utilities import utilities_bp
+from wepppy.weppcloud.utils.helpers import url_for_run
 
 pytestmark = [pytest.mark.routes, pytest.mark.unit]
 
@@ -137,9 +140,12 @@ def test_interfaces_renders_palouse_for_beta_users(monkeypatch, authenticated, r
     app = Flask(__name__, template_folder=web_root / "templates", static_folder=web_root / "static")
     app.config["TESTING"] = True
     app.register_blueprint(site_module.weppcloud_site_bp)
+    app.config["SITE_PREFIX"] = "/weppcloud"
+    app.config["USERSUM_SEARCH_DISABLE_POSTGRES"] = "true"
     for endpoint in ("user.runs", "user.profile", "security.login", "security.logout", "admin.runid_query"):
         app.add_url_rule(f"/{endpoint}", endpoint)
-    app.add_url_rule("/usersum/<category>/<path:filename>", "usersum.view_markdown")
+    app.register_blueprint(usersum_bp)
+    app.register_blueprint(utilities_bp)
 
     from wepppy.weppcloud.utils import feature_access_flask as access
     from wepppy.weppcloud.utils.feature_access import VerifiedPrincipal
@@ -155,6 +161,7 @@ def test_interfaces_renders_palouse_for_beta_users(monkeypatch, authenticated, r
         current_user=user,
         static_url=lambda path: url_for("static", filename=path),
         usersum_doc_link=usersum_doc_link,
+        url_for_run=url_for_run,
     )
 
     client = app.test_client()
@@ -171,6 +178,20 @@ def test_interfaces_renders_palouse_for_beta_users(monkeypatch, authenticated, r
     assert card is page.select('section[aria-labelledby="section-site-resources"] article')[-1]
     assert card.h3.get_text(strip=True) == "WEPP-WQ for Palouse Agriculture"
     assert card.select_one(".wc-maturity-pill").get_text(strip=True) == "Internal"
+    guide = card.find("a", string="Palouse Agriculture guide to rotations, tillage, and nitrogen rates")
+    assert guide["href"] == "/weppcloud/usersum/doc/usersum.source.palouse_agriculture"
+    # The reverse proxy strips the deployment prefix before forwarding to Flask.
+    response = client.get(guide["href"].removeprefix("/weppcloud"))
+    assert response.status_code == 200
+    document = BeautifulSoup(response.data, "html.parser")
+    assert document.find("h2", string="Run the Reference N and Reduced N scenarios")
+    assert document.select_one('a.wc-usersum-nav-link[aria-current="page"]')["href"] == guide["href"]
+    index = client.get("/usersum/")
+    assert index.status_code == 200
+    assert guide["href"] in index.get_data(as_text=True)
+    search = client.get("/usersum/api/search", query_string={"q": "Palouse Agriculture", "role": "user"})
+    assert search.status_code == 200
+    assert "usersum.source.palouse_agriculture" in {doc["doc_id"] for doc in search.json["results"]}
     image_url = card.select_one(".wc-feature__media img")["src"]
     assert image_url == "/static/images/interfaces/palouse-interface.jpg"
     image = client.get(image_url)

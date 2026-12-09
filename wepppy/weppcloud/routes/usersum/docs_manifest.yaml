@@ -84,7 +84,7 @@ docs:
   - doc_id: usersum.weppcloud.wepp_wq
     source: local
     rel_path: wepppy/weppcloud/routes/usersum/weppcloud/wepp-wq.md
-    title: Prepare WEPP-WQ hillslope inputs
+    title: Model hillslope water quality with WEPP-WQ
     min_role: developer
     category: weppcloud
     audience_tags: [user]
@@ -626,6 +626,15 @@ docs:
     audience_tags: [user]
     status: active
     nav_key: usersum.source.observed
+  - doc_id: usersum.source.palouse_agriculture
+    source: local
+    rel_path: wepppy/nodb/mods/palouse_ag/ENDUSER.md
+    title: Compare crop rotations, tillage, and nitrogen rates in Palouse Agriculture
+    min_role: user
+    category: source-guides
+    audience_tags: [user]
+    status: active
+    nav_key: usersum.source.palouse_agriculture
   - doc_id: usersum.source.omni
     source: local
     rel_path: wepppy/nodb/mods/omni/ENDUSER.md

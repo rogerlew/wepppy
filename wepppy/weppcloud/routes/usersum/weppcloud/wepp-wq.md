@@ -1,50 +1,39 @@
-# Prepare WEPP-WQ hillslope inputs
+# Model hillslope water quality with WEPP-WQ
 
-Members of the WEPP-WQ group who have acknowledged Internal access on their Profile can prepare water-quality inputs for continuous hillslope runs. Open **Mods → WEPP-WQ**, then open **WEPP** and find the **WEPP-WQ** section above **Run WEPP**.
-
-1. Check the run or Omni scenario shown in the section.
-2. Choose **New hillslope input**, enter the WEPP hillslope ID, and paste the prepared WQ control-file text. Use the WEPP ID assigned to the hillslope. A TOPAZ ID identifies a different numbering system.
-3. Place `cropReferenceNumbers.dat` in the manifest directory; it maps the crop names read by Forest to crop database IDs. Stage the referenced crop, pesticide, fertilizer, atmospheric, chemical management and soil chemistry files for the run. Each OFE's management and soil chemistry entries are followed by one line of buried-residue fractions, in surface-to-depth order. For example, `0.25 0.75` allocates 25% and 75% to two active layers. Supply one fraction per active layer summing to one.
-4. Choose **Save hillslope input**. To edit an existing entry, select its ID under **Saved hillslope inputs**. **Remove saved input** clears that hillslope's selection.
-5. Check the executable in **WEPP Advanced Options → WEPP Exec** before starting a simulation. Saving works before a compatible binary is installed. For beta 5, select **wepp_261204_wqbeta5**. The runner picks the companion hillslope executable. Other users can select that same binary for ordinary WEPP runs.
-
-The worker writes the saved input as `p<ID>.wq` in the scenario's runs directory. Hillslopes without entries run normally. Disabling WEPP-WQ preserves saved settings and turns off manifest selection. A contrast replays the source hillslope passes. Channel water-quality routing and single-storm chemistry are outside this beta.
-
-The [WEPP-WQ beta 5 release report (PDF)](/weppcloud/static/reports/wepp/release-notes/wepp_261204_wqbeta5/wepp_261204_wqbeta5_release-notes-r1.0.pdf) covers revisions 1–6, including the Palouse management assumptions and the Indiana results before and after calibration. [Publication manifest](/weppcloud/static/reports/wepp/release-notes/wepp_261204_wqbeta5/publication-manifest-r1.0.json).
-
-[WEPP-WQ scientific release report, revision 2.6 (PDF)](/weppcloud/static/reports/wepp/release-notes/wepp_261201_wqbeta2/wepp_261201_wqbeta2_release-notes-r2.6.pdf) explains how the team traced the nitrogen imbalance, corrected it and checked the result over 39 years. It also covers the native Windows and Forest nitrate comparisons and field measurements. [Publication manifest](/weppcloud/static/reports/wepp/release-notes/wepp_261201_wqbeta2/publication-manifest-r2.6.json).
+WEPP-WQ is the water-quality version of the Water Erosion Prediction Project. It estimates how much nitrogen and phosphorus leaves a hillslope in runoff, travels with eroded sediment, or moves below the soil profile. Use it to compare how a change in management affects those losses over several years. The results describe the modeled hillslope. Estimating concentrations at a stream monitoring station also requires flow, routing, and observations.
 
 ## Palouse Agriculture
 
-Ask someone with the Admin role for the **Palouse Agriculture** feature group and acknowledge Internal access on your Profile. Then open **Interfaces** and scroll to the end of **Site Specific Resources**. Under **WEPP-WQ for Palouse Agriculture**, choose **Start Palouse Agriculture run**.
+In a **Palouse Agriculture** project, the crop treatment you select in **Landuse** supplies the fertilizer schedule. Run the project, then use **Omni Scenarios → Agriculture** to compare treatments. The project prepares the water-quality inputs for you. The Palouse guide walks you through a wheat–lentil comparison and shows how to read the cost and nutrient results. [Compare rotations, tillage, and nitrogen rates in Palouse Agriculture](../../../../nodb/mods/palouse_ag/ENDUSER.md)
 
-The run map outlines the **Palouse Agriculture boundary**, which encloses the annual cropping, crop–fallow transition, and grain–fallow areas mapped in Agroecological classes (2017). Choose a processing extent that touches or overlaps the outline. The region includes land between the mapped crop areas.
+## View results on the map
 
-In **Landuse**, choose two, three or five fallow years in ten. Each of these rotations offers no-till, mulch till and conventional till at both Reference N and Reduced N. To compare tillage in **Omni → Agriculture**, select the same rotation and N level for each scenario. Reduced N halves the cereal rate at each application. A project that asks you to refresh its cropland footprint needs a new **Build Landuse** before you run the scenarios. New Palouse Agriculture projects use **wepp_261204_wqbeta5**. Revision 3 improves phosphorus accounting during transfers between soil pools, which matters when comparing small annual changes over a long rotation. Each agricultural hillslope gets its assigned fertilizer schedule. Pasture and other noncropland use the same executable without chemistry. Compare the same hillslope across Agriculture scenarios to see treatment differences.
+1. After the run finishes, open **More → GL Dashboard**. Under **Layers → WEPP-WQ**, select **Annual nutrient flux**. A flux here is the mass of nutrient leaving by one pathway per year.
+2. Under **Measure**, choose a nutrient pathway. For example, **Nitrate-N in surface runoff** shows where runoff carries nitrogen in the form of nitrate. Values are kilograms of the selected nutrient per hectare of modeled hillslope per year.
+3. Choose **All Years** for the default mean over complete years, or select a calendar year. On the map, point to a hillslope to read its annual value. A displayed zero is a modeled zero. A hillslope with no chemistry result has no value for that measure. You can also look up daily results by hillslope ID in the [run output files](#results-and-supported-inputs).
+4. To compare a treatment with the project run, select the scenario and choose **Compare to Base Scenario**. For a single year or the annual mean, a positive difference means the treatment lost less through that pathway. Under **Graphs → Omni Scenarios → WEPP-WQ**, you can compare the distribution across hillslopes. The count gives the number of hillslopes shared by the selected scenarios.
 
-To update an older comparison, select **wepp_261204_wqbeta5** in **WEPP Advanced Options → WEPP Exec** after the updated matched pair is installed. Revisions 2 and 3 have the same menu name. Rerun the parent from the hillslope step, regenerate its Agriculture scenarios and rerun the comparisons. Beta 3 could route runoff on the wrong date after a non-leap year. The older daily PASS table can also include a month 13 row with duplicated groundwater flow. Rebuilding only the reports leaves the routed results stale. [Beta 5 release notes](../vendor/wepp-forest/release/wepp_261204_wqbeta5_release_notes.md) · [Forest changelog](../vendor/wepp-forest/change-log.md)
+For year-to-year variation, the map also offers the 90th percentile (P90), sample standard deviation, and coefficient of variation (CV, expressed as a percentage of the mean). For standard deviation or CV, a positive difference means the treatment varied less from year to year. Anyone with read access to the project can view the results.
 
-In the tillage conductivity beta, a hillslope with generated SSURGO soil keeps its surveyed surface conductivity under no-till. Conventional till uses WEPP’s estimate for the upper 200 mm. Mulch till uses the average of those two values. The mixed spring lentil/winter wheat rotation keeps the surveyed profile. To inspect a treatment, open its hillslope soil file under `wepp/runs/` and look for the Palouse tillage comment with the applied value in mm/h.
+## Prepare your own hillslope inputs
 
-**Check the revision for tilled fields.** Through beta 5 revision 4, a drill or chisel could give the soil an extra nitrogen and phosphorus credit for straw the model had already accounted for at harvest. This can also affect no-till where the opener buries straw. With revision 5 or later, rerun the baseline and its scenarios before comparing fertilizer response, yield or nutrient losses. Fertilizer rates and application dates are preserved.
+Use the manual **WEPP-WQ** editor when you have chemical management and soil chemistry files for specific hillslopes in a continuous WEPP run. You need access to the **WEPP-WQ** group and the current Internal acknowledgment on your **Profile**.
 
-When interpreting nitrogen results, check the time scale and the soil and climate used for comparison. In the 36 regional tillage cases, all 30-year phosphorus budgets closed within tolerance. Twenty nitrogen budgets exceeded tolerance in both revisions 2 and 3. [Beta 5 revision 3 results](../vendor/wepp-forest/release/wepp_261204_wqbeta5_release_notes.md#revision-3)
-
-## Results and supported inputs
-
-The beta2 release prints large sediment yields and supports constant, interpolated, and explicitly listed annual wet deposition. Its uncalibrated plot reconstructions overpredicted several nutrient losses. Treat beta results as experimental.
-
-After a successful run, open `wepp/runs/p<ID>.wq.dailyChemicals.txt` in the run browser for the daily records by OFE and active layer. The companion `.chemgraph.txt` is an empty legacy interface file. Scheduled fertilizer and pesticide inputs are supported. Automatic fertilizer operation 11, changing layer layouts, and different active layer counts between OFEs require further model work. Surface and sediment-bound exports are reported per OFE; watershed outlet chemistry is outside this beta.
+1. Open **Mods → WEPP-WQ**, then find **WEPP-WQ** in the **WEPP** panel. Check the project or Omni scenario shown there.
+2. Choose **New hillslope input**. Enter the **WEPP hillslope ID** and paste the control text that lists the files for that hillslope. WEPP and TOPAZ use different hillslope numbers. [Find the WEPP hillslope ID](wepp-model.md#topaz-ids-and-wepp-ids)
+3. Place the referenced files where the model can read them. When preparing the run, WEPPcloud writes the control file to `wepp/runs/p<ID>.wq` in the selected project or scenario. Relative paths start in that file’s directory. Put `cropReferenceNumbers.dat` there as well so the model can match crop names to the crop database.
+4. Choose **Save hillslope input**. Its ID appears under **Saved hillslope inputs**, where you can select it to make changes. **Remove saved input** removes the selection for that hillslope. Turning off the module keeps the saved settings.
+5. In **WEPP Advanced Options → WEPP Exec**, select the water-quality executable **wepp_261204_wqbeta5** and choose **Run WEPP**. The model checks the listed files and soil layers when the run starts. Hillslopes without a saved input still produce ordinary WEPP results.
 
 ## What goes in a hillslope input?
 
-Think of the saved input as a list of files for one hillslope. The crop, pesticide and fertilizer databases describe available materials. The atmospheric file supplies nutrients from wet and dry deposition. For each slope segment (overland flow element, or OFE), its chemical management file specifies applications and its soil chemistry file supplies starting pools and transport parameters. Forest gets rainfall, land management and physical soil from the ordinary WEPP inputs. Stage the chemistry files alongside the saved manifest, or enter paths relative to that directory.
+Supply the crop, pesticide, and fertilizer databases, plus a file for nutrients deposited from the atmosphere. For each hillslope segment, called an **overland flow element (OFE)**, supply the chemical management file with its application schedule and the soil chemistry file with its starting nutrient amounts and transport settings.
 
-For each OFE, assign the buried residue to the active soil layers in order from the surface down. For example, if tillage incorporates 100 kg/ha of residue into two layers and you enter `0.25 0.75`, they receive 25 and 75 kg/ha respectively. A three-layer OFE with the same burial pattern needs `0.25 0.75 0`. Use your modeled mixing depth to choose these numbers. The declared OFE count and the number of fractions must agree with the hillslope. The run validates those values and opens the referenced files after you select **Run WEPP**. [Developer input contract](https://github.com/rogerlew/wepppy/blob/master/docs/schemas/wepp-wq-contract.md)
+After each segment’s soil chemistry filename, enter the share of buried crop residue assigned to each active soil layer, starting at the surface. Use one fraction per layer. The fractions must add to one. For example, `0.25 0.75` places 25% of the buried residue in the first layer and 75% in the second. If a third layer receives none, enter `0.25 0.75 0`.
 
 ## Example control text
 
-This example has one overland flow element (OFE) with two active soil layers. Replace the example filenames with your staged inputs. The reader uses line position, so keep the header lines and their order. For additional OFEs, increase the OFE count and repeat the final six-line block in hillslope order.
+This example describes one hillslope segment with two active soil layers. Replace the example filenames with your own. Keep the header lines and their order because the model reads each entry by its position. For additional segments, update the OFE count and repeat the final six lines for each segment in hillslope order.
 
 ```text
 WEPP-WQ
@@ -72,12 +61,16 @@ soil-chemistry-1.dat
 0.25 0.75
 ```
 
-After daily chemistry interchange, open `wepp/output/interchange/H.wq.daily.parquet` in the parent or scenario run browser. Filter on `wepp_id`, `date`, `ofe_id` and `soil_layer`. Read units from the column metadata. Surface-only quantities are empty on deeper rows. For treatment comparisons join both scenario tables on all four keys and compare the same physical date. The original daily text remains in `wepp/runs`.
+## Results and supported inputs
 
-## View results on the map
+For daily values, open `wepp/runs/p<ID>.wq.dailyChemicals.txt` in the run browser. Replace `<ID>` with the WEPP hillslope number. Each record identifies the hillslope segment and active soil layer.
 
-Open **More → GL Dashboard** and expand **Layers → WEPP-WQ** just below **WEPP Event**. Select **Annual nutrient flux**. Choose a measure. **All Years** starts with the mean annual flux. Choose P90, sample standard deviation or percent CV to see how annual flux varies, or pick a single calendar year. Hover over a hillslope to see its value. Gray identifies hillslopes without chemistry. A displayed zero means the model reported zero for that measure. The six choices cover runoff, sediment transport and movement below the soil profile for nitrogen and phosphorus. Values are annual kilograms of the selected nutrient per modeled hillslope hectare.
+For analysis across hillslopes, open `wepp/output/interchange/H.wq.daily.parquet` after the run has converted its daily outputs. When comparing scenarios, match `wepp_id`, `date`, `ofe_id`, and `soil_layer` so that both values describe the same place and day. Read units from the column metadata. Quantities reported only at the surface have empty cells on deeper rows.
 
-Use the dashboard's scenario selector to view a treatment. **Compare to Base Scenario** shows base minus treatment. A positive value means less of the selected nutrient flux under that treatment.
+This beta supports scheduled fertilizer and pesticide applications in continuous hillslope runs. Use the same number of active soil layers in every segment throughout the run. Automatic fertilizer applications, single-storm chemistry, and channel water-quality routing are outside the supported workflow. Check modeled nutrient losses against local observations before using them for a field decision. [Detailed input-file requirements](https://github.com/rogerlew/wepppy/blob/master/docs/schemas/wepp-wq-contract.md)
 
-Under **Graphs → Omni Scenarios**, choose **WEPP-WQ** to compare scenario distributions. Select the scenarios to include. The count shows how many hillslopes the selected scenarios share. **All Years** compares the same complete years for every scenario. Only the shared hillslopes contribute to the boxes. Anyone with project read access can view these results.
+## Model studies
+
+The beta 5 study describes Palouse management assumptions and compares modeled losses with measurements at an Indiana site before and after calibration. [WEPP-WQ beta 5 release report (PDF)](/weppcloud/static/reports/wepp/release-notes/wepp_261204_wqbeta5/wepp_261204_wqbeta5_release-notes-r1.0.pdf) · [Beta 5 report files and checksums](/weppcloud/static/reports/wepp/release-notes/wepp_261204_wqbeta5/publication-manifest-r1.0.json)
+
+The beta 2 study traces nitrogen through a 39-year simulation and compares simulated nutrient losses with field measurements. [WEPP-WQ scientific release report, revision 2.6 (PDF)](/weppcloud/static/reports/wepp/release-notes/wepp_261201_wqbeta2/wepp_261201_wqbeta2_release-notes-r2.6.pdf) · [Beta 2 report files and checksums](/weppcloud/static/reports/wepp/release-notes/wepp_261201_wqbeta2/publication-manifest-r2.6.json)
