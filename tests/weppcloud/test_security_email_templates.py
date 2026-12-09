@@ -107,3 +107,49 @@ def test_security_html_email_templates_escape_identity_values() -> None:
             assert "window.pwned=true" in rendered
             for required_link in required_links:
                 assert required_link in rendered
+
+
+@pytest.mark.parametrize(
+    ("title", "message", "reason"),
+    [
+        ("Internal access statement accepted", "You accepted statement version internal-2026-10-01.", None),
+        ("Group membership added", "You were added to Palouse Agriculture.", "Please review <field> & {{ 2 + 2 }}."),
+        ("Group membership removed", "You were removed from Palouse Agriculture.", "The field trial has ended."),
+    ],
+)
+def test_internal_access_email_matches_plain_text(title: str, message: str, reason: str | None) -> None:
+    from markupsafe import escape
+
+    template_root = Path(__file__).resolve().parents[2] / "wepppy" / "weppcloud" / "templates"
+    app = Flask(__name__, template_folder=str(template_root))
+    context = {
+        "title": title,
+        "address": "researcher@example.org",
+        "message": message,
+        "reason": reason,
+        "profile_url": "https://wepp.cloud/weppcloud/profile#internal-access-heading",
+    }
+    with app.app_context():
+        html = render_template("security/email/internal_access_notice.html", **context)
+        text = render_template("security/email/internal_access_notice.txt", **context)
+
+    assert html.count("<h1 ") == 1
+    assert ">WEPPcloud<" in "".join(html.split())
+    for rendered in (html, text):
+        for value in (title, message, context["address"], context["profile_url"]):
+            assert value in rendered
+        assert ("Reason from your administrator" in rendered) == bool(reason)
+        assert ("turn off group membership notifications" in rendered) == bool(reason)
+    assert html.count(f'href="{context["profile_url"]}"') == 2
+    if reason:
+        assert escape(reason) in html
+        assert "<field>" not in html
+        assert reason in text
+
+    with app.app_context():
+        for extension in ("html", "txt"):
+            unlinked = render_template(
+                f"security/email/internal_access_notice.{extension}", **(context | {"profile_url": None})
+            )
+            assert "Open Profile in WEPPcloud and go to Internal feature access." in unlinked
+            assert 'href="' not in unlinked

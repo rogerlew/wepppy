@@ -13,6 +13,7 @@ from alembic.operations import Operations
 from alembic.script import ScriptDirectory
 from sqlalchemy.exc import IntegrityError
 
+from wepppy.weppcloud.notifications.schema import notifications, recipients
 from wepppy.weppcloud.configuration import _build_postgres_uri
 from wepppy.weppcloud.feature_registry.schema import FULL_FEATURE_ACCESS_GROUP
 from wepppy.weppcloud.feature_registry.runtime import access_registry_by_id
@@ -24,7 +25,7 @@ from wepppy.weppcloud.utils.feature_access_store import (
     FeatureAccessStore, FeatureAccessConflict, FeatureAccessValidationError, utc_now,
 )
 from wepppy.weppcloud.utils.feature_access_schema import (
-    metadata, users, roles, roles_users, groups, memberships, events, acceptances,
+    metadata, users, roles, roles_users, user_preferences, groups, memberships, events, acceptances,
 )
 
 pytestmark = pytest.mark.integration
@@ -48,7 +49,8 @@ def database():
     engine = sa.create_engine(uri, hide_parameters=True, connect_args={'options': '-csearch_path=' + schema})
     try:
         # Existing account substrate, with real IDs/role associations preserved.
-        metadata.create_all(engine, tables=[users, roles, roles_users])
+        metadata.create_all(engine, tables=[users, roles, roles_users, user_preferences])
+        notifications.metadata.create_all(engine, tables=[notifications, recipients])
         with engine.begin() as connection:
             connection.execute(users.insert(), [{'id': n, 'active': True} for n in [1, 2, 3]])
             connection.execute(roles.insert(), [{'id': 1, 'name': 'Admin'}, {'id': 2, 'name': 'PowerUser'}])
@@ -219,7 +221,9 @@ def test_migration_head_schema_seed_and_legacy_preservation(database, store):
     with database.connect() as connection:
         assert connection.execute(sa.select(users.c.id).order_by(users.c.id)).scalars().all() == [1, 2, 3]
         differences = __import__('alembic.autogenerate', fromlist=['compare_metadata']).compare_metadata(
-            MigrationContext.configure(connection), metadata,
+            MigrationContext.configure(connection, opts={
+                "include_name": lambda name, typ, parents: typ != "table" or name not in {notifications.name, recipients.name},
+            }), metadata,
         )
         assert not differences
     with pytest.raises(RuntimeError, match='retained'):
@@ -355,7 +359,7 @@ def test_concurrent_duplicate_add_remove(database, store):
             results = list(executor.map(lambda _: change(store, operation), range(4)))
         assert sorted(results) == [False, False, False, True]
     assert count(database, memberships) == 0
-    assert count(database, events) == 2
+    assert count(database, events) == count(database, notifications) == count(database, recipients) == 2
 
 
 def test_expiration_review_conflict_and_regrant(database, store):

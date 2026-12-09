@@ -1,0 +1,16 @@
+{% import "controls/_pure_macros.html" as ui %}
+{% for message in get_flashed_messages(category_filter=['notification-preference-saved']) %}
+  <p class="wc-alert wc-alert--success" role="status">{{ message }}</p>
+{% endfor %}
+{% if internal_access.error_id %}
+  <p class="wc-alert wc-alert--warning" role="status">Notification preferences are temporarily unavailable. Reload Profile to try again.</p>
+{% else %}
+  <form class="pure-form pure-form-stacked wc-stack" action="{{ url_for('user.notification_preferences') }}" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="internal_access_membership_notifications" value="off">
+    {{ ui.checkbox_field('internal_access_membership_notifications', 'Notify me when an administrator adds me to or removes me from an internal group.',
+                         checked=internal_access.internal_access_membership_notifications,
+                         help='These updates appear in your WEPPcloud inbox and email. You will always receive a confirmation when you accept the Internal access statement.') }}
+    <div class="wc-button-row"><button type="submit" class="pure-button pure-button-primary">Save notification preference</button></div>
+  </form>
+{% endif %}

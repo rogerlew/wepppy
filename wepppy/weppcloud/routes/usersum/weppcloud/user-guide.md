@@ -144,6 +144,10 @@ or **Select all on this page**, then choose **Mark read** or **Mark unread**.
 Each page holds up to 100 notices. Use **Unread first**, **Read first**, or
 **Newest first**, then **Apply sort**. Your read choices are saved across sessions.
 
+When an administrator adds you to an Internal feature group or removes you, your inbox and email show the group and the reason. Open **Profile → Internal feature access** to review your memberships and accept the Internal access statement. You receive a receipt when you accept a new version.
+
+To turn group messages off or on, open **Profile → Notifications**, change the membership checkbox, and select **Save notification preference**. This setting covers both inbox and email. You still receive statement acceptance receipts.
+
 Deletion notices are checked daily for recorded dates within the next two weeks,
 including overdue projects after a missed check. They can lag recent project
 access. Resolved and unavailable notices stay in history but do not count toward

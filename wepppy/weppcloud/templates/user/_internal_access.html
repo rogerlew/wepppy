@@ -1,6 +1,5 @@
 {% import "controls/_pure_macros.html" as ui %}
-<section aria-labelledby="internal-access-heading" class="wc-stack" data-internal-access>
-  <h2 id="internal-access-heading">Internal feature access</h2>
+<div class="wc-profile__section-content" data-internal-access>
   {% if internal_access.error_id %}
     <p class="wc-alert wc-alert--warning" role="status">Feature access status is temporarily unavailable. Reload to retry. Reference: {{ internal_access.error_id }}</p>
   {% else %}
@@ -25,7 +24,7 @@
     <p>Version: {{ internal_access.version }}</p>
     {% if internal_access.acknowledged %}<p role="status">You have accepted this version.</p>{% else %}
     <form class="pure-form pure-form-stacked" action="{{ url_for('user.internal_access_acknowledge') }}" method="post" data-feature-access-form="acknowledgment" data-statement-version="{{ internal_access.version }}">
-      {{ ui.checkbox_field('accepts_training', 'I have read and understand the internal access statement.', attrs={'required': true}) }}
+      {{ ui.checkbox_field('internal_accepts_training', 'I have read and understand the internal access statement.', attrs={'required': true}, field_name='accepts_training') }}
       <p class="wc-alert" data-access-status role="status" aria-live="polite" aria-atomic="true" tabindex="-1" hidden></p>
       <button type="submit" class="pure-button pure-button-primary">Accept internal access statement</button>
       <noscript><p>JavaScript is required to record acknowledgment.</p></noscript>
@@ -33,4 +32,4 @@
     {% endif %}
     </details>
   {% endif %}
-</section>
+</div>

@@ -5,13 +5,16 @@ from uuid import uuid4
 
 import pytest
 import sqlalchemy as sa
-from flask import Flask, jsonify
+from bs4 import BeautifulSoup
+from flask import Flask, jsonify, request
+from flask_mail import Mail
 from flask_security import RoleMixin, SQLAlchemyUserDatastore, Security, UserMixin
 from flask_security.utils import login_user, logout_user
 from flask_sqlalchemy import SQLAlchemy
 from flask_wtf.csrf import CSRFError, CSRFProtect, generate_csrf
 
 from wepppy.weppcloud.account_security import account_email, mailbox_verified, account_security_bp
+from wepppy.weppcloud.notifications.schema import notification_tables, notifications, recipients
 from wepppy.weppcloud.configuration import _build_postgres_uri
 from wepppy.weppcloud.feature_registry.schema import FULL_FEATURE_ACCESS_GROUP
 from wepppy.weppcloud.feature_registry.runtime import access_registry_by_id
@@ -20,6 +23,7 @@ from wepppy.weppcloud.utils.feature_access_schema import (
     acceptances,
     events,
     feature_access_tables,
+    user_preferences,
     memberships,
     roles,
     roles_users,
@@ -51,6 +55,9 @@ def access_client(monkeypatch):
                       SQLALCHEMY_DATABASE_URI=URI, SECURITY_TRACKABLE=False,
                       SQLALCHEMY_ENGINE_OPTIONS={'connect_args': {'options': '-csearch_path=' + schema}},
                       SECURITY_UNAUTHORIZED_VIEW=None, SECURITY_CHANGEABLE=True, SECURITY_RECOVERABLE=True, SECURITY_SEND_PASSWORD_CHANGE_EMAIL=False)
+    app.config.update(MAIL_SUPPRESS_SEND=True, SECURITY_EMAIL_SENDER='no-reply@example.test',
+                      OAUTH_REDIRECT_HOST='accounts.example.test', SITE_PREFIX='/weppcloud')
+    Mail(app)
     db = SQLAlchemy(app)
     association = db.Table('roles_users', db.Column('user_id', db.Integer, db.ForeignKey('user.id')),
                            db.Column('role_id', db.Integer, db.ForeignKey('role.id')))
@@ -61,12 +68,11 @@ def access_client(monkeypatch):
         description = db.Column(db.String)
 
     class User(db.Model, UserMixin):
-        # This fixture represents ordinary legacy shared accounts. Supply the
-        # account fields consumed by the real profile context helpers.
-        account_kind = "shared"
-        local_credential_state = "legacy"
-        mailbox_verified_at = None
-        mailbox_verified_email = None
+        account_kind = db.Column(db.String, default="shared")
+        local_credential_state = db.Column(db.String, default="legacy")
+        contact_email = db.Column(db.String)
+        mailbox_verified_at = db.Column(db.DateTime(timezone=True))
+        mailbox_verified_email = db.Column(db.String)
         id = db.Column(db.Integer, primary_key=True)
         email = db.Column(db.String, unique=True)
         active = db.Column(db.Boolean, default=True)
@@ -79,7 +85,9 @@ def access_client(monkeypatch):
         user_id = db.Column(db.Integer, db.ForeignKey('user.id'))
         user = db.relationship(User, backref=db.backref('oauth_accounts', lazy='dynamic'))
 
+    notification_tables(db.metadata)
     feature_access_tables(db.metadata)
+    user_preferences.to_metadata(db.metadata)
     datastore = SQLAlchemyUserDatastore(db, User, Role)
     Security(app, datastore)
 
@@ -249,6 +257,48 @@ def test_authentication_authorization_csrf_and_content_type(access_client):
     assert post(access_client, payload=grant(), csrf=False).status_code == 400
     assert post(access_client, payload=grant(), content_type='text/plain').status_code == 400
     assert counts(access_client) == (0, 0, 0)
+
+
+def test_membership_notification_preference_is_private_and_reversible(access_client):
+    _, client, _, store = access_client
+    endpoint = '/profile/notifications'
+    field = 'internal_access_membership_notifications'
+
+    def submit(values, **extra):
+        return client.post(endpoint, data={field: values, 'csrf_token': client.get('/test-csrf').text, **extra})
+
+    def enabled(user_id):
+        return store.account_status(user_id, INTERNAL_STATEMENT_VERSION)[field]
+
+    def profile_control():
+        page = client.get('/profile')
+        assert page.status_code == 200
+        html = BeautifulSoup(page.data, 'html.parser')
+        control = html.select_one(f'input[type="checkbox"][name="{field}"]')
+        assert control is not None
+        assert control.find_parent('section')['aria-labelledby'] == 'notifications-heading'
+        return control
+
+    assert submit(['off']).status_code == 401
+    login(access_client, 2)
+    assert enabled(2)
+    assert profile_control().has_attr('checked')
+    assert client.post(endpoint, data={field: 'off'}).status_code == 400
+    assert submit(['off'], user_id='3').status_code == 400
+    assert submit(['invalid']).status_code == 400
+    assert enabled(2)
+    saved = submit(['off'])
+    assert saved.status_code == 303
+    assert saved.location.endswith('/profile#notifications-heading')
+    assert enabled(2) is False
+    control = profile_control()
+    assert not control.has_attr('checked')
+    assert 'Notification preference saved.' in control.find_parent('section').get_text()
+    assert control.find_parent('body').get_text().count('Notification preference saved.') == 1
+    assert enabled(3)
+    assert submit(['off', 'on']).status_code == 303
+    assert enabled(2)
+    assert profile_control().has_attr('checked')
 
 
 def test_acknowledgment_is_own_and_profile_is_private(access_client):
@@ -424,10 +474,16 @@ def test_dates_conflict_and_expired_profile(access_client):
 def test_initialization_cli_audits_and_is_idempotent(access_client):
     runner = access_client[0].test_cli_runner()
     args = ['admin', 'initialize-feature-access', '--email', 'rogerlew@gmail.com', '--reason', 'API and compute limits; continuing maintainer access']
-    result = runner.invoke(args=args)
-    assert result.exit_code == 0, result.output
-    assert counts(access_client) == (2, 2, 0)
-    assert runner.invoke(args=args).exit_code == 0
+    @access_client[0].context_processor
+    def request_context():
+        return {"render_path": request.path}
+
+    with access_client[0].extensions["mail"].record_messages() as mail:
+        result = runner.invoke(args=args)
+        assert result.exit_code == 0, result.output
+        assert counts(access_client) == (2, 2, 0)
+        assert runner.invoke(args=args).exit_code == 0
+    assert [msg.recipients for msg in mail] == [["rogerlew@gmail.com"], ["rogerlew@gmail.com"]]
     assert counts(access_client) == (2, 2, 0)
     with access_client[2].connect() as connection:
         assert set(connection.execute(sa.select(memberships.c.user_id)).scalars()) == {1}
@@ -481,3 +537,120 @@ def test_initializer_second_event_failure_rolls_back_both_groups(access_client):
     with pytest.raises(sa.exc.IntegrityError):
         access_client[3].initialize_maintainer(1, features=FEATURES, reason='initial setup')
     assert counts(access_client) == (0, 0, 0)
+
+
+def test_internal_receipts_through_inbox_and_transactional_mail(access_client):
+    app, _client, engine, _store = access_client
+    reason = 'Field study <pilot>\nApproved for spring.'
+    ack = dict(accepts_training=True, statement_version=INTERNAL_STATEMENT_VERSION)
+    login(access_client)
+    with app.extensions["mail"].record_messages() as messages:
+        payload = {**grant(), "group_key": "palouse-agriculture", "reason": reason}
+        assert post(access_client, payload=payload).json["result"]["changed"]
+        assert not post(access_client, payload=payload).json["result"]["changed"]
+        login(access_client, 2)
+        assert post(access_client, ACK_URL, ack).json["result"]["changed"]
+        assert not post(access_client, ACK_URL, ack).json["result"]["changed"]
+        login(access_client)
+        removal = {**payload, "operation": "remove", "reason": "Study finished."}
+        assert post(access_client, payload=removal).json["result"]["changed"]
+        assert not post(access_client, payload=removal).json["result"]["changed"]
+    with engine.connect() as conn:
+        rows = conn.execute(sa.select(notifications.c.kind, notifications.c.title, notifications.c.body,
+                                      recipients.c.user_id).select_from(
+            notifications.join(recipients)).order_by(notifications.c.id)).all()
+    assert [row.kind for row in rows] == ["internal_membership_add", "internal_statement_accepted",
+                                          "internal_membership_remove"]
+    assert [message.subject for message in messages] == [row.title for row in rows]
+    for row, message in zip(rows, messages, strict=True):
+        assert row.user_id == 2 and message.recipients == ["user2@example.test"]
+        assert "https://accounts.example.test/weppcloud/profile#internal-access-heading" in message.body
+        assert "localhost" not in message.html
+    assert reason in rows[0].body and reason in messages[0].body
+    assert "Palouse Agriculture" in rows[0].body and "accept the current statement" in messages[0].body
+    assert "&lt;pilot&gt;" in messages[0].html and "<pilot>" not in messages[0].html
+    assert INTERNAL_STATEMENT_VERSION in rows[1].body and INTERNAL_STATEMENT_VERSION in messages[1].body
+    assert "Study finished." in rows[2].body and "Study finished." in messages[2].body
+
+
+def test_opt_out_suppresses_both_membership_channels_only(access_client):
+    app, _client, engine, store = access_client
+    store.set_membership_notifications(2, False)
+    login(access_client)
+    with app.extensions["mail"].record_messages() as messages:
+        assert post(access_client, payload=grant()).json["result"]["changed"]
+        login(access_client, 2)
+        assert post(access_client, ACK_URL, dict(
+            accepts_training=True, statement_version=INTERNAL_STATEMENT_VERSION)).json["result"]["changed"]
+        login(access_client)
+        assert post(access_client, payload={**grant(), "operation": "remove"}).json["result"]["changed"]
+        store.set_membership_notifications(2, True)
+        assert post(access_client, payload=grant()).json["result"]["changed"]
+    with engine.connect() as conn:
+        rows = conn.execute(sa.select(notifications.c.kind).order_by(notifications.c.id)).scalars().all()
+    assert rows == ["internal_statement_accepted", "internal_membership_add"]
+    assert [msg.subject for msg in messages] == ["Internal access statement accepted", "Internal group membership added"]
+    assert counts(access_client) == (1, 3, 1)
+
+
+@pytest.mark.parametrize("kind,state,address,verified,expected", [
+    ("cilogon", "none", None, None, None),
+    ("cilogon", "none", "contact@example.test", "old@example.test", None),
+    ("cilogon", "none", "contact@example.test", "contact@example.test", "contact@example.test"),
+    ("shared", "pending", "user2@example.test", None, None),
+    ("shared", "none", "user2@example.test", None, "user2@example.test"),
+])
+def test_notice_uses_only_eligible_account_mailbox(access_client, kind, state, address, verified, expected):
+    from datetime import datetime, timezone
+
+    app, _client, engine, _store = access_client
+    with app.app_context():
+        ds = app.extensions["security"].datastore
+        user = ds.find_user(id=2)
+        user.account_kind, user.local_credential_state = kind, state
+        user.email = None if kind == "cilogon" else address
+        user.contact_email = address if kind == "cilogon" else None
+        user.mailbox_verified_email = verified
+        user.mailbox_verified_at = datetime.now(timezone.utc) if verified else None
+        ds.commit()
+    login(access_client)
+    with app.extensions["mail"].record_messages() as messages:
+        assert post(access_client, payload=grant()).json["result"]["changed"]
+    assert [msg.recipients for msg in messages] == ([[expected]] if expected else [])
+    with engine.connect() as conn:
+        assert conn.scalars(sa.select(recipients.c.user_id)).all() == [2]
+
+
+def test_delivery_failure_keeps_grant_and_inbox_and_replay_does_not_resend(access_client, monkeypatch, caplog):
+    from smtplib import SMTPException
+    from wepppy.weppcloud.utils import feature_access_web
+
+    failures = []
+    def fail_delivery(*args, **kwargs):
+        failures.append(args[0])
+        raise SMTPException("private SMTP detail")
+
+    monkeypatch.setattr(feature_access_web, "send_mail", fail_delivery)
+    login(access_client)
+    assert post(access_client, payload=grant()).json["result"]["changed"]
+    assert not post(access_client, payload=grant()).json["result"]["changed"]
+    assert failures == ["Internal group membership added"]
+    assert counts(access_client) == (1, 1, 0)
+    with access_client[2].connect() as conn:
+        assert conn.scalars(sa.select(recipients.c.user_id)).all() == [2]
+    assert "email failed event=feature_access_event:" in caplog.text
+    assert "private SMTP detail" not in caplog.text
+
+
+def test_inbox_failure_rolls_back_decision_before_sending_mail(access_client, caplog):
+    app, _client, engine, _store = access_client
+    with engine.begin() as conn:
+        conn.execute(sa.text("ALTER TABLE notification ADD CHECK (kind <> 'internal_membership_add')"))
+    login(access_client)
+    with app.extensions["mail"].record_messages() as messages:
+        payload = {**grant(), "reason": "Private reason marker for rollback."}
+        assert post(access_client, payload=payload).status_code == 503
+    assert payload["reason"] not in caplog.text
+    assert not messages and counts(access_client) == (0, 0, 0)
+    with engine.connect() as conn:
+        assert conn.scalars(sa.select(notifications.c.id)).all() == []

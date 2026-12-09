@@ -465,6 +465,9 @@ class UserPreferences(db.Model):
         default="config",
         server_default="config",
     )
+    internal_access_membership_notifications = db.Column(
+        db.Boolean(), nullable=False, default=True, server_default=db.true(),
+    )
     created_at = db.Column(
         db.DateTime(timezone=True),
         nullable=False,

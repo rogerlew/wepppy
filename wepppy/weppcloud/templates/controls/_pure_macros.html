@@ -1004,7 +1004,7 @@
 </div>
 {%- endmacro %}
 
-{% macro checkbox_field(field_id, label, checked=False, help=None, attrs=None, error=None, max_width='750px') -%}
+{% macro checkbox_field(field_id, label, checked=False, help=None, attrs=None, error=None, max_width='750px', field_name=None) -%}
 {% set attrs = attrs.copy() if attrs else {} %}
 {% set help_id = field_id ~ "_help" %}
 {% set error_id = field_id ~ "_error" %}
@@ -1026,7 +1026,7 @@
   <label class="wc-choice wc-choice--checkbox">
     <input type="checkbox"
            id="{{ field_id }}"
-           name="{{ field_id }}"
+           name="{{ field_name or field_id }}"
            {% if checked %}checked{% endif %}
            {% if error %}aria-invalid="true"{% endif %}
            {% if describedby %}aria-describedby="{{ ' '.join(describedby) }}"{% endif %}

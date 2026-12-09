@@ -1,7 +1,8 @@
 """Session-authenticated inbox; background work never runs on a request."""
 
-from flask import Blueprint, current_app, render_template, request, url_for
+from flask import Blueprint, current_app, render_template, request, session, url_for
 from flask_security import current_user
+from flask_security.utils import get_request_attr
 from sqlalchemy.exc import SQLAlchemyError
 from werkzeug.exceptions import BadRequest, UnsupportedMediaType
 
@@ -25,7 +26,9 @@ def _engine():
 
 @notifications_bp.before_request
 def require_account():
-    if not current_user.is_authenticated:
+    if (not current_user.is_authenticated or not current_user.is_active
+            or get_request_attr("fs_authn_via") != "session"
+            or session.get("_user_id") != current_user.get_id()):
         if request.endpoint == "notifications.index":
             return current_app.login_manager.unauthorized()
         return error_factory("Sign in to view notifications.", status_code=401)

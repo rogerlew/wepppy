@@ -35,3 +35,4 @@
 .wc-notifications-item > input { margin-top: .5rem; flex-shrink: 0; }
 .wc-notifications-item > div { min-width: 0; }
 .wc-notifications-item h2 { margin-top: 0; font-size: 1.1rem; }
+.wc-notifications-access-message { white-space: pre-line; }

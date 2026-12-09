@@ -1,19 +1,48 @@
 {% extends "base_pure.htm" %}
-{% from "security/_macros.html" import render_field_with_errors, render_checkbox_with_errors, render_field %}
+{% set section_titles = {
+  'account-heading': 'Account details',
+  'sign-in-heading': 'Sign-in and security',
+  'notifications-heading': 'Notifications',
+  'internal-access-heading': 'Internal feature access',
+  'poweruser-access-heading': 'PowerUser access',
+  'api-token-heading': 'API token'
+} %}
+
+{% macro profile_card(heading_id) -%}
+<section class="wc-card" aria-labelledby="{{ heading_id }}">
+  <header class="wc-card__header">
+    <h2 class="wc-card__title" id="{{ heading_id }}" tabindex="-1">{{ section_titles[heading_id] }}</h2>
+  </header>
+  <div class="wc-card__body">{{ caller() }}</div>
+</section>
+{%- endmacro %}
 {% block head_extras %}
 {{ super() }}
 <link rel="stylesheet" href="{{ static_url('css/account.css') }}">
 {% endblock %}
-{% block title %}
-User Profile
-{% endblock %}
+{% block title %}Profile{% endblock %}
+{% block body_container_class %}wc-container wc-profile-page{% endblock %}
 {% block body %}
-  <h1>User Profile</h1>
-  {% include "security/_messages.html" %}
+  <h1>Profile</h1>
+  {% with excluded_flash_category='notification-preference-saved' %}
+    {% include "security/_messages.html" %}
+  {% endwith %}
   {% set linked_accounts = user.oauth_accounts.all() %}
   {% set oauth_config = oauth_providers or {} %}
-  <section class="wc-profile">
-    <h2 class="wc-profile__heading">Account Details</h2>
+  {% set sections = ['account-heading', 'sign-in-heading']
+      + (['notifications-heading', 'internal-access-heading', 'poweruser-access-heading'] if internal_access is defined else [])
+      + (['api-token-heading'] if can_mint_profile_token else []) %}
+  <div class="wc-profile-layout">
+    <nav class="wc-profile-toc" aria-labelledby="profile-toc-title">
+      <p id="profile-toc-title">On this page</p>
+      <ul>
+        {% for heading_id in sections %}
+          <li><a href="#{{ heading_id }}">{{ section_titles[heading_id] }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <div class="wc-profile">
+    {% call profile_card('account-heading') %}
     <dl class="wc-profile-details">
       <div class="wc-profile-details__row">
         <dt class="wc-profile-details__label">Name</dt>
@@ -39,17 +68,15 @@ User Profile
     </dl>
 
     <div class="wc-profile__actions">
-      <a class="wc-profile__action" href="{{ url_for('user.preferences') }}">User Preferences</a>
-      <br>
-      {% if user.account_kind != 'cilogon' and user.local_credential_state not in ['none', 'pending'] %}
-      <a class="wc-profile__action" href="{{ url_for('security.change_password') }}">Change Password</a>
-      {% endif %}
-      <br>
-      <a class="wc-profile__action" href="{{ url_for('security.logout') }}">Logout</a>
+      <a href="{{ url_for('user.preferences') }}">User preferences</a>
+      <a href="{{ url_for('weppcloud_site.diagnostics') }}">Browser diagnostics and reset</a>
+      <a href="{{ url_for('security.logout') }}">Log out</a>
     </div>
+    {% endcall %}
 
-    <section class="wc-panel" aria-labelledby="email-verification-heading">
-      <h2 id="email-verification-heading">Email Verification</h2>
+    {% call profile_card('sign-in-heading') %}
+    <div class="wc-profile__subsection">
+      <h3 id="email-verification-heading">Email verification</h3>
       {% if account_mailbox_verified(user) %}
       <p>Verified — {{ user.mailbox_verified_at.strftime('%Y-%m-%d') }}</p>
       {% else %}
@@ -74,9 +101,13 @@ User Profile
       <p>Verifying your email does not replace your current password. If you did not choose it, reset your password to secure local sign-in.</p>
       <a href="{{ url_for('security.forgot_password') }}">Reset password</a>
       {% endif %}
-    </section>
+      {% if user.account_kind != 'cilogon' and user.local_credential_state not in ['none', 'pending'] %}
+      <p><a href="{{ url_for('security.change_password') }}">Change password</a></p>
+      {% endif %}
+    </div>
 
-    <h3 class="wc-profile__subheading">Linked Providers</h3>
+    <div class="wc-profile__subsection">
+    <h3>Linked providers</h3>
     {% if linked_accounts %}
       <ul class="wc-profile-providers">
         {% for account in linked_accounts|sort(attribute='provider') %}
@@ -144,20 +175,23 @@ User Profile
     {% else %}
       <p class="wc-profile-providers__empty">No social providers linked.</p>
     {% endif %}
-  </section>
+    </div>
+    {% endcall %}
 
-  <p>
-    Browser state reset is available from the
-    <a href="{{ url_for('weppcloud_site.diagnostics') }}">WEPPcloud Diagnostics page</a>.
-  </p>
-  {% if internal_access is defined %}{% include "user/_poweruser_access.html" %}{% endif %}
-  {% if internal_access is defined %}{% include "user/_internal_access.html" %}{% endif %}
-  {% if can_mint_profile_token %}
-  <section
-    class="wc-profile-token"
-    data-profile-token-root
-    data-mint-endpoint="{{ url_for('user.mint_profile_token') }}">
-    <h3 class="wc-profile__subheading">API Token</h3>
+    {% if internal_access is defined %}
+      {% call profile_card('notifications-heading') %}
+        {% include "user/_notification_preferences.html" %}
+      {% endcall %}
+      {% call profile_card('internal-access-heading') %}
+        {% include "user/_internal_access.html" %}
+      {% endcall %}
+      {% call profile_card('poweruser-access-heading') %}
+        {% include "user/_poweruser_access.html" %}
+      {% endcall %}
+    {% endif %}
+    {% if can_mint_profile_token %}
+    {% call profile_card('api-token-heading') %}
+    <div data-profile-token-root data-mint-endpoint="{{ url_for('user.mint_profile_token') }}">
     <p class="wc-profile-token__description">
       Mint a personal JWT for WEPPcloud APIs. Tokens from this panel expire after 90 days.
     </p>
@@ -181,7 +215,7 @@ User Profile
         <textarea
           id="profile_jwt_token"
           class="wc-field__control wc-field__control--text"
-          style="flex: 1 1 auto; min-width: 240px; width: 100%; height: 164px;"
+          rows="6"
           autocomplete="off"
           readonly
           data-profile-token-field="token"></textarea>
@@ -202,8 +236,12 @@ User Profile
     </div>
 
     <p class="wc-profile-token__expiry" data-profile-token-expiry></p>
-  </section>
-
+    </div>
+    {% endcall %}
+    {% endif %}
+    </div>
+  </div>
+  {% if can_mint_profile_token %}
 <script type="text/javascript">
 document.addEventListener('DOMContentLoaded', function() {
     var root = document.querySelector('[data-profile-token-root]');
