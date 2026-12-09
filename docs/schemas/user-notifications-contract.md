@@ -144,7 +144,11 @@ on one horizontal line with the same foreground color, 22 by 22 CSS pixel SVG bo
 1.8-unit outline and individual targets of at least 44 by 44 CSS pixels.
 Keep the bell's unread badge with its link. The picker uses a vertically
 half-filled circle and a keyboard-accessible dropdown named “Interface theme”.
-Show just the existing theme names and variants in their established order.
+Show the existing names and variants in order, each accompanied by two small
+swatches for that theme’s page background and primary color, in that order.
+The swatches let people compare palettes before making a selection. Keep
+the current choice identifiable independently of color. Keyboard navigation,
+dismissal, and readable names must work with system colors.
 The compact controls leave room for navigation, search and project actions.
 Keep the theme identifiers, saved browser preference and change event. The
 accessibility statement identifies the validated themes.
