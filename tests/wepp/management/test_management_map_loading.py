@@ -132,6 +132,7 @@ def test_palouse_catalog_assigns_complete_rotations_and_dated_n():
     crops = {k: v for k, v in catalog.items() if v.get("DisturbedClass") == "agriculture crops"}
     assert set(crops) == {
         "82", "201", "203", "211", "212", "213", "221", "222",
+        "223", "224", "225", "226", "227", "228",
         "231", "232", "233", "234", "235", "236",
         "241", "242", "243", "244", "245", "246",
         "247", "248", "249", "250", "251", "252",

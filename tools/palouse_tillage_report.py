@@ -548,6 +548,60 @@ def plot_fallow_comparisons(output, comparisons):
     fig.savefig(output / "tillage-comparisons.png", dpi=155)
 
 
+def pcw_section(output):
+    """Show the independently scored Pullman annual trials when their receipts are present."""
+    with (output / "pcw-annual.csv").open() as stream:
+        annual = list(csv.DictReader(stream))
+    receipts = json.loads((output / "pcw-receipts.json").read_text())
+    sites = {(str(station), int(soil)) for station in STATIONS for soil in MAP_UNITS}
+    expected = {(station, soil, key) for station, soil in sites for key in range(223, 229)}
+    groups = defaultdict(list)
+    for row in annual:
+        groups[row["station"], int(row["map_unit"]), int(row["treatment"])].append(row)
+    require(set(groups) == expected and all(
+        [int(r["year"]) for r in years] == list(range(1, 31)) for years in groups.values()),
+        "Incomplete PCW annual case inventory")
+    require(len(receipts) == len(expected) and
+            {(str(r["station"]), int(r["map_unit"]), int(r["treatment"])) for r in receipts} == expected,
+            "Incomplete PCW receipts")
+    lines = ["## Annual cropping · winter wheat, spring barley and field pea", "",
+             "Each case begins with winter wheat. Means include ten harvests of each crop over 30 years, "
+             "including the initial wheat. Reference applies 90 lb N/ac to wheat after pea and 60 to barley "
+             "after wheat. Reduced applies 45 and 30. Pea receives zero direct N. The wheat rates are provisional.", ""]
+    for title, selected in (("Regional means across twelve climate–soil combinations", sites),
+                            ("Pullman on SSURGO map unit 68563", {("456789", 68563)})):
+        lines.extend(["### " + title, "",
+                      "| Key | Tillage | N | Wheat (t/ha) | Barley (t/ha) | Pea (t/ha) | "
+                      "Runoff (mm/yr) | Sediment (t/ha/yr) |", "|---:|---|---|---:|---:|---:|---:|---:|"])
+        for key in range(223, 229):
+            years = [row for station, soil in sorted(selected) for row in groups[station, soil, key]]
+            yields = [mean(float(r["grain_t_ha"]) for r in years if r["crop"] == crop)
+                      for crop in ("winter wheat", "spring barley", "field pea")]
+            lines.append(f"| {key} | {years[0]['tillage']} | {years[0]['level']} | "
+                         f"{yields[0]:.2f} | {yields[1]:.2f} | {yields[2]:.2f} | "
+                         f"{mean(float(r['runoff_mm']) for r in years):.1f} | "
+                         f"{mean(float(r['sediment_t_ha']) for r in years):.3f} |")
+        lines.append("")
+    passed = sum(s["period"] == "passed" and s["daily"] == "passed"
+                 for r in receipts for s in r["closure"].values())
+    positive = sum(all(float(r[k]) > 0 for k in ("grain_t_ha", "harvest_n_kg_ha", "harvest_p_kg_ha"))
+                   for r in annual)
+    autumns = [float(r["autumn_wheat_max_live_kg_m2"]) for r in annual if r["crop"] == "field pea"]
+    lines.extend([f"Of {len(annual):,} harvests, {positive:,} produced measurable grain and exported N and P. "
+                  f"{passed} of {2*len(receipts)} nutrient checks passed both daily and full-period tolerances. "
+                  f"After pea harvest, wheat showed autumn growth in {sum(v > 0 for v in autumns)} of "
+                  f"{len(autumns)} seasons. Runoff and sediment are 30-year means from event output at the "
+                  "hillslope outlet. PCW cropped rows are 0.8–1.2 m wide. The regional fallow decks use narrower "
+                  "drills. Sowing dates and geometry vary with tillage, and the modeled yields lack field calibration. "
+                  "[Annual harvests](pcw-annual.csv) · [Native receipts](pcw-receipts.json)", "",
+                  "## Annual cropping · spring lentil and winter wheat", "",
+                  "The Hangman mixed-tillage pair remains a separate annual option (222 Reference, 221 Reduced). "
+                  "The earlier yield investigation found that the original calendar planted and harvested wheat "
+                  "on the same simulated day. Correcting the calendar restored wheat yield. "
+                  "The regional PCW comparison above uses the supplied three-crop sequence.", ""])
+    return lines
+
+
 def publish(output, cases, annual, *, fallow_matrix=False, failed_cases=()):
     comparisons = summarize(cases, annual, fallow_matrix=fallow_matrix, failed_cases=failed_cases)
     write_csv(output / "comparisons.csv", comparisons)
@@ -586,15 +640,22 @@ def publish(output, cases, annual, *, fallow_matrix=False, failed_cases=()):
                              and bool(r["simulation_year"]) == yearly)
             lines.append(f"| {label} | {period} | {counts['strict']} | {counts['ordered tie']} | {counts['reversal']} |")
     if fallow_matrix:
-        lines += ["", "## Treatment means", "",
+        if (output / "pcw-annual.csv").exists():
+            lines[0] = "# Palouse Agriculture crop rotation study"
+            lines[2:2] = pcw_section(output) + ["## Regional study of cropping with managed fallow", ""]
+        lines += ["", "## Treatment means by crop rotation", "",
                   "Entries average the same eligible station–soil combinations across the three tillage treatments within each frequency and N rate. "
                   "Annual N applications are grouped by calendar year. "
                   "Water and sediment refer to hillslope delivery. Surface N export combines dissolved "
-                  "runoff and sediment-associated N, and vertical N is flux across the bottom soil layer.", "",
-                  "| Fallows per decade | N level | Matched sites (of 12) | Tillage | N applied (kg/ha/yr) | Runoff (mm/yr) | "
+                  "runoff and sediment-associated N, and vertical N is flux across the bottom soil layer."]
+        header = ["| Fallows per decade | N level | Matched sites (of 12) | Tillage | N applied (kg/ha/yr) | Runoff (mm/yr) | "
                   "Sediment (t/ha/yr) | Plant N uptake (kg/ha/yr) | Surface N (kg/ha/yr) | Vertical N (kg/ha/yr) |",
                   "|---:|---|---:|---|---:|---:|---:|---:|---:|---:|"]
+        titles = {2: "Wheat, barley, lentil, barley and fallow · two fallows in ten",
+                  3: "Wheat and barley · three fallows in ten",
+                  5: "Winter wheat alternating with fallow · five fallows in ten"}
         for count, pairs in FALLOW_TREATMENTS.items():
+            lines += ["", "### " + titles[count], "", *header]
             for level, keys in zip(("Reference", "Reduced"), zip(*pairs), strict=True):
                 sites = {(str(r["station"]), int(r["map_unit"])) for r in comparisons
                          if not r["simulation_year"] and r["metric"] == "runoff_mm"

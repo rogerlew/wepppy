@@ -76,3 +76,18 @@ The [revision 6 report](revision6/regional/report.md) includes matched annual co
 ```bash
 python -m tools.palouse_tillage_report --output "$REPORT_ROOT/report" --fallow-tillage
 ```
+
+## Annual winter wheat, spring barley and field pea
+
+The revision 6 release replay includes the six PCW annual treatments at each of the twelve regional station–soil combinations. To run just that rotation set, supply the existing regional projects, a fresh staging directory, and the report directory containing the revision 6 regional CSVs.
+
+```bash
+python -m tools.palouse_annual_trial --projects "$REPORT_ROOT/runs" \
+    --staging "$REPORT_ROOT/pcw-runs" --output "$REPORT_ROOT/report" \
+    --budget-checker "$REPORT_ROOT/check_wepp_wq_budget.py"
+python -m tools.palouse_tillage_report --output "$REPORT_ROOT/report" --fallow-tillage
+```
+
+The source archive `WEPP_ag_management_files_PCW.zip` has SHA-256 `218ed0f4ae5d42f7e227eb04199fd7a802e87589f9e8641a5ed2cc4ecb131153`. Use the wheat-first single-OFE files in `conv_till`, `mulch_till` and `no_till`. The study reads the catalog decks, expands 30 years and prepares crop aliases and dated N operations. The regional donors supply the climate, matching soil conductivity, slope and initial tilled bulk density. Daily N/P ledgers verify native fertilizer doses and harvested nutrients. The yield output identifies the harvested crop. The element output verifies autumn establishment after pea. Event runoff and delivered sediment retain the precision of the printed event file.
+
+The annual cases replay the treated hillslope at all twelve climate–soil combinations. The fallow cases also include watershed routing. The report gives both regional annual-cropping means and the Pullman 68563 subset. The report identifies the different averaging windows. The PCW management files and the regional fallow treatments also use different drill geometry.

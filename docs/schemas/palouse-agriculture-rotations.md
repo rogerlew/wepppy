@@ -26,12 +26,13 @@ The interface owner prioritized fallow frequency and Reference/Reduced fertilize
 
 | Fallow harvests per ten years | Physical calendar | Reference N / Reduced N |
 |---|---|---|
+| 0 | Winter wheat / spring barley / field pea, repeated | Conventional 223 / 224 (default 223), mulch 225 / 226, no-till 227 / 228 |
 | 0 | Spring lentil / winter wheat, repeated | 222 / 221 |
 | 2 | Winter wheat, spring barley, spring lentil, spring barley, fallow; repeat twice | 231 / 232 |
 | 3 | Winter wheat, barley, fallow; winter wheat, barley, fallow; winter wheat, barley, barley, fallow | 233 / 234 |
 | 5 | Winter wheat / fallow, alternating | 235 / 236 |
 
-Each fallow rotation offers no-till, mulch till and conventional till with Reference and Reduced N. The keys above identify the existing default pairs. The [tillage treatment matrix](../adrs/ADR-0174-palouse-fallow-tillage.md) specifies the additional keys and operations. All three tillage variants use the same crop geometry, dates and fertilizer schedule at a given N level. No-till treatments reuse regional no-till WEPP phases. The two-fallow calendar puts a harvested lentil between its spring barley crops. Barley following lentil receives a 6 lb N/ac predecessor credit in the Reference program. Barley is spring barley. The same management file serves both N levels, including autumn winter-wheat planting after fallow. Annual cropping reuses the existing mixed-tillage lentil–wheat treatment. The reduced program halves cereal N while retaining the same dates, products and placement. Numerical doses, assumptions and limits are documented in the [parameterization decision](../adrs/ADR-0171-palouse-fallow-frequency-defaults.md).
+Each fallow rotation offers no-till, mulch till and conventional till with Reference and Reduced N. The keys above identify the existing default pairs. The [tillage treatment matrix](../adrs/ADR-0174-palouse-fallow-tillage.md) specifies the additional keys and operations. All three tillage variants use the same crop geometry, dates and fertilizer schedule at a given N level. No-till treatments reuse regional no-till WEPP phases. The two-fallow calendar puts a harvested lentil between its spring barley crops. Barley following lentil receives a 6 lb N/ac predecessor credit in the Reference program. Barley is spring barley. The same management file serves both N levels, including autumn winter-wheat planting after fallow. Annual votes and annual fallback assignments start with conventional wheat/barley/pea at Reference N. The mixed-tillage lentil–wheat pair remains available by its existing keys. PCW sowing dates vary with tillage. The reduced program halves cereal N while retaining the same dates, products and placement. Numerical doses, assumptions and limits are documented in the [parameterization decision](../adrs/ADR-0171-palouse-fallow-frequency-defaults.md).
 
 ## Why fallow frequency
 

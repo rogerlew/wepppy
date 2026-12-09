@@ -10,7 +10,7 @@ SOURCE = Path(__file__).parent / "data/dynamicAec_20180307.tif"
 SOURCE_SHA256 = "a2ca2fc893c591ae20304de6fa0b3741362c818c665277137a3caf6350c897c2"
 
 
-REFERENCE_BY_FAMILY = {"annual": "222", "occasional-fallow": "233", "alternate-year-fallow": "235"}
+REFERENCE_BY_FAMILY = {"annual": "223", "occasional-fallow": "233", "alternate-year-fallow": "235"}
 
 
 class PalouseAg(NoDbBase):

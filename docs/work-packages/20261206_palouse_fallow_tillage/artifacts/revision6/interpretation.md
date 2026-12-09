@@ -2,6 +2,10 @@
 
 The modeled response to tillage is agronomically credible for comparing these scenarios. With crop sequence, climate, soil source and N rate matched, modeled runoff increased from no-till to mulch till to conventional till in **72 of 72** long-term comparisons. Delivered sediment followed that order in **72 of 72**. **Cereal yields are low even at Reference N.** Treat the absolute yield, erosion and nutrient-loss values as uncalibrated for an individual field.
 
+## Choosing an annual rotation
+
+Conventional winter wheat, spring barley and harvested field pea at Reference N is the annual default. The [rotation-set report](regional/report.md) includes the six PCW combinations, with regional means and a Pullman comparison. The retained Hangman system alternates spring lentil and winter wheat. In the earlier revision 5 Pullman controls, 15 wheat harvests averaged 1.21 t/ha at Reference N and 0.93 t/ha at Reduced N. Lentil averaged 1.95 t/ha in both. These controls used a different rotation and solver revision. The [Hangman diagnosis](../../../20261202_palouse_agriculture/artifacts/20261202_wheat_lentil.md) traced its original zero wheat yield to the sowing/harvest calendar. [Revision 5 harvest records](../final/frequency/frequency-annual.csv)
+
 ## What a grower is comparing
 
 The 2-in-10 rotation grows winter wheat, barley, lentil and barley before fallow. The 3-in-10 rotation grows wheat and barley with three fallows. The 5-in-10 rotation alternates winter wheat and fallow. In each rotation the two N levels share a management file. Reduced N halves each cereal dose. Lentils receive zero direct fertilizer N, and the barley following lentil receives a smaller dose than barley following wheat. Select the same rotation and N level across the three tillage options to compare field management. The tillage treatments change both the equipment passes and the surface conductivity assumed in the upper 200 mm. [Equipment and treatment keys](../../../../adrs/ADR-0174-palouse-fallow-tillage.md)
