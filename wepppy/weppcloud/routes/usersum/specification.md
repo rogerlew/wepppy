@@ -328,6 +328,7 @@ Implemented UX behavior:
 - the `ROLE` selector uses the same select/input classes as the shared theme selector for visual consistency.
 - The Water-Balance Modernization brief remains searchable and directly addressable for historical release-note links. Omit it from the index and sidebar table of contents.
 - left sidebar is sticky and supports collapsible nav sections.
+- The navigation link for the open document exposes its current-page state to assistive technology. On narrow screens the source path wraps inside the document footer so readers can scroll vertically through the page.
 - breadcrumbs render above page content.
 - doc view pages self-report active doc role as `Role: <min_role>` directly under breadcrumbs.
 - usersum shell is full width.
