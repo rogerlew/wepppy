@@ -26,7 +26,7 @@ Each case begins with winter wheat. Means include ten harvests of each crop over
 | 227 | no-till | Reference | 4.53 | 0.87 | 1.91 | 29.0 | 0.005 |
 | 228 | no-till | Reduced | 3.59 | 0.51 | 1.91 | 34.4 | 0.005 |
 
-Of 2,160 harvests, 2,160 produced measurable grain and exported N and P. 144 of 144 nutrient checks passed both daily and full-period tolerances. After pea harvest, wheat showed autumn growth in 720 of 720 seasons. Runoff and sediment are 30-year means from event output at the hillslope outlet. PCW cropped rows are 0.8–1.2 m wide. The regional fallow decks use narrower drills. Sowing dates and geometry vary with tillage, and the modeled yields lack field calibration. [Annual harvests](pcw-annual.csv) · [Native receipts](pcw-receipts.json)
+Of 2,160 harvests, 2,160 produced measurable grain and exported N and P. 144 of 144 nutrient checks passed both daily and full-period tolerances. After pea harvest, wheat showed autumn growth in 720 of 720 seasons. Runoff and sediment are 30-year means from event output at the hillslope outlet. PCW cropped rows are 0.8–1.2 m wide. The regional fallow decks use narrower drills. Sowing dates and geometry vary with tillage, and the modeled yields lack field calibration. [Annual harvests](https://raw.githubusercontent.com/rogerlew/wepppy/80a18894a21414b004b6cc13b3470a83b22f936a/docs/work-packages/20261206_palouse_fallow_tillage/artifacts/revision6/regional/pcw-annual.csv) · [Native receipts](https://raw.githubusercontent.com/rogerlew/wepppy/80a18894a21414b004b6cc13b3470a83b22f936a/docs/work-packages/20261206_palouse_fallow_tillage/artifacts/revision6/regional/pcw-receipts.json)
 
 ## Annual cropping · spring lentil and winter wheat
 
@@ -89,7 +89,7 @@ Entries average the same eligible station–soil combinations across the three t
 
 Strict order means no-till < mulch till < conventional till. Ordered ties include equal zeroes. Runoff is delivered event volume normalized by modeled area. Daily WAT also records runoff on days below the delivery threshold.
 
-See [case means](cases.csv), [annual records including warm-up](annual.csv), [signed comparisons and crop phases](comparisons.csv) and the [artifact manifest](manifest.json).
+See [case means](https://raw.githubusercontent.com/rogerlew/wepppy/80a18894a21414b004b6cc13b3470a83b22f936a/docs/work-packages/20261206_palouse_fallow_tillage/artifacts/revision6/regional/cases.csv), [annual records including warm-up](https://raw.githubusercontent.com/rogerlew/wepppy/80a18894a21414b004b6cc13b3470a83b22f936a/docs/work-packages/20261206_palouse_fallow_tillage/artifacts/revision6/regional/annual.csv), [signed comparisons and crop phases](https://raw.githubusercontent.com/rogerlew/wepppy/80a18894a21414b004b6cc13b3470a83b22f936a/docs/work-packages/20261206_palouse_fallow_tillage/artifacts/revision6/regional/comparisons.csv) and the [artifact manifest](https://raw.githubusercontent.com/rogerlew/wepppy/80a18894a21414b004b6cc13b3470a83b22f936a/docs/work-packages/20261206_palouse_fallow_tillage/artifacts/revision6/regional/manifest.json).
 
 The three station realizations share a fixed delineated hillslope. The comparison tests modeled treatment direction. Absolute field accuracy and the separate contribution of conductivity require independent observations.
 
@@ -101,7 +101,7 @@ Mean May–August interrill cover was 51.5% for no-till, 27.0% for mulch till an
 
 Each small dot is a 20-year mean for one of the twelve climate–soil combinations. Diamonds show their arithmetic mean at each tillage and N level.
 
-![Runoff and delivered sediment by fallow frequency, tillage and fertilizer rate](tillage-comparisons.png)
+![Runoff and delivered sediment by fallow frequency, tillage and fertilizer rate](https://raw.githubusercontent.com/rogerlew/wepppy/80a18894a21414b004b6cc13b3470a83b22f936a/docs/work-packages/20261206_palouse_fallow_tillage/artifacts/revision6/regional/tillage-comparisons.png)
 
 ## Response to halving cereal nitrogen
 
