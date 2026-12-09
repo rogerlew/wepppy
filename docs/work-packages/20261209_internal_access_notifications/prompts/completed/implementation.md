@@ -5,9 +5,9 @@ Users should learn about access changes in their private inbox and through accou
 ## Progress
 
 - [x] 2026-12-09 UTC. Review the Profile, inbox and mail paths and record the event contract.
-- [ ] Implement events, preference storage, admin disclosure and layouts.
-- [ ] Verify delivery and preference transitions and review screenshots.
-- [ ] Record correctness, security and validation evidence.
+- [x] 2026-12-09 UTC. Implement event delivery, preference storage, admin disclosure and layouts.
+- [x] 2026-12-09 UTC. Verified eight HTTP/SMTP transitions and 24 viewport checks with 16 retained screenshots.
+- [x] 2026-12-09 UTC. Retained independent correctness and security reviews, the focused test receipt, and the upstream comparison.
 
 ## Context and milestones
 
@@ -17,7 +17,7 @@ Group profile controls into semantic cards with a matching contents list. Use th
 
 ## Surprises & Discoveries
 
-The shared transactional email theme was merged earlier on December 9. The task branch includes that revision.
+The shared transactional email theme was merged earlier on December 9. The task branch includes that revision. Browser review found that the saved preference message needed to sit within the anchored Notifications card. The independent review also found a request-context dependency in CLI email rendering.
 
 ## Decision Log
 
@@ -25,4 +25,4 @@ The shared transactional email theme was merged earlier on December 9. The task 
 
 ## Outcomes & Retrospective
 
-Implementation and evidence gathering are in progress.
+The three events reached the intended private inbox and local SMTP receiver, with no duplicate notices. The independent correctness and security reviews closed their findings. The isolated feature gate passed 576 tests, the frontend suite passed, and documentation lint passed. The repository-wide gate is red. The candidate and upstream both fail the same unrelated batch-deletion catalog-lock assertion. The serial run was stopped once that failure was confirmed. See the [gate results](../../artifacts/regression-gates.json). Production deployment remains pending.
