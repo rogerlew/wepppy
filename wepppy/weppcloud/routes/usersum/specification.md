@@ -322,10 +322,10 @@ Usersum templates:
 
 Implemented UX behavior:
 
-- header includes shared theme selector and usersum search controls.
-- search label is uppercase `SEARCH` and sits above the search input for field consistency with `THEMES`.
+- header places search controls before the shared notification and theme tools. The theme picker occupies the far right.
+- search label is uppercase `SEARCH` and sits above the search input.
 - header includes a conditional `ROLE` selector to the left of `SEARCH` for authenticated `PowerUser`/`Admin`/`Root` callers.
-- the `ROLE` selector uses the same select/input classes as the shared theme selector for visual consistency.
+- the `ROLE` selector uses the standard run-header input styling alongside the search field.
 - The Water-Balance Modernization brief remains searchable and directly addressable for historical release-note links. Omit it from the index and sidebar table of contents.
 - left sidebar is sticky and supports collapsible nav sections.
 - The navigation link for the open document exposes its current-page state to assistive technology. On narrow screens the source path wraps inside the document footer so readers can scroll vertically through the page.
