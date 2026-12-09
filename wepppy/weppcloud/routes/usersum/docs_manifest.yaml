@@ -635,6 +635,16 @@ docs:
     audience_tags: [user]
     status: active
     nav_key: usersum.source.palouse_agriculture
+  - doc_id: usersum.source.palouse_regional_study
+    source: vendor
+    vendor_id: wepppy-palouse
+    rel_path: wepppy/weppcloud/routes/usersum/vendor/wepppy-palouse/docs/work-packages/20261206_palouse_fallow_tillage/artifacts/revision6/regional/report.md
+    title: Palouse Agriculture regional study of crop rotations, tillage, and nitrogen
+    min_role: user
+    category: source-guides
+    audience_tags: [user]
+    status: active
+    nav_key: usersum.source.palouse_regional_study
   - doc_id: usersum.source.omni
     source: local
     rel_path: wepppy/nodb/mods/omni/ENDUSER.md

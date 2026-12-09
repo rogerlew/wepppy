@@ -50,3 +50,11 @@ vendors:
       - "**/.git/**"
     target_root: wepppy/weppcloud/routes/usersum/vendor/wepppy-roads
     route_prefix: /usersum/vendor/wepppy-roads
+  - vendor_id: wepppy-palouse
+    source_repo_path: /workdir/wepppy
+    source_is_usersum_repo: true
+    source_ref: f82799059aca1dfbba1c4787c32a11ac67cffa97
+    include_globs:
+      - docs/work-packages/20261206_palouse_fallow_tillage/artifacts/revision6/regional/report.md
+    target_root: wepppy/weppcloud/routes/usersum/vendor/wepppy-palouse
+    route_prefix: /usersum/vendor/wepppy-palouse

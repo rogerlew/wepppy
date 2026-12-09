@@ -22,13 +22,15 @@ This guide compares two nitrogen (N) rates for winter wheat grown in rotation wi
 
 | Most frequent historical class | Starting crop rotation |
 | --- | --- |
-| Annual Crop | Spring lentil and winter wheat in alternating years. Lentil uses no-till and wheat uses mulch till. |
+| Annual Crop | Winter wheat, spring barley, then field pea. Starts with conventional tillage and Reference N. |
 | Annual Crop Fallow Transition | Winter wheat and spring barley, with three fallow years in ten. Starts with no-till. |
 | Grain Fallow | Winter wheat alternating with fallow, or five fallow years in ten. Starts with no-till. |
 
-A tie or no eligible pixels on generic cropland gives the annual lentil–wheat rotation. Both stable and dynamic classes count. The map describes historical cropping frequency. Field records are the better source for an individual field’s tillage. For modeled runoff, sediment delivery, grain yields, and nutrient losses across fallow rotations, tillage systems, and fertilizer rates, see the [Palouse Agriculture regional study report](https://github.com/rogerlew/wepppy/blob/master/docs/work-packages/20261206_palouse_fallow_tillage/artifacts/revision6/regional/report.md).
+A tie or no eligible pixels on generic cropland gives the same annual wheat–barley–pea treatment. Both stable and dynamic classes count. The map describes historical cropping frequency. Field records are the better source for an individual field’s tillage. For modeled runoff, sediment delivery, grain yields, and nutrient losses across annual and fallow rotations, tillage systems, and fertilizer rates, see the [Palouse Agriculture regional study report](../../../weppcloud/routes/usersum/vendor/wepppy-palouse/docs/work-packages/20261206_palouse_fallow_tillage/artifacts/revision6/regional/report.md).
 
 ## Set the starting management and run WEPP
+
+For annual wheat–barley–pea, choose conventional tillage, mulch till, or no-till. Reference N applies 90 lb N/acre to wheat after pea and 60 to barley after wheat. Reduced N applies 45 and 30, respectively. Pea receives no direct fertilizer N. The mixed-tillage wheat–lentil pair used in the example below is also available.
 
 Each crop treatment bundles the crop sequence, field operations, and dated fertilizer applications. For two fallows in ten, the five-year sequence is winter wheat, spring barley, spring lentil, spring barley, then fallow. Each two-, three-, or five-fallow rotation offers no-till, mulch till, and conventional till at both N levels. The separate **Wheat/barley/fallow** treatment repeats every three years and also offers all three tillage choices at either N level. To compare tillage, keep the rotation and N level the same. Tillage changes residue handling and, on supported soils, how readily water enters the surface.
 

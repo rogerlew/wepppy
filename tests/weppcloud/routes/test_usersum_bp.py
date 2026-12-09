@@ -323,6 +323,21 @@ def test_usersum_doc_route_renders_disturbed_enduser_guide(usersum_client) -> No
     assert "wepppy/nodb/mods/disturbed/ENDUSER.md" in body
 
 
+def test_palouse_guide_and_help_index_open_regional_study(usersum_client) -> None:
+    usersum_client.application.config["USERSUM_REQUIRE_MANIFEST_FOR_SRC"] = "true"
+    target = "/usersum/doc/usersum.source.palouse_regional_study"
+    for origin in ("/usersum/", "/usersum/doc/usersum.source.palouse_agriculture"):
+        page = usersum_client.get(origin)
+        assert page.status_code == 200
+        assert f'href="{target}"' in page.get_data(as_text=True)
+    report = usersum_client.get(target)
+    assert report.status_code == 200
+    body = report.get_data(as_text=True)
+    assert "720 of 720 seasons" in body
+    assert "tillage-comparisons.png" in body
+    assert 'src="tillage-comparisons.png"' not in body
+
+
 def test_disturbed_guide_links_to_current_rankings_report(usersum_client) -> None:
     guide = usersum_client.get('/usersum/doc/usersum.source.disturbed')
     target = '/usersum/doc/usersum.source.disturbed_rankings'
