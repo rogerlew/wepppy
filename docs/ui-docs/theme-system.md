@@ -71,6 +71,7 @@ Key tooling (`wepppy/weppcloud/static-src/scripts/convert_vscode_theme.py`):
 
 ### Runtime Behavior
 - `controllers_js/theme.js` reads/writes `wc-theme`, applies `data-theme`, and dispatches `wc-theme:change`.
+- The far-right half-filled circle exposes a native dropdown. The header and Theme Lab share their option list.
 - Themes are derived from `<select data-theme-select>` options; selects are kept in sync.
 - Default theme removes `data-theme` and clears `localStorage`.
 - `base_pure.htm` applies the stored theme before stylesheet evaluation for pages that inherit the base template.
@@ -153,8 +154,7 @@ wepppy/weppcloud/
 4. **Adjust mapping if colors miss the mark**  
    Edit `theme-mapping.json` to add overrides, then rerun the converter.
 5. **Register the theme in the UI**  
-   - Add an `<option>` to `wepppy/weppcloud/templates/header/_theme_switcher.htm`.  
-   - If it should appear in Theme Lab/metrics, add it to `THEME_OPTIONS` in `wepppy/weppcloud/routes/ui_showcase/ui_showcase_bp.py` (otherwise add it to the exclusions list below).
+   Add its name and value to `wepppy/weppcloud/templates/header/_theme_options.htm` for both the header and Theme Lab.
 6. **Refresh and smoke-test**  
    - CSS changes take effect on reload.  
    - Template changes may require a restart depending on environment caching.  
@@ -165,7 +165,7 @@ wepppy/weppcloud/
 ### Maintenance Checklist
 - All catalog themes produce outputs via the converter (no hand-edited CSS).
 - `themes-contrast.md` regenerated whenever a theme or mapping changes.
-- Header dropdown (`_theme_switcher.htm`) and Theme Lab (`THEME_OPTIONS`) stay in sync with desired exposure.
+- The shared option list exposes the intended theme names and variants.
 - Theme Lab exclusions list stays current when intentionally skipping themes.
 - `all-themes.css` rebuilt by the converter after any addition or removal.
 - If print fallback is required, add `@media print` overrides in `ui-foundation.css`.
@@ -197,7 +197,7 @@ wepppy/weppcloud/
 
 ## Troubleshooting
 - **Theme renders incorrectly:** Re-run the converter with `--validate-only` to confirm tokens; add per-theme overrides for missing or unsuitable values.
-- **Theme missing from dropdown:** Ensure `_theme_switcher.htm` (header) and `THEME_OPTIONS` (Theme Lab) include the key as intended, then rebuild `all-themes.css`.
+- **Theme missing from dropdown:** Ensure `header/_theme_options.htm` includes the key, then rebuild `all-themes.css`.
 - **Contrast warnings:** Check `themes-contrast.md` (converter) and `static-src/test-results/theme-metrics/` (Playwright); patch `theme-mapping.json` overrides and regenerate the CSS.
 - **FOUC on first load:** `base_pure.htm` now applies persisted theme before paint. If you add a template that does not inherit `base_pure.htm`, add an equivalent inline boot script in its `<head>` and register any new themed color surface in Theme Lab before relying on theme metrics coverage.
 - **Print outputs unreadable:** No print-specific overrides exist today; add `@media print` rules in `ui-foundation.css` if needed.

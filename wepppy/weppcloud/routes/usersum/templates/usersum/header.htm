@@ -5,7 +5,6 @@
       <a class="wc-link" href="{{ url_for_run('usersum.usersum_index') }}">WEPPcloud Help</a>
     </div>
     <div class="wc-header__tools">
-      {% include 'header/_theme_switcher.htm' %}
       <form class="wc-usersum-header-search" action="{{ url_for_run('usersum.usersum_search') }}" method="get" role="search">
         {% if header_role_options %}
           <label class="wc-run-header__field" for="usersum-header-role">
@@ -13,7 +12,7 @@
             <select
               id="usersum-header-role"
               name="role"
-              class="wc-theme-switcher__select wc-run-header__input"
+              class="wc-run-header__input"
               onchange="if (this.form.requestSubmit) { this.form.requestSubmit(); } else { this.form.submit(); }"
               aria-label="Help audience filter"
             >
@@ -36,6 +35,7 @@
         </label>
         <button type="submit" class="pure-button">Search</button>
       </form>
+      {% include 'header/_theme_switcher.htm' %}
     </div>
   </div>
 </header>

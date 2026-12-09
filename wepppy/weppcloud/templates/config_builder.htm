@@ -27,10 +27,8 @@
   .wc-builder__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--wc-space-md); }
   .wc-builder [hidden] { display: none !important; }
   @media (max-width: 48rem) {
-    .wc-header__inner { flex-direction: column; align-items: stretch; }
-    .wc-header__nav { flex-wrap: wrap; }
-    .wc-header__tools, .wc-theme-switcher, .wc-run-header__field { margin-left: 0; max-width: 100%; width: 100%; }
-    .wc-theme-switcher__select { min-width: 0; max-width: 100%; width: 100%; }
+    .wc-header__inner { flex-wrap: wrap; }
+    .wc-header__nav { order: 1; flex-basis: 100%; }
     .wc-builder__grid { grid-template-columns: minmax(0, 1fr); }
     .wc-builder__review-list { grid-template-columns: minmax(0, 1fr); }
   }

@@ -224,7 +224,7 @@ Latest captured metrics snapshot (generated at **March 31, 2026**):
 - Dark themes: `ayu-mirage*` and `cursor-dark-midnight` compliant; remaining dark preference themes non-compliant.
 - Operationally, this is acceptable only if:
   - the default remains in the AA-validated set
-  - the selector clearly labels which themes are AA-validated versus sensory-preference only
+  - the public accessibility statement lists the validated themes by their names in the picker
   - the non-validated themes are not represented as part of the Section 508 conformance claim
   - federal-buyer deployments may keep the sensory-preference set visible only as supplemental user-choice themes outside the conformance set
 
@@ -296,7 +296,7 @@ Nightly artifact workflow source:
 
 - Axe coverage includes Theme Lab, report accessibility probe, WEPPcloud root, interfaces, profile, and runs0 dashboard.
 - A formal ACR/VPAT has not yet been published for federal procurement.
-- Theme-selector labeling should stay synchronized with the AA-validated set in the theme metrics gate; dynamic artifact-driven labeling is still a follow-up improvement.
+- Keep the validated theme names in the public accessibility statement synchronized with the theme metrics gate.
 - The March 31, 2026 core-flow manual pass now includes a formal local browser / operating system / assistive-technology matrix, and no separate spoken-screen-reader matrix is currently planned for the buyer issue unless scope changes.
 
 ## VPAT Lifecycle

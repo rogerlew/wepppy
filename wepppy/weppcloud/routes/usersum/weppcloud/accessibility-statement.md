@@ -25,10 +25,15 @@ WEPPcloud is developed and tested with accessibility as a product requirement. F
 
 ## Theme Options
 
-WEPPcloud provides multiple interface themes because user needs differ.
+For the validated accessibility set, choose one of these themes from the half-filled circle at the far right of the header.
 
-- Themes marked **AA checked** are part of the validated accessibility set and are the recommended choices for users and buyers who need WCAG AA-aligned operation.
-- Themes marked **Sensory preference** remain available for users who prefer lower-stimulation palettes or alternate visual presentation. These themes are not included in the AA conformance set and should not be selected when strict WCAG AA operation is required.
+- Default (Light)
+- High Contrast (Light)
+- Ayu Mirage
+- Ayu Mirage · Bordered
+- Cursor Dark (Midnight)
+
+The other themes offer additional palettes for people with different visual or sensory preferences.
 
 ## Known Limitations
 

@@ -9,23 +9,6 @@ from wepppy.weppcloud.controllers_js import unitizer_map_builder
 ui_showcase_bp = Blueprint("ui_showcase", __name__, url_prefix="/ui/components")
 
 
-THEME_OPTIONS = [
-    ("default", "Default (Light) · AA checked"),
-    ("light-high-contrast", "High Contrast (Light) · AA checked"),
-    ("onedark", "OneDark · Sensory preference"),
-    ("dark-modern", "Dark Modern · Sensory preference"),
-    ("ayu-dark", "Ayu Dark · Sensory preference"),
-    ("ayu-mirage", "Ayu Mirage · AA checked"),
-    ("ayu-light", "Ayu Light · Sensory preference"),
-    ("ayu-dark-bordered", "Ayu Dark · Bordered · Sensory preference"),
-    ("ayu-mirage-bordered", "Ayu Mirage · Bordered · AA checked"),
-    ("ayu-light-bordered", "Ayu Light · Bordered · Sensory preference"),
-    ("cursor-dark-anysphere", "Cursor Dark (Anysphere) · Sensory preference"),
-    ("cursor-dark-midnight", "Cursor Dark (Midnight) · AA checked"),
-    ("cursor-dark-high-contrast", "Cursor Dark (High Contrast) · Sensory preference"),
-]
-
-
 def _build_unitizer_demo():
     map_data = unitizer_map_builder.build_unitizer_map_data()
     precisions = OrderedDict()
@@ -697,7 +680,6 @@ def component_gallery() -> str:
         cls_units=cls_units,
         str_units=str_units,
         unitizer_map=map_data,
-        theme_options=THEME_OPTIONS,
         theme_lab_sub_cmap_options=theme_lab_sub_cmap_options,
         geneva_marker_combinations=geneva_marker_combinations,
         theme_contrast_targets=theme_contrast_targets,

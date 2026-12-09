@@ -1507,6 +1507,23 @@ h5:first-child {
   display: flex;
 }
 
+.wc-header__nav > .wc-nav {
+  flex-wrap: wrap;
+}
+
+.wc-legacy-nav {
+  flex-wrap: wrap;
+  background: var(--wc-color-surface);
+}
+
+.wc-legacy-nav__links {
+  flex: 1 1 min-content;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .wc-header__tools {
   margin-left: auto;
   display: flex;
@@ -1515,27 +1532,57 @@ h5:first-child {
 }
 
 .wc-theme-switcher {
-  display: inline-grid;
-  grid-template: ". label" "bell select" / auto minmax(0, 1fr);
+  display: inline-flex;
   align-items: center;
-  row-gap: var(--wc-space-xs);
+  flex: none;
+  gap: var(--wc-space-sm);
+  margin-inline-start: auto;
+  color: var(--wc-color-link);
 }
 
-.wc-theme-switcher > label {
-  grid-area: label;
+.wc-theme-picker {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--wc-radius-sm);
 }
 
-.wc-theme-switcher > .wc-notification-bell {
-  grid-area: bell;
-  margin-inline-end: var(--wc-space-sm);
+/* The native select owns the full hit area, popup and keyboard interaction. */
+.wc-theme-picker select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+  color-scheme: var(--wc-color-scheme);
 }
 
-.wc-theme-switcher > .wc-theme-switcher__select {
-  grid-area: select;
+.wc-theme-picker:hover,
+.wc-theme-picker:focus-within {
+  background: var(--wc-color-surface-alt);
 }
 
-.wc-header .wc-theme-switcher .wc-run-header__field > span {
-  color: var(--wc-color-text);
+.wc-theme-picker:has(select:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.wc-theme-switcher:has(:is(.wc-notification-bell, select):is(:hover, :focus-visible)) {
+  color: var(--wc-color-link-hover);
+}
+
+/* Use the same foreground for both icons through hover, focus and visited states. */
+.wc-theme-switcher a.wc-notification-bell[href]:any-link {
+  color: inherit !important;
+}
+
+@media (forced-colors: active) {
+  .wc-theme-switcher svg { color: LinkText; }
 }
 
 .wc-theme-switcher__select {
@@ -1548,12 +1595,13 @@ h5:first-child {
 
 @media (max-width: 540px) {
   .wc-header__inner {
-    flex-direction: column;
-    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: var(--wc-space-sm);
+    padding-inline: var(--wc-space-md);
   }
 
-  .wc-header__tools {
-    margin-left: 0;
+  .wc-header__nav:not(:empty) {
+    min-width: 0;
   }
 }
 
@@ -1709,15 +1757,10 @@ a.wc-maturity-pill:focus-visible {
   justify-content: flex-start;
 }
 
-.wc-run-header__theme {
-  display: flex;
-  align-items: center;
-}
-
 .wc-run-header__right {
   margin-left: auto;
   display: inline-flex;
-  align-items: flex-end;
+  align-items: center;
   gap: var(--wc-space-md);
 }
 
@@ -1925,14 +1968,20 @@ a.wc-maturity-pill:focus-visible {
     max-width: none;
   }
 
-  .wc-run-header__theme {
+  .wc-run-header__right {
+    position: relative;
+    flex-wrap: wrap;
     margin-left: 0;
   }
 
-  .wc-run-header__right {
-    justify-content: flex-start;
-    margin-left: 0;
-    align-items: flex-start;
+  .wc-run-header__menu {
+    position: static;
+  }
+
+  .wc-run-header__menu-content {
+    left: 0;
+    right: auto;
+    max-width: 100%;
   }
 
   .wc-run-header__meta {

@@ -1,9 +1,7 @@
-<!-- _layout_fixed.htm -->
-<header>
-    <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
-        <a class="navbar-brand" href="{{ url_for('weppcloud_site.index') }}">WEPPcloud</a>
-        {% block nav_content %}{% endblock %}
-        <div style="margin-left: auto">{% include 'header/_notifications.htm' %}</div>
-    </nav>
+<header class="wc-header">
+  <nav class="wc-header__inner wc-legacy-nav fixed-top" aria-label="Primary">
+    <a class="wc-brand" href="{{ url_for('weppcloud_site.index') }}">WEPPcloud</a>
+    {% block nav_content %}{% endblock %}
+    {% include 'header/_theme_switcher.htm' %}
+  </nav>
 </header>
-<!--/ _layout_fixed.htm -->

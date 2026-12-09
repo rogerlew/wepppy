@@ -345,7 +345,8 @@
   }
 
   .wc-usersum-header-inner .wc-header__tools {
-    align-items: flex-end;
+    flex-wrap: wrap;
+    justify-content: flex-end;
   }
 
   .wc-usersum-header-search {
@@ -379,6 +380,7 @@
 
   .wc-header__tools .wc-run-header__field {
     margin-bottom: 0;
+    min-width: 0;
   }
 
   @media (max-width: 1023.98px) {
@@ -413,8 +415,22 @@
       align-items: stretch;
     }
 
+    .wc-usersum-header-inner {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--wc-space-sm);
+    }
+
+    .wc-usersum-header-inner .wc-header__tools { display: contents; }
+
+    .wc-usersum-header-inner .wc-theme-switcher {
+      grid-column: 3;
+      grid-row: 1;
+    }
+
     .wc-usersum-header-search {
-      width: 100%;
+      grid-column: 1 / -1;
+      grid-row: 2;
     }
 
     .wc-usersum-header-search-field {

@@ -1,9 +1,8 @@
 /* Account pages: allow header controls and profile cards to fit narrow screens. */
-.wc-header__tools, .wc-theme-switcher, .wc-theme-switcher .wc-run-header__field {
+.wc-header__tools {
   min-width: 0;
   max-width: 100%;
 }
-.wc-theme-switcher__select { width: 100%; min-width: 0; max-width: 100%; }
 
 .wc-profile { max-width: none; min-width: 0; overflow-wrap: anywhere; }
 .wc-profile .wc-panel { margin-block: 1.5rem; padding: 1rem; border: 1px solid var(--wc-color-border, #ccc); border-radius: .25rem; }

@@ -7,8 +7,8 @@ People can open the theme list from the same small control at the right edge of 
 ## Progress
 
 - [x] Inventory the headers and render three icon candidates in two palettes.
-- [ ] Commit the reviewed header contract.
-- [ ] Implement the shared control and review rendered desktop and mobile headers.
+- [x] Commit the reviewed header contract.
+- [x] Implement the shared control and review rendered desktop and mobile headers.
 
 ## Milestones and validation
 
@@ -24,4 +24,4 @@ Two visual reviewers selected the vertical split circle from the generated candi
 
 ## Outcomes & Retrospective
 
-Implementation and visual verification are pending.
+The shared picker is implemented. Browser screenshots and measurements cover all 16 header variants. See the package visual review for the verified layouts, menu interactions and accessibility checks.
