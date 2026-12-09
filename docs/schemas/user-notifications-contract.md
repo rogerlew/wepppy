@@ -137,9 +137,21 @@ asynchronously on page load; no polling service or WebSocket is needed. Updating
 read state refreshes the local badge. Other open tabs update on their next page
 load. Keyboard, screen-reader, narrow-screen and theme behavior must work.
 
-In headers with a theme selector, center the bell on the dropdown row and use
-the standard small header spacing between the controls. The “Themes” label sits
-above the dropdown, so its height does not affect the bell's alignment.
+Place the theme picker at the trailing right edge of every WEPPcloud site
+masthead, including wrapped layouts and the closed mobile navigation. Where
+available, the notification bell immediately precedes it. Center both glyphs
+on one horizontal line with the same foreground color, 22 by 22 CSS pixel SVG box,
+1.8-unit outline and individual targets of at least 44 by 44 CSS pixels.
+Keep the bell's unread badge with its link. The picker uses a vertically
+half-filled circle and a keyboard-accessible dropdown named “Interface theme”.
+Show the existing names and variants in order, each accompanied by two small
+swatches for that theme’s page background and primary color, in that order.
+The swatches let people compare palettes before making a selection. Keep
+the current choice identifiable independently of color. Keyboard navigation,
+dismissal, and readable names must work with system colors.
+The compact controls leave room for navigation, search and project actions.
+Keep the theme identifiers, saved browser preference and change event. The
+accessibility statement identifies the validated themes.
 
 The inbox shows status, title/body, created date, applicable expiration and safe
 actions. Include resolved/unavailable history with clear status. Exactly 100

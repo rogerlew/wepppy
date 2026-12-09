@@ -3,15 +3,18 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ static_url('css/ui-foundation.css') }}">
+    <link rel="stylesheet" href="{{ static_url('css/themes/all-themes.css') }}">
     <title>{{ page_title or 'WEPPcloud Batch Runner' }}</title>
 </head>
 <body>
-    <nav class="navbar navbar-expand navbar-light bg-light mb-3">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="{{ site_prefix or '/' }}">WEPPcloud</a>
-            <span class="navbar-text">Batch Runner Preview</span>
+    <header class="wc-header">
+        <div class="wc-header__inner">
+            <a class="wc-brand" href="{{ site_prefix or '/' }}">WEPPcloud</a>
+            <span>Batch Runner Preview</span>
+            {% include 'header/_theme_switcher.htm' %}
         </div>
-    </nav>
+    </header>
     <main class="container" id="batch-runner-page">
         {% block content %}{% endblock %}
     </main>

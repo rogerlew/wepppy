@@ -1,12 +1,12 @@
-/* Generated from ayu-mirage.json on 2026-03-31T19:23:12.234707+00:00 */
-:root[data-theme="ayu-mirage"] {
+/* Generated from ayu-mirage.json on 2026-12-09T04:15:17.340705+00:00 */
+:root[data-theme="ayu-mirage"], [data-theme-preview="ayu-mirage"] {
+  --wc-button-disabled-bg: #545E6E;
+  --wc-button-disabled-border: #545E6E;
+  --wc-button-disabled-text: #FFFFFF;
   --wc-color-accent: #ffcc66b3;
   --wc-color-accent-soft: rgba(255, 204, 102, 0.180);
   --wc-color-attention: #ffcc6633;
   --wc-color-attention-soft: rgba(255, 204, 102, 0.220);
-  --wc-button-disabled-bg: #545E6E;
-  --wc-button-disabled-border: #545E6E;
-  --wc-button-disabled-text: #FFFFFF;
   --wc-color-border: #707a8c45;
   --wc-color-border-strong: rgba(204, 202, 194, 0.550);
   --wc-color-critical: #242936;

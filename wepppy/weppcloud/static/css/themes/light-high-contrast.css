@@ -1,10 +1,10 @@
-/* Generated from light-high-contrast-theme.json on 2026-03-31T19:23:12.239870+00:00 */
-:root[data-theme="light-high-contrast"] {
+/* Generated from light-high-contrast-theme.json on 2026-12-09T04:15:17.345214+00:00 */
+:root[data-theme="light-high-contrast"], [data-theme-preview="light-high-contrast"] {
+  --wc-button-disabled-text: #E2ECFF;
   --wc-color-accent: #0050A4;
   --wc-color-accent-soft: rgba(0, 80, 164, 0.180);
   --wc-color-attention: #C25A00;
   --wc-color-attention-soft: rgba(194, 90, 0, 0.220);
-  --wc-button-disabled-text: #E2ECFF;
   --wc-color-border: #0F3A5F;
   --wc-color-border-strong: rgba(5, 21, 38, 0.550);
   --wc-color-critical: #B00020;

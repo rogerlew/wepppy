@@ -208,7 +208,7 @@ test('notification inbox persists explicit read state and page selection', async
     expect(response.status()).toBe(200);
     await expect(page.locator('[data-notification-bell]')).toBeVisible();
     await page.setViewportSize({width:390,height:844});
-    const headerBounds=await page.locator('header [data-notification-bell], header [data-theme-select]').evaluateAll(elements => elements.map(element => ({right:element.getBoundingClientRect().right,left:element.getBoundingClientRect().left})));
+    const headerBounds=await page.locator('header [data-notification-bell], header .wc-theme-picker > :is(button, select):visible').evaluateAll(elements => elements.map(element => ({right:element.getBoundingClientRect().right,left:element.getBoundingClientRect().left})));
     pages[pages.length-1].mobile_header_bounds=headerBounds;
     fs.writeFileSync(path.join(evidence,'forest-header-bounds.json'),JSON.stringify(pages,null,2)+'\n');
     expect(headerBounds.every(bounds => bounds.left>=0 && bounds.right<=390)).toBe(true);

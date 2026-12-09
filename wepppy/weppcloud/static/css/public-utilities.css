@@ -39,6 +39,6 @@
 .wc-header__nav [aria-current=page] { border-color: var(--wc-color-accent); }
 @media (max-width: 540px) {
   .wc-header__inner { padding-inline: var(--wc-space-md); gap: var(--wc-space-sm); }
-  .wc-header__tools, .wc-theme-switcher { max-width: 100%; }
+  .wc-header__tools { max-width: 100%; }
   .wc-utility { padding-block: var(--wc-space-sm); }
 }

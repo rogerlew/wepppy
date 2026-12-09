@@ -129,9 +129,6 @@
           {% endif %}
         </div>
         <div class="wc-run-header__right">
-          <div class="wc-run-header__theme">
-            {% include 'header/_theme_switcher.htm' %}
-          </div>
           <details class="wc-run-header__menu wc-run-header__mods">
             <summary class="wc-run-header__menu-button pure-button pure-button-secondary">
               Mods
@@ -295,6 +292,7 @@
               {% endif %}
             </div>
           </details>
+          {% include 'header/_theme_switcher.htm' %}
         </div>
       </div>
     </div>

@@ -88,7 +88,7 @@ This draft takes a conservative position on optional sensory-preference themes.
 - For the current buyer-facing deployment posture, non-AA sensory-preference themes remain user-visible. The final ACR should state clearly that:
   - those themes are outside the conformance set
   - the default/reset path returns users to an AA-validated theme
-  - theme-selector labeling distinguishes AA-validated themes from sensory-preference-only themes
+  - the public accessibility statement identifies each AA-validated theme by its name in the picker
 
 Current source basis for this policy:
 - AASPIRE participatory web-guidelines research supports multiple theme choices, including low-contrast, dark, and light options, while also warning that low-contrast palettes can create barriers for users with low vision.

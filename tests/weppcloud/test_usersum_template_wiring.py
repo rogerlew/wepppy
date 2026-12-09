@@ -64,7 +64,7 @@ def test_usersum_header_has_weppcloud_brand_and_theme_switcher() -> None:
     assert "SEARCH" in contents
     assert "{% include 'header/_theme_switcher.htm' %}" in contents
     assert "usersum-header-role" in contents
-    assert "wc-theme-switcher__select wc-run-header__input" in contents
+    assert 'class="wc-run-header__input"' in contents
     assert 'onchange="if (this.form.requestSubmit) { this.form.requestSubmit(); } else { this.form.submit(); }"' in contents
 
 
@@ -101,15 +101,6 @@ def test_runs_template_uses_the_ttl_deletion_usersum_doc_id() -> None:
     assert contents.count("usersum.weppcloud.run_ttl_deletion") == 1
 
 
-def test_theme_switcher_labels_aa_checked_and_sensory_preference_themes() -> None:
-    root = Path(__file__).resolve().parents[2]
-    header = root / "wepppy" / "weppcloud" / "templates" / "header" / "_theme_switcher.htm"
-    contents = _read(header)
-
-    assert "AA checked" in contents
-    assert "Sensory preference" in contents
-
-
 def test_usersum_index_renders_weppcloud_header_and_theme_switcher() -> None:
     app = _build_usersum_app()
 
@@ -119,7 +110,16 @@ def test_usersum_index_renders_weppcloud_header_and_theme_switcher() -> None:
     html = response.get_data(as_text=True)
     assert response.status_code == 200
     assert "WEPPcloud" in html
-    assert "data-theme-select" in html
+    from bs4 import BeautifulSoup
+
+    header = BeautifulSoup(html, "html.parser").header
+    picker = header.select_one("select[data-theme-select]")
+    assert picker["aria-label"] == "Interface theme"
+    assert header.select("a, button, input, select")[-1] == picker
+    labels = [option.get_text(strip=True) for option in picker.select("option")]
+    assert "Default (Light)" in labels
+    assert "Ayu Mirage · Bordered" in labels
+    assert all("AA checked" not in label and "Sensory preference" not in label for label in labels)
     assert "/static/js/theme.js" in html
     assert "Browse the sections below or use the navigation tree on the left" in html
     assert "Module guides marked as source stubs" not in html

@@ -1,0 +1,9 @@
+# Header theme picker decision
+
+Starting revision is 4d3b40e03. The operator requested a universal rightmost theme icon and dropdown, aligned with the bell in color and position, with clean theme names. This changes the existing presentation requirement in the notification contract, “Bell and listing”, and the Help header description in the Usersum specification. The Pure landing contract already delegates its masthead to the shared shell. The shared controller presentation conventions apply.
+
+Cover the base and landing mastheads, Help, run and report headers, GL Dashboard, legacy anonymous and account navbars, Query Console and the batch preview layout. Keep page-specific controls accessible before the shared tools. Local validation includes small and wide layouts, mobile menu open and closed, and native keyboard, focus and selection behavior. Authenticated inbox present, zero or positive unread, inbox unavailable and anonymous states retain their current bell conditions. Named themes, default, unknown saved values and unavailable browser storage keep the existing theme runtime behavior. Query Console has no Flask inbox context. Theme choices affect browser presentation only. There are no new endpoints, permissions, server requests for selection, or run-data changes.
+
+The primary choice is the vertical half-filled circle. The two independent reviews compared it with a diagonal split and an inset half in light and dark colors. Production conformance is pending.
+
+Both independent reviewers approved the checkpoint. The visual review identified the separately rendered Query Console and clarified the 22 px SVG box measurement. The interaction review identified Help's role-field styling and requested explicit batch preview and closed mobile Menu coverage. The contract, Help specification and plan incorporate those findings.
