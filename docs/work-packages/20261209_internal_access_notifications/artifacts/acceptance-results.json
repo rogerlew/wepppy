@@ -1,0 +1,71 @@
+{
+  "verified_at": "2026-12-09T21:10:31.422074+00:00",
+  "stages": [
+    {
+      "stage": "group added",
+      "recipient_inbox": 1,
+      "smtp_messages": 1,
+      "other_and_admin_inboxes": 0,
+      "subject": "Internal group membership added",
+      "content_types": [
+        "text/plain",
+        "text/html"
+      ],
+      "reason_or_version_exact": true
+    },
+    {
+      "stage": "repeat grant",
+      "recipient_inbox": 1,
+      "smtp_messages": 1,
+      "other_and_admin_inboxes": 0
+    },
+    {
+      "stage": "statement accepted while membership messages disabled",
+      "recipient_inbox": 2,
+      "smtp_messages": 2,
+      "other_and_admin_inboxes": 0,
+      "subject": "Internal access statement accepted",
+      "content_types": [
+        "text/plain",
+        "text/html"
+      ],
+      "reason_or_version_exact": true
+    },
+    {
+      "stage": "repeat acceptance",
+      "recipient_inbox": 2,
+      "smtp_messages": 2,
+      "other_and_admin_inboxes": 0
+    },
+    {
+      "stage": "opted-out removal",
+      "recipient_inbox": 2,
+      "smtp_messages": 2,
+      "other_and_admin_inboxes": 0
+    },
+    {
+      "stage": "opted-out grant",
+      "recipient_inbox": 2,
+      "smtp_messages": 2,
+      "other_and_admin_inboxes": 0
+    },
+    {
+      "stage": "group removed after re-enabling messages",
+      "recipient_inbox": 3,
+      "smtp_messages": 3,
+      "other_and_admin_inboxes": 0,
+      "subject": "Internal group membership removed",
+      "content_types": [
+        "text/plain",
+        "text/html"
+      ],
+      "reason_or_version_exact": true
+    },
+    {
+      "stage": "repeat removal",
+      "recipient_inbox": 3,
+      "smtp_messages": 3,
+      "other_and_admin_inboxes": 0
+    }
+  ]
+}

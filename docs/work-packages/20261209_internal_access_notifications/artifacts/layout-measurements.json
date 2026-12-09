@@ -1,0 +1,301 @@
+{
+  "accepted-320": {
+    "card": {
+      "height": 478,
+      "width": 296,
+      "x": 12,
+      "y": 24
+    },
+    "scroll_width": 320,
+    "title": "Internal access statement accepted",
+    "width": 320
+  },
+  "accepted-390": {
+    "card": {
+      "height": 454,
+      "width": 366,
+      "x": 12,
+      "y": 24
+    },
+    "scroll_width": 390,
+    "title": "Internal access statement accepted",
+    "width": 390
+  },
+  "accepted-980": {
+    "card": {
+      "height": 358,
+      "width": 600,
+      "x": 190,
+      "y": 24
+    },
+    "scroll_width": 980,
+    "title": "Internal access statement accepted",
+    "width": 980
+  },
+  "added-320": {
+    "card": {
+      "height": 701,
+      "width": 296,
+      "x": 12,
+      "y": 24
+    },
+    "scroll_width": 320,
+    "title": "Internal group membership added",
+    "width": 320
+  },
+  "added-390": {
+    "card": {
+      "height": 632,
+      "width": 366,
+      "x": 12,
+      "y": 24
+    },
+    "scroll_width": 390,
+    "title": "Internal group membership added",
+    "width": 390
+  },
+  "added-980": {
+    "card": {
+      "height": 512,
+      "width": 600,
+      "x": 190,
+      "y": 24
+    },
+    "scroll_width": 980,
+    "title": "Internal group membership added",
+    "width": 980
+  },
+  "admin-1366": {
+    "scroll_width": 1366,
+    "width": 1366
+  },
+  "admin-320": {
+    "scroll_width": 320,
+    "width": 320
+  },
+  "admin-390": {
+    "scroll_width": 390,
+    "width": 390
+  },
+  "inbox-1366": {
+    "scroll_width": 1366,
+    "width": 1366
+  },
+  "inbox-320": {
+    "scroll_width": 320,
+    "width": 320
+  },
+  "inbox-390": {
+    "scroll_width": 390,
+    "width": 390
+  },
+  "profile-1366": {
+    "anchored_sidebar_top": 16,
+    "first_card": {
+      "height": 258.171875,
+      "width": 824,
+      "x": 139,
+      "y": 165
+    },
+    "nav": {
+      "height": 258,
+      "width": 240,
+      "x": 987,
+      "y": 165
+    },
+    "scroll_width": 1366,
+    "sections": [
+      "#account-heading",
+      "#sign-in-heading",
+      "#notifications-heading",
+      "#internal-access-heading",
+      "#poweruser-access-heading",
+      "#api-token-heading"
+    ],
+    "width": 1366
+  },
+  "profile-320": {
+    "first_card": {
+      "height": 398.15625,
+      "width": 288,
+      "x": 16,
+      "y": 439
+    },
+    "nav": {
+      "height": 258,
+      "width": 288,
+      "x": 16,
+      "y": 157
+    },
+    "scroll_width": 320,
+    "sections": [
+      "#account-heading",
+      "#sign-in-heading",
+      "#notifications-heading",
+      "#internal-access-heading",
+      "#poweruser-access-heading",
+      "#api-token-heading"
+    ],
+    "width": 320
+  },
+  "profile-390": {
+    "first_card": {
+      "height": 365.359375,
+      "width": 358,
+      "x": 16,
+      "y": 367
+    },
+    "nav": {
+      "height": 186,
+      "width": 358,
+      "x": 16,
+      "y": 157
+    },
+    "scroll_width": 390,
+    "sections": [
+      "#account-heading",
+      "#sign-in-heading",
+      "#notifications-heading",
+      "#internal-access-heading",
+      "#poweruser-access-heading",
+      "#api-token-heading"
+    ],
+    "width": 390
+  },
+  "profile-basic-1366": {
+    "anchored_sidebar_top": 16,
+    "first_card": {
+      "height": 258.171875,
+      "width": 824,
+      "x": 139,
+      "y": 165
+    },
+    "nav": {
+      "height": 226,
+      "width": 240,
+      "x": 987,
+      "y": 165
+    },
+    "scroll_width": 1366,
+    "sections": [
+      "#account-heading",
+      "#sign-in-heading",
+      "#notifications-heading",
+      "#internal-access-heading",
+      "#poweruser-access-heading"
+    ],
+    "width": 1366
+  },
+  "profile-basic-320": {
+    "first_card": {
+      "height": 398.15625,
+      "width": 288,
+      "x": 16,
+      "y": 407
+    },
+    "nav": {
+      "height": 226,
+      "width": 288,
+      "x": 16,
+      "y": 157
+    },
+    "scroll_width": 320,
+    "sections": [
+      "#account-heading",
+      "#sign-in-heading",
+      "#notifications-heading",
+      "#internal-access-heading",
+      "#poweruser-access-heading"
+    ],
+    "width": 320
+  },
+  "profile-basic-390": {
+    "first_card": {
+      "height": 365.359375,
+      "width": 358,
+      "x": 16,
+      "y": 367
+    },
+    "nav": {
+      "height": 186,
+      "width": 358,
+      "x": 16,
+      "y": 157
+    },
+    "scroll_width": 390,
+    "sections": [
+      "#account-heading",
+      "#sign-in-heading",
+      "#notifications-heading",
+      "#internal-access-heading",
+      "#poweruser-access-heading"
+    ],
+    "width": 390
+  },
+  "reference-320": {
+    "card": {
+      "height": 526,
+      "width": 296,
+      "x": 12,
+      "y": 24
+    },
+    "scroll_width": 320,
+    "title": "Reset your WEPPcloud password",
+    "width": 320
+  },
+  "reference-390": {
+    "card": {
+      "height": 475,
+      "width": 366,
+      "x": 12,
+      "y": 24
+    },
+    "scroll_width": 390,
+    "title": "Reset your WEPPcloud password",
+    "width": 390
+  },
+  "reference-980": {
+    "card": {
+      "height": 379,
+      "width": 600,
+      "x": 190,
+      "y": 24
+    },
+    "scroll_width": 980,
+    "title": "Reset your WEPPcloud password",
+    "width": 980
+  },
+  "removed-320": {
+    "card": {
+      "height": 659,
+      "width": 296,
+      "x": 12,
+      "y": 24
+    },
+    "scroll_width": 320,
+    "title": "Internal group membership removed",
+    "width": 320
+  },
+  "removed-390": {
+    "card": {
+      "height": 584,
+      "width": 366,
+      "x": 12,
+      "y": 24
+    },
+    "scroll_width": 390,
+    "title": "Internal group membership removed",
+    "width": 390
+  },
+  "removed-980": {
+    "card": {
+      "height": 464,
+      "width": 600,
+      "x": 190,
+      "y": 24
+    },
+    "scroll_width": 980,
+    "title": "Internal group membership removed",
+    "width": 980
+  }
+}
