@@ -1,4 +1,4 @@
-Active — [Palouse Agriculture toe buffers](docs/work-packages/20261209_palouse_mofe/package.md).
+Implemented and verified locally — [Palouse Agriculture toe buffers](docs/work-packages/20261209_palouse_mofe/package.md).
 
 Completed and verified locally — [Internal access notifications and Profile](docs/work-packages/20261209_internal_access_notifications/package.md).
 

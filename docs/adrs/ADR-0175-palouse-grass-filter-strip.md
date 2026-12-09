@@ -1,6 +1,7 @@
 # ADR-0175: Established perennial grass on Palouse buffered toes
 
-Status: Accepted for implementation  
+Status: Accepted for implementation
+
 Date: 2026-12-09
 
 ## Decision
