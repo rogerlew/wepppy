@@ -56,6 +56,8 @@ Every Omni Agriculture scenario inherits the parent’s buffer cover and length 
 
 **Use separate projects to compare strip widths.** For example, set up one parent with a 10 m buffer and another with a 20 m buffer. Use the same watershed, buffer cover, climate, soils, and crop treatment in both. Within either project, use Omni to compare rotations, tillage, or fertilizer rates at that project’s fixed strip width.
 
+See how the 10 m and 20 m grass strips affected modeled runoff, soil loss, and sediment leaving the hillslope in the [Palouse toe buffer validation study](../../../weppcloud/routes/usersum/vendor/wepppy-palouse/docs/investigations/2026-12-09-palouse-filter-strips/report.md).
+
 ## Read costs and losses on the same area
 
 The comparison report is in beta. Feedback is welcome, especially if a treatment label is unclear or a result differs from what you see in the field. Include the treatments you compared, the reporting years, and the value and units in question. [Contact details for the WEPPcloud team](../../../weppcloud/routes/usersum/weppcloud/user-guide.md#help-and-feedback)

@@ -338,6 +338,20 @@ def test_palouse_guide_and_help_index_open_regional_study(usersum_client) -> Non
     assert 'src="tillage-comparisons.png"' not in body
 
 
+def test_palouse_toe_buffer_section_opens_validation_study(usersum_client) -> None:
+    from bs4 import BeautifulSoup
+
+    target = "/usersum/doc/usersum.source.palouse_buffer_study"
+    response = usersum_client.get("/usersum/doc/usersum.source.palouse_agriculture")
+    guide = BeautifulSoup(response.data, "html.parser")
+    link = guide.find("a", string="Palouse toe buffer validation study")
+    assert link["href"] == target
+    assert link.find_previous(["h2", "h3"]).get_text(strip=True) == "Comparing treatments with a toe buffer"
+    report = usersum_client.get(target)
+    assert report.status_code == 200
+    assert "Sediment leaving field (kg/ha/year)" in report.get_data(as_text=True)
+
+
 def test_disturbed_guide_links_to_current_rankings_report(usersum_client) -> None:
     guide = usersum_client.get('/usersum/doc/usersum.source.disturbed')
     target = '/usersum/doc/usersum.source.disturbed_rankings'
