@@ -128,11 +128,12 @@ def test_palouse_geometry_places_requested_buffer_last(tmp_path, width, expected
 def test_palouse_mofe_creation_uses_same_access_preset_and_grass_default():
     from wepppy.project_config_serialization import parse_config_text
 
-    def config(overrides):
-        snapshot = resolve_preset_snapshot("palouse-agriculture", overrides, source_revision="test")
+    def config(overrides, preset="palouse-agriculture"):
+        snapshot = resolve_preset_snapshot(preset, overrides, source_revision="test")
         return parse_config_text(snapshot.config_bytes.decode())
 
     single, multi = config({}), config({"wepp:multi_ofe": "true"})
+    assert config({}, "palouse-agriculture-mofe") == multi
     assert single["wepp"]["multi_ofe"] is False
     assert multi["wepp"]["multi_ofe"] is True
     assert multi["landuse"]["mofe_buffer_selection"] == 200

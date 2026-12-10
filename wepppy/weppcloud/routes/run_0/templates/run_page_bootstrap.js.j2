@@ -7,7 +7,7 @@
     {% set openet_admin_enabled = openet_admin_enabled if openet_admin_enabled is defined else playwright_load_all %}
     {% set allow_debris_flow = allow_debris_flow if allow_debris_flow is defined else playwright_load_all %}
     {% if ron.boundary %}
-    {% set is_palouse_run = (ron.config_stem | default('')) == 'palouse-agriculture' %}
+    {% set is_palouse_run = (ron.config_stem | default('')) in ['palouse-agriculture', 'palouse-agriculture-mofe'] %}
     {% set boundary = {
         "url": static_url(ron.boundary[7:]) if is_palouse_run and ron.boundary.startswith("static/") else site_prefix ~ "/" ~ ron.boundary,
         "layerName": "Idaho boundary" if is_icrews_run else ("Palouse Agriculture boundary" if is_palouse_run else ron.boundary_name),

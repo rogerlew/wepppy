@@ -457,7 +457,7 @@ Every Internal feature or interface requires an explicit access group, an access
 
 Palouse Agriculture is a WBT Internal Beta with its own group (`palouse-agriculture`). The card, direct project creation and management-driven Agriculture scenarios use effective membership and the current Internal acknowledgment. This allows administrators to grant the preset independently of the standalone WEPP-WQ editor. Neither group confers the other. No users receive automatic grants. [Interface contract](../../../docs/schemas/palouse-agriculture-mvp.md)
 
-The Palouse Agriculture card permits the optional `wepp.multi_ofe` boolean at creation on the same group-protected preset. The default is single OFE. Selecting multiple OFEs exposes the parent-project buffer settings and retains the same Internal acknowledgment and group checks.
+The WEPP-Forest-WQ for Palouse Agriculture card offers two creation actions. The single-OFE action uses `palouse-agriculture.cfg`. The Multiple OFE action uses `palouse-agriculture-mofe.cfg` and exposes parent-project buffer settings. Both presets require the Palouse Agriculture group and current Internal acknowledgment.
 
 ## Internal membership communications
 

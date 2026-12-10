@@ -829,18 +829,19 @@
       </div>
       <div class="wc-feature__body">
         <div class="wc-feature__heading-row">
-          <h3 id="section-palouse-agriculture">WEPP-WQ for Palouse Agriculture</h3>
+          <h3 id="section-palouse-agriculture">WEPP-Forest-WQ for Palouse Agriculture</h3>
           {{ maturity_badge('palouse-agriculture') }}
         </div>
         <p>Compare erosion and hillslope nutrients across crop rotations, tillage practices and fertilizer rates in the Palouse Hills.</p>
         <p><a href="{{ url_for_run('usersum.view_doc', doc_id='usersum.source.palouse_agriculture') }}">Palouse Agriculture guide to rotations, tillage, and nitrogen rates</a></p>
         {% if can_create_project %}
+        {% for preset, label in [('palouse-agriculture', 'Start Palouse Agriculture run'), ('palouse-agriculture-mofe', 'Start Palouse Agriculture Multiple OFE run')] if preset in visible_config_ids %}
         <form class="wc-run-form" method="post" action="{{ create_action }}">
-          <input type="hidden" name="config" value="palouse-agriculture">
-          <label><input type="checkbox" name="wepp:multi_ofe" value="true"> Model multiple OFEs per hillslope for toe buffers</label>
+          <input type="hidden" name="config" value="{{ preset }}">
           <input type="hidden" name="unitizer:is_english" value="" data-unitizer-input>
-          <button type="submit" class="pure-button wc-run-button" data-run-menu data-run-action="{{ create_action }}">Start Palouse Agriculture run</button>
+          <button type="submit" class="pure-button wc-run-button" data-run-menu data-run-action="{{ create_action }}">{{ label }}</button>
         </form>
+        {% endfor %}
         {% endif %}
       </div>
     </article>

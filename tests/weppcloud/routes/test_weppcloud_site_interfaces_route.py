@@ -176,7 +176,7 @@ def test_interfaces_renders_palouse_for_beta_users(monkeypatch, authenticated, r
     page = BeautifulSoup(response.text, "html.parser")
     [card] = [article for article in page.select("article") if "Palouse Agriculture" in article.get_text()]
     assert card is page.select('section[aria-labelledby="section-site-resources"] article')[-1]
-    assert card.h3.get_text(strip=True) == "WEPP-WQ for Palouse Agriculture"
+    assert card.h3.get_text(strip=True) == "WEPP-Forest-WQ for Palouse Agriculture"
     assert card.select_one(".wc-maturity-pill").get_text(strip=True) == "Internal"
     guide = card.find("a", string="Palouse Agriculture guide to rotations, tillage, and nitrogen rates")
     assert guide["href"] == "/weppcloud/usersum/doc/usersum.source.palouse_agriculture"
@@ -197,9 +197,14 @@ def test_interfaces_renders_palouse_for_beta_users(monkeypatch, authenticated, r
     image = client.get(image_url)
     assert image.status_code == 200
     assert image.mimetype == "image/jpeg"
-    form = card.select_one('form[method="post"][action="/rq-engine/create/"]')
-    assert form.select_one('input[name="config"]')["value"] == "palouse-agriculture"
-    switch = form.select_one('input[type="checkbox"][name="wepp:multi_ofe"]')
-    assert switch["value"] == "true" and not switch.has_attr("checked")
-    assert form.select_one('input[name="unitizer:is_english"][data-unitizer-input]')
-    assert form.select_one('button[data-run-menu][data-run-action="/rq-engine/create/"]')
+    forms = card.select('form[method="post"][action="/rq-engine/create/"]')
+    actions = {}
+    for form in forms:
+        preset = form.select_one('input[name="config"]')["value"]
+        assert form.select_one('input[name="unitizer:is_english"][data-unitizer-input]')
+        button = form.select_one('button[data-run-menu][data-run-action="/rq-engine/create/"]')
+        actions[preset] = button.get_text(strip=True)
+    assert actions == {
+        "palouse-agriculture": "Start Palouse Agriculture run",
+        "palouse-agriculture-mofe": "Start Palouse Agriculture Multiple OFE run",
+    }

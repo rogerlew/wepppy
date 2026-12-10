@@ -485,8 +485,9 @@ def validate_config_registry_payload(
         )
 
         access_group, access_mode = _access_policy(item, context, maturity, config_id)
-        if access_group and (access_group != config_id or Path(cfg_path).stem != config_id):
-            raise FeatureRegistryValidationError(f"{context}: Internal config ID, filename and group must match")
+        expected_group = "palouse-agriculture" if config_id == "palouse-agriculture-mofe" else config_id
+        if access_group and (access_group != expected_group or Path(cfg_path).stem != config_id):
+            raise FeatureRegistryValidationError(f"{context}: Internal config filename or access group does not match its registered identity")
         replaced_by_raw = item.get("replaced_by")
         replaced_by = None
         if replaced_by_raw is not None:
