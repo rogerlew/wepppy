@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import re
+from threading import Lock
 import tomllib
 
 from wepppy.all_your_base.file_digest import sha256_file
@@ -660,10 +661,25 @@ def _synthesized_builder_components(
     return components, graphs
 
 
-def load_registry(root: str | Path = DEFAULT_PROFILES_ROOT) -> Registry:
-    """Load and atomically validate every component document below ``root``."""
+_deployed_registry: Registry | None = None
+_registry_lock = Lock()
 
+
+def load_registry(root: str | Path = DEFAULT_PROFILES_ROOT) -> Registry:
+    """Share the deployed registry for the process lifetime; read alternate roots afresh."""
+    global _deployed_registry
     profiles_root = Path(root)
+    if profiles_root != DEFAULT_PROFILES_ROOT:
+        return _read_registry(profiles_root)
+
+    with _registry_lock:
+        if _deployed_registry is None:
+            _deployed_registry = _read_registry(profiles_root)
+        return _deployed_registry
+
+
+def _read_registry(profiles_root: Path) -> Registry:
+    """Load and atomically validate every component document below the root."""
     try:
         sources = sorted(profiles_root.rglob("*.toml"))
     except OSError as exc:
