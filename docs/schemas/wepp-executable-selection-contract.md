@@ -49,8 +49,10 @@ maximum OFE count and buffer prohibition. Unsupported selections produce
 field-specific errors; do not silently replace the requested executable.
 
 The Builder registry revision must include effective sidecar capabilities as
-well as existing role-byte identities. A metadata change between description
-and creation therefore triggers the existing stale-schema conflict. New stored
+well as existing role-byte identities. Each process loads the shipped registry as specified in section 7.2 of the
+[project-owned config contract](project-owned-config-contract.md#72-builder-creation).
+A newly deployed capability change therefore triggers the existing stale-schema
+conflict for a description obtained under the previous revision. New stored
 graphs record actual compatible tuples; historical graphs with only the
 260803 MOFE tuple remain readable without consulting live sidecars. Stored
 graph validation still rejects invalid axes, references, defaults, duplicate

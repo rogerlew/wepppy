@@ -670,9 +670,20 @@ regular executable rather than a symlink. A missing, unreadable, non-regular,
 or non-executable role target invalidates Builder binary availability
 atomically; the loader MUST NOT omit only that value.
 
+The shipped Builder registry is immutable within a deployment. On first use,
+each serving process validates the complete registry and publishes one immutable
+in-memory snapshot for all requests. Concurrent readers share initialization.
+A failed load publishes nothing and a later call can retry. Deploy changed
+profiles, provider executables, or sidecars together and restart all consuming
+processes to load the new revision. This avoids scanning and hashing the
+deployment for each project control. Explicit alternate profile roots are read
+on each load. Project-owned configuration and manifests retain their existing
+read and validation rules.
+
 The complete unique provider output, effective release-sidecar capabilities and every component target identity MUST
-participate in the opaque `registry_revision`. If either changes between
-description and creation, creation MUST return the standard stale-schema 409
+participate in the opaque `registry_revision`. If the revision submitted from
+description differs from the creating process’s deployment revision, creation
+MUST return the standard stale-schema 409
 without creating a project, and the user must reload and review the new list.
 Selecting `latest` intentionally records and writes the mutable alias, while
 the manifest component revision records its creation-time target identity. A
