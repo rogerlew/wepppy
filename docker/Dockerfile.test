@@ -50,8 +50,9 @@ COPY --from=parquet-csv-builder /src/shape_parser_cli/target/release/shape_parse
 COPY --from=parquet-csv-builder /src/geoparquet_parser_cli/target/release/geoparquet_parser_cli /usr/local/bin/geoparquet_parser_cli
 COPY --from=parquet-csv-builder /src/geoparquet_parser_cli/target/release/geoparquet_parser_cli.json /usr/local/bin/geoparquet_parser_cli.json
 
-# Exercise the same immutable interchange release as the published runtime.
-ARG WEPPPYO3_REF=4ca542e3456718f3a6303b96549ab2fbb42860da
+# Keep the qualified interchange and climate writer together in the CI runtime.
+ARG WEPPPYO3_REF=405afad19ecdd3581d701b9573316efdab34a8e9
 ADD https://github.com/wepp-in-the-woods/wepppyo3.git#${WEPPPYO3_REF}:release/linux/py312/wepppyo3/wepp_interchange/ /opt/vendor/wepppyo3/release/linux/py312/wepppyo3/wepp_interchange/
+ADD https://github.com/wepp-in-the-woods/wepppyo3.git#${WEPPPYO3_REF}:release/linux/py312/wepppyo3/climate/ /opt/vendor/wepppyo3/release/linux/py312/wepppyo3/climate/
 
 USER roger
