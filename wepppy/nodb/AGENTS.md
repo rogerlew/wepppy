@@ -5,6 +5,8 @@ harnesses) stay consistent across agents.
 
 Canonical behavioral contract:
 
+* The shipped Builder registry is a process-lifetime snapshot. Restart consuming processes after changing its deployment inputs. See [project-owned config section 7.2](../../docs/schemas/project-owned-config-contract.md#72-builder-creation).
+
 * TOPAZ and WBT edge ID readiness follows “Subcatchment build completion” in
   `docs/schemas/rq-response-contract.md`.
 

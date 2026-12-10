@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from pathlib import Path
 import shutil
@@ -154,6 +155,31 @@ def _provider_fixture_paths(tmp_path: Path, binary_ids: tuple[str, ...]) -> dict
     return paths
 
 
+def test_default_registry_retries_then_shares_one_snapshot(monkeypatch):
+    read = registry_module._read_registry
+    attempts = []
+
+    def read_after_failure(root):
+        attempts.append(root)
+        if len(attempts) == 1:
+            raise RegistryError("deployment unavailable")
+        return read(root)
+
+    monkeypatch.setattr(registry_module, "_deployed_registry", None)
+    monkeypatch.setattr(registry_module, "_read_registry", read_after_failure)
+    with pytest.raises(RegistryError, match="deployment unavailable"):
+        load_registry()
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        snapshots = list(pool.map(load_registry, [registry_module.DEFAULT_PROFILES_ROOT] * 4))
+    assert all(snapshot is load_registry() for snapshot in snapshots)
+    assert attempts == [registry_module.DEFAULT_PROFILES_ROOT] * 2
+
+
+@pytest.fixture
+def profiles_root(tmp_path):
+    return shutil.copytree(registry_module.DEFAULT_PROFILES_ROOT, tmp_path / "profiles")
+
+
 def test_shipped_registry_is_real_toml_with_stable_ids_and_defaults() -> None:
     registry = load_registry()
     provider_ids = set(get_linux_wepp_bin_opts())
@@ -181,7 +207,7 @@ def test_shipped_registry_exposes_complete_provider_list_with_neutral_labels() -
 
 
 def test_provider_values_are_deduplicated_without_a_second_allowlist(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+    profiles_root, tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     binary_ids = ("wepp_260803", "latest")
     paths = _provider_fixture_paths(tmp_path, binary_ids)
@@ -196,7 +222,7 @@ def test_provider_values_are_deduplicated_without_a_second_allowlist(
         lambda binary_id: paths[binary_id],
     )
 
-    registry = load_registry()
+    registry = load_registry(profiles_root)
 
     assert tuple(item.component_id for item in registry.by_kind(ComponentKind.WEPP_BINARY)) == (
         "latest",
@@ -208,7 +234,7 @@ def test_provider_values_are_deduplicated_without_a_second_allowlist(
     )
 
 
-def test_provider_failure_is_atomic(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_provider_failure_is_atomic(profiles_root, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     paths = _provider_fixture_paths(tmp_path, ("wepp_260803",))
     monkeypatch.setattr(
         registry_module,
@@ -222,11 +248,11 @@ def test_provider_failure_is_atomic(tmp_path: Path, monkeypatch: pytest.MonkeyPa
     )
 
     with pytest.raises(RegistryError, match="unusable watershed executable"):
-        load_registry()
+        load_registry(profiles_root)
 
 
 def test_provider_role_identity_changes_registry_revision_and_manifest_provenance(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+    profiles_root, tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     binary_ids = ("wepp_260803", "latest")
     paths = _provider_fixture_paths(tmp_path, binary_ids)
@@ -236,7 +262,7 @@ def test_provider_role_identity_changes_registry_revision_and_manifest_provenanc
         "get_linux_wepp_bin_role_paths",
         lambda binary_id: paths[binary_id],
     )
-    first = load_registry()
+    first = load_registry(profiles_root)
     selected = resolve_builder_config(_selections(wepp_binary="latest"), registry=first)
     latest_revision = first.get("latest").source_revision
 
@@ -247,7 +273,7 @@ def test_provider_role_identity_changes_registry_revision_and_manifest_provenanc
     replacement.write_bytes(b"replacement latest watershed")
     replacement.chmod(0o755)
     paths["latest"] = (str(replacement), paths["latest"][1])
-    second = load_registry()
+    second = load_registry(profiles_root)
 
     assert second.revision != first.revision
     assert second.get("latest").source_revision != latest_revision
@@ -596,18 +622,18 @@ def test_executable_digest_rapid_restored_time_rewrites(tmp_path):
         registry_module._executable_sha256(str(path), 'fixture', 'watershed')
 
 
-def test_registry_revision_tracks_restored_time_executable_bytes(tmp_path, monkeypatch):
+def test_registry_revision_tracks_restored_time_executable_bytes(profiles_root, tmp_path, monkeypatch):
     import os
 
     paths = _provider_fixture_paths(tmp_path, ('wepp_260803',))
     monkeypatch.setattr(registry_module, 'get_linux_wepp_bin_opts', lambda: ['wepp_260803'])
     monkeypatch.setattr(registry_module, 'get_linux_wepp_bin_role_paths', lambda binary_id: paths[binary_id])
-    first = load_registry()
+    first = load_registry(profiles_root)
     path = Path(paths['wepp_260803'][0])
     before = path.stat()
     path.write_bytes(b'X' * before.st_size)
     os.utime(path, ns=(before.st_atime_ns, before.st_mtime_ns))
-    current = load_registry()
+    current = load_registry(profiles_root)
     assert current.revision != first.revision
     assert current.get('wepp_260803').source_revision != first.get('wepp_260803').source_revision
 
@@ -625,13 +651,13 @@ def test_executable_hash_failure_keeps_registry_error_translation(tmp_path, monk
     assert caught.value.__cause__ is original
 
 
-def test_metadata_only_capability_change_invalidates_builder_revision(tmp_path, monkeypatch):
+def test_metadata_only_capability_change_invalidates_builder_revision(profiles_root, tmp_path, monkeypatch):
     import json
     from hashlib import sha256
     paths = _provider_fixture_paths(tmp_path, ('wepp_260803',))
     monkeypatch.setattr(registry_module, 'get_linux_wepp_bin_opts', lambda: ['wepp_260803'])
     monkeypatch.setattr(registry_module, 'get_linux_wepp_bin_role_paths', lambda binary: paths[binary])
-    absent = load_registry()
+    absent = load_registry(profiles_root)
     sidecars = []
     for role, executable in zip(('watershed', 'hillslope'), paths['wepp_260803']):
         path = Path(executable)
@@ -643,12 +669,12 @@ def test_metadata_only_capability_change_invalidates_builder_revision(tmp_path, 
                        features={'mofe_supported': True, 'single_user_defined_inputs_supported': False})
         sidecar.write_text(json.dumps(payload))
         sidecars.append((sidecar, payload))
-    declared = load_registry()
+    declared = load_registry(profiles_root)
     assert declared.revision != absent.revision
     assert declared.get('wepp_260803').source_revision == absent.get('wepp_260803').source_revision
     assert declared.get('wepp_260803').supported_features == ('mofe_supported',)
     for path, payload in sidecars:
         payload['features']['mofe_supported'] = False
         path.write_text(json.dumps(payload))
-    unsupported = load_registry()
+    unsupported = load_registry(profiles_root)
     assert unsupported.revision != declared.revision

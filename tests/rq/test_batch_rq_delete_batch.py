@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
+from unittest.mock import Mock
 
 import pytest
 
@@ -106,13 +108,27 @@ def test_delete_batch_rq_handles_missing_workspace(
         "publish",
         lambda _channel, message: published.append(message),
     )
-    monkeypatch.setattr(batch_rq, "_active_batch_job_summaries", lambda *args, **kwargs: [])
+    workspace = batch_root / "missing"
 
-    result = batch_rq.delete_batch_rq("missing")
+    def try_lifecycle_guard() -> None:
+        with batch_rq.catalog_lifecycle_guard(workspace, allow_missing=True, blocking=False):
+            pass
+
+    with ThreadPoolExecutor(max_workers=1) as contender:
+        def check_active_jobs(*args, **kwargs):
+            # Lifecycle guards are reentrant on the owning thread.
+            with pytest.raises(BlockingIOError):
+                contender.submit(try_lifecycle_guard).result()
+            return []
+
+        active_jobs = Mock(side_effect=check_active_jobs)
+        monkeypatch.setattr(batch_rq, "_active_batch_job_summaries", active_jobs)
+        result = batch_rq.delete_batch_rq("missing")
+        active_jobs.assert_called_once()
+        contender.submit(try_lifecycle_guard).result()
 
     assert result == {"batch_name": "missing", "deleted": False, "already_missing": True}
-    assert not (batch_root / "missing").exists()
-    assert len(list(locks.glob("*.lock"))) == 1
+    assert not workspace.exists()
     assert any("TRIGGER batch BATCH_DELETE_COMPLETED" in message for message in published)
 
 

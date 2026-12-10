@@ -1,6 +1,7 @@
 """Live executable choices preserve saved project configuration and NoDb state."""
 from dataclasses import replace
 from types import SimpleNamespace
+import shutil
 
 import pytest
 
@@ -26,7 +27,8 @@ def old_project(tmp_path, monkeypatch):
     from wepppy.nodb.core import Climate, Watershed, Wepp
     with monkeypatch.context() as isolated:
         isolated.setattr(registry_module, 'get_linux_wepp_bin_opts', lambda: ['wepp_260430', 'wepp_260803'])
-        registry = registry_module.load_registry()
+        profiles = shutil.copytree(registry_module.DEFAULT_PROFILES_ROOT, tmp_path / "profiles")
+        registry = registry_module.load_registry(profiles)
     selections = parse_builder_selections(dict(
         locale='continental-us', dem='usgs-ned13-2022', delineation_backend='wbt',
         watershed_representation='multiple-ofe', wepp_binary='wepp_260803',
