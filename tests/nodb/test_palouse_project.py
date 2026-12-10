@@ -133,7 +133,9 @@ def test_palouse_mofe_creation_uses_same_access_preset_and_grass_default():
         return parse_config_text(snapshot.config_bytes.decode())
 
     single, multi = config({}), config({"wepp:multi_ofe": "true"})
-    assert config({}, "palouse-agriculture-mofe") == multi
+    named = config({}, "palouse-agriculture-mofe")
+    assert named["watershed"]["mofe_max_ofes"] == 5
+    assert named == {**multi, "watershed": {**multi["watershed"], "mofe_max_ofes": 5}}
     assert single["wepp"]["multi_ofe"] is False
     assert multi["wepp"]["multi_ofe"] is True
     assert multi["landuse"]["mofe_buffer_selection"] == 200
