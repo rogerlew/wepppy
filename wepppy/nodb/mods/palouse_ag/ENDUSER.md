@@ -7,7 +7,7 @@ This guide compares two nitrogen (N) rates for winter wheat grown in rotation wi
 ## Start a project and delineate your watershed
 
 1. Ask an administrator for access to **Palouse Agriculture** and acknowledge Internal access on your **Profile**. The interface is an internal beta.
-2. On **Interfaces**, find **WEPP-WQ for Palouse Agriculture** under **Site Specific Resources**. Choose **Start Palouse Agriculture run**. The project map opens with the Palouse Agriculture boundary visible.
+2. On **Interfaces**, find **WEPP-Forest-WQ for Palouse Agriculture** under **Site Specific Resources**. Choose **Start Palouse Agriculture run** for one OFE per hillslope or **Start Palouse Agriculture Multiple OFE run** to model a toe buffer. The project map opens with the Palouse Agriculture boundary visible.
 3. Choose a processing extent that touches or overlaps the boundary. Delineate the channels, select your outlet, and build the subcatchments. Check that the resulting watershed drains to your intended outlet. The regional outline includes land between crop areas. You will identify the cropland in the next step. [Channel and watershed delineation guide](../../../weppcloud/routes/usersum/weppcloud/wbt-channel-delineation.md)
 
 ## Check the cropland and its starting rotation
@@ -47,6 +47,16 @@ Each crop treatment bundles the crop sequence, field operations, and dated ferti
 4. Choose **Run Omni**. After the scenarios finish, open **Agriculture scenario comparison** in the parent’s **Omni Scenario Results**.
 
 Omni uses the original cropland selection from **Build Landuse** for both scenarios. For example, if you change an NLCD pasture hillslope to wheat in **Modify Landuse**, it keeps that wheat treatment in both scenarios. To change which hillslopes receive the alternative, correct the source landcover and rebuild.
+
+### Comparing treatments with a toe buffer
+
+To include a buffer, choose **Start Palouse Agriculture Multiple OFE run** on the Interfaces page. An overland flow element (OFE) is a section of the hillslope. In the parent’s **Subcatchments** control, select **Apply buffers** before building subcatchments and set **Target buffer length (m)** to the distance runoff travels through the strip. The strip occupies the foot of each eligible side hillslope. A side hillslope shorter than the requested strip is entirely grass. **Landuse → Select landuse for buffer** sets its cover. The default, **Established perennial grass filter strip**, represents existing bromegrass with no mowing, grazing, tillage, or fertilizer applications.
+
+Every Omni Agriculture scenario inherits the parent’s buffer cover and length and uses the same OFE count and lengths. The selected rotation, tillage, and fertilizer apply only to the agricultural area upslope of the buffer. The toe keeps its buffer management and receives none of the crop rotation’s fertilizer applications. Fertilizer costs use cropped acres. Runoff, sediment and water-quality results use the full matched hillslope area, including the grass.
+
+**Use separate projects to compare strip widths.** For example, set up one parent with a 10 m buffer and another with a 20 m buffer. Use the same watershed, buffer cover, climate, soils, and crop treatment in both. Within either project, use Omni to compare rotations, tillage, or fertilizer rates at that project’s fixed strip width.
+
+See how the 10 m and 20 m grass strips affected modeled runoff, soil loss, and sediment leaving the hillslope in the [Palouse toe buffer validation study](../../../weppcloud/routes/usersum/vendor/wepppy-palouse/docs/investigations/2026-12-09-palouse-filter-strips/report.md).
 
 ## Read costs and losses on the same area
 

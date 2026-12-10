@@ -457,6 +457,8 @@ Every Internal feature or interface requires an explicit access group, an access
 
 Palouse Agriculture is a WBT Internal Beta with its own group (`palouse-agriculture`). The card, direct project creation and management-driven Agriculture scenarios use effective membership and the current Internal acknowledgment. This allows administrators to grant the preset independently of the standalone WEPP-WQ editor. Neither group confers the other. No users receive automatic grants. [Interface contract](../../../docs/schemas/palouse-agriculture-mvp.md)
 
+The WEPP-Forest-WQ for Palouse Agriculture card offers two creation actions. The single-OFE action uses `palouse-agriculture.cfg`. The Multiple OFE action uses `palouse-agriculture-mofe.cfg` and exposes parent-project buffer settings. Both presets require the Palouse Agriculture group and current Internal acknowledgment.
+
 ## Internal membership communications
 
 Administrators supply a recipient-visible reason for additions and removals. The affected account can manage future membership messages in Profile. New Internal statement acceptances receive an account receipt. The [notification contract](../../../docs/schemas/user-notifications-contract.md#internal-access-events) defines channels and scope.

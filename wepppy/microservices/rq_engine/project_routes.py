@@ -554,10 +554,10 @@ async def _create(request: Request) -> Response:
     from wepppy.nodb.reference_overlays import OverlayConfigError, preset_reference_overlays, reserved_key
 
     selected_preset = Path(config.partition("?")[0]).name.removesuffix(".cfg")
-    palouse_ag = selected_preset == "palouse-agriculture"
+    palouse_ag = selected_preset in {"palouse-agriculture", "palouse-agriculture-mofe"}
     preset = config_registry_by_id().get(selected_preset)
     if palouse_ag and (
-        preset is None or preset.access_group != selected_preset or preset.access_mode != "group_only"
+        preset is None or preset.access_group != "palouse-agriculture" or preset.access_mode != "group_only"
     ):
         return error_response("Palouse Agriculture access is unavailable.", status_code=503,
                               code="feature_access_configuration_error")

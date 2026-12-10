@@ -1360,7 +1360,7 @@ class Soils(NoDbBase):
             rred.build_soils(mode)
             return
 
-        if single_input_uploads_enabled(self) and self.multi_ofe:
+        if (single_input_uploads_enabled(self) or "palouse_ag" in (getattr(self, "mods", ()) or ())) and self.multi_ofe:
             self._build_undisturbed_multiple_ofe()
 
         try:
@@ -1629,6 +1629,10 @@ class Soils(NoDbBase):
         import tempfile
         watershed = self.watershed_instance
         require_single_input_policy(self, watershed=watershed)
+        palouse_landuse = None
+        if "palouse_ag" in (self.mods or ()) and self.mode in (SoilsMode.Gridded, SoilsMode.Single):
+            palouse_landuse = self.landuse_instance
+            catalog = palouse_landuse._palouse_catalog()
         for topaz_id in watershed._subs_summary:
             count = int(watershed.mofe_nsegments[str(topaz_id)])
             if not 1 <= count <= 32:
@@ -1649,7 +1653,20 @@ class Soils(NoDbBase):
                 with tempfile.TemporaryDirectory(dir=self.soils_dir, prefix=".mofe-source-") as directory:
                     normalized = os.path.join(directory, "source.sol")
                     soil.write(normalized)
-                    SoilMultipleOfeSynth([normalized] * count, max_horizons=self.soil_input_capacity).write(destination, ksflag=int(soil.obj["ksflag"]))
+                    sources = [normalized] * count
+                    if palouse_landuse is not None:
+                        from wepppy.nodb.mods.palouse_ag.conductivity import apply_surface_conductivity
+                        profiles = {}
+                        for index, code in palouse_landuse.domlc_mofe_d[str(topaz_id)].items():
+                            tillage = catalog[str(code)].get("SoilTillage")
+                            if tillage in ("conventional", "mulch"):
+                                if tillage not in profiles:
+                                    profile = WeppSoilUtil(normalized, max_horizons=self.soil_input_capacity)
+                                    apply_surface_conductivity(profile, tillage)
+                                    profiles[tillage] = os.path.join(directory, f"{tillage}.sol")
+                                    profile.write(profiles[tillage])
+                                sources[int(index) - 1] = profiles[tillage]
+                    SoilMultipleOfeSynth(sources, max_horizons=self.soil_input_capacity).write(destination, ksflag=int(soil.obj["ksflag"]))
             if self.mode == SoilsMode.SingleUserDefined:
                 with open(destination) as stream:
                     validate_soil_text(stream.read(), max_ofes=32)

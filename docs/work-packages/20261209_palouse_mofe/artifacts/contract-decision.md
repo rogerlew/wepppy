@@ -1,0 +1,5 @@
+# Contract decision
+
+The project owner chose one established grass management, fixed parent geometry and separate projects for strip-width comparisons. The Agriculture entry point accepts a creation-time multi-OFE option using its existing group and acknowledgment. Single-OFE creation remains the default. The parent assigns the same rotation family to generic cropland as the single-OFE preset. Buffered toes retain grass in parent and child.
+
+The normative decisions are in [Palouse rotation assignments](../../../schemas/palouse-agriculture-rotations.md#parent-and-omni-toe-buffers), [report area accounting](../../../schemas/agriculture-scenario-report.md#multi-ofe-filter-strip-comparisons), and [ADR-0175](../../../adrs/ADR-0175-palouse-grass-filter-strip.md). Existing single-OFE data and fertilizer schedules remain readable. Newly generated multi-OFE controls use the existing native six-record block for each element. New per-OFE schedule files are owned by their target project. Verify the generated management, slope, soil, and chemistry in a parent and clone before claiming functional acceptance.

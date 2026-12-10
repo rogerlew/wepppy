@@ -18,11 +18,12 @@ def main() -> None:
             connection,
             tables=[table for table in db.metadata.sorted_tables if table.name != "user_preferences"],
         )
-        migration = import_module(
-            "wepppy.weppcloud.migrations.versions.c91f6b2a4d7e_add_user_preferences"
-        )
         with Operations.context(MigrationContext.configure(connection)):
-            migration.upgrade()
+            for revision in (
+                "c91f6b2a4d7e_add_user_preferences",
+                "c6bc707d4e32_internal_access_notifications",
+            ):
+                import_module(f"wepppy.weppcloud.migrations.versions.{revision}").upgrade()
 
 
 if __name__ == "__main__":

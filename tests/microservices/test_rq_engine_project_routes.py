@@ -1338,7 +1338,12 @@ def test_palouse_captcha_cannot_create_project(create_client, monkeypatch):
 
 
 @pytest.mark.parametrize("writer", ["0", "1"])
-def test_palouse_direct_creation_uses_current_group_and_acknowledgment(create_client, monkeypatch, writer):
+@pytest.mark.parametrize(("preset", "override"), [
+    ("palouse-agriculture", False),
+    ("palouse-agriculture", True),
+    ("palouse-agriculture-mofe", False),
+])
+def test_palouse_direct_creation_uses_current_group_and_acknowledgment(create_client, monkeypatch, writer, preset, override):
     from wepppy.microservices.rq_engine import feature_access
     from wepppy.weppcloud.utils import feature_access_runtime
     from wepppy.weppcloud.utils.feature_access import VerifiedPrincipal
@@ -1360,7 +1365,8 @@ def test_palouse_direct_creation_uses_current_group_and_acknowledgment(create_cl
 
     monkeypatch.setattr(feature_access_runtime._LazyStore, "membership", membership)
     def submit():
-        return client.post("/create/", data={"config": "palouse-agriculture", "rq_token": "verified",
+        return client.post("/create/", data={"config": preset, "rq_token": "verified",
+                                              **({"wepp:multi_ofe": "true"} if override else {}),
                                               "creation_idempotency_key": "12345678-1234-4234-9234-123456789abc"},
                            follow_redirects=False)
 
@@ -1370,7 +1376,14 @@ def test_palouse_direct_creation_uses_current_group_and_acknowledgment(create_cl
     assert not captured
     state = (True, True)
     assert submit().status_code == 303
-    assert captured["cfg"] == "palouse-agriculture.cfg"
+    if writer == "1":
+        assert captured["cfg"] == f"{preset}.cfg"
+        resolved = Path(captured["wd"]) / captured["cfg"]
+        from wepppy.project_config_serialization import parse_config_text
+        assert parse_config_text(resolved.read_text())["wepp"]["multi_ofe"] is (override or preset.endswith("-mofe"))
+    else:
+        suffix = "?wepp:multi_ofe=true" if override else ""
+        assert captured["cfg"] == f"{preset}.cfg{suffix}"
     assert captured["overlays"][0]["id"] == "caf-aec-2017"
     captured.clear()
     state = (False, True)
@@ -1378,11 +1391,12 @@ def test_palouse_direct_creation_uses_current_group_and_acknowledgment(create_cl
     assert not captured
 
 
-def test_palouse_creation_with_missing_registry_policy_fails_closed(create_client, monkeypatch):
+@pytest.mark.parametrize("preset", ["palouse-agriculture", "palouse-agriculture-mofe"])
+def test_palouse_creation_with_missing_registry_policy_fails_closed(create_client, monkeypatch, preset):
     client, captured = create_client
     monkeypatch.setattr(project_routes, "_verify_cap_token", lambda *args: {"success": True})
     monkeypatch.setattr(project_routes, "config_registry_by_id", lambda: {})
-    response = client.post("/create/", data={"config": "palouse-agriculture", "cap_token": "valid"})
+    response = client.post("/create/", data={"config": preset, "cap_token": "valid"})
     assert response.status_code == 503
     assert response.json()["error"]["code"] == "feature_access_configuration_error"
     assert not captured

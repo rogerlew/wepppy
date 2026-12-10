@@ -110,3 +110,33 @@ def test_fertilizer_price_reads_legacy_and_preserves_concurrent_controller_field
         with pytest.raises(ValueError, match="finite, nonnegative"):
             saved.set_nitrogen_fertilizer_price(invalid)
     assert path.read_bytes() == before_invalid
+
+
+@pytest.mark.parametrize(("width", "expected"), [(10, [45., 45., 10.]), (100, [100.]), (150, [100.])])
+def test_palouse_geometry_places_requested_buffer_last(tmp_path, width, expected):
+    from wepppy.nodb.mods.palouse_ag.buffer import segment_toe
+    from wepppy.topo.watershed_abstraction.slope_file import SlopeFile
+
+    source = tmp_path / "parent.slp"
+    source.write_text("97.5\n1\n0 12\n2 100\n0, 0.08 1, 0.04\n")
+    destination = tmp_path / "hill.mofe.slp"
+    assert segment_toe(SlopeFile(str(source)), 45, width, 19, str(destination)) == len(expected)
+    lengths = [float(row.split()[1]) for row in destination.read_text().splitlines()[3::2]]
+    assert lengths == expected
+
+
+def test_palouse_mofe_creation_uses_same_access_preset_and_grass_default():
+    from wepppy.project_config_serialization import parse_config_text
+
+    def config(overrides, preset="palouse-agriculture"):
+        snapshot = resolve_preset_snapshot(preset, overrides, source_revision="test")
+        return parse_config_text(snapshot.config_bytes.decode())
+
+    single, multi = config({}), config({"wepp:multi_ofe": "true"})
+    named = config({}, "palouse-agriculture-mofe")
+    assert named["watershed"]["mofe_max_ofes"] == 5
+    assert named == {**multi, "watershed": {**multi["watershed"], "mofe_max_ofes": 5}}
+    assert single["wepp"]["multi_ofe"] is False
+    assert multi["wepp"]["multi_ofe"] is True
+    assert multi["landuse"]["mofe_buffer_selection"] == 200
+    assert multi["nodb"]["mods"] == single["nodb"]["mods"]

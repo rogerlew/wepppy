@@ -10,6 +10,16 @@ configs:
     min_role: dev
     requires_backend: wbt
 
+  - id: palouse-agriculture-mofe
+    access_group: palouse-agriculture
+    access_mode: group_only
+    label: Palouse Agriculture Multiple OFE
+    cfg_path: wepppy/nodb/configs/palouse-agriculture-mofe.cfg
+    maturity: internal
+    internal_reason: beta
+    min_role: dev
+    requires_backend: wbt
+
   - id: disturbed9002
     label: Disturbed (CONUS)
     cfg_path: wepppy/nodb/configs/disturbed9002.cfg

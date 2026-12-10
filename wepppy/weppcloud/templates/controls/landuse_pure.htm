@@ -197,7 +197,7 @@
       {{ ui.select_field(
            "mofe_buffer_selection",
            "Select landuse for buffer",
-           single_ns.options,
+           [(200, "Established perennial grass filter strip")] if "palouse_ag" in ron.mods else single_ns.options,
            selected=landuse.mofe_buffer_selection,
            extra_control_class="disable-readonly"
          ) }}

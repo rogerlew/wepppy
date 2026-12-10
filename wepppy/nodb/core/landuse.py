@@ -226,7 +226,7 @@ def _write_mofe_management_file_task(
         with open(mofe_lc_fn, 'w') as pf:
             pf.write(str(stack[0]))
     else:
-        mofe_synth = ManagementMultipleOfeSynth(stack=stack, deduplicate_scenarios=any(plan.get("single_input_policy") for plan in segment_plans))
+        mofe_synth = ManagementMultipleOfeSynth(stack=stack, deduplicate_scenarios=any(plan.get("single_input_policy") or plan.get("palouse_ag") for plan in segment_plans))
         mofe_synth.write(mofe_lc_fn)
 
     elapsed = time.perf_counter() - start
@@ -991,6 +991,8 @@ class Landuse(NoDbBase):
 
     def validate_mofe_buffer_selection(self, value, *, mode=None, dataset=None, upload_mapping=None):
         """Resolve a supplied selection before any input/source mutation."""
+        if self.config_get_str("landuse", "mapping") == "palouse-agriculture" and self.multi_ofe and int(value) != 200:
+            raise ValueError("Select the established perennial grass filter strip for a Palouse buffer.")
         mapping_reference = self._resolve_effective_mapping_reference(
             self._source_mapping_for(mode=mode, dataset=dataset, upload_mapping=upload_mapping)
         )
@@ -1269,7 +1271,10 @@ class Landuse(NoDbBase):
             "source": source,
             "landcover_sha256": sha256_file(self.lc_fn),
             "delineation_sha256": sha256_file(self.watershed_instance.subwta),
-            "catalog_sha256": hashlib.sha256(json.dumps(catalog, sort_keys=True).encode()).hexdigest(),
+            # The buffer entry is outside the original agricultural footprint.
+            "catalog_sha256": hashlib.sha256(json.dumps(
+                {key: entry for key, entry in catalog.items() if key != "200"}, sort_keys=True
+            ).encode()).hexdigest(),
         }
 
         if "palouse_ag" in (self.mods or ()):
@@ -1860,6 +1865,11 @@ class Landuse(NoDbBase):
                 }
                 for topaz_id, ofe_map in domlc_mofe_override.items()
             }
+        elif "palouse_ag" in (self.mods or ()):
+            domlc_d = {
+                str(hill): {str(i): str(self.domlc_d[str(hill)]) for i in range(1, int(count) + 1)}
+                for hill, count in watershed.mofe_nsegments.items()
+            }
         else:
             domlc_d = self._classify_mofe_landcover(self.lc_fn, watershed.subwta, watershed.mofe_map)
 
@@ -2034,6 +2044,7 @@ class Landuse(NoDbBase):
                     segment_plan = {
                         'key': summary.key,
                         'single_input_policy': single_input_uploads_enabled(self),
+                        'palouse_ag': 'palouse_ag' in (self.mods or ()),
                         'man_fn': summary.man_fn,
                         'man_dir': summary.man_dir,
                         'desc': summary.desc,
