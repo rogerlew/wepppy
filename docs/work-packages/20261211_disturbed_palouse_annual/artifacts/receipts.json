@@ -1,0 +1,834 @@
+{
+  "binary": "wepp_261210_hill",
+  "sha256": "cee7ec692fd4b56a84959326d4c190a6da609ff11050f908a60fbbbaf6268eda",
+  "cases": [
+    {
+      "station": "454338",
+      "map_unit": 68497,
+      "key": 223,
+      "inputs": {
+        "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+        "p2.cli": "fbb2c6ce37ce3ec3377d3d3a2ee48446d6975e8c722f427c95c662e97f622fc4",
+        "p2.man": "e28776aacadaf53d0dd5d6d352c85d482ab6b20ac675528ad7c3ce6498b42384",
+        "p2.run": "95a0a16ce914ab1c6d023d72413bb38bb29d6f6e717ad0a3457d478f91f41e76",
+        "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+        "p2.sol": "9feba4662e2321a434f85f60053f1d824b942ac1e7ab70fa735aa7124d775b23",
+        "pmetpara.txt": "2f7011f7002e866948e67b970bdd1e4e42749857ae748a57efd525b04389db42",
+        "tc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mean_net_detachment_area_loss_t_ha_yr": 0.06,
+      "outputs": {
+        "yield.txt": "7ee3bd25714713dda6daf89051b30ac83aec6058bcefb0a3e3f15c28802027a1",
+        "H2.ebe.dat": "92827d6ec4ea239fa9946a9b979ed63963e07ebf16f6723737008e1fd6c3eeb2",
+        "H2.element.dat": "8792108ff82d0196863d3c0fd8a6385f7dd8451c4017401abee9158bd5f4854a",
+        "H2.loss.dat": "e02e5b755e2f0d5d948350b670699c613838ad6dc98aea35ab4ba1acf61e3e73"
+      }
+    },
+    {
+      "station": "454338",
+      "map_unit": 68497,
+      "key": 225,
+      "inputs": {
+        "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+        "p2.cli": "fbb2c6ce37ce3ec3377d3d3a2ee48446d6975e8c722f427c95c662e97f622fc4",
+        "p2.man": "e660dc145c915ee940abbed8870c693f290e8f715fe7c7d8127e9a7d13d733b5",
+        "p2.run": "95a0a16ce914ab1c6d023d72413bb38bb29d6f6e717ad0a3457d478f91f41e76",
+        "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+        "p2.sol": "9feba4662e2321a434f85f60053f1d824b942ac1e7ab70fa735aa7124d775b23",
+        "pmetpara.txt": "2f7011f7002e866948e67b970bdd1e4e42749857ae748a57efd525b04389db42",
+        "tc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mean_net_detachment_area_loss_t_ha_yr": 0.0,
+      "outputs": {
+        "yield.txt": "940ea9c04de6411edd3fd826d2a9d9275d1078928f9319454c1cc107848924a5",
+        "H2.ebe.dat": "7a33ba3914ab59c9d7c123f65880b0940378be912d79790be47c2a683d94c4b8",
+        "H2.element.dat": "0ab1cd1765adfe9a064b7ac1feb4f18184b02ce8bc90708480e071a8df1368ce",
+        "H2.loss.dat": "48184912eb6dc0b5b7c1fa2ff7acb38285261980f3046b346fbf801fac0767f4"
+      }
+    },
+    {
+      "station": "454338",
+      "map_unit": 68497,
+      "key": 227,
+      "inputs": {
+        "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+        "p2.cli": "fbb2c6ce37ce3ec3377d3d3a2ee48446d6975e8c722f427c95c662e97f622fc4",
+        "p2.man": "4c10996254f7abe0facf546209f91d6bc2e8128867d703b875359c0707fa6933",
+        "p2.run": "95a0a16ce914ab1c6d023d72413bb38bb29d6f6e717ad0a3457d478f91f41e76",
+        "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+        "p2.sol": "9feba4662e2321a434f85f60053f1d824b942ac1e7ab70fa735aa7124d775b23",
+        "pmetpara.txt": "2f7011f7002e866948e67b970bdd1e4e42749857ae748a57efd525b04389db42",
+        "tc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mean_net_detachment_area_loss_t_ha_yr": 0.0,
+      "outputs": {
+        "yield.txt": "0f9a53c0f3a0ed792967ccbb1627c68086a11a22b4de44ea914d169e5c340651",
+        "H2.ebe.dat": "2757e7f69d2983f6e0237a1e7b1a57ad3486dac43875057558655e6746cfc7e8",
+        "H2.element.dat": "0bce1dddab1f3ced9e3c61ac19ff943248cb5d424a654dadd4f16143c2482830",
+        "H2.loss.dat": "f8cbae17a10c420c7f5cfb31fe10834f8cbd387f334d925d5e97cd7d041794ae"
+      }
+    },
+    {
+      "station": "454338",
+      "map_unit": 68563,
+      "key": 223,
+      "inputs": {
+        "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+        "p2.cli": "fbb2c6ce37ce3ec3377d3d3a2ee48446d6975e8c722f427c95c662e97f622fc4",
+        "p2.man": "e28776aacadaf53d0dd5d6d352c85d482ab6b20ac675528ad7c3ce6498b42384",
+        "p2.run": "95a0a16ce914ab1c6d023d72413bb38bb29d6f6e717ad0a3457d478f91f41e76",
+        "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+        "p2.sol": "14f0bebbb717fed633214825b272b62523e422252f196c172ad9e8461d727b14",
+        "pmetpara.txt": "2f7011f7002e866948e67b970bdd1e4e42749857ae748a57efd525b04389db42",
+        "tc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mean_net_detachment_area_loss_t_ha_yr": 0.08,
+      "outputs": {
+        "yield.txt": "24ec9eec5ff33a095117cbe4c07cf9a18f882e57a68d0e5340fed86434db8a6f",
+        "H2.ebe.dat": "b7a2e6a76f3ee4db86fc49deefae5964beb42025efe3a7938e18c2d430a4376b",
+        "H2.element.dat": "b1601b7c33cbbce93145ab9edbd8f1b8ac7f539881eb3c81304cbf6384328ad0",
+        "H2.loss.dat": "000dc285e302d5ab546914c41b3eb4ca13600369ea5db477f0c147440d4751d4"
+      }
+    },
+    {
+      "station": "454338",
+      "map_unit": 68563,
+      "key": 225,
+      "inputs": {
+        "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+        "p2.cli": "fbb2c6ce37ce3ec3377d3d3a2ee48446d6975e8c722f427c95c662e97f622fc4",
+        "p2.man": "e660dc145c915ee940abbed8870c693f290e8f715fe7c7d8127e9a7d13d733b5",
+        "p2.run": "95a0a16ce914ab1c6d023d72413bb38bb29d6f6e717ad0a3457d478f91f41e76",
+        "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+        "p2.sol": "14f0bebbb717fed633214825b272b62523e422252f196c172ad9e8461d727b14",
+        "pmetpara.txt": "2f7011f7002e866948e67b970bdd1e4e42749857ae748a57efd525b04389db42",
+        "tc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mean_net_detachment_area_loss_t_ha_yr": 0.01,
+      "outputs": {
+        "yield.txt": "d1d7b2a44d8e344f8c3aa34ca5bc8c7efae35ff970a14f7f4238271baac356d8",
+        "H2.ebe.dat": "6f147f904ad813364516efa47f283faed1e011baa64203b3cf469af481d8f621",
+        "H2.element.dat": "a196ae2564e4ac7d7dc36d93e6dccb305100508517af9475a79293b1297127a2",
+        "H2.loss.dat": "58e0cb4b3f05f520c0df0e07eee3279642ac58091b4f5fed88205457c85cac9c"
+      }
+    },
+    {
+      "station": "454338",
+      "map_unit": 68563,
+      "key": 227,
+      "inputs": {
+        "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+        "p2.cli": "fbb2c6ce37ce3ec3377d3d3a2ee48446d6975e8c722f427c95c662e97f622fc4",
+        "p2.man": "4c10996254f7abe0facf546209f91d6bc2e8128867d703b875359c0707fa6933",
+        "p2.run": "95a0a16ce914ab1c6d023d72413bb38bb29d6f6e717ad0a3457d478f91f41e76",
+        "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+        "p2.sol": "14f0bebbb717fed633214825b272b62523e422252f196c172ad9e8461d727b14",
+        "pmetpara.txt": "2f7011f7002e866948e67b970bdd1e4e42749857ae748a57efd525b04389db42",
+        "tc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mean_net_detachment_area_loss_t_ha_yr": 0.0,
+      "outputs": {
+        "yield.txt": "8825555daa94ac1d54ed461c1a7603ed7b582a4f3eeaef22509609781f366a07",
+        "H2.ebe.dat": "a3703caa5f89ca5a81ae6b923982d7653ea9399febd8b13116a479d44748b372",
+        "H2.element.dat": "3b70549a07b3673f7c5447feb3b60154b89aeb2b011e42de25ee8deb41519d1c",
+        "H2.loss.dat": "9f1f0f53b62af1d52eb050b00bc6c18056e71e6b714c09f0009b9207191e7dab"
+      }
+    },
+    {
+      "station": "454338",
+      "map_unit": 68483,
+      "key": 223,
+      "inputs": {
+        "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+        "p2.cli": "fbb2c6ce37ce3ec3377d3d3a2ee48446d6975e8c722f427c95c662e97f622fc4",
+        "p2.man": "60f39d00684dab3f93cbc31f008a3dca43a24b4ea77dc3c759ac88e7e90a169e",
+        "p2.run": "95a0a16ce914ab1c6d023d72413bb38bb29d6f6e717ad0a3457d478f91f41e76",
+        "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+        "p2.sol": "3ff70eca4bdef36d0697b1685b28858b58fb936373355da5c7d5a10b194df4d5",
+        "pmetpara.txt": "2f7011f7002e866948e67b970bdd1e4e42749857ae748a57efd525b04389db42",
+        "tc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mean_net_detachment_area_loss_t_ha_yr": 0.08,
+      "outputs": {
+        "yield.txt": "af83a596cffde174118871cb4c7dd3c4e3a9ecf2563d83ed97ab789288ac44da",
+        "H2.ebe.dat": "121d2307be5358bc3494bf03aaef430ba9bea483172790290fc20a47e97388ef",
+        "H2.element.dat": "062cb8291e6f042fd3a3df0394909731900c96a81b99a484acc43f44a11a7120",
+        "H2.loss.dat": "4e8b92a6bc48df1d51b3ce171306f9c3bfd8fdd0ed5e235b992d7287b6bc78ab"
+      }
+    },
+    {
+      "station": "454338",
+      "map_unit": 68483,
+      "key": 225,
+      "inputs": {
+        "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+        "p2.cli": "fbb2c6ce37ce3ec3377d3d3a2ee48446d6975e8c722f427c95c662e97f622fc4",
+        "p2.man": "075684d915793c9db7e6162a82c60f5ae0a50226e85e0efff22f141c8711c283",
+        "p2.run": "95a0a16ce914ab1c6d023d72413bb38bb29d6f6e717ad0a3457d478f91f41e76",
+        "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+        "p2.sol": "3ff70eca4bdef36d0697b1685b28858b58fb936373355da5c7d5a10b194df4d5",
+        "pmetpara.txt": "2f7011f7002e866948e67b970bdd1e4e42749857ae748a57efd525b04389db42",
+        "tc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mean_net_detachment_area_loss_t_ha_yr": 0.0,
+      "outputs": {
+        "yield.txt": "e599fdabbfc3955eb5c50dedf7e32af61ee3699a8d7ece251ecc8e73ba25d152",
+        "H2.ebe.dat": "c1a464c78f0befeb32fdcac575ed9454963a24406e9a0b0b30b0cd6bc14ecae7",
+        "H2.element.dat": "b85735c0e6d779c207c9d674d2c16435b433f693db7e4413ff043506b70e62e0",
+        "H2.loss.dat": "097092e44a609a34043ee21b1d8f93bd8f54d316ddf184a5798a43f50c7bff2b"
+      }
+    },
+    {
+      "station": "454338",
+      "map_unit": 68483,
+      "key": 227,
+      "inputs": {
+        "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+        "p2.cli": "fbb2c6ce37ce3ec3377d3d3a2ee48446d6975e8c722f427c95c662e97f622fc4",
+        "p2.man": "8981a7f4c718a6424272e39ae91d834a8c5932c6c5796c1e36d1ca1d413a27ad",
+        "p2.run": "95a0a16ce914ab1c6d023d72413bb38bb29d6f6e717ad0a3457d478f91f41e76",
+        "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+        "p2.sol": "3ff70eca4bdef36d0697b1685b28858b58fb936373355da5c7d5a10b194df4d5",
+        "pmetpara.txt": "2f7011f7002e866948e67b970bdd1e4e42749857ae748a57efd525b04389db42",
+        "tc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mean_net_detachment_area_loss_t_ha_yr": 0.0,
+      "outputs": {
+        "yield.txt": "608d66266aed63425ef61568c047a30516f70bd520eb96392d77e399cecb13ac",
+        "H2.ebe.dat": "19e76db13ecaeaf44ebdd65ca25e92a7d590aa7007a8406343bda242d4de705f",
+        "H2.element.dat": "7a8ae65c6feacbf630f92827cb845fbf570152b326668c4597798cc60dea3f22",
+        "H2.loss.dat": "093bf1a9bbfe267607655c843d8506fbc7ede69e2c615c88384aebbca30a6131"
+      }
+    },
+    {
+      "station": "454338",
+      "map_unit": 2487278,
+      "key": 223,
+      "inputs": {
+        "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+        "p2.cli": "fbb2c6ce37ce3ec3377d3d3a2ee48446d6975e8c722f427c95c662e97f622fc4",
+        "p2.man": "b256cbccc6f16a786bbdaef088e4eca2162d5b028e0ab610b1f126124b3af161",
+        "p2.run": "95a0a16ce914ab1c6d023d72413bb38bb29d6f6e717ad0a3457d478f91f41e76",
+        "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+        "p2.sol": "661e25c13b8da041d129cd9facc1e2208b00bdb03d2965d5c9189ada0175d027",
+        "pmetpara.txt": "2f7011f7002e866948e67b970bdd1e4e42749857ae748a57efd525b04389db42",
+        "tc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mean_net_detachment_area_loss_t_ha_yr": 0.09,
+      "outputs": {
+        "yield.txt": "3497617d86572a0bf00d5f82326583c09a24f50d6d53b50629ce58175e970c1f",
+        "H2.ebe.dat": "a19c09ea79561fdb89a58076a70f203f417e1bfd0f1b856b64466ed254563ec2",
+        "H2.element.dat": "f6c526e7f05a0fecdb79bf428234609c58ff77b3e349bd041911a08105a45443",
+        "H2.loss.dat": "86f9e2703c574acbb10cf46713a31be180da0a817dab15e35670bc5ca56abda6"
+      }
+    },
+    {
+      "station": "454338",
+      "map_unit": 2487278,
+      "key": 225,
+      "inputs": {
+        "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+        "p2.cli": "fbb2c6ce37ce3ec3377d3d3a2ee48446d6975e8c722f427c95c662e97f622fc4",
+        "p2.man": "27aee68076140f8163bd07bf4fa67d5ea794cda2e717b91ce6ba07f45ef30ba7",
+        "p2.run": "95a0a16ce914ab1c6d023d72413bb38bb29d6f6e717ad0a3457d478f91f41e76",
+        "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+        "p2.sol": "661e25c13b8da041d129cd9facc1e2208b00bdb03d2965d5c9189ada0175d027",
+        "pmetpara.txt": "2f7011f7002e866948e67b970bdd1e4e42749857ae748a57efd525b04389db42",
+        "tc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mean_net_detachment_area_loss_t_ha_yr": 0.01,
+      "outputs": {
+        "yield.txt": "26016efcf058e4d418bc62ed0b4569a3cdc5b4437c7a1cdbeb7494371cf6e814",
+        "H2.ebe.dat": "472fbd23a3c9c9104591b8c4f52dbdea6c1e882280d0e593f1a54a719b043105",
+        "H2.element.dat": "bed073057161e1e08e10e0f36482a9fa4b9498494a13588f7b57024297d99c95",
+        "H2.loss.dat": "00d0ff75049e5194cd67ad0b2acadb02f53c99b1fc3c0e4bb4f0406d6ddf43b9"
+      }
+    },
+    {
+      "station": "454338",
+      "map_unit": 2487278,
+      "key": 227,
+      "inputs": {
+        "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+        "p2.cli": "fbb2c6ce37ce3ec3377d3d3a2ee48446d6975e8c722f427c95c662e97f622fc4",
+        "p2.man": "d867bff5bf19be8147a181dcdcaeaeb50832a80454bc05c24e68bc46c41b34ca",
+        "p2.run": "95a0a16ce914ab1c6d023d72413bb38bb29d6f6e717ad0a3457d478f91f41e76",
+        "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+        "p2.sol": "661e25c13b8da041d129cd9facc1e2208b00bdb03d2965d5c9189ada0175d027",
+        "pmetpara.txt": "2f7011f7002e866948e67b970bdd1e4e42749857ae748a57efd525b04389db42",
+        "tc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mean_net_detachment_area_loss_t_ha_yr": 0.0,
+      "outputs": {
+        "yield.txt": "427c6fe262f0b9643d846bc6fa90fb606db47c2e9c72469a05adb351b0e40ce6",
+        "H2.ebe.dat": "f2830a89e5ba76f6b4875107a723173b7fa98d925b536c5fab6aa825ddaf1575",
+        "H2.element.dat": "39ef438113c0d68ed20f22386bd9fe5cce7d3d55c7cf5fdc60de029eac049ced",
+        "H2.loss.dat": "54a9da0af1763b0f00057e0d466ffb34f1a1b59d5a4b81b4391414bddf2ec5ed"
+      }
+    },
+    {
+      "station": "456789",
+      "map_unit": 68497,
+      "key": 223,
+      "inputs": {
+        "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+        "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+        "p2.man": "e28776aacadaf53d0dd5d6d352c85d482ab6b20ac675528ad7c3ce6498b42384",
+        "p2.run": "95a0a16ce914ab1c6d023d72413bb38bb29d6f6e717ad0a3457d478f91f41e76",
+        "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+        "p2.sol": "8df0b8449da730811feb34370984a170989babe93644f277e3e933e8a5d357d2",
+        "pmetpara.txt": "2f7011f7002e866948e67b970bdd1e4e42749857ae748a57efd525b04389db42",
+        "tc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mean_net_detachment_area_loss_t_ha_yr": 0.03,
+      "outputs": {
+        "yield.txt": "ae9ce762ea39767de3d5677548daeb7b25b6148eca3d0da4338e4071fdff4cd7",
+        "H2.ebe.dat": "a018431cc5d0e3f173bf4ff7b48459ba00700c6010d967b1a27db5c7ee20eaaf",
+        "H2.element.dat": "d094433f40d96027c048af6fe613a50a6d44c00b557b55ed9d042559f4b82ba1",
+        "H2.loss.dat": "d3fed1fbff24b13fe794f1a83716523dcc537bdf965c0e90f44e49b7f0d5aa7c"
+      }
+    },
+    {
+      "station": "456789",
+      "map_unit": 68497,
+      "key": 225,
+      "inputs": {
+        "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+        "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+        "p2.man": "e660dc145c915ee940abbed8870c693f290e8f715fe7c7d8127e9a7d13d733b5",
+        "p2.run": "95a0a16ce914ab1c6d023d72413bb38bb29d6f6e717ad0a3457d478f91f41e76",
+        "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+        "p2.sol": "8df0b8449da730811feb34370984a170989babe93644f277e3e933e8a5d357d2",
+        "pmetpara.txt": "2f7011f7002e866948e67b970bdd1e4e42749857ae748a57efd525b04389db42",
+        "tc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mean_net_detachment_area_loss_t_ha_yr": 0.0,
+      "outputs": {
+        "yield.txt": "6890b9549a346293cc2677b21f0eba6095ed5cc1c67d26bb2a733c0692ad839e",
+        "H2.ebe.dat": "9fcbac610ea725fea25a7b5ba3779128041191e8f973b44851c5e937ecbb66a5",
+        "H2.element.dat": "90a4dbb1879d984623ab39a3ee0dc6c29957a8e3bb068b5b03a5f1a6a39b6160",
+        "H2.loss.dat": "d96a19dd60a264f73984a4ce484aef7d6b895a595caafbc1885c8164ebdc4bd9"
+      }
+    },
+    {
+      "station": "456789",
+      "map_unit": 68497,
+      "key": 227,
+      "inputs": {
+        "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+        "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+        "p2.man": "4c10996254f7abe0facf546209f91d6bc2e8128867d703b875359c0707fa6933",
+        "p2.run": "95a0a16ce914ab1c6d023d72413bb38bb29d6f6e717ad0a3457d478f91f41e76",
+        "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+        "p2.sol": "8df0b8449da730811feb34370984a170989babe93644f277e3e933e8a5d357d2",
+        "pmetpara.txt": "2f7011f7002e866948e67b970bdd1e4e42749857ae748a57efd525b04389db42",
+        "tc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mean_net_detachment_area_loss_t_ha_yr": 0.0,
+      "outputs": {
+        "yield.txt": "85115196fe353157b0af9831ac6a8c5c5da55a25936d4ee602b94ff0d6cec4ba",
+        "H2.ebe.dat": "7075d2cc15fb477fbfe3d14b7ad18adc2800555129e3f2a702bb04473d26f7c3",
+        "H2.element.dat": "e8cab828256b45352129642d38f8fd95aad30b5f31287fc6e82ff2c551015867",
+        "H2.loss.dat": "a30e1be1684041a8e8e877dd4997bd98f25c85dfa6a36aab3300bf8e1229fb2c"
+      }
+    },
+    {
+      "station": "456789",
+      "map_unit": 68563,
+      "key": 223,
+      "inputs": {
+        "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+        "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+        "p2.man": "e28776aacadaf53d0dd5d6d352c85d482ab6b20ac675528ad7c3ce6498b42384",
+        "p2.run": "95a0a16ce914ab1c6d023d72413bb38bb29d6f6e717ad0a3457d478f91f41e76",
+        "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+        "p2.sol": "cf553af94ca33fb54a9d1c8cbef4d659f6f6f45256ab4a264681aa240b9259ce",
+        "pmetpara.txt": "2f7011f7002e866948e67b970bdd1e4e42749857ae748a57efd525b04389db42",
+        "tc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mean_net_detachment_area_loss_t_ha_yr": 0.1,
+      "outputs": {
+        "yield.txt": "4223c311e03a88fc80a8940e360d3ccefde50eeef0f75a11347329bd7ef4218f",
+        "H2.ebe.dat": "8e795bb10d199ae449c5a051c4d3707b8c6f873bd9bb6ccccebbe45b948d0bd1",
+        "H2.element.dat": "381fa98b30ee44f2aeeb19a1eb8853dc1a816c6a396f878b8c1166dd005d69e5",
+        "H2.loss.dat": "eb26798a3b70f48e7bf656a53d5709d0535f24cfd39db79b503fd69f1d57bbee"
+      }
+    },
+    {
+      "station": "456789",
+      "map_unit": 68563,
+      "key": 225,
+      "inputs": {
+        "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+        "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+        "p2.man": "e660dc145c915ee940abbed8870c693f290e8f715fe7c7d8127e9a7d13d733b5",
+        "p2.run": "95a0a16ce914ab1c6d023d72413bb38bb29d6f6e717ad0a3457d478f91f41e76",
+        "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+        "p2.sol": "cf553af94ca33fb54a9d1c8cbef4d659f6f6f45256ab4a264681aa240b9259ce",
+        "pmetpara.txt": "2f7011f7002e866948e67b970bdd1e4e42749857ae748a57efd525b04389db42",
+        "tc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mean_net_detachment_area_loss_t_ha_yr": 0.02,
+      "outputs": {
+        "yield.txt": "a6bc9d6fa5d79269d3fa60169e0b08234d4a6dc252de66ec2a57b23ac61824e7",
+        "H2.ebe.dat": "74333710b24abbfd026784e4deb85cccf374601146d6a4c3122d181aab53111f",
+        "H2.element.dat": "a5b79219d3235bbf36d031147475523d64502308ce9a447cf3be0dedb02bb1e4",
+        "H2.loss.dat": "aa96d9becbe456ca8c6b7623af39f8c7b6689ca4ba605f040e4ca52a1cb219c1"
+      }
+    },
+    {
+      "station": "456789",
+      "map_unit": 68563,
+      "key": 227,
+      "inputs": {
+        "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+        "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+        "p2.man": "4c10996254f7abe0facf546209f91d6bc2e8128867d703b875359c0707fa6933",
+        "p2.run": "95a0a16ce914ab1c6d023d72413bb38bb29d6f6e717ad0a3457d478f91f41e76",
+        "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+        "p2.sol": "cf553af94ca33fb54a9d1c8cbef4d659f6f6f45256ab4a264681aa240b9259ce",
+        "pmetpara.txt": "2f7011f7002e866948e67b970bdd1e4e42749857ae748a57efd525b04389db42",
+        "tc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mean_net_detachment_area_loss_t_ha_yr": 0.0,
+      "outputs": {
+        "yield.txt": "0034d22d0b788d39f7a45f27d9489b7e704b70d7751e07534765fcd26ce07dda",
+        "H2.ebe.dat": "c140c34a5915898ad9ee781e363159f59fe10e9b73177aa2a22c1a726231fd54",
+        "H2.element.dat": "31325dfee26477cd3e4effed29e9124fdc278544d56fdec612cb5c2ceb1259ad",
+        "H2.loss.dat": "a407a77aca4377563449dfd6d18d25e8f6dd61483d37e0e893585c0696b00ea2"
+      }
+    },
+    {
+      "station": "456789",
+      "map_unit": 68483,
+      "key": 223,
+      "inputs": {
+        "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+        "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+        "p2.man": "60f39d00684dab3f93cbc31f008a3dca43a24b4ea77dc3c759ac88e7e90a169e",
+        "p2.run": "95a0a16ce914ab1c6d023d72413bb38bb29d6f6e717ad0a3457d478f91f41e76",
+        "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+        "p2.sol": "6b196bab69fa3ceecdc05405440ef2d62329235065736c27397aa66548d51f52",
+        "pmetpara.txt": "2f7011f7002e866948e67b970bdd1e4e42749857ae748a57efd525b04389db42",
+        "tc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mean_net_detachment_area_loss_t_ha_yr": 0.09,
+      "outputs": {
+        "yield.txt": "ab97b5fd33c3b18236192328af95fb38f2c3b6e44744939ef05c09ea9855b4ba",
+        "H2.ebe.dat": "268d313075f46802c3ab2a49b82d2f14bf5997fab1be8022ba0bf65173fb62bf",
+        "H2.element.dat": "c1ade2258cde3f793f10586a90a1e1ba1af507f91145c8711736723abf62cea4",
+        "H2.loss.dat": "ec2a22be881eae5335384651f2ff40f5ea0df3998ea8e21083c309376cbf1ca3"
+      }
+    },
+    {
+      "station": "456789",
+      "map_unit": 68483,
+      "key": 225,
+      "inputs": {
+        "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+        "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+        "p2.man": "075684d915793c9db7e6162a82c60f5ae0a50226e85e0efff22f141c8711c283",
+        "p2.run": "95a0a16ce914ab1c6d023d72413bb38bb29d6f6e717ad0a3457d478f91f41e76",
+        "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+        "p2.sol": "6b196bab69fa3ceecdc05405440ef2d62329235065736c27397aa66548d51f52",
+        "pmetpara.txt": "2f7011f7002e866948e67b970bdd1e4e42749857ae748a57efd525b04389db42",
+        "tc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mean_net_detachment_area_loss_t_ha_yr": 0.01,
+      "outputs": {
+        "yield.txt": "55f213ffdd0523530484f426c1077aaf3189dc0a343c410c39e5c16b1560116d",
+        "H2.ebe.dat": "993b084b820ebf7e3da9f26c78761f8685dbb985598b9819abde6009c4147797",
+        "H2.element.dat": "18c1f8f4dbb0683a13881554109a7dcb1d6309d9ce02cdef53d4bf56faf83c38",
+        "H2.loss.dat": "e579d5f2790bfdc44774a1ce0fee2cce11977504c5839a64d6e05be2172f9a35"
+      }
+    },
+    {
+      "station": "456789",
+      "map_unit": 68483,
+      "key": 227,
+      "inputs": {
+        "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+        "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+        "p2.man": "8981a7f4c718a6424272e39ae91d834a8c5932c6c5796c1e36d1ca1d413a27ad",
+        "p2.run": "95a0a16ce914ab1c6d023d72413bb38bb29d6f6e717ad0a3457d478f91f41e76",
+        "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+        "p2.sol": "6b196bab69fa3ceecdc05405440ef2d62329235065736c27397aa66548d51f52",
+        "pmetpara.txt": "2f7011f7002e866948e67b970bdd1e4e42749857ae748a57efd525b04389db42",
+        "tc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mean_net_detachment_area_loss_t_ha_yr": 0.0,
+      "outputs": {
+        "yield.txt": "bd99729afaf2b053fd91e1c98c0fb815bf0bdf6f21b850e9a25fbae3a8a0fe8e",
+        "H2.ebe.dat": "ca7b5f6cb1af2edc65b4ebf23f32c3c9b5dcb09447beea9a14b57396b531a203",
+        "H2.element.dat": "2e24a9f9b24135bc60fe2d4c3edaa7d5ac737422f635b08c596a2aa2e566761a",
+        "H2.loss.dat": "81d543c658977c639c1333b61713cd9f11edb55a07d1c5b00cf7cb8f72df7a42"
+      }
+    },
+    {
+      "station": "456789",
+      "map_unit": 2487278,
+      "key": 223,
+      "inputs": {
+        "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+        "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+        "p2.man": "b256cbccc6f16a786bbdaef088e4eca2162d5b028e0ab610b1f126124b3af161",
+        "p2.run": "95a0a16ce914ab1c6d023d72413bb38bb29d6f6e717ad0a3457d478f91f41e76",
+        "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+        "p2.sol": "c00551fd653688d325db6d3ee81f6871d95cd0ae2f8806f139d89f62522a473a",
+        "pmetpara.txt": "2f7011f7002e866948e67b970bdd1e4e42749857ae748a57efd525b04389db42",
+        "tc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mean_net_detachment_area_loss_t_ha_yr": 0.1,
+      "outputs": {
+        "yield.txt": "6d2ebb778da4ce0e8ae12be6e4113957293dd72b4297621afe3b763adf1d8e8f",
+        "H2.ebe.dat": "6c77b8fa7302f6795ee6b19577dc780b6c480a267b4b2c22f1826a0504987ae9",
+        "H2.element.dat": "27c6f678dd39ed2a0e0e8e8f127fac6d2db323ca3abb6c3a40a8fd412415e09b",
+        "H2.loss.dat": "007a995ee5c094710c054251e97c34aacdf02ace281e42c1bc9d81699ec04488"
+      }
+    },
+    {
+      "station": "456789",
+      "map_unit": 2487278,
+      "key": 225,
+      "inputs": {
+        "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+        "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+        "p2.man": "27aee68076140f8163bd07bf4fa67d5ea794cda2e717b91ce6ba07f45ef30ba7",
+        "p2.run": "95a0a16ce914ab1c6d023d72413bb38bb29d6f6e717ad0a3457d478f91f41e76",
+        "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+        "p2.sol": "c00551fd653688d325db6d3ee81f6871d95cd0ae2f8806f139d89f62522a473a",
+        "pmetpara.txt": "2f7011f7002e866948e67b970bdd1e4e42749857ae748a57efd525b04389db42",
+        "tc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mean_net_detachment_area_loss_t_ha_yr": 0.03,
+      "outputs": {
+        "yield.txt": "529b4dd19a6fae2d4421dcbdbfbdd82bb4f4cc1e97f6ff77865ef9eb76d6e34f",
+        "H2.ebe.dat": "9343783dd62d50f41873542cff96d6090efe23d36c07fc2c496d3c71c38b917e",
+        "H2.element.dat": "28b413454996629bafcf8d1736b8d1a694b892b61cc1902e90b009c31d56a84a",
+        "H2.loss.dat": "d6fecf79c938cecda24e3970d698bad3954f937cd9b2c643db5cc04161cac324"
+      }
+    },
+    {
+      "station": "456789",
+      "map_unit": 2487278,
+      "key": 227,
+      "inputs": {
+        "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+        "p2.cli": "ed8bd685daa08a3dc9258e68e203c696bd66ddb4fd14fbe7a2cb4faf266d69d5",
+        "p2.man": "d867bff5bf19be8147a181dcdcaeaeb50832a80454bc05c24e68bc46c41b34ca",
+        "p2.run": "95a0a16ce914ab1c6d023d72413bb38bb29d6f6e717ad0a3457d478f91f41e76",
+        "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+        "p2.sol": "c00551fd653688d325db6d3ee81f6871d95cd0ae2f8806f139d89f62522a473a",
+        "pmetpara.txt": "2f7011f7002e866948e67b970bdd1e4e42749857ae748a57efd525b04389db42",
+        "tc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mean_net_detachment_area_loss_t_ha_yr": 0.0,
+      "outputs": {
+        "yield.txt": "8c901520478bd1334673ca1757034d162ff6a4c89cc195d90b66bbafe22415f4",
+        "H2.ebe.dat": "dc4a5a91dd0838ca753a50b0d66c9ae70552d55584ededf077303847d2caa428",
+        "H2.element.dat": "72bc61c49a382d2b4014d3a388ec8c6fa700177d2e30c32a5dbc0807c160fea9",
+        "H2.loss.dat": "5549e4403c3ac0e9370b19bda1cf37ced4f5c5895c5f7eacd1f86099684a69e2"
+      }
+    },
+    {
+      "station": "106152",
+      "map_unit": 68497,
+      "key": 223,
+      "inputs": {
+        "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+        "p2.cli": "f75b249b969e099734044a355a54aa08594e89a49e6ca893e759d7bfcb299986",
+        "p2.man": "e28776aacadaf53d0dd5d6d352c85d482ab6b20ac675528ad7c3ce6498b42384",
+        "p2.run": "95a0a16ce914ab1c6d023d72413bb38bb29d6f6e717ad0a3457d478f91f41e76",
+        "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+        "p2.sol": "d64b10a98f212d097fb0fba6000f6b211edeef99cddb84689048b6bf25d85cfb",
+        "pmetpara.txt": "2f7011f7002e866948e67b970bdd1e4e42749857ae748a57efd525b04389db42",
+        "tc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mean_net_detachment_area_loss_t_ha_yr": 0.13,
+      "outputs": {
+        "yield.txt": "f820e5e20359cc7b7d4ba9122b6589cc403b3cbfd759fae7b2ef1a67f18b9ea3",
+        "H2.ebe.dat": "c3d80c5c2ff72da4a5a25ed688931505dfc1d44407282ec23ab7aac170c6029e",
+        "H2.element.dat": "2f23f006ef63417edb8a22fd0b39b002dd7126bb57c0ab3f6b83ce3d49b372a4",
+        "H2.loss.dat": "67560c22b0015f0b51b67155152e11cec8e22c9f1aea14876916f7cadbaa8324"
+      }
+    },
+    {
+      "station": "106152",
+      "map_unit": 68497,
+      "key": 225,
+      "inputs": {
+        "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+        "p2.cli": "f75b249b969e099734044a355a54aa08594e89a49e6ca893e759d7bfcb299986",
+        "p2.man": "e660dc145c915ee940abbed8870c693f290e8f715fe7c7d8127e9a7d13d733b5",
+        "p2.run": "95a0a16ce914ab1c6d023d72413bb38bb29d6f6e717ad0a3457d478f91f41e76",
+        "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+        "p2.sol": "d64b10a98f212d097fb0fba6000f6b211edeef99cddb84689048b6bf25d85cfb",
+        "pmetpara.txt": "2f7011f7002e866948e67b970bdd1e4e42749857ae748a57efd525b04389db42",
+        "tc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mean_net_detachment_area_loss_t_ha_yr": 0.04,
+      "outputs": {
+        "yield.txt": "afcb1839b2db4392f9c097b6398635e6e95432414610fa83ed3702f2d61be5f2",
+        "H2.ebe.dat": "6e8589e9a2e7cf9250bbb2aa10970ab719a2220475faec3e99d808c079351cbc",
+        "H2.element.dat": "1e5e3d67dd368ffd2fc1967293fa33c2701944e0df3d5163ce6e95339d195594",
+        "H2.loss.dat": "e149915b344d4426796ff146e15d0beafb5613d1f41955e45e7c98d62f654de8"
+      }
+    },
+    {
+      "station": "106152",
+      "map_unit": 68497,
+      "key": 227,
+      "inputs": {
+        "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+        "p2.cli": "f75b249b969e099734044a355a54aa08594e89a49e6ca893e759d7bfcb299986",
+        "p2.man": "4c10996254f7abe0facf546209f91d6bc2e8128867d703b875359c0707fa6933",
+        "p2.run": "95a0a16ce914ab1c6d023d72413bb38bb29d6f6e717ad0a3457d478f91f41e76",
+        "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+        "p2.sol": "d64b10a98f212d097fb0fba6000f6b211edeef99cddb84689048b6bf25d85cfb",
+        "pmetpara.txt": "2f7011f7002e866948e67b970bdd1e4e42749857ae748a57efd525b04389db42",
+        "tc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mean_net_detachment_area_loss_t_ha_yr": 0.0,
+      "outputs": {
+        "yield.txt": "94fc0b65ce114b07e38a2c06da4b090fb52f5b3d03a331e9c3132c2c0973c22f",
+        "H2.ebe.dat": "d429c5be6beb1d1f1548ab208a2182698531f68861819993827b5b7d16c456b7",
+        "H2.element.dat": "3d21d63b050dde0570dd1b5a654a64a9765980e1367a99cb0d2f81201f200944",
+        "H2.loss.dat": "5f16fffd027945faa0073f08ea19c18b8160a17f8575b42e3c26fd67f77ba090"
+      }
+    },
+    {
+      "station": "106152",
+      "map_unit": 68563,
+      "key": 223,
+      "inputs": {
+        "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+        "p2.cli": "f75b249b969e099734044a355a54aa08594e89a49e6ca893e759d7bfcb299986",
+        "p2.man": "e28776aacadaf53d0dd5d6d352c85d482ab6b20ac675528ad7c3ce6498b42384",
+        "p2.run": "95a0a16ce914ab1c6d023d72413bb38bb29d6f6e717ad0a3457d478f91f41e76",
+        "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+        "p2.sol": "492a4824585b285ad85e4b0e5330976783265d2944f13b6763bde75fa2894f1c",
+        "pmetpara.txt": "2f7011f7002e866948e67b970bdd1e4e42749857ae748a57efd525b04389db42",
+        "tc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mean_net_detachment_area_loss_t_ha_yr": 0.12,
+      "outputs": {
+        "yield.txt": "59b3eeacaf885e5fc0887490217f5305a51984df185cc2bbadb8c2ae0f720016",
+        "H2.ebe.dat": "67307276b89104e03287522fd08571891ea9eec59d136c81d8c86ab9a9c2d490",
+        "H2.element.dat": "dfb31f5008cc5366b96aae51ee3ce88da45cd3bf0801940c02c0517945baee3d",
+        "H2.loss.dat": "ec629796d22d1e1f7f67cfbeb674e5a9a7ccd381922d2c59f4d2214b153879ab"
+      }
+    },
+    {
+      "station": "106152",
+      "map_unit": 68563,
+      "key": 225,
+      "inputs": {
+        "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+        "p2.cli": "f75b249b969e099734044a355a54aa08594e89a49e6ca893e759d7bfcb299986",
+        "p2.man": "e660dc145c915ee940abbed8870c693f290e8f715fe7c7d8127e9a7d13d733b5",
+        "p2.run": "95a0a16ce914ab1c6d023d72413bb38bb29d6f6e717ad0a3457d478f91f41e76",
+        "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+        "p2.sol": "492a4824585b285ad85e4b0e5330976783265d2944f13b6763bde75fa2894f1c",
+        "pmetpara.txt": "2f7011f7002e866948e67b970bdd1e4e42749857ae748a57efd525b04389db42",
+        "tc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mean_net_detachment_area_loss_t_ha_yr": 0.04,
+      "outputs": {
+        "yield.txt": "2dd5e8f5e4bc473c639f684d4b389f73f4264ecd03053c0143b2e157755db5ef",
+        "H2.ebe.dat": "f34e601ed0b74c0af0b45340c6075137f316a1d085baf1c942be7bd7faff7856",
+        "H2.element.dat": "fd973c20d84e9f3ce878836275f2f02976ea3fcb5174f503bc1694bc96ed31b2",
+        "H2.loss.dat": "57debb1d3c9f403277510dcca63ac218f17aea2530c260a0313959064889e0f1"
+      }
+    },
+    {
+      "station": "106152",
+      "map_unit": 68563,
+      "key": 227,
+      "inputs": {
+        "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+        "p2.cli": "f75b249b969e099734044a355a54aa08594e89a49e6ca893e759d7bfcb299986",
+        "p2.man": "4c10996254f7abe0facf546209f91d6bc2e8128867d703b875359c0707fa6933",
+        "p2.run": "95a0a16ce914ab1c6d023d72413bb38bb29d6f6e717ad0a3457d478f91f41e76",
+        "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+        "p2.sol": "492a4824585b285ad85e4b0e5330976783265d2944f13b6763bde75fa2894f1c",
+        "pmetpara.txt": "2f7011f7002e866948e67b970bdd1e4e42749857ae748a57efd525b04389db42",
+        "tc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mean_net_detachment_area_loss_t_ha_yr": 0.0,
+      "outputs": {
+        "yield.txt": "08c71fc598f18c1e002676ac54f6e5e4bf4895643b654313910f141cbd070684",
+        "H2.ebe.dat": "e86af5e01a913d0ee316b9e62e358307ca13cbf11d3b3d3545bccdb93726d2d2",
+        "H2.element.dat": "f397ac2df742196df75819ac8a4ca6f57a4e05c0ef6e8171e410e2e9af5cd2d6",
+        "H2.loss.dat": "44db17dad9d16b6d1d9cd2f2f5fdf7ac2a1d819ec0c8d474d18bc6928b2d2a93"
+      }
+    },
+    {
+      "station": "106152",
+      "map_unit": 68483,
+      "key": 223,
+      "inputs": {
+        "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+        "p2.cli": "f75b249b969e099734044a355a54aa08594e89a49e6ca893e759d7bfcb299986",
+        "p2.man": "60f39d00684dab3f93cbc31f008a3dca43a24b4ea77dc3c759ac88e7e90a169e",
+        "p2.run": "95a0a16ce914ab1c6d023d72413bb38bb29d6f6e717ad0a3457d478f91f41e76",
+        "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+        "p2.sol": "d3be12654f28f72723ad27af2a6f43646c2091a470f8071e10292ef26b69c57e",
+        "pmetpara.txt": "2f7011f7002e866948e67b970bdd1e4e42749857ae748a57efd525b04389db42",
+        "tc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mean_net_detachment_area_loss_t_ha_yr": 0.16,
+      "outputs": {
+        "yield.txt": "138a9fb3abb71acf6410a10c4f3c5aeffee87d46ec1b73967b61e6c4d8e2e60d",
+        "H2.ebe.dat": "a340001f2a9e4efb2c1307928237f7e88e3f2a23c54370fdbaade9e55da64800",
+        "H2.element.dat": "94a0bfc26f30055d09075981c1d1b94a63a134f1619bbc594b491f5caaedd026",
+        "H2.loss.dat": "9cc89fc4a71d9ac71ed9ebf7263e7838e0d34f0c076b4dcfb8141a52f9b995ee"
+      }
+    },
+    {
+      "station": "106152",
+      "map_unit": 68483,
+      "key": 225,
+      "inputs": {
+        "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+        "p2.cli": "f75b249b969e099734044a355a54aa08594e89a49e6ca893e759d7bfcb299986",
+        "p2.man": "075684d915793c9db7e6162a82c60f5ae0a50226e85e0efff22f141c8711c283",
+        "p2.run": "95a0a16ce914ab1c6d023d72413bb38bb29d6f6e717ad0a3457d478f91f41e76",
+        "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+        "p2.sol": "d3be12654f28f72723ad27af2a6f43646c2091a470f8071e10292ef26b69c57e",
+        "pmetpara.txt": "2f7011f7002e866948e67b970bdd1e4e42749857ae748a57efd525b04389db42",
+        "tc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mean_net_detachment_area_loss_t_ha_yr": 0.05,
+      "outputs": {
+        "yield.txt": "5362ec9a6823b7a14831642fea01e80fc3ffbfae9ed6043783dbafe1df1737a2",
+        "H2.ebe.dat": "d201f8ade865e8319c4929c73d3fe2040e6433cd6f14f2acb1e8b385d025c05d",
+        "H2.element.dat": "989d8ade6636666533fb521c3b30b3204f86a8c3c526418612fe21166e3e3334",
+        "H2.loss.dat": "9dc10bdab51d23c456f0cc4bbaaf7aac9c3effc34f1dc16e912b063f53a97f3a"
+      }
+    },
+    {
+      "station": "106152",
+      "map_unit": 68483,
+      "key": 227,
+      "inputs": {
+        "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+        "p2.cli": "f75b249b969e099734044a355a54aa08594e89a49e6ca893e759d7bfcb299986",
+        "p2.man": "8981a7f4c718a6424272e39ae91d834a8c5932c6c5796c1e36d1ca1d413a27ad",
+        "p2.run": "95a0a16ce914ab1c6d023d72413bb38bb29d6f6e717ad0a3457d478f91f41e76",
+        "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+        "p2.sol": "d3be12654f28f72723ad27af2a6f43646c2091a470f8071e10292ef26b69c57e",
+        "pmetpara.txt": "2f7011f7002e866948e67b970bdd1e4e42749857ae748a57efd525b04389db42",
+        "tc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mean_net_detachment_area_loss_t_ha_yr": 0.0,
+      "outputs": {
+        "yield.txt": "8315589395f4f1cad50984b504ee4f12704438be4a822f9bcd846b8057645f75",
+        "H2.ebe.dat": "8e1d62883dffcea66c3359c6b106cddb81aa949170888c931b39f7919833bbc6",
+        "H2.element.dat": "6bb8765b1c2369269d088d2ce35d6949b5f792b1ca22d9fec098db0609ec85bd",
+        "H2.loss.dat": "dfa74163353a8e04e8e4b2dbfd2a2fac0b6cb8f8b87eff76f56dcf8d5ad53e8b"
+      }
+    },
+    {
+      "station": "106152",
+      "map_unit": 2487278,
+      "key": 223,
+      "inputs": {
+        "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+        "p2.cli": "f75b249b969e099734044a355a54aa08594e89a49e6ca893e759d7bfcb299986",
+        "p2.man": "b256cbccc6f16a786bbdaef088e4eca2162d5b028e0ab610b1f126124b3af161",
+        "p2.run": "95a0a16ce914ab1c6d023d72413bb38bb29d6f6e717ad0a3457d478f91f41e76",
+        "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+        "p2.sol": "4f26ae459ad0c93b24624c2f59b775483243023caed504104dcaa3e4d39e57d3",
+        "pmetpara.txt": "2f7011f7002e866948e67b970bdd1e4e42749857ae748a57efd525b04389db42",
+        "tc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mean_net_detachment_area_loss_t_ha_yr": 0.12,
+      "outputs": {
+        "yield.txt": "9c897705f6409d03343f53576ab307f654fe5594a9dc5a44200e48cd8d9b9647",
+        "H2.ebe.dat": "df3c0996c1db2e5783a8617cd53f1ea1e35c65cf86432e5f9803edbe9566c40b",
+        "H2.element.dat": "a0d5e487dcd1dd386304d92573934a893cfe1dfaa4e87b137fd6ef779f16e554",
+        "H2.loss.dat": "285fb80d7026b3483d040309207dc4313e2bbe37f5e1ac09fa37975162d16fb3"
+      }
+    },
+    {
+      "station": "106152",
+      "map_unit": 2487278,
+      "key": 225,
+      "inputs": {
+        "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+        "p2.cli": "f75b249b969e099734044a355a54aa08594e89a49e6ca893e759d7bfcb299986",
+        "p2.man": "27aee68076140f8163bd07bf4fa67d5ea794cda2e717b91ce6ba07f45ef30ba7",
+        "p2.run": "95a0a16ce914ab1c6d023d72413bb38bb29d6f6e717ad0a3457d478f91f41e76",
+        "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+        "p2.sol": "4f26ae459ad0c93b24624c2f59b775483243023caed504104dcaa3e4d39e57d3",
+        "pmetpara.txt": "2f7011f7002e866948e67b970bdd1e4e42749857ae748a57efd525b04389db42",
+        "tc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mean_net_detachment_area_loss_t_ha_yr": 0.05,
+      "outputs": {
+        "yield.txt": "1d92fbb9d738a8d0733e91fdc2499fdaf642c9d610d5a2da2dcdf4fabf921d2f",
+        "H2.ebe.dat": "66cd474f466023dd1c6371133f72821611dd81f6cf14dfe88306a5e95bb7f8a7",
+        "H2.element.dat": "19c2c7de777092bd50c8f2246d9699ac3418cd82885870cda80523fa05b3d362",
+        "H2.loss.dat": "b1157e73768eb9e9e06c305ea0d1883a8023adbc2f5fdfbbd4050a7d9a1772e6"
+      }
+    },
+    {
+      "station": "106152",
+      "map_unit": 2487278,
+      "key": 227,
+      "inputs": {
+        "gwcoeff.txt": "ec23463aad0cd1e3000d68b6af5a1a85a327d4952a239c92efeba060007eb7e8",
+        "p2.cli": "f75b249b969e099734044a355a54aa08594e89a49e6ca893e759d7bfcb299986",
+        "p2.man": "d867bff5bf19be8147a181dcdcaeaeb50832a80454bc05c24e68bc46c41b34ca",
+        "p2.run": "95a0a16ce914ab1c6d023d72413bb38bb29d6f6e717ad0a3457d478f91f41e76",
+        "p2.slp": "3ae8c4c2ea8c5e1e69568e8d514baaeeadaa520f7701d6d39cf1a77db49a3017",
+        "p2.sol": "4f26ae459ad0c93b24624c2f59b775483243023caed504104dcaa3e4d39e57d3",
+        "pmetpara.txt": "2f7011f7002e866948e67b970bdd1e4e42749857ae748a57efd525b04389db42",
+        "tc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wepp_ui.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mean_net_detachment_area_loss_t_ha_yr": 0.0,
+      "outputs": {
+        "yield.txt": "7e816bab00279cc23fea1c5f48336020393a5fd2b38e9d5a43d4591492e6b4de",
+        "H2.ebe.dat": "11f703762e3e6663d847342a1f7ad14b5bd2b9356acc0481945fe718ca13ec3a",
+        "H2.element.dat": "a0db1b28594e4058609b00ce33cc6dd5cc5f5b51ca016564ab5b0f9517a1026d",
+        "H2.loss.dat": "846d5c1aa446aefa13065a9b97383be5ad30ac42a1c1e2e08cadfc2e992a9381"
+      }
+    }
+  ]
+}
