@@ -3,7 +3,7 @@
 | Work | Status | Evidence required for closure |
 |---|---|---|
 | Baseline and treatment inventory | Assessed | [32 keys and 16 templates](artifacts/management-inventory.csv) |
-| Binary and TOML cutover | Open | Sidecars, readback, native reference case and HBP routing |
+| Executable defaults and TOML-only cutover | Scope confirmed; implementation pending | Sidecars, readback, native reference case and HBP routing |
 | Soil and management injection | Proposed | ADR, per-OFE provenance, single/multi-OFE and scenario checks |
 | Crop calibration | Open for every key | Targets, fitted values, fertilizer response, holdout yield and soil N by date/depth |
 | Regional experiment | Open | Coverage reconciliation, budgets, observed/simulated comparisons and revision 6 deltas |

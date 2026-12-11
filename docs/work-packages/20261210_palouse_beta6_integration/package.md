@@ -24,3 +24,7 @@ The management map identifies what is farmed. A single map key runs on four diff
 - Rebuild the study through the normal preparation and reporting paths. Report grain in bu/acre, sediment and dry biomass in US short ton/acre, nutrients in lb/acre and runoff in mm. Include time denominators as applicable.
 - Release requires linked evidence for every treatment, prepared files, native output and an auditable comparison with the prior edition. Track any data-limited fit explicitly. The [tracker](tracker.md) records readiness.
 - Security impact is low for local model inputs and documentation. Validate TOML paths and retain existing run and scenario access boundaries. Complexity budget is existing controllers, run-local files, model binaries and report tooling.
+
+## December 10 cutover decision
+
+Newly generated and manually supplied .wq and .chm inputs use schema 1 TOML exclusively. Existing positional inputs require regeneration or replacement. Set the default in `palouse-agriculture.cfg` to `wepp_261210_wqbeta6`. The separate multi-OFE preset currently pins beta 5; assess its compatibility during implementation. All seven presets previously selecting the December 7 hydrology alias select wepp_261210. Historical artifacts and saved project choices remain available for provenance. Compare normal preparation, reporting and native file consumption; verify the dated alias declines chemistry and old positional hosts cannot be selected for WQ execution.
