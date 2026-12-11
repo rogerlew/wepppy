@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import os
 from enum import Enum
-from typing import Any, ClassVar, Dict, Iterable, Iterator, List, Mapping, Optional, Set, Tuple
+from typing import Any, Callable, ClassVar, Dict, Iterable, Iterator, List, Mapping, Optional, Set, Tuple
 
 import pandas as pd
 
@@ -92,6 +92,7 @@ class AgFields(NoDbBase):
         fn: str | os.PathLike[str],
         *,
         source_filename: Optional[str] = ...,
+        publication_commit: Callable[[], None] | None = ...,
     ) -> Dict[str, List[Any]]: ...
 
     def get_unique_crops(self) -> Set[str]: ...

@@ -25,7 +25,8 @@ INVENTORY_FILE = Path(
 # all run-discovery reads. These structures are asserted below, so this budget
 # is not a substitute for schema completeness.
 # Five bounded Staley M1 state/upload/retry/run/download operations add explicit errors.
-MAX_OPENAPI_CANONICAL_BYTES = 165_000
+# Two crop-loop PMET operations expose read/write scopes, conflicts and validation errors.
+MAX_OPENAPI_CANONICAL_BYTES = 167_500
 MAX_FROZEN_SUMMARY_CHARS = 72
 MAX_FROZEN_DESCRIPTION_CHARS = 280
 MAX_FROZEN_METADATA_TOTAL_CHARS = 21_900
@@ -225,8 +226,8 @@ def test_run_discovery_routes_document_registry_unavailability(
 
 
 def test_frozen_agent_route_count_is_expected(_frozen_agent_routes: list[tuple[str, str]]) -> None:
-    assert len(_frozen_agent_routes) == 120
-    assert len(set(_frozen_agent_routes)) == 120
+    assert len(_frozen_agent_routes) == 122
+    assert len(set(_frozen_agent_routes)) == 122
 
 
 def test_frozen_agent_routes_exist_in_openapi(

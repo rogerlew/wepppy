@@ -997,7 +997,10 @@ async def delete_plant_file(runid: str, config: str, filename: str, request: Req
 
 
 @router.get("/runs/{runid}/{config}/agfields/crop-pmet",
-            operation_id=rq_operation_id("agfields_get_crop_pmet"), tags=["rq-engine", "agfields"])
+            summary="Read crop loop coefficients",
+            description="Requires JWT Bearer rq:status and run access. Read-only loop IDs and saved coefficients.",
+            operation_id=rq_operation_id("agfields_get_crop_pmet"), tags=["rq-engine", "agfields"],
+            responses=agent_route_responses(success_code=200, success_description="Crop loop assignments."))
 async def get_crop_pmet(runid: str, config: str, request: Request) -> JSONResponse:
     denied = _authorize(request, runid, RQ_READ_SCOPES)
     if denied is not None:
@@ -1008,7 +1011,12 @@ async def get_crop_pmet(runid: str, config: str, request: Request) -> JSONRespon
 
 
 @router.post("/runs/{runid}/{config}/agfields/crop-pmet",
-             operation_id=rq_operation_id("agfields_save_crop_pmet"), tags=["rq-engine", "agfields"])
+             summary="Save crop loop coefficients",
+             description="Requires JWT Bearer rq:enqueue and run access. Saves or clears assignments synchronously.",
+             operation_id=rq_operation_id("agfields_save_crop_pmet"), tags=["rq-engine", "agfields"],
+             responses=agent_route_responses(success_code=200, success_description="Updated assignments.",
+                 extra={400: "Invalid assignments. Returns the canonical error payload.",
+                        409: "Conflicting edit or active job. Returns the canonical error payload."}))
 async def save_crop_pmet(runid: str, config: str, request: Request) -> JSONResponse:
     denied = _authorize(request, runid, RQ_ENQUEUE_SCOPES)
     if denied is not None:
