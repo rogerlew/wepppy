@@ -1,0 +1,12 @@
+# Palouse beta 6 integration tracker
+
+| Work | Status | Evidence required for closure |
+|---|---|---|
+| Baseline and treatment inventory | Assessed | [32 keys and 16 templates](artifacts/management-inventory.csv) |
+| Binary and TOML cutover | Open | Sidecars, readback, native reference case and HBP routing |
+| Soil and management injection | Proposed | ADR, per-OFE provenance, single/multi-OFE and scenario checks |
+| Crop calibration | Open for every key | Targets, fitted values, fertilizer response, holdout yield and soil N by date/depth |
+| Regional experiment | Open | Coverage reconciliation, budgets, observed/simulated comparisons and revision 6 deltas |
+| Study re-release | Open | Grower-unit report, verified figures, Usersum sync and rendered links |
+
+First implementation task: reproduce one Forest reference case with the WEPPpy-generated schema 1 inputs, then verify the same preparation path on two distinct Palouse soils. See the [active plan](prompts/active/implementation.md) for the sequence and the [brief](package.md) for parameter ownership.

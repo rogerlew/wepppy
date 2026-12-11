@@ -964,6 +964,8 @@ When resuming Kubernetes work:
 
 ## 🚧 In Progress
 
+- [Palouse beta 6 integration and regional study](docs/work-packages/20261210_palouse_beta6_integration/package.md) — scoped. Integrate schema 1 chemistry, calibrate all 32 crop treatments and issue the regional study in US customary units.
+
 ### Fork copy stall detection
 
 Implemented and exercised per-task stops on Forest. Production NFSv3 calibration is open. [Work package](docs/work-packages/20261203_fork_stall_detection/package.md)
