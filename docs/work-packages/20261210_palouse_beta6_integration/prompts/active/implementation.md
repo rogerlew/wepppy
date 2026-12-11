@@ -4,17 +4,21 @@
 
 - [x] Audited WEPPpy master at 7b0bd790a, the Forest release contract, map and prior regional report. The initial inventory contains 32 treatments and 16 distinct management templates.
 - [x] Accepted all ten readiness findings and assigned closure checks by milestone.
-- [ ] Qualify the executable pair and convert generated inputs.
-- [ ] Implement parameter lookup, establish the calibration evidence and qualify the full matrix.
-- [ ] Rebuild, verify and publish the regional study.
+- [x] Qualified the executable pair, both project creation paths, schema 1 TOML, HBP watershed routing and reporting.
+- [x] Implemented soil/crop lookup and completed three 384-case grids plus independent field and mechanism checks. Recorded provisional field fits for all 32 keys.
+- [x] Regenerated the source regional edition and its figures.
+- [x] Verified the Usersum vendor readback, filter-strip compatibility, and both figure files.
+- [ ] Integrate to master after the final gate and exact-commit owner approval for the image workflow pin.
 
 ## Surprises & Discoveries
 
-The current writer in `wepppy/nodb/mods/weppwq/palouse.py` accepts beta 4/5, writes positional .wq and .chm, and shares one chemistry file across a hillslope's segments. It checks for equal layer counts. Equal counts do not establish equal soil chemistry. In contrast, schema 1 links an individual soil chemistry file for each overland flow element (OFE), the section of a hillslope with a particular management and soil. The management map already owns fertilizer by operation and phase. The current Palouse conductivity adjustment edits generated SSURGO surface horizons during soil preparation; inspect both the ordinary worker in nodb/core/wepp.py and the segmented path in nodb/core/soils.py.
+The pre-integration writer in `wepppy/nodb/mods/weppwq/palouse.py` accepts beta 4/5, writes positional .wq and .chm, and shares one chemistry file across a hillslope's segments. It checks for equal layer counts. Equal counts do not establish equal soil chemistry. In contrast, schema 1 links an individual soil chemistry file for each overland flow element (OFE), the section of a hillslope with a particular management and soil. The management map already owns fertilizer by operation and phase. The current Palouse conductivity adjustment edits generated SSURGO surface horizons during soil preparation; inspect both the ordinary worker in nodb/core/wepp.py and the segmented path in nodb/core/soils.py.
 
 ## Decision Log
 
-Use the ownership table in [the brief](../../package.md#parameter-ownership-proposal) as the proposed design. Freeze parameter values only after checking field evidence and recording an ADR. Preserve native units and species in model inputs and machine-readable evidence. Use grower units and “legume” for public lentil descriptors. These are display choices; field pea remains identifiable and distinct.
+Use the ownership table in [the brief](../../package.md#parameter-ownership) as the proposed design. Freeze parameter values only after checking field evidence and recording an ADR. Preserve native units and species in model inputs and machine-readable evidence. Use grower units and “legume” for public lentil descriptors. These are display choices; field pea remains identifiable and distinct.
+
+Retain the packaged stock coefficient 0.8 as the native reference. The two Washington rates are available as documented project settings. Neither rate was sufficiently distinguished by independent field yield and nitrate observations across all rotations to warrant a regional agronomic recommendation.
 
 ## Implementation sequence and acceptance
 
@@ -48,4 +52,4 @@ Use the existing tests/palouse_matrix and report builders under tools/palouse_* 
 
 ## Outcomes & Retrospective
 
-Assessment and scaffold complete. Fits, runtime integration, regional replays and publication are pending. Update this section and the tracker with actual evidence after each milestone.
+Both release identities routed a return-only event. All three study settings completed 384 cases apiece and passed the native N/P budget checks. At the regional scale, mean wheat yield was 26.2, 64.1 and 65.0 bu/acre for native stock, stock transfer and SoilN transfer. Mean August nitrate to 600 mm was 0.3, 7.0 and 7.7 lb N/acre. These changes improve simulated yield and carryover relative to the low reference result, but local field performance depends on management, cultivar and starting nitrate. The barley maturity and pea sowing-date experiments identified management effects that gas-rate tuning alone cannot explain. [Field evidence](../../artifacts/field-calibration.md) · [Correctness review](../../artifacts/20261210_correctness_review.md) · [Publication and qualification tracker](../../tracker.md)

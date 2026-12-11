@@ -1,14 +1,14 @@
 # Palouse beta 6 integration tracker
 
-| Work | Status | Evidence required for closure |
+| Work | Disposition | Verification |
 |---|---|---|
-| Baseline and treatment inventory | Assessed | [32 keys and 16 templates](artifacts/management-inventory.csv) |
-| Executable defaults and TOML-only cutover | Scope confirmed; implementation pending | Sidecars, readback, native reference case and HBP routing |
-| Soil and management injection | Proposed | ADR, per-OFE provenance, single/multi-OFE and scenario checks |
-| Crop calibration | Open for every key | Targets, fitted values, fertilizer response, holdout yield and soil N by date/depth |
-| Regional experiment | Open | Coverage reconciliation, budgets, observed/simulated comparisons and revision 6 deltas |
-| Study re-release | Open | Grower-unit report, verified figures, Usersum sync and rendered links |
+| Treatment inventory | 32 crop keys, 16 templates, all selectable fertilizer and tillage programs | [Inventory](artifacts/management-inventory.csv) |
+| Executable defaults, schema and HBP routing | Qualified both Palouse presets, all seven replacement aliases and the paired reader under web and worker service identities | [Native results](artifacts/native-runtime.md) |
+| Soil and crop injection | Project-local snapshot, independent scenario preparation, lookup by prepared soil and management, private crop/soil inputs and measured layer allocation | [ADR-0176](../../adrs/ADR-0176-palouse-soil-crop-calibration.md), [correctness review](artifacts/20261210_correctness_review.md) |
+| Field calibration | Washington reference decks reproduced; barley and pea trials discriminated calendar from gas-rate effects. All 32 catalog treatments have provisional field dispositions | [Site evidence, fit tables and limits](artifacts/field-calibration.md) |
+| Regional experiment | 1,152 native simulations, 34,560 land-years and 1,152 passing daily and period N/P checks. Matched 288 historical combinations, with 96 new combinations per setting | [Report](artifacts/regional/report.md), [commands and receipts](artifacts/regional-replay.md) |
+| Usersum edition | Source report, full data and figures committed at 76fa8ba8a. Release eb471b8f9 vendors the identical report, retains the filter-strip study and serves both original figure files. Two Usersum route checks passed | [Release comparison](artifacts/regional/report.md#comparison-with-the-previous-regional-study) |
 
-First implementation task: reproduce one Forest reference case with the WEPPpy-generated schema 1 inputs, then verify the same preparation path on two distinct Palouse soils. See the [active plan](prompts/active/implementation.md) for the sequence and the [brief](package.md) for parameter ownership.
+The runtime is qualified for internal beta studies. The package does not establish field-validated seasonal nitrate and yield for every crop. The largest unresolved field discrepancy is the simulated Moscow pea response to the no-till management calendar. Scientific follow-up should pair harvest yield with dated soil profiles and recorded crop calendars on the same field.
 
-Four-agent [implementation readiness review](artifacts/implementation-readiness-review.md) completed. All ten findings were accepted and assigned [milestones and closure checks](prompts/active/implementation.md#accepted-review-findings-and-required-evidence). Both Palouse Agriculture presets target beta 6. Implementation and validation are pending.
+The [active plan](prompts/active/implementation.md) records the scientific decisions and the [review](artifacts/implementation-readiness-review.md) identifies the ten original findings. Incremental qualification passed 107 targeted Python tests, 1,132 Jest tests, nine Node checks, frontend lint and the ADR metadata check. Two Usersum regression tests verified navigation and rendering. The [integration pull request](https://github.com/rogerlew/wepppy/pull/826) records remote checks and merge status. Updating the published image’s WEPPpyo3 pin requires the repository owner’s explicit approval against the final SHA and policy digest under the [integration standard](../../standards/integration-history-governance.md#trusted-baseline-and-release).

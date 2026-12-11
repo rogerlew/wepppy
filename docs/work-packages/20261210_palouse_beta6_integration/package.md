@@ -2,11 +2,11 @@
 
 ## Outcome
 
-A Palouse Agriculture project can generate the December 10 native inputs from the selected soils and crop managements, run hillslopes and route the watershed. A new edition of the regional study will show growers how rotation, tillage and fertilizer affect yields, nitrogen remaining for the next crop, runoff and erosion. The approved Forest examples provide reference cases for integration. They cover wheat and do not establish calibration for the entire Palouse catalog.
+A Palouse Agriculture project can generate the December 10 native inputs from the selected soils and crop managements, run hillslopes and route the watershed. The [December 10 regional study](artifacts/regional/report.md) shows growers how rotation, tillage and fertilizer affect yields, nitrogen remaining for the next crop, runoff and erosion. The approved Forest examples provide reference cases for integration. They cover wheat and do not establish calibration for the entire Palouse catalog.
 
 [Implementation plan](prompts/active/implementation.md) · [Tracker](tracker.md) · [Treatment inventory](artifacts/management-inventory.csv)
 
-## Parameter ownership proposal
+## Parameter ownership
 
 | Quantity | Proposed source and runtime destination |
 |---|---|
@@ -16,7 +16,7 @@ A Palouse Agriculture project can generate the December 10 native inputs from th
 | Denitrification | Store the selected model, stock_rate and soiln_rate in the project/scenario's WQ settings and write them to the hillslope .wq file. Record the selected coefficient and its calibration basis. |
 | Soil mineralization | Put the mineralization coefficient cmn in the soil lookup and write it to [parameters] in the appropriate OFE's .chm. Verify any older field called “smn” against its source before mapping it. Release schema 1 uses cmn. |
 
-The management map identifies what is farmed. A single map key runs on four different study soils, and a single soil is reused across many treatments. Keeping soil-specific values with their soil and provenance avoids copying chemical or hydraulic profiles across 32 catalog entries. The lookup should hold only supported overrides. SSURGO remains the source for the underlying physical profile. Define units, precedence and the behavior on a missing row per field in a parameterization ADR before changing defaults.
+The management map identifies what is farmed. A single map key runs on four different study soils, and a single soil is reused across many treatments. Keeping soil-specific values with their soil and provenance avoids copying chemical or hydraulic profiles across 32 catalog entries. The lookup should hold only supported overrides. SSURGO remains the source for the underlying physical profile. [ADR-0176](../../adrs/ADR-0176-palouse-soil-crop-calibration.md) records the units, lookup precedence and handling of missing values.
 
 ## Scope and acceptance
 

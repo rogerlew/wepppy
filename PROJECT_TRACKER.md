@@ -964,7 +964,7 @@ When resuming Kubernetes work:
 
 ## 🚧 In Progress
 
-- [Palouse beta 6 integration and regional study](docs/work-packages/20261210_palouse_beta6_integration/package.md) — scoped. Integrate schema 1 chemistry, calibrate all 32 crop treatments and issue the regional study in US customary units.
+- [Palouse beta 6 integration and regional study](docs/work-packages/20261210_palouse_beta6_integration/package.md) — beta 6 integrated and 1,152 regional runs verified. All 32 treatments have a field-evidence disposition and the regional study reports grower units.
 
 ### Fork copy stall detection
 

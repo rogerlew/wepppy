@@ -23,4 +23,4 @@ Four reviewers examined soil preparation, scientific calibration, regional publi
 
 ## Disposition
 
-All ten findings were accepted. The release owner selected WEPP-WQ beta 6 for the named multi-OFE preset as well as the ordinary Palouse Agriculture preset. The [active plan](../prompts/active/implementation.md#accepted-review-findings-and-required-evidence) assigns each finding to a milestone with a closure check. Execution evidence is pending.
+All ten findings were accepted. The release owner selected WEPP-WQ beta 6 for the named multi-OFE preset as well as the ordinary Palouse Agriculture preset. The [active plan](../prompts/active/implementation.md#accepted-review-findings-and-required-evidence) assigns each finding to a milestone with a closure check. The [correctness review](20261210_correctness_review.md), [field evidence](field-calibration.md) and [qualification tracker](../tracker.md) record the outcomes.
