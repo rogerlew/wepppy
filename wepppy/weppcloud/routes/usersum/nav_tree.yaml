@@ -101,6 +101,8 @@ roots:
         doc_id: usersum.source.palouse_regional_study
       - key: usersum.source.palouse_buffer_study
         doc_id: usersum.source.palouse_buffer_study
+      - key: usersum.source.disturbed_annual_crop_study
+        doc_id: usersum.source.disturbed_annual_crop_study
       - key: usersum.weppcloud.palouse_agroecological_classes
         doc_id: usersum.weppcloud.palouse_agroecological_classes
       - key: usersum.path.quick_start

@@ -339,6 +339,21 @@ def test_palouse_guide_and_help_index_open_regional_study(usersum_client) -> Non
         assert f'src="/weppcloud/static/reports/wepppy/palouse-agriculture/261210/{filename}"' in body
 
 
+def test_palouse_guide_opens_standard_wepp_crop_study(usersum_client) -> None:
+    from bs4 import BeautifulSoup
+
+    usersum_client.application.config["USERSUM_REQUIRE_MANIFEST_FOR_SRC"] = "true"
+    response = usersum_client.get("/usersum/doc/usersum.source.palouse_agriculture")
+    guide = BeautifulSoup(response.data, "html.parser")
+    link = guide.find("a", string="Annual crop results for the (Un)Disturbed interfaces")
+    assert link["href"] == "/usersum/doc/usersum.source.disturbed_annual_crop_study"
+    assert "without WEPP-WQ" in link.parent.get_text()
+    report = usersum_client.get(link["href"])
+    assert report.status_code == 200
+    assert b"standard WEPP without WEPP-WQ" in report.data
+    assert b"Pullman on SSURGO map unit 68563" in report.data
+
+
 def test_palouse_toe_buffer_section_opens_validation_study(usersum_client) -> None:
     from bs4 import BeautifulSoup
 
