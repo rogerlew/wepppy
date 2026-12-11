@@ -11,4 +11,4 @@
 
 First implementation task: reproduce one Forest reference case with the WEPPpy-generated schema 1 inputs, then verify the same preparation path on two distinct Palouse soils. See the [active plan](prompts/active/implementation.md) for the sequence and the [brief](package.md) for parameter ownership.
 
-Four-agent [implementation readiness review](artifacts/implementation-readiness-review.md) completed. Findings are open for plan revision; regional calibration and publication have not started.
+Four-agent [implementation readiness review](artifacts/implementation-readiness-review.md) completed. All ten findings were accepted and assigned [milestones and closure checks](prompts/active/implementation.md#accepted-review-findings-and-required-evidence). Both Palouse Agriculture presets target beta 6. Implementation and validation are pending.
