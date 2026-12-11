@@ -10,7 +10,7 @@ Read-only inspection on wepp1 on 2026-12-11 UTC under `/geodata/wc1/runs/md/mdob
 | Concept 2 | 03:07:04 | `13df626e-6454-4cf4-adcb-7f1373b7c2a7` | Completed with 6,576 sub-field sources and legacy ASCII PASS. The current outlet Parquet SHA-256 is `27fde430d581e07afb744fcf0ea6581c84f2246ac61904743f3c7f3ecd84aba9`. Mariana's report records byte equality with its prior snapshot and 45.1% less discharge volume than observed. |
 | Hybrid | 05:13:54 | `ebd25901-4b8f-49b7-9452-03342d04dc34` | The weighted PASS combiner rejected a negative `sedcon_1` at logical row 3002 of `manifest/materialized_parent_pass/H181.pass.dat`. The logged value was `-0.000000000000000000000000000000000000000022931`. The published Hybrid manifest still describes July 29. |
 
-The December Concept 2 manifest identifies `wepp_260803` for both executable roles. Its binary digests match the release sidecars, which declare HBP unsupported. The July Hybrid result used `wepp_260714` and different upstream runs. The exact bytes and inputs from the failed Hybrid attempt are still needed for causal attribution.
+The December Concept 2 manifest identifies `wepp_260803` for both executable roles. Its binary digests match the release sidecars, which declare HBP unsupported. The July Hybrid result used `wepp_260714` and different upstream runs. The December-input replay reproduced the exact H181 concentration and established its cause.
 
 The production parent directory contains `wepp/runs/pmetpara.txt` dated December 4 with seven Kcb entries of 0.5 and one of 0.95 (developed moderate intensity). On inspection, `wepp/ag_fields/runs/pmetpara.txt` was absent. Effective field coefficients and any effect on discharge remain open.
 
@@ -18,7 +18,8 @@ The production parent directory contains `wepp/runs/pmetpara.txt` dated December
 
 - [x] 2026-12-11 19:45 UTC. Matched the project from report links, preserved the two reports and identified the December leaf outcomes.
 - [ ] Trace coefficient inputs and file lookup for the historical hillslope executable.
-- [ ] Replay parents 1246 and 181 with fixed inputs and capture native diagnostics.
+- [x] Reproduce parent 181 and trace the first negative sediment load.
+- [ ] Capture the native outcome for parent 1246.
 - [ ] Compare fresh field water balance, routing inputs and outlet discharge, then summarize for Mariana and Erin.
 
 Use the per-attempt log for failure status. A successful July Hybrid manifest survived the failed December attempt.
@@ -26,3 +27,5 @@ Use the per-attempt log for failure status. A successful July Hybrid manifest su
 2026-12-11 UTC. HBP implementation opened under the [contract decision](artifacts/20261211_contract_decision.md). The isolated H181 historical-input replay completed. The negative concentration was present in the December combiner input before any weighting.
 
 2026-12-11 UTC. Reproduced the exact H181 input and traced the first negative load to particle redistribution at OFE 15. NSERL 2012.8 and 2024 source-statement replays reproduced the negative fraction at both precisions. [Evidence and limits](artifacts/h181-sediment-root-cause.md)
+
+2026-12-11 UTC. The [implementation ExecPlan](prompts/active/investigation.md) covers WEPPpy preflight, native HBP composition, paired release validation and Hangman replay. A separate agent owns the Forest producer fix.

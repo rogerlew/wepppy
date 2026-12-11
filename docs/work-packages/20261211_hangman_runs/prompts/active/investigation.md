@@ -1,41 +1,59 @@
-# Diagnose Hangman Kcb propagation and routing
+# Implement native HBP routing for AgFields and verify the Hangman runs
 
-## Purpose and context
+## Purpose and ownership
 
-Determine why the AgFields outlet result stayed identical after the Kcb edit and why two routing schemes stopped. The [tracker](../../tracker.md) identifies the production run, leaf jobs, timestamps and starting evidence. PASS files carry modeled hillslope water and sediment into routing.
+AgFields users should be able to run sub-fields and route their water and sediment through Concept 1, Concept 2 or Hybrid using hillslope binary PASS (HBP) files. WEPPpy owns executable selection, run-file preparation, orchestration and reporting. The Rust extension in wepppyo3 owns HBP decoding, validation, weighting and serialization. The combined file serves watershed mode 2, which reads hillslope results and routes them to the outlet.
+
+A separate agent owns the WEPP-Forest particle-redistribution fix. Request its source revision, HBP-capable executable pair, matching capability metadata and H181 before/after evidence. Development and fixture testing can proceed independently. Use that release for the final Hangman replay. The historical input, source locations and measured values are in the [H181 trace](../../artifacts/h181-sediment-root-cause.md).
 
 ## Progress
 
-- [x] 2026-12-11 19:45 UTC. Retained both reports and reconciled December jobs with published scheme outputs.
-- [ ] Audit effective Kcb and paired field outputs.
-- [ ] Isolate each routing failure and evaluate build sensitivity.
-- [ ] Record outlet evidence and conclusions for the project team.
+- [x] 2026-12-11 UTC. Identified the three December job outcomes, reproduced the H181 event and traced its first negative particle load to Forest OFE 15. Confirmed the same calculation in NSERL.
+- [x] 2026-12-11 UTC. A local prototype wrote a combined HBP that the watershed executable consumed in a three-hillslope example. Two focused WEPPpy test modules passed 30 cases.
+- [ ] Finish executable and output checks for Stage 4 and each watershed scheme.
+- [ ] Complete native aggregation, sediment validation and paired release qualification.
+- [ ] Replay all schemes and trace effective Kcb to the Hangman outlet.
 
-## Milestones and acceptance
+## Starting point and compatibility
 
-1. From the package's artifacts directory run `sha256sum -c SHA256SUMS`. Both attachments should pass. On wepp1 inspect the project identified in the tracker. Preserve the relevant configuration, management and coefficient tables, run files, source signatures, executable digests, logs and outlet checksums before replay. Use an isolated project copy and keep each attempt in its own directory.
-2. Map edited plant names to generated plant identifiers across managements. Inspect the AgFields worker's execution directory, Penman–Monteith settings and the historical executable's coefficient lookup and defaults. Check all targeted fields for coverage. Replay a representative sub-field at 0.95 and 0.5 with the same forcing, executable and other settings. Record the actual file read, plant match, effective coefficient and differences in ET, runoff and PASS values. Trace those inputs through Concept 2 and compare daily outlet discharge on common dates. An unchanged series is a valid finding when the consumed inputs and fresh outputs explain it.
-3. Recreate Concept 1 parent 1246 and capture raw stdout, stderr, exit code and output validity before text decoding. For Hybrid, recover or regenerate the materialized H181 PASS input, inspect the event and sediment components at the reported logical row, and identify where the negative value first appears. Inspect the original bytes and declared format. Run each case with identical input under the July and December binary pairs, retaining hashes and comparing differences at the first failing stage.
-4. Record confirmed causes, unresolved cases and affected consumers in the tracker. For a repair, retain before/after evidence at the failed boundary and a fresh scheme-specific outlet artifact. Compare December results with the gauge over the same dates, with routing, upstream inputs and executable identified for each series. Record remaining calibration uncertainty.
+Inspect the existing uncommitted prototypes with `git diff` and `git status --short` in WEPPpy's `docs/hangman-runs` worktree and wepppyo3's `fix/hangman-agfields` worktree. The latter also contains the new `wepp_interchange/src/hill_hbp_routing.rs`. Historical reports and manifests remain readable. New executions require fresh HBP inputs. Preserve a published result if a retry fails. The existing [PASS contract](../../../../schemas/pass-components-v3-contract.md#agfields-hbp-routing) and [weighted accounting ADR](../../../../adrs/ADR-0018-agfields-weighted-pass-accounting.md) govern compatibility and sediment accounting.
+
+## Milestone 1. Require HBP before execution
+
+In WEPPpy, follow Stage 4 from `wepppy/nodb/mods/ag_fields/ag_fields.py` through the sub-field run template and `wepppy/wepp/interchange/ag_fields_interchange.py`. Follow watershed preflight and run-file generation in the Concept 1, Concept 2 and Hybrid integrators in the same NoDb module. Resolve the executable actually used by each stage and role with the shared runner capability checks. Before launching a process, verify the effective output selection and generated prompts specify HBP. Reject unsupported or inconsistent executable pairs with an actionable error before fan-out or result replacement. Check the new-project defaults and the workflow for selecting a compatible binary on a saved legacy project.
+
+Use exact expected sub-field and parent IDs to verify the fresh HBP inventory. Exercise missing, stale, mixed-format and malformed inputs. Preserve field and sub-field identifiers in the Parquet reports. Include executable identity and PASS family in provenance and freshness checks. Replace any text-header or ASCII nonfinite scans on binary files with native validation.
+
+## Milestone 2. Combine and validate routing inputs in wepppyo3
+
+Complete the native weighted HBP reader and writer alongside `wepp_interchange/src/hill_hbp.rs` and `hill_pass_combine.rs`. Verify compatible source schemas, climates, calendars and particle classes. Apply represented-area weights to water volumes and sediment mass by class, then derive output concentrations using combined runoff volume. Preserve signed deposition, runoff components, physical dates and required format records. Document what the routing-only writer puts in mandatory state records and identify its output as a derived routing product.
+
+Test zero runoff, zero represented area, single and multiple contributors, and incompatible inputs. Exercise H181 with both its negative concentration and its invalid first-class fraction. Reconcile the ADR's narrow subnormal rule with that evidence before accepting the implementation. Reject physically invalid or nonfinite source data with an attributable error. For corrected source data, reparse the output, check daily and full-run mass and water closure, and feed the file to the matching native watershed binary. Retain a case with distinct field and background sources so a copied source cannot pass as a weighted result.
+
+## Milestone 3. Qualify the paired candidate
+
+Build the Python 3.12 wepppyo3 extension and verify its exported functions, release provenance and digest. Pair WEPPpy's native API requirements, startup checksum and image reference with that build. Exercise the installed extension from the normal worker entry points. Start focused tests from the candidate worktrees with the repository's Python-linked Rust test environment and the installed wctl preset.
+
+    cargo test -p wepp_interchange_rust --lib
+    wctl run-pytest --profile python -- tests/nodb/mods/test_ag_fields_wepp_runner.py tests/nodb/mods/test_ag_fields_concept1_integration.py tests/nodb/mods/test_ag_fields_watershed_integration.py tests/nodb/mods/test_ag_fields_hybrid_integration.py tests/wepp/interchange/test_ag_fields_interchange.py
+    wctl run-pytest tests --maxfail=1
+
+On an isolated copy of the Hangman project, use the corrected Forest build for fresh Stage 4, Concept 1, Concept 2 and Hybrid runs. Retain release digests, selected options, consumed HBP paths, H181 class masses, leaf-job outcomes and fresh daily discharge for outlet element 4847. For Concept 1 parent 1246, capture raw stdout, stderr and exit status to establish the native outcome obscured by the historical text-decoding exception. Record any remaining failure separately. Retry in a fresh attempt directory and verify that the previous successful outputs survive an interrupted attempt.
+
+## Milestone 4. Verify Mariana's Kcb edit independently
+
+Trace the basal crop coefficient (Kcb) from source plant names to the generated coefficient table, the working directory and the plant lookup actually used by each targeted sub-field. Compare 0.95 and 0.5 with one executable, climate, management schedule and routing scheme held fixed. Report the effective values, field evapotranspiration and runoff differences, and the propagated outlet difference over common dates. If propagation fails, repair the first confirmed boundary and repeat. Preserve the existing comparison with USGS station 12422990 as the reference for the 2008–2024 period.
 
 ## Surprises & Discoveries
 
-The report displays a July Hybrid success while the December job log records a later failure. The parent and AgFields execution directories also differ in their available coefficient tables.
+The December Hybrid attempt failed while its published manifest still showed July's success. The December parent directory contains an edited Kcb table, while the inspected AgFields execution directory lacked that file. Neither an old success nor an unchanged outlet series establishes what a new sub-field run consumed.
 
 ## Decision Log
 
-2026-12-11 UTC. Preserve the published results and use isolated replays because replacing a scheme output would obscure the history needed to compare attempts.
+2026-12-11 UTC. Roger assigned the Forest producer patch to another agent. Native HBP processing belongs in wepppyo3. Production requires a combined input suitable for watershed routing. Hillslope restart is outside the requested use case.
 
 ## Outcomes & Retrospective
 
-Intake established both immediate failure signatures. The coefficient actually consumed and any causal role of the executable change remain unresolved.
+The source diagnosis and limited routing prototype are available. Package acceptance still requires the corrected producer, paired native release, all three scheme replays and Kcb input-to-outlet evidence. Update this plan and the [tracker](../../tracker.md) with artifact paths and the validated environment at each milestone.
 
-## HBP implementation milestone
-
-- [ ] Enforce HBP capability and output selection before sub-field and watershed execution.
-- [ ] Read, aggregate and write native HBP through watershed mode 2. Preserve component-aware flows and verify sediment mass closure.
-- [ ] Exercise accepted and rejected inputs and all scheme workflows. Record native replay evidence.
-
-2026-12-11 UTC. Roger specified watershed routing as the purpose of the combined HBP. The restart use case is outside scope.
-
-2026-12-11 UTC. December-input H181 reproduction and the NSERL lineage check are complete. The first negative is the class load in enrich.for at OFE 15. See the [H181 trace and source comparison](../../artifacts/h181-sediment-root-cause.md). Aggregation validation must include the negative particle fraction in that same event.
+Revision 2026-12-11 UTC. Replaced the intake checklist with implementation milestones after the upstream source diagnosis and ownership decision.
