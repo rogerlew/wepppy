@@ -24,3 +24,5 @@ The production parent directory contains `wepp/runs/pmetpara.txt` dated December
 Use the per-attempt log for failure status. A successful July Hybrid manifest survived the failed December attempt.
 
 2026-12-11 UTC. HBP implementation opened under the [contract decision](artifacts/20261211_contract_decision.md). The isolated H181 historical-input replay completed. The negative concentration was present in the December combiner input before any weighting.
+
+2026-12-11 UTC. Reproduced the exact H181 input and traced the first negative load to particle redistribution at OFE 15. NSERL 2012.8 and 2024 source-statement replays reproduced the negative fraction at both precisions. [Evidence and limits](artifacts/h181-sediment-root-cause.md)

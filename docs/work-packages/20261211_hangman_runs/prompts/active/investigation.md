@@ -37,3 +37,5 @@ Intake established both immediate failure signatures. The coefficient actually c
 - [ ] Exercise accepted and rejected inputs and all scheme workflows. Record native replay evidence.
 
 2026-12-11 UTC. Roger specified watershed routing as the purpose of the combined HBP. The restart use case is outside scope.
+
+2026-12-11 UTC. December-input H181 reproduction and the NSERL lineage check are complete. The first negative is the class load in enrich.for at OFE 15. See the [H181 trace and source comparison](../../artifacts/h181-sediment-root-cause.md). Aggregation validation must include the negative particle fraction in that same event.
