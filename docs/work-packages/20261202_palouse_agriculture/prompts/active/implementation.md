@@ -6,6 +6,8 @@ Starting at `add6ddd54`, deliver a developer-role Internal Beta for comparing ro
 
 ## Progress
 
+- [x] 2026-12-11 — Sort Omni Agriculture treatment descriptions and verify the initial and saved treatment keys in the rendered select.
+
 - [x] Qualify a replacement matched Linux pair against physical daily routing keys and the canonical Rust export. Follow ADR-0100. Preserve historical inputs and rerun the parent and each scenario from hillslopes through reports.
 
 - [x] 2026-12-02 22:00 UTC — Locate existing boundary, management sources, beta 2 pair and canonical soil behavior. Register implementation package.

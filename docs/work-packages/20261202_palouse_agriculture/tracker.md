@@ -61,3 +61,7 @@ The [Palouse Agriculture guide](../../../wepppy/nodb/mods/palouse_ag/ENDUSER.md)
 The accessibility reviewer repeated the checks in Chrome 157 against the candidate templates and a simulated member. Tab, Shift+Tab and Enter reached the guide and adjacent launch control. The guide exposed one main heading, three result subheadings and two table column headers. Card and guide fit at 320 and 1200 CSS pixels. Scoped axe checks reported zero WCAG 2/2.1 A/AA violations in the default theme. Spoken screen-reader and production testing remain outside this evidence.
 
 The 121 focused Interfaces and Usersum route, contract, index, and template tests passed. The rendered card opened the guide under the site prefix, and the user-role search returned it. Usersum link lint reported zero warnings. The default test image lacked the pinned Comrak renderer, so the successful isolated wctl run used the installed web image with the renderer.
+
+## Omni Agriculture treatment descriptions
+
+The controller sorts the displayed treatment descriptions and preserves the selected catalog key for new and saved scenarios. The DOM regression failed with key ordering and passed after sorting labels. [Reviewed checkpoint bd0efa7b3](artifacts/20261211_omni_description_order.md)

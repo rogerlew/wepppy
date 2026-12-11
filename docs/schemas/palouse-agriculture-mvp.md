@@ -69,7 +69,7 @@ Mariana Dobre and Erin Brooks’s **Hangman Creek** managements are a source for
 
 ## Omni Agriculture scenarios
 
-In **Omni Scenarios**, choose **Agriculture**, then choose one **Rotation / tillage / fertilizer** option. Each scenario applies that combination to every hillslope classified as cultivated cropland by the parent’s selected landcover source. For example, two scenario rows can compare Reduced N and Reference N on exactly the same cropland, even after individual edits to the parent project.
+In **Omni Scenarios**, choose **Agriculture**, then choose one **Rotation / tillage / fertilizer** option. The select sorts the current catalog descriptions alphabetically as complete labels so custom names work too. Ordering is presentation only: each option keeps its original treatment key, and the initial or saved selection is preserved. Each scenario applies that combination to every hillslope classified as cultivated cropland by the parent’s selected landcover source. For example, two scenario rows can compare Reduced N and Reference N on exactly the same cropland, even after individual edits to the parent project.
 
 | Decision | Source and rule |
 | --- | --- |
