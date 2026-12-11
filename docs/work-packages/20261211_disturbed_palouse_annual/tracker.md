@@ -14,11 +14,11 @@ PYTHONPATH=. python "$study/replay.py" \
   --output /workdir/disturbed-pcw-new-results
 ```
 
-Compare the output annual.csv and receipts.json with the retained files. Native logs and model inputs/outputs for this study reside in `/workdir/disturbed-pcw-native-2/<station>-<map_unit>-<key>/`. The production management and rotation tests passed (15 tests). [Correctness review](artifacts/20261211_correctness_review.md)
+Compare the output annual.csv and receipts.json with the retained files. Native logs and model inputs/outputs for this study reside in `/workdir/disturbed-pcw-tuned-22/<station>-<map_unit>-<key>/`. The production management and rotation tests passed (15 tests). [Correctness review](artifacts/20261211_correctness_review.md)
 
 ## Source provenance
 
-The source ZIP SHA-256 is `218ed0f4ae5d42f7e227eb04199fd7a802e87589f9e8641a5ed2cc4ecb131153`. The three catalog files match the following archive members after whitespace normalization.
+The source ZIP SHA-256 is `218ed0f4ae5d42f7e227eb04199fd7a802e87589f9e8641a5ed2cc4ecb131153`. The original source files match the following archive members after whitespace normalization.
 
 | Key | Archive member | Catalog file under Palouse/ |
 |---:|---|---|
@@ -26,4 +26,6 @@ The source ZIP SHA-256 is `218ed0f4ae5d42f7e227eb04199fd7a802e87589f9e8641a5ed2c
 | 225 | mulch_till/ww_brly_pea_1.man | ww_brly_pea_1.man |
 | 227 | no_till/ww_brly_pea_nt_1.man | ww_brly_pea_nt_1.man |
 
-[Completed execution plan](prompts/completed/implementation.md)
+Each Disturbed entry now selects the corresponding file with a `disturbed_` prefix. The only source edits are the two cereal biomass energy ratios. [Calibration decision and fit trials](../../adrs/ADR-0177-disturbed-pcw-cereal-yields.md) · [Calibration plan](prompts/completed/cereal-calibration.md)
+
+[Initial execution plan](prompts/completed/implementation.md)
