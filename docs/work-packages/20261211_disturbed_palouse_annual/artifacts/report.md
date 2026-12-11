@@ -4,13 +4,13 @@ All three PCW tillages produced grain in each of 30 simulated years. **Wheat and
 
 ## Regional means across twelve climate–soil combinations
 
-Grain is dry metric tonnes per hectare **per harvest**. Each crop mean includes 120 harvests per tillage, including the initial wheat crop. Runoff, on-site erosion and outlet sediment are annual means across 360 land-years per tillage. Each site receives equal weight.
+Grain yield is reported in market bushels per acre (bu/ac) per harvest, at 13% moisture for winter wheat, 14.5% for spring barley and 16% for field pea. Each crop mean includes 120 harvests per tillage, including the initial wheat crop. Runoff, on-site erosion and outlet sediment are annual means across 360 land-years per tillage. Each site receives equal weight.
 
-| Disturbed key | Tillage | Wheat (t/ha) | Barley (t/ha) | Pea (t/ha) | Runoff (mm/yr) | On-site erosion¹ (t/ha/yr) | Outlet sediment (t/ha/yr) |
+| Disturbed key | Tillage | Wheat (bu/ac) | Barley (bu/ac) | Pea (bu/ac) | Runoff (mm/yr) | On-site erosion¹ (t/ha/yr) | Outlet sediment (t/ha/yr) |
 |---:|---|---:|---:|---:|---:|---:|---:|
-| 223 | Conventional | 8.98 | 7.19 | 1.48 | 53.9 | 0.097 | 0.0964 |
-| 225 | Mulch till | 9.11 | 7.24 | 1.48 | 43.6 | 0.022 | 0.0219 |
-| 227 | No-till | 9.34 | 7.69 | 2.91 | 13.6 | 0.000 | 0.0010 |
+| 223 | Conventional | 153.5 | 156.4 | 26.1 | 53.9 | 0.097 | 0.0964 |
+| 225 | Mulch till | 155.7 | 157.4 | 26.1 | 43.6 | 0.022 | 0.0219 |
+| 227 | No-till | 159.7 | 167.2 | 51.6 | 13.6 | 0.000 | 0.0010 |
 
 ¹ WEPP’s on-site measure averages soil loss over the parts of the slope with net detachment. It prints to 0.001 kg/m²/yr, equivalent to 0.01 t/ha/yr per case. All twelve no-till cases printed zero at that precision. The outlet column uses event sediment over the whole contributing area and resolves small deliveries. These two measures have different spatial denominators.
 
@@ -18,11 +18,11 @@ Grain is dry metric tonnes per hectare **per harvest**. Each crop mean includes 
 
 Each crop mean covers ten harvests on Palouse silt loam. All three tillages used identical climate, slope and soil inputs.
 
-| Disturbed key | Tillage | Wheat (t/ha) | Barley (t/ha) | Pea (t/ha) | Runoff (mm/yr) | On-site erosion (t/ha/yr) | Outlet sediment (t/ha/yr) |
+| Disturbed key | Tillage | Wheat (bu/ac) | Barley (bu/ac) | Pea (bu/ac) | Runoff (mm/yr) | On-site erosion (t/ha/yr) | Outlet sediment (t/ha/yr) |
 |---:|---|---:|---:|---:|---:|---:|---:|
-| 223 | Conventional | 10.07 | 7.14 | 0.87 | 64.1 | 0.10 | 0.0969 |
-| 225 | Mulch till | 10.29 | 7.29 | 0.87 | 48.8 | 0.02 | 0.0169 |
-| 227 | No-till | 10.40 | 7.77 | 1.93 | 14.5 | 0.00 | 0.0010 |
+| 223 | Conventional | 172.2 | 155.2 | 15.4 | 64.1 | 0.10 | 0.0969 |
+| 225 | Mulch till | 175.9 | 158.4 | 15.4 | 48.8 | 0.02 | 0.0169 |
+| 227 | No-till | 177.8 | 168.8 | 34.2 | 14.5 | 0.00 | 0.0010 |
 
 ## How the yields compare with field evidence
 
@@ -31,10 +31,10 @@ The Palouse Agriculture study compares Pullman wheat with Erin’s grower bands 
 | Pullman check | Field comparison | Standard WEPP result |
 |---|---|---|
 | Winter wheat | Productive fields 90–110 bu/ac, clay ridges 40–50 bu/ac | All 120 harvests exceeded 110. Tillage means ranged from 173 to 178 bu/ac. |
-| Spring barley | 3,520–5,485 lb/ac, about 73–114 bu/ac at the reporting moisture | All 120 harvests exceeded the upper bound. Tillage means were 159–169 bu/ac. |
-| Field pea | 245–2,565 lb/ac, about 4–43 bu/ac at the reporting moisture | 116 of 120 harvests fell in range and four exceeded it. Conventional and mulch till each averaged 16 bu/ac, no-till 34. |
+| Spring barley | About 73–114 bu/ac at the reporting moisture | All 120 harvests exceeded the upper bound. Tillage means were 159–169 bu/ac. |
+| Field pea | About 4–43 bu/ac at the reporting moisture | 116 of 120 harvests fell in range and four exceeded it. Conventional and mulch till each averaged 16 bu/ac, no-till 34. |
 
-At Moscow the modeled pea means were 0.90 t/ha for conventional and 2.03 t/ha for no-till, a 125% increase. The published STEEP comparison across two rotations found 1,438 and 1,454 lb/ac respectively, about 1% apart. The PCW no-till calendar sows pea 25 days earlier and harvests five days later. Climate, field history and soil also differ between the experiment and simulation. The modeled difference cannot establish a field response to tillage alone. La Crosse contributes to the regional means and has no local yield target in the Palouse criteria. [Moscow trial and calendar comparison](../../20261210_palouse_beta6_integration/artifacts/field-calibration.md#field-checks-for-barley-and-pulses)
+At Moscow the modeled pea means were 15.9 bu/ac for conventional and 35.9 bu/ac for no-till, a 125% increase. The published STEEP comparison across two rotations found about 24.0 and 24.2 bu/ac respectively if the trial grain was at 16% moisture, about 1% apart. The PCW no-till calendar sows pea 25 days earlier and harvests five days later. Climate, field history and soil also differ between the experiment and simulation. The modeled difference cannot establish a field response to tillage alone. La Crosse contributes to the regional means and has no local yield target in the Palouse criteria. [Moscow trial and calendar comparison](../../20261210_palouse_beta6_integration/artifacts/field-calibration.md#field-checks-for-barley-and-pulses)
 
 ## Study design and verification
 
