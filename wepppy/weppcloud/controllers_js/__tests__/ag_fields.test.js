@@ -329,6 +329,25 @@ describe("AgFields controller", () => {
             JSON.stringify(call).includes('"Wheat":{"kcb":0.5,"rawp":0.8}'))).toBe(true);
     });
 
+    test("refresh preserves a draft when another session has saved parameters", async () => {
+        await controller.hydrate();
+        const card = document.querySelector("#agfields_crop_pmet");
+        card.open = true;
+        card.dispatchEvent(new Event("toggle"));
+        await flushPromises();
+        const input = card.querySelector("input");
+        input.value = "0.5";
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        httpMock.requestWithSessionToken.mockResolvedValueOnce({body: {
+            loops: ["Wheat"], assignments: {Wheat: {kcb: 0.95, rawp: 0.8}}
+        }});
+        card.dispatchEvent(new Event("toggle"));
+        await flushPromises();
+        expect(card.querySelector('[data-action="save-pmet"]').disabled).toBe(true);
+        expect(input.value).toBe("0.5");
+        expect(card.querySelector('[role="status"], [data-role="pmet-status"]').textContent).toContain("another session");
+    });
+
     async function flushPromises() {
         await Promise.resolve();
         await Promise.resolve();

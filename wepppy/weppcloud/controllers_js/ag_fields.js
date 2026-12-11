@@ -654,6 +654,16 @@ var AgFields = (function () {
                 if (!card.open || loading) { return; }
                 loading = true;
                 authorizedGet("agfields/crop-pmet").then(function (state) {
+                    var currentValues = state.assignments || {};
+                    var savedIds = Object.keys(saved);
+                    if (dirty && (savedIds.length !== Object.keys(currentValues).length || savedIds.some(function (id) {
+                        return !Object.hasOwn(currentValues, id) || currentValues[id].kcb !== saved[id].kcb ||
+                            currentValues[id].rawp !== saved[id].rawp;
+                    }))) {
+                        status.textContent = "Saved parameters changed in another session. Reload the page to review them before saving.";
+                        save.disabled = clear.disabled = true;
+                        return;
+                    }
                     var draft = new Map();
                     if (dirty) {
                         for (var row of body.rows) {
