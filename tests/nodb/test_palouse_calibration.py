@@ -91,7 +91,7 @@ def test_interval_inventory_conserves_mass_and_distinguishes_unsampled_from_zero
     record = {"site":"field", "source":"preplant test", "sample_date":"2023-01-01",
               "management_key":"82", "management_sha256":"mgmt", "soil_sha256":"soil",
               "geometry_source":"day-one native soil geometry", "layer_bottom_mm":[100,200,300,400],
-              "layer_dry_bulk_density_mg_m3":[1,1.25,1.3,1.3],
+              "layer_dry_bulk_density_g_cm3":[1,1.25,1.3,1.3],
               "intervals":{"nitrate_n":[{"top_mm":0,"bottom_mm":150,"kg_ha":30},
                                         {"top_mm":200,"bottom_mm":300,"kg_ha":0}]}}
     args=dict(start_year=2023,soil_sha256="soil",management_sha256="mgmt",layers=4,key="82")

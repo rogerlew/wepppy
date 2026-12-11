@@ -182,5 +182,98 @@
       "pass_runvol_m3": 155.439361572,
       "channel_upstream_inflow_mm": 3240.023
     }
+  },
+  "host_smoke": {
+    "wepp_261210": {
+      "provenance": "passed",
+      "years": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 0
+    },
+    "wepp_261210_hill": {
+      "provenance": "passed",
+      "years": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 0
+    },
+    "wepp_261210_wqbeta6": {
+      "provenance": "passed",
+      "years": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 0
+    },
+    "wepp_261210_wqbeta6_hill": {
+      "provenance": "passed",
+      "years": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 0
+    }
+  },
+  "positional_soil_rejection": {
+    "toml_wq_sha256": "2f60a6da7aea99f4829c18247feb1def96aa9b4b948d194a6d14a2b0a7e9e656",
+    "historical_chm_sha256": "ab51cda61bb52d903fb7ed3fa35fa8951c4af14b989763f07943159e10ea51ff",
+    "exit": 1,
+    "message": "p2.chm: expected schema-versioned TOML: error: Invalid syntax in this context",
+    "daily_chemistry_created": false
+  },
+  "project_entry_points": {
+    "palouse-agriculture": {
+      "multi_ofe": true,
+      "binary": "wepp_261210_wqbeta6",
+      "segments": [
+        1,
+        2
+      ],
+      "manifest_sha256": "34f2e433884ef1f24e7261ccf963c764ea42e7c4a070cb64c9635bbd672003ca",
+      "persisted_controllers": [
+        "climate.nodb",
+        "landuse.nodb",
+        "observed.nodb",
+        "omni.nodb",
+        "palouse_ag.nodb",
+        "ron.nodb",
+        "soils.nodb",
+        "treatments.nodb",
+        "unitizer.nodb",
+        "watershed.nodb",
+        "wepp.nodb",
+        "weppwq.nodb"
+      ]
+    },
+    "palouse-agriculture-mofe": {
+      "multi_ofe": true,
+      "binary": "wepp_261210_wqbeta6",
+      "segments": [
+        1,
+        2
+      ],
+      "manifest_sha256": "34f2e433884ef1f24e7261ccf963c764ea42e7c4a070cb64c9635bbd672003ca",
+      "persisted_controllers": [
+        "climate.nodb",
+        "landuse.nodb",
+        "observed.nodb",
+        "omni.nodb",
+        "palouse_ag.nodb",
+        "ron.nodb",
+        "soils.nodb",
+        "treatments.nodb",
+        "unitizer.nodb",
+        "watershed.nodb",
+        "wepp.nodb",
+        "weppwq.nodb"
+      ]
+    }
   }
 }

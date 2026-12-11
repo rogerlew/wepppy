@@ -145,7 +145,7 @@
               <th scope="col">Material cost (<span data-unit="$/ha" data-category="currency-area"></span>)</th></tr></thead>
             {% for crop in report.phase_coverage %}
             <tbody>{% for t in report.targets %}
-              <tr>{% if loop.first %}<th scope="rowgroup" rowspan="{{ report.targets|length }}">{{ crop|capitalize }}
+              <tr>{% if loop.first %}<th scope="rowgroup" rowspan="{{ report.targets|length }}">{{ report.get("phase_labels", {}).get(crop, crop)|capitalize }}
                 <small data-phase-coverage="{{ crop }}"></small></th>{% endif %}<th scope="row">{{ t.label }}</th>
                 <td data-phase="{{ crop }}" data-target="{{ t.id }}" data-unit="kg/ha" data-category="sm-surface-density"></td>
                 <td data-phase="{{ crop }}" data-target="{{ t.id }}" data-unit="$/ha" data-category="currency-area"></td></tr>

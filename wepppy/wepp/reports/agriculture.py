@@ -272,4 +272,6 @@ def build_report(targets):
     # targets remain selectable so users can choose a compatible reference.
     available = [target.key for target in runs if any(target.measures.values())]
     reference = "base" if "base" in available else next(iter(available), None)
-    return {"targets": rows, "coverage": coverage, "phase_coverage": phase_coverage, "reference": reference}
+    phase_labels = {crop: ("spring legume" if crop == "spring lentil" else crop) for crop in phase_coverage}
+    return {"targets": rows, "coverage": coverage, "phase_coverage": phase_coverage,
+            "phase_labels": phase_labels, "reference": reference}

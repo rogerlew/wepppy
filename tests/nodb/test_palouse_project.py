@@ -11,11 +11,16 @@ from wepppy.nodb.mods.weppwq import WeppWq, management_owns_wq
 from wepppy.nodb.project_config_snapshot import materialize_preset_snapshot, resolve_preset_snapshot
 
 
-def test_palouse_snapshot_initializes_required_controllers(tmp_path, monkeypatch):
+@pytest.mark.parametrize(("preset", "overrides", "multi_ofe"), [
+    ("palouse-agriculture", {}, False),
+    ("palouse-agriculture", {"wepp:multi_ofe": "true"}, True),
+    ("palouse-agriculture-mofe", {}, True),
+])
+def test_palouse_snapshot_initializes_required_controllers(tmp_path, monkeypatch, preset, overrides, multi_ofe):
     # This test exercises snapshot configuration. Lease concurrency has separate Redis coverage.
     monkeypatch.setattr(import_module("wepppy.nodb.mods.omni.omni"), "RedisScopeLeaseFactory", lambda: lambda scope: Mock(spec=["assert_owned", "release"]))
     wd = str(tmp_path)
-    candidate = resolve_preset_snapshot("palouse-agriculture", {}, source_revision="test")
+    candidate = resolve_preset_snapshot(preset, overrides, source_revision="test")
     cfg, _ = materialize_preset_snapshot(tmp_path, candidate)
     ron = Ron(wd, cfg.name)
     assert {"omni", "treatments", "weppwq", "palouse_ag"} <= set(ron.mods)
@@ -34,7 +39,9 @@ def test_palouse_snapshot_initializes_required_controllers(tmp_path, monkeypatch
     }
     keys = [*range(231, 237), *range(241, 253)]
     assert {options[str(key)] for key in keys} == expected
-    assert Wepp.getInstance(wd).wepp_bin == "wepp_261210_wqbeta6"
+    wepp = Wepp.getInstance(wd)
+    assert wepp.wepp_bin == "wepp_261210_wqbeta6"
+    assert wepp.multi_ofe is multi_ofe
     assert Soils.getInstance(wd).ksflag == 1
     with ron.locked():
         ron._mods = [mod for mod in ron.mods if mod != "weppwq"]

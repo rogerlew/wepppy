@@ -173,7 +173,7 @@ def measured_initial_pools(record, *, start_year, soil_sha256, management_sha256
     if not record["site"] or not record["source"] or not record["geometry_source"]:
         raise ValueError("Measured starts require site, sample source and native geometry source.")
     bottoms = record["layer_bottom_mm"]
-    density = record["layer_dry_bulk_density_mg_m3"]
+    density = record["layer_dry_bulk_density_g_cm3"]
     if len(bottoms) != layers or len(density) != layers:
         raise ValueError("Measured-start model geometry disagrees with the active layer count.")
     tops = [0.0, *bottoms[:-1]]

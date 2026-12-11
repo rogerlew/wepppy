@@ -6,9 +6,10 @@ import { scenarioColor } from "./gl-dashboard/graphs/graph-loaders.js";
 
 export function createReportFigures(root, report, order, client, metric) {
   const phases = Object.keys(report.phase_coverage);
+  const phaseLabels = phases.map((crop) => report.phase_labels?.[crop] ?? crop);
   const plots = {
     annual: [["$/ha", "currency-area", ["Material cost"], ["cost"]]],
-    phase: [["kg/ha", "sm-surface-density", phases, phases]],
+    phase: [["kg/ha", "sm-surface-density", phaseLabels, phases]],
     physical: [
       ["mm/yr", "xs-distance-annual", ["Runoff depth"], ["runoff"]],
       [

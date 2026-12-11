@@ -78,7 +78,8 @@ class WeppPrepService:
             lookup, _ = calibration_snapshot(wepp.wd)
             landuse = wepp.landuse_instance
             treatments = landuse.agriculture_treatments()
-            for hill, key in landuse.domlc_d.items():
+            for hill in watershed._subs_summary:
+                key = landuse.domlc_d[hill]
                 if str(key) not in treatments:
                     continue
                 keys = [str(key)]
