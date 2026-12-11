@@ -31,3 +31,5 @@ Use the per-attempt log for failure status. A successful July Hybrid manifest su
 2026-12-11 UTC. The [implementation ExecPlan](prompts/active/investigation.md) covers WEPPpy preflight, native HBP composition, paired release validation and Hangman replay. A separate agent owns the Forest producer fix.
 
 2026-12-11 UTC. Confirmed the optional ET file lookup and a sub-field runoff response to Kcb. The retained Concept 1 parent 1246 raises SIGFPE in decomp.for line 787. H181 and 96 retained Hybrid decks completed with 261210. The crop-loop PMET contract checkpoint is 86942717a. The candidate native commit is 4800a56. See the [replay evidence](artifacts/261210-replay.md) for run scope and results.
+
+The crop-loop editor and paired native release are implemented on docs/hangman-runs and fix/hangman-agfields. The 24 Stage 3 controller tests, save/clear API test, 13 OpenAPI contract tests and AgFields stubtest passed. Full calibration replays are running locally at Kcb 0.50 and 0.95 with RAWP 0.80. Production release is held on the Concept 1 residue-decomposition failure and pending outlet evidence.

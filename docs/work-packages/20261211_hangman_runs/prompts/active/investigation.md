@@ -62,3 +62,5 @@ Revision 2026-12-11 UTC. Replaced the intake checklist with implementation miles
 ### Execution update
 
 The operator selected wepp_261210 with a hold on recurrence of negative sediment concentration. H181 passed the raw HBP check. Parent 1246 exposed a separate arithmetic fault in residue decomposition. The Stage 3 crop-loop editor contract checkpoint is 86942717a. The paired native routing implementation is at 4800a56. The WEPPpy candidate includes capability checks, fresh HBP validation and propagation of explicit loop coefficients. The [261210 replay evidence](../../artifacts/261210-replay.md) records the field sensitivity and mode 2 integration results. Full watershed outlet attribution remains open.
+
+The paired full-project replays use the same 261210 release and December source inputs, with Kcb 0.50 and 0.95 at fixed RAWP 0.80. The independent raw concentration monitor checks the HBP from each finished sub-field. Concept 2 and Hybrid routing follow a complete inventory and successful interchange. Parent 1246 is the retained native regression for the separate Forest repair.
