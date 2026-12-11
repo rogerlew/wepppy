@@ -1,0 +1,25 @@
+{
+  "schema": "wepp-release-notes-v1",
+  "release_tag": "wepp_261210_wqbeta6",
+  "document_revision": "1.0",
+  "publication_status": "approved",
+  "approved_on": "2026-12-10",
+  "approval_record": "The release owner approved draft 0.4 and requested the approved version.",
+  "pdf_filename": "wepp_261210_wqbeta6_release-notes-r1.0.pdf",
+  "pdf_sha256": "ab282f750847744f2517933ddc8c122f7a9f70498751acf049a4ff025c2951cd",
+  "model_source_identity": "3ac8e81ff53378a364ec7f3ea62eea3f53829688",
+  "binary_sha256": {
+    "wepp_261210": "9ff0f7b24adc62894299a27f892680a4d26b8e45ef8010f01f91461393626dab",
+    "wepp_261210_hill": "cee7ec692fd4b56a84959326d4c190a6da609ff11050f908a60fbbbaf6268eda",
+    "wepp_261210_wqbeta6": "9ff0f7b24adc62894299a27f892680a4d26b8e45ef8010f01f91461393626dab",
+    "wepp_261210_wqbeta6_hill": "cee7ec692fd4b56a84959326d4c190a6da609ff11050f908a60fbbbaf6268eda"
+  },
+  "previous_document_revision": "0.4-draft",
+  "public_evidence_references": [
+    "https://doi.org/10.1016/j.iswcr.2023.02.002",
+    "https://doi.org/10.5194/bg-18-5681-2021",
+    "https://doi.org/10.15454/VYEYBK",
+    "https://doi.org/10.1071/SR20223"
+  ],
+  "scope_note": "Scientific report for the paired Linux beta and dated hydrology alias, including the runnable Washington cases."
+}

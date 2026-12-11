@@ -1,0 +1,13 @@
+# Use the current root front for Forest WEPP-WQ crop nitrate uptake
+
+**Accepted · 2026-12-09**
+
+Forest knows the current rooting depth of each overland flow element. The previous daily nitrate routine applied the crop's depth distribution throughout the soil profile, allowing extraction below that depth. In four Manitoba starter-only spring wheat simulations, an average 67.6 of 101.5 kg N/ha taken up by harvest came from layers entirely below the modeled front. Restricting access shifted uptake into grain fill. On fertilized Wilke Broadax it preserved the matched grain yield. Neither experiment resolved the residual nitrate discrepancy.
+
+Pass the current element's host root depth, converted from metres to millimetres, at every daily chemistry call. For a soil layer with upper and lower depths in millimetres, its accessible fraction is the distance from the layer top to the root front divided by layer thickness, bounded to [0, 1]. Cap proposed nitrate withdrawal at that fraction times the current layer nitrate stock. Fully penetrated layers retain the existing withdrawal calculation. Partially penetrated layers assume a uniform nitrate concentration within the layer. The cap operates on soil withdrawal before fixation and plant accounting.
+
+This is the normal crop nitrate uptake path for Forest WEPP-WQ. It requires no deck setting, root-growth fit or chemistry selector. The separate end-of-day moisture multiplier degraded Wilke yield and carryover. Its rejection and the remaining carryover discrepancy are independent of the decision to enforce root access.
+
+The native shallow-root wheat regression uses the committed annual-harvest deck, an 80 mm maximum wheat root depth and a second-layer mineral N application. Verify positive uptake within reach, positive nitrate below the front, and zero withdrawal in wholly unreachable layers. [Regression](../../tests/test_wepp_wq_root_front.py)
+
+The released beta 5 revision 6 binary withdrew 1.956 kg N/ha from wholly unreachable layers in this regression. The corrected default build withdrew zero. Both Forest executable targets passed enabled and disabled smoke runs, and 74 native WQ tests passed. On the separate field-study chemistry pin, all eight Manitoba root-only daily chemistry files, ledgers and grain yields reproduced byte-for-byte with the production root cap. Applying the cap to the full Wilke rotation gave 38.8 bu/ac and 98.1 kg nitrate-N/ha the following spring on fertilized Broadax. The observed spring stock was 51.6 kg/ha. Pre-adoption field experiments and treatment definitions are retained at Forest study commit 60e030480.
