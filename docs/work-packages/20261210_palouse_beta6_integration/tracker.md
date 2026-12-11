@@ -10,3 +10,5 @@
 | Study re-release | Open | Grower-unit report, verified figures, Usersum sync and rendered links |
 
 First implementation task: reproduce one Forest reference case with the WEPPpy-generated schema 1 inputs, then verify the same preparation path on two distinct Palouse soils. See the [active plan](prompts/active/implementation.md) for the sequence and the [brief](package.md) for parameter ownership.
+
+Four-agent [implementation readiness review](artifacts/implementation-readiness-review.md) completed. Findings are open for plan revision; regional calibration and publication have not started.
