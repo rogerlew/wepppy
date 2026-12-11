@@ -8,6 +8,7 @@ pytest.importorskip("flask")
 
 import wepppy.weppcloud.routes.nodb_api.omni_bp as omni_bp_module
 import wepppy.weppcloud.utils.cap_guard as cap_guard
+from wepppy.weppcloud.utils import helpers as run_helpers
 
 pytestmark = pytest.mark.routes
 
@@ -25,8 +26,11 @@ def omni_bp_client(monkeypatch: pytest.MonkeyPatch, tmp_path):
     app.config["PROPAGATE_EXCEPTIONS"] = False
     app.register_blueprint(omni_bp_module.omni_bp)
 
-    wd = tmp_path / RUN_ID
+    wd = tmp_path / RUN_ID[:2] / RUN_ID
     wd.mkdir(parents=True)
+    monkeypatch.setattr(run_helpers, "PRIMARY_RUNS_ROOT", str(tmp_path))
+    monkeypatch.setattr(run_helpers, "LEGACY_RUNS_ROOT", str(tmp_path / "legacy"))
+    monkeypatch.setattr(run_helpers, "redis_wd_cache_client", None)
 
     monkeypatch.setattr(omni_bp_module, "authorize", lambda runid, config: None)
     monkeypatch.setattr(omni_bp_module, "get_wd", lambda runid: str(wd))
