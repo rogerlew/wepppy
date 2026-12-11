@@ -12,15 +12,15 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+from types import SimpleNamespace
 
 from tools.palouse_tillage_validation import MAP_UNITS, STATIONS
 from tools.palouse_native_budget import check_closure, digest, model_date, require
-from wepppy.nodb.mods.weppwq.fertilizer import chemical_management
-from wepppy.nodb.mods.weppwq.palouse import _crop_references, _DATA
+from wepppy.nodb.mods.weppwq.palouse import prepare_inputs
 from wepppy.wepp.management.managements import get_management_summary, load_map, read_management
 from wepppy.wepp.management.pmetpara import pmetpara_prep
 
-BIN = Path(__file__).resolve().parents[1] / "wepp_runner/bin/wepp_261204_wqbeta5_hill"
+BIN = Path(__file__).resolve().parents[1] / "wepp_runner/bin/wepp_261210_wqbeta6_hill"
 # Each donor supplies the matching tillage-specific soil, common slope and climate.
 PAIRS = ((223, 243), (225, 241), (227, 231))
 CROPS = ("winter wheat", "spring barley", "field pea")
@@ -87,7 +87,7 @@ def collect(root, station, soil, key, record, expected, checker):
 
     receipt = dict(station=station, map_unit=soil, treatment=key, binary=digest(BIN), management=digest(runs / "p2.man"),
                    fertilizer=digest(runs / "p2.chmmgt"), soil=digest(runs / "p2.sol"), climate=digest(runs / "p2.cli"),
-                   ledger=digest(runs / "ledger.csv"), closure=check_closure(runs / "ledger.csv", checker, 6))
+                   ledger=digest(runs / "ledger.csv"), closure=check_closure(runs / "ledger.csv", checker))
     return rows, receipt
 
 
@@ -98,20 +98,21 @@ def replay(case, *, projects, stage, checker):
     runs = root / "runs"
     runs.mkdir(parents=True)
     (root / "output").mkdir()
-    for name in ("p2.cli", "p2.slp", "p2.sol", "p2.chm", "p2.wq", "palouse.air",
+    for name in ("p2.cli", "p2.slp", "p2.sol",
                  "gwcoeff.txt", "tc.txt", "wepp_ui.txt"):
         shutil.copyfile(source / name, runs / name)
-    for name in ("crop", "fert", "pest"):
-        shutil.copyfile(_DATA / name, runs / name)
     record = load_map("palouse-agriculture")[str(key)]
     management = get_management_summary(key, "palouse-agriculture").get_management()
     management.set_bdtill(read_management(str(source / "p2.man")).inis[0].data.bdtill)
     (runs / "p2.man").write_text(str(management.build_multiple_year_man(30)))
     pmetpara_prep(str(runs), 0.95, 0.8)
-    (runs / "cropReferenceNumbers.dat").write_text(_crop_references(runs, [2]))
+    landuse = SimpleNamespace(source_mapping="palouse-agriculture", custom_mapping_relpath=None,
+                              get_mapping_dict=lambda: load_map("palouse-agriculture"), domlc_d={"22": str(key)})
+    prepare_inputs(SimpleNamespace(wepp_bin="wepp_261210_wqbeta6", multi_ofe=False), landuse,
+                   SimpleNamespace(_subs_summary=["22"]), SimpleNamespace(wepp=lambda top: 2),
+                   runs, "", SimpleNamespace(year0=1, input_years=30))
     fractions = {int(row.split()[0]): float(row.split()[2]) for row in (runs / "fert").read_text().splitlines()[10:]}
-    schedule = chemical_management(record["FertilizerProgram"], 1, 30, fractions)
-    (runs / "p2.chmmgt").write_text(schedule)
+    schedule = (runs / "p2.chmmgt").read_text()
     expected = {}
     for row in schedule.splitlines()[10:]:
         y, m, d, _, _, _, product, mass, *_ = row.split()
@@ -131,7 +132,7 @@ def replay(case, *, projects, stage, checker):
 
 def run_matrix(projects, staging, output, checker, workers=1):
     meta = json.loads(BIN.with_suffix(".json").read_text())
-    require(meta["sha256"] == digest(BIN) and int(meta["release_revision"]) == 6, "Expected revision 6")
+    require(meta["sha256"] == digest(BIN) and meta["release_tag"] == "261210_wqbeta6", "Expected beta 6")
     rows, receipts = [], []
     cases = [(station, soil, key, donor) for station in STATIONS for soil in MAP_UNITS
              for reference, donor in PAIRS for key in (reference, reference + 1)]

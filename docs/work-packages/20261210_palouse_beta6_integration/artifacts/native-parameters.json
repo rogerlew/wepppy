@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "denitrification": {"model": "stock", "stock_rate": 0.8, "soiln_rate": 0.0006},
+  "soil_defaults": {"rtn": 0.02, "rtof": 0.5, "cmn": 0.0003},
+  "profiles": {},
+  "grain_n_fraction": {}
+}

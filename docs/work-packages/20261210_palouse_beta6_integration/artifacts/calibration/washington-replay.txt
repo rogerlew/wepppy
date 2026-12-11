@@ -1,0 +1,3 @@
+pullman-stock yield, profile nitrate and daily/period N and P budgets passed
+pullman-soiln yield, profile nitrate and daily/period N and P budgets passed
+wilke-season yield, profile nitrate and daily/period N and P budgets passed

@@ -75,10 +75,10 @@ def validate(runs, width, field_length, treatment):
 
 def replay(regional, stage, width, key):
     def donor(treatment):
-        return regional / f"pcw-106152-2487278-{treatment}/wepp/runs"
+        return regional / f"106152-2487278-{treatment}-stock/wepp/runs"
 
     source = donor(key)
-    runs = stage / f"buffer-{width}m-{key}" / "runs"
+    runs = stage / f"buffer-{width}m-{key}" / "wepp/runs"
     runs.mkdir(parents=True)
     (runs.parent / "output").mkdir()
     for name in ("p2.cli", "gwcoeff.txt", "tc.txt", "wepp_ui.txt"):
@@ -96,7 +96,7 @@ def replay(regional, stage, width, key):
     landuse = SimpleNamespace(source_mapping="palouse-agriculture", custom_mapping_relpath=None,
                               get_mapping_dict=lambda: load_map("palouse-agriculture"), domlc_d={"22": str(key)},
                               domlc_mofe_d={"22": {"1": str(key), "2": "200"}})
-    controls = prepare_inputs(SimpleNamespace(multi_ofe=True, wepp_bin="wepp_261204_wqbeta5"), landuse,
+    controls = prepare_inputs(SimpleNamespace(multi_ofe=True, wepp_bin="wepp_261210_wqbeta6"), landuse,
                               SimpleNamespace(_subs_summary=["22"], mofe_nsegments={"22": 2}),
                               SimpleNamespace(wepp=lambda top: 2), runs, "", SimpleNamespace(year0=1, input_years=3))
     run = (source / "p2.run").read_text().splitlines()
@@ -112,7 +112,7 @@ def replay(regional, stage, width, key):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("regional", type=Path, help="Output directory from palouse_annual_trial")
+    parser.add_argument("regional", type=Path, help="Regional decks from palouse_beta6_study")
     parser.add_argument("output", type=Path, help="New directory for native decks, outputs and results.json")
     parser.add_argument("--budget-checker", type=Path, required=True,
                         help="Forest tools/check_wepp_wq_budget.py from the paired release")
@@ -121,7 +121,7 @@ def main():
     rows = [replay(args.regional.resolve(), args.output.resolve(), width, key)
             for width in (10, 20) for key in (223, 224)]
     for row in rows:
-        ledger = args.output / f"buffer-{row['buffer_m']}m-{row['treatment']}" / "runs/ledger.csv"
+        ledger = args.output / f"buffer-{row['buffer_m']}m-{row['treatment']}" / "wepp/runs/ledger.csv"
         checked = subprocess.run(
             [sys.executable, str(args.budget_checker), str(ledger), "--start", "0001-01-01",
              "--end", "0003-12-31", "--ofes", "2", "--species", "1", "2"],

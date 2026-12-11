@@ -72,7 +72,7 @@ def check_internal_burial(rows, nutrient):
     return {"checked_days": len(rows), "nonzero_days": 0}
 
 
-def check_closure(ledger, checker, release_revision):
+def check_closure(ledger, checker, *, internal_burial=True):
     """Use the paired Forest budget checker independently for each constituent."""
     with ledger.open() as stream:
         reader = csv.DictReader(stream)
@@ -86,8 +86,9 @@ def check_closure(ledger, checker, release_revision):
             writer = csv.DictWriter(out, fieldnames=header)
             writer.writeheader()
             writer.writerows(species_rows)
+        planes = max(int(row["ofe"]) for row in species_rows)
         cmd = [sys.executable, str(checker), str(source), "--start", PERIOD[0].isoformat(),
-               "--end", PERIOD[-1].isoformat(), "--ofes", "1", "--species", str(species)]
+               "--end", PERIOD[-1].isoformat(), "--ofes", str(planes), "--species", str(species)]
         result = subprocess.run(cmd, text=True, capture_output=True, timeout=60)
         if result.returncode:
             message = result.stderr.strip().splitlines()[-1]
@@ -100,7 +101,7 @@ def check_closure(ledger, checker, release_revision):
             closure[name] = {"daily": "passed", "period": "passed",
                              "max_daily_abs_kg_ha": metrics["max_daily_abs_kg_ha"],
                              "period_residual_kg": metrics["residual_kg"]}
-        if release_revision >= 5:
+        if internal_burial:
             closure[name]["external_burial"] = check_internal_burial(species_rows, name)
     return closure
 
@@ -115,7 +116,8 @@ def verify_native_ledger(root, binary, events, harvests, checker, ledger_dir):
     metadata = json.loads(executable.with_name(executable.name + ".json").read_text())
     require(metadata["sha256"] == checksum and f"binary_sha256={checksum}" in log,
             "Release metadata or replay binary differs from the queued run")
-    release_revision = int(metadata["release_revision"])
+    internal_burial = (metadata["release_tag"] != "261204_wqbeta5"
+                       or int(metadata["release_revision"]) >= 5)
     with TemporaryDirectory(prefix="palouse-ledger-") as temp:
         stage = Path(temp) / "runs"
         stage.mkdir()
@@ -165,4 +167,4 @@ def verify_native_ledger(root, binary, events, harvests, checker, ledger_dir):
         if ledger_dir:
             ledger_dir.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ledger, ledger_dir / f"{root.name}.csv")
-        return applied, exports, digest(ledger), check_closure(ledger, checker, release_revision)
+        return applied, exports, digest(ledger), check_closure(ledger, checker, internal_burial=internal_burial)

@@ -1,0 +1,5 @@
+model,n_program,conventional_dry_lb_per_acre,mulch_dry_lb_per_acre,no_till_dry_lb_per_acre,no_till_minus_conventional_pct,sites_per_tillage,harvests_per_tillage
+stock,Reference,811.66,802.74,1797.07,121.41,4,40
+stock,Reduced,811.88,802.74,1801.31,121.87,4,40
+soiln,Reference,811.66,802.74,1796.85,121.38,4,40
+soiln,Reduced,813.22,802.74,1801.09,121.48,4,40
