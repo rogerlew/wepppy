@@ -38,7 +38,7 @@
     },
     "wepp_runner/wepp_runner.py": {
       "recorded": "d87f0615b6ba9201ce70ae17256924555d391bd7e6c294e8dc0500eb1346d718",
-      "current": "84ff989ea7e44e44d3600bb9bf5c2761fe00f3c68de3739c929d6e5017de2f99"
+      "current": "ae3a545e1d785c227227f442b0640fd1a754dde811d1d01bc1b1ba018283e276"
     },
     "wepppy/nodb/mods/roads/_constants.py": {
       "recorded": null,
@@ -166,7 +166,7 @@
     },
     "wepppy/wepp/interchange/hill_chemistry.py": {
       "recorded": null,
-      "current": "a9b08d89489b2b0a99d62e3bdb234e6f719749613003b6d175505ef96ffaf553"
+      "current": "dab7ccfcf813c6afae0cc4c91a2e062dc5678d83ad572d56b99e5711c02484fb"
     },
     "wepppy/wepp/interchange/hill_interchange.py": {
       "recorded": "90532e628cdb5bfb12c7c103b6ef4cb898a5517467527406addf3a770ec3d8e0",
@@ -769,6 +769,35 @@
         }
       },
       "evidence": "docs/work-packages/20261205_palouse_rotation_redesign/tracker.md"
+    },
+    {
+      "date": "2026-12-10",
+      "scope": "Reviewed beta 6 WQ selection and chemistry reader changes. Historical full-project routing evidence remains stale.",
+      "changes": {
+        "wepp_runner/wepp_runner.py": {
+          "previous_reviewed": {
+            "recorded": "d87f0615b6ba9201ce70ae17256924555d391bd7e6c294e8dc0500eb1346d718",
+            "current": "84ff989ea7e44e44d3600bb9bf5c2761fe00f3c68de3739c929d6e5017de2f99"
+          },
+          "current_review": {
+            "recorded": "d87f0615b6ba9201ce70ae17256924555d391bd7e6c294e8dc0500eb1346d718",
+            "current": "ae3a545e1d785c227227f442b0640fd1a754dde811d1d01bc1b1ba018283e276"
+          },
+          "scope": "The runner checks the two schema versions when water quality is requested. The Roads study runs hydrology without a WQ manifest."
+        },
+        "wepppy/wepp/interchange/hill_chemistry.py": {
+          "previous_reviewed": {
+            "recorded": null,
+            "current": "a9b08d89489b2b0a99d62e3bdb234e6f719749613003b6d175505ef96ffaf553"
+          },
+          "current_review": {
+            "recorded": null,
+            "current": "dab7ccfcf813c6afae0cc4c91a2e062dc5678d83ad572d56b99e5711c02484fb"
+          },
+          "scope": "The chemistry reader derives each OFE layer count from schema 1 TOML. The historical Roads analysis uses the hydrology pass and water balance records."
+        }
+      },
+      "evidence": "docs/work-packages/20261210_palouse_beta6_integration/artifacts/native-runtime.md"
     }
   ]
 }
