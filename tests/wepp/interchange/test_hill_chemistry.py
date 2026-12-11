@@ -66,7 +66,7 @@ def test_physical_start_year_uses_native_records(tmp_path, version, station, yea
     runs = tmp_path / "wepp/runs"
     runs.mkdir(parents=True)
     control = runs / "p7.wq"
-    control.write_text("\n".join(["header"] * 16 + ["1"] + ["label"] * 5 + ["1 0"]))
+    control.write_text("schema_version = 1\n[[ofe]]\nid = 1\nburied_residue_fractions = [1, 0]\n")
     control.with_suffix(".run").write_text("p7.cli\np7.sol\n0\n3\n0\n")
     control.with_suffix(".cli").write_text(f"{version}\nflags\nstation\nheading\n{station}\n")
     assert chemistry._source(control) == (7, str(control) + ".dailyChemicals.txt", year, 3, [2])

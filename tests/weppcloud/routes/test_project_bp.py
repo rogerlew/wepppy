@@ -1222,7 +1222,7 @@ def test_water_quality_inputs_follow_beta_mod_and_persist(project_client, monkey
     client, RonStub, dispatched, wd, _ = project_client
     model = WeppWq(wd, "canada-wbt-mofe.cfg")
     url = f"/runs/{RUN_ID}/{CONFIG}/tasks/weppwq"
-    payload = {"action": "save", "hillslope": 7, "text": "chemistry inputs"}
+    payload = {"action": "save", "hillslope": 7, "text": "schema_version = 1"}
     assert client.post(url, json=payload).status_code == 403
     def allow_wq(feature, *, wd):
         assert feature == "weppwq"
@@ -1230,9 +1230,10 @@ def test_water_quality_inputs_follow_beta_mod_and_persist(project_client, monkey
     monkeypatch.setattr(project_module, "require_feature", allow_wq)
     assert client.post(url, json=payload).status_code == 403
     RonStub.getInstance(wd)._mods = ["weppwq"]
+    assert client.post(url, json={**payload, "text": "old positional manifest"}).status_code == 400
     assert client.post(url, json=payload).status_code == 200
     saved = WeppWq.load_detached(wd)
-    assert saved.controls == {"7": "chemistry inputs\n"}
+    assert saved.controls == {"7": "schema_version = 1\n"}
     base = Path(wd) / "p7.wq"
     base.write_text("base")
     scenario = Path(wd) / "scenario"
@@ -1245,7 +1246,7 @@ def test_water_quality_inputs_follow_beta_mod_and_persist(project_client, monkey
         link = scenario / source.name
         link.symlink_to(source)
         inherited_outputs.append((source, link))
-    assert Path(saved.materialize(7, scenario)).read_text() == "chemistry inputs\n"
+    assert Path(saved.materialize(7, scenario)).read_text() == "schema_version = 1\n"
     assert base.read_text() == "base"
     for source, link in inherited_outputs:
         assert not link.is_symlink()

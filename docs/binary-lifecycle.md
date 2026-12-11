@@ -128,6 +128,9 @@ a separately governed and verified signature over the sidecar.
 
 ## Vendored WEPP Release Log
 
+On December 10, 2026 both Palouse Agriculture presets adopted `wepp_261210_wqbeta6` and the seven presets previously using `wepp_261207` adopted `wepp_261210`. Each dated alias is byte-identical to its beta 6 counterpart with WQ disabled by its own sidecar. The paired reader comes from wepppyo3 commit `f0677d5a8e283337f14ddcee7d7e2129559afe1b`. [Binary metadata](../wepp_runner/bin/wepp_261210_wqbeta6.json) · [Integration evidence](work-packages/20261210_palouse_beta6_integration/tracker.md)
+
+
 WEPP 261010 pairs the model with the existing component-v3 native reader.
 See [the v3 compatibility contract](schemas/pass-components-v3-contract.md).
 Regenerate every contributing PASS file with the same selected build; do not

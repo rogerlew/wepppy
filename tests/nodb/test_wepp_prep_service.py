@@ -91,6 +91,7 @@ class _DummyWeppPrepHillslopes:
         self.class_name = "Wepp"
         self.logger = _DummyLogger()
         self.wd = "/tmp/test-wd"
+        self.mods = []
         self.multi_ofe = True
         self.run_frost = False
         self.run_baseflow = False

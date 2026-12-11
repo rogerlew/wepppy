@@ -4,7 +4,7 @@ WEPP-WQ is the water-quality version of the Water Erosion Prediction Project. It
 
 ## Palouse Agriculture
 
-In a **Palouse Agriculture** project, the crop treatment you select in **Landuse** supplies the fertilizer schedule. Run the project, then use **Omni Scenarios → Agriculture** to compare treatments. The project prepares the water-quality inputs for you. The Palouse guide walks you through a wheat–lentil comparison and shows how to read the cost and nutrient results. [Compare rotations, tillage, and nitrogen rates in Palouse Agriculture](../../../../nodb/mods/palouse_ag/ENDUSER.md)
+In a **Palouse Agriculture** project, the crop treatment you select in **Landuse** supplies the fertilizer schedule. Run the project, then use **Omni Scenarios → Agriculture** to compare treatments. New Palouse Agriculture projects select beta 6 and prepare schema 1 TOML inputs for you. For existing projects select beta 6, then rerun the parent and its Agriculture scenarios. The Palouse guide walks you through a wheat–legume comparison and shows how to read the cost and nutrient results. [Compare rotations, tillage, and nitrogen rates in Palouse Agriculture](../../../../nodb/mods/palouse_ag/ENDUSER.md)
 
 ## View results on the map
 
@@ -23,42 +23,46 @@ Use the manual **WEPP-WQ** editor when you have chemical management and soil che
 2. Choose **New hillslope input**. Enter the **WEPP hillslope ID** and paste the control text that lists the files for that hillslope. WEPP and TOPAZ use different hillslope numbers. [Find the WEPP hillslope ID](wepp-model.md#topaz-ids-and-wepp-ids)
 3. Place the referenced files where the model can read them. When preparing the run, WEPPcloud writes the control file to `wepp/runs/p<ID>.wq` in the selected project or scenario. Relative paths start in that file’s directory. Put `cropReferenceNumbers.dat` there as well so the model can match crop names to the crop database.
 4. Choose **Save hillslope input**. Its ID appears under **Saved hillslope inputs**, where you can select it to make changes. **Remove saved input** removes the selection for that hillslope. Turning off the module keeps the saved settings.
-5. In **WEPP Advanced Options → WEPP Exec**, select the water-quality executable **wepp_261204_wqbeta5** and choose **Run WEPP**. The model checks the listed files and soil layers when the run starts. Hillslopes without a saved input still produce ordinary WEPP results.
+5. In **WEPP Advanced Options → WEPP Exec**, select the water-quality executable **wepp_261210_wqbeta6** and choose **Run WEPP**. The model checks the listed files and soil layers when the run starts. Hillslopes without a saved input still produce ordinary WEPP results.
 
 ## What goes in a hillslope input?
 
 Supply the crop, pesticide, and fertilizer databases, plus a file for nutrients deposited from the atmosphere. For each hillslope segment, called an **overland flow element (OFE)**, supply the chemical management file with its application schedule and the soil chemistry file with its starting nutrient amounts and transport settings.
 
-After each segment’s soil chemistry filename, enter the share of buried crop residue assigned to each active soil layer, starting at the surface. Use one fraction per layer. The fractions must add to one. For example, `0.25 0.75` places 25% of the buried residue in the first layer and 75% in the second. If a third layer receives none, enter `0.25 0.75 0`.
+The hillslope control (.wq) and soil chemistry (.chm) require schema 1 TOML. Replace saved positional controls and chemistry files before rerunning. The .chmmgt schedule keeps its existing format.
 
 ## Example control text
 
-This example describes one hillslope segment with two active soil layers. Replace the example filenames with your own. Keep the header lines and their order because the model reads each entry by its position. For additional segments, update the OFE count and repeat the final six lines for each segment in hillslope order.
+This .wq puts all buried residue in the first of three layers. Supply one numbered [[ofe]] table per segment.
 
-```text
-WEPP-WQ
-Continuous hillslope
-Chemical input files
-Crop, pesticide and fertilizer databases
-One filename per line
-Database filenames follow
-crop.dat
-pest.dat
-fert.dat
-Atmospheric deposition
-One filename
-Atmospheric filename follows
-atmosphere.dat
-Hillslope configuration
-Number of OFEs
-OFE count follows
-1
-OFE 1
-Management, soil chemistry and residue fractions
-OFE inputs follow
-management-1.dat
-soil-chemistry-1.dat
-0.25 0.75
+```toml
+schema_version = 1
+
+[files]
+crop_database = "crop"
+pesticide_database = "pest"
+fertilizer_database = "fert"
+atmospheric_deposition = "air"
+
+[denitrification]
+model = "stock"
+stock_rate = 0.8
+soiln_rate = 0.0006
+
+[[ofe]]
+id = 1
+management = "manage"
+soil_chemistry = "p1.chm"
+buried_residue_fractions = [1, 0, 0]
+```
+
+The corresponding p1.chm can use native initialization throughout:
+
+```toml
+schema_version = 1
+[parameters]
+rtn = 0.02
+rtof = 0.5
 ```
 
 ## Results and supported inputs
@@ -70,6 +74,8 @@ For analysis across hillslopes, open `wepp/output/interchange/H.wq.daily.parquet
 This beta supports scheduled fertilizer and pesticide applications in continuous hillslope runs. Use the same number of active soil layers in every segment throughout the run. Automatic fertilizer applications, single-storm chemistry, and channel water-quality routing are outside the supported workflow. Check modeled nutrient losses against local observations before using them for a field decision. [Detailed input-file requirements](https://github.com/rogerlew/wepppy/blob/master/docs/schemas/wepp-wq-contract.md)
 
 ## Model studies
+
+The beta 6 report explains soil temperature, crop uptake, denitrification and the multi-site calibration. [WEPP-WQ beta 6 release report (PDF)](/weppcloud/static/reports/wepp/release-notes/wepp_261210_wqbeta6/wepp_261210_wqbeta6_release-notes-r1.0.pdf)
 
 The beta 5 study describes Palouse management assumptions and compares modeled losses with measurements at an Indiana site before and after calibration. [WEPP-WQ beta 5 release report (PDF)](/weppcloud/static/reports/wepp/release-notes/wepp_261204_wqbeta5/wepp_261204_wqbeta5_release-notes-r1.0.pdf) · [Beta 5 report files and checksums](/weppcloud/static/reports/wepp/release-notes/wepp_261204_wqbeta5/publication-manifest-r1.0.json)
 

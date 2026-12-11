@@ -72,6 +72,28 @@ class WeppPrepService:
             wepp._prep_managements(translator)
             wepp._prep_soils(translator, max_workers=max_workers)
 
+        if "palouse_ag" in (wepp.mods or ()):
+            from wepppy.nodb.mods.palouse_ag.calibration import apply_prepared_calibration, calibration_snapshot
+
+            lookup, _ = calibration_snapshot(wepp.wd)
+            landuse = wepp.landuse_instance
+            treatments = landuse.agriculture_treatments()
+            for hill, key in landuse.domlc_d.items():
+                if str(key) not in treatments:
+                    continue
+                keys = [str(key)]
+                source = None
+                if wepp.multi_ofe and lookup["profiles"]:
+                    soils = wepp.soils_instance
+                    summary = soils.soils[soils.domsoil_d[str(hill)]]
+                    source = wepp_module.materialize_input_file(wepp.wd, f"soils/{summary.fname}",
+                                                               purpose="palouse-soil-calibration")
+                if wepp.multi_ofe:
+                    assigned = landuse.domlc_mofe_d[str(hill)]
+                    keys = [str(assigned[i]) for i in sorted(assigned, key=int)]
+                apply_prepared_calibration(wepp.runs_dir, translator.wepp(top=int(hill)), keys, lookup,
+                                           source_soil=source)
+
         if cli_relpath == "":
             wepp._prep_climates(translator)
 

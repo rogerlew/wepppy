@@ -4,6 +4,7 @@ import re
 from uuid import uuid4
 
 from wepppy.query_engine import request_catalog_refresh
+from wepppy.wepp.wq_manifest import ordered_ofes, parse_wq_manifest
 from ._rust_interchange import call_wepppyo3_interchange, version_args
 
 DATASET = "H.wq.daily.parquet"
@@ -29,12 +30,12 @@ def _source(control: Path) -> tuple[int, str, int, int, list[int]]:
         raise ValueError(f"Hillslope {hill}, {daily}, record 1: selected chemistry must be run-local")
     source = control
     try:
-        # Forest skips three heading records for each management/soil/fractions block.
-        lines = control.read_text().splitlines()
-        ofes = int(lines[16].split()[0])
-        layers = [len(lines[22 + 6 * i].split()) for i in range(ofes)]
-        if ofes <= 0 or min(layers) < 1:
-            raise ValueError("empty OFE or layer block")
+        layers = []
+        for ofe in ordered_ofes(parse_wq_manifest(control.read_text())):
+            fractions = ofe.get("buried_residue_fractions")
+            if not isinstance(fractions, list) or not fractions:
+                raise ValueError("Expected buried_residue_fractions for every OFE.")
+            layers.append(len(fractions))
         # Both continuous runner templates end in climate, soil, irrigation, years, routing.
         source = control.with_suffix(".run")
         records = [line.partition("#")[0].strip() for line in source.read_text().splitlines()]

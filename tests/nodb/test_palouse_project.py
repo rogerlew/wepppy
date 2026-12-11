@@ -28,13 +28,13 @@ def test_palouse_snapshot_initializes_required_controllers(tmp_path, monkeypatch
     assert options["82"].endswith("Reference N")
     expected = {
         f"{crop}, {frequency} fallows in 10, {till}, {level} N"
-        for frequency, crop in ((2, "Grain/lentil"), (3, "Grain"), (5, "Grain"))
+        for frequency, crop in ((2, "Grain/legume"), (3, "Grain"), (5, "Grain"))
         for till in ("No-till", "Mulch till", "Conv. till")
         for level in ("Reference", "Reduced")
     }
     keys = [*range(231, 237), *range(241, 253)]
     assert {options[str(key)] for key in keys} == expected
-    assert Wepp.getInstance(wd).wepp_bin == "wepp_261204_wqbeta5"
+    assert Wepp.getInstance(wd).wepp_bin == "wepp_261210_wqbeta6"
     assert Soils.getInstance(wd).ksflag == 1
     with ron.locked():
         ron._mods = [mod for mod in ron.mods if mod != "weppwq"]
@@ -79,7 +79,7 @@ def test_saved_palouse_beta3_requires_a_paired_rerun(tmp_path):
                        None, None, tmp_path, "", None)
 
 
-@pytest.mark.parametrize("binary", ["wepp_261202_wqbeta4", "wepp_261204_wqbeta5"])
+@pytest.mark.parametrize("binary", ["wepp_261210_wqbeta6"])
 def test_palouse_rejects_an_interchange_without_gregorian_exports(tmp_path, binary, monkeypatch):
     from types import SimpleNamespace
     from wepppy.nodb.mods.weppwq.palouse import prepare_inputs
@@ -100,10 +100,10 @@ def test_fertilizer_price_reads_legacy_and_preserves_concurrent_controller_field
     snapshot = WeppWq.load_detached(wd)
     assert snapshot.nitrogen_fertilizer_price_usd_per_kg_n == pytest.approx(1.19 / 0.45359237)
     assert path.read_bytes() == original
-    controller.set_control("1", "new control")
+    controller.set_control("1", "schema_version = 1")
     snapshot.set_nitrogen_fertilizer_price(0)
     saved = WeppWq.load_detached(wd)
-    assert saved.controls == {"1": "new control\n"}
+    assert saved.controls == {"1": "schema_version = 1\n"}
     assert saved.nitrogen_fertilizer_price_usd_per_kg_n == 0
     before_invalid = path.read_bytes()
     for invalid in ("", None, True, "2.0", -1, float("inf"), float("nan")):

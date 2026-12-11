@@ -387,7 +387,7 @@ class OmniCloneContrastService:
                 dst = _join(new_wd, fn)
                 if not _exists(dst):
                     _symlink_relative_to_destination(src, dst)
-            elif fn in ["disturbed", "rap"]:
+            elif fn in ["disturbed", "rap", "palouse_ag"]:
                 src = _join(wd, fn)
                 dst = _join(new_wd, fn)
                 if not _exists(dst):

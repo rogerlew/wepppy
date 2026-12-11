@@ -656,7 +656,9 @@ def _select_wepp_binary_path(wepp_bin, *, prefer_hill):
 def _binary_supports_wq(binary):
     metadata = _load_binary_release_metadata(binary) or {}
     features = metadata.get("features")
-    return isinstance(features, dict) and features.get("wq_supported") is True
+    return (isinstance(features, dict) and features.get("wq_supported") is True
+            and features.get("wq_manifest_schema_version") == 1
+            and features.get("wq_soil_chemistry_schema_version") == 1)
 
 
 def hillslope_supports_wq(wepp_bin):

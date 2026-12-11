@@ -234,6 +234,9 @@ def test_wq_selection_is_per_invocation(monkeypatch, tmp_path):
     digest = module._collect_binary_identity(str(binary))["binary_sha256"]
     metadata = {"features": {"wq_supported": True}, "sha256": digest}
     monkeypatch.setattr(module, "_load_binary_release_metadata", lambda _: metadata)
+    with pytest.raises(ValueError, match="lacks WEPP WQ support"):
+        module._hillslope_environment(command, tmp_path, deck, manifest.name)
+    metadata["features"].update(wq_manifest_schema_version=1, wq_soil_chemistry_schema_version=1)
     env = module._hillslope_environment(command, tmp_path, deck, manifest.name)
     assert env["WEPP_WQ_CONFIG"] == str(manifest)
     assert "WEPP_WQ_BUDGET_FILE" not in env

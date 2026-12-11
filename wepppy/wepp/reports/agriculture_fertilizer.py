@@ -8,6 +8,7 @@ from datetime import date, timedelta
 from functools import lru_cache
 from pathlib import Path
 
+from wepppy.wepp.wq_manifest import ordered_ofes, parse_wq_manifest
 from wepppy.wepp.interchange.hill_chemistry import _source
 from wepppy.wepp.management.managements import WEPPPY_MAN_DIR, SectionType
 from wepppy.wepp.management.pmetpara import _read_prepared_management
@@ -23,11 +24,9 @@ def _local_file(directory: Path, name: str) -> Path:
 
 def _strip_layout(runs: Path, hill_id: int, manifest):
     """Validate the homogeneous cropped area and optional terminal grass strip."""
-    count = int(manifest[16])
-    if count < 1 or len(manifest) != 17 + 6 * count:
-        raise ValueError("Incomplete Palouse OFE manifest.")
-    schedules = [_local_file(runs, manifest[20 + 6 * index].strip()).read_text().splitlines()
-                 for index in range(count)]
+    ofes = ordered_ofes(manifest)
+    count = len(ofes)
+    schedules = [_local_file(runs, row["management"]).read_text().splitlines() for row in ofes]
     grass = schedules[-1][2] == "Unfertilized grass"
     cropped = count - int(grass)
     if not cropped or any(schedule != schedules[0] for schedule in schedules[:cropped]):
@@ -62,13 +61,13 @@ def _strip_layout(runs: Path, hill_id: int, manifest):
 
 
 def _applications(runs: Path, hill_id: int, cropped_fractions=None):
-    manifest = _local_file(runs, f"p{hill_id}.wq").read_text().splitlines()
+    manifest = parse_wq_manifest(_local_file(runs, f"p{hill_id}.wq").read_text())
     schedule, fraction = _strip_layout(runs, hill_id, manifest)
     if cropped_fractions is not None:
         cropped_fractions[hill_id] = fraction
     grades = {}
     analyses = {}
-    for index, line in enumerate(_local_file(runs, manifest[8].strip()).read_text().splitlines()[10:], 1):
+    for index, line in enumerate(_local_file(runs, manifest["files"]["fertilizer_database"]).read_text().splitlines()[10:], 1):
         columns = line.split()
         if len(columns) != 10 or int(columns[0]) != index:
             raise ValueError("Invalid native fertilizer product table.")

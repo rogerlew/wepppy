@@ -20,9 +20,11 @@ def _write_case(project, treatment_id):
     runs.mkdir(parents=True)
     catalog = json.loads((DATA / "palouse_agriculture_map.json").read_text())
     treatment = catalog[treatment_id]
-    manifest = ["Palouse"] * 6 + ["crop", "pest", "fert"] + ["Atmosphere"] * 3 + ["palouse.air"]
-    manifest += ["Number of OFEs"] * 3 + ["1"] + ["Management"] * 3 + ["p1.chmmgt", "p1.chm", "1"]
-    (runs / "p1.wq").write_text("\n".join(manifest) + "\n")
+    (runs / "p1.wq").write_text(
+        'schema_version = 1\n[files]\nfertilizer_database = "fert"\n'
+        '[[ofe]]\nid = 1\nmanagement = "p1.chmmgt"\nsoil_chemistry = "p1.chm"\n'
+        'buried_residue_fractions = [1]\n'
+    )
     copyfile(DATA / "Palouse" / "wq" / "fert", runs / "fert")
     copyfile(DATA / treatment["ManagementFile"], runs / "p1.man")
     (runs / "p1.cli").write_text("5.32300\n1 0 0\nStation\nHeader\n46 -117 777 40 2008 2\n")
@@ -130,3 +132,28 @@ def test_accounting_year_identity_excludes_changes_in_other_years(tmp_path):
     changed = {}
     fertilizer_series(tmp_path, 1, treatment, YEARS, annual_identities=changed)
     assert changed == {2009: original[2009]}
+
+
+def test_reverse_manifest_order_preserves_crop_and_toe_fertilizer(tmp_path):
+    from wepppy.nodb.mods.palouse_ag.buffer import segment_toe
+    from wepppy.topo.watershed_abstraction.slope_file import SlopeFile
+    from wepppy.wepp.management.managements import get_management_summary
+    from wepppy.wepp.management.utils import ManagementMultipleOfeSynth
+    from wepppy.wepp.reports.agriculture_fertilizer import _applications
+
+    runs, _ = _write_case(tmp_path, "222")
+    plants = [get_management_summary(key, "palouse-agriculture").get_management() for key in ("222", "200")]
+    ManagementMultipleOfeSynth(plants, deduplicate_scenarios=True).write(str(runs / "p1.man"), sim_years=2)
+    slope = tmp_path / "one.slp"
+    slope.write_text("97.5\n1\n0 12\n2 100\n0, 0.08 1, 0.04\n")
+    segment_toe(SlopeFile(str(slope)), 100, 10, 2, dst_fn=str(runs / "p1.slp"))
+    grass = {"level": "Unfertilized grass", "phases": [{"applications": []}]}
+    (runs / "toe.chmmgt").write_text(chemical_management(grass, 2008, 2, {5: 0.34}))
+    p = runs / "p1.wq"
+    header, cropped = p.read_text().split("[[ofe]]")
+    toe = cropped.replace("id = 1", "id = 2").replace("p1.chmmgt", "toe.chmmgt").replace("p1.chm", "toe.chm")
+    p.write_text(header + "[[ofe]]" + toe + "[[ofe]]" + cropped)
+    fractions = {}
+    events, _ = _applications(runs, 1, fractions)
+    assert sum(events.values()) == pytest.approx(100.87660406)
+    assert fractions == {1: pytest.approx(0.9)}

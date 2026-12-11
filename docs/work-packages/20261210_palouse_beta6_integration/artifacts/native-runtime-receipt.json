@@ -1,0 +1,186 @@
+{
+  "binaries": {
+    "wepp_261210": "9ff0f7b24adc62894299a27f892680a4d26b8e45ef8010f01f91461393626dab",
+    "wepp_261210_hill": "cee7ec692fd4b56a84959326d4c190a6da609ff11050f908a60fbbbaf6268eda",
+    "wepp_261210_wqbeta6": "9ff0f7b24adc62894299a27f892680a4d26b8e45ef8010f01f91461393626dab",
+    "wepp_261210_wqbeta6_hill": "cee7ec692fd4b56a84959326d4c190a6da609ff11050f908a60fbbbaf6268eda"
+  },
+  "interchange": {
+    "interchange_linux_py312_sha256": "99aab19b5c86d0407fa1e88460ef24e0bb9a1bcccbaa57bf213dc2bf8b2d28d4",
+    "interchange_source": "f0677d5a8e283337f14ddcee7d7e2129559afe1b",
+    "release_notes": "wepp_261210_wqbeta6_release_notes.md"
+  },
+  "compose_preflight_services": {
+    "weppcloud": {
+      "uid": 1000,
+      "gid": 993,
+      "result": "passed"
+    },
+    "rq-worker": {
+      "uid": 1000,
+      "gid": 993,
+      "result": "passed"
+    }
+  },
+  "regional": {
+    "ordinary": {
+      "H.pass.parquet_rows": 3285,
+      "chnwb.parquet_rows": 1095,
+      "H.wq.daily.parquet_rows": 10950,
+      "hbp_minor_by_hillslope": [
+        0,
+        0,
+        0
+      ],
+      "downstream_sha256": {
+        "H3.hbp": "73e6af463a94236cddd69999d143732b6d4bc994871b08fea6e56bc88e2acdf6",
+        "H1.hbp": "97af714321a626756fb840385e9cba1b69aab7d2501a6d12d01948c3aa773369",
+        "H2.hbp": "e3d6147b2ca05caf25c96ec9b44710fdcf9934c7edbc9d10097a17139ee0fdaa",
+        "H.wq.daily.parquet": "a3f354688b3740548d2ffd8cbc99edbe96436af2db78d03f3fdbdc0722f2c1f6",
+        "chnwb.parquet": "02ffebaa6811eeb22af8e455474da2977d3fe0320e8530031dc269ba1d66520b",
+        "H.pass.parquet": "07fdd79483e2788bb9d89ed5476e189ae9cce3034d9e37107c8a2f05d610d003"
+      },
+      "nutrient_budgets": {
+        "1": {
+          "residual_kg": -0.002048359487162088,
+          "max_daily_abs_kg_ha": 1.3820186723023653e-05
+        },
+        "2": {
+          "residual_kg": -0.08079652784209657,
+          "max_daily_abs_kg_ha": 3.2968750019790605e-05
+        }
+      },
+      "burial": {
+        "1-N": {
+          "checked_days": 1095,
+          "nonzero_days": 0
+        },
+        "1-P": {
+          "checked_days": 1095,
+          "nonzero_days": 0
+        }
+      },
+      "cropped_fraction": 1.0,
+      "chemistry_sha256": {
+        "p2.wq": "2f60a6da7aea99f4829c18247feb1def96aa9b4b948d194a6d14a2b0a7e9e656",
+        "p2.chm": "179eff149c97d83da94637dbd2f443c739efa716a373a99d0275c924b381866f",
+        "p2.chmmgt": "cce14b9acf7dcaae80533ee4d1dbc4c6cc05b3ffe0d9f98ee24293c31416a018",
+        "budget.csv": "b90d5fffa26c7f6c046df6df92e95aa47b3b1995caa2f920aa3cf7c09852abef",
+        "p2.wq.dailyChemicals.txt": "84d285b24089eda5ace658b23976dd1641c1d68dee95bdd99c8679ab7dda8577"
+      }
+    },
+    "mofe": {
+      "H.pass.parquet_rows": 3285,
+      "chnwb.parquet_rows": 1095,
+      "H.wq.daily.parquet_rows": 21900,
+      "hbp_minor_by_hillslope": [
+        0,
+        1,
+        0
+      ],
+      "downstream_sha256": {
+        "H3.hbp": "73e6af463a94236cddd69999d143732b6d4bc994871b08fea6e56bc88e2acdf6",
+        "H1.hbp": "97af714321a626756fb840385e9cba1b69aab7d2501a6d12d01948c3aa773369",
+        "H2.hbp": "d66181df80845cd24569c073195df4637eb010bb4dd2a98330dc67daffc66ac8",
+        "H.wq.daily.parquet": "a686c5acd76bfaa962dda0b222e13d35c76d97e31231e90dca008f5876c6d587",
+        "chnwb.parquet": "c8381f797accaf92cca65d9e4de6ef14f0c730ad35608d52f6f8e63c1717ba6e",
+        "H.pass.parquet": "f462fb6b06972789192359720324b7eb5a1f6c72f6eb31d3b64c47943fc211e0"
+      },
+      "nutrient_budgets": {
+        "1": {
+          "residual_kg": -0.0016352284083041013,
+          "max_daily_abs_kg_ha": 1.3660705008078367e-05
+        },
+        "2": {
+          "residual_kg": -0.07942986384560413,
+          "max_daily_abs_kg_ha": 5.937316871765457e-05
+        }
+      },
+      "burial": {
+        "1-N": {
+          "checked_days": 1095,
+          "nonzero_days": 0
+        },
+        "1-P": {
+          "checked_days": 1095,
+          "nonzero_days": 0
+        },
+        "2-N": {
+          "checked_days": 1095,
+          "nonzero_days": 0
+        },
+        "2-P": {
+          "checked_days": 1095,
+          "nonzero_days": 0
+        }
+      },
+      "cropped_fraction": 0.9264164827078735,
+      "chemistry_sha256": {
+        "p2.wq": "7ec13d25143b90d474509cdb143fd8596d9eb803b4eff45151683a3b0bbdee05",
+        "p2.ofe2.chm": "26f3d65e29e6abf54c18cfb15b14769bddba8736fc4a980bb62e6c2e9fe1fefb",
+        "p2.chm": "179eff149c97d83da94637dbd2f443c739efa716a373a99d0275c924b381866f",
+        "p2.chmmgt": "cce14b9acf7dcaae80533ee4d1dbc4c6cc05b3ffe0d9f98ee24293c31416a018",
+        "p2.ofe2.chmmgt": "71e90e0fc262458e5a52e6faed8cd95e82e954015991d77ef7e4a2f85187bd5b",
+        "budget.csv": "9f68f0fc4d902a6b8b97fa8b6042bfca3d43d23ddfefddec0dc06ed4c10e17bf",
+        "p2.wq.dailyChemicals.txt": "682e018cb1955d97a1feab657367d5d813f1593db61559eb0a6c2871f5be920d"
+      },
+      "toml_ofe_ids": [
+        2,
+        1
+      ],
+      "toe_initial_nitrate_mg_kg": [
+        0,
+        -1,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "alias": {
+      "H.pass.parquet_rows": 3285,
+      "chnwb.parquet_rows": 1095,
+      "H.wq.daily.parquet_rows": null,
+      "hbp_minor_by_hillslope": [
+        0,
+        0,
+        0
+      ],
+      "downstream_sha256": {
+        "H3.hbp": "73e6af463a94236cddd69999d143732b6d4bc994871b08fea6e56bc88e2acdf6",
+        "H1.hbp": "97af714321a626756fb840385e9cba1b69aab7d2501a6d12d01948c3aa773369",
+        "H2.hbp": "f3592e9850696a21e3115eae8baeedf6fb4f207c53d65480b7f72360e4fd0370",
+        "chnwb.parquet": "4aa2e9abadd07a2f05eee13756309aab67049c7610708e12285ec46fbffa1a99",
+        "H.pass.parquet": "40395dc0f9243d49b5496541e3da641b86af38ba1494fc792745f04573068f7c"
+      }
+    }
+  },
+  "return_only": {
+    "wepp_261210": {
+      "H.pass.parquet_rows": 1098,
+      "chnwb.parquet_rows": 366,
+      "minor": 1,
+      "date": "2016-01-01",
+      "source_rain_m3": 0.0,
+      "source_rain_peak_m3_s": 0.0,
+      "source_return_m3": 155.439362,
+      "pass_runvol_m3": 155.439361572,
+      "channel_upstream_inflow_mm": 3240.023
+    },
+    "wepp_261210_wqbeta6": {
+      "H.pass.parquet_rows": 1098,
+      "chnwb.parquet_rows": 366,
+      "minor": 1,
+      "date": "2016-01-01",
+      "source_rain_m3": 0.0,
+      "source_rain_peak_m3_s": 0.0,
+      "source_return_m3": 155.439362,
+      "pass_runvol_m3": 155.439361572,
+      "channel_upstream_inflow_mm": 3240.023
+    }
+  }
+}

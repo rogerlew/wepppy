@@ -340,7 +340,7 @@ def test_water_quality_manifest_selection_follows_mod_state(tmp_path, monkeypatc
     runs.mkdir(parents=True)
     ron = Ron(wd, "canada-wbt-mofe.cfg", initialize_components=False)
     wq = WeppWq(wd, "canada-wbt-mofe.cfg")
-    wq.set_control(7, "test inputs")
+    wq.set_control(7, "schema_version = 1")
     ids = ["7", "9"]
     wepp = SimpleNamespace(
         class_name="Wepp", logger=logging.getLogger(__name__), watershed_instance=_DummyWatershed(ids),
@@ -362,7 +362,7 @@ def test_water_quality_manifest_selection_follows_mod_state(tmp_path, monkeypatc
     WeppRunService().run_hillslopes(wepp)
     assert selections == {7: (str(runs / "p7.wq"), 1800), 9: (None, 1800)}
     assert (runs / "wq-selected-hillslopes.txt").read_text() == "7\n"
-    assert (runs / "p7.wq").read_text() == "test inputs\n"
+    assert (runs / "p7.wq").read_text() == "schema_version = 1\n"
     with ron.locked():
         ron._mods.remove("weppwq")
     WeppRunService().run_hillslopes(wepp)

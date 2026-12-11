@@ -4,6 +4,7 @@ import os
 import tempfile
 from pathlib import Path
 
+from wepppy.wepp.wq_manifest import parse_wq_manifest
 from wepppy.nodb.base import NoDbBase, NoDbStaleWriteError
 
 
@@ -78,6 +79,8 @@ class WeppWq(NoDbBase):
             raise ValueError("Enter a positive WEPP hillslope ID.")
         if text is not None and (not isinstance(text, str) or not text.strip()):
             raise ValueError("Enter WQ control text before saving.")
+        if text is not None:
+            parse_wq_manifest(text)
         with self.locked():
             if text is None:
                 self._controls.pop(str(int(key)), None)
@@ -88,6 +91,7 @@ class WeppWq(NoDbBase):
         text = self._controls.get(str(int(hillslope)))
         if text is None:
             return None
+        parse_wq_manifest(text)
         destination = Path(runs_dir) / f"p{int(hillslope)}.wq"
         fd, name = tempfile.mkstemp(dir=runs_dir, suffix=".wq.tmp")
         try:
