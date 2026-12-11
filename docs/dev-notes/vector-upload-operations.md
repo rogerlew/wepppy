@@ -24,6 +24,10 @@ keep their established layout. Both settings must establish that a destination
 is outside the ledger; missing settings do not imply external storage. Known
 offline profile exports are explicitly designated by their existing callers.
 
+Restoring an archive containing retained uploads requires both filesystem settings,
+even when the destination has no uploads yet. If either setting is missing, restore
+rejects the archive before creating a project lock file or replacing any files.
+
 Before deploying the receiver changes or enabling `VECTOR_UPLOAD_BINARY_ENABLED`, run
 `tools/check_vector_upload_readiness.py` in the receiver's configured runtime.
 It checks filesystem identity, private writes, initialized accounting, pending

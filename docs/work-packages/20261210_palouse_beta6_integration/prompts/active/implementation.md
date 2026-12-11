@@ -8,6 +8,7 @@
 - [x] Implemented soil/crop lookup and completed three 384-case grids plus independent field and mechanism checks. Recorded provisional field fits for all 32 keys.
 - [x] Regenerated the source regional edition and its figures.
 - [x] Verified the Usersum vendor readback, filter-strip compatibility, and both figure files.
+- [x] Reproduced nine archive and dashboard failures on master. Added read-only restore admission before the project lock and updated the dashboard fixture to supply reference overlays.
 - [ ] Integrate to master after the final gate and exact-commit owner approval for the image workflow pin.
 
 ## Surprises & Discoveries

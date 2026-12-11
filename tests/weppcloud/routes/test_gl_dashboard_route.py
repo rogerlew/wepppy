@@ -88,7 +88,7 @@ def gl_dashboard_client(monkeypatch: pytest.MonkeyPatch, tmp_path):
     class DummyRon:
         @staticmethod
         def getInstance(wd: str):
-            return type("RonObj", (), {"map": None})()
+            return type("RonObj", (), {"map": None, "reference_overlays": []})()
 
     class DummyClimate:
         @staticmethod
@@ -123,6 +123,7 @@ def test_gl_dashboard_context_includes_batch_mode_flag(gl_dashboard_client) -> N
     assert kwargs["runid"] == "run-123"
     assert kwargs["config"] == "cfg"
     assert kwargs["mode"] == "run"
+    assert kwargs["reference_overlays"] == []
     assert kwargs["batch"] is None
     assert kwargs["batch_mode_enabled"] is True
     assert kwargs["output_scope"] == "baseline"

@@ -721,6 +721,15 @@ def restore_archive_rq(runid: str, archive_name: str, *, runtime: ArchiveRuntime
 
         runtime.publish_status(status_channel, f"Preparing to restore from {archive_name}")
 
+        if not retention_configured:
+            # The catalog guard creates a project lock file. Reject incoming
+            # evidence first, then revalidate the archive under the guard.
+            with runtime.zip_file_cls(archive_path, mode="r") as candidate:
+                members, _, _ = _collect_restore_members(candidate, wd)
+                if any("vector_upload_attempts" in relative.parts for _, _, relative in members):
+                    retention_identity_failed = True
+                    raise RuntimeError("Vector evidence retention identity is not configured")
+
         authority_wd = runtime.project_config_authority_wd(runid)
         with ExitStack() as restore_guards:
             restore_guards.enter_context(catalog_lifecycle_guard(wd, reject_active_fork_writer=True))
