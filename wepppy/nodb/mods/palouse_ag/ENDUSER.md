@@ -2,6 +2,10 @@
 
 **Palouse Agriculture** is a WEPPcloud interface for modeling dryland farming in a watershed. It uses the water-quality version of the Water Erosion Prediction Project (WEPP-WQ) to estimate runoff, sediment delivery, and nitrogen and phosphorus losses from hillslopes. To choose a starting rotation, the interface uses the USDA Agricultural Research Service’s agroecological classes, mapped by the Cook Agronomy Farm Long-Term Agroecosystem Research (LTAR) site. You can compare that rotation with another, or keep it and change tillage or fertilizer.
 
+**What does WEPP-WQ track?** As crop residues and soil organic matter decompose, they release nutrients that crops can take up. The model tracks nitrogen and phosphorus supplied by fertilizer, nitrogen fixed by legumes, and nitrogen returned to the atmosphere through denitrification. Alongside grain yield (bu/ac), runoff depth and sediment delivery, you can compare how much nitrogen and phosphorus leaves each hillslope dissolved in runoff, attached to sediment, or in water moving below the soil profile. The annual nutrient maps report each pathway in kg of nutrient per hectare per year. [WEPP-WQ results and map guide](../../../weppcloud/routes/usersum/weppcloud/wepp-wq.md)
+
+**Using an (Un)Disturbed interface without WEPP-WQ?** The US Disturbed management map offers its own winter wheat–spring barley–field pea rotation under conventional tillage, mulch tillage and no-till. Its standard-WEPP study reports grain yield, runoff, on-site erosion and sediment delivery for those three managements. [Annual crop results for the (Un)Disturbed interfaces](../../../weppcloud/routes/usersum/vendor/wepppy-palouse/docs/work-packages/20261211_disturbed_palouse_annual/artifacts/report.md)
+
 This guide compares two nitrogen (N) rates for winter wheat grown in rotation with spring legumes. How much would cutting the wheat rate save per acre, and how would modeled nutrient losses change on the same land? Bring field records to check the starting management, and a local fertilizer quote and wheat price to interpret the costs.
 
 ## Start a project and delineate your watershed

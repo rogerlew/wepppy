@@ -655,6 +655,16 @@ docs:
     audience_tags: [user]
     status: active
     nav_key: usersum.source.palouse_buffer_study
+  - doc_id: usersum.source.disturbed_annual_crop_study
+    source: vendor
+    vendor_id: wepppy-palouse
+    rel_path: wepppy/weppcloud/routes/usersum/vendor/wepppy-palouse/docs/work-packages/20261211_disturbed_palouse_annual/artifacts/report.md
+    title: Annual wheat, barley, and pea in (Un)Disturbed interfaces without WEPP-WQ
+    min_role: user
+    category: source-guides
+    audience_tags: [user]
+    status: active
+    nav_key: usersum.source.disturbed_annual_crop_study
   - doc_id: usersum.source.omni
     source: local
     rel_path: wepppy/nodb/mods/omni/ENDUSER.md
