@@ -333,9 +333,10 @@ def test_palouse_guide_and_help_index_open_regional_study(usersum_client) -> Non
     report = usersum_client.get(target)
     assert report.status_code == 200
     body = report.get_data(as_text=True)
-    assert "720 of 720 seasons" in body
-    assert "tillage-comparisons.png" in body
-    assert 'src="tillage-comparisons.png"' not in body
+    assert "WEPP-WQ beta 6" in body
+    assert "288 site–treatment combinations" in body
+    for filename in ("tillage-comparisons.png", "yield-and-nitrate.png"):
+        assert f'src="/weppcloud/static/reports/wepppy/palouse-agriculture/261210/{filename}"' in body
 
 
 def test_palouse_toe_buffer_section_opens_validation_study(usersum_client) -> None:

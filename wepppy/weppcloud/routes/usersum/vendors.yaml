@@ -53,8 +53,9 @@ vendors:
   - vendor_id: wepppy-palouse
     source_repo_path: /workdir/wepppy
     source_is_usersum_repo: true
-    source_ref: 9bb36e5771e2f63bce66ab76f52f0c1120a159ab
+    source_ref: 76fa8ba8a5334a94212ed8ef24a8b34d7dc72c12
     include_globs:
+      - docs/work-packages/20261210_palouse_beta6_integration/artifacts/regional/report.md
       - docs/work-packages/20261206_palouse_fallow_tillage/artifacts/revision6/regional/report.md
       - docs/investigations/2026-12-09-palouse-filter-strips/report.md
     target_root: wepppy/weppcloud/routes/usersum/vendor/wepppy-palouse
