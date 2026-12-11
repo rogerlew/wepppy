@@ -49,3 +49,30 @@ Use the regional transfer directory created by tools/palouse_beta6_study.py, the
     python barley_means.py barley-harvests.csv barley-means.csv
     python moscow_pea.py TRANSFER moscow-pea.csv
     python pea_calendar.py TRANSFER PEA_STAGE BINARY FOREST/tools/check_wepp_wq_budget.py pea-planting.csv
+
+## Which catalog crops have field support?
+
+The regional matrix covers all 32 managements at Pullman, Moscow and La Crosse. The fit table gives every planted crop and fallow phase separately for each soil, climate and gas mechanism. It includes the scoring-window season count, simulated yield range and mean, and mean March and August nitrate in the upper 600 mm (about two feet). All 2,256 rows have provisional field-fit status. Each simulated climate uses a generated sequence. None has a field record that jointly matches soil, management, weather year, crop yield and seasonal nitrate. Fallow rows have no harvest. [Treatment and crop fit table](calibration/treatment-crop-fit.csv.gz) · [Reproduce both tables](calibration/transfer_fit.py)
+
+For Pullman winter wheat, 140 of 1,968 simulated harvests fell within Erin’s 90–110 bu/acre productive-field band and 304 fell within the 40–50 bu/acre clay-ridge band. These counts include both gas mechanisms and all four soils and repeatedly sample the same weather across treatments. The catalog has no field-position match for assigning either yield target. For Pullman and Moscow barley, field pea and spring legume, the table retains the WSU rotation-trial range in lb/acre at the trial’s unspecified harvest moisture. A separate sensitivity calculation shows where the model sits **if** trial moisture equaled the reporting convention (14.5% barley, 16% field pea, 14% spring legume). Moscow has just one WSU trial season in this series. No local trial range has been assigned at La Crosse. [Field observations and original units](calibration/field-observations.csv)
+
+## What carries forward after a pulse?
+
+The lag table follows 2,592 simulated pulse harvests into the next cereal season. It reports prior fixation and August nitrate, followed by March and August nitrate, cereal uptake and yield. For keys 231, 232 and 241–244, barley occurs twice in each five-year winter wheat, barley, spring legume, barley, fallow sequence. The programmed difference is 60 versus 54 lb N/acre for reference N, and 30 versus 27 for reduced N. The other rotations have no corresponding within-sequence barley comparison. Empty difference fields indicate an unavailable comparison. [Legume-to-cereal season pairs](calibration/legume-next-cereal.csv.gz)
+
+The table below gives the median difference between barley after a spring legume and barley after winter wheat, paired within each soil, management, gas mechanism and five-year sequence. There are 96 pairs per row. Positive March nitrate differences indicate more early-season nitrate in the upper two feet after the legume.
+
+| Climate | Programmed fertilizer reduction (lb N/acre) | March nitrate difference (lb N/acre) | Barley N uptake difference (lb N/acre) | Barley yield difference (bu/acre) |
+|---|---:|---:|---:|---:|
+| Pullman | 6 | −0.9 | −5.4 | −8.9 |
+| Pullman | 3 | +1.5 | −0.5 | −1.7 |
+| Moscow | 6 | −2.0 | −14.0 | −17.8 |
+| Moscow | 3 | −0.9 | −7.1 | −10.0 |
+| La Crosse | 6 | −0.8 | −12.7 | −15.9 |
+| La Crosse | 3 | +2.1 | −2.9 | −2.6 |
+
+The reference program consistently gave a lower median barley yield in the post-legume phase. Weather differs between the two barley years and management assigns different fertilizer amounts by design. This contrast cannot establish how many pounds of fertilizer a preceding legume replaces. Quantifying that credit requires matched weather and fertilizer rate across predecessors, or a field trial measuring cereal response to several rates after each predecessor.
+
+### What the nitrogen ledger can resolve
+
+March and August nitrate snapshots show when the modeled soil contains more or less nitrate. Annual fixation, fertilizer, plant uptake, harvest removal, gas and water losses help interpret those changes. Fixation puts N into the legume. Grain harvest removes part of that N, and the timing of residue decomposition influences when a later crop can access the remainder. The annual ledger tracks boundary flows and has no gross mineralization or immobilization flux. The daily layer file lists nitrate, ammonium and fresh, active and stable organic N pools, but it also lacks those two process fluxes. An organic-pool difference alone mixes residue additions, internal transfers and losses. Neither a measured seasonal mineralization rate nor separate modeled mineralization and immobilization rates can be obtained from these summaries.

@@ -33,7 +33,13 @@ def observations(group, station, crop, samples):
                     & samples.site.str.startswith(station) & (samples.crop == species)]
     if match.empty:
         return {"yield_disposition": "provisional; no local crop range selected"}
-    return {"yield_disposition": "local crop context; trial moisture and field unmatched",
+    # Sensitivity comparison only. The trial report does not give grain moisture.
+    low = match.value.min() / GRAIN[crop][0]
+    high = match.value.max() / GRAIN[crop][0]
+    return {"if_trial_at_convention_low_bu_acre": low,
+            "if_trial_at_convention_high_bu_acre": high,
+            "years_in_band_if_trial_at_convention": group.bu_acre.between(low, high).sum(),
+            "yield_disposition": "local crop context; trial moisture and field unmatched",
             "reference": "WSU rotation Table 1, " + ", ".join(match.field_season.astype(str)),
             "reference_unit": "lb/acre at unstated moisture",
             "reference_low": match.value.min(), "reference_high": match.value.max()}
