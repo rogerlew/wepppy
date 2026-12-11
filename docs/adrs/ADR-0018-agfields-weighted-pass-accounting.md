@@ -168,3 +168,9 @@ The weighted kernel and its diagnostics must use the accepted semantic-table
 version `ag_fields_pass_semantics_v1` and algorithm name `ag_fields_v1`. A change
 to any formula, zero-volume rule, or closure budget requires a superseding ADR
 revision before implementation changes.
+
+## December 11 amendment for native inputs
+
+For AgFields weighting, map negative sediment-class concentrations whose magnitude is below the minimum normal IEEE binary32 value to zero before validation and mass accounting. WEPP computes those concentrations in single precision. This narrow representational boundary covers the Hangman H181 input and leaves measurable negative concentrations, nonfinite inputs and signed deposition under their existing validation rules. Use the same rule for all five particle classes. The initiating case was a negative input of approximately 2.29e-41 kg/m³. Its precise origin inside the historical producer remains unresolved.
+
+Roger requested nonnegative AgFields aggregation and HBP watershed inputs on 2026-12-11 Pacific. Retain the input identity and verify that an ordinary negative concentration still fails. Keep the legacy reader available for historical evidence.

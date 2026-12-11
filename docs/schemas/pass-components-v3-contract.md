@@ -30,3 +30,9 @@ records, malformed/unknown markers, and legacy inputs. Run Roads and AgFields
 regressions plus fresh same-build combined files through the native watershed
 reader. Refresh the pinned interchange hash together with its release artifact.
 Release provenance must identify the matching reader and model commits.
+
+## AgFields HBP routing
+
+For new sub-field runs and all three AgFields watershed schemes, select HBP explicitly and verify the executable pair supports it before launching WEPP. Sub-field and parent run files must request H*.hbp. Historical published results remain readable. A legacy executable or missing HBP source requires selection of a compatible executable and regeneration of the inputs.
+
+The native AgFields weighted combiner produces a watershed routing input. Its daily routed quantities follow ADR-0018, including sediment mass calculated from source concentration and runoff volume. Preserve component-aware event accounting, physical dates and padding, and verify the resulting binary with its native watershed reader. The combined product is intended exclusively for watershed routing. Independent hillslope restart is outside the production use case.

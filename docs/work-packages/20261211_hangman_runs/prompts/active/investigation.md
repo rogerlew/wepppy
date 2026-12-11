@@ -29,3 +29,11 @@ The report displays a July Hybrid success while the December job log records a l
 ## Outcomes & Retrospective
 
 Intake established both immediate failure signatures. The coefficient actually consumed and any causal role of the executable change remain unresolved.
+
+## HBP implementation milestone
+
+- [ ] Enforce HBP capability and output selection before sub-field and watershed execution.
+- [ ] Read, aggregate and write native HBP through watershed mode 2. Preserve component-aware flows and verify sediment mass closure.
+- [ ] Exercise accepted and rejected inputs and all scheme workflows. Record native replay evidence.
+
+2026-12-11 UTC. Roger specified watershed routing as the purpose of the combined HBP. The restart use case is outside scope.

@@ -22,3 +22,5 @@ The production parent directory contains `wepp/runs/pmetpara.txt` dated December
 - [ ] Compare fresh field water balance, routing inputs and outlet discharge, then summarize for Mariana and Erin.
 
 Use the per-attempt log for failure status. A successful July Hybrid manifest survived the failed December attempt.
+
+2026-12-11 UTC. HBP implementation opened under the [contract decision](artifacts/20261211_contract_decision.md). The isolated H181 historical-input replay completed. The negative concentration was present in the December combiner input before any weighting.
