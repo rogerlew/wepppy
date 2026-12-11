@@ -171,6 +171,14 @@ revision before implementation changes.
 
 ## December 11 amendment for native inputs
 
-For AgFields weighting, map negative sediment-class concentrations whose magnitude is below the minimum normal IEEE binary32 value to zero before validation and mass accounting. WEPP computes those concentrations in single precision. This narrow representational boundary covers the Hangman H181 input and leaves measurable negative concentrations, nonfinite inputs and signed deposition under their existing validation rules. Use the same rule for all five particle classes. The initiating case was a negative input of approximately 2.29e-41 kg/m³. Its precise origin inside the historical producer remains unresolved.
+For AgFields weighting, map negative sediment-class concentrations whose magnitude is below the minimum normal IEEE binary32 value to zero before validation and mass accounting. WEPP computes those concentrations in single precision. This narrow representational boundary covers the Hangman H181 input and leaves measurable negative concentrations, nonfinite inputs and signed deposition under their existing validation rules. Use the same rule for all five particle classes. The initiating case was a negative input of approximately 2.29e-41 kg/m³. The subsequent source trace located the historical producer defect in ENRICH.
 
 Roger requested nonnegative AgFields aggregation and HBP watershed inputs on 2026-12-11 Pacific. Retain the input identity and verify that an ordinary negative concentration still fails. Keep the legacy reader available for historical evidence.
+
+### HBP serialization and field PMET
+
+The H181 source trace identified a legacy ENRICH particle redistribution defect shared with NSERL. Its first-class particle fraction also became negative. The consumer rejects a negative fraction even if the associated subnormal concentration is zeroed. The retained 261210 replay of H181 produced no negative concentration.
+
+HBP extensive quantities have a 1e-9 fixed-point step. Allow half a step plus floating-point arithmetic error for direct serialization. Derive each output event concentration from its class mass and the volume that is actually representable. Reject positive class mass at an unrepresentable positive runoff volume. Preserve signed deposition. A derived HBP uses the producer label wepppyo3/agfields-routing and carries the first source's required state envelope for mode 2.
+
+The AgFields project defaults to the HBP-capable 261210 release for new field and parent selections. Saved executable selections are validated on use. The Stage 3 crop-loop card lets the user select field PMET explicitly, because WEPP switches methods based on the presence of pmetpara.txt. Validate actual staged plant names and coefficients. Field PMET remains optional for historical projects.

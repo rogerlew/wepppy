@@ -34,7 +34,7 @@ def _source(
         source_id=source_id,
         source_kind="background" if sub_field_id is None else "sub_field",
         represented_area_m2=area,
-        pass_path=tmp_path / f"{source_id}.pass.dat",
+        pass_path=tmp_path / f"{source_id}.hbp",
         sub_field_id=sub_field_id,
     )
 
@@ -94,7 +94,7 @@ def test_hybrid_plan_uses_residual_source_plus_connected_sources(
         "concept_1_residual:1",
         "field:1",
     ]
-    assert plan.sources[0].pass_path == integrator.background_pass_dir / "H1.pass.dat"
+    assert plan.sources[0].pass_path == integrator.background_pass_dir / "H1.hbp"
 
 
 def test_hybrid_plan_stages_pure_concept1_without_weighted_recombination(
@@ -129,7 +129,7 @@ def test_hybrid_plan_stages_pure_concept1_without_weighted_recombination(
 
     assert plan.affected is False
     assert len(plan.sources) == 1
-    assert plan.sources[0].pass_path == integrator.output_dir / "H1.pass.dat"
+    assert plan.sources[0].pass_path == integrator.output_dir / "H1.hbp"
 
 
 def test_hybrid_plan_uses_only_connected_sources_at_full_coverage(
@@ -164,12 +164,9 @@ def test_hybrid_plan_uses_only_connected_sources_at_full_coverage(
     assert [source.source_id for source in plan.sources] == ["field:1"]
 
 
-def test_hybrid_residual_pass_records_serialized_area_check(tmp_path: Path) -> None:
-    pass_path = tmp_path / "H1.pass.dat"
-    pass_path.write_text(
-        "p1.cli\nheader\n1.0000E+02\nheader\nheader\n1 2 3\n",
-        encoding="utf-8",
-    )
+def test_hybrid_residual_pass_records_serialized_area_check(tmp_path: Path, monkeypatch) -> None:
+    pass_path = tmp_path / "H1.hbp"
+    monkeypatch.setattr(AgFieldsHybridIntegrator, "_read_pass_header", staticmethod(lambda path: ("p1.cli", 100.0)))
 
     diagnostic = AgFieldsHybridIntegrator._validate_residual_pass(
         1,
@@ -183,29 +180,15 @@ def test_hybrid_residual_pass_records_serialized_area_check(tmp_path: Path) -> N
     assert diagnostic["residual_pass_area_budget_m2"] == pytest.approx(0.0050001)
 
 
-def test_hybrid_residual_pass_rejects_area_drift_and_nonfinite_data(
-    tmp_path: Path,
+def test_hybrid_residual_pass_rejects_area_drift(
+    tmp_path: Path, monkeypatch,
 ) -> None:
-    pass_path = tmp_path / "H1.pass.dat"
-    pass_path.write_text(
-        "p1.cli\nheader\n1.0000E+02\nheader\nheader\n1 2 3\n",
-        encoding="utf-8",
-    )
+    pass_path = tmp_path / "H1.hbp"
+    monkeypatch.setattr(AgFieldsHybridIntegrator, "_read_pass_header", staticmethod(lambda path: ("p1.cli", 100.0)))
 
     with pytest.raises(AgFieldsWatershedIntegrationError, match="serialized slope area"):
         AgFieldsHybridIntegrator._validate_residual_pass(
             1,
             pass_path,
             {"serialized_target_area_m2": 99.0},
-        )
-
-    pass_path.write_text(
-        "p1.cli\nheader\n1.0000E+02\nheader\nheader\n1 NaN 3\n",
-        encoding="utf-8",
-    )
-    with pytest.raises(AgFieldsWatershedIntegrationError, match="non-finite"):
-        AgFieldsHybridIntegrator._validate_residual_pass(
-            1,
-            pass_path,
-            {"serialized_target_area_m2": 100.0},
         )

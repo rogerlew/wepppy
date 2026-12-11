@@ -17,9 +17,9 @@ The production parent directory contains `wepp/runs/pmetpara.txt` dated December
 ## Progress and decisions
 
 - [x] 2026-12-11 19:45 UTC. Matched the project from report links, preserved the two reports and identified the December leaf outcomes.
-- [ ] Trace coefficient inputs and file lookup for the historical hillslope executable.
+- [x] Trace coefficient inputs and file lookup for the historical hillslope executable.
 - [x] Reproduce parent 181 and trace the first negative sediment load.
-- [ ] Capture the native outcome for parent 1246.
+- [x] Capture the native outcome for parent 1246.
 - [ ] Compare fresh field water balance, routing inputs and outlet discharge, then summarize for Mariana and Erin.
 
 Use the per-attempt log for failure status. A successful July Hybrid manifest survived the failed December attempt.
@@ -29,3 +29,5 @@ Use the per-attempt log for failure status. A successful July Hybrid manifest su
 2026-12-11 UTC. Reproduced the exact H181 input and traced the first negative load to particle redistribution at OFE 15. NSERL 2012.8 and 2024 source-statement replays reproduced the negative fraction at both precisions. [Evidence and limits](artifacts/h181-sediment-root-cause.md)
 
 2026-12-11 UTC. The [implementation ExecPlan](prompts/active/investigation.md) covers WEPPpy preflight, native HBP composition, paired release validation and Hangman replay. A separate agent owns the Forest producer fix.
+
+2026-12-11 UTC. Confirmed the optional ET file lookup and a sub-field runoff response to Kcb. The retained Concept 1 parent 1246 raises SIGFPE in decomp.for line 787. H181 and 96 retained Hybrid decks completed with 261210. The crop-loop PMET contract checkpoint is 86942717a. The candidate native commit is 4800a56. See the [replay evidence](artifacts/261210-replay.md) for run scope and results.

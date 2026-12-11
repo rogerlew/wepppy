@@ -12,6 +12,6 @@ Mariana lowered the basal crop coefficient (Kcb) from 0.95 to 0.5 across fields 
 
 The [streamflow report](artifacts/streamflow.html) covers 2008–2024. The [field report](artifacts/ag-fields.html) groups modeled sediment delivery by two- and three-year crop sequences and dry or wet years. Unequal field counts matter when interpreting those comparisons. Both HTML attachments are preserved as supplied. Their linked companion downloads were outside the transfer.
 
-Security impact is none for the investigation. A dedicated security review is unnecessary at intake. The complexity budget covers artifact inspection and isolated replays with existing tooling. The authorized implementation covers WEPPpy execution checks and routing orchestration plus native HBP aggregation in wepppyo3. A separate agent owns the WEPP-Forest producer fix.
+Security impact is high for the added crop-loop read/write endpoints and generated native inputs. The package includes an independent security review. The complexity budget covers artifact inspection and isolated replays with existing tooling. The authorized implementation covers WEPPpy execution checks and routing orchestration plus native HBP aggregation in wepppyo3. A separate agent owns the WEPP-Forest producer fix.
 
 See the [tracker](tracker.md) and [active implementation ExecPlan](prompts/active/investigation.md).

@@ -13,6 +13,8 @@ LOGGER = logging.getLogger(__name__)
 
 REQUIRED_WEPPPYO3_INTERCHANGE_API = frozenset(
     {
+        "ag_fields_hbp_header",
+        "combine_weighted_hillslope_pass_files",
         "ag_fields_hillslope_ebe_files_to_parquet",
         "ag_fields_hillslope_element_files_to_parquet",
         "ag_fields_hillslope_loss_files_to_parquet",

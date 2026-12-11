@@ -10,8 +10,9 @@ A separate agent owns the WEPP-Forest particle-redistribution fix. Request its s
 
 - [x] 2026-12-11 UTC. Identified the three December job outcomes, reproduced the H181 event and traced its first negative particle load to Forest OFE 15. Confirmed the same calculation in NSERL.
 - [x] 2026-12-11 UTC. A local prototype wrote a combined HBP that the watershed executable consumed in a three-hillslope example. Two focused WEPPpy test modules passed 30 cases.
-- [ ] Finish executable and output checks for Stage 4 and each watershed scheme.
-- [ ] Complete native aggregation, sediment validation and paired release qualification.
+- [x] Stage 4 and all three watershed schemes verify executable HBP capability and generated output configuration. The Stage 3 crop-loop card writes coefficients into the generated field decks.
+- [x] Native aggregation and sediment validation passed 119 Rust tests and a weighted mode 2 watershed replay with the paired local build.
+- [ ] Qualify the paired release on the full Hangman project.
 - [ ] Replay all schemes and trace effective Kcb to the Hangman outlet.
 
 ## Starting point and compatibility
@@ -57,3 +58,7 @@ The December Hybrid attempt failed while its published manifest still showed Jul
 The source diagnosis and limited routing prototype are available. Package acceptance still requires the corrected producer, paired native release, all three scheme replays and Kcb input-to-outlet evidence. Update this plan and the [tracker](../../tracker.md) with artifact paths and the validated environment at each milestone.
 
 Revision 2026-12-11 UTC. Replaced the intake checklist with implementation milestones after the upstream source diagnosis and ownership decision.
+
+### Execution update
+
+The operator selected wepp_261210 with a hold on recurrence of negative sediment concentration. H181 passed the raw HBP check. Parent 1246 exposed a separate arithmetic fault in residue decomposition. The Stage 3 crop-loop editor contract checkpoint is 86942717a. The paired native routing implementation is at 4800a56. The WEPPpy candidate includes capability checks, fresh HBP validation and propagation of explicit loop coefficients. The [261210 replay evidence](../../artifacts/261210-replay.md) records the field sensitivity and mode 2 integration results. Full watershed outlet attribution remains open.

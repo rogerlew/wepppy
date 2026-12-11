@@ -65,6 +65,8 @@ Canonical behavioral contract:
 
 Continuous hillslope time budgets follow the [WEPP-WQ contract](../../docs/schemas/wepp-wq-contract.md#continuous-hillslope-time-limit).
 
+For AgFields execution and native aggregation follow the [HBP routing contract](../../docs/schemas/pass-components-v3-contract.md#agfields-hbp-routing).
+
 ## Facade + Collaborator Standard
 
 * Canonical Option-2 extraction guidance lives at

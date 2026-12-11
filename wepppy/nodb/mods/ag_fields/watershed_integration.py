@@ -30,6 +30,7 @@ import pyarrow.parquet as pq
 from osgeo import gdal
 
 from wepp_runner.wepp_runner import (
+    resolve_pass_family_for_wepp_bin,
     make_hillslope_run,
     make_watershed_omni_contrasts_run,
     get_linux_wepp_bin_opts,
@@ -56,7 +57,7 @@ SCHEMA_VERSION = "1.0"
 ALGORITHM = "ag_fields_v1"
 SEMANTIC_CONTRACT = "ag_fields_pass_semantics_v1"
 ADR = "ADR-0018"
-PASS_FAMILY = "legacy_ascii"
+PASS_FAMILY = "hbp"
 LIMITATION = (
     "Field water and sediment are injected at the parent outlet; downslope "
     "buffer, trapping, and runon effects are not represented."
@@ -401,6 +402,10 @@ class AgFieldsWatershedIntegrator:
         return message.replace(str(application_root), "<application>")
 
     def _preflight(self) -> None:
+        for binary in {self.controller.wepp_bin, self._watershed_wepp_bin()}:
+            resolve_pass_family_for_wepp_bin(PASS_FAMILY, wepp_bin=binary)
+        from wepppy.wepp.interchange._rust_interchange import require_wepppyo3_interchange
+        require_wepppyo3_interchange("AgFields HBP routing", "ag_fields_hbp_header", "combine_weighted_hillslope_pass_files")
         climate = self.controller.climate_instance
         if bool(getattr(climate, "is_single_storm", False)):
             raise AgFieldsWatershedIntegrationError(
@@ -442,7 +447,7 @@ class AgFieldsWatershedIntegrator:
                     f"Sub-field {int(row.sub_field_id)} maps to inconsistent parent ids."
                 )
             self._require_regular_file(
-                self.subfield_output_dir / f"H{int(row.sub_field_id)}.pass.dat",
+                self.subfield_output_dir / f"H{int(row.sub_field_id)}.hbp",
                 root=self.wd,
             )
 
@@ -531,7 +536,7 @@ class AgFieldsWatershedIntegrator:
                     source_id=f"sub_field:{sub_field_id}",
                     source_kind="sub_field",
                     represented_area_m2=represented_area,
-                    pass_path=self.subfield_output_dir / f"H{sub_field_id}.pass.dat",
+                    pass_path=self.subfield_output_dir / f"H{sub_field_id}.hbp",
                     field_id=field_id,
                     sub_field_id=sub_field_id,
                 )
@@ -567,7 +572,7 @@ class AgFieldsWatershedIntegrator:
                 source_id=f"background:{parent_wepp_id}",
                 source_kind="background",
                 represented_area_m2=background_area,
-                pass_path=self.background_pass_dir / f"H{parent_wepp_id}.pass.dat",
+                pass_path=self.background_pass_dir / f"H{parent_wepp_id}.hbp",
             )
             plans.append(
                 ParentPlan(
@@ -588,6 +593,7 @@ class AgFieldsWatershedIntegrator:
             "algorithm": ALGORITHM,
             "semantic_contract": SEMANTIC_CONTRACT,
             "adr": ADR,
+            "pass_family": PASS_FAMILY,
             "subfields_source_signature": getattr(self.controller, "_subfields_source_signature", None),
             "wepp_source_signature": getattr(self.controller, "_wepp_source_signature", None),
             "calendar": self.controller._observed_year_bounds(),
@@ -769,7 +775,7 @@ class AgFieldsWatershedIntegrator:
             run_hillslope(wepp_id, str(self.runs_dir), wepp_bin=parent_wepp_bin)
 
         self._run_parallel(parent_ids, materialize, label="parent hillslope")
-        present = {int(path.name[1:-9]) for path in self.output_dir.glob("H*.pass.dat")}
+        present = {int(path.stem[1:]) for path in self.output_dir.glob("H*.hbp")}
         expected = set(parent_ids)
         if present != expected:
             raise AgFieldsWatershedIntegrationError(
@@ -784,7 +790,7 @@ class AgFieldsWatershedIntegrator:
                     f"Parent {plan.parent_wepp_id} source plan does not start with background."
                 )
             os.link(
-                self.output_dir / f"H{plan.parent_wepp_id}.pass.dat",
+                self.output_dir / f"H{plan.parent_wepp_id}.hbp",
                 background.pass_path,
             )
 
@@ -809,25 +815,12 @@ class AgFieldsWatershedIntegrator:
 
     @staticmethod
     def _read_pass_header(path: Path) -> tuple[str, float]:
-        from wepppy.wepp.interchange.pass_metadata import pass_metadata_offset
+        from wepppyo3.wepp_interchange import ag_fields_hbp_header
 
-        with path.open(encoding="utf-8") as stream:
-            first = stream.readline()
-            try:
-                offset = pass_metadata_offset(first)
-            except ValueError as exc:
-                raise AgFieldsWatershedIntegrationError(str(exc)) from exc
-            lines = ([first] if not offset else [])
-            lines.extend(stream.readline() for _ in range(5 - len(lines)))
-        if any(line == "" for line in lines):
-            raise AgFieldsWatershedIntegrationError(f"PASS header is incomplete: {path.name}")
         try:
-            modeled_area = float(lines[2].strip())
-        except ValueError as exc:
-            raise AgFieldsWatershedIntegrationError(f"PASS header area is invalid: {path.name}") from exc
-        if not math.isfinite(modeled_area) or modeled_area <= 0.0:
-            raise AgFieldsWatershedIntegrationError(f"PASS header area is not positive: {path.name}")
-        return lines[0].strip(), modeled_area
+            return ag_fields_hbp_header(str(path))
+        except (ValueError, OSError) as exc:
+            raise AgFieldsWatershedIntegrationError(f"Invalid HBP {path.name}: {exc}") from exc
 
     def _resolve_source_climate(self, token: str, *, runs_dir: Path) -> Path:
         if not token or "\n" in token or "\r" in token:
@@ -937,7 +930,7 @@ class AgFieldsWatershedIntegrator:
                     ]
                     diagnostics = combine_weighted_hillslope_pass_files(
                         sources,
-                        str(self.output_dir / f"H{plan.parent_wepp_id}.pass.dat"),
+                        str(self.output_dir / f"H{plan.parent_wepp_id}.hbp"),
                         plan.parent_raster_area_m2,
                         f"../runs/p{plan.parent_wepp_id}.cli",
                         strategy=ALGORITHM,
@@ -1094,7 +1087,7 @@ class AgFieldsWatershedIntegrator:
         return _sha256(Path(wepp_interchange_rust.__file__).resolve())
 
     def _success_summary(self, required_resources: Sequence[str]) -> dict[str, Any]:
-        pass_count = len(list(self.output_dir.glob("H*.pass.dat")))
+        pass_count = len(list(self.output_dir.glob("H*.hbp")))
         prep = RedisPrep.tryGetInstance(str(self.wd))
         upstream_timestamps = {
             str(task): prep[str(task)] if prep is not None else None for task in UPSTREAM_TASKS
@@ -1169,7 +1162,7 @@ class AgFieldsWatershedIntegrator:
             "affected_parent_count": sum(plan.affected for plan in self.plans),
             "sub_field_source_count": sum(len(plan.sources) - 1 for plan in self.plans),
             "full_coverage_parent_count": sum(plan.full_coverage for plan in self.plans),
-            "pass_count": len(list(self.output_dir.glob("H*.pass.dat"))),
+            "pass_count": len(list(self.output_dir.glob("H*.hbp"))),
             "required_resources": [],
             "warnings": [LIMITATION],
             "manifest_paths": {},

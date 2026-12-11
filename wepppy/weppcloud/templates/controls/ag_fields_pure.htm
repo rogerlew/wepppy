@@ -322,6 +322,23 @@
         </table>
       </div>
     {% endcall %}
+    {% call ui.collapsible_card(
+         'Crop evapotranspiration parameters',
+         description='Saving Kcb and RAWP for each crop loop enables Penman–Monteith ET on the fields. Clearing these values restores the original ET method.',
+         expanded=False, card_id='agfields_crop_pmet'
+       ) %}
+      <div class="wc-table-wrapper">
+        <table class="wc-table">
+          <thead><tr><th scope="col">Crop loop ID</th><th scope="col">Basal crop coefficient (Kcb)</th><th scope="col">Readily available water fraction (RAWP)</th></tr></thead>
+          <tbody data-role="pmet-rows"></tbody>
+        </table>
+      </div>
+      <div class="agfields-stage__actions">
+        <button type="button" class="pure-button pure-button-primary" data-action="save-pmet" disabled>Save parameters</button>
+        <button type="button" class="pure-button" data-action="clear-pmet" disabled>Clear parameters</button>
+      </div>
+      <div data-role="pmet-status" role="status" aria-live="polite"></div>
+    {% endcall %}
   </section>
 
   <section class="wc-panel wc-stack agfields-stage" id="agfields_stage_run">

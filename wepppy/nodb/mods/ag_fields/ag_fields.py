@@ -32,7 +32,7 @@ from uuid import uuid4
 
 import pandas as pd
 
-from wepp_runner.wepp_runner import get_linux_wepp_bin_opts, run_hillslope
+from wepp_runner.wepp_runner import get_linux_wepp_bin_opts, resolve_pass_family_for_wepp_bin, run_hillslope
 
 from wepppy.all_your_base.all_your_base import isint
 from wepppy.nodb.base import NoDbBase, nodb_setter
@@ -48,6 +48,7 @@ from wepppy.wepp.management import InvalidManagementKey, get_management_summary,
 from wepppy.wepp.management.managements import ScenarioReference, read_management
 from wepppy.wepp.management.utils import ManagementRotationSynth, downgrade_to_98_4_format
 
+from . import pmet
 from .routing_schemes import (
     AgFieldsRoutingScheme,
     is_watershed_scheme_active_status,
@@ -1607,6 +1608,23 @@ class AgFields(NoDbBase):
             )
         return results
 
+    def _pmet_sources(self):
+        return {row['man_file_path'] for row in self.validate_rotation_lookup()
+                if row.get('valid') and row.get('used')}
+
+    def field_pmet_state(self):
+        loops = sorted(pmet.inventory(self._pmet_sources()))
+        return {'loops': loops, 'assignments': deepcopy(getattr(self, '_field_pmet', {}))}
+
+    def save_field_pmet(self, values, *, previous=None):
+        with self.locked():
+            if previous is not None and previous != getattr(self, "_field_pmet", {}):
+                raise AgFieldsNoDbLockedException("Crop parameters changed since loading. Reopen the card to review.")
+            loops = pmet.inventory(self._pmet_sources())
+            pmet.validate(values, loops)
+            self._field_pmet = deepcopy(values)
+        return self.field_pmet_state()
+
     def validate_rotation_lookup(self) -> List[Dict[str, Any]]:
         self.logger.info('validate_rotation_lookup')
         rows: List[Dict[str, Any]] = []
@@ -1698,7 +1716,9 @@ class AgFields(NoDbBase):
         lookup_hash = self._file_sha1(self.rotation_lookup_path)
         if not source or not lookup_hash:
             return None
-        return hashlib.sha1(f'{source}:{lookup_hash}'.encode('utf-8')).hexdigest()
+        management_hashes = [self._file_sha1(path) for path in sorted(self._pmet_sources())]
+        values = json.dumps([getattr(self, '_field_pmet', {}), management_hashes], sort_keys=True)
+        return hashlib.sha1(f'hbp:{self.wepp_bin}:{source}:{lookup_hash}:{values}'.encode('utf-8')).hexdigest()
 
     def get_staleness(self) -> Dict[str, bool]:
         subfields_exist = self.sub_field_n > 0 or Path(self.sub_fields_wgs_geojson).is_file()
@@ -1773,14 +1793,19 @@ class AgFields(NoDbBase):
         e.g. rotation_schedule_year_key_func = lambda year: f'Crop{year}'
         """
         self.logger.info('run_wepp_ag_fields()')
+        wepp_bin = self.wepp_bin
+        resolve_pass_family_for_wepp_bin('hbp', wepp_bin=wepp_bin)
+        _subfield_hbp_template()
+        from wepppy.wepp.interchange._rust_interchange import require_wepppyo3_interchange
+        require_wepppyo3_interchange("AgFields sub-field execution", "ag_fields_hbp_header")
         with self.locked():
+            self._wepp_source_signature = None
             self._wepp_interchange_source_signature = None
         start_year, end_year = self._observed_year_bounds()
 
         watershed = self.watershed_instance
         clip_hillslopes = watershed.clip_hillslopes
         clip_hillslope_length = watershed.clip_hillslope_length
-        wepp_bin = self.wepp_bin
 
         subfields_df = self.subfields_parquet
         rotation_schedule_df = pd.read_parquet(self.rotation_schedule_parquet)
@@ -1822,6 +1847,13 @@ class AgFields(NoDbBase):
             self.logger.info('No sub-field records found; nothing to run.')
             return {'run_count': 0}
 
+        execution_signature = self._workflow_signature()
+        values = getattr(self, '_field_pmet', {})
+        paths = self._pmet_sources() if values else ()
+        if values:
+            pmet.validate(values, pmet.inventory(paths))
+        pmet.write_field_table(Path(self.wd) / 'wepp/ag_fields/runs', paths, values)
+
         cpu_count = os.cpu_count() or 1
         if max_workers is None:
             max_workers = min(total_tasks, cpu_count)
@@ -1849,6 +1881,7 @@ class AgFields(NoDbBase):
                     clip_hillslopes,
                     clip_hillslope_length,
                     wepp_bin,
+                    pmet_assignments=values,
                 )
                 futures[future] = (field_id, topaz_id, wepp_id, sub_field_id)
 
@@ -1878,7 +1911,7 @@ class AgFields(NoDbBase):
                         raise AgFieldsRunError(field_id, sub_field_id, str(exc)) from exc
 
         with self.locked():
-            self._wepp_source_signature = self._workflow_signature()
+            self._wepp_source_signature = execution_signature
         return {'run_count': total_tasks}
 
 
@@ -2022,8 +2055,12 @@ class CropRotationManager:
                 raise ValueError(f'Management file must be specified as lookup value: {normalized_id}')
             normalized_id = f'{Path(normalized_id).stem}.man'
             man_path = _join(ag_fields_dir, 'plant_files', normalized_id)
+            if Path(man_path).resolve() != Path(ag_fields_dir).resolve() / 'plant_files' / normalized_id:
+                raise ValueError('Plant management must be a regular file in the plant file database.')
             if not _exists(man_path):
                 raise FileNotFoundError(f'Management file not found: {man_path}')
+            if not Path(man_path).is_file():
+                raise ValueError('Plant management must be a regular file.')
         else:
             if not isint(normalized_id):
                 raise ValueError(f'WEPPcloud management file ID must be an integer: {normalized_id}')
@@ -2046,16 +2083,23 @@ class CropRotationManager:
             for crop, rotation in self.rotation_lookup.items():
                 f.write(f'{crop}\t{rotation.database}\t{rotation.rotation_id}\n')
 
-    def build_rotation_stack(self, crop_rotation_schedule: List[str], man_filepath: str) -> None:
+    def build_rotation_stack(self, crop_rotation_schedule: List[str], man_filepath: str, pmet_assignments=None) -> None:
         stack = []
         for crop in crop_rotation_schedule:
             if crop not in self.rotation_lookup:
                 raise ValueError(f'Crop "{crop}" not found in rotation lookup.')
             man = read_management(self.rotation_lookup[crop].man_path)
+            if pmet_assignments:
+                pmet.assign(man, pmet_assignments)
             stack.append(man)
             
         full_rotation = ManagementRotationSynth(stack, mode='stack-and-merge')
-        full_rotation.write(man_filepath)
+        if pmet_assignments:
+            man = full_rotation.build(Path(man_filepath).stem)
+            pmet.bind(man)
+            pmet.write_deck(man_filepath, man)
+        else:
+            full_rotation.write(man_filepath)
                 
 _thisdir = os.path.dirname(__file__)
 _template_dir = _join(_thisdir, 'run_templates')
@@ -2076,6 +2120,13 @@ def _template_loader(fn: str) -> str:
     return _template
 
 
+def _subfield_hbp_template() -> str:
+    template = _template_loader('sub_field.template')
+    if template.splitlines()[4:6] != ['Yes', '../output/H{sub_field_id}.hbp']:
+        raise ValueError('AgFields sub-field prompts must enable HBP output.')
+    return template
+
+
 def run_wepp_subfield(
     wd: str,
     field_id: int,
@@ -2087,9 +2138,11 @@ def run_wepp_subfield(
     clip_hillslope_length: Optional[float],
     wepp_bin: str,
     logger_name: Optional[str] = None,
+    *, pmet_assignments=None,
 ) -> None:
     
     logger = logging.getLogger(logger_name or __name__)
+    resolve_pass_family_for_wepp_bin("hbp", wepp_bin=wepp_bin)
     rotation_schedule = list(crop_rotation_schedule)
     logger.info(
         'run_wepp_subfield(field_id=%s, topaz_id=%s, wepp_id=%s, sub_field_id=%s, crop_rotation_schedule=%s, '
@@ -2135,9 +2188,12 @@ def run_wepp_subfield(
     man_relpath = f'p{sub_field_id}.man'
 
     rotation_manager = CropRotationManager(ag_field_dir, landuse.mapping, logger_name=None)
-    rotation_manager.build_rotation_stack(rotation_schedule, _join(ag_field_wepp_runs_dir, man_relpath))
+    rotation_manager.build_rotation_stack(rotation_schedule, _join(ag_field_wepp_runs_dir, man_relpath), pmet_assignments=pmet_assignments)
     
-    _wepp_run_sub_field_template = _template_loader('sub_field.template')
+    if pmet_assignments:
+        pmet.verify_deck(Path(ag_field_wepp_runs_dir) / man_relpath, Path(ag_field_wepp_runs_dir) / "pmetpara.txt")
+
+    _wepp_run_sub_field_template = _subfield_hbp_template()
     run_fn = f'p{sub_field_id}.run'
     run_path = _join(ag_field_wepp_runs_dir, run_fn)
     with open(run_path, 'w') as f:
@@ -2151,7 +2207,11 @@ def run_wepp_subfield(
         ))
 
     logger.info(f'  Created WEPP run file: {run_path}')
-    run_hillslope(sub_field_id, 
-                  ag_field_wepp_runs_dir,
-                  wepp_bin=wepp_bin,
-                  no_file_checks=True)
+    output = Path(ag_field_wepp_runs_dir).parent / 'output' / f'H{sub_field_id}.hbp'
+    before = output.stat() if output.exists() else None
+    run_hillslope(sub_field_id, ag_field_wepp_runs_dir, wepp_bin=wepp_bin, no_file_checks=True)
+    after = output.stat()
+    if before and (before.st_ino, before.st_ctime_ns) == (after.st_ino, after.st_ctime_ns):
+        raise ValueError(f'WEPP did not refresh sub-field HBP output {output.name}.')
+    from wepppyo3.wepp_interchange import ag_fields_hbp_header
+    ag_fields_hbp_header(str(output))

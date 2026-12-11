@@ -139,17 +139,30 @@ def synthesize_concept1_parent_inputs(
     SoilMultipleOfeSynth(soil_sources, max_horizons=max_horizons).write(str(target_prefix.with_suffix(".sol")))
 
     managements = []
+    from . import pmet
+    field_pmet = (subfield_runs_dir / "pmetpara.txt").is_file()
     for row in rows:
         if row["source_kind"] == "background":
             source = source_prefix.with_suffix(".man")
         else:
             source = subfield_runs_dir / f"p{_coerce_subfield_id(row)}.man"
-        managements.append(read_management(str(source)))
+        man = read_management(str(source))
+        if field_pmet:
+            for plant in man.plants:
+                plant._ag_fields_background_name = plant.name[:8]
+                if row["source_kind"] != "background" and not hasattr(plant, "_pmet_identity"):
+                    raise ValueError(f"Missing field PMET provenance in {source.name}")
+        managements.append(man)
     management_synth = ManagementMultipleOfeSynth(
         managements,
         deduplicate_scenarios=True,
     )
-    management_synth.write(str(target_prefix.with_suffix(".man")))
+    if field_pmet:
+        merged = management_synth.build()
+        pmet.bind(merged)
+        pmet.write_deck(target_prefix.with_suffix(".man"), merged)
+    else:
+        management_synth.write(str(target_prefix.with_suffix(".man")))
 
     shutil.copy2(source_prefix.with_suffix(".cli"), target_prefix.with_suffix(".cli"))
     parsed_management = read_management(str(target_prefix.with_suffix(".man")))

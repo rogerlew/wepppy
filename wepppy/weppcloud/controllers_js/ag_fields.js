@@ -610,11 +610,105 @@ var AgFields = (function () {
             setChip(chip, prefix + ": " + (failure.message || "See details."), "critical");
         }
 
+        function wireCropPmet(form) {
+            var card = form.querySelector("#agfields_crop_pmet");
+            if (!card) { return; }
+            var body = card.querySelector('[data-role="pmet-rows"]');
+            var status = card.querySelector('[data-role="pmet-status"]');
+            var save = card.querySelector('[data-action="save-pmet"]');
+            var clear = card.querySelector('[data-action="clear-pmet"]');
+            var saved = {};
+            var dirty = false;
+            var loading = false;
+            function render(state) {
+                body.replaceChildren();
+                var values = state.assignments || {};
+                saved = values;
+                state.loops.forEach(function (id) {
+                    var row = body.insertRow();
+                    row.dataset.cropLoop = id;
+                    row.insertCell().textContent = id;
+                    ["kcb", "rawp"].forEach(function (key) {
+                        var input = document.createElement("input");
+                        input.type = "number";
+                        input.min = "0";
+                        if (key === "rawp") { input.max = "1"; }
+                        input.step = "any";
+                        input.required = true;
+                        input.setAttribute("aria-label", key.toUpperCase() + " for " + id);
+                        input.value = Object.hasOwn(values, id) ? values[id][key] : "";
+                        row.insertCell().appendChild(input);
+                    });
+                });
+                save.disabled = !state.loops.length;
+                clear.disabled = !Object.keys(values).length;
+                var missing = state.loops.filter(function (id) { return !Object.hasOwn(values, id); });
+                status.textContent = !state.loops.length ? "Map crops to managements to see their loop IDs." :
+                    (Object.keys(values).length && missing.length ? "Complete these crop loops before running sub-fields: " + missing.join(", ") : "");
+                dirty = false;
+            }
+            function fail(error) {
+                status.textContent = resolveErrorMessage(error, "Could not update crop parameters.");
+            }
+            function refresh() {
+                if (!card.open || loading) { return; }
+                loading = true;
+                authorizedGet("agfields/crop-pmet").then(function (state) {
+                    var draft = new Map();
+                    if (dirty) {
+                        for (var row of body.rows) {
+                            draft.set(row.dataset.cropLoop, Array.from(row.querySelectorAll("input"), function (input) { return input.value; }));
+                        }
+                    }
+                    render(state);
+                    for (var current of body.rows) {
+                        var edits = draft.get(current.dataset.cropLoop);
+                        if (edits) {
+                            current.querySelectorAll("input").forEach(function (input, index) { input.value = edits[index]; });
+                            dirty = true;
+                        }
+                    }
+                }).catch(fail).finally(function () { loading = false; });
+            }
+            card.addEventListener("toggle", refresh);
+            emitter.on("agfields:mapping:saved", refresh);
+            body.addEventListener("input", function () { dirty = true; });
+            function submit(reset) {
+                var values = Object.create(null);
+                if (!reset) {
+                    for (var row of body.rows) {
+                        var inputs = row.querySelectorAll("input");
+                        if (!inputs[0].reportValidity() || !inputs[1].reportValidity()) { return; }
+                        values[row.dataset.cropLoop] = { kcb: inputs[0].valueAsNumber, rawp: inputs[1].valueAsNumber };
+                    }
+                }
+                if (loading) { return; }
+                loading = true;
+                save.disabled = clear.disabled = true;
+                body.querySelectorAll("input").forEach(function (input) { input.disabled = true; });
+                authorizedPost("agfields/crop-pmet", { assignments: values, previous: saved }).then(function (state) {
+                    render(state);
+                    status.textContent = reset ? "Field PMET parameters cleared." : "Field PMET parameters saved.";
+                    return controller.hydrate();
+                }).catch(function (error) {
+                    save.disabled = !body.rows.length;
+                    clear.disabled = false;
+                    fail(error);
+                }).finally(function () {
+                    loading = false;
+                    body.querySelectorAll("input").forEach(function (input) { input.disabled = false; });
+                });
+            }
+            save.addEventListener("click", function () { submit(false); });
+            clear.addEventListener("click", function () { submit(true); });
+        }
+
         function wireFormDelegates() {
             if (!controller.form || controller._boundForm === controller.form) {
                 return;
             }
             controller._boundForm = controller.form;
+            wireCropPmet(controller.form);
             dom.delegate(controller.form, "click", "[data-action]", function (event) {
                 var action = event.target.closest("[data-action]");
                 if (!action || !controller.form.contains(action)) {
@@ -1023,6 +1117,8 @@ var AgFields = (function () {
             } else if (!mapping.complete) {
                 var unmapped = Math.max(0, Number(mapping.crop_count || 0) - Number(mapping.mapped_count || 0));
                 blocked = "Map all crops to managements first (" + formatCount(unmapped) + " unmapped).";
+            } else if (asArray(mapping.missing_pmet_loops).length) {
+                blocked = "Review and save the changed crop loops in Crop Managements: " + mapping.missing_pmet_loops.join(", ") + ".";
             } else if (!readiness.parent_wepp) {
                 blocked = "Run the watershed WEPP hillslopes first — sub-fields reuse their soil and climate files.";
             }
