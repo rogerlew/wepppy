@@ -357,3 +357,7 @@ The 2026-07-10 walkthrough on `sacral-self-discipline` exercised all four stages
 2. **Historical executable fallback is intentionally additive.** An AgFields NoDb created before `_wepp_bin` was introduced displays the parent WEPP executable until the user submits an AgFields run selection; new `ag-fields.cfg` projects start with `wepp_261010`.
 3. **Worker tuning is API-only compatibility.** The browser uses automatic sizing and sends no `max_workers`; API callers may provide 1-16. Larger or non-positive values are rejected instead of clamped.
 4. **Controller splitting is deferred.** The single controller shares one snapshot, modal, and job lifecycle. Reassess its module boundary only if observed maintenance friction justifies the churn.
+
+### Stage 3 crop-loop coefficients
+
+A second collapsed card lets users assign Kcb and RAWP to the plant loop IDs in their selected managements. Explain that saving enables Penman–Monteith ET for the fields and clearing restores the original ET method. Preserve unsaved edits during status refresh. If a mapped management introduces another loop while assignments are enabled, identify the missing loop and direct the user to complete the table before Stage 4.
