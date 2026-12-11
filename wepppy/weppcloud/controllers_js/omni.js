@@ -516,8 +516,12 @@ var Omni = (function () {
             var options = control.options || [];
             if (control.name === "treatment_key") {
                 var treatments = JSON.parse(document.getElementById("scenario-container").dataset.agricultureOptions);
-                options = Object.keys(treatments).map(function (key) {
+                var keys = Object.keys(treatments);
+                value = value ?? keys[0];
+                options = keys.map(function (key) {
                     return {value: key, label: treatments[key]};
+                }).sort(function (left, right) {
+                    return left.label.localeCompare(right.label);
                 });
             }
             options.forEach(function (option) {

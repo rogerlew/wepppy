@@ -269,14 +269,25 @@ describe("Omni controller", () => {
         expect(document.querySelector("#omni_form #status").textContent).toContain("Queue unavailable");
     });
 
-    test("Agriculture serializes the selected treatment key from the project catalog", () => {
+    test("Agriculture sorts catalog descriptions and preserves initial and saved treatment keys", async () => {
         const container = document.getElementById("scenario-container");
-        container.dataset.agricultureOptions = JSON.stringify({82: "Reference N", 212: "Reduced N"});
+        container.dataset.agricultureOptions = JSON.stringify({
+            82: "Winter wheat",
+            212: "Annual mix",
+            240: "Custom blend"
+        });
         const item = addScenarioAndSelect("agriculture");
         const field = item.querySelector("[data-omni-field='treatment_key']");
-        expect(Array.from(field.options, option => option.value)).toEqual(["82", "212"]);
-        field.value = "212";
-        expect(omni.serializeScenarios().scenarios).toEqual([{type: "agriculture", treatment_key: "212"}]);
+        expect(Array.from(field.options, option => [option.textContent, option.value])).toEqual([
+            ["Annual mix", "212"], ["Custom blend", "240"], ["Winter wheat", "82"]
+        ]);
+        expect(field.value).toBe("82");
+
+        const saved = {type: "agriculture", treatment_key: "240"};
+        getJsonMock.mockResolvedValueOnce([saved]);
+        await omni.load_scenarios_from_backend();
+        expect(container.querySelector("[data-omni-field='treatment_key']").value).toBe("240");
+        expect(omni.serializeScenarios().scenarios).toEqual([saved]);
     });
 
     test("new thinning rows preserve defaults with expanded canopy choices", () => {

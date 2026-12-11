@@ -46,7 +46,7 @@ Each crop treatment bundles the crop sequence, field operations, and dated ferti
 ## Run the Reference N and Reduced N scenarios
 
 1. In the parent project, open **Omni Scenarios** and choose **Add scenario**. Select **Agriculture**.
-2. Under **Rotation / tillage / fertilizer**, choose the spring legume (no-till) and winter wheat (mulch till) treatment with **Reference N**.
+2. Under **Rotation / tillage / fertilizer**, treatments are listed alphabetically by description. Choose the spring legume (no-till) and winter wheat (mulch till) treatment with **Reference N**.
 3. Add a second **Agriculture** scenario and choose the same rotation with **Reduced N**. Winter wheat receives 90 or 45 lb of actual N per acre, respectively. Legumes receive zero fertilizer N in both. Application dates, placement and field operations match.
 4. Choose **Run Omni**. After the scenarios finish, open **Agriculture scenario comparison** in the parent’s **Omni Scenario Results**.
 
