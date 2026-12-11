@@ -6,13 +6,13 @@ Read-only inspection on wepp1 on 2026-12-11 UTC under `/geodata/wc1/runs/md/mdob
 
 | Scheme | December 6 UTC | Leaf job | Observation |
 | --- | --- | --- | --- |
-| Concept 1 | 01:17:47 | `afca5c15-d34e-4448-bcc5-8c65781c68c9` | Parent 1246 stopped in Python subprocess stdout decoding, byte 0xc2 at offset 14562. The July manifest records a decoding failure on the same parent. The native process outcome still needs investigation. |
+| Concept 1 | 01:17:47 | `afca5c15-d34e-4448-bcc5-8c65781c68c9` | Parent 1246 stopped in Python subprocess stdout decoding, byte 0xc2 at offset 14562. The July manifest records a decoding failure on the same parent. Matched historical runs now locate a native SIGFPE in residue decomposition. |
 | Concept 2 | 03:07:04 | `13df626e-6454-4cf4-adcb-7f1373b7c2a7` | Completed with 6,576 sub-field sources and legacy ASCII PASS. The current outlet Parquet SHA-256 is `27fde430d581e07afb744fcf0ea6581c84f2246ac61904743f3c7f3ecd84aba9`. Mariana's report records byte equality with its prior snapshot and 45.1% less discharge volume than observed. |
 | Hybrid | 05:13:54 | `ebd25901-4b8f-49b7-9452-03342d04dc34` | The weighted PASS combiner rejected a negative `sedcon_1` at logical row 3002 of `manifest/materialized_parent_pass/H181.pass.dat`. The logged value was `-0.000000000000000000000000000000000000000022931`. The published Hybrid manifest still describes July 29. |
 
 The December Concept 2 manifest identifies `wepp_260803` for both executable roles. Its binary digests match the release sidecars, which declare HBP unsupported. The July Hybrid result used `wepp_260714` and different upstream runs. The December-input replay reproduced the exact H181 concentration and established its cause.
 
-The production parent directory contains `wepp/runs/pmetpara.txt` dated December 4 with seven Kcb entries of 0.5 and one of 0.95 (developed moderate intensity). On inspection, `wepp/ag_fields/runs/pmetpara.txt` was absent. Effective field coefficients and any effect on discharge remain open.
+The production parent directory contains `wepp/runs/pmetpara.txt` dated December 4 with seven Kcb entries of 0.5 and one of 0.95 (developed moderate intensity). On inspection, `wepp/ag_fields/runs/pmetpara.txt` was absent. The missing field table selected the original Penman calculation. Controlled field outputs now show the response to explicit Kcb settings. The outlet effect is pending.
 
 ## Progress and decisions
 
