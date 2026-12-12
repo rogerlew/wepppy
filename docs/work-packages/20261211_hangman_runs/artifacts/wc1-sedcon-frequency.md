@@ -20,3 +20,9 @@ Removing byte-identical files left 332 outputs. Excluding the four published Han
 The eight variants account for 82 affected scenario-dates on 50 distinct calendar dates. In the sbs variant, the raw H170.pass.dat file for October 20, 2003 contains sedcon_1 of −7.2559e−23 kg/m³ and a negative first particle fraction. The survey establishes frequency of signed output values. It does not independently establish the arithmetic cause of each event.
 
 Local inventory, per-output CSV, affected dates and scan code are retained in /home/workdir/hangman-wc1-frequency.
+
+## Frequency conditional on sediment delivery
+
+Across the same 328 non-Hangman outputs, a hillslope delivery event is one valid hillslope-day with positive runoff volume and a strictly positive sum of the five archived sediment concentrations. This measures hillslope delivery before watershed routing. The scan examined the signed values without applying a mass threshold or clamping. Of 116,862,184 hillslope delivery events, 69 had negative sedcon_1, or 0.59 per million. Among the 86 negative concentration records, the archived class sum was positive in 69, negative in 16 and zero in one. All 86 had positive runoff.
+
+Using one observation per simulation date instead, 85 of 608,921 dates with any hillslope sediment delivery had a negative sedcon_1 somewhere in that simulation. Of those 85 dates, 68 had a negative concentration on a hillslope that itself delivered positive net sediment. Across the eight mofe-0918 scenarios, 68 of 125,361 hillslope delivery events had a negative sedcon_1. The complete survey had no nonfinite runoff or concentration records on valid dates. Local counts and analysis are in sediment-delivery-by-output.csv and delivery.py under /home/workdir/hangman-wc1-frequency.
