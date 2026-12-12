@@ -169,6 +169,9 @@ def required_response_codes(method: str, path: str) -> set[int]:
     success_code = SUCCESS_STATUS_OVERRIDES.get((method, path), 200)
     required = {success_code, 401, 403, 500}
 
+    if (method, path) == ("POST", "/api/runs/{runid}/{config}/agfields/crop-pmet"):
+        required.update({400, 409})
+
     if path in PATHS_REQUIRING_400:
         required.add(400)
     if path in PATHS_REQUIRING_404:
