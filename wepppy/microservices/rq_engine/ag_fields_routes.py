@@ -340,9 +340,14 @@ def _mapping_summary(ag_fields: AgFields) -> dict[str, Any]:
     results = ag_fields.validate_rotation_lookup()
     used = [item for item in results if item.get("used")]
     mapped_count = sum(item.get("status") == "ok" for item in used)
+    missing_pmet = []
+    if getattr(ag_fields, '_field_pmet', {}):
+        pmet = ag_fields.field_pmet_state()
+        missing_pmet = sorted(set(pmet['loops']).symmetric_difference(pmet['assignments']))
     return {
         "crop_count": len(used),
         "mapped_count": mapped_count,
+        "missing_pmet_loops": missing_pmet,
         "complete": bool(used) and mapped_count == len(used),
         "results": results,
     }
@@ -991,6 +996,52 @@ async def delete_plant_file(runid: str, config: str, filename: str, request: Req
         return error_response("Could not delete plant file", status_code=500)
 
 
+@router.get("/runs/{runid}/{config}/agfields/crop-pmet",
+            summary="Read crop loop coefficients",
+            description="Requires JWT Bearer rq:status and run access. Read-only loop IDs and saved coefficients.",
+            operation_id=rq_operation_id("agfields_get_crop_pmet"), tags=["rq-engine", "agfields"],
+            responses=agent_route_responses(success_code=200, success_description="Crop loop assignments."))
+async def get_crop_pmet(runid: str, config: str, request: Request) -> JSONResponse:
+    denied = _authorize(request, runid, RQ_READ_SCOPES)
+    if denied is not None:
+        return denied
+    controller = AgFields.tryGetInstance(get_wd(runid))
+    state = controller.field_pmet_state() if controller else {"loops": [], "assignments": {}}
+    return JSONResponse(state)
+
+
+@router.post("/runs/{runid}/{config}/agfields/crop-pmet",
+             summary="Save crop loop coefficients",
+             description="Requires JWT Bearer rq:enqueue and run access. Saves or clears assignments synchronously.",
+             operation_id=rq_operation_id("agfields_save_crop_pmet"), tags=["rq-engine", "agfields"],
+             responses=agent_route_responses(success_code=200, success_description="Updated assignments.",
+                 extra={400: "Invalid assignments. Returns the canonical error payload.",
+                        409: "Conflicting edit or active job. Returns the canonical error payload."}))
+async def save_crop_pmet(runid: str, config: str, request: Request) -> JSONResponse:
+    denied = _authorize(request, runid, RQ_ENQUEUE_SCOPES)
+    if denied is not None:
+        return denied
+    wd = get_wd(runid)
+    payload = await parse_request_payload(request, preserve_structure=True)
+    if not isinstance(payload.get("previous"), dict):
+        return error_response("Load the current crop parameters before saving.", status_code=400)
+    from wepppy.nodb.base import NoDbAlreadyLockedError
+    try:
+        with redis.Redis(**redis_connection_kwargs(RedisDB.RQ, decode_responses=True)) as conn:
+            with rq_submission_lock(conn, f"{runid}:agfields", lifecycle_key=runid) as lease:
+                conflict = _active_job_conflict_response(wd)
+                if conflict is not None:
+                    return conflict
+                lease.checkpoint()
+                state = AgFields.getInstance(wd).save_field_pmet(payload.get("assignments"), previous=payload["previous"])
+    except (RqSubmissionConflict, NoDbAlreadyLockedError, AgFieldsNoDbLockedException):
+        return error_response("Crop parameters changed or are busy. Reload and review your edits.", status_code=409)
+    except ValueError as exc:
+        return error_response(str(exc), status_code=400)
+    _invalidate_ag_fields_preflight(wd)
+    return JSONResponse(state)
+
+
 @router.get(
     "/runs/{runid}/{config}/agfields/rotation-mapping",
     summary="Get AgFields rotation mapping",
@@ -1151,6 +1202,8 @@ async def run_wepp(runid: str, config: str, request: Request) -> JSONResponse:
             return error_response("Build current sub-fields before running WEPP.", status_code=409)
         if not state["mapping"]["complete"]:
             return error_response("Map all crops to valid managements before running WEPP.", status_code=409)
+        if state["mapping"].get("missing_pmet_loops"):
+            return error_response("Complete the crop-loop PMET parameters in Crop Managements.", status_code=409)
         if not state["readiness"]["parent_wepp"]:
             return error_response("Run the watershed WEPP hillslopes before running AgFields WEPP.", status_code=409)
         payload = await parse_request_payload(request)

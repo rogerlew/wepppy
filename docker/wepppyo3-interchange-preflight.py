@@ -18,7 +18,7 @@ from typing import Sequence
 
 DEFAULT_RELEASE_ROOT = Path("/workdir/wepppyo3/release/linux/py312")
 EXPECTED_INTERCHANGE_SHA256 = (
-    "99aab19b5c86d0407fa1e88460ef24e0bb9a1bcccbaa57bf213dc2bf8b2d28d4"
+    "eb5589348303e39d99b8095ac68951c56d1cdca74023ba1408abc80c450d0523"
 )
 
 

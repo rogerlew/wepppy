@@ -23,6 +23,10 @@ Resources stored in WEPPcloud `ag_fields` directory
 - `ag_fields_dir/rotation_lookup.tsv` is serialied `CropRotationManager`
 - encapsulates logic take a crop_name, database, and id and find and stack management files
 
+### Set crop evapotranspiration parameters
+
+In **3. Crop Managements**, map your crops, then expand **Crop evapotranspiration parameters**. Each plant loop ID appears once, even if several rotations use it. Enter a basal crop coefficient (Kcb) and a readily available water fraction (RAWP) for every row, then choose **Save parameters**. Rerun sub-fields and watershed integration to see the change at the outlet. Choose **Clear parameters** to use the original Penman method on the next field run.
+
 ## Running fields as sub-fields (inital outline)
 
 1. Generate WEPPcloud watershed containing the field boundaries with whitebox-tools delineation backend
@@ -528,9 +532,9 @@ zeroed, summed, or scaled.
 
 3. **Stage parent PASS files and rerun watershed WEPP.**
    - Copy or link baseline inputs into the isolated watershed workspace.
-   - For an untouched parent, stage its baseline PASS unchanged.
+   - Generate each parent HBP from the prepared parent inputs. Use that HBP directly for an untouched parent.
    - For an affected parent, combine its area-scaled baseline PASS with all retained
-     sub-field PASS files into `H<parent_wepp_id>.pass.dat`.
+     sub-field HBP files into `H<parent_wepp_id>.hbp`.
    - Build and run `pw0.run` using the complete staged parent PASS set.
    - Regenerate interchange artifacts under the integrated output directory and
      assert required resources exist.

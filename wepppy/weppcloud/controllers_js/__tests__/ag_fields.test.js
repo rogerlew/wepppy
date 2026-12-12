@@ -27,6 +27,9 @@ function buildHtml() {
             <div data-role="subfields-summary"></div>
             <input data-role="min-area-input" value="0">
 
+            <details id="agfields_crop_pmet"><table><tbody data-role="pmet-rows"></tbody></table>
+              <div data-role="pmet-status"></div><button type="button" data-action="save-pmet"></button>
+              <button type="button" data-action="clear-pmet"></button></details>
             <div data-role="mapping-chip"></div>
             <button type="button" data-action="open-mapping" data-role="open-mapping-button">Map Crops</button>
             <input type="file" data-role="plantdb-input">
@@ -248,6 +251,9 @@ describe("AgFields controller", () => {
                 if (url.endsWith("agfields/state")) {
                     return Promise.resolve({ body: currentState });
                 }
+                if (url.endsWith("agfields/crop-pmet")) {
+                    return Promise.resolve({body: {loops: ["Wheat"], assignments: {}}});
+                }
                 if (url.endsWith("agfields/plant-files")) {
                     return Promise.resolve({ body: currentMapping.plant_files });
                 }
@@ -300,6 +306,46 @@ describe("AgFields controller", () => {
         delete window.runid;
         delete window.runId;
         delete window.config;
+    });
+
+    test("crop-loop parameters use the original ID and preserve a draft on refresh", async () => {
+        await controller.hydrate();
+        const card = document.querySelector("#agfields_crop_pmet");
+        card.open = true;
+        card.dispatchEvent(new Event("toggle"));
+        await flushPromises();
+        const [kcb, rawp] = card.querySelectorAll("input");
+        kcb.value = "0.5";
+        rawp.value = "0.8";
+        rawp.dispatchEvent(new Event("input", {bubbles: true}));
+        await controller.hydrate();
+        expect(kcb.value).toBe("0.5");
+        httpMock.postJsonWithSessionToken.mockResolvedValueOnce({body: {
+            loops: ["Wheat"], assignments: {Wheat: {kcb: 0.5, rawp: 0.8}}
+        }});
+        card.querySelector('[data-action="save-pmet"]').click();
+        await flushPromises();
+        expect(httpMock.postJsonWithSessionToken.mock.calls.some(call =>
+            JSON.stringify(call).includes('"Wheat":{"kcb":0.5,"rawp":0.8}'))).toBe(true);
+    });
+
+    test("refresh preserves a draft when another session has saved parameters", async () => {
+        await controller.hydrate();
+        const card = document.querySelector("#agfields_crop_pmet");
+        card.open = true;
+        card.dispatchEvent(new Event("toggle"));
+        await flushPromises();
+        const input = card.querySelector("input");
+        input.value = "0.5";
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        httpMock.requestWithSessionToken.mockResolvedValueOnce({body: {
+            loops: ["Wheat"], assignments: {Wheat: {kcb: 0.95, rawp: 0.8}}
+        }});
+        card.dispatchEvent(new Event("toggle"));
+        await flushPromises();
+        expect(card.querySelector('[data-action="save-pmet"]').disabled).toBe(true);
+        expect(input.value).toBe("0.5");
+        expect(card.querySelector('[role="status"], [data-role="pmet-status"]').textContent).toContain("another session");
     });
 
     async function flushPromises() {

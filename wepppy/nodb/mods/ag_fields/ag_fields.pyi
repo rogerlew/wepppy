@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import os
 from enum import Enum
-from typing import Any, ClassVar, Dict, Iterable, Iterator, List, Mapping, Optional, Set, Tuple
+from typing import Any, Callable, ClassVar, Dict, Iterable, Iterator, List, Mapping, Optional, Set, Tuple
 
 import pandas as pd
 
@@ -92,6 +92,7 @@ class AgFields(NoDbBase):
         fn: str | os.PathLike[str],
         *,
         source_filename: Optional[str] = ...,
+        publication_commit: Callable[[], None] | None = ...,
     ) -> Dict[str, List[Any]]: ...
 
     def get_unique_crops(self) -> Set[str]: ...
@@ -244,6 +245,8 @@ class AgFields(NoDbBase):
 
     def _crop_year_iter(self) -> Iterator[int]: ...
 
+    def field_pmet_state(self) -> dict[str, Any]: ...
+    def save_field_pmet(self, values: dict[str, dict[str, float]], *, previous: dict | None = ...) -> dict[str, Any]: ...
     def validate_rotation_lookup(self) -> List[Dict[str, Any]]: ...
 
     def write_rotation_lookup(
@@ -308,7 +311,7 @@ class CropRotationManager:
         logger_name: Optional[str],
     ) -> CropRotation: ...
 
-    def build_rotation_stack(self, crop_rotation_schedule: List[str], man_filepath: str) -> None: ...
+    def build_rotation_stack(self, crop_rotation_schedule: List[str], man_filepath: str, pmet_assignments: dict[str, dict[str, float]] | None = ...) -> None: ...
 
 
 def run_wepp_subfield(
@@ -322,4 +325,5 @@ def run_wepp_subfield(
     clip_hillslope_length: Optional[float],
     wepp_bin: str,
     logger_name: Optional[str] = ...,
+    *, pmet_assignments: dict[str, dict[str, float]] | None = ...,
 ) -> None: ...

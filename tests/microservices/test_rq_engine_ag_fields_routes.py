@@ -252,6 +252,8 @@ def _field_boundaries_bytes() -> bytes:
         ("post", "/api/runs/demo/cfg/agfields/plant-database"),
         ("get", "/api/runs/demo/cfg/agfields/plant-files"),
         ("delete", "/api/runs/demo/cfg/agfields/plant-files/corn.man"),
+        ("get", "/api/runs/demo/cfg/agfields/crop-pmet"),
+        ("post", "/api/runs/demo/cfg/agfields/crop-pmet"),
         ("get", "/api/runs/demo/cfg/agfields/rotation-mapping"),
         ("post", "/api/runs/demo/cfg/agfields/rotation-mapping"),
         ("get", "/api/runs/demo/cfg/agfields/management-options"),
@@ -1571,3 +1573,37 @@ def test_session_human_is_used_for_ag_fields_retention(monkeypatch: pytest.Monke
         "kind": "human",
         "user_id": 77,
     }
+
+
+def test_crop_pmet_save_and_clear_route(route_context, monkeypatch):
+    from contextlib import nullcontext
+
+    controller, auth_calls = route_context
+    assignments = {}
+    values = {"Corn": {"kcb": 0.5, "rawp": 0.8}}
+
+    def state():
+        return {"loops": ["Corn"], "assignments": dict(assignments)}
+
+    def save(updated, previous):
+        assert previous == assignments
+        assignments.clear()
+        assignments.update(updated)
+        return state()
+
+    monkeypatch.setattr(controller, "field_pmet_state", state, raising=False)
+    monkeypatch.setattr(controller, "save_field_pmet", save, raising=False)
+    monkeypatch.setattr(ag_fields_routes.redis, "Redis", lambda **kwargs: nullcontext(object()))
+    lease = SimpleNamespace(checkpoint=lambda: None)
+    monkeypatch.setattr(ag_fields_routes, "rq_submission_lock", lambda *a, **kw: nullcontext(lease))
+    monkeypatch.setattr(ag_fields_routes, "_active_job_conflict_response", lambda wd: None)
+    monkeypatch.setattr(ag_fields_routes, "_invalidate_ag_fields_preflight", lambda wd: None)
+    path = "/api/runs/demo/cfg/agfields/crop-pmet"
+    with TestClient(rq_engine.app) as client:
+        assert client.get(path).json() == state()
+        assert client.post(path, json={"assignments": values}).status_code == 400
+        saved = client.post(path, json={"previous": {}, "assignments": values})
+        assert saved.json()["assignments"] == values
+        cleared = client.post(path, json={"previous": values, "assignments": {}})
+        assert cleared.json()["assignments"] == {}
+    assert [runid for _, runid in auth_calls] == ["demo"] * 4

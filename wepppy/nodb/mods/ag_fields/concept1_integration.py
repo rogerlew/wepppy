@@ -9,7 +9,6 @@ from wepppy.observability.secret_profiles import WORKER
 import hashlib
 import json
 import os
-import re
 import tempfile
 from collections import defaultdict
 from pathlib import Path
@@ -49,10 +48,6 @@ ADR = "ADR-0019"
 LIMITATION = (
     "Field placement is reduced from a two-dimensional mosaic to ordered "
     "one-dimensional OFEs; fit diagnostics require separate science evaluation."
-)
-_NONFINITE_TOKEN_RE = re.compile(
-    rb"(?<![A-Za-z0-9_])[+-]?(?:nan|inf(?:inity)?)(?![A-Za-z0-9_])",
-    re.IGNORECASE,
 )
 # Legacy PASS headers serialize area as .xxxxxE+xx. Half an output unit is at
 # most 5e-5 of the represented value when the normalized mantissa is near 0.1.
@@ -219,6 +214,9 @@ class AgFieldsConcept1Integrator(AgFieldsWatershedIntegrator):
                 inventory.append(
                     self.parent_runs_dir / f"p{plan.parent_wepp_id}.{suffix}"
                 )
+        field_pmet = self.subfield_runs_dir / "pmetpara.txt"
+        if field_pmet.is_file():
+            inventory.append(field_pmet)
         inventory.extend(self._parent_auxiliary_inputs())
         for path in sorted(set(inventory), key=lambda item: item.as_posix()):
             relative = self._published_relpath(path)
@@ -236,8 +234,16 @@ class AgFieldsConcept1Integrator(AgFieldsWatershedIntegrator):
         for source in self._parent_auxiliary_inputs():
             self._copy_input(source, self.runs_dir / source.name)
 
+    def _stage_field_pmet(self):
+        from .pmet import merge_parent_table
+        if (self.subfield_runs_dir / "pmetpara.txt").exists() and not (self.parent_runs_dir / "pmetpara.txt").exists():
+            if any(plan.background_area_m2 > 0 for plan in self.plans):
+                raise AgFieldsWatershedIntegrationError("Enable parent PMET before routing field PMET with background OFEs.")
+        merge_parent_table(self.runs_dir, self.subfield_runs_dir)
+
     def _materialize_and_run_parents(self) -> list[dict[str, Any]]:
         self._copy_parent_inputs()
+        self._stage_field_pmet()
         plan_rows = pq.read_table(self.manifest_dir / "ofe_plan.parquet").to_pylist()
         summary_rows = pq.read_table(
             self.manifest_dir / "parent_summary.parquet"
@@ -263,6 +269,9 @@ class AgFieldsConcept1Integrator(AgFieldsWatershedIntegrator):
         wepp_bin = self.controller.wepp_bin
 
         def execute(parent_wepp_id: int) -> None:
+            if (self.subfield_runs_dir / "pmetpara.txt").is_file():
+                from .pmet import verify_deck
+                verify_deck(self.runs_dir / f"p{parent_wepp_id}.man", self.runs_dir / "pmetpara.txt")
             make_hillslope_run(
                 parent_wepp_id,
                 years,
@@ -275,7 +284,7 @@ class AgFieldsConcept1Integrator(AgFieldsWatershedIntegrator):
 
         parent_ids = [plan.parent_wepp_id for plan in self.plans]
         self._run_parallel(parent_ids, execute, label="Concept 1 parent hillslope")
-        present = {int(path.name[1:-9]) for path in self.output_dir.glob("H*.pass.dat")}
+        present = {int(path.stem[1:]) for path in self.output_dir.glob("H*.hbp")}
         if present != set(parent_ids):
             raise AgFieldsWatershedIntegrationError(
                 "Concept 1 parent PASS inventory does not match the watershed."
@@ -284,12 +293,8 @@ class AgFieldsConcept1Integrator(AgFieldsWatershedIntegrator):
         topaz_by_wepp = {plan.parent_wepp_id: plan.parent_topaz_id for plan in self.plans}
         rows: list[dict[str, Any]] = []
         for parent_wepp_id in parent_ids:
-            pass_path = self.output_dir / f"H{parent_wepp_id}.pass.dat"
+            pass_path = self.output_dir / f"H{parent_wepp_id}.hbp"
             _, pass_area = self._read_pass_header(pass_path)
-            if self._pass_has_nonfinite(pass_path):
-                raise AgFieldsWatershedIntegrationError(
-                    f"Concept 1 parent {parent_wepp_id} produced non-finite PASS data."
-                )
             generated = synthesis.get(parent_wepp_id)
             if generated is None:
                 rows.append(
@@ -327,11 +332,6 @@ class AgFieldsConcept1Integrator(AgFieldsWatershedIntegrator):
                 )
             )
         return rows
-
-    @staticmethod
-    def _pass_has_nonfinite(path: Path) -> bool:
-        with path.open("rb") as stream:
-            return any(_NONFINITE_TOKEN_RE.search(line) for line in stream)
 
     @staticmethod
     def _routing_row(
@@ -426,7 +426,7 @@ class AgFieldsConcept1Integrator(AgFieldsWatershedIntegrator):
             "parent_count": len(self.routing_rows),
             "affected_parent_count": affected,
             "untouched_parent_count": len(self.routing_rows) - affected,
-            "pass_count": len(list(self.output_dir.glob("H*.pass.dat"))),
+            "pass_count": len(list(self.output_dir.glob("H*.hbp"))),
             "required_resources": list(required_resources),
             "warnings": [LIMITATION],
             "manifest_paths": {

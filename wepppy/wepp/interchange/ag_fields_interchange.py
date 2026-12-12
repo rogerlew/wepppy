@@ -29,7 +29,7 @@ from ._rust_interchange import (
 from .hill_ebe_interchange import SCHEMA as EBE_SCHEMA
 from .hill_element_interchange import SCHEMA as ELEMENT_SCHEMA
 from .hill_loss_interchange import SCHEMA as LOSS_SCHEMA
-from .hill_pass_interchange import PASS_FAMILY_LEGACY_ASCII, SCHEMA as PASS_SCHEMA
+from .hill_pass_interchange import PASS_FAMILY_HBP, SCHEMA as PASS_SCHEMA
 from .hill_soil_interchange import SCHEMA as SOIL_SCHEMA
 from .hill_wat_interchange import SCHEMA as WAT_SCHEMA
 from .versioning import INTERCHANGE_VERSION, MANIFEST_FILENAME
@@ -42,8 +42,8 @@ AG_FIELDS_SCHEMA_VERSION: Final = 1
 
 _FAMILY_CONTRACTS: Final = {
     "pass": (
-        re.compile(r"^H([1-9][0-9]*)\.pass\.dat$"),
-        "H*.pass.dat",
+        re.compile(r"^H([1-9][0-9]*)\.hbp$"),
+        "H*.hbp",
         "H.pass.parquet",
         "ag_fields_hillslope_pass_files_to_parquet",
         PASS_SCHEMA,
@@ -578,7 +578,7 @@ def run_wepp_ag_fields_interchange(
                 if family in {"pass", "ebe", "soil", "wat"}:
                     kwargs["cli_calendar_path"] = cli_calendar
                 if family == "pass":
-                    kwargs["pass_family"] = PASS_FAMILY_LEGACY_ASCII
+                    kwargs["pass_family"] = PASS_FAMILY_HBP
                 if family in {"ebe", "element", "soil"}:
                     kwargs["start_year"] = normalized_start_year
                 call_wepppyo3_interchange(

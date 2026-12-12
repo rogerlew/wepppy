@@ -39,9 +39,9 @@ def _controller(tmp_path: Path) -> AgFields:
 def test_ag_fields_config_defaults_new_projects_to_accepted_wepp_release(tmp_path: Path) -> None:
     controller = AgFields(str(tmp_path), "ag-fields.cfg")
 
-    assert controller.wepp_bin == "wepp_261010"
+    assert controller.wepp_bin == "wepp_261210"
     persisted = json.loads((tmp_path / controller.filename).read_text(encoding="ascii"))
-    assert persisted["py/state"]["_wepp_bin"] == "wepp_261010"
+    assert persisted["py/state"]["_wepp_bin"] == "wepp_261210"
 
 
 def test_ag_fields_wepp_selection_persists(

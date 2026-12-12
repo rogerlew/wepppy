@@ -1345,6 +1345,7 @@ def run_hillslope(wepp_id, runs_dir, wepp_bin=None, status_channel=None,
                     cwd=runs_dir,
                     env=child_env,
                     universal_newlines=True,
+                    errors="backslashreplace",
                 )
 
                 timed_out = False

@@ -26,18 +26,10 @@ from wepppy.topo.watershed_abstraction.wepp_top_translator import WeppTopTransla
 pytestmark = [pytest.mark.unit, pytest.mark.nodb]
 
 
-@pytest.mark.parametrize("marker", ["", "WEPP_PASS_COMPONENTS 3\n"])
-def test_pass_metadata_accepts_legacy_and_v3(tmp_path, marker):
-    path = tmp_path / "H1.pass.dat"
-    path.write_text(marker + "p1.cli\n1 2000\n1234.5\nparticles\nphosphorus\n")
-    assert AgFieldsWatershedIntegrator._read_pass_header(path) == ("p1.cli", 1234.5)
-
-
-@pytest.mark.parametrize("payload", ["WEPP_PASS_COMPONENTS 2\np1.cli\n", "WEPP_PASS_COMPONENTS 3\np1.cli\n"])
-def test_pass_metadata_rejects_unknown_or_truncated_extension(tmp_path, payload):
-    path = tmp_path / "H1.pass.dat"
-    path.write_text(payload)
-    with pytest.raises(AgFieldsWatershedIntegrationError):
+def test_pass_metadata_rejects_ascii_as_hbp(tmp_path):
+    path = tmp_path / "H1.hbp"
+    path.write_text("p1.cli\n1 2000\n1234.5\n")
+    with pytest.raises(AgFieldsWatershedIntegrationError, match="Invalid HBP H1.hbp"):
         AgFieldsWatershedIntegrator._read_pass_header(path)
 
 
@@ -247,8 +239,8 @@ def test_materialization_stages_exactly_one_pass_for_each_parent(
     integrator = AgFieldsWatershedIntegrator(controller, max_workers=2)
     integrator._reset_isolated_tree()
     integrator.plans = (
-        ParentPlan(11, 1, 300.0, 0.0, 300.0, (SourcePlan("background:1", "background", 300.0, integrator.background_pass_dir / "H1.pass.dat"),)),
-        ParentPlan(12, 2, 300.0, 0.0, 300.0, (SourcePlan("background:2", "background", 300.0, integrator.background_pass_dir / "H2.pass.dat"),)),
+        ParentPlan(11, 1, 300.0, 0.0, 300.0, (SourcePlan("background:1", "background", 300.0, integrator.background_pass_dir / "H1.hbp"),)),
+        ParentPlan(12, 2, 300.0, 0.0, 300.0, (SourcePlan("background:2", "background", 300.0, integrator.background_pass_dir / "H2.hbp"),)),
     )
     integrator.parent_runs_dir.mkdir(parents=True)
     for wepp_id in (1, 2):
@@ -263,18 +255,18 @@ def test_materialization_stages_exactly_one_pass_for_each_parent(
 
     def fake_run(wepp_id: int, _runs_dir: str, **_kwargs: object) -> None:
         materialized.append(wepp_id)
-        (integrator.output_dir / f"H{wepp_id}.pass.dat").write_text("pass", encoding="utf-8")
+        (integrator.output_dir / f"H{wepp_id}.hbp").write_text("pass", encoding="utf-8")
 
     monkeypatch.setattr(integration_module, "run_hillslope", fake_run)
     integrator._materialize_parents()
 
-    assert sorted(path.name for path in integrator.output_dir.glob("H*.pass.dat")) == [
-        "H1.pass.dat",
-        "H2.pass.dat",
+    assert sorted(path.name for path in integrator.output_dir.glob("H*.hbp")) == [
+        "H1.hbp",
+        "H2.hbp",
     ]
     assert sorted(materialized) == [1, 2]
-    assert (integrator.background_pass_dir / "H1.pass.dat").stat().st_ino == (
-        integrator.output_dir / "H1.pass.dat"
+    assert (integrator.background_pass_dir / "H1.hbp").stat().st_ino == (
+        integrator.output_dir / "H1.hbp"
     ).stat().st_ino
     assert (integrator.runs_dir / "p1.cli").read_text(encoding="utf-8") == "cli"
 

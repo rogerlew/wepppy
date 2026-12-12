@@ -38,7 +38,7 @@
     },
     "wepp_runner/wepp_runner.py": {
       "recorded": "d87f0615b6ba9201ce70ae17256924555d391bd7e6c294e8dc0500eb1346d718",
-      "current": "ae3a545e1d785c227227f442b0640fd1a754dde811d1d01bc1b1ba018283e276"
+      "current": "ea582a19ee0655336ef5f33052bd003ea9ccf57e5bcf82eb60eb8ca4c5b24194"
     },
     "wepppy/nodb/mods/roads/_constants.py": {
       "recorded": null,
@@ -142,7 +142,7 @@
     },
     "wepppy/wepp/interchange/ag_fields_interchange.py": {
       "recorded": "7f5a5cd1548e3fd0b6b14211fd55b88b6f4561ba3c8e1139e826d6b04c3bffa4",
-      "current": "5c32d87deac95ca864a444bd7941c08bc245525f8fbfe5a53f2a13e7966af7f6"
+      "current": "03112417eada43ab7ea82c65298bacb2650326d0d4eb60475891d9644ebd56f0"
     },
     "wepppy/wepp/interchange/watershed_loss.py": {
       "recorded": "899a499a8750a6750f7163e58d31fa6ae1e6ffbab364daf3cb3e8d67d106dfce",
@@ -162,7 +162,7 @@
     },
     "wepppy/wepp/interchange/_rust_interchange.py": {
       "recorded": "9323a9b0ed15ef8def683b012aa8e4aa9658c8626272ca36de14f0a2b10a2c59",
-      "current": "bc72caa41c3993fe5e8d5f9be4d4be0a6ce9d3e4923c6983dc1b040c5c2a780a"
+      "current": "1593de1a20af9f5621b26106e1247c7bc19bf46ef7e0ef7aa505052315fccd9e"
     },
     "wepppy/wepp/interchange/hill_chemistry.py": {
       "recorded": null,
@@ -798,6 +798,46 @@
         }
       },
       "evidence": "docs/work-packages/20261210_palouse_beta6_integration/artifacts/native-runtime.md"
+    },
+    {
+      "date": "2026-12-12",
+      "scope": "AgFields HBP inputs, native capability checks and solver error reporting. Historical full-project Roads results remain stale.",
+      "changes": {
+        "wepp_runner/wepp_runner.py": {
+          "previous_reviewed": {
+            "recorded": "d87f0615b6ba9201ce70ae17256924555d391bd7e6c294e8dc0500eb1346d718",
+            "current": "ae3a545e1d785c227227f442b0640fd1a754dde811d1d01bc1b1ba018283e276"
+          },
+          "current_review": {
+            "recorded": "d87f0615b6ba9201ce70ae17256924555d391bd7e6c294e8dc0500eb1346d718",
+            "current": "ea582a19ee0655336ef5f33052bd003ea9ccf57e5bcf82eb60eb8ca4c5b24194"
+          },
+          "scope": "Hillslope subprocess stdout decoding now escapes invalid bytes so the original solver error can be reported."
+        },
+        "wepppy/wepp/interchange/_rust_interchange.py": {
+          "previous_reviewed": {
+            "recorded": "9323a9b0ed15ef8def683b012aa8e4aa9658c8626272ca36de14f0a2b10a2c59",
+            "current": "bc72caa41c3993fe5e8d5f9be4d4be0a6ce9d3e4923c6983dc1b040c5c2a780a"
+          },
+          "current_review": {
+            "recorded": "9323a9b0ed15ef8def683b012aa8e4aa9658c8626272ca36de14f0a2b10a2c59",
+            "current": "1593de1a20af9f5621b26106e1247c7bc19bf46ef7e0ef7aa505052315fccd9e"
+          },
+          "scope": "Startup checks require two additional native AgFields routing functions."
+        },
+        "wepppy/wepp/interchange/ag_fields_interchange.py": {
+          "previous_reviewed": {
+            "recorded": "7f5a5cd1548e3fd0b6b14211fd55b88b6f4561ba3c8e1139e826d6b04c3bffa4",
+            "current": "5c32d87deac95ca864a444bd7941c08bc245525f8fbfe5a53f2a13e7966af7f6"
+          },
+          "current_review": {
+            "recorded": "7f5a5cd1548e3fd0b6b14211fd55b88b6f4561ba3c8e1139e826d6b04c3bffa4",
+            "current": "03112417eada43ab7ea82c65298bacb2650326d0d4eb60475891d9644ebd56f0"
+          },
+          "scope": "AgFields field interchange reads HBP inputs. Roads uses its own routing path."
+        }
+      },
+      "evidence": "docs/work-packages/20261211_hangman_runs/package.md"
     }
   ]
 }

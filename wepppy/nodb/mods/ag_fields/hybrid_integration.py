@@ -345,6 +345,7 @@ class AgFieldsHybridIntegrator(AgFieldsConcept1Integrator):
         baseline_plans: Sequence[ParentPlan],
     ) -> tuple[ParentPlan, ...]:
         self._copy_parent_inputs()
+        self._stage_field_pmet()
         plan_rows = pq.read_table(self.manifest_dir / "ofe_plan.parquet").to_pylist()
         summary_rows = pq.read_table(
             self.manifest_dir / "parent_summary.parquet"
@@ -379,6 +380,9 @@ class AgFieldsHybridIntegrator(AgFieldsConcept1Integrator):
         wepp_bin = self.controller.wepp_bin
 
         def execute(parent_wepp_id: int) -> None:
+            if (self.subfield_runs_dir / "pmetpara.txt").is_file():
+                from .pmet import verify_deck
+                verify_deck(self.runs_dir / f"p{parent_wepp_id}.man", self.runs_dir / "pmetpara.txt")
             make_hillslope_run(
                 parent_wepp_id,
                 years,
@@ -391,7 +395,7 @@ class AgFieldsHybridIntegrator(AgFieldsConcept1Integrator):
 
         self._run_parallel(run_ids, execute, label="hybrid residual parent")
         present = {
-            int(path.name[1:-9]) for path in self.output_dir.glob("H*.pass.dat")
+            int(path.stem[1:]) for path in self.output_dir.glob("H*.hbp")
         }
         if present != set(run_ids):
             raise AgFieldsWatershedIntegrationError(
@@ -400,7 +404,7 @@ class AgFieldsHybridIntegrator(AgFieldsConcept1Integrator):
         self.residual_pass_diagnostics = {
             parent_wepp_id: self._validate_residual_pass(
                 parent_wepp_id,
-                self.output_dir / f"H{parent_wepp_id}.pass.dat",
+                self.output_dir / f"H{parent_wepp_id}.hbp",
                 synthesis.get(parent_wepp_id),
             )
             for parent_wepp_id in run_ids
@@ -409,8 +413,8 @@ class AgFieldsHybridIntegrator(AgFieldsConcept1Integrator):
         for parent_wepp_id, branch in branches.items():
             if branch == "mixed":
                 os.replace(
-                    self.output_dir / f"H{parent_wepp_id}.pass.dat",
-                    self.background_pass_dir / f"H{parent_wepp_id}.pass.dat",
+                    self.output_dir / f"H{parent_wepp_id}.hbp",
+                    self.background_pass_dir / f"H{parent_wepp_id}.hbp",
                 )
         return self._build_hybrid_plans(baseline_plans, summaries)
 
@@ -422,10 +426,6 @@ class AgFieldsHybridIntegrator(AgFieldsConcept1Integrator):
         generated: Mapping[str, Any] | None,
     ) -> dict[str, float | None]:
         _, pass_area = cls._read_pass_header(pass_path)
-        if cls._pass_has_nonfinite(pass_path):
-            raise AgFieldsWatershedIntegrationError(
-                f"Hybrid residual parent {parent_wepp_id} produced non-finite PASS data."
-            )
         if generated is None:
             return {
                 "serialized_residual_area_m2": None,
@@ -502,7 +502,7 @@ class AgFieldsHybridIntegrator(AgFieldsConcept1Integrator):
                         source_id=f"concept_1_residual:{baseline.parent_wepp_id}",
                         source_kind="background",
                         represented_area_m2=residual_area,
-                        pass_path=pass_dir / f"H{baseline.parent_wepp_id}.pass.dat",
+                        pass_path=pass_dir / f"H{baseline.parent_wepp_id}.hbp",
                     ),
                 )
             area_residual = (
@@ -537,7 +537,7 @@ class AgFieldsHybridIntegrator(AgFieldsConcept1Integrator):
             branch = str(summary["routing_branch"]) if summary else "untouched"
             residual_area = plan.background_area_m2
             connected_area = plan.retained_field_area_m2
-            pass_path = self.output_dir / f"H{plan.parent_wepp_id}.pass.dat"
+            pass_path = self.output_dir / f"H{plan.parent_wepp_id}.hbp"
             residual_diagnostics = self.residual_pass_diagnostics.get(
                 plan.parent_wepp_id,
                 {},
@@ -622,7 +622,7 @@ class AgFieldsHybridIntegrator(AgFieldsConcept1Integrator):
             "parent_count": len(self.plans),
             "branch_counts": dict(sorted(branch_counts.items())),
             "sub_field_counts": self.connectivity_payload["metrics"],
-            "pass_count": len(list(self.output_dir.glob("H*.pass.dat"))),
+            "pass_count": len(list(self.output_dir.glob("H*.hbp"))),
             "required_resources": list(required_resources),
             "warnings": [LIMITATION],
             "manifest_paths": {

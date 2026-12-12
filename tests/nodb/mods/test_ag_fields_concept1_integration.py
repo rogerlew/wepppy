@@ -35,20 +35,10 @@ def test_concept1_workspace_is_fixed_below_scheme_slug(tmp_path: Path) -> None:
     assert legacy.read_text(encoding="utf-8") == "preserve\n"
 
 
-def test_concept1_pass_validation_detects_non_finite_tokens(tmp_path: Path) -> None:
-    valid = tmp_path / "valid.pass.dat"
-    invalid = tmp_path / "invalid.pass.dat"
-    valid.write_text("1 2 3\ninformation\n", encoding="utf-8")
-    invalid.write_text("1 -Infinity 3\n", encoding="utf-8")
-
-    assert not AgFieldsConcept1Integrator._pass_has_nonfinite(valid)
-    assert AgFieldsConcept1Integrator._pass_has_nonfinite(invalid)
-
-
 def test_concept1_routing_row_records_serialized_area_contract(
     tmp_path: Path,
 ) -> None:
-    pass_path = tmp_path / "H7.pass.dat"
+    pass_path = tmp_path / "H7.hbp"
     pass_path.write_text("pass\n", encoding="utf-8")
 
     row = AgFieldsConcept1Integrator._routing_row(

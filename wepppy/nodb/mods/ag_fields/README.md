@@ -39,6 +39,14 @@ Typical sequence (some steps are optional depending on the UI/route calling into
    "hybrid")` after Stage 4 is current. An omitted scheme remains Concept 2.
    Automatic concurrency is capped at 16; explicit `max_workers` must be 1-16.
 
+Select an HBP-capable AgFields executable before running sub-fields. Concept 2 also needs an HBP-capable parent watershed executable. Rerun Stage 4 to generate HBP inputs for projects with legacy PASS files. The weighted HBP serves watershed routing.
+
+### Calibrate field evapotranspiration
+
+In **3. Crop Managements**, expand **Crop evapotranspiration parameters** after mapping crops. Enter Kcb and RAWP for each plant loop ID and save. The field simulations then use Penman–Monteith ET. Loop IDs come from both catalog managements and uploaded files, and one assignment applies wherever that ID occurs. Clearing the table restores the original field ET method on rerun. When routing a mix of assigned fields and background vegetation, enable parent PMET so the background inputs also supply coefficients.
+
+For an existing project using a legacy executable, select an HBP-capable binary for the parent WEPP run and for AgFields. Rerun sub-fields before watershed integration. Inspect the generated field management, pmetpara.txt and HBP output when verifying a calibration change.
+
 ## Inputs and outputs
 
 ### Required inputs (in or relative to `wd`)
@@ -99,7 +107,7 @@ ag.polygonize_sub_fields()
 #   ag.write_rotation_lookup(rows)
 # - Optionally populate wd/ag_fields/plant_files/ with:
 #   ag.handle_plant_file_db_upload("plant_db.zip")
-ag.wepp_bin = "wepp_261010"
+ag.wepp_bin = "wepp_261210"
 ag.run_wepp_ag_fields()
 
 # 7) Run one routing scheme (omitting scheme selects concept_2)
@@ -247,7 +255,7 @@ leaves the prior completed tree in place, persists
 removes abandoned attempt/previous directories for that exact slug.
 
 Concept 2 v1 derives parent and retained areas from the exactly aligned
-`subwta.tif` and `sub_field_id_map.tif` grid, materializes legacy parent PASS files
+`subwta.tif` and `sub_field_id_map.tif` grid, generates fresh parent HBP files
 from current prepared inputs inside the isolated tree, verifies climate content,
 and delegates weighted serialization/closure to the owned native
 `combine_weighted_hillslope_pass_files` API. Historical NoDb payloads default to
@@ -291,7 +299,7 @@ queued run starts.
 - **Legacy artifact name**: `fields.WGS.geojson` is the established canonical basename, but boundary ingestion preserves the uploaded coordinate values until rasterization; the basename does not guarantee WGS84 coordinates.
 - **Peridot prerequisites**: Peridot’s sub-field abstraction asserts `wd/dem/wbt/flovec.tif` and `wd/ag_fields/field_boundaries.tif` exist.
 - **Sub-field flowpath schema**: Peridot writes `field_flowpaths.csv` with parent `topaz_id` and flowpath-record `flowpath_topaz_id`. WEPPpy normalizes that table to `ag_fields/sub_fields/field_flowpaths.parquet` and keeps compatibility for historical CSVs where pandas read the old duplicate header as `topaz_id.1`.
-- **WEPP executable**: `[ag_fields] bin` supplies the new-project default independently of `[wepp] bin`; `ag-fields.cfg` uses `wepp_261010` (ADR-0089). The management synthesis limit remains 32 referenced yearly scenarios. Historical NoDb payloads without `_wepp_bin` fall back to the parent Wepp controller until the user selects an AgFields executable.
+- **WEPP executable**: `[ag_fields] bin` supplies the new-project default independently of `[wepp] bin`; `ag-fields.cfg` uses `wepp_261210`. The management synthesis limit remains 32 referenced yearly scenarios. Historical NoDb payloads without `_wepp_bin` fall back to the parent Wepp controller until the user selects an AgFields executable.
 - **Concurrency**: `run_wepp_ag_fields()` runs sub-fields in a `ThreadPoolExecutor`. The UI uses automatic sizing; API callers may still pass `max_workers`.
 
 ## Further reading
