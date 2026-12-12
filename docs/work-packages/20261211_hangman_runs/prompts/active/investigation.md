@@ -66,3 +66,18 @@ The operator selected wepp_261210 with a hold on recurrence of negative sediment
 The paired full-project replays use the same 261210 release and December source inputs, with Kcb 0.50 and 0.95 at fixed RAWP 0.80. The independent raw concentration monitor checks the HBP from each finished sub-field. Concept 2 and Hybrid routing follow a complete inventory and successful interchange. Parent 1246 is the retained native regression for the separate Forest repair.
 
 The Forest default-branch particle allocation fix at 6b0e8f9ab passed the retained H181 HBP concentration check. The same build reproduced the separate parent 1246 SIGFPE. See “Default-branch sediment fix” in the replay evidence.
+
+### Mixed HBP minor versions
+
+The 261210 watershed reader checks the common schema major and decodes each
+shard's minor independently. The AgFields combiner now follows that rule.
+Hangman parent 1 combines a minor-0 field with a minor-1 background. At the
+manifest's zero background area, the result is minor 0. At a controlled 40%
+background share, the output is minor 1. Both input orders passed native
+readback over 6,210 days for Kcb 0.50 and 0.95. The paired full-project
+replays restarted with the existing negative sediment hold.
+
+Native revision `3d17a9df` passed all 120 interchange tests. A three-hillslope
+mode 2 run using `wepp_261210` read 2.0 and 2.1 shards together, including
+the mixed-source 2.1 parent, and produced fresh outlet event and loss files.
+The deck and outputs are in /home/workdir/hangman-build-tmp/mode2.

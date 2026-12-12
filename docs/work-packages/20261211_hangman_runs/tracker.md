@@ -35,3 +35,18 @@ Use the per-attempt log for failure status. A successful July Hybrid manifest su
 The crop-loop editor and paired native release are implemented on docs/hangman-runs and fix/hangman-agfields. The 24 Stage 3 controller tests, save/clear API test, 13 OpenAPI contract tests and AgFields stubtest passed. Full calibration replays are running locally at Kcb 0.50 and 0.95 with RAWP 0.80. Production release is held on the Concept 1 residue-decomposition failure and pending outlet evidence.
 
 The Forest default-branch fix passed the H181 replay over all 6,210 days. The matched parent 1246 replay still failed at decomp.for line 787. Both findings and binary identity are in the replay evidence.
+
+### Mixed HBP minor versions
+
+The 261210 watershed reader checks the common schema major and decodes each
+shard's minor independently. The AgFields combiner now follows that rule.
+Hangman parent 1 combines a minor-0 field with a minor-1 background. At the
+manifest's zero background area, the result is minor 0. At a controlled 40%
+background share, the output is minor 1. Both input orders passed native
+readback over 6,210 days for Kcb 0.50 and 0.95. The paired full-project
+replays restarted with the existing negative sediment hold.
+
+Native revision `3d17a9df` passed all 120 interchange tests. A three-hillslope
+mode 2 run using `wepp_261210` read 2.0 and 2.1 shards together, including
+the mixed-source 2.1 parent, and produced fresh outlet event and loss files.
+The deck and outputs are in /home/workdir/hangman-build-tmp/mode2.

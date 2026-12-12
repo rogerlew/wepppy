@@ -96,7 +96,7 @@ def test_preflight_pins_vendored_interchange_artifact() -> None:
     source = PREFLIGHT.read_text(encoding="utf-8")
     assert (
         'EXPECTED_INTERCHANGE_SHA256 = (\n'
-        '    "e1d5b66ea663d87f74d3854aa056ce2e306b9f890ec4b5228c333335b255ac74"\n'
+        '    "eb5589348303e39d99b8095ac68951c56d1cdca74023ba1408abc80c450d0523"\n'
         ")"
     ) in source
     assert "artifact_sha256 != EXPECTED_INTERCHANGE_SHA256" in source
