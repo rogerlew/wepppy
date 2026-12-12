@@ -13,7 +13,8 @@ A separate agent owns the WEPP-Forest particle-redistribution fix. Request its s
 - [x] Stage 4 and all three watershed schemes verify executable HBP capability and generated output configuration. The Stage 3 crop-loop card writes coefficients into the generated field decks.
 - [x] Native aggregation and sediment validation passed 119 Rust tests and a weighted mode 2 watershed replay with the paired local build.
 - [ ] Qualify the paired release on the full Hangman project.
-- [ ] Replay all schemes and trace effective Kcb to the Hangman outlet.
+- [x] Attempted all three schemes on 261210 and traced Kcb to fresh Concept 2 and Hybrid outlets.
+- [ ] Complete Concept 1 and verify all three schemes with the post-campaign build.
 
 ## Starting point and compatibility
 
@@ -81,3 +82,21 @@ Native revision `3d17a9df` passed all 120 interchange tests. A three-hillslope
 mode 2 run using `wepp_261210` read 2.0 and 2.1 shards together, including
 the mixed-source 2.1 parent, and produced fresh outlet event and loss files.
 The deck and outputs are in /home/workdir/hangman-build-tmp/mode2.
+
+### Release decision and remaining acceptance
+
+Roger deferred the Forest release until the current defect hunt is complete.
+The [closure checklist](../../tracker.md#final-disposition-and-follow-up-ownership)
+records the two completed outlet comparisons, the H281 hold, the H1246 fault,
+the PR gates, and the outstanding release qualification. Keep COR-04 active
+until generated Concept 1 output verifies the repair. Development-build
+regressions and the researcher handoff can proceed during the campaign.
+
+
+## Final outcome, 2026-12-12
+
+Roger accepted closure on the disposition of Mariana’s report. Both completed
+routing schemes demonstrated the field Kcb response at the outlet. Both
+Concept 1 failures have retained native evidence. Roger owns the remaining
+Forest qualification after the defect hunt. The unchecked release milestones
+above describe that handoff. See the [closed package](../../package.md).

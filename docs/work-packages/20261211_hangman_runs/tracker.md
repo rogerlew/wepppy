@@ -12,7 +12,7 @@ Read-only inspection on wepp1 on 2026-12-11 UTC under `/geodata/wc1/runs/md/mdob
 
 The December Concept 2 manifest identifies `wepp_260803` for both executable roles. Its binary digests match the release sidecars, which declare HBP unsupported. The July Hybrid result used `wepp_260714` and different upstream runs. The December-input replay reproduced the exact H181 concentration and established its cause.
 
-The production parent directory contains `wepp/runs/pmetpara.txt` dated December 4 with seven Kcb entries of 0.5 and one of 0.95 (developed moderate intensity). On inspection, `wepp/ag_fields/runs/pmetpara.txt` was absent. The missing field table selected the original Penman calculation. Controlled field outputs now show the response to explicit Kcb settings. The outlet effect is pending.
+The production parent directory contains `wepp/runs/pmetpara.txt` dated December 4 with seven Kcb entries of 0.5 and one of 0.95 (developed moderate intensity). On inspection, `wepp/ag_fields/runs/pmetpara.txt` was absent. The missing field table selected the original Penman calculation. Controlled field outputs now show the response to explicit Kcb settings. The paired Concept 2 and Hybrid outlet results are recorded below.
 
 ## Progress and decisions
 
@@ -20,7 +20,7 @@ The production parent directory contains `wepp/runs/pmetpara.txt` dated December
 - [x] Trace coefficient inputs and file lookup for the historical hillslope executable.
 - [x] Reproduce parent 181 and trace the first negative sediment load.
 - [x] Capture the native outcome for parent 1246.
-- [ ] Compare fresh field water balance, routing inputs and outlet discharge, then summarize for Mariana and Erin.
+- [x] Recorded the field response, paired outlet results and scheme dispositions in package.md.
 
 Use the per-attempt log for failure status. A successful July Hybrid manifest survived the failed December attempt.
 
@@ -28,7 +28,7 @@ Use the per-attempt log for failure status. A successful July Hybrid manifest su
 
 2026-12-11 UTC. Reproduced the exact H181 input and traced the first negative load to particle redistribution at OFE 15. NSERL 2012.8 and 2024 source-statement replays reproduced the negative fraction at both precisions. [Evidence and limits](artifacts/h181-sediment-root-cause.md)
 
-2026-12-11 UTC. The [implementation ExecPlan](prompts/active/investigation.md) covers WEPPpy preflight, native HBP composition, paired release validation and Hangman replay. A separate agent owns the Forest producer fix.
+2026-12-11 UTC. The [implementation ExecPlan](prompts/completed/investigation.md) covers WEPPpy preflight, native HBP composition, paired release validation and Hangman replay. A separate agent owns the Forest producer fix.
 
 2026-12-11 UTC. Confirmed the optional ET file lookup and a sub-field runoff response to Kcb. The retained Concept 1 parent 1246 raises SIGFPE in decomp.for line 787. H181 and 96 retained Hybrid decks completed with 261210. The crop-loop PMET contract checkpoint is 86942717a. The candidate native commit is 4800a56. See the [replay evidence](artifacts/261210-replay.md) for run scope and results.
 
@@ -50,3 +50,37 @@ Native revision `3d17a9df` passed all 120 interchange tests. A three-hillslope
 mode 2 run using `wepp_261210` read 2.0 and 2.1 shards together, including
 the mixed-source 2.1 parent, and produced fresh outlet event and loss files.
 The deck and outputs are in /home/workdir/hangman-build-tmp/mode2.
+
+## Final disposition and follow-up ownership
+
+Closed 2026-12-12 on Roger’s acceptance of the investigation disposition. Roger owns COR-04 and subsequent release qualification. Retain the paired project directories. The two completed
+schemes have fresh daily outlet files for element 4847 over 6,210 days,
+2008–2024. At RAWP 0.80, lowering Kcb from 0.95 to 0.50 raised mean flow
+from 1.82787 to 1.90060 m³/s for Concept 2 (+3.98%) and from 1.88718 to
+1.98759 m³/s for Hybrid (+5.32%). Both comparisons use the same dates.
+
+**Handoff record**
+
+- The paired project roots are /home/workdir/hangman-prepared-project (0.50)
+  and /home/workdir/hangman-project-k095 (0.95). Each completed scheme has
+  wepp/ag_fields/watershed/{scheme}/output/interchange/ebe_pw0.parquet.
+  The [package disposition](package.md) summarizes the evidence for Mariana
+  and Erin. [PR 830](https://github.com/rogerlew/wepppy/pull/830) pairs
+  the application with native commit 3d17a9df.
+- Preserve the H181, H281 and H1246 regression decks for the campaign.
+  H281 at Kcb 0.50 produced sedcon_1 = -1.2285361279516705e-22 on
+  2022-06-13. H1246 at Kcb 0.95 raised SIGFPE. Forest commit da2ebd3d4
+  removed the faulting divide. Verify both defects on retained decks with
+  an identified campaign build. The Kcb 0.95 process continued after the
+  Kcb 0.50 hold. Before another paired replay, verify one negative record
+  stops both running scenarios.
+
+**Roger’s follow-up after the campaign**
+
+- Qualify the selected HBP hillslope/watershed executable pair and record
+  binary digests and capability metadata. Regenerate Stage 4 and all three
+  schemes at both Kcb settings on that build. Check raw sediment, weighted
+  closure, outlet identity and daily series, and preservation of published
+  outputs on a failed retry. Close COR-04 after Concept 1 completes.
+- Finish the outstanding browser/download and archive/restore checks against
+  the accepted artifacts, reconcile independent review findings as part of release qualification.

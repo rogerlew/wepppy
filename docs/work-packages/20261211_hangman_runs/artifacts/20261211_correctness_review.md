@@ -69,3 +69,10 @@ Reviewer sign-off: independent science review, Codex, 2026-12-11.
 ## Artifact observability gate
 
 Retained inputs, manifests, HBP and Parquet outputs, raw native diagnostics and the historical reports provide local evidence. Production browser visibility, archive/restore round-trip, and published outlet comparisons for all three schemes remain unverified.
+
+## Owner disposition, 2026-12-12
+
+Roger accepted the completed investigation and took ownership of COR-04 for
+post-campaign Forest qualification. Concept 2 and Hybrid now have paired
+outlet evidence. The Concept 1 release hold still applies. See the
+[scheme dispositions](../package.md#disposition-for-mariana-and-erin).

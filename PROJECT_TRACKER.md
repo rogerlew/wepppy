@@ -1,5 +1,3 @@
-In progress — [Hangman Creek AgFields runs](docs/work-packages/20261211_hangman_runs/package.md).
-
 Local qualification — [Disturbed annual Palouse crop rotations](docs/work-packages/20261211_disturbed_palouse_annual/package.md).
 
 Implemented and verified locally — [Palouse Agriculture toe buffers](docs/work-packages/20261209_palouse_mofe/package.md).
@@ -1949,6 +1947,8 @@ the remaining-run controller plan has no next controller milestone.
 ---
 
 ## ✅ Done
+
+- 2026-12-12. [Hangman Creek AgFields runs](docs/work-packages/20261211_hangman_runs/package.md). Email investigation complete. Roger owns Forest release follow-up.
 
 - [Public Utilities on Interfaces](docs/work-packages/20261204_interfaces_utilities/package.md) — Deployed and verified on Forest. Operator confirmed Word paste.
 
