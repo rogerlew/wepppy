@@ -2589,3 +2589,41 @@ def test_excluded_project_workers_preserve_policy_error(monkeypatch, tmp_path, w
         getattr(project_rq, worker_name)(*args)
     assert len(published) == 1
     assert ' EXCEPTION ' in published[0]
+
+
+def test_build_climate_rq_publishes_daymet_outage(monkeypatch, tmp_path):
+    from wepppy.climates.daymet import daymet_singlelocation_client as client
+    from wepppy.climates.daymet_status import DaymetUnavailableError, active_daymet_job
+    from wepppy.nodb.stream_messages import sanitize_progress
+
+    _stub_rq_context(monkeypatch, tmp_path)
+    _record_cache_clears(monkeypatch, [])
+    messages = []
+
+    def timeout(url, *, timeout):
+        raise client.requests.ReadTimeout("private upstream diagnostic")
+
+    def build():
+        client.retrieve_historical_timeseries(-116, 47, 2001, 2001)
+
+    monkeypatch.setattr(client.requests, "get", timeout)
+    monkeypatch.setattr(client.time, "sleep", lambda delay: None)
+    monkeypatch.setattr(project_rq.Climate, "getInstance", lambda wd: SimpleNamespace(build=build))
+    monkeypatch.setattr(project_rq.StatusMessenger, "publish",
+                        lambda channel, msg: messages.append((channel, sanitize_progress(msg))))
+    with pytest.raises(DaymetUnavailableError):
+        project_rq.build_climate_rq("demo")
+
+    assert all(channel == "demo:climate" for channel, _ in messages)
+    assert [msg.removeprefix("rq:job-guard ") for _, msg in messages] == [
+        "STARTED build_climate_rq(demo)",
+        "Daymet attempt 1 of 3 starting (90-second connection and read timeout).",
+        "Daymet attempt 1 of 3 timed out. Retrying in 5 seconds.",
+        "Daymet attempt 2 of 3 starting (90-second connection and read timeout).",
+        "Daymet attempt 2 of 3 timed out. Retrying in 10 seconds.",
+        "Daymet attempt 3 of 3 starting (90-second connection and read timeout).",
+        "Daymet attempt 3 of 3 timed out. All attempts exhausted.",
+        "Daymet is unavailable. Please retry the climate build later.",
+        "EXCEPTION Operation failed. Inspect the authorized job report for details.",
+    ]
+    assert active_daymet_job.get() is None

@@ -6,6 +6,7 @@ from typing import Mapping, MutableMapping, TypedDict
 import numpy as np
 import pandas as pd
 
+from wepppy.climates.daymet_status import DaymetJobStatus
 from wepppy.climates.gridmet.admission import GridMetAdmissionConfig
 
 
@@ -42,6 +43,7 @@ def _retrieve_historical_timeseries_wrapper(
     attrs: tuple[int, int] | None = ...,
     *,
     admission: GridMetAdmissionConfig | None = ...,
+    status_target: DaymetJobStatus | None = ...,
 ) -> tuple[tuple[int, int] | None, pd.DataFrame]: ...
 
 

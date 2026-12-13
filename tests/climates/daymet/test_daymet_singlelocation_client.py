@@ -59,7 +59,8 @@ def _install_fake_daymet(monkeypatch, response_text: str):
             self.status_code = 200
             self.text = payload
 
-    def _fake_get(url):
+    def _fake_get(url, *, timeout):
+        assert timeout == 90
         return _FakeResponse(response_text)
 
     import importlib
@@ -131,3 +132,54 @@ def test_retrieve_historical_timeseries_with_gridmet_wind(monkeypatch, enabled):
     assert "th(DegreesClockwisefromnorth)" in df.columns
     assert np.allclose(df["vs(m/s)"].values, 2.5)
     assert np.allclose(df["th(DegreesClockwisefromnorth)"].values, 90.0)
+
+
+@pytest.mark.parametrize("last_failure", ["connect", "timeout", 408, 429, 503, 400])
+def test_daymet_exhausted_request(monkeypatch, last_failure):
+    import requests
+    from wepppy.climates.daymet_status import DaymetUnavailableError
+    from wepppy.climates.daymet import daymet_singlelocation_client as client
+
+    failures = iter([400, 503, last_failure])
+    delays = []
+
+    def get(url, *, timeout):
+        assert timeout == 90
+        failure = next(failures)
+        if failure == "connect":
+            raise requests.ConnectionError("connection refused")
+        if failure == "timeout":
+            raise requests.ReadTimeout("upstream timed out")
+        response = requests.Response()
+        response.status_code = failure
+        return response
+
+    monkeypatch.setattr(client.requests, "get", get)
+    monkeypatch.setattr(client.time, "sleep", delays.append)
+    expected = requests.HTTPError if last_failure == 400 else DaymetUnavailableError
+    with pytest.raises(expected) as error:
+        retrieve_historical_timeseries(-116, 47, 2001, 2001)
+    assert delays == [5, 10]
+    if last_failure != 400:
+        assert str(error.value) == DaymetUnavailableError.user_message
+
+
+def test_daymet_recovers_on_retry(monkeypatch):
+    import requests
+    from wepppy.climates.daymet import daymet_singlelocation_client as client
+
+    payload = _build_daymet_response([_DaymetRow(2001, 1, 5, 15, 5, 36_000, 200, 150)])
+    _install_fake_daymet(monkeypatch, payload)
+    success = client.requests.get
+    delays = []
+
+    def get(url, *, timeout):
+        if not delays:
+            raise requests.ConnectTimeout()
+        return success(url, timeout=timeout)
+
+    monkeypatch.setattr(client.requests, "get", get)
+    monkeypatch.setattr(client.time, "sleep", delays.append)
+    frame = retrieve_historical_timeseries(-116, 47, 2001, 2001)
+    assert delays == [5]
+    assert list(frame.index) == [pd.Timestamp("2001-01-01")]

@@ -84,6 +84,8 @@ If you want the shortest defensible answer instead of a full option review:
 
 ## Observed DAYMET (GRIDMET wind)
 
+During a build, the climate status panel shows each Daymet download attempt and the delay before a retry. If all three attempts fail and the panel says Daymet is unavailable, try **Build Climate** again later.
+
 **Suitable for**
 - Recommended default for historical modeling.
 - Historical/observed-condition calibration.

@@ -14,6 +14,7 @@ import io
 import logging
 import time
 from concurrent.futures import FIRST_COMPLETED, wait
+from dataclasses import replace
 from os.path import join as _join
 from typing import Mapping, MutableMapping, TypedDict
 
@@ -34,6 +35,7 @@ from metpy.units import units
 
 from wepppyo3.climate import interpolate_geospatial
 
+from wepppy.climates.daymet_status import DaymetJobStatus, DaymetUnavailableError, active_daymet_job, daymet_job_status
 from wepppy.climates.cligen import df_to_prn
 from wepppy.climates.gridmet.admission import GridMetAdmissionConfig
 from wepppy.nodb.base import createProcessPoolExecutor
@@ -53,6 +55,51 @@ RawDaymetCube = Mapping[str, np.ndarray]
 
 _DAYMET_MAX_RETRIES = 3
 _DAYMET_BASE_DELAY = 5  # seconds
+
+_DAYMET_TIMEOUT_SECONDS = 90
+
+
+def _download_daymet(url: str) -> str:
+    target = active_daymet_job.get()
+    for attempt in range(1, _DAYMET_MAX_RETRIES + 1):
+        label = f"attempt {attempt} of {_DAYMET_MAX_RETRIES}"
+        if target:
+            target.publish(f"{label} starting ({_DAYMET_TIMEOUT_SECONDS}-second connection and read timeout).")
+        try:
+            response = requests.get(url, timeout=_DAYMET_TIMEOUT_SECONDS)
+            if response.status_code != 200:
+                raise requests.HTTPError(
+                    f"Daymet returned HTTP {response.status_code}", response=response
+                )
+            payload = response.text
+        except requests.RequestException as exc:
+            status = exc.response.status_code if exc.response is not None else None
+            if isinstance(exc, requests.Timeout):
+                reason = "timed out"
+            elif isinstance(exc, requests.ConnectionError):
+                reason = "could not connect"
+            elif status is not None:
+                reason = f"returned HTTP {status}"
+            else:
+                reason = "failed to download data"
+            if attempt == _DAYMET_MAX_RETRIES:
+                if target:
+                    target.publish(f"{label} {reason}. All attempts exhausted.")
+                if (
+                    isinstance(exc, (requests.Timeout, requests.ConnectionError))
+                    or status in (408, 429)
+                    or (status is not None and 500 <= status < 600)
+                ):
+                    raise DaymetUnavailableError(DaymetUnavailableError.user_message) from exc
+                raise
+            delay = _DAYMET_BASE_DELAY * 2 ** (attempt - 1)
+            if target:
+                target.publish(f"{label} {reason}. Retrying in {delay} seconds.")
+            time.sleep(delay)
+        else:
+            if target:
+                target.publish(f"{label} download succeeded.")
+            return payload
 
 
 def retrieve_historical_timeseries(
@@ -82,7 +129,7 @@ def retrieve_historical_timeseries(
         ``tdew``/``srad`` features.
 
     Raises:
-        Exception: If the Daymet API cannot be reached after multiple attempts.
+        DaymetUnavailableError: If Daymet remains unavailable after retries.
     """
     assert isint(start_year)
     assert isint(end_year)
@@ -102,43 +149,10 @@ def retrieve_historical_timeseries(
           '&year={years}'\
           .format(lat=lat, lon=lon, years=years)
 
-    txt = None
-    last_exc = None
-    r = None
-    for attempt in range(_DAYMET_MAX_RETRIES):
-        try:
-            r = requests.get(url)
-            if r.status_code != 200:
-                raise Exception(r.text)
-
-            lines = r.text.split('\n')
-
-            if len(lines) < (start_year - end_year) * 365:
-                raise Exception(r.text)
-
-            skip = 0
-            for L in lines:
-                if L.lower().startswith('year'):
-                    break
-
-                skip += 1
-
-            txt = r.text.replace('YEAR,', 'year,')\
-                        .replace('DAY,', 'yday,')
-            break
-        except requests.exceptions.RequestException as exc:
-            last_exc = exc
-        except Exception as exc:
-            last_exc = exc
-
-        if attempt < _DAYMET_MAX_RETRIES - 1:
-            delay = _DAYMET_BASE_DELAY * (2 ** attempt)  # 5s, 10s, 20s
-            time.sleep(delay)
-
-    if txt is None:
-        if r is not None:
-            raise Exception('Error retrieving from daymet:\n' + r.text) from last_exc
-        raise Exception('Error retrieving from daymet: request failed') from last_exc
+    payload = _download_daymet(url)
+    lines = payload.split('\n')
+    skip = next((i for i, line in enumerate(lines) if line.lower().startswith('year')), len(lines))
+    txt = payload.replace('YEAR,', 'year,').replace('DAY,', 'yday,')
 
     # create a virtual file to create pandas dataframe
     fp = io.StringIO()
@@ -208,18 +222,20 @@ def _retrieve_historical_timeseries_wrapper(
     attrs: tuple[int, int] | None = None,
     *,
     admission: GridMetAdmissionConfig | None = None,
+    status_target: DaymetJobStatus | None = None,
 ) -> tuple[tuple[int, int] | None, pd.DataFrame]:
     """Adapter that keeps track of pixel coordinates for executor futures."""
 
-    df = retrieve_historical_timeseries(
-        lon,
-        lat,
-        start_year,
-        end_year,
-        fill_leap_years=fill_leap_years,
-        gridmet_wind=gridmet_wind,
-        admission=admission,
-    )
+    with daymet_job_status(status_target):
+        df = retrieve_historical_timeseries(
+            lon,
+            lat,
+            start_year,
+            end_year,
+            fill_leap_years=fill_leap_years,
+            gridmet_wind=gridmet_wind,
+            admission=admission,
+        )
     return attrs, df
 
 
@@ -362,14 +378,16 @@ def interpolate_daily_timeseries(
     with createProcessPoolExecutor(max_workers=max_workers, logger=logger) as executor:
         futures = []
 
-        for (col, row), (lng, lat) in pixel_locations.items():
+        target = active_daymet_job.get()
+        for pixel, ((col, row), (lng, lat)) in enumerate(pixel_locations.items(), 1):
             if logger is not None:
                 logger.info(f'  fetching daymet timeseries for pixel coordinate ({col}, {row})...\n')
             futures.append(
                 executor.submit(
                     _retrieve_historical_timeseries_wrapper, 
                     lng, lat, start_year, end_year, gridmet_wind=gridmet_wind,
-                    attrs=(col, row), admission=admission))
+                    attrs=(col, row), admission=admission,
+                    status_target=replace(target, pixel=pixel) if target else None))
 
         futures_n = len(futures)
         count = 0
