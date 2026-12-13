@@ -764,3 +764,7 @@ checkpoint/implementation on 2026-11-16. Implementation conformance remains pend
 ### Fork copy stall outcome
 
 A configured fork/archive worker may stop the exact active fork execution when its rsync receiver shows sustained absence of progress in a confirmed NFS commit wait. A stopped copy uses the existing stopped-job registry and failed fork destination outcome. It is never automatically retried. Subsequent jobs proceed automatically. An authorized request to replace a destination with a surviving copy writer returns the existing conflict response (HTTP 409). Missing or ambiguous observations cannot authorize a stop. No additional browser cancellation privileges are granted.
+
+### Daymet availability during climate builds (implementation pending)
+
+Each ORNL single-pixel request uses a 90-second connection and read-inactivity timeout. The existing three attempts and 5- and 10-second retry delays apply. If the last attempt fails because the service cannot be reached, times out, returns HTTP 408 or 429, or reports a server error, the climate job fails and its run-scoped status tells the user that Daymet is unavailable and to retry the climate build later. Other request or data errors retain distinct diagnostics. Only locally generated text may be included in the outage status.
