@@ -604,7 +604,7 @@ Audit notes:
 4. `_build_totalwatsed3_rq` depends on hillslope interchange. If watershed outputs are required, depend on `jobs3_watersheds` or `_post_watershed_interchange_rq`.
 5. When `delete_after_interchange` is enabled, SWAT inputs are built before interchange and interchange waits on SWAT to avoid deleting raw `wepp/output` files.
 6. `_run_hillslope_watbal_rq` and `post_dss_export_rq` target continuous runs; legacy single-storm conditionals may skip them, but single-storm is deprecated.
-7. `_analyze_return_periods_rq` depends on `totalwatsed3`; legacy single-storm runs skip this pipeline and are deprecated.
+7. `_analyze_return_periods_rq` reads the stable outlet-event and totalwatsed3 files directly. Both return-period TSV exports can proceed while query catalog indexing is pending. Legacy single-storm runs skip this pipeline and are deprecated.
 
 **`run_wepp_noprep_rq(runid)`**
 

@@ -99,13 +99,20 @@ The object contains `rank`, `jobs_ahead`, `name`, `position_job_id`, the exact
 current advisory snapshot, not an ETA or promise. It is optional and may be
 absent for terminal/started-only/deferred-only/scheduled-only trees, mixed or
 missing queue origins, or normal status/Redis races. Never infer failure or job
-loss from its absence, and continue using `status` as the lifecycle authority.
+loss from its absence. Use `status` for the RQ lifecycle and `batch`, when present,
+for result settlement.
 
-The long-lived Culvert service JWT is the credential for submission, retry, and
-authenticated status polling; it includes `rq:status`. The short-lived
-returned `browse_token` is a separate batch-scoped token for artifact
-browse/download only. It is not a polling credential and is not given
-`rq:status`.
+Production polling runs in `open` mode. Clients should poll the returned
+`status_url` without a bearer token.
+The renewed `culvert-batch-submit-90d` service JWT has only
+`culvert:batch:submit`. Its registered `culvert_runner` access also permits
+Culvert batch cancellation. Retry and authenticated polling require
+independently authorized scopes. Use the returned `browse_token` only for
+batch artifacts.
+
+Use `progress` for live RQ job counts and a version-1 `batch` for settlement and
+download decisions. See the [client integration guide](dev-package/README.md#get-rq-engineapijobstatusjob_id)
+for a production response and the UI decision flow.
 
 ### Artifacts access (existing)
 Use the browse service for listing/downloading artifacts instead of a culvert-specific endpoint.
@@ -432,7 +439,7 @@ Notes:
 - Per-run validation errors (e.g., culvert point outside watershed polygon) are treated as failed runs with `CulvertPointOutsideWatershedError` in `run_metadata.json`, and are merged into `culverts_runner.nodb` + `runs_manifest.md`.
 - Runs below `culvert_runner.minimum_watershed_area_m2` (when `area_sqm` is present) fail with `WatershedAreaBelowMinimumError`.
 - For retained policies only, `NoOutletFoundError` triggers the mask-extension + outlet seeding fallback; if it still fails, the run is marked failed with the error payload.
-- Execution failures return job status `failed` in `GET /rq-engine/api/jobstatus/{job_id}`. Use `jobinfo` and batch artifacts (`runs_manifest.md`, per-run `run_metadata.json`) for error details.
+- An execution failure can produce aggregate RQ status `failed` while a version-1 batch publishes partial results. Use `batch.state` and `batch.results_available` for settlement, and `jobinfo` and batch artifacts for diagnostics.
 - Artifacts access relies on the browse service; missing outputs should be surfaced there.
 
 ## Performance and limits
