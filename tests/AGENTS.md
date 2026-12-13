@@ -13,6 +13,7 @@ A test used as a gate must fail when its acceptance condition fails. Keep inform
 
 | Area | Location | Focus |
 |------|----------|-------|
+| Pure template rendering | `tests/weppcloud/routes/test_pure_controls_render.py` | Add cases under `tests/weppcloud/routes/pure_controls/` and import each case and fixture in the entry module. Run that file to exercise all template families. Use `mutable_jinja_env` for changes to globals, filters or nested state. |
 | Account identity | `tests/weppcloud/routes/test_account_security.py`, `test_security_oauth_routes.py`, `tests/weppcloud/bootstrap/test_account_identity.py`, `tests/weppcloud/test_account_identity_migration.py` | Real auth forms/CSRF, mailbox sink, signed OIDC/JWT, ORM identity separation, nullable-email consumers and additive migration |
 | Native dependency consumers | `tests/test_pillow_consumers.py`, `tests/test_pycurl_transport.py` | Decode pixels, render WOFF2 and Agg, read compressed HTTP(S) bodies and verify TLS rejection |
 | Smoke/import checks | `tests/test_0_imports.py` | Required runtime imports must succeed. Exploratory imports run separately via `tools/diagnose_imports.py`. |
