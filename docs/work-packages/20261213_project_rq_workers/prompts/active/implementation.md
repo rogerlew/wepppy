@@ -8,7 +8,7 @@ The Redis Queue (RQ) module `wepppy/rq/project_rq.py` runs an inline project smo
 
 - [x] 2026-12-13 23:42 UTC — Measure current workers and inspect contracts and callers.
 - [x] 2026-12-13 23:45 UTC — All 140 focused cases passed before production edits.
-- [ ] Extract stages, predecessor selection and diagnostic transport.
+- [x] 2026-12-13 23:48 UTC — Extracted the three stages, predecessor selection and diagnostic transport. All 180 focused cases passed.
 - [ ] Check outputs, quality and repository gates. Archive this plan with the outcome.
 
 ## Surprises & Discoveries
