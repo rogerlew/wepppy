@@ -3604,8 +3604,11 @@ def test_interfaces_template_renders_registry_maturity_badges(jinja_env: Environ
         config_maturity_labels=config_maturity_labels,
     )
 
-    assert rendered.count('aria-label="Interface maturity:') == 10
-    assert rendered.count('href="/mock/usersum.view_markdown#feature-maturity-labels"') == 10
+    assert rendered.count('aria-label="Interface maturity:') == 11
+    assert rendered.count('href="/mock/usersum.view_markdown#feature-maturity-labels"') == 11
+    page = BeautifulSoup(rendered, "html.parser")
+    badge = page.select_one('article[aria-labelledby="section-palouse-agriculture"] .wc-maturity-pill')
+    assert badge.get_text(strip=True) == "Internal"
     assert 'name="config" value="disturbed9002_wbt"' in rendered
 
     disturbed_section = re.search(
@@ -3632,11 +3635,22 @@ def test_interfaces_template_renders_registry_maturity_badges(jinja_env: Environ
 
 @pytest.mark.parametrize("visibility", [{}, {"visible_config_ids": set()}], ids=["absent", "empty"])
 def test_interfaces_template_omits_palouse_without_visibility(jinja_env, visibility):
+    """Omit both Palouse launch actions while keeping the public card discoverable."""
     user = _template_user(authenticated=True)
-    rendered = jinja_env.get_template("interfaces.htm").render(current_user=user, user=user, **visibility)
-    assert "Palouse Agriculture" not in rendered
-    assert "palouse-interface.jpg" not in rendered
-    assert "palouse-agriculture" not in rendered
+    rendered = jinja_env.get_template("interfaces.htm").render(
+        current_user=user,
+        user=user,
+        can_create_project=True,
+        url_for=lambda endpoint, **values: f"/static/{values['filename']}" if endpoint == "static" else f"/mock/{endpoint}",
+        **visibility,
+    )
+    page = BeautifulSoup(rendered, "html.parser")
+    card = page.select_one('article[aria-labelledby="section-palouse-agriculture"]')
+    assert "Palouse Agriculture" in card.h3.get_text()
+    assert card.img["src"] == "/static/images/interfaces/palouse-interface.jpg"
+    assert "Only internal beta users" in card.select_one("em").get_text()
+    assert not card.select("form, button")
+    assert not page.select('input[name="config"][value^="palouse-agriculture"]')
 
 
 def test_interfaces_template_applies_visible_config_filter(jinja_env: Environment) -> None:
