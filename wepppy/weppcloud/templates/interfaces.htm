@@ -821,7 +821,6 @@
         </div>
       </div>
     </article>
-    {% if visible_config_ids and 'palouse-agriculture' in visible_config_ids %}
     <article class="wc-feature" aria-labelledby="section-palouse-agriculture">
       <div class="wc-feature__media">
         <img src="{{ url_for('static', filename='images/interfaces/palouse-interface.jpg') }}"
@@ -834,18 +833,17 @@
         </div>
         <p>Compare erosion and hillslope nutrients across crop rotations, tillage practices and fertilizer rates in the Palouse Hills.</p>
         <p><a href="{{ url_for_run('usersum.view_doc', doc_id='usersum.source.palouse_agriculture') }}">Palouse Agriculture guide to rotations, tillage, and nitrogen rates</a></p>
-        {% if can_create_project %}
-        {% for preset, label in [('palouse-agriculture', 'Start Palouse Agriculture run'), ('palouse-agriculture-mofe', 'Start Palouse Agriculture Multiple OFE run')] if preset in visible_config_ids %}
+        {% for preset, label in [('palouse-agriculture', 'Start Palouse Agriculture run'), ('palouse-agriculture-mofe', 'Start Palouse Agriculture Multiple OFE run')] if can_create_project and visible_config_ids and preset in visible_config_ids %}
         <form class="wc-run-form" method="post" action="{{ create_action }}">
           <input type="hidden" name="config" value="{{ preset }}">
           <input type="hidden" name="unitizer:is_english" value="" data-unitizer-input>
           <button type="submit" class="pure-button wc-run-button" data-run-menu data-run-action="{{ create_action }}">{{ label }}</button>
         </form>
+        {% else %}
+        <p><em>Only internal beta users can create Palouse Agriculture projects. <a href="{{ url_for_run('usersum.view_markdown', category='weppcloud', filename='user-guide.md') }}#help-and-feedback">Contact WEPPcloud administrators</a> to join the beta.</em></p>
         {% endfor %}
-        {% endif %}
       </div>
     </article>
-    {% endif %}
   </section>
 
   {% set show_legacy_section = (
