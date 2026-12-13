@@ -52,15 +52,10 @@
   - `GET /weppcloud/culverts/{batch_uuid}/download/{subpath}` requires browse authentication; accepts privileged `user` tokens for admin workflows and `service` tokens with `service_groups` including `culverts`.
   - Browse auth checks also require `aud` compatible with `rq-engine` and a `jti` claim (revocation lookup).
   - For culvert downloads, `runs`/`runid` must include the specific `batch_uuid`; otherwise download is denied.
-- Current integration gaps (as of 2026-02-09 review):
-  - `wepp_cloud_integration_task.py` sends `Authorization: Bearer` for upload and download, but not for job-status polling. This fails when WEPPcloud runs with `RQ_ENGINE_POLL_AUTH_MODE=required` (or `token_optional` with auth expected).
-  - `wepp_cloud_integration_task.py` constructs `/rq-engine/api/jobstatus/{job_id}` directly instead of using the response `status_url`; this is less robust when reverse-proxy prefixes or route shapes change.
-- Token strategy guidance:
-  - Prefer short-lived tokens (for example 1 hour) with only required scopes.
-  - Service JWT operation rights depend on issued scopes. The deployed production credential permits submission only; retry or authenticated polling would require separately authorized scopes.
-  - Use the returned `browse_token` (batch-scoped; `runs` includes `batch_uuid`) only for browse/download access; it is not a polling credential.
-  - Do not commit `WEPPCLOUD_TOKEN`; inject it via environment/secret manager.
-  - Recommended minimum scopes for end-to-end flow: `culvert:batch:submit` and `rq:status`.
+- Client polling and credentials:
+  - Poll the returned `status_url`. Use `progress` for live RQ job counts and the version-1 `batch` outcome for settled culvert counts and download decisions. See the [dev package](dev-package/README.md#get-rq-engineapijobstatusjob_id).
+  - Production polling is open. Use anonymous polling and reserve the renewed `culvert-batch-submit-90d` JWT for submission and permitted Culvert cancellation. Retry and authenticated polling need independently authorized scopes.
+  - Use the returned batch-scoped `browse_token` only for browse and download. Read the current production credential via `WEPPCLOUD_TOKEN_FILE` and keep credentials outside Git.
 
 ## Geospatial Pipelines
 - Watershed delineation (ws_deln):

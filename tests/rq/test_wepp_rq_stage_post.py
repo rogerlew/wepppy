@@ -20,7 +20,7 @@ def _touch(path: Path) -> None:
     path.write_text("x", encoding="utf-8")
 
 
-def test_analyze_return_periods_creates_export_dir_lazily(
+def test_analyze_return_periods_creates_export_dir_while_catalog_is_pending(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -30,6 +30,9 @@ def test_analyze_return_periods_creates_export_dir_lazily(
     wd = tmp_path
     export_dir = wd / "export"
     output_dir = wd / "wepp" / "output"
+    _touch(output_dir / "interchange" / "ebe_pw0.parquet")
+    _touch(output_dir / "interchange" / "totalwatsed3.parquet")
+    assert not (wd / "_query_engine" / "catalog.json").exists()
     assert not export_dir.exists()
 
     def _export_return_periods_tsv_summary(*, meoization: bool = True, extraneous: bool = False) -> None:
@@ -52,7 +55,7 @@ def test_analyze_return_periods_creates_export_dir_lazily(
             export_return_periods_tsv_summary=_export_return_periods_tsv_summary,
         ),
     )
-    monkeypatch.setattr(stage_post, "wait_for_paths", lambda *_args, **_kwargs: None)
+    monkeypatch.setenv("PERIDOT_INPUT_POLL_S", "0.001")
 
     stage_post._analyze_return_periods_rq("run-1")
 
