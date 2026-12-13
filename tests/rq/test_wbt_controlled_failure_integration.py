@@ -1269,7 +1269,17 @@ def test_admission_discards_terminal_stale_tail(
         queue.delete(delete_jobs=True)
 
 
-def test_admission_rejects_nonterminal_tail_outside_execution_registries(
+@pytest.mark.parametrize(
+    "prior_state, error",
+    [
+        ("orphan", "outside every valid execution registry"),
+        ("cycle", "cyclic prior-tail chain"),
+        ("foreign", "not an associated serialized build"),
+    ],
+)
+def test_admission_rejects_invalid_tail_without_mutating_tree(
+    prior_state,
+    error,
     rq_connection,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -1283,11 +1293,15 @@ def test_admission_rejects_nonterminal_tail_outside_execution_registries(
     )
     prior = queue.create_job(
         _serial_policy_build_job,
-        args=(runid, {}, {"effective_policy": "warn"}, True),
+        args=("other-run" if prior_state == "foreign" else runid, {}, {"effective_policy": "warn"}, True),
         job_id=f"orphan-{uuid.uuid4().hex}",
         meta={project_rq._WBT_ADMISSION_ROOT_KEY: "prior-root"},
     )
-    prior.set_status(project_rq.JobStatus.STARTED)
+    if prior_state == "cycle":
+        prior.meta[project_rq._WBT_ADMISSION_PREVIOUS_KEY] = prior.id
+        prior.set_status(project_rq.JobStatus.CANCELED)
+    else:
+        prior.set_status(project_rq.JobStatus.STARTED)
     prior.save()
     parent = queue.create_job(
         _noop_job,
@@ -1301,7 +1315,7 @@ def test_admission_rejects_nonterminal_tail_outside_execution_registries(
     try:
         with pytest.raises(
             RuntimeError,
-            match="outside every valid execution registry",
+            match=error,
         ):
             project_rq._enqueue_serial_subcatchment_tree(
                 rq_connection,

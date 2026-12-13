@@ -28,7 +28,7 @@ import zipfile
 from glob import glob
 from pathlib import Path
 from subprocess import call
-from typing import Any, Mapping, Optional, Sequence
+from typing import Any, Callable, Mapping, Optional, Sequence
 
 from os.path import exists as _exists
 from os.path import join as _join
@@ -397,6 +397,45 @@ def _is_wbt_serialized_build(job: Job, *, runid: str, origin: str) -> bool:
     )
 
 
+def _watch_subcatchment_predecessor(
+    redis_conn, pipeline, *, tail_key: str, runid: str, origin: str
+) -> str | None:
+    """Follow terminal builds to the nearest live predecessor under WATCH."""
+    tail_id = _decode_redis_text(pipeline.get(tail_key))
+    visited: set[str] = set()
+    while (tail := _fetch_job_or_none(tail_id, redis_conn)) is not None:
+        if tail.id in visited:
+            raise RuntimeError("WBT subcatchment admission found a cyclic prior-tail chain.")
+        visited.add(tail.id)
+        pipeline.watch(tail.key)
+        tail.refresh()
+        if not _is_wbt_serialized_build(tail, runid=runid, origin=origin):
+            raise RuntimeError(
+                "WBT subcatchment admission tail is not an associated serialized build."
+            )
+        if _is_terminal_job(tail):
+            predecessor_id = tail.meta.get(_WBT_ADMISSION_PREVIOUS_KEY)
+            tail_id = str(predecessor_id).strip() if predecessor_id else None
+            continue
+
+        location_keys = _active_job_location_keys(tail)
+        if location_keys:
+            pipeline.watch(*location_keys)
+        if _active_job_has_execution_location(tail):
+            return tail_id
+
+        # Confirm the watched state is stable before reporting an orphan.
+        # A concurrent transition raises WatchError and retries admission.
+        pipeline.multi()
+        pipeline.exists(tail.key)
+        pipeline.execute()
+        raise RuntimeError(
+            "WBT subcatchment admission found a nonterminal "
+            "tail outside every valid execution registry."
+        )
+    return None
+
+
 def _enqueue_serial_subcatchment_tree(
     redis_conn,
     queue: Queue,
@@ -417,14 +456,18 @@ def _enqueue_serial_subcatchment_tree(
         updates=updates,
         boundary_policy=boundary_policy,
     )
-    existing = _load_exact_subcatchment_tree(
-        redis_conn,
-        queue,
-        parent_job=parent_job,
-        fingerprint=fingerprint,
-        tail_key=tail_key,
-        require_current_tail=False,
-    )
+
+    def _existing_tree(*, require_current_tail: bool) -> tuple[Job, Job] | None:
+        return _load_exact_subcatchment_tree(
+            redis_conn,
+            queue,
+            parent_job=parent_job,
+            fingerprint=fingerprint,
+            tail_key=tail_key,
+            require_current_tail=require_current_tail,
+        )
+
+    existing = _existing_tree(require_current_tail=False)
     if existing is not None:
         return existing
 
@@ -436,57 +479,9 @@ def _enqueue_serial_subcatchment_tree(
         pipeline = redis_conn.pipeline()
         try:
             pipeline.watch(tail_key, parent_job.key)
-            previous_tail_id = _decode_redis_text(pipeline.get(tail_key))
-            previous_tail = _fetch_job_or_none(previous_tail_id, redis_conn)
-            visited_tail_ids: set[str] = set()
-            while previous_tail is not None:
-                if previous_tail.id in visited_tail_ids:
-                    raise RuntimeError(
-                        "WBT subcatchment admission found a cyclic prior-tail chain."
-                    )
-                visited_tail_ids.add(previous_tail.id)
-                pipeline.watch(previous_tail.key)
-                previous_tail.refresh()
-                if not _is_wbt_serialized_build(
-                    previous_tail,
-                    runid=runid,
-                    origin=queue.name,
-                ):
-                    raise RuntimeError(
-                        "WBT subcatchment admission tail is not an associated "
-                        "serialized build."
-                    )
-                if _is_terminal_job(previous_tail):
-                    predecessor_id = previous_tail.meta.get(
-                        _WBT_ADMISSION_PREVIOUS_KEY
-                    )
-                    previous_tail_id = (
-                        str(predecessor_id).strip() if predecessor_id else None
-                    )
-                    previous_tail = _fetch_job_or_none(
-                        previous_tail_id,
-                        redis_conn,
-                    )
-                    continue
-                location_keys = _active_job_location_keys(previous_tail)
-                if location_keys:
-                    pipeline.watch(*location_keys)
-                if (
-                    not _active_job_has_execution_location(previous_tail)
-                ):
-                    # Validate that the watched tail/job remained unchanged
-                    # before diagnosing an orphan instead of a live transition.
-                    pipeline.multi()
-                    pipeline.exists(previous_tail.key)
-                    pipeline.execute()
-                    raise RuntimeError(
-                        "WBT subcatchment admission found a nonterminal "
-                        "tail outside every valid execution registry."
-                    )
-                break
-            if previous_tail is None:
-                previous_tail_id = None
-
+            previous_tail_id = _watch_subcatchment_predecessor(
+                redis_conn, pipeline, tail_key=tail_key, runid=runid, origin=queue.name
+            )
             dependency = (
                 None
                 if previous_tail_id is None
@@ -553,14 +548,7 @@ def _enqueue_serial_subcatchment_tree(
         except WatchError:
             parent_job.meta = dict(original_parent_meta)
             parent_job.refresh()
-            exact = _load_exact_subcatchment_tree(
-                redis_conn,
-                queue,
-                parent_job=parent_job,
-                fingerprint=fingerprint,
-                tail_key=tail_key,
-                require_current_tail=False,
-            )
+            exact = _existing_tree(require_current_tail=False)
             if exact is not None:
                 return exact
             original_parent_meta = dict(parent_job.meta)
@@ -571,14 +559,7 @@ def _enqueue_serial_subcatchment_tree(
                 )
         except redis.RedisError:
             try:
-                exact = _load_exact_subcatchment_tree(
-                    redis_conn,
-                    queue,
-                    parent_job=parent_job,
-                    fingerprint=fingerprint,
-                    tail_key=tail_key,
-                    require_current_tail=True,
-                )
+                exact = _existing_tree(require_current_tail=True)
             except (NoSuchJobError, redis.RedisError, RuntimeError):
                 parent_job.meta = dict(original_parent_meta)
                 raise RuntimeError(
@@ -643,6 +624,156 @@ def _run_with_directory_roots_lock(
                 time.sleep(retry_delay_seconds)
 
 
+def _initialize_test_run(
+    runid: str, status_channel: str
+) -> tuple[str, RedisPrep, list[str]]:
+    """Replace the smoke-test copy and reset its timestamps under one snapshot guard."""
+    base_wd = get_wd(runid)
+    new_runid = f'{runid}-latest'
+    runid_wd = get_primary_wd(new_runid)
+    StatusMessenger.publish(status_channel, f'base_wd: {base_wd}')
+    with redisprep_snapshot_guard(runid_wd):
+        StatusMessenger.publish(status_channel, 'init_required: True')
+        with retained_tree_operation(
+            target=Path(runid_wd),
+            source=Path(base_wd),
+            project_keys=(f"run:{runid}", f"run:{new_runid}"),
+            operation="test_run_copy",
+        ) as retention:
+            retention.checkpoint()
+            if os.path.exists(runid_wd):
+                StatusMessenger.publish(status_channel, f'removing existing runid_wd: {runid_wd}')
+                shutil.rmtree(runid_wd)
+            StatusMessenger.publish(status_channel, f'copying base project to runid_wd: {runid_wd}')
+            shutil.copytree(base_wd, runid_wd)
+            retention.checkpoint()
+        invalidate_catalog_incarnation(runid_wd)
+
+        for nodb_fn in glob(_join(runid_wd, '*.nodb')):
+            with open(nodb_fn, 'r') as fp:
+                state = json.load(fp)
+            state.setdefault('py/state', {})['wd'] = runid_wd
+            with open(nodb_fn, 'w') as fp:
+                json.dump(state, fp)
+                fp.flush()
+                os.fsync(fp.fileno())
+        clear_nodb_file_cache(runid)
+        StatusMessenger.publish(status_channel, 'cleared NoDb file cache')
+        locks_cleared: list[str] = []
+        try:
+            locks_cleared = clear_locks(runid)
+            StatusMessenger.publish(status_channel, f'cleared NoDb locks: {locks_cleared}')
+        except RuntimeError:
+            _logger.warning("Test run lock cleanup or status update failed for %s", runid, exc_info=True)
+
+        StatusMessenger.publish(status_channel, 'getting RedisPrep instance')
+        prep = RedisPrep.getInstance(runid_wd)
+        StatusMessenger.publish(status_channel, prep.timestamps_report())
+        StatusMessenger.publish(status_channel, 'init_required: True removing all RedisPrep timestamps')
+        prep.remove_all_timestamp()
+        StatusMessenger.publish(status_channel, prep.timestamps_report())
+    return runid_wd, prep, locks_cleared
+
+
+def _prepare_test_run_inputs(runid_wd: str, prep: RedisPrep, status_channel: str) -> Wepp:
+    """Check each timestamp immediately before its stage, in dependency order."""
+    StatusMessenger.publish(status_channel, 'getting NoDb instances')
+    ron = Ron.getInstance(runid_wd)
+    watershed = Watershed.getInstance(runid_wd)
+    landuse = Landuse.getInstance(runid_wd)
+    soils = Soils.getInstance(runid_wd)
+    climate = Climate.getInstance(runid_wd)
+    wepp = Wepp.getInstance(runid_wd)
+
+    def _run_stage(
+        task: TaskEnum, root: str, message: str, purpose: str, action: Callable[[], Any]
+    ) -> None:
+        if prep[str(task)] is None:
+            StatusMessenger.publish(status_channel, message)
+            _run_with_directory_root_lock(runid_wd, root, action, purpose=purpose)
+
+    if prep[str(TaskEnum.fetch_dem)] is None:
+        StatusMessenger.publish(status_channel, 'fetching DEM')
+        ron.fetch_dem()
+
+    _run_stage(
+        TaskEnum.build_channels, "watershed", "building channels",
+        "test-run-build-channels", lambda: watershed.build_channels(),
+    )
+    _run_stage(
+        TaskEnum.find_outlet, "watershed", "setting outlet",
+        "test-run-set-outlet",
+        lambda: watershed.set_outlet(
+            lng=watershed.outlet.requested_loc.lng,
+            lat=watershed.outlet.requested_loc.lat,
+        ),
+    )
+    _run_stage(
+        TaskEnum.build_subcatchments, "watershed", "building subcatchments",
+        "test-run-build-subcatchments", lambda: watershed.build_subcatchments(),
+    )
+    _run_stage(
+        TaskEnum.abstract_watershed, "watershed", "abstracting watershed",
+        "test-run-abstract-watershed", lambda: watershed.abstract_watershed(),
+    )
+    _run_stage(
+        TaskEnum.build_landuse, "landuse", "building landuse",
+        "test-run-build-landuse", lambda: landuse.build(),
+    )
+    _run_stage(
+        TaskEnum.build_soils, "soils", "building soils",
+        "test-run-build-soils", lambda: soils.build(),
+    )
+    _run_stage(
+        TaskEnum.build_climate, "climate", "building climate",
+        "test-run-build-climate", lambda: climate.build(),
+    )
+
+    rap_ts = RAP_TS.tryGetInstance(runid_wd)
+    StatusMessenger.publish(status_channel, f'rap_ts: {rap_ts}')
+    if rap_ts and prep[str(TaskEnum.fetch_rap_ts)] is None:
+        StatusMessenger.publish(status_channel, 'fetching RAP TS')
+        rap_ts.acquire_rasters(
+            start_year=climate.observed_start_year,
+            end_year=climate.observed_end_year,
+        )
+        StatusMessenger.publish(status_channel, 'analyzing RAP TS')
+        rap_ts.analyze()
+
+    return wepp
+
+
+def _execute_test_run(wepp: Wepp, prep: RedisPrep, status_channel: str) -> None:
+    """Run pending WEPP stages, sharing map setup across both stages."""
+    run_hillslopes = prep[str(TaskEnum.run_wepp_hillslopes)] is None
+    run_watershed = prep[str(TaskEnum.run_wepp_watershed)] is None
+
+    StatusMessenger.publish(status_channel, f'run_hillslopes: {run_hillslopes}')
+    StatusMessenger.publish(status_channel, f'run_watershed: {run_watershed}')
+
+    if run_hillslopes:
+        StatusMessenger.publish(status_channel, 'calling wepp.clean()')
+        wepp.clean()
+
+    if run_hillslopes or run_watershed:
+        StatusMessenger.publish(status_channel, 'calling wepp._check_and_set_baseflow_map()')
+        wepp._check_and_set_baseflow_map()
+        StatusMessenger.publish(status_channel, 'calling wepp._check_and_set_phosphorus_map()')
+        wepp._check_and_set_phosphorus_map()
+
+    if run_hillslopes:
+        StatusMessenger.publish(status_channel, 'calling wepp.prep_hillslopes()')
+        wepp.prep_hillslopes()
+        StatusMessenger.publish(status_channel, 'calling wepp.run_hillslopes()')
+        wepp.run_hillslopes()
+
+    if run_watershed:
+        StatusMessenger.publish(status_channel, 'calling wepp.prep_watershed()')
+        wepp.prep_watershed()
+        StatusMessenger.publish(status_channel, 'calling wepp.run_watershed()')
+        wepp.run_watershed()  # also triggers post wepp processing
+
+
 @with_exception_logging
 def test_run_rq(runid: str) -> tuple[str, ...]:
     """Execute the full preparation pipeline inline as a smoke-test.
@@ -650,7 +781,7 @@ def test_run_rq(runid: str) -> tuple[str, ...]:
     This helper clones a base project into a `-latest` working directory,
     clears locks, and runs through DEM/landuse/climate prep before invoking
     the WEPP runners. It mirrors the asynchronous orchestration but keeps the
-    work local so developers can validate pipelines without RQ dependencies.
+    work in one job so developers can validate the pipeline inline.
 
     Args:
         runid: The project identifier already provisioned on disk.
@@ -668,194 +799,17 @@ def test_run_rq(runid: str) -> tuple[str, ...]:
         status_channel = f'{runid}:wepp'
         StatusMessenger.publish(status_channel, f'rq:{job.id} STARTED {func_name}({runid})')
 
-        class TaskStub:
-            @classmethod
-            def is_task_enabled(cls, task: TaskEnum) -> bool:
-                return True
-            
-        base_wd = get_wd(runid)
-
-        new_runid = f'{runid}-latest'
-        runid_wd = get_primary_wd(new_runid)
-
-        StatusMessenger.publish(status_channel, f'base_wd: {base_wd}')
-        with redisprep_snapshot_guard(runid_wd):
-            init_required = (
-                not os.path.exists(runid_wd)
-                or TaskStub.is_task_enabled(TaskEnum.fetch_dem)
-            )
-        
-            StatusMessenger.publish(status_channel, f'init_required: {init_required}')
-            prep: RedisPrep | None = None
-            locks_cleared: list[str] | None = None
-            if init_required:
-                with retained_tree_operation(
-                    target=Path(runid_wd),
-                    source=Path(base_wd),
-                    project_keys=(f"run:{runid}", f"run:{new_runid}"),
-                    operation="test_run_copy",
-                ) as retention:
-                    retention.checkpoint()
-                    if os.path.exists(runid_wd):
-                        StatusMessenger.publish(status_channel, f'removing existing runid_wd: {runid_wd}')
-                        shutil.rmtree(runid_wd)
-                    StatusMessenger.publish(status_channel, f'copying base project to runid_wd: {runid_wd}')
-                    shutil.copytree(base_wd, runid_wd)
-                    retention.checkpoint()
-                invalidate_catalog_incarnation(runid_wd)
-
-                for nodb_fn in glob(_join(runid_wd, '*.nodb')):
-                    with open(nodb_fn, 'r') as fp:
-                        state = json.load(fp)
-                    state.setdefault('py/state', {})['wd'] = runid_wd
-                    with open(nodb_fn, 'w') as fp:
-                        json.dump(state, fp)
-                        fp.flush()
-                        os.fsync(fp.fileno())
-                clear_nodb_file_cache(runid)
-                StatusMessenger.publish(status_channel, 'cleared NoDb file cache')
-                try:
-                    locks_cleared = clear_locks(runid)
-                    StatusMessenger.publish(status_channel, f'cleared NoDb locks: {locks_cleared}')
-                except RuntimeError:
-                    pass
-
-            StatusMessenger.publish(status_channel, 'getting RedisPrep instance')
-            prep = RedisPrep.getInstance(runid_wd)
-            StatusMessenger.publish(status_channel, prep.timestamps_report())
-
-            if init_required:
-                StatusMessenger.publish(status_channel, f'init_required: {init_required} removing all RedisPrep timestamps')
-                prep.remove_all_timestamp()
-                StatusMessenger.publish(status_channel, prep.timestamps_report())
-
-        StatusMessenger.publish(status_channel, 'getting NoDb instances')
-        ron = Ron.getInstance(runid_wd)
-        watershed = Watershed.getInstance(runid_wd)
-        landuse = Landuse.getInstance(runid_wd)
-        soils = Soils.getInstance(runid_wd)
-        climate = Climate.getInstance(runid_wd)
-        wepp = Wepp.getInstance(runid_wd)
-        
-        if TaskStub.is_task_enabled(TaskEnum.fetch_dem) and prep[str(TaskEnum.fetch_dem)] is None:
-            StatusMessenger.publish(status_channel, 'fetching DEM')
-            ron.fetch_dem()
-
-        if TaskStub.is_task_enabled(TaskEnum.build_channels) and prep[str(TaskEnum.build_channels)] is None:
-            StatusMessenger.publish(status_channel, f'building channels')
-            _run_with_directory_root_lock(
-                runid_wd,
-                "watershed",
-                lambda: watershed.build_channels(),
-                purpose="test-run-build-channels",
-            )
-
-        if TaskStub.is_task_enabled(TaskEnum.find_outlet) and prep[str(TaskEnum.find_outlet)] is None:
-            StatusMessenger.publish(status_channel, f'setting outlet')
-            _run_with_directory_root_lock(
-                runid_wd,
-                "watershed",
-                lambda: watershed.set_outlet(
-                    lng=watershed.outlet.requested_loc.lng,
-                    lat=watershed.outlet.requested_loc.lat,
-                ),
-                purpose="test-run-set-outlet",
-            )
-
-        if TaskStub.is_task_enabled(TaskEnum.build_subcatchments) and prep[str(TaskEnum.build_subcatchments)] is None:
-            StatusMessenger.publish(status_channel, f'building subcatchments')
-            _run_with_directory_root_lock(
-                runid_wd,
-                "watershed",
-                lambda: watershed.build_subcatchments(),
-                purpose="test-run-build-subcatchments",
-            )
-
-        if TaskStub.is_task_enabled(TaskEnum.abstract_watershed) and prep[str(TaskEnum.abstract_watershed)] is None:
-            StatusMessenger.publish(status_channel, f'abstracting watershed')
-            _run_with_directory_root_lock(
-                runid_wd,
-                "watershed",
-                lambda: watershed.abstract_watershed(),
-                purpose="test-run-abstract-watershed",
-            )
-
-        if TaskStub.is_task_enabled(TaskEnum.build_landuse) and prep[str(TaskEnum.build_landuse)] is None:
-            StatusMessenger.publish(status_channel, f'building landuse')
-            _run_with_directory_root_lock(
-                runid_wd,
-                "landuse",
-                lambda: landuse.build(),
-                purpose="test-run-build-landuse",
-            )
-
-        if TaskStub.is_task_enabled(TaskEnum.build_soils) and prep[str(TaskEnum.build_soils)] is None:
-            StatusMessenger.publish(status_channel, f'building soils')
-            _run_with_directory_root_lock(
-                runid_wd,
-                "soils",
-                lambda: soils.build(),
-                purpose="test-run-build-soils",
-            )
-
-        if TaskStub.is_task_enabled(TaskEnum.build_climate) and prep[str(TaskEnum.build_climate)] is None:
-            StatusMessenger.publish(status_channel, f'building climate')
-            _run_with_directory_root_lock(
-                runid_wd,
-                "climate",
-                lambda: climate.build(),
-                purpose="test-run-build-climate",
-            )
-
-        rap_ts = RAP_TS.tryGetInstance(runid_wd)
-        StatusMessenger.publish(status_channel, f'rap_ts: {rap_ts}')
-        if rap_ts and TaskStub.is_task_enabled(TaskEnum.fetch_rap_ts) \
-            and prep[str(TaskEnum.fetch_rap_ts)] is None:
-            StatusMessenger.publish(status_channel, f'fetching RAP TS')
-            rap_ts.acquire_rasters(
-                start_year=climate.observed_start_year,
-                end_year=climate.observed_end_year,
-            )
-            StatusMessenger.publish(status_channel, f'analyzing RAP TS')
-            rap_ts.analyze()
-
-        run_hillslopes = TaskStub.is_task_enabled(TaskEnum.run_wepp_hillslopes) \
-            and prep[str(TaskEnum.run_wepp_hillslopes)] is None
-        run_watershed = TaskStub.is_task_enabled(TaskEnum.run_wepp_watershed) \
-            and prep[str(TaskEnum.run_wepp_watershed)] is None
-
-        StatusMessenger.publish(status_channel, f'run_hillslopes: {run_hillslopes}')
-        StatusMessenger.publish(status_channel, f'run_watershed: {run_watershed}')
-
-        if run_hillslopes:
-            StatusMessenger.publish(status_channel, 'calling wepp.clean()')
-            wepp.clean()
-
-        if run_hillslopes or run_watershed:
-            StatusMessenger.publish(status_channel, 'calling wepp._check_and_set_baseflow_map()')
-            wepp._check_and_set_baseflow_map()
-            StatusMessenger.publish(status_channel, 'calling wepp._check_and_set_phosphorus_map()')
-            wepp._check_and_set_phosphorus_map()
-
-        if run_hillslopes:
-            StatusMessenger.publish(status_channel, 'calling wepp.prep_hillslopes()')
-            wepp.prep_hillslopes()
-            StatusMessenger.publish(status_channel, 'calling wepp.run_hillslopes()')
-            wepp.run_hillslopes()
-
-        if run_watershed:
-            StatusMessenger.publish(status_channel, 'calling wepp.prep_watershed()')
-            wepp.prep_watershed()
-            StatusMessenger.publish(status_channel, 'calling wepp.run_watershed()')
-            wepp.run_watershed()  # also triggers post wepp processing
+        runid_wd, prep, locks_cleared = _initialize_test_run(runid, status_channel)
+        wepp = _prepare_test_run_inputs(runid_wd, prep, status_channel)
+        _execute_test_run(wepp, prep, status_channel)
 
         StatusMessenger.publish(status_channel, f'rq:{job.id} COMPLETED {func_name}({runid})')
 
-        return tuple(locks_cleared) if locks_cleared else ()
+        return tuple(locks_cleared)
 
     except Exception:
         # Boundary catch: preserve contract behavior while logging unexpected failures.
-        __import__("logging").getLogger(__name__).exception("Boundary exception at wepppy/rq/project_rq.py:272", extra={"runid": locals().get("runid"), "config": locals().get("config"), "job_id": locals().get("job_id")})
+        _logger.exception("Inline test run failed", extra={"runid": runid})
         StatusMessenger.publish(status_channel, f'rq:{job.id} EXCEPTION {func_name}({runid})')
         raise
 
@@ -1139,6 +1093,67 @@ def fetch_dem_rq(
         StatusMessenger.publish(status_channel, f'rq:{job.id} EXCEPTION {func_name}({runid})')
         raise
 
+
+def _apply_wbt_channel_options(
+    watershed: Watershed,
+    status_channel: str,
+    stream_pruning_method: str | None,
+    wbt_fill_or_breach: str | None,
+    wbt_blc_dist: int | None,
+) -> None:
+    if stream_pruning_method is not None:
+        StatusMessenger.publish(
+            status_channel,
+            f"Setting stream_pruning_method to {stream_pruning_method}",
+        )
+        watershed.stream_pruning_method = stream_pruning_method
+    if wbt_fill_or_breach is not None:
+        StatusMessenger.publish(status_channel, f'Setting wbt_fill_or_breach to {wbt_fill_or_breach}')
+        watershed.wbt_fill_or_breach = wbt_fill_or_breach
+    if wbt_blc_dist is not None:
+        StatusMessenger.publish(status_channel, f'Setting wbt_blc_dist to {wbt_blc_dist}')
+        watershed.wbt_blc_dist = wbt_blc_dist
+
+
+def _save_channel_diagnostics(
+    job: Job, root_job_id: str | None, method: str, diagnostics: dict[str, Any]
+) -> dict[str, Any]:
+    """Persist only the reduced fields shared by polling and the completion trigger."""
+    diagnostics_root_job_id = str(root_job_id or job.meta.get("root_job_id") or job.id)
+    reduced = {
+        "schema_version": 1,
+        "root_job_id": diagnostics_root_job_id,
+        "producer_job_id": job.id,
+        "operation_id": diagnostics["operation_id"],
+        "method": method,
+        "elevation_unit": "m",
+        "maximum_raise": diagnostics["terrain_change"]["maximum_raise"],
+        "maximum_cut": diagnostics["terrain_change"]["maximum_cut"],
+        "summary": summarize_conditioning_diagnostics(diagnostics, method),
+    }
+    job.meta["conditioning_diagnostics"] = reduced
+    job.save_meta()
+    return reduced
+
+
+def _channel_trigger_payload(reduced: dict[str, Any] | None) -> str:
+    if reduced is None:
+        return ""
+    encoded = base64.urlsafe_b64encode(
+        json.dumps(reduced, separators=(",", ":"), sort_keys=True).encode("utf-8")
+    ).decode("ascii").rstrip("=")
+    return f" DIAGNOSTICS_V1:{encoded}"
+
+
+def _save_channel_failure(job: Job, code: str, message: str, details: dict[str, Any]) -> str:
+    error_id = uuid.uuid4().hex
+    job.meta["error"] = {"code": code, "message": message, "details": details}
+    job.meta["error_id"] = error_id
+    job.meta.pop("exc_string", None)
+    job.save_meta()
+    return error_id
+
+
 @with_exception_logging
 def build_channels_rq(
     runid: str,
@@ -1169,11 +1184,10 @@ def build_channels_rq(
         func_name = inspect.currentframe().f_code.co_name
         status_channel = f'{runid}:channel_delineation'
         StatusMessenger.publish(status_channel, f'rq:{job.id} STARTED {func_name}({runid})')
-        watershed_holder: dict[str, Any] = {}
-        def _mutate_watershed() -> None:
+
+        def _mutate_watershed() -> tuple[str, dict[str, Any]] | None:
             clear_nodb_file_cache(runid, pup_relpath="watershed.nodb")
             watershed = Watershed.getInstance(wd)
-            watershed_holder["value"] = watershed
             if watershed.delineation_backend_is_topaz:
                 clear_nodb_file_cache(runid, pup_relpath="topaz.nodb")
             has_wbt_diagnostics = (
@@ -1183,93 +1197,54 @@ def build_channels_rq(
                 job.meta["conditioning_diagnostics_required"] = True
                 job.save_meta()
             if watershed.delineation_backend_is_wbt:
-                if stream_pruning_method is not None:
-                    StatusMessenger.publish(
-                        status_channel,
-                        f"Setting stream_pruning_method to {stream_pruning_method}",
-                    )
-                    watershed.stream_pruning_method = stream_pruning_method
-                if wbt_fill_or_breach is not None:
-                    StatusMessenger.publish(status_channel, f'Setting wbt_fill_or_breach to {wbt_fill_or_breach}')
-                    watershed.wbt_fill_or_breach = wbt_fill_or_breach
-                if wbt_blc_dist is not None:
-                    StatusMessenger.publish(status_channel, f'Setting wbt_blc_dist to {wbt_blc_dist}')
-                    watershed.wbt_blc_dist = wbt_blc_dist
+                _apply_wbt_channel_options(
+                    watershed, status_channel, stream_pruning_method, wbt_fill_or_breach, wbt_blc_dist
+                )
             StatusMessenger.publish(status_channel, f'Building channels with csa={csa}, mcl={mcl}')
             watershed.build_channels(csa, mcl)
-            if has_wbt_diagnostics:
-                method = watershed.wbt_fill_or_breach
-                diagnostics = getattr(
-                    getattr(watershed, "_wbt", None),
-                    "_conditioning_diagnostics_payload",
-                    None,
-                )
-                if not isinstance(diagnostics, dict):
-                    raise WbtConditioningDiagnosticsError("missing")
-                watershed_holder["diagnostics"] = (method, diagnostics)
+            if not has_wbt_diagnostics:
+                return None
+            method = watershed.wbt_fill_or_breach
+            diagnostics = getattr(
+                getattr(watershed, "_wbt", None), "_conditioning_diagnostics_payload", None
+            )
+            if not isinstance(diagnostics, dict):
+                raise WbtConditioningDiagnosticsError("missing")
+            return method, diagnostics
 
-        _run_with_directory_root_lock(
-            wd,
-            "watershed",
-            _mutate_watershed,
-            purpose="build-channels-rq",
+        result = _run_with_directory_root_lock(
+            wd, "watershed", _mutate_watershed, purpose="build-channels-rq"
         )
-        watershed = watershed_holder["value"]
-        has_wbt_diagnostics = "diagnostics" in watershed_holder
-        if has_wbt_diagnostics:
-            method, diagnostics = watershed_holder["diagnostics"]
-            diagnostics_root_job_id = str(root_job_id or job.meta.get("root_job_id") or job.id)
-            reduced = {
-                "schema_version": 1,
-                "root_job_id": diagnostics_root_job_id,
-                "producer_job_id": job.id,
-                "operation_id": diagnostics["operation_id"],
-                "method": method,
-                "elevation_unit": "m",
-                "maximum_raise": diagnostics["terrain_change"]["maximum_raise"],
-                "maximum_cut": diagnostics["terrain_change"]["maximum_cut"],
-                "summary": summarize_conditioning_diagnostics(diagnostics, method),
-            }
-            job.meta["conditioning_diagnostics"] = reduced
-            job.save_meta()
+        reduced = None
+        if result is not None:
+            method, diagnostics = result
+            reduced = _save_channel_diagnostics(job, root_job_id, method, diagnostics)
         StatusMessenger.publish(status_channel, f'rq:{job.id} COMPLETED {func_name}({runid})')
-        trigger_payload = ""
-        if has_wbt_diagnostics:
-            encoded = base64.urlsafe_b64encode(
-                json.dumps(reduced, separators=(",", ":"), sort_keys=True).encode("utf-8")
-            ).decode("ascii").rstrip("=")
-            trigger_payload = f" DIAGNOSTICS_V1:{encoded}"
+        trigger_payload = _channel_trigger_payload(reduced)
         StatusMessenger.publish(
             status_channel,
             f'rq:{job.id} TRIGGER{trigger_payload} channel_delineation BUILD_CHANNELS_TASK_COMPLETED',
         )
-        
+
         prep = RedisPrep.getInstance(wd)
         prep.timestamp(TaskEnum.build_channels)
     except ChannelBoundaryError as exc:
-        error_id = uuid.uuid4().hex
-        job.meta["error"] = {"code": exc.code, "message": str(exc), "details": {}}
-        job.meta["error_id"] = error_id
-        job.meta.pop("exc_string", None)
-        job.save_meta()
+        error_id = _save_channel_failure(job, exc.code, str(exc), {})
         _logger.warning("Channel extent rejected [error_id=%s runid=%s code=%s]", error_id, runid, exc.code)
         StatusMessenger.publish(status_channel, f"rq:{job.id} FAILED {func_name}({runid}) {exc}")
         raise
     except WbtUnresolvedDepressionsError as exc:
-        error_id = __import__("uuid").uuid4().hex
-        job.meta["error"] = {
-            "code": exc.code,
-            "message": WBT_UNRESOLVED_DEPRESSION_MESSAGE,
-            "details": {
+        error_id = _save_channel_failure(
+            job,
+            exc.code,
+            WBT_UNRESOLVED_DEPRESSION_MESSAGE,
+            {
                 "unresolved_depression_count": exc.unresolved_depression_count,
                 "search_distance_m": exc.search_distance_m,
                 "search_distance_cells": exc.search_distance_cells,
             },
-        }
-        job.meta["error_id"] = error_id
-        job.meta.pop("exc_string", None)
-        job.save_meta()
-        __import__("logging").getLogger(__name__).error(
+        )
+        _logger.error(
             "Controlled WBT unresolved-depression failure "
             "[error_id=%s runid=%s unresolved_depression_count=%s "
             "search_distance_m=%s search_distance_cells=%s]",
@@ -1293,16 +1268,8 @@ def build_channels_rq(
         )
         raise
     except WbtConditioningDiagnosticsError as exc:
-        error_id = uuid.uuid4().hex
-        job.meta["error"] = {
-            "code": exc.code,
-            "message": exc.public_message,
-            "details": {"reason": exc.reason},
-        }
-        job.meta["error_id"] = error_id
-        job.meta.pop("exc_string", None)
-        job.save_meta()
-        __import__("logging").getLogger(__name__).error(
+        error_id = _save_channel_failure(job, exc.code, exc.public_message, {"reason": exc.reason})
+        _logger.error(
             "Controlled WBT conditioning diagnostics failure "
             "[error_id=%s runid=%s reason=%s]",
             error_id,
@@ -1312,7 +1279,7 @@ def build_channels_rq(
         raise
     except Exception:
         # Boundary catch: preserve contract behavior while logging unexpected failures.
-        __import__("logging").getLogger(__name__).exception("Boundary exception at wepppy/rq/project_rq.py:540", extra={"runid": locals().get("runid"), "config": locals().get("config"), "job_id": locals().get("job_id")})
+        _logger.exception("Channel build failed", extra={"runid": runid})
         StatusMessenger.publish(status_channel, f'rq:{job.id} EXCEPTION {func_name}({runid})')
         raise
 

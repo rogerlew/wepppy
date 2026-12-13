@@ -1,5 +1,6 @@
 """Exercise channel boundary policies against real project settings and assets."""
 
+import base64
 import json
 from datetime import datetime, timezone
 from types import SimpleNamespace
@@ -325,7 +326,8 @@ def test_uploaded_dem_builds_channels_and_rejection_preserves_map_artifact(
     for module in (watershed_routes, project_rq):
         monkeypatch.setattr(module, "redis", SimpleNamespace(Redis=rq_connection))
         monkeypatch.setattr(module, "Queue", native_queue)
-    monkeypatch.setattr(project_rq.StatusMessenger, "publish", lambda *args: None)
+    messages = []
+    monkeypatch.setattr(project_rq.StatusMessenger, "publish", lambda channel, msg: messages.append(msg))
     app = FastAPI()
     app.include_router(watershed_routes.router)
     base = f"/runs/{ron.runid}/{ron.config_stem}"
@@ -355,6 +357,16 @@ def test_uploaded_dem_builds_channels_and_rejection_preserves_map_artifact(
         assert root.is_finished, root.exc_info
         child = Job.fetch(root.meta["jobs:0,func:build_channels_rq"], connection=connection)
         assert child.is_finished, child.exc_info
+        diagnostics = child.meta["conditioning_diagnostics"]
+        assert diagnostics["root_job_id"] == root.id
+        assert diagnostics["producer_job_id"] == child.id
+        assert diagnostics["method"] == "fill"
+        prefix = f"rq:{child.id} TRIGGER DIAGNOSTICS_V1:"
+        triggers = [msg for msg in messages if msg.startswith(prefix)]
+        assert len(triggers) == 1
+        token, suffix = triggers[0].removeprefix(prefix).split(" ", 1)
+        assert suffix == "channel_delineation BUILD_CHANNELS_TASK_COMPLETED"
+        assert json.loads(base64.urlsafe_b64decode(token + "=" * (-len(token) % 4))) == diagnostics
         assert prep[str(TaskEnum.build_channels)] is not None
         grid = gdal.Open(watershed.netful)
         streams = grid.ReadAsArray()
