@@ -1,4 +1,4 @@
-Active — [Project RQ worker refactor](docs/work-packages/20261213_project_rq_workers/package.md).
+Completed locally — [Project RQ worker refactor](docs/work-packages/20261213_project_rq_workers/package.md).
 
 Local qualification — [Disturbed annual Palouse crop rotations](docs/work-packages/20261211_disturbed_palouse_annual/package.md).
 
