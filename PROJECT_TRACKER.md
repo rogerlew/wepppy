@@ -1948,6 +1948,8 @@ the remaining-run controller plan has no next controller milestone.
 
 ## ✅ Done
 
+- 2026-12-13. [Pure render test organization](docs/work-packages/20261213_pure_render_contracts/package.md). All 316 render cases passed. A native climate error stopped the full suite.
+
 - 2026-12-12. [Hangman Creek AgFields runs](docs/work-packages/20261211_hangman_runs/package.md). Email investigation complete. Roger owns Forest release follow-up.
 
 - [Public Utilities on Interfaces](docs/work-packages/20261204_interfaces_utilities/package.md) — Deployed and verified on Forest. Operator confirmed Word paste.
