@@ -7,7 +7,7 @@ The Redis Queue (RQ) module `wepppy/rq/project_rq.py` runs an inline project smo
 ## Progress
 
 - [x] 2026-12-13 23:42 UTC — Measure current workers and inspect contracts and callers.
-- [ ] Characterize existing behavior with worker tests.
+- [x] 2026-12-13 23:45 UTC — All 140 focused cases passed before production edits.
 - [ ] Extract stages, predecessor selection and diagnostic transport.
 - [ ] Check outputs, quality and repository gates. Archive this plan with the outcome.
 
@@ -45,6 +45,6 @@ Keep all signatures in `wepppy/rq/project_rq.pyi` unchanged. The lock helper ret
 
 ## Outcomes & Retrospective
 
-Baseline and candidate evidence pending.
+The 140-case baseline includes real Redis tests and seven added cases. The default dev runtime lacked comrak. An existing validation image and verified local browser and parser assets passed broad preflight. Candidate checks pending.
 
 Initial plan recorded 2026-12-13 23:42 UTC to bound the refactor.

@@ -1,9 +1,12 @@
 from __future__ import annotations
 
+import base64
 import copy
-from contextlib import contextmanager
+import json
+from contextlib import contextmanager, nullcontext
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import Mock, call
 
 import pytest
 
@@ -76,6 +79,139 @@ def _record_prep_timestamps(monkeypatch: pytest.MonkeyPatch, events: list[tuple]
             return "job-guard"
 
     monkeypatch.setattr(project_rq.RedisPrep, "getInstance", lambda _wd: DummyPrep())
+
+
+@pytest.mark.parametrize("resume", [False, True])
+def test_inline_run_observes_stage_order_and_timestamps(monkeypatch, tmp_path, resume):
+    source, _, _ = _stub_rq_context(monkeypatch, tmp_path)
+    target = tmp_path / "demo-latest"
+    (source / "ron.nodb").write_text(json.dumps({"py/state": {"wd": str(source)}}))
+    monkeypatch.setattr(project_rq, "get_primary_wd", lambda runid: str(tmp_path / runid))
+    monkeypatch.setattr(project_rq, "redisprep_snapshot_guard", lambda wd: nullcontext())
+    monkeypatch.setattr(project_rq, "retained_tree_operation", lambda **kw: nullcontext(Mock()))
+    monkeypatch.setattr(project_rq, "invalidate_catalog_incarnation", lambda wd: None)
+    monkeypatch.setattr(project_rq, "clear_nodb_file_cache", lambda runid: None)
+    monkeypatch.setattr(project_rq, "clear_locks", lambda runid: ["ron"])
+    messages = []
+    monkeypatch.setattr(project_rq.StatusMessenger, "publish", lambda _, msg: messages.append(msg))
+
+    class Prep(dict):
+        def timestamps_report(self):
+            return "test timestamps"
+
+        def remove_all_timestamp(self):
+            self.clear()
+
+        def __missing__(self, key):
+            # Simulate stages that completed earlier in the same pipeline.
+            return 1 if resume and key in {"build_channels", "run_wepp_hillslopes"} else None
+
+    prep = Prep(fetch_dem=1)
+    monkeypatch.setattr(project_rq.RedisPrep, "getInstance", lambda wd: prep)
+    stages = Mock()
+    for name in ("Ron", "Watershed", "Landuse", "Soils", "Climate", "Wepp"):
+        controller = getattr(stages, name)
+        monkeypatch.setattr(getattr(project_rq, name), "getInstance", lambda wd, obj=controller: obj)
+    stages.Watershed.outlet.requested_loc = SimpleNamespace(lng=1, lat=2)
+    stages.Climate.observed_start_year = 2001
+    stages.Climate.observed_end_year = 2003
+    monkeypatch.setattr(project_rq.RAP_TS, "tryGetInstance", lambda wd: None if resume else stages.rap)
+
+    assert project_rq.test_run_rq("demo") == ("ron",)
+    assert json.loads((target / "ron.nodb").read_text())["py/state"]["wd"] == str(target)
+    assert messages[-1] == "rq:job-guard COMPLETED test_run_rq(demo)"
+    expected = [call.Ron.fetch_dem()]
+    if not resume:
+        expected.append(call.Watershed.build_channels())
+    expected.extend([
+        call.Watershed.set_outlet(lng=1, lat=2),
+        call.Watershed.build_subcatchments(),
+        call.Watershed.abstract_watershed(),
+        call.Landuse.build(),
+        call.Soils.build(),
+        call.Climate.build(),
+    ])
+    if not resume:
+        expected.extend([
+            call.rap.acquire_rasters(start_year=2001, end_year=2003),
+            call.rap.analyze(),
+            call.Wepp.clean(),
+        ])
+    expected.extend([call.Wepp._check_and_set_baseflow_map(), call.Wepp._check_and_set_phosphorus_map()])
+    if not resume:
+        expected.extend([call.Wepp.prep_hillslopes(), call.Wepp.run_hillslopes()])
+    expected.extend([call.Wepp.prep_watershed(), call.Wepp.run_watershed()])
+    assert stages.method_calls == expected
+
+
+@pytest.mark.parametrize("root_id", ["submitted", None])
+def test_channel_trigger_matches_saved_diagnostics(monkeypatch, tmp_path, root_id):
+    _stub_rq_context(monkeypatch, tmp_path)
+    events = []
+    _record_cache_clears(monkeypatch, events)
+    _record_prep_timestamps(monkeypatch, events)
+    job = SimpleNamespace(id="producer", meta={"root_job_id": "parent"})
+    job.save_meta = lambda: events.append(("saved", copy.deepcopy(job.meta)))
+    monkeypatch.setattr(project_rq, "get_current_job", lambda: job)
+    monkeypatch.setattr(project_rq.StatusMessenger, "publish", lambda _, msg: events.append(("msg", msg)))
+    diagnostics = {
+        "operation_id": "a" * 32,
+        "terrain_change": {"maximum_raise": 1.5, "maximum_cut": 0, "valid_cell_count": 8, "raised_cell_count": 1},
+        "conditioning": {},
+        "input_name": "private.tif",
+    }
+    watershed = SimpleNamespace(
+        delineation_backend_is_wbt=True, delineation_backend_is_topaz=False,
+        wbt_wd=str(tmp_path), wbt_fill_or_breach="fill",
+        _wbt=SimpleNamespace(_conditioning_diagnostics_payload=diagnostics),
+        build_channels=lambda *_: events.append(("build",)),
+    )
+    monkeypatch.setattr(project_rq.Watershed, "getInstance", lambda wd: watershed)
+
+    project_rq.build_channels_rq("demo", 5, 60, None, None, None, root_job_id=root_id)
+
+    before, after = [event for event in events if event[0] == "saved"]
+    assert before[1] == {"root_job_id": "parent", "conditioning_diagnostics_required": True}
+    assert events.index(before) < events.index(("build",)) < events.index(after)
+    completed, trigger, timestamp = events[-3:]
+    assert completed == ("msg", "rq:producer COMPLETED build_channels_rq(demo)")
+    assert timestamp == ("timestamp", project_rq.TaskEnum.build_channels)
+    prefix, encoded, channel, task = trigger[1].split()[1:]
+    assert (prefix, channel, task) == ("TRIGGER", "channel_delineation", "BUILD_CHANNELS_TASK_COMPLETED")
+    version, data = encoded.split(":")
+    assert version == "DIAGNOSTICS_V1" and "=" not in data
+    decoded = json.loads(base64.urlsafe_b64decode(data + "=" * (-len(data) % 4)))
+    assert decoded == after[1]["conditioning_diagnostics"] == {
+        "schema_version": 1, "root_job_id": root_id or "parent", "producer_job_id": "producer",
+        "operation_id": "a" * 32, "method": "fill", "elevation_unit": "m",
+        "maximum_raise": 1.5, "maximum_cut": 0,
+        "summary": "Fill completed. Maximum terrain raise: 1.50 m; maximum terrain cut: 0.00 m. "
+                   "Terrain was raised across 12.5% of the DEM.",
+    }
+
+
+def test_channel_missing_diagnostics_withholds_completion(monkeypatch, tmp_path):
+    _stub_rq_context(monkeypatch, tmp_path)
+    events = []
+    _record_cache_clears(monkeypatch, events)
+    _record_prep_timestamps(monkeypatch, events)
+    job = SimpleNamespace(id="producer", meta={"exc_string": "private"}, save_meta=Mock())
+    monkeypatch.setattr(project_rq, "get_current_job", lambda: job)
+    monkeypatch.setattr(project_rq.StatusMessenger, "publish", lambda _, msg: events.append(("msg", msg)))
+    watershed = SimpleNamespace(
+        delineation_backend_is_wbt=True, delineation_backend_is_topaz=False,
+        wbt_wd=str(tmp_path), wbt_fill_or_breach="fill", build_channels=lambda *_: None,
+    )
+    monkeypatch.setattr(project_rq.Watershed, "getInstance", lambda wd: watershed)
+
+    with pytest.raises(project_rq.WbtConditioningDiagnosticsError):
+        project_rq.build_channels_rq("demo", 5, 60, None, None, None)
+
+    assert job.meta["error"]["details"] == {"reason": "missing"}
+    assert job.meta["error"]["code"] == "wbt_conditioning_diagnostics_invalid"
+    assert "exc_string" not in job.meta
+    assert not any(event[0] == "timestamp" for event in events)
+    assert not any("COMPLETED" in event[1] for event in events if event[0] == "msg")
 
 
 def test_build_subcatchments_rq_records_controlled_boundary_error_and_stops_dependent(
