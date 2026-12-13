@@ -78,6 +78,7 @@ from wepppy.nodb.core import (
     Wepp,
 )
 from wepppy.nodb.core.channel_boundary import ChannelBoundaryError
+from wepppy.climates.daymet_status import DaymetJobStatus, DaymetUnavailableError, daymet_job_status
 from wepppy.nodb.core.climate import ClimateMultipleBuildSupersededError
 from wepppy.nodb.core.watershed_errors import (
     WATERSHED_BOUNDARY_TOUCH_MESSAGE,
@@ -2206,7 +2207,8 @@ def build_climate_rq(runid: str) -> None:
                             "climate_mode": getattr(climate, "_climate_mode", None),
                         },
                     )
-            climate.build()
+            with daymet_job_status(DaymetJobStatus(status_channel, job.id)):
+                climate.build()
 
         _run_with_directory_root_lock(
             wd,
@@ -2219,6 +2221,10 @@ def build_climate_rq(runid: str) -> None:
 
         prep = RedisPrep.getInstance(wd)
         prep.timestamp(TaskEnum.build_climate)
+    except DaymetUnavailableError:
+        StatusMessenger.publish(status_channel, f'rq:{job.id} {DaymetUnavailableError.user_message}')
+        StatusMessenger.publish(status_channel, f'rq:{job.id} EXCEPTION {func_name}({runid})')
+        raise
     except ClimateMultipleBuildSupersededError as exc:
         _logger.warning(
             "Climate build superseded before finalization",

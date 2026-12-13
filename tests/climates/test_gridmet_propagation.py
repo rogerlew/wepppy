@@ -9,6 +9,7 @@ import pandas as pd
 import pytest
 
 import wepppy.climates.daymet.daymet_singlelocation_client as daymet
+from wepppy.climates.daymet_status import DaymetJobStatus, active_daymet_job, daymet_job_status
 import wepppy.climates.gridmet as gridmet
 import wepppy.climates.prism.daily_client as prism
 from wepppy.climates.gridmet.admission import GridMetAdmissionConfig
@@ -45,12 +46,14 @@ def test_daymet_wrapper_forwards_policy_without_environment_resolution(monkeypat
     result = pd.DataFrame()
 
     def retrieve(*_args, admission=None, **_kwargs):
+        assert active_daymet_job.get() == DaymetJobStatus("demo:climate", "job", 1)
         received.append(admission)
         return result
 
     monkeypatch.setattr(daymet, "retrieve_historical_timeseries", retrieve)
     attrs, output = daymet._retrieve_historical_timeseries_wrapper(
-        -116.0, 46.0, 2001, 2001, gridmet_wind=True, attrs=(1, 2), admission=config
+        -116.0, 46.0, 2001, 2001, gridmet_wind=True, attrs=(1, 2), admission=config,
+        status_target=DaymetJobStatus("demo:climate", "job", 1)
     )
     assert attrs == (1, 2)
     assert output is result
@@ -73,13 +76,14 @@ def test_daymet_download_pool_receives_pickle_safe_config(monkeypatch, tmp_path)
 
         def submit(self, function, *args, **kwargs):
             assert function is daymet._retrieve_historical_timeseries_wrapper
-            received.append(pickle.loads(pickle.dumps((args, kwargs)))[1]["admission"])
+            received.append(pickle.loads(pickle.dumps(kwargs)))
             raise ReachedDownloadPool
 
     monkeypatch.setattr(daymet, "createProcessPoolExecutor", lambda **_kwargs: Executor())
-    with pytest.raises(ReachedDownloadPool):
+    with daymet_job_status(DaymetJobStatus("demo:climate", "job")), pytest.raises(ReachedDownloadPool):
         daymet.interpolate_daily_timeseries(
             {"ws": {"longitude": -116.0, "latitude": 46.0}}, 2001, 2001,
             output_dir=str(tmp_path), admission=config,
         )
-    assert received == [config]
+    assert received[0]["admission"] == config
+    assert received[0]["status_target"] == DaymetJobStatus("demo:climate", "job", 1)

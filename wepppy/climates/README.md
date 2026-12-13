@@ -544,9 +544,8 @@ climates/
 - Verify Docker container has binary bundled (see `docker/Dockerfile`)
 
 ### "Daymet API timeout"
-- ORNL API can be slow during peak usage
-- Increase retry attempts in `daymet_singlelocation_client.py`
-- Consider caching results to `.parquet` files for reuse
+
+The single-pixel client allows 90 seconds to connect and 90 seconds of read inactivity per attempt. It waits 5 seconds before the second attempt and 10 before the third. If Daymet remains unavailable, the climate job fails and displays “Daymet is unavailable. Please retry the climate build later.” Run Build Climate again after ORNL service resumes.
 
 ### "GridMET NetCDF download failed"
 - Check network connectivity to `climatologylab.org`
