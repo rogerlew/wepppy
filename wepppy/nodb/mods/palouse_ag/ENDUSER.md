@@ -54,11 +54,12 @@ Omni uses the original cropland selection from **Build Landuse** for both scenar
 
 ### Comparing treatments with a toe buffer
 
-To include a buffer, choose **Start Palouse Agriculture Multiple OFE run** on the Interfaces page. An overland flow element (OFE) is a section of the hillslope. In the parent’s **Subcatchments** control, select **Apply buffers** before building subcatchments and set **Target buffer length (m)** to the distance runoff travels through the strip. The strip occupies the foot of each eligible side hillslope. A side hillslope shorter than the requested strip is entirely grass. **Landuse → Select landuse for buffer** sets its cover. The default, **Established perennial grass filter strip**, represents existing bromegrass with no mowing, grazing, tillage, or fertilizer applications.
-
-Every Omni Agriculture scenario inherits the parent’s buffer cover and length and uses the same OFE count and lengths. The selected rotation, tillage, and fertilizer apply only to the agricultural area upslope of the buffer. The toe keeps its buffer management and receives none of the crop rotation’s fertilizer applications. Fertilizer costs use cropped acres. Runoff, sediment and water-quality results use the full matched hillslope area, including the grass.
-
-**Use separate projects to compare strip widths.** For example, set up one parent with a 10 m buffer and another with a 20 m buffer. Use the same watershed, buffer cover, climate, soils, and crop treatment in both. Within either project, use Omni to compare rotations, tillage, or fertilizer rates at that project’s fixed strip width.
+1. On **Interfaces**, choose **Start Palouse Agriculture Multiple OFE run**. This option divides a hillslope into sections called overland flow elements (OFEs), so you can manage the crop and the toe buffer separately.
+2. In the parent project’s **Subcatchments** control, select **Apply buffers**. Set **Target buffer length (m)** to the distance runoff travels through the strip, then build the subcatchments. The buffer occupies the foot of each eligible side hillslope. If the hillslope is shorter than the requested length, the buffer covers the entire hillslope.
+3. In **Landuse → Select landuse for buffer**, choose the strip’s cover. The default, **Established perennial grass filter strip**, represents existing bromegrass with no mowing, grazing, tillage, or fertilizer applications.
+4. Finish setting up the parent project and select **Run WEPP**. In **Omni Scenarios**, add an **Agriculture** scenario for each crop treatment you want to compare, then select **Run Omni**. Each scenario inherits the parent’s buffer cover, OFE count, and OFE lengths. The crop rotation, tillage, and fertilizer apply only to cropland upslope of the buffer.
+5. Open **Agriculture scenario comparison** to compare treatments at that buffer length. Fertilizer costs use cropped acres. Runoff, sediment, and water-quality results use the full matched hillslope area, including the buffer.
+6. To compare buffer lengths, repeat the setup in a separate parent project for each length, for example 10 m and 20 m. Keep the watershed, buffer cover, climate, soils, and crop treatment the same across projects.
 
 See how the 10 m and 20 m grass strips affected modeled runoff, soil loss, and sediment leaving the hillslope in the [Palouse toe buffer validation study](../../../weppcloud/routes/usersum/vendor/wepppy-palouse/docs/investigations/2026-12-09-palouse-filter-strips/report.md).
 

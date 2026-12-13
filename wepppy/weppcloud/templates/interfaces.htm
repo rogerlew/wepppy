@@ -831,7 +831,7 @@
           <h3 id="section-palouse-agriculture">WEPP-Forest-WQ for Palouse Agriculture</h3>
           {{ maturity_badge('palouse-agriculture') }}
         </div>
-        <p>Compare erosion and hillslope nutrients across crop rotations, tillage practices and fertilizer rates in the Palouse Hills.</p>
+        <p>Compare erosion and hillslope nutrients across crop rotations, tillage practices and fertilizer rates in the Palouse Hills. The Multiple OFE (MOFE) option lets you model a perennial grass buffer at the foot of each eligible side hillslope.</p>
         <p><a href="{{ url_for_run('usersum.view_doc', doc_id='usersum.source.palouse_agriculture') }}">Palouse Agriculture guide to rotations, tillage, and nitrogen rates</a></p>
         {% for preset, label in [('palouse-agriculture', 'Start Palouse Agriculture run'), ('palouse-agriculture-mofe', 'Start Palouse Agriculture Multiple OFE run')] if can_create_project and visible_config_ids and preset in visible_config_ids %}
         <form class="wc-run-form" method="post" action="{{ create_action }}">
