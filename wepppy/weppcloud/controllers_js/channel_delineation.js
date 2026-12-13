@@ -974,7 +974,7 @@ var ChannelDelineation = (function () {
                     }
                     channel._completion_seen = true;
                     channel.disconnect_status_stream(channel);
-                    channel.show();
+                    channel.show({ afterBuild: true });
                     channel.report();
                     if (getExtentMode() === 3) {
                         flyToUploadedDemExtent();
@@ -1223,7 +1223,7 @@ var ChannelDelineation = (function () {
             return fromHex(color, 0.9);
         });
 
-        channel.show = function () {
+        channel.show = function (options) {
             var taskMsg = "Identifying topaz_pass";
             // Only reset status (which clears info) if we haven't shown a report yet
             // This prevents clearing the channel report when subcatchment bootstrap calls show()
@@ -1231,18 +1231,33 @@ var ChannelDelineation = (function () {
                 resetStatus(taskMsg);
             }
 
-            return http.request(url_for_run("query/delineation_pass/"), { params: { _: Date.now() } })
-                .then(function (result) {
-                    var response = result.body;
-                    var pass = parseInt(response, 10);
+            var afterBuild = options && options.afterBuild === true;
+            var jobId = channel.rq_job_id;
+            var isCurrentBuild = afterBuild ? function () {
+                return channel._completion_seen && channel.rq_job_id === jobId;
+            } : null;
+            return window.readChannelDelineationPass(function () {
+                return http.request(url_for_run("query/delineation_pass/"), { params: { _: Date.now() } });
+            }, isCurrentBuild, function () {
+                if (statusAdapter) {
+                    statusAdapter.text("Channel build finished. Waiting for the map files…");
+                }
+            })
+                .then(function (pass) {
+                    if (pass === null) {
+                        return;
+                    }
                     if ([0, 1, 2].indexOf(pass) === -1) {
                         channel.pushResponseStacktrace(channel, { error: { message: "Error Determining Delineation Pass" } });
                         showErrorStatus("Error determining delineation pass.");
                         return;
                     }
                     if (pass === 0) {
-                        channel.pushResponseStacktrace(channel, { error: { message: "Channels not delineated" } });
-                        showErrorStatus("Channels have not been delineated yet.");
+                        var message = afterBuild
+                            ? "Channel build finished, but the map files are still unavailable. Reload the page to check again."
+                            : "Channels have not been delineated yet.";
+                        channel.pushResponseStacktrace(channel, { error: { message: message } });
+                        showErrorStatus(message);
                         return;
                     }
 

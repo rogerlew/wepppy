@@ -143,6 +143,29 @@ function url_for_run(url, options) {
     return outputPrefix + runScopedPath;
 }
 
+// A worker can finish before the web host sees the channel files on shared storage.
+window.readChannelDelineationPass = async function (requestPass, isCurrentBuild, onWaiting) {
+    const retryDelays = [1000, 2000, 4000, 8000, 16000];
+    for (let attempt = 0; ; attempt += 1) {
+        if (isCurrentBuild && !isCurrentBuild()) {
+            return null;
+        }
+        const result = await requestPass();
+        if (isCurrentBuild && !isCurrentBuild()) {
+            return null;
+        }
+        const body = result && Object.prototype.hasOwnProperty.call(result, "body") ? result.body : result;
+        const pass = parseInt(body, 10);
+        if (pass !== 0 || !isCurrentBuild || attempt === retryDelays.length) {
+            return pass;
+        }
+        if (attempt === 0) {
+            onWaiting();
+        }
+        await new Promise(resolve => setTimeout(resolve, retryDelays[attempt]));
+    }
+};
+
 if (typeof globalThis !== "undefined") {
     globalThis.url_for_run = url_for_run;
 }

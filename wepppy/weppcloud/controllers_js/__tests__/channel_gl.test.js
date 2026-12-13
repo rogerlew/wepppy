@@ -229,6 +229,26 @@ describe("ChannelDelineation GL controller", () => {
         document.body.innerHTML = "";
     });
 
+    test("completion waits for the channel map to become visible", async () => {
+        const channel = window.ChannelDelineation.getInstance();
+        channel._completion_seen = true;
+        channel.show_1 = jest.fn();
+        requestMock.mockResolvedValueOnce({ body: 0 }).mockResolvedValueOnce({ body: 1 });
+        jest.useFakeTimers();
+        try {
+            const loading = channel.show({ afterBuild: true });
+            await jest.advanceTimersByTimeAsync(0);
+            expect(channel.show_1).not.toHaveBeenCalled();
+            await jest.runAllTimersAsync();
+            await loading;
+            expect(requestMock).toHaveBeenCalledTimes(2);
+            expect(channel.show_1).toHaveBeenCalledTimes(1);
+            expect(baseInstance.pushResponseStacktrace).not.toHaveBeenCalled();
+        } finally {
+            jest.useRealTimers();
+        }
+    });
+
     test("show registers overlay and emits channel:layers:loaded", async () => {
         const channel = window.ChannelDelineation.getInstance();
 
@@ -373,6 +393,7 @@ describe("ChannelDelineation GL controller", () => {
 
         expect(document.getElementById("status").textContent).not.toContain("379 m");
         expect(channel.show).toHaveBeenCalledTimes(1);
+        expect(channel.show).toHaveBeenCalledWith({ afterBuild: true });
         expect(channel.report).toHaveBeenCalledTimes(1);
         const completionEvents = emittedEvents.filter((evt) => evt.name === "channel:build:completed");
         expect(completionEvents).toHaveLength(1);
