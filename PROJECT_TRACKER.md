@@ -965,7 +965,6 @@ When resuming Kubernetes work:
 ---
 
 ## 🚧 In Progress
-- [Pure render test organization](docs/work-packages/20261213_pure_render_contracts/package.md) — preserving the pytest entry point while grouping tests by template family.
 
 - [Palouse beta 6 integration and regional study](docs/work-packages/20261210_palouse_beta6_integration/package.md) — beta 6 integrated and 1,152 regional runs verified. All 32 treatments have a field-evidence disposition and the regional study reports grower units.
 
@@ -1948,6 +1947,8 @@ the remaining-run controller plan has no next controller milestone.
 ---
 
 ## ✅ Done
+
+- 2026-12-13. [Pure render test organization](docs/work-packages/20261213_pure_render_contracts/package.md). All 316 render cases passed. A native climate error stopped the full suite.
 
 - 2026-12-12. [Hangman Creek AgFields runs](docs/work-packages/20261211_hangman_runs/package.md). Email investigation complete. Roger owns Forest release follow-up.
 

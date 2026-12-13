@@ -1,6 +1,8 @@
 # Organize Pure render tests by template family
 
-Maintain this ExecPlan under `docs/prompt_templates/codex_exec_plans.md`.
+Completed locally on 2026-12-13 at 23:26 UTC. The extraction preserved all 316 selectors. A separate change corrected stale public Palouse expectations. The repository-wide run stopped at an independent native climate error. See the [tracker](../../tracker.md) for commits and evidence.
+
+This plan follows `docs/prompt_templates/codex_exec_plans.md`.
 
 ## Purpose and context
 
@@ -9,9 +11,9 @@ A contributor should be able to locate a control's setup and checks together and
 ## Progress
 
 - [x] 2026-12-13 23:16 UTC. Inspect callers, test sizes and the default image failure.
-- [ ] Establish the passing reference and document any existing failures.
-- [ ] Group related tests, share repeated setup and compare test bodies.
-- [ ] Run focused and broad validation, record outcomes and archive.
+- [x] 2026-12-13 23:18 UTC. Established a passing reference with three corrected Palouse expectations.
+- [x] 2026-12-13 23:22 UTC. Grouped cases, consolidated setup and verified assertion and selector parity.
+- [x] 2026-12-13 23:26 UTC. Verified consumers and CI selectors, reproduced the broad failure in isolation and archived the outcome.
 
 ## Surprises & Discoveries
 
@@ -31,7 +33,7 @@ Finally compare every case by its pytest identifier, including parameter values.
 
 ## Concrete Steps and validation
 
-From the task worktree root, select the existing comrak image through the Compose override in the tracker. Run the following before and after extraction.
+From the task worktree root, use the validation images and broad runtime options in the tracker. Run the render command before and after extraction. Then exercise consumers and the repository gate.
 
     p=tests/weppcloud/routes/test_pure_controls_render.py
     wctl run-pytest --profile python -- "$p" -q -rA
@@ -47,6 +49,10 @@ Rerun the checks in the isolated worktree with source frozen. Revert the extract
 
 ## Outcomes & Retrospective
 
-Baseline validation in progress. The [tracker](../../tracker.md) retains results.
+All 316 cases passed on both the corrected single file and the extraction. The longest function went from 159 to 120 lines. The 91 related checks passed. The broad run stopped when the climate binding rejected `raw_tdmean_c`. A single-test rerun produced the same TypeError. The [tracker](../../tracker.md) retains results.
 
 Revision 2026-12-13 23:16 UTC. Created the plan with separate contract verification because the existing test failed before extraction.
+
+Revision 2026-12-13 23:23 UTC. Recorded the extracted suite and passing reference after comparing every pytest identifier and assertion.
+
+Revision 2026-12-13 23:26 UTC. Archived with local acceptance and the independent full-suite limitation.
