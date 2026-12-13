@@ -768,3 +768,5 @@ A configured fork/archive worker may stop the exact active fork execution when i
 ### Daymet availability during climate builds (implementation pending)
 
 Each ORNL single-pixel request uses a 90-second connection and read-inactivity timeout. The existing three attempts and 5- and 10-second retry delays apply. If the last attempt fails because the service cannot be reached, times out, returns HTTP 408 or 429, or reports a server error, the climate job fails and its run-scoped status tells the user that Daymet is unavailable and to retry the climate build later. Other request or data errors retain distinct diagnostics. Only locally generated text may be included in the outage status.
+
+Publish job-correlated progress before each Daymet request, including attempt number, maximum attempts and timeout. After an unsuccessful attempt, report its locally classified reason and the next retry delay or exhaustion. Report a successful download. For concurrent pixel requests, distinguish the requests within the job without exposing geographic coordinates.
