@@ -132,10 +132,11 @@ def test_interfaces_creation_availability(interfaces_client, authenticated, allo
     assert captured["context"]["can_create_project"] is expected
 
 
-@pytest.mark.parametrize("authenticated,roles,member", [
-    (True, set(), True), (True, {"Dev"}, False), (True, set(), False), (False, set(), False),
-], ids=["member", "ungranted-dev", "signed-in", "anonymous"])
-def test_interfaces_renders_palouse_for_beta_users(monkeypatch, authenticated, roles, member):
+@pytest.mark.parametrize("authenticated,roles,member,acknowledged", [
+    (True, set(), True, True), (True, set(), True, False), (True, {"Dev"}, False, True),
+    (True, set(), False, False), (False, set(), False, False),
+], ids=["member", "missing-acknowledgment", "ungranted-dev", "signed-in", "anonymous"])
+def test_public_palouse_card_gates_project_creation(monkeypatch, authenticated, roles, member, acknowledged):
     web_root = Path(site_module.__file__).resolve().parents[1]
     app = Flask(__name__, template_folder=web_root / "templates", static_folder=web_root / "static")
     app.config["TESTING"] = True
@@ -153,7 +154,7 @@ def test_interfaces_renders_palouse_for_beta_users(monkeypatch, authenticated, r
     principal = VerifiedPrincipal("human", 1, frozenset(roles)) if authenticated else VerifiedPrincipal()
     monkeypatch.setattr(access, "current_principal", lambda: principal)
     monkeypatch.setattr(access._FlaskStore, "membership",
-                        lambda self, user_id, group, **kw: (member and group == "palouse-agriculture", True))
+                        lambda self, user_id, group, **kw: (member and group == "palouse-agriculture", acknowledged))
     user = _User(roles)
     user.is_authenticated = authenticated
     monkeypatch.setattr(site_module, "current_user", user)
@@ -167,12 +168,6 @@ def test_interfaces_renders_palouse_for_beta_users(monkeypatch, authenticated, r
     client = app.test_client()
     response = client.get("/interfaces/")
     assert response.status_code == 200
-    if not member:
-        assert "Palouse Agriculture" not in response.text
-        assert "palouse-interface.jpg" not in response.text
-        assert "palouse-agriculture" not in response.text
-        return
-
     page = BeautifulSoup(response.text, "html.parser")
     [card] = [article for article in page.select("article") if "Palouse Agriculture" in article.get_text()]
     assert card is page.select('section[aria-labelledby="section-site-resources"] article')[-1]
@@ -197,6 +192,19 @@ def test_interfaces_renders_palouse_for_beta_users(monkeypatch, authenticated, r
     image = client.get(image_url)
     assert image.status_code == 200
     assert image.mimetype == "image/jpeg"
+    notice = card.select_one("p em")
+    if not (member and acknowledged):
+        assert not card.select("form, button")
+        assert notice.get_text(" ", strip=True) == (
+            "Only internal beta users can create Palouse Agriculture projects. "
+            "Contact WEPPcloud administrators to join the beta."
+        )
+        contact_path, fragment = notice.a["href"].split("#")
+        contact = client.get(contact_path.removeprefix("/weppcloud"), follow_redirects=True)
+        assert contact.status_code == 200
+        assert BeautifulSoup(contact.data, "html.parser").find(id=fragment)
+        return
+    assert notice is None
     forms = card.select('form[method="post"][action="/rq-engine/create/"]')
     actions = {}
     for form in forms:

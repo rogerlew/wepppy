@@ -65,3 +65,5 @@ The 121 focused Interfaces and Usersum route, contract, index, and template test
 ## Omni Agriculture treatment descriptions
 
 The controller sorts the displayed treatment descriptions and preserves the selected catalog key for new and saved scenarios. The DOM regression failed with key ordering and passed after sorting labels. [Reviewed checkpoint bd0efa7b3](artifacts/20261211_omni_description_order.md)
+
+Public Interfaces discovery was approved in f2919bea3. The implementation renders the guide and card for anonymous visitors and gates each Start action. [Decision](artifacts/2026-12-13_public_card_decision.md)
