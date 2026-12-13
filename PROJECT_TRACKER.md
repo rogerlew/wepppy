@@ -965,6 +965,7 @@ When resuming Kubernetes work:
 ---
 
 ## 🚧 In Progress
+- [Pure render test organization](docs/work-packages/20261213_pure_render_contracts/package.md) — preserving the pytest entry point while grouping tests by template family.
 
 - [Palouse beta 6 integration and regional study](docs/work-packages/20261210_palouse_beta6_integration/package.md) — beta 6 integrated and 1,152 regional runs verified. All 32 treatments have a field-evidence disposition and the regional study reports grower units.
 
