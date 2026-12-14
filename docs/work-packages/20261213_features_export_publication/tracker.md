@@ -3,7 +3,7 @@
 ## Progress
 
 - [x] 2026-12-14 00:28 UTC — Identified three related hotspots at base `0dc39b516ba032c4423857f3b865e49e8e4bc88f`. Lizard reports complexity 30 for resolution, 28 for co-creation and 18 for publication.
-- [ ] Characterize publication and producer checks before editing the service.
+- [x] 2026-12-14 00:30 UTC — Verified 34 baseline cases before service edits. Receipt `712e9435926248d3813f82348837cb57`.
 - [ ] Extract metadata handling and verify generated artifacts.
 - [ ] Record repository checks, outcomes and remaining uncertainty.
 

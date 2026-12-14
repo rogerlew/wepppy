@@ -7,7 +7,7 @@ Maintainers need to see why a completed artifact can be published or downloaded 
 ## Progress
 
 - [x] 2026-12-14 00:28 UTC — Inspect existing tests, service code and the Features Export specification.
-- [ ] Check the baseline with new regression cases.
+- [x] 2026-12-14 00:30 UTC — Passed 34 baseline cases including seven additional cases.
 - [ ] Simplify the three public functions and record direct output evidence.
 - [ ] Run validation and archive the outcome.
 
@@ -46,6 +46,6 @@ Keep the public exports, cache schema version, profile identifiers, lookup prece
 
 ## Outcomes & Retrospective
 
-Baseline characterization is pending.
+The original service passed all 34 freshness and service cases with real GDAL conversion and cache readback.
 
 Initial revision 2026-12-14 00:28 UTC to bound the publication refactor.
