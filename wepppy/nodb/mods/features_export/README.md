@@ -164,3 +164,11 @@ after naming and bypass geometry loading. `carrier_identity.py` aligns hillslope
 geometry and backfills Topaz and WEPP IDs from watershed tables.
 `cached_artifact_validation.py` checks the format of an existing artifact
 after the service resolves its path inside the run.
+
+For published profiles, `publication_metadata.py` normalizes registry fields,
+matches cache entries by artifact, and checks GeoPackage producer metadata.
+The service verifies the file and format before updating the registry.
+A new publication selects the latest compatible cache entry. A download
+prefers its recorded key and can repair that key from a matching artifact.
+Only an existing download can use saved fingerprints for a legacy key.
+See the [published profile registry](specification.md#65-published-profile-registry).

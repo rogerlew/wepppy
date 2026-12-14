@@ -109,17 +109,25 @@ def test_materialization_conflict_retains_candidate_and_prior_binding(tmp_path, 
 def test_companion_native_success_stale_rejection_and_historical_publication(tmp_path, export_source):
     from osgeo import ogr
     original = _execute(tmp_path, "original", "geopackage")
+    producer_path = (tmp_path / original["artifact_relpath"]).parent / "manifest.json"
+    producer_bytes = producer_path.read_bytes()
     companion = service.co_create_post_wepp_geodatabase_artifact(
         tmp_path, source_job_id="original", source_job_result=original,
     )
     archive = tmp_path / companion["artifact_relpath"]
     prior = archive.read_bytes()
     with ZipFile(archive) as zipped:
-        assert "README.md" in zipped.namelist()
+        assert zipped.read("README.md") == (archive.parent / "README.md").read_bytes()
+        members = sorted(zipped.namelist())
         manifest = json.loads(zipped.read("manifest.json"))
         gdb = next(name.split("/", 1)[0] for name in zipped.namelist() if ".gdb/" in name)
     assert manifest["dependency_verification"]["status"] == "verified"
     assert manifest == json.loads((tmp_path / companion["manifest_relpath"]).read_text())
+    assert producer_path.read_bytes() == producer_bytes
+    assert manifest["source_artifact_id"] == original["artifact_id"]
+    assert manifest["source_job_id"] == "original"
+    assert manifest["request"]["resolved"]["format"] == "geodatabase"
+    assert manifest["artifact"]["packaged_member_relpaths"] == members
     dataset = ogr.Open(f"/vsizip/{archive}/{gdb}")
     assert dict(next(iter(dataset.GetLayer(0))).items())["value"] == 25.0
     hit = _execute(tmp_path, "companion-hit", "geodatabase")
@@ -234,3 +242,113 @@ def test_historical_publication_and_download_survive_missing_source(tmp_path, ex
     path, relpath = service.resolve_published_artifact_path(tmp_path, profile="prep-wepp")
     assert path.is_file() and relpath == original["artifact_relpath"] == published["artifact_relpath"]
     assert service.resolve_download_artifact_path(tmp_path, job_id="original", job_result=original)[0] == path
+
+
+def test_published_download_prefers_recorded_binding_until_republished(tmp_path, export_source):
+    original = _execute(tmp_path, "original", "geopackage")
+    published = service.publish_profile_artifact(
+        tmp_path, profile="post_wepp", job_id="original", job_result=original,
+    )
+    registry_path = tmp_path / service.FEATURES_EXPORT_PUBLISHED_INDEX_RELPATH
+    before = registry_path.read_bytes()
+    cache = service.get_cache_index_entry(tmp_path, published["cache_key"])
+    newer = {**cache, "updated_at_utc": "9999-01-01T00:00:00+00:00"}
+    for key in ("z-request+newer", "a-request+newer"):
+        service.upsert_cache_index_entry(tmp_path, key, newer)
+
+    assert service.resolve_published_artifact_path(tmp_path, profile="prep-wepp") == (
+        tmp_path / original["artifact_relpath"], original["artifact_relpath"],
+    )
+    assert registry_path.read_bytes() == before
+
+    # A new publication selects the latest compatible binding, breaking ties by key.
+    republished = service.publish_profile_artifact(
+        tmp_path, profile="prep-wepp", job_id="original", job_result=None,
+    )
+    assert republished["cache_key"] == "z-request+newer"
+    assert republished["request_hash"] == "z-request"
+    assert republished["dependency_fingerprint"] == "newer"
+    assert republished["manifest_relpath"] == original["manifest_relpath"]
+    assert json.loads(registry_path.read_text())["profiles"] == {"prep-wepp": republished}
+
+
+def test_legacy_cache_key_can_recover_download_but_cannot_authorize_publication(tmp_path, export_source):
+    original = _execute(tmp_path, "original", "geopackage")
+    published = service.publish_profile_artifact(
+        tmp_path, profile="prep-wepp", job_id="original", job_result=original,
+    )
+    cache_path = tmp_path / "export/features/cache/index.json"
+    index = json.loads(cache_path.read_text())
+    index["entries"]["legacy"] = index["entries"].pop(published["cache_key"])
+    cache_path.write_text(json.dumps(index))
+
+    assert service.resolve_published_artifact_path(tmp_path, profile="prep-wepp")[1] == original["artifact_relpath"]
+    registry_path = tmp_path / service.FEATURES_EXPORT_PUBLISHED_INDEX_RELPATH
+    repaired = registry_path.read_bytes()
+    assert json.loads(repaired)["profiles"]["prep-wepp"] == {**published, "cache_key": "legacy"}
+    with pytest.raises(service.FeaturesExportServiceError) as error:
+        service.publish_profile_artifact(tmp_path, profile="prep-wepp", job_id="original", job_result=original)
+    assert (error.value.status_code, error.value.code) == (409, "stale_publication")
+    assert registry_path.read_bytes() == repaired
+
+
+@pytest.mark.parametrize(
+    "field, replacement",
+    [
+        ("dependency_verification", {"status": "rejected"}),
+        ("dependency_snapshot", {"fingerprint": "unrelated"}),
+        ("request", {"resolved": {}}),
+        ("artifact_id", "other-producer"),
+        ("run_context", {"runid": "freshness", "config": "  "}),
+    ],
+)
+def test_companion_rejects_unverified_producer_before_conversion(tmp_path, export_source, field, replacement):
+    original = _execute(tmp_path, "original", "geopackage")
+    published = service.publish_profile_artifact(
+        tmp_path, profile="prep-wepp", job_id="original", job_result=original,
+    )
+    producer = service.get_cache_index_entry(tmp_path, published["cache_key"])
+    manifest_path = tmp_path / producer["manifest_relpath"]
+    manifest = json.loads(manifest_path.read_text())
+    manifest[field] = replacement
+    manifest_path.write_text(json.dumps(manifest))
+    retained = [
+        tmp_path / "export/features/cache/index.json",
+        tmp_path / service.FEATURES_EXPORT_PUBLISHED_INDEX_RELPATH,
+        tmp_path / original["artifact_relpath"],
+        manifest_path,
+    ]
+    before = {path: path.read_bytes() for path in retained}
+
+    with pytest.raises(service.FeaturesExportServiceError) as error:
+        service.publish_profile_execution_artifacts(
+            tmp_path, requested_profile="prep-wepp-gpkg-gdb", job_id="original", job_result=original,
+        )
+    assert (error.value.status_code, error.value.code) == (409, "changed_source")
+    assert {path: path.read_bytes() for path in retained} == before
+    assert list((tmp_path / service.FEATURES_EXPORT_ARTIFACTS_RELPATH).iterdir()) == [manifest_path.parent]
+
+
+@pytest.mark.parametrize(
+    "entry, status, code",
+    [
+        (None, 404, "not_found"),
+        ({}, 409, "stale_publication"),
+        ({"artifact_relpath": "missing.zip"}, 404, "not_found"),
+        ({"artifact_relpath": "../outside.zip"}, 500, "path_escape"),
+    ],
+)
+def test_unavailable_publication_does_not_rewrite_registry(tmp_path, entry, status, code):
+    registry = tmp_path / service.FEATURES_EXPORT_PUBLISHED_INDEX_RELPATH
+    if entry is not None:
+        registry.parent.mkdir(parents=True)
+        registry.write_text(json.dumps({"schema_version": 1, "profiles": {"prep-wepp": entry}}))
+    before = registry.read_bytes() if registry.exists() else None
+
+    with pytest.raises(service.FeaturesExportServiceError) as error:
+        service.resolve_published_artifact_path(tmp_path, profile="prep-wepp")
+    assert (error.value.status_code, error.value.code) == (status, code)
+    if before is None:
+        assert not registry.exists()
+    else:
+        assert registry.read_bytes() == before

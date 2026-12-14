@@ -1,3 +1,5 @@
+Completed locally — [Features Export publication refactor](docs/work-packages/20261213_features_export_publication/package.md).
+
 Completed locally — [Project RQ worker refactor](docs/work-packages/20261213_project_rq_workers/package.md).
 
 Local qualification — [Disturbed annual Palouse crop rotations](docs/work-packages/20261211_disturbed_palouse_annual/package.md).
