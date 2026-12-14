@@ -23,6 +23,7 @@ from wepppy.nodb.mods.ag_fields import AgFields
 from wepppy.nodb.unitizer import Unitizer
 from wepppy.runtime_paths.materialize import materialize_path_if_archive
 
+from . import publication_metadata
 from .cached_artifact_validation import cached_artifact_matches_format
 from .carrier_identity import (
     align_carrier_identity_join_key as _align_carrier_identity_join_key,
@@ -537,6 +538,39 @@ def load_publication_registry(wd: str | Path) -> dict[str, object]:
     return _normalize_publication_registry(parsed)
 
 
+def _require_published_artifact(wd_path: Path, artifact_relpath: str) -> Path:
+    artifact_path = _resolve_relpath(wd_path, artifact_relpath)
+    if not artifact_path.is_file():
+        raise FeaturesExportServiceError(
+            "Published features export artifact file not found.",
+            status_code=404,
+            code="not_found",
+            details=f"Missing artifact at {artifact_relpath}.",
+        )
+    return artifact_path
+
+
+def _new_publication_identity(
+    wd: Path, *, profile: str, artifact_relpath: str, format_token: str
+) -> CacheKeyParts:
+    """Choose the latest compatible binding without consulting current model inputs."""
+    candidates = publication_metadata.cache_entries_for_artifact(
+        load_cache_index(wd), artifact_relpath=artifact_relpath
+    )
+    matches = [
+        (key, entry)
+        for key, entry in candidates
+        if _cache_entry_has_valid_artifact_for_format(wd, entry, format_token=format_token)
+    ]
+    if not matches:
+        raise _stale_publication_error(profile, "Artifact has no compatible cache binding.")
+    cache_key, _ = publication_metadata.select_latest_cache_entry(matches)
+    identity = publication_metadata.resolve_cache_identity(cache_key)
+    if identity is None:
+        raise _stale_publication_error(profile, "Artifact cache identity is invalid.")
+    return identity
+
+
 def publish_profile_artifact(
     wd: str | Path,
     *,
@@ -565,28 +599,11 @@ def publish_profile_artifact(
             details=f"Missing artifact_relpath for job {job_id}.",
         )
 
-    artifact_path = _resolve_relpath(wd_path, artifact_relpath)
-    if not artifact_path.is_file():
-        raise FeaturesExportServiceError(
-            "Published features export artifact file not found.",
-            status_code=404,
-            code="not_found",
-            details=f"Missing artifact at {artifact_relpath}.",
-        )
-
+    _require_published_artifact(wd_path, artifact_relpath)
     format_token = str(request_payload["format"])
-    matches = [
-        item for item in _find_cache_entries_by_artifact_relpath(
-            wd_path, artifact_relpath=artifact_relpath,
-        )
-        if _cache_entry_has_valid_artifact_for_format(wd_path, item[1], format_token=format_token)
-    ]
-    if not matches:
-        raise _stale_publication_error(canonical_profile, "Artifact has no compatible cache binding.")
-    cache_key, _cache_entry = _select_latest_cache_entry(matches)
-    request_hash, dependency_fingerprint = _parse_cache_key_components(cache_key)
-    if not request_hash or not dependency_fingerprint:
-        raise _stale_publication_error(canonical_profile, "Artifact cache identity is invalid.")
+    identity = _new_publication_identity(
+        wd_path, profile=canonical_profile, artifact_relpath=artifact_relpath, format_token=format_token
+    )
     manifest_relpath = _job_manifest_relpath(job_id)
     if isinstance(job_result, dict):
         candidate_manifest_relpath = job_result.get("manifest_relpath")
@@ -604,9 +621,7 @@ def publish_profile_artifact(
         "artifact_relpath": artifact_relpath,
         "manifest_relpath": manifest_relpath,
         "format": format_token,
-        "request_hash": request_hash,
-        "dependency_fingerprint": dependency_fingerprint,
-        "cache_key": cache_key,
+        **identity.to_mapping(),
         "published_at_utc": _utcnow_iso(),
     }
 
@@ -619,6 +634,43 @@ def publish_profile_artifact(
     registry["updated_at_utc"] = _utcnow_iso()
     _write_publication_registry(wd_path, registry)
     return entry
+
+
+def _verified_geopackage_producer(
+    wd_path: Path,
+    *,
+    geodatabase_request: dict[str, object],
+    submission: FeaturesExportSubmission,
+    source_artifact_relpath: str,
+) -> tuple[dict[str, object], dict[str, object]]:
+    """Resolve the source against the companion catalog before creating any files."""
+    source_submission = prepare_export_submission(
+        wd_path, {**geodatabase_request, "format": "geopackage"}, catalog=submission.catalog,
+    )
+    source_cache = get_cache_index_entry(wd_path, source_submission.cache_key_parts.cache_key)
+    if (
+        source_cache is None
+        or _cache_entry_artifact_relpath(source_cache) != source_artifact_relpath
+        or source_submission.dependency_snapshot.fingerprint != submission.dependency_snapshot.fingerprint
+    ):
+        raise _changed_source_error()
+    manifest_relpath = source_cache.get("manifest_relpath")
+    if not isinstance(manifest_relpath, str) or not manifest_relpath:
+        raise _changed_source_error()
+    try:
+        source_manifest = json.loads(_resolve_relpath(wd_path, manifest_relpath).read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise _changed_source_error() from exc
+    if not isinstance(source_manifest, dict):
+        raise _changed_source_error()
+    if not publication_metadata.companion_source_matches(
+        source_manifest,
+        fingerprint=submission.dependency_snapshot.fingerprint,
+        resolved_request=source_submission.plan.request.to_mapping(),
+        artifact_id=source_cache.get("artifact_id"),
+    ):
+        raise _changed_source_error()
+    return source_cache, source_manifest
 
 
 def co_create_post_wepp_geodatabase_artifact(
@@ -648,41 +700,12 @@ def co_create_post_wepp_geodatabase_artifact(
     )
     geodatabase_request = resolve_published_profile_request("prep-wepp-geodatabase")[1]
     submission = prepare_export_submission(wd_path, geodatabase_request)
-    source_submission = prepare_export_submission(
-        wd_path, {**geodatabase_request, "format": "geopackage"}, catalog=submission.catalog,
+    source_cache, source_manifest = _verified_geopackage_producer(
+        wd_path,
+        geodatabase_request=geodatabase_request,
+        submission=submission,
+        source_artifact_relpath=source_artifact_relpath,
     )
-    source_cache = get_cache_index_entry(wd_path, source_submission.cache_key_parts.cache_key)
-    if (
-        source_cache is None
-        or _cache_entry_artifact_relpath(source_cache) != source_artifact_relpath
-        or source_submission.dependency_snapshot.fingerprint != submission.dependency_snapshot.fingerprint
-    ):
-        raise _changed_source_error()
-    manifest_relpath = source_cache.get("manifest_relpath")
-    if not isinstance(manifest_relpath, str) or not manifest_relpath:
-        raise _changed_source_error()
-    try:
-        source_manifest = json.loads(_resolve_relpath(wd_path, manifest_relpath).read_text(encoding="utf-8"))
-    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
-        raise _changed_source_error() from exc
-    if not isinstance(source_manifest, dict):
-        raise _changed_source_error()
-    source_verification = source_manifest.get("dependency_verification")
-    source_snapshot = source_manifest.get("dependency_snapshot")
-    source_request = source_manifest.get("request")
-    run_context = source_manifest.get("run_context")
-    if (
-        not isinstance(source_verification, dict)
-        or source_verification.get("status") != "verified"
-        or not isinstance(source_snapshot, dict)
-        or source_snapshot.get("fingerprint") != submission.dependency_snapshot.fingerprint
-        or not isinstance(source_request, dict)
-        or source_request.get("resolved") != source_submission.plan.request.to_mapping()
-        or source_manifest.get("artifact_id") != source_cache.get("artifact_id")
-        or not isinstance(run_context, dict)
-        or not all(isinstance(run_context.get(key), str) and run_context[key].strip() for key in ("runid", "config"))
-    ):
-        raise _changed_source_error()
 
     gpkg_path = _resolve_geopackage_co_creation_source(
         source_artifact_path=source_artifact_path,
@@ -811,6 +834,74 @@ def publish_profile_execution_artifacts(
     return published_entries
 
 
+def _published_cache_binding(
+    wd: Path, *, profile: str, artifact_relpath: str, cache_key: str
+) -> tuple[str, dict[str, object]]:
+    """Prefer the recorded key. Search by artifact only if that binding has drifted."""
+    if cache_key:
+        entry = get_cache_index_entry(wd, cache_key)
+        if entry is not None and _cache_entry_artifact_relpath(entry) == artifact_relpath:
+            return cache_key, entry
+
+    matches = publication_metadata.cache_entries_for_artifact(
+        load_cache_index(wd), artifact_relpath=artifact_relpath
+    )
+    if not matches:
+        raise _stale_publication_error(profile, "Published cache entry is missing.")
+    return publication_metadata.select_latest_cache_entry(matches)
+
+
+def _verified_publication_identity(
+    wd_path: Path,
+    *,
+    canonical_profile: str,
+    entry: cabc.Mapping[str, str],
+    canonical_request_format: str,
+) -> CacheKeyParts:
+    """Validate a historical binding before repairing any registry fields."""
+    artifact_relpath = entry["artifact_relpath"]
+    expected_format = entry["format"].lower()
+    if expected_format and expected_format != canonical_request_format:
+        raise _stale_publication_error(
+            canonical_profile,
+            "Published format no longer matches canonical profile request.",
+        )
+    resolved_cache_key, cache_entry = _published_cache_binding(
+        wd_path,
+        profile=canonical_profile,
+        artifact_relpath=artifact_relpath,
+        cache_key=entry["cache_key"],
+    )
+    cache_artifact_relpath = _cache_entry_artifact_relpath(cache_entry)
+    if cache_artifact_relpath is None:
+        raise _stale_publication_error(
+            canonical_profile,
+            "Published cache entry is missing artifact mapping.",
+        )
+    if cache_artifact_relpath != artifact_relpath:
+        raise _stale_publication_error(
+            canonical_profile,
+            "Published artifact no longer matches cache mapping.",
+        )
+    if not _cache_entry_has_valid_artifact_for_format(
+        wd_path,
+        cache_entry,
+        format_token=canonical_request_format,
+    ):
+        raise _stale_publication_error(
+            canonical_profile,
+            "Published artifact is incompatible with canonical profile format.",
+        )
+
+    identity = publication_metadata.resolve_cache_identity(resolved_cache_key, existing=entry)
+    if identity is None:
+        raise _stale_publication_error(
+            canonical_profile,
+            "Published cache key cannot be resolved to request/dependency fingerprints.",
+        )
+    return identity
+
+
 def resolve_published_artifact_path(
     wd: str | Path,
     *,
@@ -834,101 +925,22 @@ def resolve_published_artifact_path(
             details=f"No published artifact for profile {canonical_profile!r}.",
         )
 
-    entry = _normalize_publication_entry(canonical_profile, raw_entry)
-    artifact_relpath = str(entry.get("artifact_relpath") or "").strip()
+    entry = publication_metadata.normalize_publication_entry(canonical_profile, raw_entry)
+    artifact_relpath = entry["artifact_relpath"]
     if not artifact_relpath:
         raise _stale_publication_error(
             canonical_profile,
             "Registry entry is missing artifact_relpath.",
         )
 
-    artifact_path = _resolve_relpath(wd_path, artifact_relpath)
-    if not artifact_path.is_file():
-        raise FeaturesExportServiceError(
-            "Published features export artifact file not found.",
-            status_code=404,
-            code="not_found",
-            details=f"Missing artifact at {artifact_relpath}.",
-        )
-
-    canonical_request_format = str(request_payload.get("format") or "").strip().lower()
-    expected_cache_key = str(entry.get("cache_key") or "").strip()
-    expected_request_hash = str(entry.get("request_hash") or "").strip()
-    expected_dependency_fingerprint = str(entry.get("dependency_fingerprint") or "").strip()
-    expected_format = str(entry.get("format") or "").strip().lower()
-
-    if expected_format and expected_format != canonical_request_format:
-        raise _stale_publication_error(
-            canonical_profile,
-            "Published format no longer matches canonical profile request.",
-        )
-
-    resolved_cache_key = expected_cache_key
-    cache_entry = get_cache_index_entry(wd_path, resolved_cache_key) if resolved_cache_key else None
-
-    if cache_entry is not None:
-        cache_artifact_relpath = _cache_entry_artifact_relpath(cache_entry)
-        if cache_artifact_relpath != artifact_relpath:
-            cache_entry = None
-
-    if cache_entry is None:
-        matched_cache_entries = _find_cache_entries_by_artifact_relpath(
-            wd_path,
-            artifact_relpath=artifact_relpath,
-        )
-        if not matched_cache_entries:
-            raise _stale_publication_error(
-                canonical_profile,
-                "Published cache entry is missing.",
-            )
-        resolved_cache_key, cache_entry = _select_latest_cache_entry(matched_cache_entries)
-
-    cache_artifact_relpath = _cache_entry_artifact_relpath(cache_entry)
-    if cache_artifact_relpath is None:
-        raise _stale_publication_error(
-            canonical_profile,
-            "Published cache entry is missing artifact mapping.",
-        )
-    if cache_artifact_relpath != artifact_relpath:
-        raise _stale_publication_error(
-            canonical_profile,
-            "Published artifact no longer matches cache mapping.",
-        )
-    if not _cache_entry_has_valid_artifact_for_format(
-        wd_path,
-        cache_entry,
-        format_token=canonical_request_format,
-    ):
-        raise _stale_publication_error(
-            canonical_profile,
-            "Published artifact is incompatible with canonical profile format.",
-        )
-
-    parsed_request_hash, parsed_dependency_fingerprint = _parse_cache_key_components(resolved_cache_key)
-    resolved_request_hash = parsed_request_hash or expected_request_hash
-    resolved_dependency_fingerprint = parsed_dependency_fingerprint or expected_dependency_fingerprint
-    if not resolved_request_hash or not resolved_dependency_fingerprint:
-        raise _stale_publication_error(
-            canonical_profile,
-            "Published cache key cannot be resolved to request/dependency fingerprints.",
-        )
-
-    registry_repair_required = False
-    if entry.get("cache_key") != resolved_cache_key:
-        entry["cache_key"] = resolved_cache_key
-        registry_repair_required = True
-    if entry.get("request_hash") != resolved_request_hash:
-        entry["request_hash"] = resolved_request_hash
-        registry_repair_required = True
-    if entry.get("dependency_fingerprint") != resolved_dependency_fingerprint:
-        entry["dependency_fingerprint"] = resolved_dependency_fingerprint
-        registry_repair_required = True
-    if entry.get("format") != canonical_request_format:
-        entry["format"] = canonical_request_format
-        registry_repair_required = True
-
-    if registry_repair_required:
-        profiles[canonical_profile] = entry
+    artifact_path = _require_published_artifact(wd_path, artifact_relpath)
+    format_token = str(request_payload.get("format") or "").strip().lower()
+    identity = _verified_publication_identity(
+        wd_path, canonical_profile=canonical_profile, entry=entry, canonical_request_format=format_token
+    )
+    repaired = {**entry, **identity.to_mapping(), "format": format_token}
+    if repaired != entry:
+        profiles[canonical_profile] = repaired
         registry["updated_at_utc"] = _utcnow_iso()
         _write_publication_registry(wd_path, registry)
 
@@ -2689,52 +2701,6 @@ def _cache_entry_artifact_relpath(cache_entry: dict[str, object]) -> str | None:
     return _cache_entry_artifact_relpath_helper(cache_entry)
 
 
-def _find_cache_entries_by_artifact_relpath(
-    wd: Path,
-    *,
-    artifact_relpath: str,
-) -> list[tuple[str, dict[str, object]]]:
-    cache_index = load_cache_index(wd)
-    entries_raw = cache_index.get("entries")
-    if not isinstance(entries_raw, dict):
-        return []
-
-    matches: list[tuple[str, dict[str, object]]] = []
-    for cache_key, raw_entry in entries_raw.items():
-        if not isinstance(cache_key, str) or not cache_key:
-            continue
-        if not isinstance(raw_entry, dict):
-            continue
-        candidate_relpath = _cache_entry_artifact_relpath(raw_entry)
-        if candidate_relpath != artifact_relpath:
-            continue
-        matches.append((cache_key, raw_entry))
-    return matches
-
-
-def _select_latest_cache_entry(
-    matches: list[tuple[str, dict[str, object]]],
-) -> tuple[str, dict[str, object]]:
-    if not matches:
-        raise ValueError("matches must be non-empty.")
-
-    def _sort_key(item: tuple[str, dict[str, object]]) -> tuple[str, str]:
-        cache_key, cache_entry = item
-        updated_at_utc = str(cache_entry.get("updated_at_utc") or "").strip()
-        return updated_at_utc, cache_key
-
-    return max(matches, key=_sort_key)
-
-
-def _parse_cache_key_components(cache_key: str) -> tuple[str, str]:
-    request_hash, separator, dependency_fingerprint = cache_key.partition("+")
-    request_hash_token = request_hash.strip()
-    dependency_token = dependency_fingerprint.strip()
-    if not separator or not request_hash_token or not dependency_token:
-        return "", ""
-    return request_hash_token, dependency_token
-
-
 def _artifact_relpath_from_result(job_result: dict[str, object] | None) -> str | None:
     return _artifact_relpath_from_result_helper(job_result)
 
@@ -2855,24 +2821,6 @@ def _empty_publication_registry() -> dict[str, object]:
     }
 
 
-def _normalize_publication_entry(
-    canonical_profile: str,
-    value: cabc.Mapping[str, object],
-) -> dict[str, object]:
-    return {
-        "profile": canonical_profile,
-        "job_id": str(value.get("job_id") or "").strip(),
-        "artifact_id": str(value.get("artifact_id") or "").strip(),
-        "artifact_relpath": str(value.get("artifact_relpath") or "").strip(),
-        "manifest_relpath": str(value.get("manifest_relpath") or "").strip(),
-        "format": str(value.get("format") or "").strip(),
-        "request_hash": str(value.get("request_hash") or "").strip(),
-        "dependency_fingerprint": str(value.get("dependency_fingerprint") or "").strip(),
-        "cache_key": str(value.get("cache_key") or "").strip(),
-        "published_at_utc": str(value.get("published_at_utc") or "").strip(),
-    }
-
-
 def _normalize_publication_registry(value: cabc.Mapping[str, object]) -> dict[str, object]:
     schema_version_raw = value.get("schema_version")
     try:
@@ -2901,7 +2849,7 @@ def _normalize_publication_registry(value: cabc.Mapping[str, object]) -> dict[st
         else ""
     )
 
-    normalized_profiles: dict[str, dict[str, object]] = {}
+    normalized_profiles: dict[str, dict[str, str]] = {}
     profiles_raw = value.get("profiles")
     if isinstance(profiles_raw, cabc.Mapping):
         for raw_profile, raw_entry in profiles_raw.items():
@@ -2910,7 +2858,7 @@ def _normalize_publication_registry(value: cabc.Mapping[str, object]) -> dict[st
                 continue
             if not isinstance(raw_entry, cabc.Mapping):
                 continue
-            normalized_profiles[canonical_profile] = _normalize_publication_entry(
+            normalized_profiles[canonical_profile] = publication_metadata.normalize_publication_entry(
                 canonical_profile,
                 raw_entry,
             )

@@ -327,3 +327,28 @@ def test_companion_rejects_unverified_producer_before_conversion(tmp_path, expor
     assert (error.value.status_code, error.value.code) == (409, "changed_source")
     assert {path: path.read_bytes() for path in retained} == before
     assert list((tmp_path / service.FEATURES_EXPORT_ARTIFACTS_RELPATH).iterdir()) == [manifest_path.parent]
+
+
+@pytest.mark.parametrize(
+    "entry, status, code",
+    [
+        (None, 404, "not_found"),
+        ({}, 409, "stale_publication"),
+        ({"artifact_relpath": "missing.zip"}, 404, "not_found"),
+        ({"artifact_relpath": "../outside.zip"}, 500, "path_escape"),
+    ],
+)
+def test_unavailable_publication_does_not_rewrite_registry(tmp_path, entry, status, code):
+    registry = tmp_path / service.FEATURES_EXPORT_PUBLISHED_INDEX_RELPATH
+    if entry is not None:
+        registry.parent.mkdir(parents=True)
+        registry.write_text(json.dumps({"schema_version": 1, "profiles": {"prep-wepp": entry}}))
+    before = registry.read_bytes() if registry.exists() else None
+
+    with pytest.raises(service.FeaturesExportServiceError) as error:
+        service.resolve_published_artifact_path(tmp_path, profile="prep-wepp")
+    assert (error.value.status_code, error.value.code) == (status, code)
+    if before is None:
+        assert not registry.exists()
+    else:
+        assert registry.read_bytes() == before

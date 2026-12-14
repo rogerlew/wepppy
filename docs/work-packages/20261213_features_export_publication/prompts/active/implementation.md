@@ -8,7 +8,7 @@ Maintainers need to see why a completed artifact can be published or downloaded 
 
 - [x] 2026-12-14 00:28 UTC — Inspect existing tests, service code and the Features Export specification.
 - [x] 2026-12-14 00:30 UTC — Passed 34 baseline cases including seven additional cases.
-- [ ] Simplify the three public functions and record direct output evidence.
+- [x] 2026-12-14 00:32 UTC — Simplified the three functions and verified output in 250 passing focused cases.
 - [ ] Run validation and archive the outcome.
 
 ## Surprises & Discoveries
