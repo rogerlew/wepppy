@@ -1,6 +1,6 @@
 # Features Export publication refactor
 
-**Status** Active from 2026-12-14 00:28 UTC
+**Status** Closed 2026-12-14 00:34 UTC
 
 ## Objective and scope
 
@@ -12,6 +12,10 @@ This is a faithful refactor. Keep the registry, cache, job result, ZIP layout an
 
 ## Acceptance
 
-Reduce the complexity of the three functions. Check existing and new regression cases on the original worker path and the candidate. Verify the registry and cache on disk, the companion archive through GDAL, its metadata against the original producer and the behavior after stale or invalid observations. Run the surrounding tests and the repository gate. The maintainer owns local acceptance. Remote integration and deployment are separate.
+Reduce the complexity of the three functions. Check existing and new regression cases on the original service and the candidate. Verify the registry and cache on disk, the companion archive through GDAL, its metadata against the original producer and the behavior after stale or invalid observations. Run the surrounding tests and the repository gate. The maintainer owns local acceptance. Remote integration and deployment are separate.
 
-See the [tracker](tracker.md) and [execution plan](prompts/active/implementation.md).
+See the [tracker](tracker.md) and [execution plan](prompts/completed/implementation.md).
+
+## Outcome
+
+Implementation `55ff571e5` moves registry normalization, cache selection and producer checks into an internal metadata module. The service still owns file access, format validation and publication. All 250 focused tests passed, including 11 new cases. The [validation record](artifacts/validation.md) covers native artifact readback, reduced function complexity and the preexisting climate binding failure that stopped the full suite.

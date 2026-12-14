@@ -1,5 +1,7 @@
 # Separate Features Export publication checks from orchestration
 
+Completed locally 2026-12-14 00:34 UTC in `55ff571e5`. All 250 focused cases passed. The [validation record](../../artifacts/validation.md) explains the native GeoPackage and FileGDB evidence and the unrelated climate failure in the repository suite.
+
 ## Purpose and context
 
 Maintainers need to see why a completed artifact can be published or downloaded and why a companion conversion may fail. The three public functions in `wepppy/nodb/mods/features_export/service.py` currently mix cache selection, record construction and persistence. A FileGDB companion is a zipped geodatabase produced from a previously accepted GeoPackage.
@@ -9,7 +11,7 @@ Maintainers need to see why a completed artifact can be published or downloaded 
 - [x] 2026-12-14 00:28 UTC — Inspect existing tests, service code and the Features Export specification.
 - [x] 2026-12-14 00:30 UTC — Passed 34 baseline cases including seven additional cases.
 - [x] 2026-12-14 00:32 UTC — Simplified the three functions and verified output in 250 passing focused cases.
-- [ ] Run validation and archive the outcome.
+- [x] 2026-12-14 00:34 UTC — Recorded the broad run and local checks and archived the outcome.
 
 ## Surprises & Discoveries
 
@@ -18,6 +20,8 @@ A download may repair a missing cache key from the same artifact. A new publicat
 ## Decision Log
 
 2026-12-14 00:28 UTC — Codex will keep the public service interface and all write boundaries. The existing CacheKeyParts representation already carries the three fields used for registry repair. The specification requires verified producer evidence only for creating new companions.
+
+2026-12-14 00:34 UTC — Codex kept new-publication and historical-download selection separate and shared the normalized cache identity. Comparing the repaired record to the original preserves idempotence without a flag for each field. The service retains the error and persistence boundaries.
 
 ## Milestones and plan of work
 
@@ -29,7 +33,7 @@ Finally update the module README and compare the source, output and test evidenc
 
 ## Concrete steps and acceptance
 
-From the task worktree root with the isolated wctl runtime, run the following commands. For broad preflight and execution use the same verified browser and native parser assets.
+From the task worktree root with the isolated wctl runtime, run the following commands. For broad preflight and execution use the verified browser and native parser options in the validation record before the argument separator.
 
     wctl run-pytest --profile python -- tests/nodb/mods/test_features_export_freshness.py tests/nodb/mods/test_features_export_service.py -q -rs
     wctl run-pytest --profile python -- tests/nodb/mods/test_features_export*.py tests/rq/test_features_export_rq.py tests/microservices/test_rq_engine_features_export_routes.py -q -rs
@@ -46,6 +50,8 @@ Keep the public exports, cache schema version, profile identifiers, lookup prece
 
 ## Outcomes & Retrospective
 
-The original service passed all 34 freshness and service cases with real GDAL conversion and cache readback.
+The original service passed all 34 freshness and service cases with real GDAL conversion and cache readback. Four additional cases covered absent, empty, missing-file and out-of-run registry state on the candidate. All 250 focused cases passed. Complexity fell from 30 to 6 for downloads, 28 to 10 for conversion and 18 to 12 for publication. The broader suite stopped at the same native climate mismatch recorded on the base.
 
 Initial revision 2026-12-14 00:28 UTC to bound the publication refactor.
+
+Revised 2026-12-14 00:34 UTC to capture the implemented separation, test scope and acceptance boundary.

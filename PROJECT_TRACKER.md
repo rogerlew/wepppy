@@ -1,4 +1,4 @@
-Active — [Features Export publication refactor](docs/work-packages/20261213_features_export_publication/package.md).
+Completed locally — [Features Export publication refactor](docs/work-packages/20261213_features_export_publication/package.md).
 
 Completed locally — [Project RQ worker refactor](docs/work-packages/20261213_project_rq_workers/package.md).
 
