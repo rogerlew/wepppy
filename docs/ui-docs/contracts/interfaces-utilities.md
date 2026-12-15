@@ -72,7 +72,7 @@ Define the page and its public conversion endpoint together in the Utilities Fla
 
 ## Variable Channel Critical Shear Calculator
 
-Operator approved 2026-12-15. Implementation conformance pending.
+Operator approved 2026-12-15. Implemented and [verified locally](../../work-packages/20261215_channel_critical_shear/tracker.md) after checkpoint `30744b3cb`. Deployment remains separate.
 
 Use the public `utilities.page` allowlist and common header. Replace the workbook prompt in **WEPP Advanced Options → Channel Parameters → Variable CS parameters** with a descriptive link opening the calculator in a new tab with `rel="noopener noreferrer"`. Preserve the existing optional section guard, including legacy projects without `tcr_opts`. Menu and bookmark access work without a run or sign-in. No calculation request, run identifier, saved coefficients, automatic transfer, or change to model behavior. A standalone utility lets a user keep the project open while comparing curves. A run report would require unrelated project data.
 

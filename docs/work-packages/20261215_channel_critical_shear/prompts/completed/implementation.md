@@ -11,7 +11,7 @@ Let users open a calculator from Channel Parameters and compare three curves in 
 - [x] 2026-12-15 16:51 UTC — Compare the workbook and WEPP-Forest source and draft the specification.
 - [x] 2026-12-15 16:53 UTC — Both reviews passed and the checkpoint is ready.
 - [x] 2026-12-15 17:01 UTC — Observed missing link, implemented and wired the utility.
-- [ ] Verify downloads and presentation and record reviews.
+- [x] 2026-12-15 17:05 UTC — Verified downloads and presentation and recorded both reviews.
 
 ## Surprises & Discoveries
 
@@ -23,7 +23,7 @@ On 2026-12-15 the operator approved a browser-only Utilities page and retained s
 
 ## Outcomes & Retrospective
 
-Both links work locally. Workbook and CSV readback passed. Final regression checks remain open.
+Both links work locally. Workbook and CSV readback passed. Scoped checks passed. See the tracker for the repository-wide result.
 
 ## Context and Orientation
 
@@ -56,3 +56,5 @@ Use the existing utilities.page endpoint, browser numeric inputs, Canvas 2D and 
 Initial revision 2026-12-15 established the scope and evidence before implementation.
 
 Revision 2026-12-15 recorded the implementation milestone following checkpoint 30744b3cb.
+
+Final revision 2026-12-15 17:05 UTC closed local implementation after validation. See the tracker for receipts and limits.
