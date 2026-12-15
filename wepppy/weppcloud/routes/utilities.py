@@ -10,6 +10,7 @@ TOOLS = {
     "jwt-decoder": "JWT Decoder",
     "shapefile-converter": "Shapefile Converter",
     "md-to-html": "MD to HTML",
+    "channel-critical-shear": "Variable Channel Critical Shear Calculator",
 }
 MAX_BYTES = 1_048_576
 MAX_REQUEST_BYTES = MAX_BYTES + 4096

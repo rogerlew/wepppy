@@ -297,6 +297,10 @@ Controls channel resistance and erodibility assumptions, including optional slop
 | **Manning roughness coefficient for bare soil (chnnbr)** | Bare-channel roughness reference value. |
 | **taumin / taumax / k / n** | Parameters of the slope-to-critical-shear curve when variable critical shear is enabled. |
 
+Open the **Variable Channel Critical Shear Calculator** from **Channel Parameters** or **Interfaces → Utilities**. Edit any of the three example curves to see how critical shear changes with slope. Use the arrow keys on the plot to compare slopes, or choose **Download CSV** for all 21 rows. The original spreadsheet is under **References**.
+
+The calculator leaves your project unchanged. To use a curve, enable variable channel critical shear and enter its minimum, maximum, `k` and `n` in **Channel Parameters**. Match the displayed stress units. Enter `k` as a slope ratio (0.01 for 1%).
+
 ### Modeling impact
 
 - **Critical shear** and **erodibility** are first-order controls on channel detachment and sediment delivery.

@@ -86,3 +86,44 @@ def test_form_body_rejected_before_csrf_reads_it(client):
         )
         assert response.status_code == expected
         assert response.headers["Cache-Control"] == "no-store"
+
+
+def test_channel_calculator_bookmark_and_project_link(client):
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    from bs4 import BeautifulSoup
+    from flask import url_for
+
+    root = Path(__file__).resolve().parents[2] / "wepppy"
+    app = client.application
+    app.template_folder = str(root / "weppcloud/templates")
+    app.static_folder = str(root / "weppcloud/static")
+    app.add_url_rule("/", endpoint="weppcloud_site.index")
+    app.add_url_rule("/interfaces/", endpoint="weppcloud_site.interfaces")
+    app.jinja_env.globals["static_url"] = lambda filename: url_for("static", filename=filename)
+
+    path = "/utilities/channel-critical-shear/"
+    with app.test_request_context(environ_overrides={"SCRIPT_NAME": "/weppcloud"}):
+        template = app.jinja_env.get_template("controls/wepp_pure_advanced_options/channels.htm")
+        for options in ({}, {"tcr_opts": None}, {"tcr_opts": SimpleNamespace(taumin=30)}):
+            html = template.render(
+                wepp=SimpleNamespace(**options), critical_shear_options=[], hasattr=hasattr,
+                usersum_doc_link=lambda *args: "",
+            )
+            links = BeautifulSoup(html, "html.parser").select(f'a[href="/weppcloud{path}"]')
+            assert len(links) == int("tcr_opts" in options)
+            if links:
+                assert links[0]["target"] == "_blank"
+                assert {"noopener", "noreferrer"} <= set(links[0]["rel"])
+                assert ".xlsx" not in html
+
+    response = client.get(path)
+    assert response.status_code == 200
+    page = BeautifulSoup(response.data, "html.parser")
+    assert page.h1.get_text(strip=True) == "Variable Channel Critical Shear Calculator"
+    assert page.select_one('a[aria-current="page"]')["href"] == path
+    assert len(page.select('input[type="number"]')) == 12
+    workbook = page.select_one('a[href$=".xlsx"]')["href"]
+    original = root / "wepp/soils/resources/ChannelCriticalShear_Vs_ChannelSlope.xlsx"
+    assert client.get(workbook).data == original.read_bytes()
