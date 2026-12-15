@@ -11,7 +11,10 @@ from collections.abc import Callable, Iterable
 
 from wepppy.project_assets import WATERSHED_HILLSLOPES
 from wepppy.runtime_paths.parquet_sidecars import list_existing_retired_root_resources
-from .catalog_refresh import CatalogRevisionConflict, catalog_snapshot, is_refresh_path, publish_catalog
+from .catalog_refresh import (
+    CatalogRevisionConflict, CatalogScope, catalog_metadata_guard, catalog_snapshot,
+    is_refresh_path, publish_catalog,
+)
 
 from .access_scope import current_scope, check_source
 
@@ -235,6 +238,13 @@ def activate_query_engine(
         try:
             publish_catalog(base, catalog, snapshot=snapshot)
         except CatalogRevisionConflict:
+            if not force_refresh and not retry_publication and snapshot[1] is None:
+                # Ordinary activation can use the concurrent publication, just
+                # as if the catalog had existed when activation began.
+                checkpoint()
+                with catalog_metadata_guard(base):
+                    catalog_snapshot(base, expected_scope=snapshot[0])
+                    return json.loads(catalog_path.read_text(encoding="utf-8"))
             if not retry_publication:
                 raise
             retry_publication = False
@@ -264,7 +274,12 @@ def update_catalog_entry(
             Child `_pups` scenarios may reference files under their parent run.
     """
 
-    base = Path(wd).expanduser().resolve()
+    return _update_catalog_entry(Path(wd).expanduser().resolve(), asset_path)
+
+
+def _update_catalog_entry(
+    base: Path, asset_path: str, *, retry_scope: CatalogScope | None = None,
+) -> dict[str, object] | None:
     if not base.exists():
         raise FileNotFoundError(base)
 
@@ -293,11 +308,11 @@ def update_catalog_entry(
         raise ValueError("Refresh metadata is not a query dataset")
 
     catalog_path = base / "_query_engine" / "catalog.json"
-    if not catalog_path.exists():
+    if retry_scope is None and not catalog_path.exists():
         # fall back to full activation
         return activate_query_engine(base, run_interchange=False)
 
-    publication_snapshot = catalog_snapshot(base)
+    publication_snapshot = catalog_snapshot(base, expected_scope=retry_scope)
     catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
     files: list[dict[str, object]] = catalog.get("files", [])
     files_by_path = {entry["path"]: entry for entry in files}
@@ -327,8 +342,14 @@ def update_catalog_entry(
 
     catalog["files"] = sorted(files_by_path.values(), key=lambda item: item["path"])
     catalog["generated_at"] = datetime.now(timezone.utc).isoformat()
-    publish_catalog(base, catalog, snapshot=publication_snapshot)
-
+    try:
+        publish_catalog(base, catalog, snapshot=publication_snapshot)
+    except CatalogRevisionConflict:
+        if retry_scope is not None:
+            raise
+        # Geneva and synchronous return-period preparation update entries on
+        # the read path. Rebuild against the winner, including path checks.
+        return _update_catalog_entry(base, asset_path, retry_scope=publication_snapshot[0])
     return updated_entry
 
 

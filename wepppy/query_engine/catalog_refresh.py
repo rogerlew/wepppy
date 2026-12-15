@@ -28,7 +28,7 @@ from uuid import uuid4
 LOGGER = logging.getLogger(__name__)
 PROTOCOL = 1
 REFRESH_PATH = Path('_query_engine/refresh')
-__all__ = ['RootConfig', 'CatalogScope', 'CatalogRefreshConflict', 'CatalogRevisionConflict', 'configured_roots',
+__all__ = ['RootConfig', 'CatalogScope', 'CatalogRefreshConflict', 'CatalogRevisionConflict', 'CatalogSourceConflict', 'configured_roots',
            'catalog_worker_configuration', 'fork_copy_writer_guard', 'ForkCopyWriterConflict', 'resolve_scope', 'catalog_lifecycle_guard', 'catalog_metadata_guard', 'redisprep_snapshot_guard',
            'invalidate_catalog_incarnation', 'record_catalog_refresh', 'request_catalog_refresh',
            'pending_catalog_requests', 'refresh_catalog', 'ensure_catalog_fresh',
@@ -46,6 +46,10 @@ class ForkCopyWriterConflict(CatalogRefreshConflict):
 
 class CatalogRevisionConflict(CatalogRefreshConflict):
     """Another publisher changed the catalog for the same project."""
+
+
+class CatalogSourceConflict(CatalogRefreshConflict):
+    """A required source changed during collection for the same project."""
 
 
 class CatalogNotReady(RuntimeError):
@@ -667,7 +671,10 @@ def record_catalog_refresh(wd: str | Path, asset_path: str | None = None, *, rep
 
 
 def pending_catalog_requests(wd: str | Path, *, first_only: bool = False) -> list[dict[str, Any]]:
-    scope = resolve_scope(wd)
+    return _pending_catalog_requests(resolve_scope(wd), first_only=first_only)
+
+
+def _pending_catalog_requests(scope: CatalogScope, *, first_only: bool) -> list[dict[str, Any]]:
     directory = scope.base / REFRESH_PATH / 'requests'
     requests: list[dict[str, Any]] = []
     if not directory.exists() or scope.incarnation is None:
@@ -946,7 +953,7 @@ def _verify_required(base: Path, catalog: dict[str, Any], paths: Iterable[str | 
         if is_refresh_path(selected.resolve()):
             raise ValueError('Refresh metadata is not a query dataset')
         if not _matches_stat(entry, stat):
-            raise CatalogRefreshConflict('Catalog source changed during collection')
+            raise CatalogSourceConflict('Catalog source changed during collection')
         if entry.get('extension') == '.parquet':
             import pyarrow.parquet as pq  # type: ignore[import-untyped]
             actual = pq.read_schema(selected)  # preserve read-denial/corruption types
@@ -958,7 +965,7 @@ def _verify_required(base: Path, catalog: dict[str, Any], paths: Iterable[str | 
                         description[key] = field.metadata[key.encode()].decode(errors='ignore')
                 fields.append(description)
             if entry.get('schema') != {'fields': fields}:
-                raise CatalogRefreshConflict('Required Parquet schema changed during collection')
+                raise CatalogSourceConflict('Required Parquet schema changed during collection')
 
 
 def _acknowledge(base: Path, scope: CatalogScope, snapshot: list[dict[str, Any]],
@@ -976,15 +983,24 @@ def _acknowledge(base: Path, scope: CatalogScope, snapshot: list[dict[str, Any]]
 def refresh_catalog(wd: str | Path, *, expected_incarnation: str | None = None,
                     strict: bool = True) -> dict[str, Any]:
     """Refresh one finite pending snapshot; later arrivals are never acknowledged."""
-    base = Path(wd).resolve()
+    return _refresh_catalog(Path(wd).resolve(), expected_incarnation=expected_incarnation, strict=strict)
+
+
+def _refresh_catalog(base: Path, *, expected_incarnation: str | None = None,
+                     strict: bool = True, reader_scope: CatalogScope | None = None) -> dict[str, Any]:
     if is_catalog_readonly(base):
         raise PermissionError('Readonly project cannot refresh its catalog')
     with catalog_metadata_guard(base):
-        scope, digest = catalog_snapshot(base)
+        scope, digest = catalog_snapshot(base, expected_scope=reader_scope)
         if expected_incarnation is not None and expected_incarnation != scope.incarnation:
             raise CatalogRefreshConflict('Queued refresh belongs to an old project incarnation')
         requests = pending_catalog_requests(base)
         catalog = _load_catalog(base, rebuild_malformed=True)
+        # Another reader or worker can drain the observed receipts before we
+        # own the guard. Only an explicit reconciliation should scan an already
+        # published project when there is no remaining work.
+        if reader_scope is not None and catalog is not None and not requests:
+            return catalog_refresh_status(base)
         if catalog is None and (base / '_query_engine/catalog.json').exists():
             raw_catalog = (base / '_query_engine/catalog.json').read_bytes()
             atomic_json(base / REFRESH_PATH / 'attempts' / ('malformed-' + str(uuid4()) + '.json'), {
@@ -1063,16 +1079,39 @@ def ensure_catalog_fresh(wd: str | Path, required_paths: Iterable[str] | None = 
     from .access_scope import current_scope
     access = current_scope()
     wait_mode = access is not None and access.catalog_wait
-    pending = pending_catalog_requests(base, first_only=wait_mode)
+    scope = resolve_scope(base)
+    try:
+        return _read_fresh_catalog(scope, required, wait_mode)
+    except (CatalogRevisionConflict, CatalogSourceConflict):
+        # Repeat only metadata discovery. Never replay SQL, interchange or
+        # report/cache generation, or follow a replacement project.
+        if wait_mode:
+            raise
+        if scope.incarnation is None:
+            # A legacy catalog can acquire its first marker during this read.
+            # A lifecycle replacement always writes a different kind of marker.
+            current = resolve_scope(base)
+            if current.initialization_only and current.directory_identity == scope.directory_identity:
+                scope = current
+        _validate_scope(scope)
+        if access is not None:
+            access.checkpoint()
+        LOGGER.info('Retrying catalog read after concurrent change scope=%s', scope.scope_id)
+        return _read_fresh_catalog(scope, required, wait_mode)
+
+
+def _read_fresh_catalog(scope: CatalogScope, required: list[str | None],
+                        wait_mode: bool) -> dict[str, Any]:
+    base = scope.base
+    pending = _pending_catalog_requests(scope, first_only=wait_mode)
     catalog = _load_catalog(base, rebuild_malformed=True)
-    if wait_mode and (catalog is None or pending):
-        raise CatalogNotReady()
-    if catalog is None:
-        refresh_catalog(base)
+    if catalog is None or pending:
+        if wait_mode:
+            raise CatalogNotReady()
+        if scope.incarnation is None:
+            scope, _ = catalog_snapshot(base)
+        _refresh_catalog(base, reader_scope=scope)
         catalog = _load_catalog(base)
-    elif pending:
-        refresh_catalog(base)
-        catalog = _load_catalog(base, rebuild_malformed=True)
     if catalog is None:
         raise RuntimeError('Catalog publication did not produce a readable catalog')
     if required:
@@ -1094,12 +1133,11 @@ def ensure_catalog_fresh(wd: str | Path, required_paths: Iterable[str] | None = 
         if old != new:
             if is_catalog_readonly(base):
                 raise PermissionError('Readonly catalog has stale required metadata')
-            scope, digest = catalog_snapshot(base)
+            scope, digest = catalog_snapshot(base, expected_scope=scope if scope.incarnation else None)
             # Re-read current catalog after snapshot; another publisher may have
             # changed unrelated entries before ownership was obtained.
             candidate = _updated_catalog(base, _load_catalog(base), required)
-            _verify_required(base, candidate, required)
-            publish_catalog(base, candidate, snapshot=(scope, digest))
+            publish_catalog(base, candidate, snapshot=(scope, digest), required_paths=required)
             catalog = candidate
     return catalog
 

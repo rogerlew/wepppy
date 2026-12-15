@@ -137,6 +137,23 @@ Report/query contexts and in-memory catalogs created before publication must rev
 
 Retained web-serving synchronous native scan paths must release the GIL during native I/O/traversal before rollout, or execute out of process while preserving the synchronous response. In-process thread offload alone is insufficient for a GIL-holding scanner. The initial implementation must choose and validate native GIL release; no new service is authorized. This prerequisite prevents reader auto-activation from reproducing the incident after producer conversion.
 
+### Synchronous report recovery
+
+Apply the reader barrier to every catalog-backed report, including direct
+links and CSV downloads. Recheck pending work under the publication guard.
+A reader that finds a usable catalog and no remaining requests reuses the
+publication. An empty request list on an explicit reconciliation still
+requests a full scan. This distinction prevents concurrent readers from
+scanning unrelated files after another publisher finishes.
+
+A competing revision or a verified source change permits one metadata-only
+retry in the same project. Reload the winning publication and revalidate
+required sources. Preserve lifecycle, access and readonly failures. When
+contention persists, WEPP report routes use the existing synchronous
+conflict response (HTTP 409, `conflict`, no-store) and ask the reader to try
+again. A partial loss summary or a traceback would obscure the reason.
+The GL wait protocol and scientific results stay unchanged.
+
 ## Lifecycle and visibility
 
 Visible records: `_query_engine/catalog.json`, `_query_engine/refresh/status.json`, immutable requests, and attempt diagnostics under `_query_engine/refresh/attempts/`. Retain useful failed/partial evidence through normal project browse/download/archive/restore. Never hide required diagnostics behind a fixed download-only endpoint. No secrets or unrestricted absolute host paths in user-visible receipts/job payloads.

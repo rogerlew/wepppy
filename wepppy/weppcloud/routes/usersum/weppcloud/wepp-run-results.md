@@ -10,6 +10,13 @@ WEPPcloud's **Run Results** panel is the main place to open the outputs from a c
 
 Use this page as a report chooser. Start with the question you are trying to answer, then open the report family that matches that question. Not every link appears in every run. Some items depend on continuous-climate output, enabled exports, interchange conversion, or optional tools such as `Storm Event Analyzer`.
 
+If you see **Results are still updating**, wait a moment and open the same report or CSV download again. WEPPcloud already tried to read the latest results twice. You can leave the completed model run in place.
+
+After you rerun WEPP, open **Deval in the Details** as usual. If the results
+have changed, the page shows progress while WEPPcloud builds a new report.
+If the results change again while the report is being built, wait for WEPP
+to finish and reopen the report.
+
 ## How To Use This Page
 
 The Run Results surface usually groups links into four families:

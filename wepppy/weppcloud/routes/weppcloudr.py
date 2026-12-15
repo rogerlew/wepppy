@@ -31,6 +31,7 @@ from rq.job import Job
 
 from wepppy.config.redis_settings import RedisDB, redis_connection_kwargs
 from wepppy.nodb.redis_prep import RedisPrep
+from wepppy.rq import deval_cache
 from wepppy.rq.weppcloudr_rq import render_deval_details_rq
 from wepppy.rq.job_id import new_rq_job_id
 from wepppy.rq.submission_recovery import (
@@ -689,27 +690,21 @@ def _determine_job(
         else:
             job_status = None
 
-        file_exists = _deval_output_path(ctx, runid).exists()
-
-        # Skip cache requests always enqueue a fresh job unless one is already active.
-        if skip_cache:
-            if job_id and job_status in ACTIVE_JOB_STATUSES:
-                return job_id, job_status
-            return _enqueue_deval_job(ctx, runid, config, skip_cache=skip_cache)
-
-        if file_exists:
-            if job_id and job_status in ACTIVE_JOB_STATUSES:
-                return job_id, job_status
-            return job_id, job_status
-
-        # No cached file; ensure a job is enqueued.
         if job_id and job_status in ACTIVE_JOB_STATUSES:
             return job_id, job_status
 
-        return _enqueue_deval_job(ctx, runid, config, skip_cache=skip_cache)
+        output = _deval_output_path(ctx, runid)
+        if not skip_cache and output.exists():
+            inputs = deval_cache.observe_inputs(ctx.active_root, config)
+            if inputs.matches(output.lstat(), deval_cache.read_record(ctx.active_root, runid)):
+                return job_id, job_status
+
+        # Force every miss before the immutable Kubernetes request is built.
+        # Otherwise a file appearing in the queue window can bypass rendering.
+        return _enqueue_deval_job(ctx, runid, config, skip_cache=True)
 
 
-def _serve_deval_file(path: Path, active_root: Path) -> Response:
+def _serve_deval_file(path: Path, active_root: Path, runid: str, config: str) -> Response | None:
     root_fd = os.open(active_root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
     try:
         export_fd = os.open(
@@ -723,13 +718,17 @@ def _serve_deval_file(path: Path, active_root: Path) -> Response:
             )
             try:
                 artifact_fd = os.open(
-                    path.name, os.O_RDONLY | os.O_NOFOLLOW, dir_fd=report_fd
+                    path.name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=report_fd
                 )
                 try:
-                    if not stat.S_ISREG(os.fstat(artifact_fd).st_mode):
+                    info = os.fstat(artifact_fd)
+                    if not stat.S_ISREG(info.st_mode):
                         abort(404, description="DEVAL report artifact is not regular")
                     with os.fdopen(artifact_fd, "rb", closefd=False) as artifact:
                         content = artifact.read()
+                    inputs = deval_cache.observe_inputs(active_root, config)
+                    if not inputs.matches(info, deval_cache.read_record(active_root, runid)):
+                        return None
                 finally:
                     os.close(artifact_fd)
             finally:
@@ -769,7 +768,11 @@ def deval_details(runid, config):
 
     # Serve the cached file when no active job is running (unless skip-cache was requested).
     if not skip_cache and output_path.exists() and job_status not in ACTIVE_JOB_STATUSES:
-        return _serve_deval_file(output_path, ctx.active_root)
+        response = _serve_deval_file(output_path, ctx.active_root, runid, config)
+        if response is not None:
+            return response
+        # A rerun overtook the cache lookup. The submission lease still deduplicates.
+        job_id, job_status = _enqueue_deval_job(ctx, runid, config, skip_cache=True)
 
     refresh_kwargs = {'runid': runid, 'config': config}
     if ctx.pup_relpath:

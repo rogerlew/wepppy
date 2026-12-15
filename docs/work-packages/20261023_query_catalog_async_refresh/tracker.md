@@ -2,6 +2,10 @@
 
 The [shared asset declarations work package](../20261122_shared_project_asset_declarations/package.md) now owns the contract, implementation plan and actual-project comparison. Fleet-capacity acceptance stays in this package.
 
+## December 14 concurrent report reads
+
+The landuse and sediment routes both initiated full scans after another publisher drained 25 requests. The [incident assessment](artifacts/20261214_report_catalog_contention.md) covers the shared reader, related synchronous publishers, output readback and outstanding limits. Recovery applies below SQL and preserves GL wait mode. The [reader contract](../../schemas/query-engine-catalog-refresh-contract.md#synchronous-report-recovery) describes why an explicit scan and a reader with no remaining work take different paths. Local validation passed 566 focused tests and all 60 catalog worker tests. Two benchmarks lacked fixtures. The full run stopped at the previously recorded PRISM binding mismatch. Fleet and deployment status are unchanged.
+
 ## November 22 shared declarations decision
 
 Use one producer-owned asset definition across writers, Feature Export and the query engine. Retain consumer-specific layer and catalog semantics. Start with a fixed watershed dataset and a scope-dependent loss table; compare both consumers before changing live discovery. [Shared declaration plan](prompts/active/implementation_execplan.md#shared-project-asset-declarations)

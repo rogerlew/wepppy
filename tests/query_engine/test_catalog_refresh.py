@@ -824,3 +824,129 @@ def test_queued_waiter_sees_writer_created_during_lifecycle_contention(managed):
                 process.join(timeout=5)
     assert ordinary_acquired.is_set()
     assert (holder.exitcode, waiter.exitcode, publication.exitcode) == (0, 0, 0)
+
+
+def test_reader_reuses_publication_when_pending_work_drained_before_guard(managed, monkeypatch):
+    from wepppy.wepp.reports.helpers import ReportQueryContext
+
+    path = 'wepp/output/interchange/loss_pw0.hill.parquet'
+    _parquet(managed / path, {'old': [1]})
+    activate_query_engine(managed, run_interchange=False)
+    _parquet(managed / path, {'current': [2]})
+    receipt = refresh.record_catalog_refresh(managed, path)
+    load = refresh._load_catalog
+    winner = {}
+
+    def publish_after_discovery(base, **kwargs):
+        stale = load(base, **kwargs)
+        monkeypatch.setattr(refresh, '_load_catalog', load)
+        winner.update(refresh.refresh_catalog(base))
+        return stale
+
+    monkeypatch.setattr(refresh, '_load_catalog', publish_after_discovery)
+    context = ReportQueryContext(managed)
+    assert context.catalog.get(path).schema['fields'][0]['name'] == 'current'
+    status = refresh.catalog_refresh_status(managed)
+    assert status['publication_id'] == winner['publication_id']
+    assert status['acknowledged'] == [receipt['request_id']]
+    # A deliberate refresh without receipts still reconciles the whole project.
+    _parquet(managed / 'extra.parquet')
+    refresh.refresh_catalog(managed)
+    assert ReportQueryContext(managed).catalog.has('extra.parquet')
+
+
+@pytest.mark.parametrize('stage', ['activation', 'pending', 'required'])
+def test_report_reader_reloads_competing_publication(managed, monkeypatch, stage):
+    from wepppy.query_engine import activate
+    from wepppy.wepp.reports.helpers import ReportQueryContext
+
+    path = 'wepp/output/interchange/loss_pw0.out.parquet'
+    _parquet(managed / path, {'old': [1]})
+    if stage != 'activation':
+        activate_query_engine(managed, run_interchange=False)
+    context = ReportQueryContext(managed, auto_activate=False)
+    if stage == 'required':
+        context.activate()
+    if stage == 'pending':
+        refresh.record_catalog_refresh(managed, path)
+    _parquet(managed / path, {'updated': [2]})
+    owner = activate if stage == 'activation' else refresh
+    publish = owner.publish_catalog
+
+    def compete(base, candidate, **kwargs):
+        monkeypatch.setattr(owner, 'publish_catalog', publish)
+        _parquet(base / 'extra.parquet')
+        if stage == 'pending':
+            refresh.refresh_catalog(base)
+        else:
+            activate_query_engine(base, run_interchange=False, force_refresh=True)
+        return publish(base, candidate, **kwargs)
+
+    monkeypatch.setattr(owner, 'publish_catalog', compete)
+    context.ensure_datasets(path)
+    assert context.catalog.get(path).schema['fields'][0]['name'] == 'updated'
+    assert not refresh.pending_catalog_requests(managed)
+    if stage != 'pending':
+        assert context.catalog.has('extra.parquet')
+
+
+@pytest.mark.parametrize('outcome', ['stable', 'continuous', 'replaced'])
+def test_reader_rechecks_changing_source_only_in_same_project(managed, monkeypatch, outcome):
+    path = 'wepp/output/interchange/loss_pw0.hill.parquet'
+    _parquet(managed / path)
+    activate_query_engine(managed, run_interchange=False)
+    receipt = refresh.record_catalog_refresh(managed, path)
+    collect = refresh._updated_catalog
+    attempts = []
+
+    def change(base, *args, **kwargs):
+        result = collect(base, *args, **kwargs)
+        attempts.append(result)
+        if len(attempts) == 1 or outcome == 'continuous':
+            _parquet(base / path, {'new_column': list(range(10 * len(attempts)))})
+        if outcome == 'replaced':
+            refresh.invalidate_catalog_incarnation(base)
+        return result
+
+    monkeypatch.setattr(refresh, '_updated_catalog', change)
+    if outcome == 'stable':
+        result = refresh.ensure_catalog_fresh(managed)
+        entry = next(e for e in result['files'] if e['path'] == path)
+        assert entry['schema']['fields'][0]['name'] == 'new_column'
+        assert refresh.catalog_refresh_status(managed)['acknowledged'] == [receipt['request_id']]
+    else:
+        with pytest.raises(refresh.CatalogRefreshConflict):
+            refresh.ensure_catalog_fresh(managed)
+        if outcome == 'continuous':
+            assert refresh.pending_catalog_requests(managed)[0]['request_id'] == receipt['request_id']
+    assert len(attempts) == (1 if outcome == 'replaced' else 2)
+
+
+@pytest.mark.parametrize('replace', [False, True])
+def test_synchronous_report_entry_preserves_competing_publication(managed, monkeypatch, replace):
+    from wepppy.query_engine import activate
+
+    activate_query_engine(managed, run_interchange=False)
+    report = 'wepp/output/interchange/return_period_events.parquet'
+    _parquet(managed / report)
+    _parquet(managed / 'other.parquet')
+    publish = activate.publish_catalog
+
+    def compete(base, candidate, **kwargs):
+        monkeypatch.setattr(activate, 'publish_catalog', publish)
+        update_catalog_entry(base, 'other.parquet')
+        try:
+            return publish(base, candidate, **kwargs)
+        except refresh.CatalogRevisionConflict:
+            if replace:
+                refresh.invalidate_catalog_incarnation(base)
+            raise
+
+    monkeypatch.setattr(activate, 'publish_catalog', compete)
+    if replace:
+        with pytest.raises(refresh.CatalogRefreshConflict, match='Project was replaced'):
+            update_catalog_entry(managed, report)
+    else:
+        assert update_catalog_entry(managed, report)['path'] == report
+    files = json.loads((managed / '_query_engine/catalog.json').read_text())['files']
+    assert {entry['path'] for entry in files} == ({'other.parquet'} if replace else {'other.parquet', report})
