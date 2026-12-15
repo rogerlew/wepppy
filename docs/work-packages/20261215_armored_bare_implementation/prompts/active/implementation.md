@@ -8,7 +8,7 @@ Execute the operator's request following the proposal at 9ca4b4600 on task/armor
 
 - [x] 2026-12-15 21:14 UTC. Trace the submitted advanced options, Disturbed hooks and source keys. Open a new execution package.
 - [x] 2026-12-15 21:20 UTC. Recheck survey sidecars and compare H547 pilot scenarios against four archived controls.
-- [ ] Record scope, decisions and independent review before implementation.
+- [x] 2026-12-15 21:40 UTC. Record scope, decisions and independent review before implementation.
 - [ ] Implement approved behavior with direct regression coverage.
 - [ ] Validate real artifacts, inputs and defaults and record limitations.
 

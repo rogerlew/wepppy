@@ -1,6 +1,6 @@
 # Armored Bare execution decision
 
-Draft AB-01, 2026-12-15 UTC. Starting revision 9ca4b4600d763f313dff295b2256eb909b25e6bb. This is an intended enhancement. The operator requested execution after the validation and visibility design work. No existing implementation violates the proposal. Runtime scope, scientific decision and independent review are pending.
+Draft AB-01, 2026-12-15 UTC. Starting revision 9ca4b4600d763f313dff295b2256eb909b25e6bb. This is an intended enhancement. The operator requested execution after the validation and visibility design work. No existing implementation violates the proposal. See the operator decision below. Independent review is recorded in [the review disposition](20261215_contract_reviews.md).
 
 ## Interfaces and compatibility
 
@@ -17,3 +17,15 @@ For any model work verify the four prior shrub records, Blackwood and mixed cont
 ## Security and acceptance
 
 Authenticated request changes require by-surface review. Keep run authorization, payload validation, locking, upload rules and response authority intact. The server decides eligibility. Use only run-owned data and packaged evidence. Reject attempt to supply a visibility override. The implementation cannot rely on hidden form fields for authorization. Capture direct boundary tests, residual limits and review dispositions before claiming acceptance.
+
+## Operator decision and precise delta
+
+2026-12-15 21:36 UTC. The operator approved “Full opt-in pilot with two review agents, including maps, detection, Disturbed and Soils controls” and “Use 90% initial cover, lower Kr by 90%, retain Bare conductivity”. This supersedes the draft's open scope. [ADR-0178](../../../adrs/ADR-0178-armored-bare-pilot.md) and [the pilot contract](../../../ui-docs/contracts/armored-bare.md#pilot-evidence-and-state) specify the intended change. The new behavior is owned by this domain. No existing shared contract is relaxed.
+
+Implement the two false-by-default config keys and property, additive Soils saved preference and outcome, automatic origin tracking in Landuse, Disturbed reconciliation for single and multiple OFEs, the 16 maps, management template and texture lookups. Bind the build-soils POST and worker to the accepted choice, existing soil mode and source, preserving rollback. Keep queue edges intact. Exercise checked, unchecked, omitted, hidden, mode transitions, rejected, failed and repeated cases, actual file and class readback, off equivalence, control sites and conditional model output. Treat the public route and worker boundary as high impact and complete dedicated security review. No enabling of existing presets, soil service changes, native model changes, publication or deployment.
+
+## Additional operator direction and review response
+
+At 21:37 UTC the operator specified very low erosion with limited plant transpiration. Separate initial ground protection from canopy and leaf area. Verify modeled plant transpiration, delivery and water balances on H547. Do not impose a sediment cap. The operator-selected initial cover, Kr and conductivity remain unchanged.
+
+The supported inputs and project records sections now cover ordinary Single versus mapped selections, unavailable and absent sources, prior default vs custom lookup handling, global edit rollback and removal of Disturbed, plus archived records and failures. Check explicit and implicit inputs before mutation and compare source data again before publication.

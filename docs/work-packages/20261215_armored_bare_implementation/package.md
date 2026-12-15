@@ -20,3 +20,5 @@ PYTHONPATH="$PWD" /workdir/wepppy/.venv/bin/python -B "$scratch/replay547.py" \
     /workdir/wepp-forest-rs/target/release/wepp-forest-rs > "$scratch/547.csv"
 cmp "$scratch/547.csv" "$i/artifacts/blackwood_547.csv"
 ```
+
+The [plant-water experiment](artifacts/plant_response.csv) adds readback of daily H.wat.parquet plant (Ep), soil (Es) and residue (Er) fluxes. Use the same commands with plant_response.patch and compare against plant_response.csv. The sparse series varies initial canopy percent at leaf area index ceiling 0.1 and standard PMET Kcb 0.95. Other rows retain the Blackwood study Kcb 0.65. See [ADR-0178](../../adrs/ADR-0178-armored-bare-pilot.md) for the tradeoff and input values.
