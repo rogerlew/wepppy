@@ -84,6 +84,31 @@ def test_forest_summary_bookmark_and_model_history(usersum_client) -> None:
     assert b"Lines changed from the same baseline" in history.data
 
 
+def test_channel_parameters_open_manning_tables_in_help(usersum_client) -> None:
+    from bs4 import BeautifulSoup
+    from wepppy.weppcloud._jinja_filters import usersum_doc_link
+
+    app = usersum_client.application
+    with app.test_request_context():
+        template = app.jinja_env.get_template("controls/wepp_pure_advanced_options/channels.htm")
+        html = template.render(
+            wepp=SimpleNamespace(), critical_shear_options=[], hasattr=hasattr, usersum_doc_link=usersum_doc_link,
+        )
+    link = BeautifulSoup(html, "html.parser").find("a", string=re.compile("Manning"))
+    assert link["href"] == "/usersum/view/weppcloud/mannings-n.md"
+    response = usersum_client.get(link["href"])
+    assert response.status_code == 200
+    page = BeautifulSoup(response.data, "html.parser")
+    assert len(page.select("table tbody tr")) == 123
+    assert page.select_one('a[href^="https://web.archive.org/web/20200811061838/"]')
+
+    target = "/usersum/doc/usersum.weppcloud.mannings_n"
+    assert target in usersum_client.get("/usersum/").get_data(as_text=True)
+    app.config["USERSUM_SEARCH_DISABLE_POSTGRES"] = "true"
+    search = usersum_client.get("/usersum/api/search?q=Manning&role=user")
+    assert any(row["doc_id"] == "usersum.weppcloud.mannings_n" for row in search.get_json()["results"])
+
+
 def test_usersum_view_rewrites_repo_markdown_links(usersum_client) -> None:
     response = usersum_client.get("/usersum/view/weppcloud/mods-overview.md")
     assert response.status_code == 200
