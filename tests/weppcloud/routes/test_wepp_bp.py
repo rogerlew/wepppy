@@ -1809,3 +1809,118 @@ def test_return_period_baseline_map_labels(monkeypatch, mods, has_map, single_in
 def test_malformed_payload_route_matrix(wepp_client, tmp_path):
     from tests.factories.request_payload import assert_malformed_routes
     assert_malformed_routes(wepp_client[0], RUN_ID, CONFIG, tmp_path)
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("endpoint", [
+    "report/wepp/avg_annual_by_landuse/?format=csv",
+    "report/wepp/sediment_characteristics/?format=csv",
+    "report/wepp/summary/",
+    "plot/wepp/streamflow/",
+])
+def test_reports_during_catalog_publication(wepp_client, monkeypatch, endpoint):
+    """Run the real report queries as another publisher drains the observed work."""
+    import csv
+    import io
+    import json
+    import shutil
+    from types import SimpleNamespace
+
+    import pandas as pd
+
+    from wepppy.query_engine import activate_query_engine, catalog_refresh as refresh
+    from wepppy.wepp.reports.sediment_characteristics import SedimentCharacteristics
+
+    client, controller, wd = wepp_client
+    root = Path(wd)
+    fixture = Path(__file__).resolve().parents[2] / "wepp/interchange/fixtures/decimal-pleasing"
+    interchange = root / "wepp/output/interchange"
+    interchange.mkdir(parents=True)
+    for name in ("loss_pw0.hill", "loss_pw0.chn", "loss_pw0.out", "loss_pw0.class_data",
+                 "loss_pw0.all_years.hill", "H.pass", "totalwatsed3"):
+        shutil.copyfile(fixture / "wepp/output/interchange" / f"{name}.parquet", interchange / f"{name}.parquet")
+    (root / "watershed").mkdir()
+    (root / "landuse").mkdir()
+    geometry = dict(length=100.0, width=5.0, slope_scalar=0.1, area=1000.0)
+    pd.DataFrame([dict(geometry, wepp_id=1, topaz_id=11)]).to_parquet(root / "watershed/hillslopes.parquet")
+    pd.DataFrame([dict(geometry, wepp_id=68, topaz_id=14, chn_enum=1, order=1)]).to_parquet(
+        root / "watershed/channels.parquet")
+    pd.DataFrame([dict(topaz_id=11, key=100, desc="Forest")]).to_parquet(root / "landuse/landuse.parquet")
+
+    monkeypatch.setattr(cap_guard, "current_user", SimpleNamespace(is_authenticated=True))
+    monkeypatch.setattr(wepp_module, "resolve_unitizer_presentation", lambda wd: SimpleNamespace(preferences=dict))
+    monkeypatch.setattr(wepp_module.Climate, "getInstance", lambda wd: SimpleNamespace(is_single_storm=False))
+    monkeypatch.setattr(wepp_module.Watershed, "getInstance", lambda wd: SimpleNamespace(translator_factory=dict))
+    monkeypatch.setattr(wepp_module, "RonViewModel", lambda ron: ron)
+    controller.getInstance(wd).report_sediment_delivery = lambda: SedimentCharacteristics(root)
+    rendered = {}
+
+    def render(template, **kwargs):
+        rendered.update(kwargs)
+        return template
+
+    monkeypatch.setattr(wepp_module, "render_template", render)
+    activate_query_engine(root, run_interchange=False)
+    receipt = refresh.record_catalog_refresh(root, "wepp/output/interchange")
+    publish = refresh.publish_catalog
+    winner = {}
+
+    def compete(base, catalog, **kwargs):
+        monkeypatch.setattr(refresh, "publish_catalog", publish)
+        winner.update(refresh.refresh_catalog(base))
+        return publish(base, catalog, **kwargs)
+
+    monkeypatch.setattr(refresh, "publish_catalog", compete)
+    response = client.get(f"/runs/{RUN_ID}/{CONFIG}/{endpoint}")
+    assert response.status_code == 200
+    assert winner["acknowledged"] == [receipt["request_id"]]
+    assert refresh.catalog_refresh_status(root)["publication_id"] == winner["publication_id"]
+    if "format=csv" in endpoint:
+        assert response.mimetype == "text/csv"
+        rows = list(csv.DictReader(io.StringIO(response.get_data(as_text=True))))
+        if "landuse" in endpoint:
+            assert rows[0]["Management Description"] == "Forest"
+        else:
+            assert [int(row["Class"]) for row in rows] == [1, 2, 3, 4, 5]
+    elif "summary" in endpoint:
+        assert rendered["out_rpt"].rows()[0].value == pytest.approx(676.35)
+        assert rendered["hill_rpt"].to_dataframe().iloc[0]["Topaz ID"] == 11
+        assert rendered["chn_rpt"].to_dataframe().iloc[0]["Topaz ID"] == 14
+    else:
+        assert json.loads(rendered["streamflow_data_json"])["series"]
+
+
+@pytest.mark.parametrize("endpoint", [
+    "report/wepp/summary/",
+    "report/wepp/return_periods/?exclude_yr_indxs=0&exclude_months=1",
+    "report/wepp/summary/?format=csv&table=hillslopes",
+    "report/wepp/avg_annual_by_landuse/",
+    "report/wepp/sediment_characteristics/",
+    "plot/wepp/streamflow/",
+])
+def test_persistent_catalog_contention_never_returns_partial_report(wepp_client, monkeypatch, endpoint):
+    from types import SimpleNamespace
+
+    from wepppy.query_engine import catalog_refresh as refresh
+    from wepppy.wepp.reports.sediment_characteristics import SedimentCharacteristics
+
+    client, controller, wd = wepp_client
+    monkeypatch.setattr(cap_guard, "current_user", SimpleNamespace(is_authenticated=True))
+    monkeypatch.setattr(wepp_module.Climate, "getInstance", lambda wd: SimpleNamespace(is_single_storm=False, years=10))
+    monkeypatch.setattr(wepp_module, "resolve_unitizer_presentation", lambda wd: None)
+    monkeypatch.setattr(wepp_module, "_exists", lambda path: True)
+    controller.getInstance(wd).report_sediment_delivery = lambda: SedimentCharacteristics(wd)
+
+    def conflict(*args, **kwargs):
+        raise refresh.CatalogSourceConflict("private source changed")
+
+    # An absent catalog with absent landuse inputs follows the historical cache path.
+    refresh.ensure_catalog_fresh(wd)
+    controller.getInstance(wd).report_return_periods = conflict
+    monkeypatch.setattr(refresh, "ensure_catalog_fresh", conflict)
+    response = client.get(f"/runs/{RUN_ID}/{CONFIG}/{endpoint}")
+    assert response.status_code == 409
+    assert response.headers["Cache-Control"] == "no-store"
+    assert response.get_json()["error"]["code"] == "conflict"
+    assert "try again" in response.get_json()["error"]["message"]
+    assert b"Traceback" not in response.data and b"private source" not in response.data
