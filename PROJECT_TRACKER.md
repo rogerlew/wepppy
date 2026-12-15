@@ -1,3 +1,5 @@
+Active — [Variable Channel Critical Shear Calculator](docs/work-packages/20261215_channel_critical_shear/package.md).
+
 Verified locally — [Deval report invalidation](docs/work-packages/20261214_deval_report_invalidation/package.md).
 
 Completed locally — [Features Export publication refactor](docs/work-packages/20261213_features_export_publication/package.md).
