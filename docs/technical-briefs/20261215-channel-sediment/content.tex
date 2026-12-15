@@ -1,0 +1,289 @@
+\sub{What happens to sediment between storms?}
+A first storm can wash sand off a hillslope and leave it in the channel. A second storm can
+carry some of that sand to the outlet even if the hillslope supplies no new material.
+WEPP-Forest can now report how much settled, how much moved again, and how much of
+the outlet load began on a hillslope or in a channel. This lets a watershed manager ask
+whether a treatment reduced erosion or temporarily delayed delivery.
+
+\sub{Why Blackwood Creek exposed the problem}
+In the traditional WEPP channel calculation, each segment receives sediment from upstream
+and nearby hillslopes. Flow can detach bed material when shear exceeds the bed's resistance
+and transport capacity remains. The model computes net deposition when the load exceeds
+capacity \cite{wepp}. The daily calculation tested here retains changes in erosion geometry
+but has no inventory of those deposits available to a later storm.
+
+\chart{pulse}{.97}{1}\captext{Blackwood Creek, 22--24 October 1989. Both unscaled runs received the same
+73.1 tonnes (t) from hillslopes and the same discharge. Daily export includes 10.3 t of
+channel erosion. The revised run uses default settings~\cite{trial}.}
+
+This short autumn pulse never reached the gauge's high-sediment event threshold.
+The revised model deposited 67.6 t and remobilized 16.0 t across the network during those
+three days. It still exported 22.1 t against 3.5 t of measured suspended sediment.
+The gauge reports suspended load. Modeled export includes all five classes and does not distinguish bed load.
+
+Five of eight simulated high-load events without a matching gauge event were dominated
+by hillslope input. In the other three, channel erosion dominated. During snowmelt
+from 27 May to 17 June 1991, the daily model exported 322 t against 57 t measured
+even though water volume was only 3.5\% high \cite{audit}. Reducing channel erodibility
+alone cannot intercept a pulse that came from a hillslope.
+
+\boxnote{\textbf{What the new calculation adds.} A sediment budget can now follow a deposit
+through a dry spell, a later release and another deposition downstream. The Blackwood
+tests also show why the amount retained needs independent checks.}
+\vfill
+{\footnotesize\textbf{AI authoring disclosure.} \AIDisclosure\par}
+
+\newpage
+\topic{01 \quad THE EXISTING MODEL}{Why almost all hillslope sediment passed through}
+To isolate delivery, the study set channel erodibility to zero in all 306 Blackwood
+reaches. This removed fresh channel erosion while preserving hillslope inputs, water
+routing and the daily deposition calculation. From 1980 through 1992, 4,667.7553 t entered
+the channels and 4,667.7487 t left the outlet. That is \textbf{99.99986\% delivery}. Rounding and
+network residuals explain the small difference. With erosion restored, the model
+calculated just 0.039 g of deposition over 13 years \cite{audit}. These diagnostics describe the simulation.
+Field retention remains unknown.
+
+\sub{What transport capacity tells us}
+Yalin derived a bed-load relation for steady, uniform turbulent flow over similar,
+noncohesive grains \cite{yalin}. WEPP adapts it to particle classes using shear, grain size,
+relative density and the moving mixture \cite{wepp}. The calculated rate represents what
+the flow could carry. For the daily comparison, the study integrated each outlet class
+rate over the effective flow duration (volume divided by peak discharge), then summed
+those masses across each event. Upstream capacities are excluded.
+
+\chart{capacity}{.94}{2}\captext{Seventeen observed events in chronological order, January 1986 to
+September 1992. Each column compares export, measured suspended sediment and modeled
+outlet capacity on a logarithmic scale. Events are equally spaced regardless of the time between them.}
+
+The daily model exported \textbf{1,370.6 t against 371,855 t of capacity} across these events
+(0.37\%). The gauge recorded 6,654.5 t. In the 6--11 March 1986 flood alone, the respective
+masses were 154.5, 30,543 and 2,853.9 t. Raising the Yalin coefficient tenfold added only
+1.02 t across all 17 events. Across 268,990 segment evaluations during those events,
+no positive outgoing class reached its capacity at a segment exit.
+Capacity can still reduce upstream detachment, and spare
+capacity for clay cannot automatically carry sand \cite{audit}.
+
+\sub{What can the next storm pick up?}
+As streamflow falls, sand can settle on the bed even when the stream could carry more.
+The next storm can pick up that sand and move it farther downstream \cite{field}.
+
+In a test at 0.1 \units{}, the earlier model let a 1 kg load of sand pass through because
+it was below capacity. Nothing remained for the next storm. At the same flow, the
+model deposited 69.55 kg of a 100 kg load \cite{audit}.
+
+At Blackwood, both models used ten-minute steps and the original precipitation.
+With the bed fixed, 99.85\% of hillslope sediment reached the outlet in the earlier
+model and 29.92\% in the revised model. When the revised model could erode the bed
+and pick up deposits, delivery rose to 34.13\% \cite{trial}.
+
+\newpage
+\topic{02 \quad THE REVISED MODEL}{How a reach stores and releases sediment}
+For every 600 s water-routing step, WEPP-Forest treats a reach as one mixed section.
+Hourly hillslope inputs join upstream sediment. The model keeps a loose bed stock $S_i$ in dry kg
+for clay, silt, small aggregates, large aggregates and sand. Material keeps its hillslope or channel origin through confluences
+and repeated settling. Sand that moves twice counts once at the outlet \cite{model}.
+
+\sub{1. Allocate the available shear}
+Let $A$ be wetted width times reach length, $\tau$ the applied shear, $\tau_c$ the critical
+shear and $K$ channel erodibility. In consistent units, the maximum entrainable mass
+$B$, total release $R$ and fresh erosion $E$ satisfy
+\begin{equation}
+ B=K\,\max(\tau-\tau_c,0)\,A\,\Delta t,\qquad
+ R=\min\!\left(\sum_i S_i,\ r B\right),\qquad 0\leq E\leq B-R .
+\end{equation}
+The share $r$ gives deposits first access to part of the budget. Release follows the
+opening stock proportions. Incision and widening can use the remainder, subject to
+erodible depth and geometry. A thin deposit can run out. Reducing $r$ can increase
+fresh erosion. At zero $K$, neither source can mobilize.
+
+\sub{2. Let particles settle even below capacity}
+For positive discharge $Q$, let $w_i$ be fall speed, $\rho$ water density and $u_*$ shear
+velocity. The model uses a mixing adjustment and a settling area factor $s$.
+\begin{equation}
+ u_*=\sqrt{\tau/\rho},\qquad v_i=\frac{w_i^2}{w_i+0.4u_*},\qquad
+ p_i=\frac{Q}{Q+s A v_i}.
+\end{equation}
+Here $v_i$ is effective settling speed (zero for zero fall speed). The interpolation uses the von K\'arm\'an constant 0.4 to represent mixing. Stronger
+mixing reduces $v_i$. This is a modeling assumption. For one mixed concentration, export and settling are proportional
+to $Q$ and $s A v_i$ respectively, both in \units{}. Dividing export by their sum gives the passing fraction $p_i$.
+
+\chart{settling}{.84}{3}\captext{Calculated dropout below capacity. Half settles when $s A v_i=Q$.
+The curves illustrate equation (2), independent of the gauge observations.}
+
+\sub{3. Close the mass balance}
+For incoming mass $I_i$, let $M_i=I_i+E_i+R_i$. The model converts each Yalin rate per unit width to a mass $C_i$ using wetted width and step duration.
+\begin{equation}
+ O_i=\min(p_i M_i,C_i),\quad D_i=M_i-O_i,\quad S_i'=S_i-R_i+D_i .
+\end{equation}
+Export $O_i$ passes downstream in this step. Deposits $D_i$ become available next step.
+A dry reach stores all arrivals. No suspended mass carries over between steps.
+
+\newpage
+\topic{03 \quad BLACKWOOD CREEK}{Calibrating streamflow before sediment}
+The study compared Blackwood Creek discharge with USGS station 10336660
+near Lake Tahoe~\cite{inputs}. The modeled area was 26.70 km$^2$ versus 29.01 km$^2$ at the
+gauge. Discharge includes surface runoff, lateral drainage and baseflow, with no area
+correction. Each run started in January 1980. Two years established antecedent conditions.
+The study fit 1982--85 and evaluated 1 January 1986 through 29 September 1992.
+Previous studies used the same gauge, so this is a temporal validation at a familiar site.
+
+\sub{What the calibration changed}
+The 586 hillslopes used ObservedPRISM climate, a basal crop coefficient of 0.65,
+a bedrock conductivity multiplier of 0.25, a 0\,$^\circ$C rain--snow threshold and a
+groundwater recession coefficient of 0.04 day$^{-1}$. The study retained snow and frost
+settings, Bieger channel widths and forest management on five rocky outcrops as a
+proxy for ground protection. Those assignments are specific to this study.
+
+Seven trials scaled daily precipitation from 1.00 to 1.30 in increments of 0.05.
+The highest calibration Kling--Gupta efficiency (KGE) selected \textbf{1.15}. Hillslope
+water and sediment were regenerated before routing. This multiplier applies to rain
+and snow. It is an empirical adjustment, with no evidence here for a uniform gauge error.
+
+{\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Daily discharge & Precipitation & KGE & NSE & Correlation & Volume bias\\
+\midrule
+Calibration & $1.00\times$ & 0.550 & 0.458 & 0.700 & $-24.5\%$\\
+Calibration & $1.15\times$ & 0.605 & 0.307 & 0.626 & $-9.0\%$\\
+Validation & $1.00\times$ & 0.567 & 0.565 & 0.764 & $-24.1\%$\\
+Validation & $1.15\times$ & 0.700 & 0.511 & 0.731 & $-5.7\%$\\
+\bottomrule
+\end{tabular*}\par}
+\chart{discharge}{.99}{4}\captext{Daily mean discharge. The first panel falls in calibration, the
+other two in validation. Note the different vertical scales. NSE is Nash--Sutcliffe efficiency.
+Both efficiency measures reach 1 for a perfect fit \cite{fit}.}
+
+\sub{Why the remaining flow errors matter}
+Validation discharge rose from 116.46 to 144.62 million m$^3$ against 153.41 million
+measured. Yet the 6--11 March 1986 mean reached only 3.19 \units{} against 8.64 measured.
+During 27 May--17 June 1991 the mean rose to 3.41 \units{} against 2.52 measured.
+On 25 October 1982 the simulated instantaneous peak rose from 55.23 to 99.26 \units{}.
+The gauge's maximum for that water year was 19.45 \units{} in May. Fitting sediment to the
+improved volume alone risks compensating for errors in storm timing and snowmelt.
+
+\newpage
+\topic{04 \quad SEDIMENT VALIDATION}{Which storms did the model capture?}
+The study defined events from daily USGS suspended loads above the 95th percentile
+(8.346 t/day), added one day on each side and merged touching windows. A hit means the
+modeled mass in a fixed gauge window was within $\pm50\%$ of the measured mass.
+An unmatched simulated event crossed the same threshold without overlapping a gauge
+event. Outside-event mass covers \emph{every} remaining day, including sustained low loads.
+
+At the selected precipitation, 37 trials varied settling, release priority, erodibility and
+critical shear. Four additional runs used unscaled precipitation. The joint fit minimized
+the average of three absolute log-ratio errors on 1982--85 data. These were the median
+event error, the error in all-day mass and the error in outside-event mass. The event
+fit used only the first term. Both retained the original channel erodibility setting
+($K=10^{-6}$ in the channel file) and 19 Pa critical shear \cite{fit}.
+
+{\small\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+& Calibration & \multicolumn{4}{c}{Validation, 1986--September 1992}\\
+\cmidrule(l){3-6}
+Treatment at $1.15\times$ & Hits & Hits & Events (t) & Outside (t) & Unmatched\\
+\midrule
+Gauge, suspended & --- & --- & 6,654.5 & 831.2 & ---\\
+Daily WEPP & 4/19 & 8/17 & 1,608.3 & 6,972.2 & 12\\
+Defaults ($s=1$, $r=1$) & 4/19 & 0/17 & 353.9 & 791.9 & 9\\
+Joint ($s=0.1$, $r=0.5$) & 3/19 & 5/17 & 1,002.6 & 3,596.2 & 8\\
+Event ($s=0.01$, $r=0.5$) & 4/19 & 9/17 & 1,773.0 & 7,793.1 & 11\\
+\bottomrule
+\end{tabular*}\par}
+\chart{tradeoff}{.95}{5}\captext{Validation results for the 37 trials and daily reference.
+Some points overlap.
+Every trial with more hits than daily also exported more outside events.}
+
+\sub{A close total can conceal the wrong events}
+The joint fit produced 7,012 t against 7,162 t in calibration. A 3,149 t shortfall during
+events nearly canceled a 2,999 t surplus outside them. In validation, the joint fit
+reduced outside export by 48\% relative to daily routing but missed 12 of 17 events low.
+The two 1986 floods alone yielded 450.5 t against 5,227.8 t measured. The 3--6 March
+1991 pulse barely qualified as a hit at 54.4 t against 103.8 t.
+
+With the joint settings held fixed, adding 15\% precipitation raised full-history
+hillslope supply by 58\%. Validation hits rose from two to five, while outside-event
+export rose from 2,553 to 3,596 t. The increase in flow affected both kinds of days.
+
+Each omitted calibration year changed the preferred settings. At South Fork Bull Run,
+defaults gave 5/15 hits versus 6/15 for daily routing \cite{trial}. Treat the joint fit as site specific.
+
+\newpage
+\topic{05 \quad READING THE SEDIMENT BUDGET}{How much came back out of storage?}
+Over 1980--92, the joint Blackwood simulation exported \textbf{13,964 t}. Of that total,
+\textbf{3,085 t} had settled at least once before reaching the outlet. The model tracked
+original source separately. It delivered 70.77\% of hillslope sediment entering the network
+by the end of the run. This fraction excludes sediment already deposited on hillslopes.
+
+\chart{inventory}{.96}{6}\captext{Year-end loose material in 306 reaches, by original source.
+The joint fit starts with an empty bed inventory and uses 15\% additional precipitation.
+The bars are simulated stocks. No bed surveys were available to validate them.}
+
+\sub{Check the budget in two ways}
+With no initial loose sediment, all new mass must leave the watershed or remain on the
+bed. The two balances below use metric tonnes rounded to one decimal place.
+\[
+\begin{aligned}
+ \underbrace{7{,}394.8}_{\text{hillslopes}}+\underbrace{13{,}763.6}_{\text{fresh erosion}}
+ &\simeq \underbrace{13{,}964.0}_{\text{outlet}}+\underbrace{7{,}194.4}_{\text{final stock}}\\[4pt]
+ \underbrace{19{,}680.5}_{\text{deposition}}-\underbrace{12{,}486.1}_{\text{remobilization}}
+ &\simeq \underbrace{7{,}194.4}_{\text{change in stock}} .
+\end{aligned}
+\]
+A grain can settle and move repeatedly. Adding gross release to fresh sediment supply
+would count that grain more than once. Similarly, the 3,085 t that passed through
+storage is already part of outlet export. The model checks dry mass for each class
+and origin. In all 41 runs, the maximum daily network residual was below
+$1.2\times10^{-9}$ kg, and sediment settings left flow volume and peak unchanged
+under the same precipitation \cite{fit}.
+
+\sub{What a field check could resolve}
+Sand and large aggregates accounted for 5,041 and 2,148 t of the final stock.
+The simulation does not raise the bed as deposits accumulate. A repeat survey of
+sediment thickness and texture before and after high flow would test both predicted
+storage and its location. Paired rising- and falling-limb samples at similar discharge
+could test changes in availability as the deposit builds or empties.
+
+\boxnote{\textbf{Why measure the bed?} Two experimental release rules gave virtually identical
+outlet loads under the original precipitation. They left 3,553 t and 18,639 t in storage
+\cite{trial}. An outlet hydrograph and a sediment total cannot distinguish those histories.}
+
+\newpage
+\topic{06 \quad PROJECT GUIDANCE}{Using and evaluating the revised model}
+\textbf{Check the project inputs.} The study build uses the revised model automatically
+with paired hourly water and sediment passes (HBP 2.1). Daily HBP 2.0 and Forest
+source-component passes retain daily routing. Existing results stay unchanged until
+rerun. To change a daily project to hourly routing, regenerate compatible hillslope
+passes for the whole watershed. Keep channel files at version 99.1. Each new run starts
+with zero loose stock and erodible substrate. Replay the full warm-up history \cite{model}.
+
+\textbf{Start with both defaults.} In the study build, an optional
+\texttt{channel\_sediment.txt} beside \texttt{pw0.run} sets two dimensionless coefficients
+for the whole network. An absent file gives 1 for both. If present, supply both keys once.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llp{.48\linewidth}@{}}
+\toprule
+Setting & Range & Effect of increasing it\\
+\midrule
+\texttt{settling\_factor} & $s\geq0$ & More settling at the same flow and grain size.\\
+\texttt{remobilization\_share} & $0\leq r\leq1$ & More shear available to loose material first.\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\textbf{Evaluate water, then sediment.} Check daily volume, peak timing and snowmelt.
+Hold the forcing fixed while varying both coefficients together. Compare event loads,
+outside-event export and stored mass on a separate period. For text output,
+\texttt{bed\_storage.csv} reports dry kg by day and class. Element 0 gives the network
+total. Use \texttt{sediment\_budget.csv} to check daily fluxes and
+\texttt{sediment\_steps.csv} for the outlet series. Parquet omits the detailed bed ledger.
+
+\textbf{Read both coefficients together.} At full settling exposure in Blackwood, reducing
+$r$ from 1 to 0.1 allowed more fresh erosion while coarse deposits accumulated.
+The simulated 13-year bed stock grew from 5,373 t to 21,325 t under the same
+adjusted precipitation. Check bed texture and thickness before transferring a fit.
+
+\boxnote{\textbf{Release instructions pending.} Before publication, insert the qualified version,
+the WEPPcloud steps for enabling hourly output and supplying coefficients, a tested
+example project, and the report and download locations. Confirm which controls the
+release exposes and document the supported alternative for any unavailable in the interface.}
