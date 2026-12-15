@@ -682,7 +682,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "_enqueue_serial_subcatchment_tree",
-    "source_lineno": 515,
+    "source_lineno": 511,
     "source_module": "wepppy/rq/project_rq.py"
   },
   {
@@ -694,7 +694,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "_enqueue_serial_subcatchment_tree",
-    "source_lineno": 523,
+    "source_lineno": 519,
     "source_module": "wepppy/rq/project_rq.py"
   },
   {
@@ -704,7 +704,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "fetch_dem_and_build_channels_rq",
-    "source_lineno": 1376,
+    "source_lineno": 1344,
     "source_module": "wepppy/rq/project_rq.py"
   },
   {
@@ -714,7 +714,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "fetch_dem_and_build_channels_rq",
-    "source_lineno": 1392,
+    "source_lineno": 1360,
     "source_module": "wepppy/rq/project_rq.py"
   },
   {
@@ -726,7 +726,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "fetch_dem_and_build_channels_rq",
-    "source_lineno": 1400,
+    "source_lineno": 1368,
     "source_module": "wepppy/rq/project_rq.py"
   },
   {
@@ -738,7 +738,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "fork_rq",
-    "source_lineno": 2862,
+    "source_lineno": 2835,
     "source_module": "wepppy/rq/project_rq.py"
   },
   {
@@ -1783,7 +1783,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "_enqueue_deval_job",
-    "source_lineno": 642,
+    "source_lineno": 643,
     "source_module": "wepppy/weppcloud/routes/weppcloudr.py"
   }
 ]

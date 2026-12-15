@@ -57,7 +57,7 @@ or authorize production deployment.
 
 ## Deval cache freshness
 
-Implementation pending at the December 2026 decision. The queued report page
+The queued report page
 MUST reuse HTML only while it represents the active run or scenario's inputs.
 A rerun can replace the WEPP interchange tables without changing the report
 name. Catalog timestamps and RQ job retention cannot establish freshness.

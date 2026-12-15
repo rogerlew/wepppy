@@ -8,8 +8,8 @@ latest inputs once. Reopening it should immediately return that HTML.
 ## Progress
 
 - [x] 2026-12-15 01:06 UTC. Compared report and model output timestamps and traced both cache checks.
-- [ ] Review the contract and commit the decision.
-- [ ] Cover the stale request, implement invalidation and verify report bytes.
+- [x] 2026-12-15 01:07 UTC. Committed the reviewed decision as cfe3cabf9.
+- [x] 2026-12-15 01:13 UTC. Reproduced the stale response, implemented the guard and verified the rendered bytes. All 119 focused tests passed.
 
 ## Surprises & Discoveries
 
@@ -20,7 +20,9 @@ The catalog can refresh successfully while this independent file stays stale.
 
 2026-12-15. Check actual report inputs under the active project or scenario.
 Force the existing renderer on a miss. Avoid deleting a working artifact or
-rerendering on unrelated catalog changes.
+rerendering on unrelated catalog changes. Bind the first publication to a
+generation record before dispatch and compare a reconciled Kubernetes
+result to the original inputs after the Job reaches a terminal state.
 
 ## Plan of Work
 
@@ -46,4 +48,4 @@ project changes or deployment are part of this task.
 
 ## Outcomes & Retrospective
 
-Pending local verification.
+Verified locally using a disposable RQ job and the Docker renderer. The broad suite stopped on the existing PRISM cli_revision signature mismatch. See the [review](../../artifacts/20261215_correctness_review.md) for evidence and limitations.

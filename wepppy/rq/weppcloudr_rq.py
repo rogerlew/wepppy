@@ -15,12 +15,14 @@ import shutil
 import stat
 import subprocess
 from contextlib import contextmanager
+from dataclasses import replace
 from pathlib import Path
 from typing import Iterator, Optional
 
 from rq import get_current_job
 
 from wepppy.nodb.status_messenger import StatusMessenger
+from wepppy.rq import deval_cache
 from wepppy.rq.exception_logging import with_exception_logging
 from wepppy.rq.weppcloudr_backends import (
     REQUEST_SCHEMA_VERSION,
@@ -316,7 +318,7 @@ def _open_artifact(active_path: Path, artifact_name: str) -> int:
             report_fd = _open_child_directory(export_fd, "WEPPcloudR")
             try:
                 return os.open(
-                    artifact_name, os.O_RDONLY | os.O_NOFOLLOW, dir_fd=report_fd
+                    artifact_name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=report_fd
                 )
             finally:
                 os.close(report_fd)
@@ -326,7 +328,7 @@ def _open_artifact(active_path: Path, artifact_name: str) -> int:
         os.close(root_fd)
 
 
-def _validate_artifact(output_path: Path, active_path: Path) -> None:
+def _validate_artifact(output_path: Path, active_path: Path) -> os.stat_result:
     try:
         descriptor = _open_artifact(active_path, output_path.name)
     except OSError as exc:
@@ -334,10 +336,12 @@ def _validate_artifact(output_path: Path, active_path: Path) -> None:
             "DEVAL renderer did not produce a regular report artifact."
         ) from exc
     try:
-        if not stat.S_ISREG(os.fstat(descriptor).st_mode):
+        info = os.fstat(descriptor)
+        if not stat.S_ISREG(info.st_mode) or not info.st_size:
             raise FileNotFoundError(
                 "DEVAL renderer did not produce a regular report artifact."
             )
+        return info
     finally:
         os.close(descriptor)
 
@@ -362,6 +366,33 @@ def _validate_receipt_artifact(
         raise WeppcloudRError("Kubernetes receipt artifact size mismatch.")
     if receipt.get("artifact_sha256") != hashlib.sha256(content).hexdigest():
         raise WeppcloudRError("Kubernetes receipt artifact digest mismatch.")
+
+
+def _prepare_cache(
+    root: Path, output: Path, request: RenderRequest, backend: str, job: object
+) -> tuple[str, bytes | None]:
+    inputs = deval_cache.observe_inputs(root, request.config)
+    record = deval_cache.read_record(root, request.runid)
+    previous = output.lstat() if output.exists() else None
+    current = previous is not None and inputs.matches(previous, record)
+    stale_key = inputs.key(previous) if previous is not None and not current else None
+
+    # Kubernetes retries reconcile the original Job, possibly after it published.
+    # Preserve its request digest and compare against the first observation.
+    started_digest = inputs.digest
+    meta = getattr(job, "meta", None)
+    if backend == BACKEND_KUBERNETES_JOB and isinstance(meta, dict):
+        started_digest = meta.setdefault("deval_inputs", inputs.digest)
+        original = meta.setdefault("deval_stale_key", stale_key.decode() if stale_key else None)
+        stale_key = original.encode() if original else None
+        job.save_meta()
+
+    if record is None:
+        # Bind a valid legacy hit before dispatch. An interrupted publication
+        # must never turn newly written HTML into a legacy cache hit.
+        key = inputs.key(previous) if previous is not None and current else b"pending"
+        deval_cache.write_record(root, request.runid, key)
+    return started_digest, stale_key
 
 
 def _record_kubernetes_error(job: object, exc: KubernetesRenderError) -> None:
@@ -490,14 +521,27 @@ def render_deval_details_rq(
                     raise WeppcloudRError("Invalid Kubernetes render backend state.")
                 executor.cancel(request)
                 raise WeppcloudRError("WEPPcloudR render was canceled before dispatch.")
+            started_digest, stale_key = _prepare_cache(
+                active_path, output_path, request, selected_backend, job
+            )
+            if stale_key and selected_backend == BACKEND_DOCKER_EXEC and not request.skip_cache:
+                # Legacy Compose jobs can still arrive without a forced refresh.
+                request = replace(request, skip_cache=True)
+                skip_cache_flag = True
             try:
                 result = executor.render(request, timeout=exec_timeout)
             except BackendExecutionError as exc:
                 _write_command_logs(active_path, job_id, exc.stdout, exc.stderr, diagnostic=True)
                 raise
             _write_command_logs(active_path, job_id, result.stdout, result.stderr)
-            _validate_artifact(output_path, active_path)
+            artifact = _validate_artifact(output_path, active_path)
             _validate_receipt_artifact(output_path, active_path, result.receipt)
+            inputs = deval_cache.observe_inputs(active_path, config)
+            if inputs.digest != started_digest:
+                raise WeppcloudRError("DEVAL inputs changed during rendering. Reopen the report.")
+            if inputs.key(artifact) == stale_key:
+                raise WeppcloudRError("DEVAL renderer reused a stale report. Reopen the report.")
+            deval_cache.write_record(active_path, runid, inputs.key(artifact))
 
         StatusMessenger.publish(
             status_channel,

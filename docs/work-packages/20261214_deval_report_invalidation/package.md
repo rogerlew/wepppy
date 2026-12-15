@@ -1,4 +1,5 @@
 # Deval report invalidation
+> Locally verified on 2026-12-15 UTC. No production rollout.
 
 Restore fresh Deval in the Details results on first open after a rerun.
 The [render contract](../../schemas/weppcloudr-render-execution-contract.md#deval-cache-freshness)
