@@ -55,6 +55,26 @@ or authorize production deployment.
   the last known-good artifact before its replacement is validated and ready
   for atomic publication.
 
+## Deval cache freshness
+
+Implementation pending at the December 2026 decision. The queued report page
+MUST reuse HTML only while it represents the active run or scenario's inputs.
+A rerun can replace the WEPP interchange tables without changing the report
+name. Catalog timestamps and RQ job retention cannot establish freshness.
+
+- Check the Deval template's WEPP interchange tables, hillslopes, land use,
+  soils and subcatchment geometry. Track file generations including presence
+  and replacement. Ignore unrelated catalog and export writes.
+- Existing nonempty regular HTML without a freshness record MAY be used if
+  no tracked input is newer. Once managed, only a matching record of the
+  verified HTML and input generations permits reuse. Incomplete records miss.
+- Missing, empty or stale HTML MUST use the existing loading and job tracking
+  flow. Reuse an active render. Force regeneration of stale HTML with
+  `skip_cache` on either backend. Preserve explicit `?no-cache`.
+- The worker MUST NOT certify new HTML for inputs that changed during render.
+  Recheck freshness when serving the opened artifact. Keep path validation,
+  fencing, publication and job identity rules intact.
+
 ## Backend Selection
 
 - Selection MUST use one explicit deployment configuration value. The
