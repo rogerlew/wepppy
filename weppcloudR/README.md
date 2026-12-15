@@ -45,6 +45,17 @@ user is not the RQ render identity. Files, report contents, and route authorizat
 are unchanged. The legacy direct Plumber endpoint uses its container identity;
 use the WEPPcloud report page for the supported queued workflow.
 
+The report page checks the active project's or scenario's Deval inputs on
+each visit. A change to the source tables or map files triggers one fresh
+render on demand. An unrelated catalog refresh leaves the HTML reusable.
+Older reports without a record are accepted when no input is newer than the
+HTML. The RQ worker records a generation key in `_locks/deval_<runid>.key`
+under the existing artifact lock. The key covers the configuration and file
+metadata of the inputs and published HTML. A pending or mismatched key
+prevents reuse. After an interrupted render or a concurrent WEPP rerun,
+reopen the report once WEPP finishes. Use `?no-cache` to request a manual
+refresh. Keep the HTML and generation key in place during diagnosis.
+
 Before deployment, `docker/validate-weppcloudr-runtime-contract.sh` checks real
 worker-to-renderer access to an owner-only parquet. When changing identities or
 mounts, also force a fresh full report and verify output through the report page;

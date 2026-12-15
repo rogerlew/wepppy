@@ -8,7 +8,7 @@
 
 All bundled management maps include key 998. For a Continental United States Disturbed preset, set `[disturbed] show_armored_bare = true` to offer the control. Independently set `[soils] armored_bare_enabled = true` to seed new runs as checked. Both default to false. Hiding a saved preference leaves it in effect. Use an explicit false and rebuild to turn it off.
 
-The [control contract](../../../../docs/ui-docs/contracts/armored-bare.md) specifies eligibility, persistence and recovery. The [parameter decision](../../../../docs/adrs/ADR-0178-armored-bare-pilot.md) explains the limited leaf area and conductivity choice. The survey snapshot is restricted to one supported JSON release. Review the stored Soils result, selected and effective keys, and the prepared management, soil and PMET files before interpreting model outputs. Treat a failed attempt as requiring a fresh build.
+The [control contract](../../../../docs/ui-docs/contracts/armored-bare.md) specifies eligibility, persistence and recovery. The [parameter decision](../../../../docs/adrs/ADR-0179-armored-bare-pilot.md) explains the limited leaf area and conductivity choice. The survey snapshot is restricted to one supported JSON release. Review the stored Soils result, selected and effective keys, and the prepared management, soil and PMET files before interpreting model outputs. Treat a failed attempt as requiring a fresh build.
 
 ## What This Module Does
 

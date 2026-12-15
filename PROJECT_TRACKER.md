@@ -8,6 +8,14 @@ Completed study — [Armored Bare validation and proposed Soils control](docs/wo
 
 Completed study — [Armored Bare for Disturbed](docs/work-packages/20261215_armored_bare/package.md).
 
+Implemented and verified locally — [Variable Channel Critical Shear Calculator](docs/work-packages/20261215_channel_critical_shear/package.md).
+
+Verified locally — [Deval report invalidation](docs/work-packages/20261214_deval_report_invalidation/package.md).
+
+Completed locally — [Features Export publication refactor](docs/work-packages/20261213_features_export_publication/package.md).
+
+Completed locally — [Project RQ worker refactor](docs/work-packages/20261213_project_rq_workers/package.md).
+
 Local qualification — [Disturbed annual Palouse crop rotations](docs/work-packages/20261211_disturbed_palouse_annual/package.md).
 
 Implemented and verified locally — [Palouse Agriculture toe buffers](docs/work-packages/20261209_palouse_mofe/package.md).
@@ -1957,6 +1965,8 @@ the remaining-run controller plan has no next controller milestone.
 ---
 
 ## ✅ Done
+
+- 2026-12-13. [Pure render test organization](docs/work-packages/20261213_pure_render_contracts/package.md). All 316 render cases passed. A native climate error stopped the full suite.
 
 - 2026-12-12. [Hangman Creek AgFields runs](docs/work-packages/20261211_hangman_runs/package.md). Email investigation complete. Roger owns Forest release follow-up.
 

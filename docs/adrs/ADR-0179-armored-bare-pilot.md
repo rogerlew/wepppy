@@ -1,4 +1,4 @@
-# ADR-0178: Armored Bare experimental management
+# ADR-0179: Armored Bare experimental management
 
 Status: Accepted and implemented for an opt-in pilot
 

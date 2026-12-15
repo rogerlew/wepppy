@@ -351,7 +351,7 @@ Assumptions (historical; Phase 13 flips defaults):
 
 ### Phase 7b handoff summary
 - Controller parity: `channel_gl.js` now wires the build form, status/stacktrace panels, status stream, job id handling, and report loading while keeping the netful overlay.
-- Build flow: `rq-engine/api/runs/<runid>/<config>/fetch-dem-and-build-channels` submission sets the job id, uses an idempotent completion guard, and triggers report + netful reload on completion.
+- Build flow: `rq-engine/api/runs/<runid>/<config>/fetch-dem-and-build-channels` submission sets the job id, uses an idempotent completion guard, and triggers report + netful reload on completion. If the web server still reports no channels immediately after completion, the map checks again for up to 31 seconds. If the outputs are still unavailable, the panel prompts the user to reload.
 - Bootstrap: job id recovery checks `fetch_dem_and_build_channels_rq`, applies `zoomMin`, and loads report + netful when channels already exist.
 - Map integration: `onMapChange` binds to map move/zoom + `map:ready`, updates map input fields, and gates the build button by zoom min.
 - Tests: Jest `controllers_js/__tests__/channel_gl.test.js` covers build payload, completion idempotence, failure job:error, and map gating; Playwright `static-src/tests/smoke/map-gl.spec.js` adds a build flow with report and layer assertions.

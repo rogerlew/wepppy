@@ -17,7 +17,7 @@
 ArmBare1
 With no Senescence or decomposition
 Armored Bare
-Derived from W. Elliot 05/10, ADR-0178
+Derived from W. Elliot 05/10, ADR-0179
 1  #landuse
 WeppWillSet
 14.00000 3.00000 0.00000 2.00000 5.00000 5.00000 0.00000 4.00000 1.00000 0.01000
@@ -36,7 +36,7 @@ WeppWillSet
 ArmBare2
 Resets the random roughness each year for the forest
 Armored Bare
-Derived from W. Elliot 05/10, ADR-0178
+Derived from W. Elliot 05/10, ADR-0179
 1  #landuse
 0.0000 0.0000 0
 4 # pcode - other
@@ -54,7 +54,7 @@ Derived from W. Elliot 05/10, ADR-0178
 ArmBare3
 For no growth, no decomp, no senescence
 Armored Bare
-Derived from W. Elliot 05/10, ADR-0178
+Derived from W. Elliot 05/10, ADR-0179
 1  #landuse
 1.10000 0.60000 330 1000 0.00000 0.90000
 1 # iresd  <ArmBare1>

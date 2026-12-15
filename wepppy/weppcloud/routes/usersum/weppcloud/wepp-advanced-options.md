@@ -316,7 +316,7 @@ The calculator leaves your project unchanged. To use a curve, enable variable ch
 ### Cautions
 
 - Changing multiple channel physics parameters at once makes calibration unstable.
-- Keep `chnn` and `chnnbr` physically consistent.
+- Keep `chnn` greater than `chnnbr`. Use the [Manning's n roughness tables](mannings-n.md) to compare channel conditions.
 
 ## 8) Bedrock
 

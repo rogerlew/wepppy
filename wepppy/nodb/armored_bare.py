@@ -101,7 +101,7 @@ def admission(soils, landuse, enabled):
 
 @lru_cache(maxsize=1)
 def _survey():
-    # Generated from the October 2026 national survey, see ADR-0178.
+    # Generated from the October 2026 national survey, see ADR-0179.
     raw = _TABLE.read_bytes()
     if (
         hashlib.sha256(raw).hexdigest()

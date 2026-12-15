@@ -4,6 +4,23 @@
 
 This guide captures the DuckDB-backed report pipelines that translate WEPP interchange parquet files into the summaries exposed through the Flask UI and API surfaces.
 
+## Opening reports during catalog refresh
+
+Use `ReportQueryContext` for catalog-backed reports. Opening a report,
+checking its datasets and planning each query all cross the same
+[reader freshness barrier](../../../docs/schemas/query-engine-catalog-refresh-contract.md#reader-freshness-and-caches).
+This includes loss tables, landuse and sediment. The streamflow route uses the
+same checks through `resolve_run_context` and `run_query`. Ordinary return-period
+reads use staged files directly. Preparing missing tables can update the catalog.
+
+Concurrent publication can finish between receipt discovery and the reader
+acquiring the guard. Consume the winning catalog when the work has drained.
+A change during collection permits one metadata retry for the same project.
+Keep the retry below report construction so SQL, cache writes and downloads
+run once. Persistent contention returns an explicit conflict at the WEPP
+report boundary. Keep missing inputs, access errors and lifecycle conflicts
+on their separate error paths.
+
 ## Average Annuals by Landuse
 
 - Reads directly from `wepp/output/interchange/loss_pw0.hill.parquet` joined with

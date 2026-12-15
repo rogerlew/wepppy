@@ -10,6 +10,9 @@ The operator authorized committing the reviewed contract and scaffolding executi
 
 ## Progress
 
+- [x] 2026-12-15 00:50 UTC. Traced two post-run WEPP failures to concurrent readers entering full reconciliation after 25 receipts drained.
+- [x] 2026-12-15 01:03 UTC. Verified shared reader recovery through real report rows, repeated contention, project replacement and GL wait-mode tests. [Coverage and receipts](../../artifacts/20261214_report_catalog_contention.md)
+
 - [x] November 22. Completed the [read-only declaration and writer audit](../../artifacts/declared_asset_audit/findings.md) across normal projects and both Omni child types.
 
 - [x] November 22. Ran the Rocket test-project phase comparison and fixed-budget completion-hint replay. [Experiment and evidence](../../artifacts/rocket_refresh_phases_and_completion_replay.md)
@@ -40,6 +43,8 @@ The operator authorized committing the reviewed contract and scaffolding executi
 - [x] M7 bounded handoff: reconcile package/tracker/contracts/operator notes and publish retained sanitized evidence; do not relabel fleet enablement complete.
 
 ## Surprises & Discoveries
+
+The December 14 production trace shows two failed attempts with empty receipt lists within 14 seconds of publication. A stale pending observation can initiate a full scan of unrelated, changing files.
 
 - November 22. All three parent catalogs differed from a projected union of their child catalogs. Contrast children used parent-backed climate and watershed paths even without explicit physical path fields.
 
@@ -122,6 +127,8 @@ The unchanged 184-year isolated model produced duplicate daily observations in r
 
 ## Decision Log
 
+2026-12-15 UTC. For all WEPP reports, restore the existing [reader freshness contract](../../../../schemas/query-engine-catalog-refresh-contract.md#reader-freshness-and-caches). Recheck work under the publication guard and retry transient same-project conflicts at the shared metadata boundary. Preserve direct HTML and CSV responses, GL's asynchronous handshake, explicit scans and source verification. Replaying entire views risks repeating cache and export writes.
+
 - November 22. Consolidate producer, Feature Export and query-engine asset locators in one shared declaration surface. Moving an output should require one naming change. [Ownership and first parity comparison](#shared-project-asset-declarations)
 
 - November 22. Prefer producer-owned relative declarations for a shadow resolver. Preserve child-local overrides and treat parent-qualified visibility as a separate compatibility decision.
@@ -176,6 +183,8 @@ state, shortening reconciliation spacing or weakening global acceptance.
 - 2026-10-23 / scaffold: Implement prerequisites and prove consumer compatibility before any producer wave is enabled. Public pending-state API/UX changes are not part of initial execution.
 - 2026-10-23 / validation: Keep the full isolated scientific run unchanged after discovering duplicate raw daily records. Record the independent report failure and expected finalizer limitation separately from successful catalog behavior; a scientific repair is outside this catalog change.
 ## Outcomes & Retrospective
+
+December report remediation passed local focused tests. The broad run stopped on the existing native climate incompatibility. Inspect actual Parquet and query results under contention with `wctl run-pytest --profile python -- tests/query_engine/test_catalog_refresh.py tests/wepp/reports`. No deployment or user-project writes are part of this work.
 
 - November 22. Audited 43,259 catalog entries. The source and data support a shadow feasibility trial; changing the live discovery contract and fleet acceptance remain open.
 
@@ -441,3 +450,5 @@ Feature Export owns joins, geometry roles, required/optional inputs and dependen
 First migrate one fixed path (`watershed/hillslopes.parquet`) and the baseline/Omni uses of `loss_pw0.hill.parquet` in shadow mode. Compare each producer output with the current Feature Export resolution and the query engine's logical key and selected physical source. Include a normal project, a scenario override, a contrast and its explicitly parent-qualified export path. Verify the same export dependency fingerprint, catalog schema and query result. Parent visibility beyond the named qualified paths remains a compatibility decision. Retire duplicated path literals only after parity.
 
 November 22 revision records the operator's consolidation direction and the first comparison for validating it.
+
+2026-12-15 UTC revision. Recorded synchronous reader recovery after the December 14 report incident and retained local acceptance limits.

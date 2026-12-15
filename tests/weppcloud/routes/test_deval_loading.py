@@ -109,7 +109,7 @@ def test_determine_job_enqueues_when_cache_and_active_job_are_absent(
         "run-1",
         "cfg",
         skip_cache=False,
-    ) == ("run-1:cfg:False", "queued")
+    ) == ("run-1:cfg:True", "queued")
 
 
 def test_deval_tracking_uses_parent_prep_and_lossless_pup_key(
@@ -640,3 +640,80 @@ def test_deval_loading_chip_renders_rq_status_value(monkeypatch):
     )
     assert 'data-state="started">STARTED</div>' in html
     assert "JobStatus" not in html
+
+
+@pytest.mark.parametrize("active", [False, True])
+def test_deval_rerun_bypasses_stale_html_once(monkeypatch, tmp_path, active):
+    import os
+
+    root = tmp_path / "_pups" / "scenario"
+    ctx = SimpleNamespace(active_root=root, run_root=tmp_path, config="cfg", pup_relpath="scenario")
+    output = root / "export/WEPPcloudR/deval_run-1.htm"
+    output.parent.mkdir(parents=True)
+    output.write_text("previous results")
+    os.utime(output, (1, 1))
+    table = root / "wepp/output/interchange/totalwatsed3.parquet"
+    table.parent.mkdir(parents=True)
+    table.write_bytes(b"second run")
+    calls = []
+    status = "started" if active else "finished"
+    monkeypatch.setattr(deval_module, "load_run_context", lambda *_: ctx)
+    monkeypatch.setattr(deval_module, "authorize", lambda *_: None)
+    monkeypatch.setattr(deval_module, "_ensure_interchange", lambda *_: None)
+    monkeypatch.setattr(deval_module, "redis_connection_kwargs", lambda *_: {})
+    monkeypatch.setattr(deval_module.redis, "Redis", _RedisContext)
+    monkeypatch.setattr(deval_module, "_resolve_prep", lambda _: SimpleNamespace(get_rq_job_id=lambda _: "old"))
+    monkeypatch.setattr(deval_module, "_lookup_job_status", lambda *_: status)
+    monkeypatch.setattr(deval_module, "_enqueue_deval_job",
+                        lambda *_, skip_cache: calls.append(skip_cache) or ("new", "queued"))
+    monkeypatch.setattr(deval_module, "url_for_run", lambda *_, **kw: kw["pup"])
+    monkeypatch.setattr(deval_module, "url_for", lambda *_, **kw: kw["job_id"])
+    monkeypatch.setattr(deval_module, "render_template", lambda *_, **kw: kw["job_id"])
+
+    app = Flask(__name__)
+    with app.test_request_context("/runs/run-1/cfg/report/deval_details?pup=scenario"):
+        response = unwrap(deval_module.deval_details)("run-1", "cfg")
+        assert response.status_code == 202
+        assert response.data == (b"old" if active else b"new")
+        assert calls == ([] if active else [True])
+        assert output.read_text() == "previous results"
+
+        status = "finished"
+        output.write_text("current results")
+        (root / "catalog.json").write_text("unrelated")
+        response = unwrap(deval_module.deval_details)("run-1", "cfg")
+        assert response.status_code == 200
+        assert response.data == b"current results"
+        assert calls == ([] if active else [True])
+
+
+def test_deval_rechecks_open_html_after_lookup(monkeypatch, tmp_path):
+    import os
+
+    ctx = SimpleNamespace(active_root=tmp_path, run_root=tmp_path, config="cfg", pup_relpath=None)
+    output = tmp_path / "export/WEPPcloudR/deval_run-1.htm"
+    output.parent.mkdir(parents=True)
+    output.write_text("old contents")
+    os.utime(output, (1, 1))
+
+    def lookup(*args, **kwargs):
+        source = tmp_path / "wepp/output/interchange/chanwb.parquet"
+        source.parent.mkdir(parents=True)
+        source.write_bytes(b"new output")
+        return "old", "finished"
+
+    calls = []
+    monkeypatch.setattr(deval_module, "load_run_context", lambda *_: ctx)
+    monkeypatch.setattr(deval_module, "authorize", lambda *_: None)
+    monkeypatch.setattr(deval_module, "_ensure_interchange", lambda *_: None)
+    monkeypatch.setattr(deval_module, "_determine_job", lookup)
+    monkeypatch.setattr(deval_module, "_enqueue_deval_job",
+                        lambda *_, skip_cache: calls.append(skip_cache) or ("new", "queued"))
+    monkeypatch.setattr(deval_module, "url_for_run", lambda *_, **kw: "/report")
+    monkeypatch.setattr(deval_module, "url_for", lambda *_, **kw: "/job")
+    monkeypatch.setattr(deval_module, "render_template", lambda *_, **kw: kw["job_id"])
+    with Flask(__name__).test_request_context("/runs/run-1/cfg/report/deval_details"):
+        response = unwrap(deval_module.deval_details)("run-1", "cfg")
+    assert response.status_code == 202
+    assert response.data == b"new"
+    assert calls == [True]

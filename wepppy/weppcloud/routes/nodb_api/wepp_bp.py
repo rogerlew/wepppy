@@ -41,6 +41,7 @@ from wepppy.wepp.reports.output_scope import normalize_output_scope, scoped_data
 from wepppy.weppcloud.utils.helpers import (error_factory, exception_factory, parse_rec_intervals, authorize_and_handle_with_exception_factory)
 from wepppy.weppcloud.utils.cap_guard import requires_cap
 from wepppy.query_engine import resolve_run_context
+from wepppy.query_engine.catalog_refresh import CatalogRevisionConflict, CatalogSourceConflict
 from wepppy.query_engine.payload import QueryRequest
 from wepppy.query_engine import run_query
 import json
@@ -80,6 +81,17 @@ def _build_disturbed_preview_context(mods) -> dict[str, object]:
 def _normalize_disturbed_preview_texture(texture: str) -> str | None:
     token = re.sub(r"[\s_-]+", " ", (texture or "").strip().lower())
     return _DISTURBED_PREVIEW_TEXTURE_ALIASES.get(token)
+
+
+def _catalog_conflict_response() -> Response:
+    """The reader exhausted its metadata retry. Do not return a partial report."""
+    response = error_factory(
+        "Results are still updating. Please try again in a moment.",
+        status_code=409,
+        code="conflict",
+    )
+    response.headers["Cache-Control"] = "no-store"
+    return response
 
 
 def _wants_csv() -> bool:
@@ -1064,6 +1076,8 @@ def report_wepp_loss(runid, config):
     # Try to instantiate reports - they may fail if interchange files are missing
     try:
         out_rpt = OutletSummaryReport(wd, output_scope=output_scope)
+    except (CatalogRevisionConflict, CatalogSourceConflict):
+        return _catalog_conflict_response()
     except Exception:
         # Boundary catch: preserve contract behavior while logging unexpected failures.
         __import__("logging").getLogger(__name__).exception("Boundary exception at wepppy/weppcloud/routes/nodb_api/wepp_bp.py:610", extra={"runid": locals().get("runid"), "config": locals().get("config"), "job_id": locals().get("job_id")})
@@ -1071,6 +1085,8 @@ def report_wepp_loss(runid, config):
         
     try:
         hill_rpt = HillSummaryReport(wd, output_scope=output_scope)
+    except (CatalogRevisionConflict, CatalogSourceConflict):
+        return _catalog_conflict_response()
     except Exception:
         # Boundary catch: preserve contract behavior while logging unexpected failures.
         __import__("logging").getLogger(__name__).exception("Boundary exception at wepppy/weppcloud/routes/nodb_api/wepp_bp.py:615", extra={"runid": locals().get("runid"), "config": locals().get("config"), "job_id": locals().get("job_id")})
@@ -1078,6 +1094,8 @@ def report_wepp_loss(runid, config):
         
     try:
         chn_rpt = ChannelSummaryReport(wd, output_scope=output_scope)
+    except (CatalogRevisionConflict, CatalogSourceConflict):
+        return _catalog_conflict_response()
     except Exception:
         # Boundary catch: preserve contract behavior while logging unexpected failures.
         __import__("logging").getLogger(__name__).exception("Boundary exception at wepppy/weppcloud/routes/nodb_api/wepp_bp.py:620", extra={"runid": locals().get("runid"), "config": locals().get("config"), "job_id": locals().get("job_id")})
@@ -1197,7 +1215,10 @@ def report_wepp_avg_annual_by_landuse(runid, config):
 
     wepp = Wepp.getInstance(wd)
     unitizer = resolve_unitizer_presentation(wd)
-    report = AverageAnnualsByLanduseReport(wd)
+    try:
+        report = AverageAnnualsByLanduseReport(wd)
+    except (CatalogRevisionConflict, CatalogSourceConflict):
+        return _catalog_conflict_response()
 
     if _wants_csv():
         return _render_report_csv(
@@ -1290,6 +1311,8 @@ def plot_wepp_streamflow(runid, config):
 
     try:
         run_context = resolve_run_context(wd, auto_activate=True, run_interchange=False)
+    except (CatalogRevisionConflict, CatalogSourceConflict):
+        return _catalog_conflict_response()
     except FileNotFoundError:
         return error_factory('Unable to resolve query engine catalog for this run')
     except Exception:
@@ -1346,6 +1369,8 @@ def plot_wepp_streamflow(runid, config):
 
     try:
         result = run_query(run_context, query)
+    except (CatalogRevisionConflict, CatalogSourceConflict):
+        return _catalog_conflict_response()
     except Exception:
         # Boundary catch: preserve contract behavior while logging unexpected failures.
         __import__("logging").getLogger(__name__).exception("Boundary exception at wepppy/weppcloud/routes/nodb_api/wepp_bp.py:866", extra={"runid": locals().get("runid"), "config": locals().get("config"), "job_id": locals().get("job_id")})
@@ -1469,14 +1494,17 @@ def report_wepp_return_periods(runid, config):
     if compare_scenarios:
         # Existing JSON memoization does not distinguish method/interval choices.
         report_options['meoization'] = False
-    report = (_comparison_return_period_report(wepp, report_options) if compare_scenarios
-              else wepp.report_return_periods(**report_options))
-    baseline_label = _return_period_baseline_label(wd, ron) if compare_scenarios else 'Undisturbed'
-    scenario_reports = [{'name': baseline_label, 'report': report}]
-    if compare_scenarios:
-        for scenario in selected_scenarios:
-            child_report = _comparison_return_period_report(Wepp.getInstance(scenario['path']), report_options)
-            scenario_reports.append({'name': scenario['name'], 'report': child_report})
+    try:
+        report = (_comparison_return_period_report(wepp, report_options) if compare_scenarios
+                  else wepp.report_return_periods(**report_options))
+        baseline_label = _return_period_baseline_label(wd, ron) if compare_scenarios else 'Undisturbed'
+        scenario_reports = [{'name': baseline_label, 'report': report}]
+        if compare_scenarios:
+            for scenario in selected_scenarios:
+                child_report = _comparison_return_period_report(Wepp.getInstance(scenario['path']), report_options)
+                scenario_reports.append({'name': scenario['name'], 'report': child_report})
+    except (CatalogRevisionConflict, CatalogSourceConflict):
+        return _catalog_conflict_response()
 
     translator = Watershed.getInstance(wd).translator_factory()
     unitizer = resolve_unitizer_presentation(wd)
@@ -1580,7 +1608,10 @@ def report_wepp_frq_flood(runid, config):
 def report_wepp_sediment_delivery(runid, config):
     wd = get_wd(runid)
     ron = Ron.getInstance(wd)
-    sediment = Wepp.getInstance(wd).report_sediment_delivery()
+    try:
+        sediment = Wepp.getInstance(wd).report_sediment_delivery()
+    except (CatalogRevisionConflict, CatalogSourceConflict):
+        return _catalog_conflict_response()
     translator = Watershed.getInstance(wd).translator_factory()
 
     unitizer = resolve_unitizer_presentation(wd)
