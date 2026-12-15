@@ -1,18 +1,28 @@
 # Armored Bare in Soils
 
-**Proposed, 15 December 2026. Validation and contract only.** No production conformance, scientific adoption or deployment is claimed. The operator requested the control and configurable default. The key, compatibility policy, eligibility safeguards and copy below are proposed for review. The classifier and parameter values remain experimental.
+**Proposed, 15 December 2026. Validation and contract only.** No production conformance, scientific adoption or deployment is claimed. The operator requested Armored Bare in every management map. Automatic detection, assignment and the configurable Soils control are limited to Continental United States runs with Disturbed enabled. Disturbed decides application from the selected land use. The key, compatibility policy, eligibility safeguards and copy below are proposed for review. The classifier and parameter values remain experimental.
 
 ## User decision
 
-For a run with Disturbed enabled, place **Use Armored Bare on exposed rock** in **Soils → Advanced options**. Keep the existing land-use and soil builder choices. No second checkbox, numeric thresholds or new permissions. Use the standard labeled keyboard-accessible checkbox, with help and status associated with it.
+Only for a **Continental United States** run with **Disturbed** enabled, place **Use Armored Bare on exposed rock** in **Soils → Advanced options**. Keep the existing land-use and soil builder choices. No second checkbox, numeric thresholds or new permissions. Use the standard labeled keyboard-accessible checkbox, with help and status associated with it.
 
-> When you rebuild soils, apply Armored Bare where bare land overlaps confirmed SSURGO rock outcrop. Forest, shrub and your manual changes stay in place. Turn this off and rebuild to remove automatic assignments.
+> When you rebuild soils, Disturbed uses Armored Bare where the selected land use is Bare and the soil qualifies as rock outcrop. Your land-use selection stays saved. Turn this off and rebuild to remove automatic assignments.
 
-With Disturbed absent, omit the option entirely. With Disturbed present but an incompatible source or mode, show it disabled with the reason and retain the saved preference. Example wording is “Armored Bare requires gridded SSURGO soils and mapped land cover.” Read-only users can inspect the saved preference and last result without changing either. Respect the [controller contract](../controller-contract.md) and [single user-defined inputs](../../schemas/single-user-defined-inputs-contract.md). Enabling the option cannot enable a mod, change a builder or expand source authority.
+Outside that scope omit the option entirely. Within scope, for an incompatible source or mode, show it disabled with the reason and retain the saved preference. Example wording is “Armored Bare requires gridded SSURGO soils and a supported land-use selection.” Read-only users can inspect the saved preference and last result without changing either. Respect the [controller contract](../controller-contract.md) and [single user-defined inputs](../../schemas/single-user-defined-inputs-contract.md). Enabling the option cannot enable a mod, change a builder or expand source authority.
+
+## Management maps and locale scope
+
+Every bundled management map must provide one distinct, usable **Armored Bare** entry, including maps with no ordinary Bare class. See the [16-map inventory](../../work-packages/20261215_armored_bare_landuse/artifacts/maps.csv). Preserve existing keys, defaults, input raster interpretations and treatments. Resolve the new entry by its own semantic class in the effective mapping. A proposed `DisturbedClass` is `armored bare`. Avoid key collisions and preserve ordinary `bare`. Supply a valid management file and any required soil pairing before release. Respect existing manual selection capabilities in every locale. Turning automation off preserves explicitly selected Armored Bare.
+
+Do not rewrite uploaded or project-specific maps. Respect their existing authority. For an eligible automatic assignment require an unambiguous Armored Bare target in that effective map. Report a missing or ambiguous required target before publishing changes. Never borrow a key from another map.
+
+Use `resolve_run_capability_authority` in [project_config_capabilities.py](../../../wepppy/nodb/project_config_capabilities.py) and the active mods for rendering, request admission and rebuild. Require the resolved base profile `continental-us` and Disturbed enabled. The [locale registry](../../../wepppy/nodb/locales/locale_profiles.py) labels this profile **Continental United States** and uses runtime token `us`. Lake Tahoe, Portland and Seattle overlays retain that base. Source compatibility still applies. A map name, SSURGO availability, survey area prefix or configuration filename cannot establish eligibility.
+
+For any other base, an unresolved profile or absent Disturbed, hide the control and skip feature-specific queries, detection and automatic assignment. Preserve existing locale validation errors. A saved true value or enabled preset cannot override this rule. Omitted input must leave ordinary builds alone. Reject an explicit field outside scope before mutation or enqueue. If eligibility changes, clear obsolete automatic results on rebuild while retaining underlying selections and the saved preference.
 
 ## Default, saved preference and effective state
 
-Use the Soils configuration and a run-scoped Soils boolean named `armored_bare_enabled`. A config may set either value. This example enables the option for a new Disturbed project.
+Use the Soils configuration and a run-scoped Soils boolean named `armored_bare_enabled`. A config may set either value. This example enables the option for a new Continental United States project with Disturbed enabled.
 
 ```ini
 [soils]
@@ -21,11 +31,11 @@ armored_bare_enabled = true
 
 | State | Requested behavior |
 | --- | --- |
-| New Disturbed project, key omitted | Initialize off to preserve current behavior |
-| New Disturbed project, key set | Initialize once from the explicit boolean, including false |
+| New in-scope project, key omitted | Initialize off to preserve current behavior |
+| New in-scope project, key set | Initialize once from the explicit boolean, including false |
 | Existing project with saved value | Use that value even if the preset later changes or the config is refreshed |
 | Existing project missing the field | Treat as off, even under a newly enabled preset. No mutation on read |
-| New project without Disturbed | Inactive. A config value cannot activate the feature |
+| New project outside scope | Hidden and inactive. A config value cannot activate the feature |
 | Existing saved preference temporarily unsupported | Retain it but do not apply it. Restore it when compatible |
 | Invalid config or corrupt persisted value | Give a specific configuration or state diagnostic before applying changes. Never coerce arbitrary text to true |
 
@@ -41,17 +51,41 @@ Persist accepted input under the [NoDb concurrency contract](../../schemas/nodb-
 
 ## Assignment boundary
 
-When off, preserve the established generation path. Turning off after a successful assignment restores the current underlying choices on rebuild. Preserve intervening manual edits and other valid remaps. Do not infer original land use from a generated Armored Bare class, or soil identity from a processed filename. Reevaluate when either input changes. Mark dependent results stale until consistent outputs have been rebuilt.
+### Soils detects outcrop
 
-When on, evaluate after eligible source soil and land-use inputs are known, before generating modified soils and managements. Burn severity is optional. Keep both the source and effective assignments. Only automatically mapped natural bare land is eligible. In the US Disturbed NLCD mapping verify both class 31 and bare semantics. Never use a numeric ID alone across mappings. Preserve forest, shrub, grass, water, roads, developed land, channels, explicit changes, user-supplied inputs, fire and treatment decisions. Preserve the [Disturbed mapping](../../schemas/disturbed-mofe-mapping-contract.md), [treatment lookup](../../schemas/disturbed-treatment-soil-lookup-contract.md) and [OFE identity](../../schemas/mofe-input-identity-contract.md) rules.
+When enabled and eligible, use the original spatial SSURGO map unit (MUKEY) and release-consistent component (COKEY) and surface evidence under the [soil source contract](../../schemas/soil-data-source-provenance-contract.md). Record the soil finding independently of the selected land use and of whether a usable base soil was built. Distinguish supported outcrop, excluded units and insufficient soil evidence. Never transfer evidence from a borrowed soil, substituted profile, STATSGO, another release or a different component.
 
-Use the original spatial SSURGO map unit and release-consistent evidence under the [soil source contract](../../schemas/soil-data-source-provenance-contract.md). Never transfer evidence from a borrowed soil, substituted profile, STATSGO, another release or a different component. Keep the ordinary valid-soil prerequisite. A default water or urban soil with no selected component is ineligible. Require the generated base soil’s selected component key to match the qualifying original component. A map unit can produce a valid soil from a small inclusion. Verify the generated file and provenance before accepting a match. An unsupported projection, missing optional evidence, incomplete composition, conflicting cover or uncertain footprint leaves the assignment unchanged with an explicit reason. A malformed response, wrong release, failed required lookup or missing required management/soil pairing must follow existing failure contracts. Never reinterpret a failed lookup as an empty survey.
+SSURGO earth cover (`earthcovkind1`, `earthcovkind2`) is optional descriptive information only. Shrub, forest, barren, other or missing survey cover cannot qualify or disqualify an outcrop or trigger a review hold. Neither decision requires these fields. The [soil study](../../work-packages/20261215_armored_bare_landuse/package.md) supersedes the previous cover requirement. Its scientific thresholds remain under evaluation.
 
-The decision unit is a hillslope or an overland flow element (OFE). Count co-located bare and supported rock cells on the same valid aligned footprint. Independent dominant labels do not establish overlap. Never project a hillslope assignment onto a segment with unknown support. With no qualifying cells, continue the normal build and report zero matches. With insufficient evidence, report what was skipped separately. An eligible map unit is only a candidate. Automatic conversion requires an accepted scientific rule for footprint support, soil compatibility, management and erosion parameters. No percentage threshold, class ID or conductivity value is adopted here. Preserve the [rock representation contract](../../schemas/rock-fragment-representation-contract.md).
+### Disturbed reconciles the selected land use
+
+Resolve the current selection for each hillslope or overland flow element (OFE) through the active management mapping, including an ordinary user selection. Use the pre-Armored selection after applicable land-use edits, fire and treatment decisions. Keep this selection separate from the effective assignment. Never infer it from a previous automatic result, the original raster label or a numeric class ID alone. Respect the [Disturbed mapping](../../schemas/disturbed-mofe-mapping-contract.md), [treatment lookup](../../schemas/disturbed-treatment-soil-lookup-contract.md) and [OFE identity](../../schemas/mofe-input-identity-contract.md) rules. Burn severity is optional.
+
+Only a selected natural Bare class can receive an automatic Armored Bare assignment. Preserve shrub, forest and every other non-bare selection, even with a survey label of Barren land / Rock. Protect explicit custom management and soil inputs, roads, channels, fire and treatment assignments. Selecting the ordinary Bare class makes it eligible while keeping that choice saved. A missing or unresolved selection never implies Bare.
+
+| Outcrop detected | Current selection | Enabled and all other prerequisites met | Effective result |
+| --- | --- | --- | --- |
+| Yes | Bare | Yes | Armored Bare |
+| Yes | Shrub or forest | Yes | Selected shrub or forest |
+| Yes | Any other non-bare class | Yes | Selected class |
+| No or uncertain | Any | Yes | Normal assignment with soil reason |
+| Any | Any | No | Normal assignment for off or ineligible cases |
+
+On rebuild, reconcile after both inputs are known and before generating modified soils and managements. Changing Bare to Shrub removes automatic armor. Changing back to Bare restores it if still eligible. Neither edit changes the outcrop finding. Turning the option off uses the current underlying selection. Reevaluate on edits to either input and mark dependent results stale until consistent outputs have been rebuilt.
+
+### Build and spatial prerequisites
+
+Require the generated base soil’s selected COKEY to match the qualifying original component. Verify the file and provenance. A small inclusion can supply a valid file for the same MUKEY. An unmatched or absent component, including default water or urban soil, cannot support automatic assignment. Keep the soil finding separate from these build outcomes. Preserve existing failures for invalid soils, malformed responses, wrong releases, failed required lookups and missing required management or soil pairings.
+
+Verify support for the qualifying soil on the same footprint as the selected land-use assignment. For spatially mapped selections, check overlap on aligned cells. A valid selection for an entire hillslope or OFE applies to that footprint even if the old raster differs. Never project a hillslope choice onto a segment with independent selections or unknown support. An unsupported projection, incomplete soil evidence or uncertain footprint leaves the assignment unchanged with an explicit reason. Automatic conversion still requires approved footprint, soil, management and erosion parameters. No percentage threshold, class ID or conductivity value is adopted here. Preserve the [rock representation contract](../../schemas/rock-fragment-representation-contract.md).
 
 ## Results and acceptance
 
-On rebuild distinguish requested, pending, failed, inactive and applied states. Report changed count and area, unchanged counts by reason and the evidence release. Retain original and effective keys, source MUKEY, component shares, evidence and overlap counts, assignment origin and decision reason for audit. A successful job or a checked box alone cannot demonstrate application.
+On rebuild distinguish requested, pending, failed, inactive and applied states. Report changed count and area, unchanged counts by reason and the evidence release. Report detected outcrops separately from applied assignments. Retain selected and effective keys, source MUKEY, qualifying and built COKEYs, shares, evidence, footprint counts, assignment origin and decision reason for audit. A successful job or a checked box alone cannot demonstrate application.
+
+Load every built-in map by its runtime name and verify exactly one usable target, a readable management, unchanged existing keys and a successful manual selection where supported. Check Continental United States with and without Disturbed, Lake Tahoe with compatible soils, Portland with incompatible soils, Alaska, Hawaii, US Virgin Islands and a non-US profile. For hidden cases check absence from the rendered form and payload, enabled presets, stale saved values, explicit submissions, and zero automatic lookups or remaps.
+
+For MUKEY 80854 with a matching base soil, test sibling OFEs with Bare and Shrub selected. Only Bare may receive armor. Change the survey cover to absent, Barren land / Rock and Shrub cover in turn. Expect identical soil findings and effective results. Repeat with a Bare → Shrub → Bare edit, a forest selection and a custom mapping. For 1406248 retain the outcrop finding even when base generation fails.
 
 Before implementation acceptance, exercise omitted, false and true defaults, both override directions, old projects and clients, absent and disabled mods, incompatible modes, read-only state, edits, repeated builds, concurrent changes and failure recovery. Exercise valid zero matches, partial source data, malformed values and a source mismatch. Verify browser reload, saved state, RQ admission and worker behavior. Read back management and soil summaries, area accounting, generated management, soil and PMET inputs including prepared wepp/runs files. Check the corresponding model outputs and unchanged controls. Compare on → off with a clean off build from the same current sources. Verify mixed segments and manual edits survive. Preserve unrelated defaults and project data.
 

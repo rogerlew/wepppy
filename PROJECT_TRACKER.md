@@ -1,3 +1,5 @@
+Completed study — [Armored Bare and the selected land use](docs/work-packages/20261215_armored_bare_landuse/package.md).
+
 Completed study — [Armored Bare validation and proposed Soils control](docs/work-packages/20261215_armored_bare_validation/package.md).
 
 Completed study — [Armored Bare for Disturbed](docs/work-packages/20261215_armored_bare/package.md).
