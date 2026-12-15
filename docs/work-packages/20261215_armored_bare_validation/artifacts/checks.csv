@@ -1,0 +1,19 @@
+measure,n
+all units,331762
+parsed component records,1204944
+"key, name or share differences",0
+profile map units,1878
+profile components,5608
+profile horizons,10564
+surface textures,3586
+restriction kinds,3044
+majority rock with incomplete share,172
+majority rock with incomplete share and physical majority,137
+"strict, no name anchor, physical majority",24
+"strict, anchored, fails profile check",129
+of which no majority surface horizon,125
+prior based on restriction only,55
+prior missing majority cover,110
+majority rock cover in strict natural units,119
+"prior misses, cover corroborated, majority missing top",60
+"prior misses, cover corroborated, physically supported",8

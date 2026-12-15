@@ -1,0 +1,26 @@
+mukey,cokey,area,muname,compname,pct,major,kind,cover,detail,hzname,top,first_texture,reskind,depth,prior,api_guarded,same_component
+54128,28154941,AZ629,Rock outcrop,Rock outcrop,85,true,Miscellaneous area,Barren land,Rock,,,,,,false,false,false
+59735,29141639,UT686,"Rock outcrop, Shinarump Conglomerate-Hideout complex, 5 to 50 percent slopes",rock outcrop,75,true,Miscellaneous area,,,R,0,BR,Lithic bedrock,0,false,false,false
+71296,28862923,WA671,Basalt rock outcrop,Rock outcrop,100,true,Miscellaneous area,,,R,0,UWB,Lithic bedrock,0,false,false,false
+80854,28132098,ID665,Rock outcrop,Rock outcrop,100,true,Miscellaneous area,Shrub cover,,R,0,BR,Lithic bedrock,0,true,true,false
+81806,28100989,ID673,Rock outcrop,Rock outcrop,100,true,Miscellaneous area,Shrub cover,,R,0,BR,Lithic bedrock,0,true,true,false
+82662,28009931,ID709,Rock outcrop,Rock outcrop,100,true,Miscellaneous area,Shrub cover,,R,0,BR,Lithic bedrock,0,true,true,false
+295681,28442409,NY109,Rock outcrop,Rock outcrop,100,true,Miscellaneous area,,,,,,Lithic bedrock,13,false,false,false
+355784,28218111,SD063,Rock outcrop,Rock outcrop,85,true,Miscellaneous area,,,Cr,0,UWB,Lithic bedrock,2,false,false,false
+376377,28432546,NM021,Rough broken and stony land,Rock outcrop,85,true,Miscellaneous area,Barren land,Rock,H1,0,BR,Lithic bedrock,0,false,false,true
+417993,28269969,SD602,"Pit, quarry",Rock outcrop,100,true,Miscellaneous area,,,R,0,UWB,Lithic bedrock,2,false,false,false
+423342,27996102,WI021,Rock land,Rock outcrop,100,true,Miscellaneous area,Barren land,Rock,R,0,BR,Lithic bedrock,0,false,false,true
+425551,28007170,WI039,Rock land,Rock outcrop,100,true,Miscellaneous area,Barren land,Rock,R,0,BR,Lithic bedrock,0,false,false,true
+426367,28396588,WI105,Rock land,Rock outcrop,100,true,Miscellaneous area,Barren land,Rock,R,0,BR,Lithic bedrock,0,false,false,true
+426555,28509980,WI097,Rock land,Rock outcrop,90,true,Miscellaneous area,Barren land,Rock,,,,Lithic bedrock,0,false,false,true
+446072,28230540,SD099,"Pits, quarry",Rock outcrop,90,true,Miscellaneous area,,,R,0,UWB,Lithic bedrock,2,false,false,false
+464212,28224258,CA654,Basic igneous rock land,Rock outcrop,85,true,Miscellaneous area,Barren land,Rock,R,0,BR,Lithic bedrock,0,false,false,true
+464673,28257002,CA719,"Rock outcrop, granitic",Rock outcrop,90,true,Miscellaneous area,Barren land,Rock,H1,0,UWB,Lithic bedrock,0,false,false,false
+465510,29207306,FM934,"Rock outcrop, phosphate strip mine",Rock outcrop,100,true,Miscellaneous area,Barren land,Rock,,,,,,false,false,false
+696629,28694506,TX624,Igneous rock land,Rock outcrop,100,true,Miscellaneous area,Barren land,Rock,H1,0,BR,Lithic bedrock,0,false,false,true
+1406248,28483555,AZ646,Rock outcrop,Rock outcrop,90,true,Miscellaneous area,Shrub cover,Native shrubs,,,,Lithic bedrock,0,true,false,false
+1652062,28361777,CA693,"Ellispeak-Rock outcrop complex, 9 to 30 percent slopes",Rock outcrop,40,true,Miscellaneous area,Barren land,Rock,R,0,BR,Lithic bedrock,0,false,false,false
+1652105,28361998,CA693,"Melody-Rock Outcrop complex, 9 to 30 percent slopes",Rock outcrop,25,true,Miscellaneous area,Barren land,Rock,,,,,,false,false,false
+1652136,28362193,CA693,"Rock outcrop, volcanic",Rock outcrop,90,true,Miscellaneous area,Barren land,Rock,R,0,BR,Lithic bedrock,0,true,true,true
+2370782,28337930,CA760,Basic igneous rock land,Rock outcrop,85,true,Miscellaneous area,Barren land,Rock,R,0,BR,Lithic bedrock,0,false,false,true
+2586481,28272443,SD607,"Pits, quarries",Rock outcrop,100,true,Miscellaneous area,,,R,0,BR,Lithic bedrock,2,false,false,false

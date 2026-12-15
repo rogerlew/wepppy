@@ -1,0 +1,350 @@
+mukey,built,selected_cokey,selected_name,selected_pct,reason,cold_hash,warm_hash,matches,prior,same_component,api_guarded,matching_rock
+49569,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+49811,other,28430571,Sunnyhay,3.0,,6dcb9932f69a79d3e91ba217e1ae08153ae45ca7fa729169de8a26a8e6b3bd76,4721d473fc8fd971c4b1144773987a5c407218fab1ad1901fd9cc072092f8b25,true,false,false,false,false
+50700,other,28235382,Cryorthents,5.0,,57fbc6e590f0e74753119c8e1431e9adfe86ca561f246803116b09ce3682f267,f749aeb2098ae45abb0141d60001004f91e71a5719e002fc98f6ea7401ed9a53,true,false,false,false,false
+51256,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+54128,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+54715,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+55218,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+55308,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+55396,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+55683,rock,28897996,Rock outcrop,90.0,,3ad7a9aafeb9379e7acf2e3df4e7ebf1eaa883d25b3f84ec3ec6e3d27b954a5a,039f2e4ce586eddfb0c2c55d0ad34768e3e9b7d738629980f7e2222cd9e9b8a7,true,true,true,true,true
+56328,rock,28896482,Rock outcrop,90.0,,4eac1b7fc67cc9d74abf56199d066452809df100e3c190dde7e765acf40f7e77,7897b0ce9386711258a60c4684a0486200033bd3181a892a97ee3e7c77421731,true,true,false,true,true
+56555,rock,28701060,Rock outcrop,80.0,,273f07877da4042eebc84a93927dc305a873031b1de22f145f1f42186f9172ad,5a2df69facb5dc077dd8f7152686c03c8a7344c6bd8ed163347a342793ab420d,true,true,true,true,true
+56617,rock,28897565,Rock outcrop,100.0,,764f30fbc87d828b8b7a682a528297e678590a5d56d137e857cb4fd73ec60cb1,b70d2d956ba4675aaf4d6ae61a75a45719336704ae5dc8f6eba4f47666e9ea64,true,true,true,true,true
+57455,rock,29131908,Rock outcrop,90.0,,6a6cba512c9c45f13683f1d9f778edaf1a95a65f76180c499c4ad337e8c488fb,01fb639149768e91114bdf66cb25ee043ae76c05105158f60eeb06c5df1c1fac,true,true,true,true,true
+57553,rock,28454036,Rock outcrop,95.0,,4fce7e5566410d50c7c585cc4752078e35b2e7caf78dbeddf59a36eb1a9ecfbe,ce49ceb01946c7fa624e69a7761a57a3f6973f1bf737f3a632f4464eab4c61ef,true,true,false,false,true
+58320,invalid,,,,Validity: no majorComponent,,,true,true,false,false,false
+59457,rock,28600343,Rock outcrop,95.0,,a1827bc0bf5a02d1f376a2713b28db0b1c402557829bf7dce26126c704282631,7ae2ae15ce7a0dad50c35300ff8f958d228f26967fe53bc90e838b77bed03cd4,true,true,false,true,true
+59735,rock,29141639,rock outcrop,75.0,,03347b690e72c6dad87217e6e464a387ab30c74dcf2b04f1a42db6b626d38672,20076fef04b29e1b93b2efcb55acec5d011c09426eee0cdb46b2c65c93e85eb6,true,false,false,false,true
+59771,rock,29141766,rock outcrop,95.0,,9bb3ef10abcfdfaec18c374969df03190cf6147cafe7047f88107a5264a2df77,41823289107bea5d104412a5a423fc92cc9327e95524941b40df96f9256f327c,true,true,false,true,true
+62404,rock,28067707,Rock outcrop,100.0,,2d0a9861d29e5fdff366296eba62edee6b71cbe49708e67f45cdaf6265896646,df7e6fefd86dea7475b233076bdf79de8e53f4a3cfc7c3bb255a6389fbe1d616,true,true,false,true,true
+63393,rock,29237685,Rock outcrop,85.0,,d188af174b6a102844a09f408a70a8d73cf3a0705946c3c50b51d462bde7b67c,4b34b9361a08681f335657d72372494ec4f957f66a52cff67f10f6097769de85,true,true,false,true,true
+66576,rock,28248370,Rock outcrop,100.0,,be3e3e8c97ade5e14f9302d472e4644882944b629899d16a33b782c871d7dc70,05f9cfb1eb7a386f02d0dc93da858f0cd9d7c2c28227c8ad9f8dc8694008c7fd,true,true,false,true,true
+68213,rock,28466672,Rock outcrop,100.0,,605dcdc64c4be078c246fac905d7b46865eec81eb57f1653d949d74d6c853cd4,6644abca170b63421a29b3e42ff1d2a6debbc3dc7c2a6bf10da9033330afe32c,true,true,false,true,true
+68220,rock,28466684,ROCK OUTCROP,100.0,,5e49684fe6e6fd38b84d7fc7d5ec11b49dba11ea9b186a4029e95e7c5568271e,401fc55673464981ed186447b357eda448b34806835e0d75b641f2d6c319ee85,true,true,false,true,true
+68582,rock,28716887,Rock outcrop,100.0,,8d9bef906bfcfe4c9f4802ed8318e1260ebb84562159dd871dd22d43d81fb65c,61ee35e89c046895f7236e1f1ec2637ba477d81fbf48dc315313f82a9e4f1bd8,true,true,false,true,true
+68662,rock,28676968,Rock outcrop,100.0,,00e7b0dbb62d89eec41d1b3226d4519ef719682e605a0fff9421ba0a8f06a4e2,2727ba5665a4041b71040814dfeb9a3a94f88b8a2d1fe4e0a94cb9f3011d4000,true,true,false,true,true
+69576,rock,28721353,Rock outcrop,100.0,,5f7736a90a7f2c209f0c52aafc132584ecdc214dc15b5c1953cd030a15c59d02,61b2e7dd1c108c0cc1cfbc1f68c954b4b498a38f84fbd4f42150060c47c64f30,true,true,false,true,true
+70536,rock,28858786,Rock outcrop,100.0,,c0677e12ae37d1a32aef43195de0a69d251f4a3b1d718a6a720884c253e46bce,20bff8bc312fc32a0e83cbbbc0d360f7f15d6293b7560a922667f0161493ac98,true,true,false,true,true
+71296,rock,28862923,Rock outcrop,100.0,,1449f921f8d011a65507e5463c363f5a6218b59cedbbb582c9a2d35097a53baa,eb7a2c28f61a1635fa1c759891ed3683ac09d010e449acadc39aa74ce5c0bf4f,true,false,false,false,true
+73390,rock,28723514,Rock outcrop,100.0,,945108b1c10cc1e6e2d7f5cfe6fa6043cead860f95629998c5fbd0eb38dfcad3,c85aa4c8427ead6f95ad02102d97306f2871990a36b85013c4ee7e581c761f5d,true,true,false,true,true
+74025,rock,28826024,Rock outcrop,100.0,,c55cf27c415bd5c1d5619dfda43b08963a1f1feb399cc91abb13f6b99984607c,cbd2eac287558c03e2af310d88c88d87f41cebfd05674068b33203c0c4d6a133,true,true,false,true,true
+74334,rock,28854712,Rock outcrop,100.0,,1c21e7bea11b1448b4e814ed34af5ace110699f02ced0d051d96b16ef87c3200,d76cc5b113ce7542a224491b3d3ab8c407877bbcc0c2ed670ccfe4d5bebacb34,true,true,false,true,true
+74693,rock,28946228,Rock outcrop,100.0,,6da4c15c1f11303982858567f0dc4acfe8ee4db3231fe8ce74074931f5420207,3e1d73f570da53984f7b9ad5c4f07ec3c5857b54c55f84769f940dd304053356,true,true,false,true,true
+74737,rock,28861610,Rock outcrop,100.0,,3fd08c3b045611bf3638e8db3ce9351a0139b93297e4353480b82052790b0013,8cdbd58bd6c9d6360414e4ee1d0891a021cf298348adebf38e5bd8f1b81b047f,true,true,false,true,true
+75011,rock,28863408,Rock outcrop,100.0,,dc9303b0f52042363785eb97d15430caf9b99d0f0e89115a499675e6356d9891,6c7acdf3d542ddcfabf23199b0cb8cc4065c728b491c342d565ae26d2eef99fa,true,true,false,true,true
+76688,rock,28851271,Rock outcrop,100.0,,88e154bd0c671eaf2565c8780cad23be2a607ddf55236030cf455dd2c7d05044,7761ac7d31fe9570506a373ef05d7d69899c8992e5a6f4d6d7271df356139760,true,true,false,true,true
+79453,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+79943,rock,27956358,Rock outcrop,100.0,,db45c612484eed0dfccda97dadcdecbce3e4fbd73dac7cb0d15174a207aea4f6,bfc347d42107b39541453899c6fa28933bc330f1dc80e82b60f13ac9e4ac77e9,true,false,false,false,true
+80027,rock,27956378,Rock outcrop,100.0,,ebd117fe954917f4d0fe4b23cfed5a5cd59b2bafd519913b668e2cbf45d42c07,8fae337ef59c6f254ea7156f3d360cf8cb4e44c281a00fbe3dc2086e1265d0f0,true,false,false,false,true
+80854,rock,28132098,Rock outcrop,100.0,,0aaa0075a75a650649f3412c936c6e1e8799b645e039553b2b4b3b249991da0f,51a037e143b68d6e9fbf70c3c249379904dac64aaa2d1ebea74cb6e02a595622,true,true,false,true,true
+81806,rock,28100989,Rock outcrop,100.0,,ea0e6b8b8a3af7c9a49c48c1814cfa4cc39988bd9cd34f0ebc0dec6733d925ae,9719d2cc70a8bfd9a06b13a859be38cd4e8f67a852d5859a886be987af99b65a,true,true,false,true,true
+82662,rock,28009931,Rock outcrop,100.0,,669db47ee4bb4763f47363ef526bfe59d0896a2e519fb04472ed65b54f8fed93,13b8fcc572ae9cdfc8c0673f7bdf05525a5979b0a1daf55aeb17ca9701f6957f,true,true,false,true,true
+94152,invalid,,,,Validity: no majorComponent,,,true,true,false,false,false
+112655,rock,28123279,Rock outcrop,100.0,,89d187d2a02dc9e0e55561474a99c407ab0887843f09c2fec4e465913e299d5e,c4904fd5bd08473274505f8f52063b686cbadbeaa5cc4e7c3bac624a76c07852,true,true,false,true,true
+124277,rock,28283045,Rock outcrop,100.0,,86e0c2c826888c91edea9eecd7a3751f86d4682b09758661abeb6ce858adbee0,dff7062c94088b279b35da3b2017bdbea372b81b5ecebbf548e95cb0d46bf71c,true,true,false,true,true
+124846,rock,29153176,Rock outcrop,100.0,,0a0785fa836647663d83275f47f75b2f2388883714526903e29fe15af4065da1,1c836bbd4723752810c3a4f94b5d0fde866a993020c7c52b66848e29b2a07de0,true,true,false,true,true
+124989,rock,28960107,Rock outcrop,100.0,,9ac367b2cdab54d69906acfa86da22f422ba725a26b8a68cf9a509a33ab030e9,14d6734e50ad700e893e29c9e8d924bcc95d224bcca90ac7f52a0d03b2affb5c,true,true,false,true,true
+125056,rock,28960203,Rock outcrop,100.0,,abab691743b87db8f3e0c9941d96b1436b173c5372e05aa366e124b42b3e0d50,04bbea0d48f66760c9fbc6aeb9cfd484e5ded625ed3aa2f35dd4359dac56cd15,true,true,false,true,true
+125507,rock,29074433,Rock outcrop,100.0,,02841dbd5fdd237c0b5a6954997bdafed02006f92ec0ee45f23c670aee3f9fd3,04f88047d350660bb4543dff54b22acb1b55c8e04a9805955e683d985ce02e83,true,true,false,true,true
+125576,rock,29177345,Rock outcrop,100.0,,7b1b5fb3eb4074200e0f1dce1073453b64c324bd35c75286c25c02c8f72c4cd5,0e47a827ca967fde402a53ee57aa41a55fedb5fe3f8465318d956f727718f94e,true,true,false,true,true
+125630,rock,29074479,Rock outcrop,100.0,,5311530e04cd65c076ee06346dd8843c91cc3e7a1b186a5cbd33179b3e662fac,77775b83c487033a7de6d83a81e1c5b2211883ea697377e1da5c9bb21aba1ce4,true,true,false,true,true
+126287,rock,28284443,Rock outcrop,100.0,,baad45437ede3e8b9cb3d56f85a9fdfacc4a00a6b4b7b8fc71f14a36a2f6e963,00b1c7edb17529f87e267c970b15803fd6b3bf6b9dc76b294243ddb390fff24e,true,true,false,true,true
+127382,rock,29074813,Rock outcrop,100.0,,a6f16e106308c0bd6b5c9acd8ff7e99763fffcfe1262c548ce800dfe5eb2e54b,89400161004be4986a017b812f942a4460623120ae6f6d8985684af17df5f586,true,true,false,true,true
+130329,rock,28941144,Rock outcrop,100.0,,8d920ab2a25b2cfd84e1ef4ab1483be3baaeffdfdbc684b14db2964d49c66eea,fb6b8b7879cd3224ccdcbed5009e29a25886b527b15f3a28ad94378c7372faeb,true,false,false,false,true
+131066,rock,29050784,Rock outcrop,100.0,,f96f7ec6d2ca2c513f3845ca4f0b295b327ce14ed93a05534a8dfac5ef893874,5680355e9b8df2eb4b4ea3c578e9d62bcbd9ca1b5907302aec39f857d9b0ca89,true,true,false,true,true
+144641,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+146910,other,28798226,Cheadle,5.0,,f64313f2b3d1c71edd33c654e98dca847c997dc85354d6f218f7cee80fea0923,a81b93d015e27ebe6fe08a77c9e13d76e3363d2c344cc0b4675f9a380e595522,true,false,false,false,false
+151915,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+152142,other,29036180,Blackhall,5.0,,5715758d0159a79278fc679b77ce32d8e5b78ff814fb317dfa76973736152e00,3564ae6a11a25b60a55e5cb7439fe7dae9e82b24a19afc0c4fefea47367b5e66,true,false,false,false,false
+152457,other,29196965,Blackhall,5.0,,f8c174a27cccecf3aa0dd545e564899bce3d90c82b1f700d4e4c6e9a00dbfa27,7fafef704cf00ce5d4f7b68db04885fff5cad66ac14c6cd868690324163e98b6,true,false,false,false,false
+152854,rock,28302928,Rock outcrop,95.0,,45901a897e0a246da987791090241374e9a24bc8e13588586ed2e874928203d8,79e34bcf59fb0355a0697333bf45a0fb9885a2ff8d6ca07f1e19ee879aeb0c83,true,true,false,true,true
+153283,rock,29230175,Rock outcrop,90.0,,37f777d1ed1a8cdd390c520eefbaf5a28a17acc49152e56869a719fd2e55571f,a1b1b0f92cb7bcab2a7429075535014ae463de5b4c623291360baa2e5f0a2c02,true,false,false,false,true
+154072,rock,28235452,Rock outcrop,100.0,,ce5ff8fd0d6b39c55d25dd33d65347493e70fae9dc9aaf73090f2243adbcbef7,b7151f16bb7bd7929c83e5264cdeae9194de653593f907cfcd91bddea7f9398a,true,true,false,true,true
+154129,rock,28218767,Rock outcrop,100.0,,b871d8f2ea0f8c0279f6f09374799935df451b8a2f977498fd3a593b38d71122,048ed8f88d2bdb1e320df5146769e0bb3461e9954e226475d1e725f9d602f741,true,true,false,true,true
+154182,rock,28160129,Rock outcrop,100.0,,6e8c1381bde0e3f4825cac29f2cc828c07eff17d8ebd68016ebf7df01344b3b0,79dffb4dbcef780b89c364b0c8af7551f3f221f4e8ae410764ae7086e0d03d30,true,true,false,true,true
+157737,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+157861,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+158154,rock,28693341,Rock outcrop,100.0,,4b35cc9a74d1b7adba804c2733a89de37f3fce7a99abe66d70e5e7c71d22945c,b2335851811df7276e7500c44620e5d8b8e63ef8b64399fb80411b1f3d9cf36a,true,true,false,false,true
+158321,rock,28860639,Rock outcrop,100.0,,84a8fe23da55e11db835206d56597a62f3a5d33ae411c903e9f841a9d9957d45,c4775bf80b59e2f2fc2658916ce4bd37dcb12bda4f716c131eecd1fbc7b70115,true,true,false,false,true
+159092,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+277488,invalid,,,,Validity: no majorComponent,,,true,true,false,false,false
+277781,invalid,,,,Validity: no majorComponent,,,true,true,false,false,false
+279190,rock,27936242,Rock outcrop,90.0,,cf4fa1b071618aaf8732d8696d553b61b263d50e63e4d4f01b05f187a9340a78,7a6e25b5a5754de8a6858d050ab754562f16d3c050782bb229be5f9035889241,true,true,false,false,true
+279422,rock,28931024,Rock outcrop,100.0,,03168fa5a87e3ff7680711dd1fcfb25b50246bdc30c9b5582c72e6df7dc60ca8,9ad733415ce58b529d7281b2ecc7f1e0c97ab78a952e023fd2c3a63caf202130,true,true,false,true,true
+279670,invalid,,,,Validity: no majorComponent,,,true,true,false,false,false
+279826,invalid,,,,Validity: no majorComponent,,,true,true,false,false,false
+279920,rock,29247464,Rock outcrop,100.0,,5a5e7cdbaecc1409359e428b9ed81ff3cf6764bc3a847d3c5e91b6cb371d6127,7ba6608a6a77a5cb4157942796c93a0f4184a16653f7f789501997f8058e5150,true,true,false,true,true
+280432,other,27936604,Lyman,5.0,,9f34dfc298faa053e788e444c8e2902c3321aa121d1862571f8ecf27bfa85970,455de06a4a17006519805db689c283862856f7b441fb7a2168ee75f3be0f3bd7,true,true,false,false,false
+281307,rock,28501560,Rock outcrop,70.0,,76f30feca460ae5d9b38792b96c43f0fe305fc91299b25e24edc3028c35c87d5,d0015278ca0ba2195f9d8c2ca8f2cb9ed37cbe732005f17e5d093585bc219f96,true,false,false,false,true
+281748,rock,28929789,Rock outcrop,70.0,,7dab800a181177dc5f7cfded94b7417d59f1316763f5e162c23207d69aca290e,e08a95890fe249201fef2360ff1bd56b2b0e914f4071fbb4fe4594ca6011556a,true,false,false,false,true
+284580,rock,27829917,Rock outcrop,92.0,,ef4eab54b7c0fc0d033fb1dd8dcf08f3e422db133e9a841fa6bb5ccf143e7cc2,ac9f6c9eea6d06e10cd188e23accf2bfa786afc81800403bb7b7fe6b989bcc3f,true,true,false,true,true
+284731,rock,27830711,Rock outcrop,90.0,,db79b19a50ca3ea7920aa13f52633fc5ad2feec2e82655d9f6347fc5f515b414,fa766967941e1868a827f9117377ac9706098f044677e01defaa462cdda68c02,true,true,false,true,true
+285262,rock,27834615,Rock outcrop,92.0,,f78faa6700839b771634ac9db562391e038e3458bcf79a17a54afb6ca023012c,a410ac210c8dc45137c5f9109c6ac3282aed303543edde304530ae4bd188a00f,true,true,false,true,true
+286285,other,29230815,Matunuck,5.0,,033ca4fcc044c2232d3ff9dec16234b198265c6b48d16a9d8f0a005675ff625a,20a65a5dc517d3d29aa6ec2054973a04f2ac8c3d31e933ebcb5d96a15c89ed02,true,true,false,true,false
+290897,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+294077,rock,28285791,Rock outcrop,75.0,,827ad4868bd185be54c09f322ff8646ad898b5fc037bbad2dc71282cb7472118,912a82ff81f20c4ca922a0a7640cf01209a60a1ea53b6615039b30ac7e4468c5,true,false,false,false,true
+295422,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+295681,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+295922,rock,28440033,Rock outcrop,90.0,,f9518fab665b7ccabda0a5fad13ca87cceb3e0e245854dd4a71f2c6a9a4958ea,24c345aed64d4973cb478ac00be16e99cdccf6703d0581ab1bf5f1fa1431464e,true,true,false,true,true
+300229,rock,27842027,Rock outcrop,100.0,,85f42b1372b5072117f657571e0dc452d4efebbfa22c9d023735e9e92f8144f8,11ffc8c914b1bbe57ad5c7d51ef0ea321bfe66d7e1396b452cdf03c7207e6ad1,true,true,true,true,true
+326471,rock,29120222,Rock outcrop,100.0,,2ac759aa7a358fc1e6355169090d829ca60473ae1d6f730167162c436fa349d3,792a791c935a9de0fdb604cabb42086b3a7a356657793b9c007e7891d8974d89,true,true,false,false,true
+326472,rock,29120223,Rock outcrop,100.0,,ff804fe4d950de7cef0a6397341ef589e6b1e02ced6b0938d10399fa19f13625,16610856bc25af1908d8d046dd727769b7f02fe592953d70a7db7e77e6ff2b86,true,true,false,false,true
+341668,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+342424,other,28806910,Neldore,10.0,,80d00a699aa51f1ce15223ffd30ee7cedb1bf98c3fe4cf0a2f3409b2dc059541,a956e1612facb652b8064d5dbd47f72eff565fe30cf920e16196eec128134640,true,false,false,false,false
+342760,other,28806435,Yawdim,4.0,,f781e8da5269d93c6fe9fc8d2945d10d8ae7a946a86ad03e4865b3e2070e71c4,f1c4652c4e6ebc5386999aeb35f33422350e6c6e2e7b19f0bcbf12af28c2bbb8,true,false,false,false,false
+342882,other,28801526,Blacksheep,4.0,,311f87d90bd62de6b5e0912a9e1747d0188fb77c8097b8906223fbb040d1dba0,2bb536cf4cf1b408cb037fd7a6e8a70a7ef80fc039cb69e9bb016991ced87e25,true,false,false,false,false
+344562,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+344745,other,28805147,Cabbart,5.0,,70f57e0d7f7e56b0057d8f8e73669c98fc00b6f3571dc59033264467d0d33143,0f8aea8866facb88dedb5753d257055e426b8c1adb478ff3b760fc2561b35023,true,false,false,false,false
+344784,other,28809079,Cabbart,4.0,,78db304c1e4bee1495eaf4029caf1702b7a2079577586ff2d1a039585bdf857e,eec72dbbf18d9f5db2bb12596f6e880e874ea77377b51f21a8fc932a5cc47539,true,false,false,false,false
+345505,other,28857246,Lismas,3.0,,48897232c3356a426ee02cfd64d1b2c2943f4709cfb6b7bb7dc464df45c17b95,0e5c7b07f1f580cbe9a6b969de212cf6de7d6f4a81ec10ad4f9cb8c83c7c8d80,true,false,false,false,false
+345573,other,28855871,Lisam,10.0,,2abb8d4f5a5fa2caa64a9dc1a4c14f16b2ec63d1a5519850a4063e5a5a56ea81,862549f1cbc4d627c9089d31bfe23af07dc3236180b970f3cdc91cea2ca1b605,true,false,false,false,false
+345789,other,28857594,Worland,4.0,,831762eb37a99ca6234df8c650278d0033ee87cc72d72b4babb4f0aa4552c40e,2e8d6ad6df816bc51e15df5d54116e60a30ea904bb58524dbde753a57f17abd9,true,false,false,false,false
+345796,other,28857630,Lismas,10.0,,3c58047154f4e1c7a485dfee8beb9dfa469b444d0f9d735b9a8b70e1193b5549,fd8926cf8dd7855bdbebf68dc67412f25ede5dea38efbd99cd35deb04bfcd88d,true,false,false,false,false
+346139,other,28875512,Eltsac,10.0,,2d68009f9775195f3e4c2ad6dc66fb7b0659300178e8c56371b6d7727c10406e,7f75f8c5bff56b65d4a9d4050d8b790c5cd706e2ad7ca94de9fc338dfbb86ff9,true,false,false,false,false
+347087,other,28878526,Lap,3.0,,59e2652faedd339e96643763792d38f9620664f1b231e96af2b7d764aa209f2d,3a6829c155e6c1eab9f1f7b174f159f43c19618d369cfc10daaa1051989ca45b,true,false,false,false,false
+347134,other,28878701,Travessilla,4.0,,0ddcc72f64190502435d38dea30f44f40ac3b0a0300cc2f6385eda055cb0cb3b,2a0a007a64140bafd18937beb33fdbca8f21bfa8de88c829637414cda6dc03df,true,false,false,false,false
+347136,other,28878709,Wayden,10.0,,ac4be0a19252770c028f71bbb51f078fd1de74f6db8fd79bd970d83d68008dce,5ea9314df5f05fcf3e901b1a7a62c234cd0b354460da31a384244e96f82b3b29,true,false,false,false,false
+347981,other,28544141,Yawdim,4.0,,b1116c01c174210f0342272ac1be56e8937cb5fd39b72dac4bcc1514a48ffcc4,fc250f7567ccc45425db688ffb558557254e473a0460a8583bf2df3681b9c398,true,false,false,false,false
+349236,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+349500,rock,29011954,Rock outcrop,90.0,,66f3e58fba77b02dddc272293dec48723834c95e0082169ad572ed0a7c75119e,41e29606b6dccd6a5d6817c3e5787b1ed116aca53ddb38edbfdaaa95baf10248,true,true,false,true,true
+349675,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+350916,rock,29180709,Rock outcrop,90.0,,7d2a7c1bb35636eb7869e923b4480c4f108198630abb2e4ac7ac9d07726914e4,59dfd26d6c55b076d4dd6e773a36de407ab12092c00d3e7559df6d5f3172b861,true,true,true,true,true
+353237,invalid,,,,worker_failure,,,true,false,false,false,false
+353333,rock,28219323,Rock outcrop,75.0,,a74cea86febe53d51420739dba07d609862ca555756a6bb955b75a62bee2b1b0,0ce60a7908b8717e51527c0abf487a9f55d75b6ed761b39f0a075832834966f8,true,true,false,true,true
+354242,rock,28210861,Rock outcrop,75.0,,3a627efc5c855f92f1ad795a0eca0752f8cbce1210a32cfb209df716ca754119,1f344989da3751a893b2b7edcb2934cc37c57811a83be8b429de08396a40bd32,true,true,false,true,true
+355784,rock,28218111,Rock outcrop,85.0,,a775e078ad35c5ad49f1e6d23ff2af86fd0457daa3e338fa767e8226b40f3510,19eeb7c904880677e74d6a5aacc0aa5cf0fa99f4a0c771098ad3b3b81b62d2d8,true,false,false,false,false
+365146,rock,28110439,Rock outcrop,100.0,,48a1b272045de7d27c507d9be25c87b246e6f962ea9b6ff4506787729a5ec88e,bb79c25d13c731e3d2264e3365aab6e090b73f1fafaefe896252126520bd9f9b,true,true,true,true,true
+366187,rock,28120520,Rock outcrop,100.0,,ec6f2ce59129f815aafb1163d1cc48bb19e663c768a5f8fefe51dce7aa47e483,69ae19445e2b5dd006495adce95a075721cee91b208b3a5061132dfae7ed15e2,true,true,true,true,true
+369817,rock,28386764,Rock outcrop,100.0,,f3f6ff7de38dcc938d3727484c83f58cbe54ac2b34c7f16e6343c7223f38a97e,e7ce1ad2c76fe66fa9c4865350c944358f2cc11740419d34fdd45f405adcfa1d,true,true,true,true,true
+370425,rock,28394621,Rock outcrop,95.0,,e7fc8e153909281bad807fe8652159dfba355c51f28891c9f4b404a38ccae16d,cc95b4b59e0fa0fd94b1a182d53c45c0fd51bf10e63d16bf40eaf667d34c0600,true,true,true,true,true
+376377,rock,28432546,Rock outcrop,85.0,,b0b65401c9963e2cd54c76447c717af1f1ff66aee8213ca11a679577471638d0,816ff8bc747b3209a4cdadbfb9b87fa2b9c5212d2d639dc3dfaa924e1035c949,true,false,true,false,true
+382179,rock,28083748,Rock outcrop,90.0,,f95377ed99b63400c0c74820f485384e165a59019d1642d7e59851f7372940d5,49ff88e3a4ba519aec22beb865cc017571ccadfdf261c865e22662e3a645be50,true,true,true,true,true
+383475,rock,28179853,Rock outcrop,100.0,,caaef913a9361e34bca0476538f0429d6a9ac48a5bafdeb8b1b38bc7022e151f,7f1513eac2dd13920828932227b448f2b339f33b2fd18093226aef546606215f,true,true,true,true,true
+392394,rock,28790526,Rock outcrop,100.0,,aaca5a6cbe1a07350d761990dbfa43517c7830a284e741a417739df8cef791ec,ddf9ee60b9caf51127a289cc0739431311d40b4572a73df45566c918467c8db6,true,true,true,true,true
+417993,rock,28269969,Rock outcrop,100.0,,aed42b16cc4941958734d081850db7d32f830be74def6eee115019e186be802a,e4926e30dbe80336d3d7fb86b05ba6f02a9a5c2a47d2a147011b7391b7d2129c,true,false,false,false,true
+422264,rock,27999204,Rock outcrop,100.0,,cdec06cbe11d43fd0fabbd1fb6fe4b0e8ae3c1d5c2e2a52675b5e0dae2bf49bc,228fb6e577c50f0e469ac21f90c4e787ac84e5dfe13a4949502237791a25cc5b,true,true,true,true,true
+422591,invalid,,,,Validity: no majorComponent,,,true,true,true,false,false
+423202,rock,28327031,Rock outcrop,90.0,,e1e06d4c81da0748546a3fe9d61b7485f2a7ff677fa18079225fdf299e4139e9,9c4988982f6645a8a9bbea91aebdca1eadd1f25f0fe6967687566de8efd14b1d,true,true,true,true,true
+423342,rock,27996102,Rock outcrop,100.0,,0a8598a71f954025a50cf6d12669a3afc93329bd2bb22b1915b511bfb76014ce,b67154c746e9a97efc0da1ca74f4f8fcd65b45f2ece9e9fb7552cf8dd519d85e,true,false,true,false,true
+423747,rock,28011208,Rock outcrop,100.0,,81bcdabbeb90596ffe964257df6ada878ff540be871f6aa3761350a0d2ef3020,f3a3917d9122d45b13311250466cf2bf24744e283fac8d6d45896bd233d4be0c,true,true,true,true,true
+425551,rock,28007170,Rock outcrop,100.0,,301fc2ed0aa47b465046f1dae327f5ff91a5d8d8ad84cf68bd09bc915c493104,5d61bd502a0e26d781d74dcddb79782badbac3dfb4ecfa625692a1840166dbaa,true,false,true,false,true
+426367,rock,28396588,Rock outcrop,100.0,,6738af3115ec467899269a8904628f0e0becd5e75a6d8426db5aabb30766dff3,9be1d3e866af008104396c5b81471f3a16ab628552713c30aa3d99937597f128,true,false,true,false,true
+426555,other,28509978,Plainbo,7.0,,5e5404a06683f0a4b51cdb7aaa0068ef2bc5ae330ad334e184da636d851faba2,8fc4fdd81c99724fc86d60cf67402e966dc40bff97590165198d18cd0d58288b,true,false,true,false,false
+428040,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+446072,rock,28230540,Rock outcrop,90.0,,63882c3e24deb8e58671de167746743d4ced75b477011ab92b20eccc5576ed5e,9fe329dfb05f7c1b70cb041ce540f3bc82fc5c46a553bf9bf2ea1c96e175ea8b,true,false,false,false,true
+456513,other,29284783,Tierra,10.0,,296370c3dabecc60f6ac03cc3fe31c335fc0e81a00216897594820d15fb9599a,980324a2f52a34dea8f4de268b9cf71aaa4bb286d5181333fab4a383e2bd2aa9,true,false,false,false,false
+458828,rock,28568800,Rock outcrop,100.0,,b52047b09a35958f32d5ef332e3fe85ffdea5cef726ea1cb8def6ff6cb6b18ca,8dae1943b893959e4fef31a96169cbbc7a7f68750d1a9893cd6797e779d2822e,true,true,true,true,true
+458999,rock,29307499,Rock outcrop,100.0,,b0d20518366f2e48cd00787abf74c893442afa56318d25f4ff8b24f3e574525b,57ae537d6e803b8ffb4a86468bb76f4bafcb87adfe0cddf3c3d4bb2baaaf8097,true,true,true,true,true
+459125,rock,29083585,Rock outcrop,85.0,,739491aeecf6c4815275c0e732a42df0f9c1c58f232f773bff624323923f5f3e,06bd0b145e0a5913370c4318d63b2a4e102e9c2608e01a0edd76909df82e5c01,true,true,true,false,true
+460343,rock,27932735,Rock outcrop,100.0,,9c5216d39dbee652e3c711475af02810e8665f2df068c8d1ee5c67aa10c50407,64ee2907b05086df3dc97142d8782401d9e15535b260f9f58d82b9ce6baa13fa,true,true,true,false,true
+461072,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+463617,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+463874,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+464050,rock,28673818,Rock outcrop,90.0,,ae40e25bc9b49b1b7dc2a25b276dbcd8a517154be6d91135e37d9b3b78ead0af,307dd5676087ea5a1981dc4df382d76126b8bbcb05f8a8b773c0b1851b5768e3,true,true,true,false,true
+464212,rock,28224258,Rock outcrop,85.0,,07aefb84d63bff419cbc214582535f101c351ec874719126467ca1d3fcbdc873,29b0bc4d781ec7e30877dd92e4be9dbef5e1df9e0f1470f1396f018ca7efe1ad,true,false,true,false,true
+464673,rock,28257002,Rock outcrop,90.0,,58b4c9650e90087120fb1ea58dffb55cf5d9a31736c000b3ffbfe4007f2e08dd,9b62756d362d07ecee73a4fa527b263572367df4117121d7904c4481f5941190,true,false,false,false,true
+465057,rock,28318715,Rock outcrop,85.0,,6c7d57c1e53bdadeef91c774ba602b6af0ef6469826d26906959cfc9d9182cb9,f4bc71659ac84b4d0352ff59ad0e139076362fc703414b04cb9b66b8b608d7e8,true,true,true,false,true
+465122,rock,28332994,Rock outcrop,90.0,,d782e878db23319808ac47a61b75da043c9fd2722357727f53b5a6da12804973,a7fc2373c0b525015e8ea44feda7ed47efefb9787f2877039f0e937db51a2ff9,true,true,true,false,true
+465183,rock,28338607,Rock outcrop,90.0,,4fe865da65233b503329bfd905ef1f1a5dd1d541d876b06aaab47a7b35903816,bd6355a060f38c3018fda860896bd2658ff63e6fe7d69df3dc3c2b01072e5337,true,false,false,false,false
+465378,rock,28731117,Rock outcrop,85.0,,6ff3a77ed37f8feec8b8ce7afe1c5271de00111f2840b9cec2edb13482aed738,3123f509b38efdddbab75c8718ae6384c7d08c1b31e250d6e588f6e847d815a4,true,true,true,false,true
+465510,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+466087,rock,29090186,Rock outcrop,100.0,,5afded7cfd117f77e43eed1f6517cc74b02fa5542a80934a00b53fa0ff0d636c,240f4b174742159b4f226183c02b13d1643d66b7e2770fe855422c1233ba9030,true,true,false,false,true
+466388,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+467441,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+467925,invalid,,,,Validity: no majorComponent,,,true,true,true,true,false
+467979,invalid,,,,Validity: no majorComponent,,,true,true,true,true,false
+468217,invalid,,,,Validity: no majorComponent,,,true,true,true,true,false
+468371,invalid,,,,Validity: no majorComponent,,,true,true,true,true,false
+468532,invalid,,,,Validity: no majorComponent,,,true,true,true,true,false
+468856,other,28536340,Moentria,5.0,,069f4fec561adbee7b484872404135243eefa003d5510769db70723a4cc5eb55,43591c4df67d6211bdadfc493a0df375e6c000d1afcbb95c02ca61d127c68b0b,true,false,false,false,false
+469334,other,28788333,Moentria,5.0,,2113c320f4e0c143b9e62b05017c75324de46a506272831e6eaab1f6d10ffb08,0ea8ae2b111fd1087614692bc16144781e332c16ffb5baba3ade6db73aa0834d,true,false,false,false,false
+470306,rock,29102267,Rock outcrop,70.0,,aedaccbe95eb43ca40774880c3f65314831355e454c3ad83c5c68bb7c2878a85,a4bae2da4fd08aa1916db0308a8371aeca2348e079ba4bef6bb132c1b30bbf3c,true,true,false,false,true
+470846,rock,29108330,Rock outcrop,80.0,,d41f766b3b36310e7baba17c8783bba8e4775eb045bf672e19b1d51b5307e424,a314b0deb704824f5e2942d69229b1b1460ccc5062ae2e3a2cc00af3671da8c9,true,true,false,false,true
+470847,rock,29108335,Rock outcrop,80.0,,53cfc44bb4b3319aaf69c0e8835d71f8f73b14a8abe3f6a68eec2d9946def151,1a7aaf84a870813eb744c95942a80d5b11202de4927ccb3990e4278dee1780e8,true,true,false,false,true
+470848,rock,29108337,Rock outcrop,90.0,,b997434c657a8110b31d072e085d68e263f5893f2029dbe0a41dbdccd9a5ab30,09b67b466d83bb18988005f491dc76c4fea9c3fec3f33e93a3a7d4699ef4f066,true,true,false,false,true
+470849,rock,29108340,Rock outcrop,85.0,,e37f28632ff60a9ce870df113300ca7f5d5c85f8c65c8412ca54108afeafd35d,4190a9a23d10625a6cd242af056fa3054cb6d370ce45d51099312265e0ff87b1,true,true,false,false,true
+470850,rock,29108343,Rock outcrop,80.0,,f308767f0329eeb3a5b861178bbde2b6536faec300c8738f78f2668543eda131,9cd15404081793a739731af1e34b0ec9ebf6a2350370b0651abe45c319d7993c,true,true,false,false,true
+470851,rock,29108348,Rock outcrop,70.0,,0ea558e622814c0553bd650ad5b196e16216a1379153812230fba272caff33b7,d4014495e0cb2da645b4ccd25e40c0610d77f389f7ba03260d9440835305d3d0,true,true,true,false,true
+474425,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+481459,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+481643,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+482595,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+482813,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+484795,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+491571,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+496513,invalid,,,,Validity: no majorComponent,,,true,true,false,true,false
+496647,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+496827,invalid,,,,Validity: no majorComponent,,,true,true,true,true,false
+497032,invalid,,,,Validity: no majorComponent,,,true,true,false,false,false
+497416,invalid,,,,Validity: no majorComponent,,,true,true,false,false,false
+497417,other,28309587,Baller,10.0,,32ff8d1ee4197450bcddfd73e752a63792f0ea1386947185ee6ad77cc198a374,2609e76562333c2ac228428ca6da0126cc1f0252c24dde4e83d5da97b0235e20,true,false,false,false,false
+497602,other,28364688,Juget,10.0,,6f13438c1033e2be86f2f059d0427bd1444f54d0b9fd1d6a68d584b1bf27de51,7cd3d8aed9826fc202b04fc36db2c7b86c7e07739a1125d54168fa0866a8761e,true,false,false,false,false
+497746,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+497817,invalid,,,,Validity: no majorComponent,,,true,true,false,false,false
+498083,invalid,,,,Validity: no majorComponent,,,true,true,false,false,false
+498224,invalid,,,,Validity: no majorComponent,,,true,true,false,false,false
+498366,invalid,,,,Validity: no majorComponent,,,true,true,false,true,false
+498491,invalid,,,,Validity: no majorComponent,,,true,true,false,false,false
+498673,invalid,,,,Validity: no majorComponent,,,true,true,false,false,false
+499285,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+500890,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+501004,other,28306681,Teewinot,8.0,,b77830661a684e90d846e3254314e3b1503e592fdc7726086f20a3a1e6d2f050,23303d17902e7e1a079e99447a28b27dc0b50e61807f03e610523d75d2ebcc05,true,false,false,false,false
+502140,rock,28447231,Rock outcrop,90.0,,2e38863f939cfd03890975bfde08ad51143fbb0fe81cbfd786d4acc34af38337,90a621991865a8867de50155694cf1f35b691358ab77d64ad2e3b05629430c0b,true,true,false,false,true
+502388,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+503231,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+504549,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+505200,rock,28456723,Rock outcrop,90.0,,1e16c86ab943452d8e32d9d318ab0f69fc578b52b4e7a18c390d0c37584d1b31,018b2c3ed48c68c12e1b93bb86d26f7ebc04a29df5b385b649a9eb4333c50f80,true,true,false,true,true
+505465,invalid,,,,Validity: no majorComponent,,,true,true,false,true,false
+506270,rock,28545668,Rock outcrop,85.0,,68186e86c558033f711733d0fb7b4dd96d9cc0dbf9a3f2c38182f5b154358fb9,e899e168d2f76aecae79e7776f19903d97a1c1a42bbc7a4d881d81fd0e702577,true,true,false,true,true
+506618,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+506775,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+507881,other,,,,,8944fe51a4e407174e32dc21edccff1c2953f96a5af2d7578b1c014357494069,8a88fcd5ce72abea0d4a56b70220f78340f34e7b86ff3e7834157cf734054c18,true,false,false,false,false
+508207,other,29080940,Agassiz,3.0,,671e26ae240c649a1315db701699d5680987a7d154a2450749b0432d6a4d7716,3a1bf150de96a314287cd75ea66b57221603c0904f02d127b969bf9e653d3999,true,false,false,false,false
+509544,invalid,,,,Validity: no majorComponent,,,true,true,false,false,false
+509545,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+512460,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+512721,rock,28436827,Rock outcrop,90.0,,730c2b616db9f14f9ca3d6300a36a7880045649bfa26f5b2bb6434e09520b242,3cc2be0a72886d5f3adcad60c934a6d1e00f730ba81adc26d06d99b3bc0658a8,true,true,false,true,true
+524981,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+526971,rock,27883247,Rock outcrop,100.0,,2a9e2ca4cbe167fde7b94ec76fe5f0f64833d718c7e7b6407ebd1bf450c1ada2,8feeb8faca77d5f6e686e89629580e53df92dd808451f2b5c74e686f442c56d4,true,false,false,false,true
+526980,rock,27883410,Rock outcrop,100.0,,5261fba75ae55584164b83cf6d1726357599837e48da9f05973ffa6568057a0c,45b94640b8614aa83243cc07e9226dbe9c5df90c639fe5b65b865b21d4351b60,true,false,false,false,true
+527027,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+527122,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+530880,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+531404,rock,28239361,Rock outcrop,100.0,,46185e404a1477bd0d525c049167fec5b5ea4e726cd2fdec2cd3ed2a9125f4b0,7fed43bcba121fdf1f33aca777d39f6cacd10431fd38bcfa693796d95f3c0398,true,true,false,true,true
+531783,rock,28237668,Rock outcrop,100.0,,c6f1bc20c509136ec9f19e8d38d1da418a831087d158219deca7f78124db8344,fd318c789d2f91aef455cf1fc71f2ffc96c7bd382c97ce2f1d0bb5fae71cf9ce,true,true,false,true,true
+549783,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+550214,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+551824,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+558453,invalid,,,,Validity: no majorComponent,,,true,true,false,true,false
+562972,rock,28238317,Rock outcrop,100.0,,f860ae719178f413eac4b39133b3eea8868386b019e19ab67f05b2e447d8567e,c4df13a12d140217237ed45ecf5b1f2643ee14c27fd2192abce02e50ecc7077b,true,true,false,true,true
+565036,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+565586,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+566495,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+566616,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+566617,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+601826,other,28258807,Cedarhill,10.0,,00735353f45d2092948edd8aa30beb538d125667dc095b6e46f9583cad131029,f65284229be7189111f48379eab4a1a45c7a1a092f5da95ed471d4cccdb3c240,true,false,false,false,false
+605084,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+617084,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+617094,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+635703,rock,28700122,Rock outcrop,80.0,,1c293f2d71a444dee218c9016074c303b74a7aec47b596e6bc7a096ed3b08e96,6ef29fb3a60057dc7671ec03393f0f03321af32c47100ef9d373015e31373ff2,true,true,true,true,true
+648180,rock,28178793,Rock outcrop,100.0,,ef186511dc9da2d9a166cb4abd594cd9321b93454665706df0abd2449ba7f5e6,6b6ff90d5a667a7551b9204b9cfc9a2a13b63ffdd2608c131e7429290738359c,true,true,true,true,true
+656064,rock,29142256,rock outcrop,90.0,,c7c2d9bf95fe9bca5acb65146b9cb517f40d2e7e8b712da8a1991ac3e7f746e8,c44198b23e256e008c45f87e5aa9bd42f076e4681250433a91470dc3e91367cb,true,true,false,true,true
+696629,rock,28694506,Rock outcrop,100.0,,1edf67f6e25bd79e01da8f45ab3faa867b34cc5ba7e19856d856c681f3ac317e,57576d3c476fe94e04a74c9716928f1f8ae64f0b735546ed1da2177d5ed8382e,true,false,true,false,true
+708906,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+737665,rock,28455755,Rock outcrop,80.0,,448dc6b3c61dc13d2e7e302dba0fefd2159859b4e73b47f4d88056bd46885b02,456649ebcf442decd57dfe44ef4eb9127d7ee6ae76d061c3961f03404f447aed,true,true,false,true,true
+763017,rock,28365691,Rock outcrop,90.0,,53870d734df559f60ddc71aa1823de9bcb7a9077dfad99906f7ee04e0fa1012f,586cca3b01ed91b1bd2c1ef43802fba6693fe0bf7d7dfbed814433fdd389a5ef,true,true,false,true,true
+765512,rock,28579701,Rock outcrop,100.0,,07d75c96f63a96f1a8d8e4b3b9bdb9689832aba361bb39b9ebe8faa1de870b6e,fcb6b5f770473665c6072d8909cbba3e72a3a23d1100b543e7b8c41314f2f735,true,true,true,true,true
+779494,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+800728,other,28265550,Arcadian,1.0,,e7dc1c8cd9febd324e254de579dad34d8ec2ae652eb9688d35e7c0ed3bac055e,f8ca2e08b5067a2ee31dbaedd0838156814afa386835bf6a56f016d3915143ac,true,true,false,false,false
+816880,rock,29275850,Rock outcrop,100.0,,baafcd84c6154aee3e6d3b90badc6270a24bb90792341a78619bc6f58c4b11cb,b38d0f298070dc960c9d353cd619224c978849d2bc0981455c2f44b671918d4d,true,true,true,true,true
+1018607,rock,28245059,rock outcrop,100.0,,8378618a866562f66a11e9c7445aca196e80a8904c6613d10549344eb29d48ed,4be85137f234f8f6d6162622c43bbbfbdedb02177eb0f18728e7cc7f39abad5f,true,true,false,true,true
+1390164,rock,28212240,Rock outcrop,100.0,,b3201e300e06e515ce3b3a6a63f16bf494a20d9e13f2fdef91f249fba4e7eb90,eee194794218865f66c9a6e9231f40de470347b21d4db18598ba6bad55894bba,true,true,false,true,true
+1397911,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+1403503,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+1406248,invalid,,,,Validity: no majorComponent,,,true,true,false,false,false
+1427771,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+1444045,rock,27848685,Rock outcrop,100.0,,4cc10d7ea1739a31260aefa876521cadd7ba8d3048f92f77e5c3687ae9e47d69,b8ca270f2290bb2bde7a8f337a9ebc9e8221b79f5bbd05fc3fd271510c00f5a8,true,true,true,true,true
+1455996,rock,27921902,Rock outcrop,90.0,,053b2cdb4a91e8a1d32cd0a2dc416492e44e09ded56a100b1233bc3a31c8a1a5,95fcb984d7def76f4a48dbb2a19b277bbba14408bc82cec38b20f7010c1d1170,true,true,false,true,true
+1476718,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+1483384,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+1542453,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+1585946,rock,28257333,Rock outcrop,100.0,,ed77d7c8bf90715ad0f14c4bb7fa020c0efdf3433919f2bd503c947c18931abd,a4fef502de475295e073a410f083c8e789c73661cda56cb7a3afaaf4591f3240,true,true,true,false,true
+1600889,rock,27939365,Rock outcrop,90.0,,c78a28ff078b152e525864bc9c45e5789aabed109efe71477b8a8ce91a2e88c9,266f9ec5f4178d8383d3db6475856053f07db919957612fd5d0a1dca6c60f412,true,true,false,false,true
+1652062,other,28361776,Ellispeak,45.0,,1644c057c677138e24b6d06f60219596d186e995109bfafabba7aca2c944714e,046e23475ea9696b11372040761fe4688b09bc5e2f8698c2a692d9e0f0c6941b,true,false,false,false,false
+1652105,other,28361995,Melody,55.0,,f59cc52a313294833bb1e4189811bcc8e7491daed6adf1ddc491f83957d663da,6604bf424da66bddbba1f37d06455468d201d9d4b217c641aab29c15ea82b952,true,false,false,false,false
+1652135,rock,28362187,Rock outcrop,90.0,,a0740e619d2b1ae224b3d68d4e14a89ddf16d8234c4e9d0c8bafbd63b56a2c37,a205c609fddb3256e9ea2fec3de25047a0f5570670ada90455e614365cfd6afc,true,true,true,true,true
+1652136,rock,28362193,Rock outcrop,90.0,,a09311991d37cc2eb2f93b4ad871d64ca064718455d94c58e22b2421219419b7,022cad2476d3dbfb12ac0ba06a7c3e20cfe86b80c0748dbfd4b262228a3aaee3,true,true,true,true,true
+1708041,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+1868228,rock,29109174,Rock outcrop,70.0,,3be36ea75c89a58d26ab10a9cf6bb5ae980d6df438935c915a26004830d6c7e5,944c66b76f7dc4a170c69698b8b7261c26a28d3111d935f13197016942b7f4f2,true,true,false,false,true
+1885405,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+1898887,rock,29106210,Rock outcrop,70.0,,3b52de0f95f8776549c391706a8ea32e3035d72d0812ef1a32704213d859205a,84c256bcd7758e892e80751adc97448ee5a96e14166f9996d74e37c657007c54,true,true,true,false,true
+1899877,rock,28859697,Rock outcrop,100.0,,0999474df6ed57dc966edec74a05f4d62bfbc077c71c796f108f22a0d2763991,ce1dd76c270cc6437707085bb85a4e046db1ff0f3854c94f2c60e674e0b653b3,true,true,false,true,true
+1905809,rock,29103479,Rock outcrop,70.0,,b7e3b3317b7175ade368bb94eec4ef959089b66bdad56deb0afa7b6a0dfaf5ac,f0b21c9025ffdeb57221cea69580e5dc592a1c339cc11911ce8198e6009fa78e,true,true,false,false,true
+1905962,rock,29103824,Rock outcrop,85.0,,2d0cf91436c97f9ae063d6bd0f324d8537fd1159d9b40258b8a87f6465bd531d,2e92e673320253890bebb3cbc75cf26343b5686c0900945749a313a2e8e01b8d,true,true,true,false,true
+1905996,rock,29103893,Rock outcrop,80.0,,07196bbc527a4c6e0de5224dd07c043fe2b454773fb305d265b8c31ae9e73934,cb1383fa8727667a63c584844d04acd49f299d0f94697b4665528d7c8ed33858,true,true,false,false,true
+1905998,rock,29103898,Rock outcrop,80.0,,370a516b2789d11f7a0754f9fb035c0830c1832fb2bffa899ac0d2b395ca4493,d4747add12141df1d9741edf949989f0e9ef1664ef3548ea9385fdc627f29d9e,true,true,false,false,true
+1906000,rock,29103901,Rock outcrop,85.0,,7be082fd64e26b2f1a4a802529697c1a4cec87cd8dd3b4ce956e5b4f4b04e6e9,529c13a2f6e4d49e6585c88686d0fef39083f79cc3fe9bc05cf454872d9fb36e,true,true,false,false,true
+1906086,rock,29103906,Rock outcrop,70.0,,7900f2818e11dce203388ebb5a2f4068ff26c93697f8c43581e3f9dff7ac82bd,92360a526cfbc45326f9139c39a4d6424b8b10eede369db4b84249044142cc1e,true,true,true,false,true
+1910060,other,28651003,Pinecity,5.0,,d5270ce144ca4a628ca1ac8536d36d3b830ac396a44b57f8beae0dec8f2063b5,3d5d7e7d4bd367d73b11a43e171325f5204f3a4babe6874090ae5e292d35223b,true,false,false,false,false
+1949750,rock,28023632,Rock outcrop,90.0,,fbcac06d4f94a6c16078c39b3042ab2fc4006cff34ac1f916fd08e3d99c13488,244c666422b490583fd742f47be3222cd833c1f39f34a745644bb43af5b4302e,true,true,false,true,true
+2027309,rock,27818610,Rock outcrop,100.0,,f645dfb4da0b95c5e43a78a5ae298d966144069b79ba46d3288487abfe02841a,aac810279e327ad8a6a13253c2bf6b9c040096dfbd1a2b6540ebb50ad974c0d1,true,false,false,false,false
+2229995,rock,28322654,Rock outcrop,90.0,,81c9847e6aa97a189a5f3c8678cc95f58b2a08612af280bebf3cf86527e47901,747795827014edeeefc3a8c7803aa02f23a513a453ea2f69053362222244f8b8,true,true,true,false,true
+2230135,other,28731732,Canyonspring,6.0,,e4531f4a20d726f0488a33a6b43781813bc6608d31d728775bb023be84fa2b39,f9eedfd82500197eacf56f63eba609b44e61830b9bbcc83f49e47d416b2ce7ec,true,false,false,false,false
+2370746,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+2370766,rock,28337885,Rock outcrop,90.0,,40b6795518ad7c33d75d96ad67c0367c7d9414347c7461e03c3830643141a5bb,5721b767ee8b761a53cdf5a186f6208b5f09157743ad16408ff2e0f681150ea7,true,true,true,false,true
+2370782,rock,28337930,Rock outcrop,85.0,,9f7beeb36e831c69386183c7b8f7f2cd82628195043f0232da1b7187aa6ade3d,8858198a88b0a163d8f855a84c94f53e54bafbe211af8ade31ed1d3e455074b0,true,false,true,false,true
+2379495,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+2379800,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+2396736,invalid,,,,Validity: no majorComponent,,,true,true,false,true,false
+2401240,other,29177030,Dekalb,10.0,,04cac80b067fff50d0209c0a1abb232be015b49b56a5fe8e36441ddd967da74f,db1f421f4d35ff64e3b110aacf6c93c7670ca2a631d034b1dcf7d1c56ed62ad7,true,false,false,false,false
+2437539,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+2437541,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+2437543,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+2437545,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+2439156,rock,29139734,Rock outcrop,100.0,,b85495de667f0297fb1f3728e95898cbecb9cb40c6b3ee69d42b9ae56452e419,ed0608bcc608f3e06b9e4fbfd0011f5c40f6686d8d6545679fdd8ead3d89b330,true,true,false,true,true
+2483983,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+2515359,rock,27843478,Rock outcrop,100.0,,9be08c495f12cf4a9717d3f855e14b4af763baf74100e1bc699c501b278d3fec,48361f8c5746aa727dfe4cf8598b1ead48e2a0c60ae7047a151fb48a3f2d66ee,true,true,true,true,true
+2518396,rock,28337202,Rock outcrop,70.0,,fac202b339b2c508bacbdb59c24647e8d5852c5cea8188683f44f75a3208a988,8b3132048849970553aa1b1828b2333bb42e14878f6c3a686b25cb898760b068,true,false,false,false,true
+2520212,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+2572337,other,29245925,Wint,10.0,,89f5b7a7a6b676f8e7c4345992742a3fa59f7ff192c277450fe2e07e9cc5c75a,25c8402ae8279861e56aade1f400da640e3a3de9f1f48f5844c149b0e44b5565,true,false,false,false,false
+2580500,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+2586481,rock,28272443,Rock outcrop,100.0,,b240c8f179bbf0795355df1107f396f507f9868ec5a065b8203370e40fc65eb4,4fe36bfd09b9d00a8498849b9be09e9ea610176e93f82f35ba068c4a65552811,true,false,false,false,true
+2589261,rock,28485438,Rock outcrop,90.0,,eccee186682b00ecd792067d757fd19f9c049097b7add74fce2a248366e37fc2,279984ed5c88dd572a3bd07be18db023ae273f9e6151b9442b4460aae046f297,true,true,true,true,true
+2625839,rock,28364520,Rock outcrop,90.0,,e8bd3512a3db520d91c9088be246884dbfb7ef39401f96ccbb2ada5bae66d05a,9d799fec1f4b85ce208c2a32004575aad24cd44118c357fe58053f237816498e,true,true,false,true,true
+2639107,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+2677437,rock,28586056,Rock outcrop,70.0,,75660dc9b8d0d41fa660c044959f5d9824585ca7ee958d94ebdfcb8f64ef1e02,e423c18e1000c007a3b1bae63e796688bd4fdd8571be85d08f136a2fbed50a31,true,false,false,false,true
+2677785,rock,28343977,Rock outcrop,70.0,,3ddcb77085b1c7a2a873f702680c240b50d7fe29d5fcea14aa28879b9b75fdb1,366dcb18aef8658b127ea7f0aec2e5279285bd4fa8f3549a792b7baab1a7e68f,true,false,false,false,true
+2677786,rock,28343984,Rock outcrop,100.0,,20391124739aec86dbfcf541852356af534f315c41bf31bb64c4a876043d66f5,743badb699cdd3c16dfc1a6d3e37e176ce6185c671ae9f4dcef972f0ce2f9fa3,true,true,false,false,true
+2686342,rock,28161825,Rock outcrop,100.0,,ea1cf68aaee79b9d9ba22187e821a0bbc6e194d7878ca8b577f6ea734a0b3143,174f3072f5678e6f4478c6874b20ed5f9a11c214bf4aa1ac83da1fc7ff04b6a8,true,true,false,true,true
+2686589,rock,28112089,Rock outcrop,100.0,,8b18760cad2fbd434b51715fcafcffdba986f84a0721a5e58d2beb50403964a6,e10d257eca41a07d7e96305de041b7e854c597c74b9ac780cce5ab0d9b855be5,true,true,false,true,true
+2711044,invalid,,,,Validity: no majorComponent,,,true,true,false,true,false
+2745796,rock,29140781,Rock outcrop,90.0,,c9d35b3b2ac86fcdad02992edb5b335c8bed430001261d52dcc59da99afabcbb,57e2b76bed4d71e5042d1ac4dd835d0916d497bdf05903d916e0003b775c68a0,true,true,true,true,true
+2747850,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+2770199,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+2777248,other,28349635,Typic Cryorthents,10.0,,b40895542919ae12a1460be308c91486197538414a9cae1a8c04ce7616b2a6f3,5f3802e7f320367669291cae7d080298c4b963c1d3c192b5837000b7ffd305e9,true,false,false,false,false
+2777249,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+2905855,rock,28474977,Rock outcrop,100.0,,7e2c9c854324c8aae5dd70d66c1482a43530e4fccf4574292f94a2d1c984f240,da40db4819921db8da8a3ac440e98aadfd9d8113feab3ea24d324c45263cfb9b,true,true,false,true,true
+2911437,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+2911778,other,28703396,Lunada,4.0,,b0bac856ce2597d84a22e069fc64e67ceb5838194cfff5660d841404e3117406,ce7f9ed007c00dd4e8f36ed25c815222ac510830c24ae1454f0ddcf16fdcd0fd,true,true,true,false,false
+2927438,invalid,,,,Validity: no majorComponent,,,true,true,false,false,false
+2927457,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+2936754,rock,28129267,Rock outcrop,95.0,,ff136bb83284a99e238666092d972b52f330629fd0aa1f37c28dfb96df728a91,cfe7fcef0f9fb1501d7d61e1c5bee3fe3662c4930c3863182a3949d5cb076e2f,true,true,false,true,true
+2936838,rock,28128327,Rock outcrop,100.0,,029803d34d51affca0a6911e11bbd60a776c61909dcea1b8756ab7a6de8da390,f4a9ce499a8e9938d6edfb656700f15c88dbc0d939ec5886d625b291f01d276d,true,true,false,false,true
+2942444,other,29134514,Vessilla,10.0,,37b4bc22c15b9117d431617f49840c0211b7a371f7fc2206d40c920a97ae9968,46fb73a86f1026067bd0bcb39332f2417af9c6e891d429acc9080f9a305782f9,true,false,false,false,false
+2980899,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+2980900,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+2990974,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+3028999,rock,27843614,Rock outcrop,90.0,,7c55f4aea021a3f064cd6d088c4aaf8b45e5df65f6e68a105a1e2adce74cd908,8303c845963af5755b92ba4bc3f089902e92515ffa6cb3683df091e6d79acbf8,true,true,true,true,true
+3059687,other,28688290,Olf,3.0,,d034831204c39826cfa2d6e3cdb867f10fa6bc23b3148a7d176b81cde48fd265,c93ab7b497c1963390db89cf32714e0d4dd7dbb3f7590d21c2bbedeacbbd11f3,true,false,false,false,false
+3114492,rock,29175132,Rock outcrop,100.0,,6f71764a0d3a313d02411ee5a045f5f29416ab2f08a9b215ab44dd0ae5058ab5,666aa137e20a67dead19cb36292e66349d7ab621b4fd17d6034a08a6713b6be8,true,true,false,true,true
+3120692,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+3120694,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+3120696,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+3122458,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+3163559,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+3170452,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+3170506,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+3173295,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+3173361,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+3194111,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+3202636,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+3210249,other,28309803,Juget,10.0,,c76cb212abb26f3d3603d2ba003bf4d6d06917e81b4c4f962d65d6fef7e04999,98f32be6cf741e32c3dcf15c7628c17b5b7842ee908c6583913f2d7a5cc862a7,true,false,false,false,false
+3210303,other,28365428,Juget,10.0,,946277835db7e0c8b41971194f47e297d78d02bb6f3e42ea40328c9c986e0d26,7786816d8016f3f10089ccb249f46f29a801d4dee99e10b3f004a5c39db7afbb,true,false,false,false,false
+3231036,other,28323013,Typic Cryorthents,10.0,,b38f83893c2b09265eee064bfb57fc761624af57a2b1398e4c7e94cc55ddf8b1,804c398833996a9a3df2cc7ec3ae942d2f7fde0394cc0ed8f1e318c3f0ba78e4,true,false,false,false,false
+3231047,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+3231092,other,28338114,Typic Cryorthents,10.0,,efa74104f7aead3cdcffe83e94a83d11d850f2df055d6e21da11ff3ce3724a0d,1c0ca39bb73ebe20e13f7b5fedb69f9102a83d97f47b3584824a102d0f1c19c1,true,false,false,false,false
+3242434,rock,28477475,Rock outcrop,100.0,,093f04c0d777c3b6717559fd0c1e88e67eb3d65245fdd085aa81da78e32053c0,1050e894f740f351ac040c54997ce552e54424016b296e57236b1d660016f4e9,true,true,false,true,true
+3384494,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+3385470,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+3417641,rock,29070773,Rock outcrop,100.0,,091a311bbd1e4f443d920a8072b8612c9b73c728618b491082ff822266ae682c,6ef5c6a9b3f1a1226bd8e6b5e7ce86177a78d0507924638b7cdf39f58d1c7026,true,true,false,true,true
+3423235,rock,28459684,Rock outcrop,100.0,,fb2f6b8470805e8158032489019d2fc83681f16242e1c4165e48f585776745a5,88c2925e9c95ad9a5e604b2920705d63681bef9975cae4499558762759dc7d85,true,true,false,true,true
+3434800,rock,28159899,Rock outcrop,90.0,,e8d95816cbd7d8a957f85039282795a5cfddaf495889c40e150f5e51a515907e,d69e0d6ece397b9c3cae22ae8920fb1589356b2eedfe1cdceaa8d01bc31ad931,true,true,true,true,true
+3439533,invalid,,,,Validity: no majorComponent,,,true,true,false,true,false
+3439550,invalid,,,,Validity: no majorComponent,,,true,true,false,true,false
+3441793,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+3450393,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+3450420,invalid,,,,Validity: no majorComponent,,,true,false,false,false,false
+3477705,rock,28815762,Rock outcrop,100.0,,4adbc0eab3f593c6c4e2b06af545f1feb88cc745e846d60a3d5b5978bee440d9,378b01af3e506582251e0c43457ba085ba8f5148bbbbb8bf2ef96e6ba3425ca3,true,true,true,true,true
+3490474,rock,28073375,Rock outcrop,100.0,,c60c0038d47dbce7ad9ce0b849c98adb5dd0af2e0aaa46d2426531cc2856bac4,37dd53d4db60b8fcde688db085a3196d3bd476b37b75c3ccab7749ea393d4151,true,true,false,true,true
