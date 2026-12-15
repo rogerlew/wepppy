@@ -62,9 +62,9 @@
 
   {% if hasattr(wepp, "tcr_opts") %}
   <h5 class="wc-heading wc-heading--xs">Variable CS parameters (Experimental)</h5>
-  <p class="wc-text-muted">Download the
-    <a href="https://github.com/rogerlew/wepppy/raw/master/wepppy/wepp/soils/resources/ChannelCriticalShear_Vs_ChannelSlope.xlsx" target="_blank" rel="noopener noreferrer">channel critical shear spreadsheet</a>
-    to derive values.
+  <p class="wc-text-muted">
+    Use the <a href="{{ url_for('utilities.page', tool='channel-critical-shear') }}" target="_blank" rel="noopener noreferrer">Variable Channel Critical Shear Calculator</a>
+    to compare curves and choose fitting coefficients.
   </p>
   {{ ui.numeric_field(
        "tcr_opts_taumin",

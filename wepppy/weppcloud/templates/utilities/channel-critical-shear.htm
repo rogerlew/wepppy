@@ -1,0 +1,92 @@
+{% extends "utilities/layout.htm" %}
+{% set description = "Compare three curves to see how channel slope affects the shear stress needed to start detaching sediment from the channel bed." %}
+
+{% block head_extras %}
+{{ super() }}
+<link rel="stylesheet" href="{{ static_url('css/channel-critical-shear.css') }}">
+{% endblock %}
+
+{% block tool_content %}
+<div class="shear-calculator">
+  <section class="wc-stack" aria-labelledby="fit-title">
+    <div class="shear-heading">
+      <h2 id="fit-title">Fitting coefficients</h2>
+      <button class="pure-button pure-button-secondary" type="button" id="reset" disabled>Reset to examples</button>
+    </div>
+    <p class="utility-notice">Your browser calculates the curves locally. Editing coefficients sends no data to WEPPcloud and leaves your project unchanged.</p>
+    <noscript>Enable JavaScript to compare curves or use the spreadsheet under References.</noscript>
+    {% set fields = [('taumin', 'Minimum (N/m²)'), ('taumax', 'Maximum (N/m²)'), ('kch', 'k (m/m)'), ('nch', 'n (exponent)')] %}
+    <div id="coefficients" class="pure-form">
+      {% for example in [(30, 75, 0.01, 1), (30, 75, 0.02, 1), (10, 100, 0.04, 1)] %}
+      {% set curve = loop.index %}
+      <div class="shear-curve" role="group" aria-labelledby="curve-{{ curve }}">
+        <strong id="curve-{{ curve }}" class="shear-key">Curve {{ curve }}</strong>
+        {% for name, label in fields %}
+        <label>
+          <span>{{ label }}</span>
+          <input type="number" required step="any" min="0" name="{{ name }}" value="{{ example[loop.index0] }}"
+                 aria-label="Curve {{ curve }} {{ label }}" aria-describedby="fit-error">
+        </label>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+    <p id="fit-error" role="alert"></p>
+  </section>
+
+  <section class="wc-stack" aria-labelledby="plot-title" id="plot" hidden>
+    <h2 id="plot-title">Critical shear vs. channel slope</h2>
+    <p id="plot-help" class="wc-text-muted">Point to a slope or use the arrow keys on the plot to compare values. The logarithmic axis starts above zero.</p>
+    <canvas id="shear-chart" role="slider" tabindex="0" aria-label="Channel slope on the critical shear plot"
+            aria-describedby="plot-help" aria-valuemin="1" aria-valuemax="20">
+      See Calculated values for all three curves.
+    </canvas>
+    <div class="shear-legend" id="readout">
+      <span id="current-slope"></span>
+      {% for i in range(1, 4) %}
+      <span class="shear-key">Curve {{ i }} <strong></strong></span>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="wc-stack" aria-labelledby="values-title">
+    <div class="shear-heading">
+      <h2 id="values-title">Calculated values</h2>
+      <button type="button" class="pure-button pure-button-secondary" id="download" disabled>Download CSV</button>
+    </div>
+    <div class="wc-table-wrapper" aria-labelledby="values-title">
+      <table class="wc-table" aria-labelledby="values-title">
+        <thead><tr>
+          {% for heading in ['Slope (m/m)', 'Slope (%)', 'Slope (°)', 'Curve 1 (N/m²)', 'Curve 2 (N/m²)', 'Curve 3 (N/m²)'] %}
+          <th scope="col" class="wc-text-right">{{ heading }}</th>
+          {% endfor %}
+        </tr></thead>
+        <tbody id="shear-values"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wc-stack">
+    <h2>Equations</h2>
+    <p class="shear-equation">τ<sub>c</sub> = τ<sub>min</sub> + (τ<sub>max</sub> − τ<sub>min</sub>) × S<sup>n</sup> / (k<sup>n</sup> + S<sup>n</sup>)</p>
+    <p>Channel slope <i>S</i> is elevation drop divided by horizontal distance (m/m). Multiply <i>S</i> by 100 for percent. For degrees, use arctan(<i>S</i>) × 180/π.</p>
+  </section>
+
+  <section class="wc-stack">
+    <h2>Details</h2>
+    <p>The minimum is the critical shear at zero slope. As slope increases, the curve approaches the maximum. At slope <i>k</i>, critical shear is halfway between the two limits. For example, <i>k</i> = 0.01 puts the midpoint at a 1% slope. A larger <i>n</i> makes the transition steeper.</p>
+    <p>WEPP-Forest uses the slope of the last channel segment. The starting curves are spreadsheet examples. Your project may use different coefficients.</p>
+    <p>In <strong>WEPP Advanced Options → Channel Parameters</strong>, enable <strong>Use variable channel critical shear as a function of channel slope</strong>. Copy one curve’s minimum, maximum, <i>k</i> and <i>n</i> to the corresponding fields (<code>taumin</code>, <code>taumax</code>, <code>kch</code>, <code>nch</code> in <code>tcr.txt</code>).</p>
+    <p>Match the stress units displayed in your project. WEPPcloud resets limits outside 5–400 N/m² to the configured defaults. The calculator lets you explore a wider range.</p>
+  </section>
+
+  <section class="wc-stack">
+    <h2>References</h2>
+    <ul>
+      <li><a href="{{ static_url('resources/ChannelCriticalShear_Vs_ChannelSlope.xlsx') }}" download>Channel critical shear vs. channel slope spreadsheet (XLSX)</a> provides the example curves and slope values.</li>
+      <li><a href="https://github.com/wepp-in-the-woods/wepp-forest/commit/57943e52908b1977c9ef3d302a4ed550a01c2ac5">WEPP-Forest channel input routine</a> implements the slope-dependent equation.</li>
+      <li>Bunte et al. (2013). <a href="https://doi.org/10.1002/2012WR012672">Critical Shields values in coarse-bedded steep streams</a>. <i>Water Resources Research</i>, 49, 7427–7447.</li>
+    </ul>
+  </section>
+</div>
+{% endblock %}
