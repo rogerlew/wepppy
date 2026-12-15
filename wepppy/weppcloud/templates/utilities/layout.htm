@@ -14,6 +14,7 @@
 {% block body %}
 {% call console_page(classes='wc-utility') %}
   {{ console_header(title=title, subtitle=description|default('')) }}
+  {% block tool_content %}
   <div class="wc-editor-grid">
     <section class="wc-editor-pane">
       <p class="utility-notice">{{ self.notice() }}</p>
@@ -22,6 +23,7 @@
     </section>
     <section class="wc-editor-pane" aria-label="Result">{% block result %}{% endblock %}</section>
   </div>
+  {% endblock %}
 {% endcall %}
 {% endblock %}
 {% block script_extras %}

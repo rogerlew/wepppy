@@ -297,7 +297,10 @@ def test_interfaces_menu_role_matrix(jinja_env, authenticated, roles):
     menus = BeautifulSoup(rendered, "html.parser").select("nav.wc-interfaces-nav > details")
     assert [menu.summary.text for menu in menus] == (["Utilities", "More", "Admin"] if "Admin" in roles else ["Utilities", "More"])
     utilities, *menus = menus
-    assert [a.text for a in utilities.select("a")] == ["QR Code Generator", "JWT Decoder", "Shapefile Converter", "MD to HTML"]
+    assert [a.text for a in utilities.select("a")] == [
+        "QR Code Generator", "JWT Decoder", "Shapefile Converter", "MD to HTML",
+        "Variable Channel Critical Shear Calculator",
+    ]
     more = ["Diagnostics"]
     if roles:
         more.append("Config Builder")

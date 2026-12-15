@@ -1,0 +1,79 @@
+.shear-calculator {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: var(--wc-space-xl);
+  font-variant-numeric: tabular-nums;
+}
+
+.shear-calculator section {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  padding: var(--wc-space-lg);
+  border: 1px solid var(--wc-color-border);
+  border-radius: var(--wc-radius-sm);
+  background: var(--wc-color-surface);
+}
+
+.wc-utility:has(.shear-calculator) :is(.wc-text-muted, .utility-notice, .wc-table-overflow-hint) {
+  color: color-mix(in srgb, var(--wc-color-text-muted) 50%, var(--wc-color-text));
+}
+.shear-calculator h2 { font-size: 1.125rem; }
+.shear-calculator ul { margin-block: 0; padding-inline-start: 1.25rem; }
+.shear-heading, .shear-legend, .shear-key {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--wc-space-sm);
+}
+.shear-heading { justify-content: space-between; }
+.shear-legend { justify-content: center; column-gap: var(--wc-space-xl); }
+.shear-curve {
+  display: grid;
+  grid-template-columns: 0.8fr repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: var(--wc-space-md);
+  padding-block: var(--wc-space-xs);
+}
+.shear-curve .shear-key { line-height: 2.5rem; }
+.shear-curve label { margin: 0; font-size: 0.9375rem; }
+.shear-curve input[type="number"] {
+  width: 100%;
+  min-width: 0;
+  height: 2.5rem;
+  font-weight: normal;
+  font-variant-numeric: tabular-nums;
+}
+.shear-curve input[aria-invalid="true"] { border-color: var(--wc-color-critical); }
+#fit-error { color: var(--wc-color-critical); }
+#fit-error:empty { display: none; }
+.shear-key::before {
+  content: "";
+  width: 1.75rem;
+  border-top: 3px var(--line, solid) var(--color);
+}
+.shear-curve:nth-child(1), .shear-legend > :nth-child(2) { --color: var(--wc-color-link); }
+.shear-curve:nth-child(2), .shear-legend > :nth-child(3) { --color: var(--wc-color-positive); --line: dashed; }
+.shear-curve:nth-child(3), .shear-legend > :nth-child(4) { --color: color-mix(in srgb, var(--wc-color-attention) 55%, var(--wc-color-text)); --line: dotted; }
+.wc-utility #shear-chart {
+  display: block;
+  width: 100%;
+  height: clamp(18rem, 35vh, 28rem);
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+#shear-chart:focus-visible { outline: 2px solid var(--wc-color-link); }
+.shear-calculator .wc-table-wrapper { margin: 0; }
+.shear-calculator .wc-table th { white-space: nowrap; }
+.shear-equation { font-size: 1.125rem; }
+@media (min-width: 48rem) {
+  .shear-curve:not(:first-child) label span { display: none; }
+  .shear-curve label span { display: block; margin-bottom: var(--wc-space-xs); }
+}
+@media (max-width: 47.99rem) {
+  .shear-calculator section { padding: var(--wc-space-sm); }
+  .shear-curve { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--wc-space-xs); }
+  .shear-curve .shear-key { grid-column: 1 / -1; }
+  .shear-legend { display: grid; justify-content: start; }
+  .shear-curve label { font-size: 0.875rem; }
+}
