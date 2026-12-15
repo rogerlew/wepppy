@@ -1,3 +1,6 @@
+{% if soils is defined %}
+  <template data-soil-armored-bare>{% include "controls/_armored_bare.htm" %}</template>
+{% endif %}
 <div class="wc-soil-report">
   {% if esdac_fallback %}
   <div class="wc-alert wc-alert--warning" role="status" aria-live="polite">

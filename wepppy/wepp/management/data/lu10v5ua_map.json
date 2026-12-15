@@ -40,4 +40,6 @@
 "f3": {"Key": "f3", "Color": [0, 0, 0, 255], "Description": "Native open forest", "ManagementFile": "GeoWEPP/forest_perrenial.man"},
 "f4": {"Key": "f4", "Color": [0, 0, 0, 255], "Description": "Native closed forest", "ManagementFile": "GeoWEPP/forest_perrenial.man"},
 "f5": {"Key": "f5", "Color": [0, 0, 0, 255], "Description": "Plantation forest - irrigation status unknown", "ManagementFile": "GeoWEPP/forest_perrenial.man"},
-"f6": {"Key": "f6", "Color": [0, 0, 0, 255], "Description": "Plantation forest - irrigated", "ManagementFile": "GeoWEPP/forest_perrenial.man"}}
+"f6": {"Key": "f6", "Color": [0, 0, 0, 255], "Description": "Plantation forest - irrigated", "ManagementFile": "GeoWEPP/forest_perrenial.man"},
+"998": {"Key": 998, "Color": [119, 111, 99, 255], "DisturbedClass": "armored bare", "Description": "Armored Bare", "ManagementFile": "GIS/ArmoredBare.man"}
+}

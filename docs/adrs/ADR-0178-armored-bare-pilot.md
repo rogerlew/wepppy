@@ -1,6 +1,6 @@
 # ADR-0178: Armored Bare experimental management
 
-Status: Accepted for an opt-in pilot, implementation pending
+Status: Accepted and implemented for an opt-in pilot
 
 Date: 2026-12-15
 
@@ -25,3 +25,7 @@ This is a sensitivity scenario. The two erosion interventions may double count p
 ## Limited plant transpiration
 
 At 21:37 UTC the operator required limited transpiration and very little erosion. Codex selected the experimental maximum leaf area index of 0.1 after [testing H547](../work-packages/20261215_armored_bare_implementation/artifacts/plant_response.csv). Keeping the Bare canopy input and standard PMET coefficients gave 14.05 mm/year modeled transpiration and 32.4 tonnes over 13 years. Reducing initial canopy to 1% with that leaf area index gave 0.11 mm/year but increased delivery to 171 tonnes. This template is an effective low-transpiration scenario. Initial canopy is inherited from the generic Bare template and is not a field estimate of vegetation on rock. Neither zero detachment nor a model-level floor is imposed. Confirm plant water use and sediment response with actual generated management before scientific adoption.
+
+## Prepared input check
+
+The [paired H547 replay](../work-packages/20261215_armored_bare_implementation/package.md#prepared-inputs-and-reversal) used freshly generated inputs for both classes. Armored Bare reduced plant transpiration from 242.45 to 14.54 mm/year. Sediment delivery fell from 1,104.64 to 33.60 tonnes over 13 years. Surface runoff volume fell by 7.1% with unchanged surface conductivity. Applying the standard Bare routing coefficients also preserves the existing hydraulic assumptions in extended tables. No separate routing calibration was performed. Respect explicit edits and buffer selections. Do not replace the pilot canopy with a generic vegetation minimum.

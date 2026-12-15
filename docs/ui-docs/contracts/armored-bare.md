@@ -1,6 +1,6 @@
 # Armored Bare in Soils
 
-**Accepted for the opt-in pilot on 15 December 2026. Implementation conformance pending.** The operator requested Armored Bare in every management map. Automatic detection, assignment and the configurable Soils control are limited to Continental United States runs with Disturbed enabled. Disturbed decides application from the selected land use. The classifier and parameter values remain experimental.
+**Accepted for the opt-in pilot on 15 December 2026. Local pilot implemented. Deployment qualification pending.** The operator requested Armored Bare in every management map. Automatic detection, assignment and the configurable Soils control are limited to Continental United States runs with Disturbed enabled. Disturbed decides application from the selected land use. The classifier and parameter values remain experimental.
 
 ## User decision
 
@@ -14,7 +14,7 @@ When the control is hidden, omit its entire field and help text. When visible wi
 
 The effective run config supplies `[disturbed] show_armored_bare` to Disturbed. Expose the visibility decision as a read-only boolean property `Disturbed.show_armored_bare`. Default the flag to false when omitted, including legacy configs. Only an explicit true within the supported Continental United States scope exposes the control. A locale match alone never shows it. Validate the flag as a boolean. Use the run's effective configuration on load and config refresh without modifying saved Soils choices.
 
-In [the Soils template](../../../wepppy/weppcloud/templates/controls/soil_pure.htm) use `disturbed and disturbed.show_armored_bare`. Keep locale and preset logic out of the template and JavaScript. The browser never submits the visibility flag. Reject any client attempt to override visibility. Reject an explicit checkbox change when the control is hidden. Omission preserves the saved preference.
+In the [Soils control fragment](../../../wepppy/weppcloud/templates/controls/_armored_bare.htm) use `disturbed and disturbed.show_armored_bare`. Keep locale and preset logic out of the template and JavaScript. The browser never submits the visibility flag. Reject any client attempt to override visibility. Reject an explicit checkbox change when the control is hidden. Omission preserves the saved preference.
 
 Visibility controls whether a user can edit the choice. Changing visibility alone must not change model inputs. A preset can hide the control while setting a default preference. Report the effective setting and result even when the checkbox is hidden. To disable automatic use in a new preset, set the Soils default to false. Hiding an existing checked preference leaves it active on eligible builds.
 

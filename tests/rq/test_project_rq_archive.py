@@ -1309,3 +1309,31 @@ def test_ordinary_restore_rejects_aliased_declarative_marker(archive_rq_environm
     with pytest.raises(ProtectedProjectError):
         project.restore_archive_rq('ordinary', archive.name)
     assert (root / 'keep.txt').read_text() == 'keep'
+
+
+def test_armored_bare_selection_and_outputs_survive_archive_restore(archive_rq_environment):
+    from wepppy.wepp.management import get_management_summary
+
+    project, tmp_path, _, _ = archive_rq_environment
+    root = tmp_path / "demo"
+    management = get_management_summary(998, "disturbed").get_management()
+    expected = {
+        "landuse.nodb": b'{"_armored_bare_origins":{"101:0":{"selected":"31","effective":"998"}}}',
+        "soils.nodb": b'{"_armored_bare_enabled":true,"_armored_bare_attempt":"failed"}',
+        "soils.log": b"Armored Bare soil identity mismatch",
+        "soils/80854.sol.provenance.json": b'{"mukey":80854,"cokey":28132098}',
+        "wepp/runs/p1.man": str(management.build_multiple_year_man(2)).encode(),
+        "wepp/runs/pmetpara.txt": b"ArmBare1,0.95,0.8,sand_loam-armored_bare\n",
+    }
+    for name, content in expected.items():
+        path = root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(content)
+    project.archive_rq("demo", comment="Armored Bare recovery")
+    archive = next((root / "archives").glob("*.zip"))
+    with zipfile.ZipFile(archive) as stream:
+        for name, content in expected.items():
+            assert stream.read(name) == content
+            (root / name).unlink()
+    project.restore_archive_rq("demo", archive.name)
+    assert {name: (root / name).read_bytes() for name in expected} == expected

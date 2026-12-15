@@ -144,6 +144,8 @@
          ) }}
     </div>
 
+    <div id="soil_armored_bare">{% include "controls/_armored_bare.htm" %}</div>
+
     {% if soils.uses_esdac(0) and (soil_capability_modes is not defined or soil_capability_modes is none or 0 in soil_capability_modes) %}
     {% set subsoil = soils.esdac_subsoil_defaults %}
     <fieldset id="soil_esdac_subsoil_defaults" class="wc-stack"

@@ -2627,3 +2627,22 @@ def test_build_climate_rq_publishes_daymet_outage(monkeypatch, tmp_path):
         "EXCEPTION Operation failed. Inspect the authorized job report for details.",
     ]
     assert active_daymet_job.get() is None
+
+
+def test_armored_soils_worker_checks_current_state_under_both_locks(monkeypatch, tmp_path):
+    from wepppy.nodb import armored_bare
+
+    _, _, roots = _stub_rq_context(monkeypatch, tmp_path)
+    built = []
+    soils = SimpleNamespace(
+        mode=0, landuse_instance=None, armored_bare_enabled=True, build=lambda **kw: built.append(kw),
+    )
+    monkeypatch.setattr(project_rq.Soils, "getInstance", lambda wd: soils)
+    monkeypatch.setattr(armored_bare, "admission", lambda s, l, enabled: {"enabled": enabled})
+    admitted = {"enabled": True}
+    project_rq.build_soils_rq("demo", admitted_soil_mode=0, armored_bare_admission=admitted)
+    assert roots == ["landuse", "soils", "landuse", "soils"]
+    soils.armored_bare_enabled = False
+    with pytest.raises(ValueError, match="inputs changed"):
+        project_rq.build_soils_rq("demo", admitted_soil_mode=0, armored_bare_admission=admitted)
+    assert len(built) == 1

@@ -1,0 +1,35 @@
+{% import "controls/_pure_macros.html" as ui with context %}
+{% set current_mode = soils.mode.value if soils.mode is not none else 0 %}
+{% if disturbed and disturbed.show_armored_bare | default(false) %}
+  {% set reason = soils.armored_bare_unavailable %}
+  {% set attrs = {"class": "disable-readonly"} %}
+  {% if reason or soils.readonly | default(false) %}
+    {% set _ = attrs.update({"data-fixed-disabled": "true"}) %}
+  {% endif %}
+  {% if reason or soils.readonly | default(false) or current_mode != 0 %}
+    {% set _ = attrs.update({"disabled": "disabled"}) %}
+  {% endif %}
+  {{ ui.checkbox_field(
+       "armored_bare_enabled", "Use Armored Bare on exposed rock",
+       checked=soils.armored_bare_enabled, attrs=attrs,
+       help=reason or "Experimental. Rebuild gridded soils to apply Armored Bare where selected Bare land overlaps qualifying SSURGO outcrop. Turn it off and rebuild to restore your selections."
+     ) }}
+{% endif %}
+{% if soils.armored_bare_enabled | default(false) or soils.armored_bare_result | default(none) or soils.armored_bare_attempt | default('') %}
+  {% set result = soils.armored_bare_result %}
+  <p class="wc-text-muted" id="soil_armored_bare_status">
+    Armored Bare is {{ "on" if soils.armored_bare_enabled else "off" }}.
+    {% if soils.armored_bare_attempt and soils.armored_bare_attempt != "completed" %}
+      Latest attempt {{ soils.armored_bare_attempt | e }}.
+    {% endif %}
+    {% if result %}
+      {% if result.inactive_reason %}Last build inactive ({{ result.inactive_reason | e }}).{% else %}
+      Last completed build detected outcrop on {{ result.detected }} units and applied Armored Bare to {{ result.applied }} ({{ "%.2f" | format(result.area_ha) }} ha).
+      Survey release {{ result.release | e }}.
+      {% endif %}
+      {% for reason, count in result.reasons.items() if reason != "applied" %}
+        {{ reason | replace('_', ' ') | e }} ({{ count }}).
+      {% endfor %}
+    {% endif %}
+  </p>
+{% endif %}

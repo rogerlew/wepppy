@@ -258,6 +258,12 @@ var Soil = (function () {
             soil.connect_status_stream(soil);
 
             var params = soil.mode === 5 ? new FormData(formElement) : forms.serializeForm(formElement, { format: "url" });
+            var armor = dom.qs("#armored_bare_enabled", formElement);
+            if (armor && !armor.disabled && soil.mode !== 5) {
+                params.set("armored_bare_enabled", String(armor.checked));
+            } else if (armor) {
+                params.delete("armored_bare_enabled");
+            }
             if (soil.mode === 5) {
                 var sourceFile = params.get("input_upload_single_soil");
                 if (!sourceFile || !sourceFile.name) {
@@ -301,6 +307,18 @@ var Soil = (function () {
                 headers: { Accept: "text/html,application/xhtml+xml" }
             }).then(function (result) {
                 var html = typeof result.body === "string" ? result.body : "";
+                var target = dom.qs("#soil_armored_bare", formElement);
+                if (target) {
+                    var report = document.createElement("template");
+                    report.innerHTML = html;
+                    var updated = report.content.querySelector("template[data-soil-armored-bare]");
+                    if (updated) {
+                        target.replaceChildren(updated.content);
+                        updated.remove();
+                        html = report.innerHTML;
+                        soil.showHideControls(soil.mode);
+                    }
+                }
                 if (infoAdapter && typeof infoAdapter.html === "function") {
                     infoAdapter.html(html);
                 } else if (infoElement) {
@@ -377,6 +395,10 @@ var Soil = (function () {
 
         soil.showHideControls = function (mode) {
             var numericMode = parseInteger(mode, -1);
+            var armor = dom.qs("#armored_bare_enabled", formElement);
+            if (armor) {
+                armor.disabled = numericMode !== 0 || armor.hasAttribute("data-fixed-disabled");
+            }
             var subsoilDefaults = dom.qs("#soil_esdac_subsoil_defaults", formElement);
             if (subsoilDefaults) {
                 subsoilDefaults.hidden = numericMode !== 0;
@@ -506,6 +528,15 @@ var Soil = (function () {
                 }
             }
 
+            if (!bootstrapState.armorBound && dom.qs("#armored_bare_enabled", formElement)
+                    && typeof Landuse !== "undefined" && document.getElementById("landuse_form")) {
+                var events = Landuse.getInstance().events;
+                if (events && typeof events.on === "function") {
+                    events.on("landuse:build:completed", soil.report);
+                    events.on("landuse:mapping:completed", soil.report);
+                    bootstrapState.armorBound = true;
+                }
+            }
             var hasSoils = controllerContext.hasSoils;
             if (hasSoils === undefined) {
                 hasSoils = settings.hasSoils;

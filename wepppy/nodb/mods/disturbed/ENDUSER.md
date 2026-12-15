@@ -2,6 +2,14 @@
 
 In WEPPcloud's `(Un)Disturbed` interfaces, the Disturbed module is part of the normal landuse and soil-building workflow. It parameterizes hillslopes using disturbed class and burn severity so the interface can represent both unburned and burned conditions with one consistent framework.
 
+## Try Armored Bare on exposed rock
+
+In a Continental United States project that offers this pilot, build land use first. Under **Soils → Advanced options**, choose **Use Armored Bare on exposed rock** and rebuild gridded soils. Check the number of detected units, the number that changed and the affected area. Rebuild the WEPP inputs before running a comparison. After changing land use, rebuild soils again.
+
+Only selected natural Bare land can change automatically. Disturbed keeps forest, shrub, treatments and custom managements. A survey outcrop may lack a usable soil or occupy too little of the same ground as Bare. A detected outcrop can therefore remain unchanged.
+
+The management starts with 90% ground cover and limits plant growth. It can still produce sediment and affect runoff. Use it for sensitivity tests. To undo automatic changes, uncheck the option and rebuild soils and WEPP inputs. To undo a manual choice of Armored Bare, change that selection directly.
+
 ## What This Is For
 
 In the `(Un)Disturbed` interfaces, Disturbed is the layer that translates vegetation type and burn severity into WEPP-ready management and soil parameters. It is used for:

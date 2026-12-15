@@ -206,9 +206,19 @@ async def build_soils(runid: str, config: str, request: Request) -> JSONResponse
 
         async with input_payload(
             request, "soils",
-            boolean_fields={"clear_ssurgo_cache_on_rebuild"},
+            boolean_fields={"clear_ssurgo_cache_on_rebuild", "armored_bare_enabled"},
             blank_false_fields={"clear_ssurgo_cache_on_rebuild"},
         ) as (payload, upload_form):
+            armor_field = "armored_bare_enabled"
+            if "show_armored_bare" in payload:
+                return error_response("Armored Bare visibility belongs to the project configuration.", status_code=400)
+            if armor_field in payload:
+                if type(payload[armor_field]) is not bool:
+                    return error_response("Armored Bare requires a boolean.", status_code=400)
+                if isinstance(getattr(request, "_json", None), dict):
+                    pairs = json.loads(await request.body(), object_pairs_hook=list)
+                    if sum(key == armor_field for key, _ in pairs) != 1:
+                        return error_response("Repeat Armored Bare fields are not allowed.", status_code=400)
             webhook_error = reject_unsupported_payload(payload)
             if webhook_error is not None:
                 return webhook_error
@@ -274,12 +284,27 @@ async def build_soils(runid: str, config: str, request: Request) -> JSONResponse
                     code="invalid_esdac_subsoil",
                 )
 
-            esdac_lock = (
-                maintenance_lock(wd, "soils", purpose="admit-esdac-soils")
-                if esdac_project and not is_single_input_project
+            from wepppy.nodb.armored_bare import admission, unavailable
+            if armor_field in payload:
+                if not disturbed or not disturbed.show_armored_bare or soils.readonly:
+                    return error_response("Armored Bare is unavailable for this project.", status_code=400)
+                reason = unavailable(soils, soils.landuse_instance, effective_mode)
+                if reason:
+                    return error_response(reason, status_code=400)
+
+            armor_request = (armor_field in payload or getattr(soils, "armored_bare_enabled", False)
+                             or bool(getattr(soils, "armored_bare_result", {}).get("enabled")))
+            guarded = esdac_project or armor_request
+            admission_lock = (
+                maintenance_lock(wd, "soils", purpose="admit-armored-soils" if armor_request else "admit-esdac-soils")
+                if guarded and not is_single_input_project
                 else nullcontext()
             )
-            with esdac_lock, input_submission(soils, "soils", runid):
+            with admission_lock, input_submission(soils, "soils", runid):
+                armor_state = None
+                if armor_request and not is_single_input_project:
+                    armor_state = admission(soils, soils.landuse_instance,
+                                            payload.get(armor_field, soils.armored_bare_enabled))
                 await accept_input(soils, "soils", upload_form, effective_mode)
                 prep = RedisPrep.getInstance(wd)
                 try:
@@ -291,6 +316,8 @@ async def build_soils(runid: str, config: str, request: Request) -> JSONResponse
                     (soils, "initial_sat", initial_sat),
                     (soils, "clear_ssurgo_cache_on_rebuild", bool(payload.get("clear_ssurgo_cache_on_rebuild", False))),
                 ]
+                if armor_field in payload:
+                    changes.append((soils, armor_field, payload[armor_field]))
                 if requested_mode is not None:
                     changes.append((soils, "mode", requested_mode))
                 if disturbed is not None:
@@ -305,30 +332,34 @@ async def build_soils(runid: str, config: str, request: Request) -> JSONResponse
 
                 def persist_inputs() -> None:
                     for controller, field, value in changes:
-                        if esdac_project:
+                        if guarded:
                             saved_field = "_esdac_subsoil_defaults" if field == "esdac_subsoil_defaults" else field
-                            applied.append((controller, saved_field, getattr(controller, saved_field, None)))
+                            previous_value = getattr(controller, saved_field, None)
                         setattr(controller, field, value)
+                        if guarded:
+                            applied.append((controller, saved_field, previous_value))
                     for task in removed_tasks:
-                        if esdac_project:
+                        if guarded:
                             previous = prep[str(task)]
                             if previous is not None:
                                 removed[str(task)] = previous
                         prep.remove_timestamp(task)
 
-                if not esdac_project or soils.run_group == "batch":
-                    persist_inputs()
-                if soils.run_group == "batch":
-                    return JSONResponse({"message": "Set soils inputs for batch processing"})
-
-                conn_kwargs = redis_connection_kwargs(RedisDB.RQ)
-                tracked_options: dict[str, Any] = {}
-                if esdac_project:
-                    admitted: dict[str, Any] = {"admitted_soil_mode": int(effective_mode)}
-                    if esdac:
-                        admitted["esdac_subsoil_defaults"] = profile
-                    tracked_options = {"kwargs": admitted, "before_enqueue": persist_inputs}
                 try:
+                    if not guarded or soils.run_group == "batch":
+                        persist_inputs()
+                    if soils.run_group == "batch":
+                        return JSONResponse({"message": "Set soils inputs for batch processing"})
+
+                    conn_kwargs = redis_connection_kwargs(RedisDB.RQ)
+                    tracked_options: dict[str, Any] = {}
+                    if guarded:
+                        admitted: dict[str, Any] = {"admitted_soil_mode": int(effective_mode)}
+                        if armor_state is not None:
+                            admitted["armored_bare_admission"] = armor_state
+                        if esdac:
+                            admitted["esdac_subsoil_defaults"] = profile
+                        tracked_options = {"kwargs": admitted, "before_enqueue": persist_inputs}
                     with redis.Redis(**conn_kwargs) as redis_conn:
                         q = Queue(connection=redis_conn)
                         job = enqueue_tracked_rq_job(

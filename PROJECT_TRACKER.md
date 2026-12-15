@@ -1,4 +1,4 @@
-Active — [Armored Bare implementation](docs/work-packages/20261215_armored_bare_implementation/package.md).
+Completed local pilot — [Armored Bare implementation](docs/work-packages/20261215_armored_bare_implementation/package.md).
 
 Completed contract amendment — [Armored Bare visibility](docs/work-packages/20261215_armored_bare_visibility/package.md).
 

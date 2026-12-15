@@ -35,7 +35,7 @@ THINNING += ["thinning", "thinning-custom", "thinningcustom-mulch_30"]
 MULCH = [(f"{v} {s} sev fire-mulch_{level}", f"{v} {s} sev fire")
          for v in ("forest", "shrub", "grass")
          for s in ("low", "moderate", "high") for level in (15, 30, 60)]
-CASES = [(value, "thinning") for value in THINNING] + MULCH
+CASES = [(value, "thinning") for value in THINNING] + MULCH + [("armored bare", "armored bare")]
 
 
 @pytest.fixture
@@ -77,7 +77,7 @@ def _generate(soil_case, monkeypatch, treatment, version, mofe):
         # Slope is copied verbatim by preparation; it is not a model execution fixture.
         slope.write_text("97.5\n5\n180 1\n" + "2 20\n0 0.2 1 0.2\n" * 5)
         (root / "landuse").mkdir()
-        man = get_management_summary("144", "disturbed").get_management()
+        man = get_management_summary("998" if treatment == "armored bare" else "144", "disturbed").get_management()
         ManagementMultipleOfeSynth([man] * 5).write(str(root / "landuse/hill_101.mofe.man"))
         prep_multi_ofe_hillslope(("101", 10, str(root), str(prepared.parent),
             1, 0.0001, 0.75, False, None, False, None, False, None))
@@ -256,3 +256,45 @@ def test_nonprefix_lookup_misses_keep_existing_behavior(soil_case, monkeypatch, 
         assert float(ofe["kr"]) == pytest.approx(0.00003)
         assert float(ofe["horizons"][0]["ksat"]) == pytest.approx(50)
         assert float(ofe["ksatfac"]) == pytest.approx(0 if mofe else 1.5)
+
+
+def test_armored_bare_and_shrub_reach_distinct_prepared_ofes(soil_case, monkeypatch):
+    from wepppy.nodb.core import Watershed, Wepp
+    from wepppy.wepp.management import read_management
+
+    disturbed, root, _, lookup = soil_case
+    disturbed._sol_ver = 9002
+    runs = root / "wepp/runs"
+    keys = ("998", "52")
+    managements = {key: get_management_summary(key, "disturbed") for key in keys}
+    landuse = SimpleNamespace(
+        domlc_d={"101": "31"},
+        domlc_mofe_d={"101": {"1": "998", "2": "52"}},
+        managements=managements,
+    )
+    monkeypatch.setattr(Disturbed, "landuse_instance", property(lambda self: landuse))
+    disturbed.modify_mofe_soils()
+    slope = root / "watershed/slope_files/hillslopes/hill_101.mofe.slp"
+    slope.parent.mkdir(parents=True)
+    slope.write_text("97.5\n2\n180 1\n" + "2 20\n0 0.2 1 0.2\n" * 2)
+    (root / "landuse").mkdir()
+    combined = root / "landuse/hill_101.mofe.man"
+    ManagementMultipleOfeSynth([managements[key].get_management() for key in keys]).write(str(combined))
+    prep_multi_ofe_hillslope(("101", 10, str(root), str(runs),
+                             1, 0.0001, 0.75, False, None, False, None, False, None))
+    translator = SimpleNamespace(wepp=lambda top: 10)
+    monkeypatch.setattr(Watershed, "getInstance", lambda wd: SimpleNamespace(translator_factory=lambda: translator))
+    monkeypatch.setattr(Wepp, "getInstance", lambda wd: SimpleNamespace(runs_dir=str(runs), multi_ofe=True))
+    disturbed.pmetpara_prep()
+    for path in (combined, runs / "p10.man"):
+        management = read_management(str(path))
+        assert management.inis[0].data.inrcov == management.inis[0].data.rilcov == 0.9
+        assert management.plants[0].data.xmxlai == 0.1
+        assert management.plants[1].data.xmxlai != 0.1
+    for path in (root / "soils/hill_101.mofe.sol", runs / "p10.sol"):
+        segments = WeppSoilUtil(str(path)).obj["ofes"]
+        assert [ofe["luse"] for ofe in segments] == ["armored bare", "shrub"]
+        for ofe in segments:
+            assert float(ofe["kr"]) == pytest.approx(float(lookup["loam", ofe["luse"]]["kr"]))
+    pmet = (runs / "pmetpara.txt").read_text()
+    assert "ArmBare1,0.95,0.8" in pmet and "loam-shrub" in pmet

@@ -6,6 +6,12 @@ Each project has its own lookup files under the run's `disturbed/` folder and ca
 
 This page is the parameter reference. For the recommended calibration order, what to calibrate first, and how to think about undisturbed versus post-fire tuning, see [WEPPcloud Calibration Guidance](./weppcloud-calibration-guidance.md).
 
+## Armored Bare
+
+Armored Bare is an experimental management for exposed rock. For each of the four textures, its standard rill erodibility is 10% of the Bare value. Initial cover in rills and between rills is 90%. The maximum leaf area index is 0.1 to limit plant water use. Conductivity and the basal crop coefficient retain the standard Bare values.
+
+Where the project offers **Soils → Advanced options → Use Armored Bare on exposed rock**, rebuild soils after changing the option. Forest and shrub selections stay in place. A user-supplied lookup needs an Armored Bare row for the texture in use. Check sediment delivery and runoff together.
+
 ## Making the extended table available
 
 Projects in developer mode, and projects currently using Extended, retain the

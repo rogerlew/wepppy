@@ -21,5 +21,6 @@
  "19": {"Key": 19,  "Color": [68,136,153,255],  "Description": "Extensive pasture, grazing, rough pasture", "ManagementFile": "GIS/Poor grass.man"},
  "20": {"Key": 20,  "Color": [201,201,119,255], "Description": "Dehesa (extensive pastoral system in forest parks in Spain)", "ManagementFile": "GIS/Shrubs.man"},
  "21": {"Key": 21,  "Color": [252,163,205,255], "Description": "Cultivos enarenados (artificial soils for orchards in SE Spain)", "ManagementFile": "GeoWEPP/grass.man"},
- "22": {"Key": 22,  "Color": [28,99,48,255],    "Description": "Wildlife refuge, land above timberline", "ManagementFile": "GeoWEPP/forest_perrenial.man"}
+ "22": {"Key": 22,  "Color": [28,99,48,255],    "Description": "Wildlife refuge, land above timberline", "ManagementFile": "GeoWEPP/forest_perrenial.man"},
+"998": {"Key": 998, "Color": [119, 111, 99, 255], "DisturbedClass": "armored bare", "Description": "Armored Bare", "ManagementFile": "GIS/ArmoredBare.man"}
 }

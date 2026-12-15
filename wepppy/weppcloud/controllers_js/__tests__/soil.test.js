@@ -116,6 +116,22 @@ describe("Soil controller", () => {
         expect(warning.textContent).toBe("Subsoil defaults applied");
     });
 
+    test("Armored Bare sends one explicit editable choice and omits disabled values", async () => {
+        const form = document.getElementById("soil_form");
+        form.insertAdjacentHTML("beforeend", `<input id="armored_bare_enabled" name="armored_bare_enabled" type="checkbox">`);
+        const control = form.querySelector("#armored_bare_enabled");
+        for (const [mode, checked, expected] of [[0, true, ["true"]], [0, false, ["false"]], [2, true, []]]) {
+            soil.restore(mode);
+            control.checked = checked;
+            soil.build();
+            await Promise.resolve();
+            expect(postFormMock.mock.calls.at(-1)[1].body.getAll(control.name)).toEqual(expected);
+        }
+        control.setAttribute("data-fixed-disabled", "true");
+        soil.restore(0);
+        expect(control.disabled).toBe(true);
+    });
+
     test("only submits ESDAC defaults for gridded soil", async () => {
         const form = document.getElementById("soil_form");
         form.insertAdjacentHTML("beforeend", `

@@ -55,5 +55,6 @@
  "373": {"Key": 373, "Color": [255,0,0,255],  "Description": "High Severity Fire", "ManagementFile": "GeoWEPP/25% cover-high severity burn.man"},
  "381": {"Key": 381, "Color": [255,0,0,255],  "Description": "High Severity Fire", "ManagementFile": "GeoWEPP/25% cover-high severity burn.man"},
  "382": {"Key": 382, "Color": [255,0,0,255],  "Description": "High Severity Fire", "ManagementFile": "GeoWEPP/25% cover-high severity burn.man"},
- "391": {"Key": 391, "Color": [255,0,0,255],  "Description": "High Severity Fire", "ManagementFile": "GeoWEPP/25% cover-high severity burn.man"}
- }
+ "391": {"Key": 391, "Color": [255,0,0,255],  "Description": "High Severity Fire", "ManagementFile": "GeoWEPP/25% cover-high severity burn.man"},
+"998": {"Key": 998, "Color": [119, 111, 99, 255], "DisturbedClass": "armored bare", "Description": "Armored Bare", "ManagementFile": "GIS/ArmoredBare.man"}
+}

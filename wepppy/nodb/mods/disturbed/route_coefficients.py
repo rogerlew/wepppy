@@ -81,6 +81,8 @@ def normalize_disturbed_route_class(disturbed_class: Optional[str]) -> str:
             route_class = route_class[:-len(suffix)]
             break
 
+    if route_class == 'armored bare':
+        return 'bare'
     if route_class == 'forest prescribed fire':
         route_class = 'forest prescribed fire'
 
