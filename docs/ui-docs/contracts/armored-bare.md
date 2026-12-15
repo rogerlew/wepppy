@@ -4,11 +4,19 @@
 
 ## User decision
 
-Only for a **Continental United States** run with **Disturbed** enabled, place **Use Armored Bare on exposed rock** in **Soils → Advanced options**. Keep the existing land-use and soil builder choices. No second checkbox, numeric thresholds or new permissions. Use the standard labeled keyboard-accessible checkbox, with help and status associated with it.
+When Disturbed exposes the control, place **Use Armored Bare on exposed rock** in **Soils → Advanced options**. Keep the existing land-use and soil builder choices. No second checkbox, numeric thresholds or new permissions. Use the standard labeled keyboard-accessible checkbox, with help and status associated with it.
 
 > When you rebuild soils, Disturbed uses Armored Bare where the selected land use is Bare and the soil qualifies as rock outcrop. Your land-use selection stays saved. Turn this off and rebuild to remove automatic assignments.
 
-Outside that scope omit the option entirely. Within scope, for an incompatible source or mode, show it disabled with the reason and retain the saved preference. Example wording is “Armored Bare requires gridded SSURGO soils and a supported land-use selection.” Read-only users can inspect the saved preference and last result without changing either. Respect the [controller contract](../controller-contract.md) and [single user-defined inputs](../../schemas/single-user-defined-inputs-contract.md). Enabling the option cannot enable a mod, change a builder or expand source authority.
+When the control is hidden, omit its entire field and help text. When visible with an incompatible source or mode, show it disabled with the reason and retain the saved preference. Example wording is “Armored Bare requires gridded SSURGO soils and a supported land-use selection.” Read-only users can inspect the saved preference and last result without changing either. Respect the [controller contract](../controller-contract.md) and [single user-defined inputs](../../schemas/single-user-defined-inputs-contract.md). Enabling the option cannot enable a mod, change a builder or expand source authority.
+
+## Configured visibility
+
+The effective run config supplies `[disturbed] show_armored_bare` to Disturbed. Expose the visibility decision as a read-only boolean property `Disturbed.show_armored_bare`. Default the flag to false when omitted, including legacy configs. Only an explicit true within the supported Continental United States scope exposes the control. A locale match alone never shows it. Validate the flag as a boolean. Use the run's effective configuration on load and config refresh without modifying saved Soils choices.
+
+In [the Soils template](../../../wepppy/weppcloud/templates/controls/soil_pure.htm) use `disturbed and disturbed.show_armored_bare`. Keep locale and preset logic out of the template and JavaScript. The browser never submits the visibility flag. Reject any client attempt to override visibility. Reject an explicit checkbox change when the control is hidden. Omission preserves the saved preference.
+
+Visibility controls whether a user can edit the choice. Changing visibility alone must not change model inputs. A preset can hide the control while setting a default preference. Report the effective setting and result even when the checkbox is hidden. To disable automatic use in a new preset, set the Soils default to false. Hiding an existing checked preference leaves it active on eligible builds.
 
 ## Management maps and locale scope
 
@@ -16,18 +24,32 @@ Every bundled management map must provide one distinct, usable **Armored Bare** 
 
 Do not rewrite uploaded or project-specific maps. Respect their existing authority. For an eligible automatic assignment require an unambiguous Armored Bare target in that effective map. Report a missing or ambiguous required target before publishing changes. Never borrow a key from another map.
 
-Use `resolve_run_capability_authority` in [project_config_capabilities.py](../../../wepppy/nodb/project_config_capabilities.py) and the active mods for rendering, request admission and rebuild. Require the resolved base profile `continental-us` and Disturbed enabled. The [locale registry](../../../wepppy/nodb/locales/locale_profiles.py) labels this profile **Continental United States** and uses runtime token `us`. Lake Tahoe, Portland and Seattle overlays retain that base. Source compatibility still applies. A map name, SSURGO availability, survey area prefix or configuration filename cannot establish eligibility.
+For visibility and automatic assignment, use `resolve_run_capability_authority` in [project_config_capabilities.py](../../../wepppy/nodb/project_config_capabilities.py) and the active mods for rendering, request admission and rebuild. Require the resolved base profile `continental-us` and Disturbed enabled. The [locale registry](../../../wepppy/nodb/locales/locale_profiles.py) labels this profile **Continental United States** and uses runtime token `us`. Lake Tahoe, Portland and Seattle overlays retain that base. Source compatibility still applies. A map name, SSURGO availability, survey area prefix or configuration filename cannot establish eligibility.
 
 For any other base, an unresolved profile or absent Disturbed, hide the control and skip feature-specific queries, detection and automatic assignment. Preserve existing locale validation errors. A saved true value or enabled preset cannot override this rule. Omitted input must leave ordinary builds alone. Reject an explicit field outside scope before mutation or enqueue. If eligibility changes, clear obsolete automatic results on rebuild while retaining underlying selections and the saved preference.
 
 ## Default, saved preference and effective state
 
-Use the Soils configuration and a run-scoped Soils boolean named `armored_bare_enabled`. A config may set either value. This example enables the option for a new Continental United States project with Disturbed enabled.
+Use the Soils configuration and a run-scoped Soils boolean named `armored_bare_enabled`. A config may set either value. This example shows the checkbox initially unchecked in a new Continental United States project with Disturbed enabled.
 
 ```ini
+[disturbed]
+show_armored_bare = true
+
 [soils]
-armored_bare_enabled = true
+armored_bare_enabled = false
 ```
+
+For a new eligible run with compatible inputs, the two settings combine as follows. The automation column describes the request before checking individual soils and land uses.
+
+| Disturbed visibility flag | Soils default | Checkbox | Automation requested |
+| --- | --- | --- | --- |
+| false | false | Hidden | No |
+| false | true | Hidden | Yes |
+| true | false | Unchecked | No |
+| true | true | Checked | Yes |
+
+For subsequent builds the saved Soils preference takes precedence.
 
 | State | Requested behavior |
 | --- | --- |
@@ -83,7 +105,7 @@ Verify support for the qualifying soil on the same footprint as the selected lan
 
 On rebuild distinguish requested, pending, failed, inactive and applied states. Report changed count and area, unchanged counts by reason and the evidence release. Report detected outcrops separately from applied assignments. Retain selected and effective keys, source MUKEY, qualifying and built COKEYs, shares, evidence, footprint counts, assignment origin and decision reason for audit. A successful job or a checked box alone cannot demonstrate application.
 
-Load every built-in map by its runtime name and verify exactly one usable target, a readable management, unchanged existing keys and a successful manual selection where supported. Check Continental United States with and without Disturbed, Lake Tahoe with compatible soils, Portland with incompatible soils, Alaska, Hawaii, US Virgin Islands and a non-US profile. For hidden cases check absence from the rendered form and payload, enabled presets, stale saved values, explicit submissions, and zero automatic lookups or remaps.
+Load every built-in map by its runtime name and verify exactly one usable target, a readable management, unchanged existing keys and a successful manual selection where supported. Check Continental United States with and without Disturbed, Lake Tahoe with compatible soils, Portland with incompatible soils, Alaska, Hawaii, US Virgin Islands and a non-US profile. Check all four visibility and default combinations plus missing flags, malformed values, config refresh and legacy state. Verify the actual Disturbed property, rendered form, submitted fields and saved preference. Hiding a previously checked control must omit its input and preserve the same eligible build output. Reject stale explicit submissions while hidden. Outside the supported locale or without Disturbed, expect no control and zero automatic lookups or remaps even with both flags true.
 
 For MUKEY 80854 with a matching base soil, test sibling OFEs with Bare and Shrub selected. Only Bare may receive armor. Change the survey cover to absent, Barren land / Rock and Shrub cover in turn. Expect identical soil findings and effective results. Repeat with a Bare → Shrub → Bare edit, a forest selection and a custom mapping. For 1406248 retain the outcrop finding even when base generation fails.
 

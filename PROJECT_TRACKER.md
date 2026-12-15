@@ -1,3 +1,5 @@
+Completed contract amendment — [Armored Bare visibility](docs/work-packages/20261215_armored_bare_visibility/package.md).
+
 Completed study — [Armored Bare and the selected land use](docs/work-packages/20261215_armored_bare_landuse/package.md).
 
 Completed study — [Armored Bare validation and proposed Soils control](docs/work-packages/20261215_armored_bare_validation/package.md).
