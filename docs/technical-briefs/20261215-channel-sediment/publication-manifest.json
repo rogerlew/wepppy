@@ -1,0 +1,115 @@
+{
+  "schema": "wepppy-technical-brief-v1",
+  "brief_id": "TB-20261215-CHANNEL-SEDIMENT",
+  "document_revision": "0.1",
+  "document_date": "2026-12-15",
+  "change_date": "2026-12-15",
+  "change_commit": "1cd46bb549d5e50b71865ca8a0aadc9ae3f47d0f",
+  "publication_status": "review_draft",
+  "approved_by": null,
+  "approved_on": null,
+  "pdf_filename": null,
+  "pdf_sha256": null,
+  "public_path": null,
+  "evidence": [
+    {
+      "path": "README.md",
+      "sha256": "82b210ec9691ffb9fe98cc6b62918e78356d5150ba23a56e01ccd6b88d40b759"
+    },
+    {
+      "path": "docs/work-packages/20261214_blackwood_hydrology/package.md",
+      "sha256": "e2ee3fd65c2bcdef4ebf870003f84759dc71d9c5da8ed79d4f9d2940d08e5278"
+    },
+    {
+      "path": "docs/work-packages/20261215_blackwood_sources/forest/README.md",
+      "sha256": "c6e23b3c9e01f26ba7c45164710e7538e6ee473617427ff55ca0de8d243bdd7d"
+    },
+    {
+      "path": "docs/work-packages/20261215_channel_armoring/flow/README.md",
+      "sha256": "5c747042c61b2ecfca15501b1e597f9a3813feba1550862dbb75d69566ccd979"
+    },
+    {
+      "path": "docs/work-packages/20261215_channel_armoring/flow/delivery.csv",
+      "sha256": "32a1e6fc773bc3b02064cd22910879dc35d1780482c91e42737e11295121f37a"
+    },
+    {
+      "path": "docs/work-packages/20261215_channel_armoring/flow/events.csv",
+      "sha256": "a524fd658abb411124bdf6238a1367ad479be9cf2ce136da79ac34d800b4a63a"
+    },
+    {
+      "path": "docs/work-packages/20261215_channel_armoring/flow/settling.csv",
+      "sha256": "52946d883f3319f539ce6f26b327d1956f1072e5b31dc22d91c4c2837f98c4ca"
+    },
+    {
+      "path": "docs/work-packages/20261215_channel_armoring/flow/sources.csv",
+      "sha256": "01a5daee466060622b4318a02939cf29547aafce63d049413c8c39855f96119b"
+    },
+    {
+      "path": "docs/work-packages/20261215_channel_sediment_storage/budgets.csv",
+      "sha256": "c3f2cad23799d5636b512eaf35b80d46b9584d7288767aa5cecb34a8c375712c"
+    },
+    {
+      "path": "docs/work-packages/20261215_channel_sediment_storage/calibration/README.md",
+      "sha256": "e53208f136afb6f2a54713a3ff9839acb41d28eae81caf963ce4797f387f0a58"
+    },
+    {
+      "path": "docs/work-packages/20261215_channel_sediment_storage/calibration/annual.csv",
+      "sha256": "2641ba8c6ef6644d73ea5fed5683bacd135e1805c27c6a836ef54cde38924260"
+    },
+    {
+      "path": "docs/work-packages/20261215_channel_sediment_storage/calibration/balances.csv",
+      "sha256": "0176df08299bb1e17ab026d4c05b4324c346660b2b211d5bd74e782463870a84"
+    },
+    {
+      "path": "docs/work-packages/20261215_channel_sediment_storage/calibration/events.csv",
+      "sha256": "be7de9129037c91e7f90b0623681e3745878fd93cd50b4664c8d14c60d49a38f"
+    },
+    {
+      "path": "docs/work-packages/20261215_channel_sediment_storage/calibration/flow.csv",
+      "sha256": "7bd707f9a8fc6be04a8e3d5c86a0afd25ee81c450d778ec19afc268f7b34d3a5"
+    },
+    {
+      "path": "docs/work-packages/20261215_channel_sediment_storage/calibration/peaks.csv",
+      "sha256": "7ae530ab835799bed13459b0279e1eb3f949bb55a097c9dfe9aa683c5897a385"
+    },
+    {
+      "path": "docs/work-packages/20261215_channel_sediment_storage/calibration/scores.csv",
+      "sha256": "401da241f8ae047c8f3c1feda9ea4c18176a3d3d17951795f4732b9f25230dac"
+    },
+    {
+      "path": "docs/work-packages/20261215_channel_sediment_storage/calibration/sources.csv",
+      "sha256": "c3ba0f4b88fd7e78218123b88ea67322c9a64a6f7328ae59abb42b2d4f7a9072"
+    },
+    {
+      "path": "docs/work-packages/20261215_channel_sediment_storage/calibration/stability.csv",
+      "sha256": "e79c6ccfecbf4f42348c562cb043585ea6fdc5461cb19ad3d09be4afbdf76bf0"
+    },
+    {
+      "path": "docs/work-packages/20261215_channel_sediment_storage/calibration/windows.csv",
+      "sha256": "102c0b102bc4c3d09b9139144f61fb120cbf83f9459e919da27fd37dabf92fc5"
+    },
+    {
+      "path": "docs/work-packages/20261215_channel_sediment_storage/events.csv",
+      "sha256": "dd63964c3393cfae9a11288676e395b8566ff896ccee42da05c13eadd4d9f94b"
+    },
+    {
+      "path": "docs/work-packages/20261215_channel_sediment_storage/package.md",
+      "sha256": "e4db115ce1279799032b1591e435e3fe403a375a9eb4b40023122b3a98189090"
+    },
+    {
+      "path": "docs/work-packages/20261215_channel_sediment_storage/report.md",
+      "sha256": "7166b5605172e061b6281eec05c49e4e615463c74cf8a52564319b39e028bfa7"
+    },
+    {
+      "path": "docs/work-packages/20261215_channel_sediment_storage/scores.csv",
+      "sha256": "e33caaaf57a1f6749d4944386d56d11115ce53918a630bce9414bb6e2aae65b5"
+    }
+  ],
+  "title": "WEPP-Forest Channel Sediment Dropout and Remobilization",
+  "author": "Roger Lew",
+  "affiliation": "University of Idaho",
+  "contact": "rogerlew@uidaho.edu",
+  "reference_commit": "fa2d8a371cdccb4abfd1366c36e5608a3b18e50b",
+  "repository": "https://github.com/wepp-in-the-woods/wepp-forest-rs",
+  "pages": 7
+}

@@ -11,6 +11,13 @@ release notes and can cover parameterization, datasets, workflows or software.
 explains the accepted 4 to 6 cm revision. Roger Lew approved document revision 1
 for publication on 2026-10-10; the PDF and manifest are in the static reports tree.
 
+## Review Drafts
+
+[WEPP-Forest channel sediment dropout and remobilization](20261215-channel-sediment/README.md)
+explains why sediment can settle below transport capacity and how Blackwood Creek
+was used to evaluate delivery, event loads and bed storage. Release instructions
+and publication approval are pending.
+
 ## Authoring and Publication
 
 Use [AUTHORING.md](AUTHORING.md) and the self-contained [template](templates/main.tex).

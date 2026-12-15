@@ -1,0 +1,21 @@
+{
+  "status": "Review draft 0.1, author checks only",
+  "pages": 7,
+  "pdf_sha256": "a6a8238d3fd248e930bc0e47f7f20c9f4a556053cf005a83bb5a99b3507cece3",
+  "sha256": {
+    "main.tex": "4335180cbb5c5002981bf21516391b1204807d13989ef4a0b64e385479c1852c",
+    "metadata.tex": "58ffbbfc8bebec51d149d485179843b018cdab1a5514cdc5cfae4cd7ac2e6346",
+    "content.tex": "4ed12961cc5df4c071abd2baaf0fc6d3850cab318108421419bb1d28765ee72c",
+    "references.tex": "0bb3b20c07a66b5426d40123c76e01fc619cba799e1cc46766b74f731b08890d",
+    "figures.py": "0681c57081daba819c6706d9eaa436dfc66b76a99b9ff8477644f33ccfa13a2d",
+    "verify.py": "95d371d213cb6699b232d774d095556cf05c7f551eaeb100e5b09f43b4f1cea1",
+    "hydrographs.csv": "f07041a4a7abe5fe2c47778827b1575e5a33778f3d297df23f7d7259877b373a",
+    "publication-manifest.json": "4eb768e13f5d59cd98ace61a1a1ee69ca99c7c19e888ab26742c09def2184610",
+    "figures/capacity.pdf": "03123afab6bb27114a67fb01a6a73fbce7f3e2f638ad47246606c8d9284f3b32",
+    "figures/discharge.pdf": "169950f870ae9d446a208c461939d2153738134245999ba87e174da76e62361d",
+    "figures/inventory.pdf": "c19844389e223c401a929325e0034dcc33b5f436e3fa89c7f23bfd994814e391",
+    "figures/pulse.pdf": "049e39afe04a1f963eb59c8397a473bad91efc7977976163e8c240d9f78a5b21",
+    "figures/settling.pdf": "f08add1c5fb121b85f1f563dd889fc71ca1ce99cd9b601cfc33c74eaa92adda1",
+    "figures/tradeoff.pdf": "20e7a50bf8da84d942d3136a10768d70918aa453af2428cfa0d689ea0630b676"
+  }
+}
