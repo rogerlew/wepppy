@@ -468,6 +468,15 @@ docs:
     audience_tags: [user, operator]
     status: active
     nav_key: usersum.weppcloud.wepp_advanced_options
+  - doc_id: usersum.weppcloud.mannings_n
+    source: local
+    rel_path: wepppy/weppcloud/routes/usersum/weppcloud/mannings-n.md
+    title: Manning's n roughness tables
+    min_role: user
+    category: weppcloud
+    audience_tags: [user, operator]
+    status: active
+    nav_key: usersum.weppcloud.mannings_n
   - doc_id: usersum.weppcloud.wepp_forest_model_history
     source: vendor
     vendor_id: wepp-forest-history

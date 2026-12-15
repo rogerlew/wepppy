@@ -43,9 +43,8 @@
   <h5 class="wc-heading wc-heading--xs">Manning Roughness Coefficient</h5>
   <p class="wc-text-muted">
     WEPP is more sensitive to <i>chnn</i>. <i>chnn</i> must be greater than <i>chnnbr</i> for WEPP.
-    Refer to the
-    <a href="https://www.fsl.orst.edu/geowater/FX3/help/8_Hydraulic_Reference/Mannings_n_Tables.htm" target="_blank" rel="noopener noreferrer">Manning roughness reference</a>
-    to set appropriate values.
+    See {{ usersum_doc_link('weppcloud', 'mannings-n.md', "Manning's n roughness tables") }}
+    to compare channel conditions.
   </p>
   {{ ui.text_field(
        "channel_manning_roughness_coefficient_veg",

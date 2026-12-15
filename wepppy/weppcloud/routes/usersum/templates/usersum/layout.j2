@@ -113,9 +113,20 @@
     height: auto;
   }
 
-  /* Keep long release metadata inside its cells; narrow views scroll locally. */
+  /* Keep reference tables readable without widening the page on narrow screens. */
+  .wc-usersum-shell .markdown-body[data-doc-id="usersum.weppcloud.mannings_n"],
   .wc-usersum-shell .markdown-body[data-doc-id="usersum.weppcloud.wepp_forest_change_log"] {
     overflow-x: auto;
+  }
+
+  .wc-usersum-shell .markdown-body[data-doc-id="usersum.weppcloud.mannings_n"] table {
+    min-width: 30rem;
+    word-break: normal;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .wc-usersum-shell .markdown-body[data-doc-id="usersum.weppcloud.mannings_n"] [align="right"] {
+    text-align: right;
   }
 
   .wc-usersum-shell .markdown-body[data-doc-id="usersum.weppcloud.wepp_forest_change_log"] table {
