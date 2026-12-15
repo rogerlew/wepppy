@@ -1,0 +1,48 @@
+--- a/replay.py
++++ b/replay.py
+@@ -13 +13 @@
+-from route import route
++
+@@ -18 +18 @@
+-binary = rs / "target/release/wepp-forest-rs"
++binary = Path(sys.argv[1])
+@@ -21 +21 @@
+-    == "87806bf9107455f6725d15027849e5a5f5e57980d9bf245c72582114945a4e2e"
++    == "74af63f23748689b2df8b84116bd8da201482a1a77fd4614e801203ec50c9b39"
+@@ -30 +30 @@
+-sites = [334, 535, 547, 550, 556]
++sites = [547]
+@@ -71 +70,0 @@
+-            "ki10",
+@@ -73,3 +72,2 @@
+-            "both10",
+-            "k60",
+-            "both10_k60",
++            "kr10_initial90",
++            "kr10_initial90_k60",
+@@ -81 +79 @@
+-                archived if case == "archive" else management(case == "initial90")
++                archived if case == "archive" else management("initial90" in case)
+@@ -102,8 +99,0 @@
+-            (work / case / "output").mkdir(exist_ok=True)
+-            with (work / case / f"output/H{h}.hbp").open("wb") as outpass:
+-                subprocess.run(
+-                    [binary, "write-pass", runs / f"p{h}.run", str(h)],
+-                    check=True,
+-                    env=env,
+-                    stdout=outpass,
+-                )
+@@ -137,7 +127,6 @@
+-    basin = route(Path(scratch), binary, env, frame.case.unique(), sites)
+-    basin.to_csv(sys.argv[1], index=False, float_format="%.12g")
+-print(
+-    frame.groupby("case", sort=False).sum(numeric_only=True).drop(columns="hill"),
+-    file=sys.stderr,
+-)
+-frame.to_csv(sys.stdout, index=False, float_format="%.12g")
++    old=pd.read_csv("docs/work-packages/20261215_armored_bare/artifacts/replay.csv")
++    cols=["delivery_kg","surface_m3","oct25_1991_kg"]
++    overlap=frame.merge(old,on=["case","hill"])
++    assert len(overlap)==4
++    np.testing.assert_allclose(overlap[[c+"_x" for c in cols]],overlap[[c+"_y" for c in cols]],rtol=1e-9)
++frame.to_csv(sys.stdout,index=False,float_format="%.12g")

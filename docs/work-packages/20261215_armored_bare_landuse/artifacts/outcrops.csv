@@ -1,0 +1,194 @@
+mukey,muname,cokey,pct,r,br,at_zero,area,survey_cover,prior,previous_cover_screen,selected_cokey,base_status
+55683,Rock outcrop,28897996,90,true,true,true,NM600,Barren land,true,true,28897996,match
+56328,Rock outcrop,28896482,90,true,true,true,NM656,,true,false,28896482,match
+56555,"Rock outcrop, extremely steep",28701060,80,false,true,true,NM660,Barren land,true,true,28701060,match
+56617,Rock outcrop,28897565,100,true,true,true,NM618,Barren land,true,true,28897565,match
+57455,Rock outcrop,29131908,90,false,true,true,NM717,Barren land,true,true,29131908,match
+57553,Rock outcrop,28454036,95,false,false,true,CO671,,true,false,28454036,match
+58320,Rock outcrop,28453831,100,false,false,true,CO669,,true,false,,no valid soil
+59457,Rock outcrop,28600343,95,true,false,true,CO670,,true,false,28600343,match
+59771,"Rock outcrop, Entrada and Carmel Formation",29141766,95,true,true,true,UT686,,true,false,29141766,match
+62404,Rock outcrop,28067707,100,true,false,true,OR053,,true,false,28067707,match
+63393,Rock outcrop,29237685,85,true,false,true,OR620,,true,false,29237685,match
+66576,Rock outcrop,28248370,100,true,false,true,OR649,,true,false,28248370,match
+68213,Rock outcrop,28466672,100,true,false,true,WA001,,true,false,28466672,match
+68220,Rock outcrop,28466684,100,true,false,true,WA001,,true,false,28466684,match
+68582,Rock outcrop,28716887,100,true,false,true,WA075,,true,false,28716887,match
+68662,Rock outcrop,28676968,100,true,false,true,WA043,,true,false,28676968,match
+69576,Rock outcrop,28721353,100,true,false,true,WA605,,true,false,28721353,match
+70536,Rock outcrop,28858786,100,true,false,true,WA648,,true,false,28858786,match
+71296,Basalt rock outcrop,28862923,100,true,false,true,WA671,,false,false,28862923,match
+73390,Rock outcrop,28723514,100,true,false,true,WA607,,true,false,28723514,match
+74025,Rock outcrop,28826024,100,true,false,true,WA634,,true,false,28826024,match
+74334,Rock outcrop,28854712,100,true,false,true,WA641,,true,false,28854712,match
+74693,Rock outcrop,28946228,100,true,false,true,WA653,,true,false,28946228,match
+74737,Rock outcrop,28861610,100,true,false,true,WA657,,true,false,28861610,match
+75011,Rock outcrop,28863408,100,true,false,true,WA673,,true,false,28863408,match
+76688,Rock outcrop,28851271,100,true,false,true,WA637,,true,false,28851271,match
+79943,Limestone rock land,27956358,100,true,true,true,ID770,Shrub cover,false,false,27956358,match
+80027,Stony rock land,27956378,100,true,true,true,ID770,Shrub cover,false,false,27956378,match
+80854,Rock outcrop,28132098,100,true,true,true,ID665,Shrub cover,true,false,28132098,match
+81806,Rock outcrop,28100989,100,true,true,true,ID673,Shrub cover,true,false,28100989,match
+82662,Rock outcrop,28009931,100,true,true,true,ID709,Shrub cover,true,false,28009931,match
+94152,Rock outcrop,28004975,95,false,false,true,CO005,Barren land,true,false,,no valid soil
+112655,Rock outcrop,28123279,100,true,true,true,NC071,Barren land,true,false,28123279,match
+124277,Rock outcrop,28283045,100,true,true,true,GA089,,true,false,28283045,match
+124846,Rock outcrop,29153176,100,true,true,true,GA215,,true,false,29153176,match
+124989,Rock outcrop,28960107,100,true,true,true,GA255,,true,false,28960107,match
+125056,Rock outcrop,28960203,100,true,true,true,GA297,,true,false,28960203,match
+125507,Rock outcrop,29074433,100,true,true,true,GA623,,true,false,29074433,match
+125576,Rock outcrop,29177345,100,true,true,true,GA628,,true,false,29177345,match
+125630,"Rock outcrop, granite",29074479,100,true,true,true,GA629,,true,false,29074479,match
+126287,Rock outcrop,28284443,100,true,true,true,GA097,,true,false,28284443,match
+127382,Rock outcrop,29074813,100,true,true,true,GA649,,true,false,29074813,match
+130329,Rock land,28941144,100,true,true,true,SC057,,false,false,28941144,match
+131066,Rock outcrop,29050784,100,true,true,true,SC077,,true,false,29050784,match
+152854,Rock outcrop,28302928,95,true,true,true,ID601,,true,false,28302928,match
+153283,Rock outcrop *,29230175,90,true,false,true,WY666,Barren land,false,false,29230175,match
+154072,Rock outcrop,28235452,100,true,true,true,ID617,,true,false,28235452,match
+154129,Rock outcrop,28218767,100,true,true,true,ID618,,true,false,28218767,match
+154182,Rock outcrop,28160129,100,true,true,true,ID652,,true,false,28160129,match
+158154,Rock outcrop,28693341,100,false,false,true,WA065,,true,false,28693341,match
+158321,Rock outcrop,28860639,100,false,false,true,WA651,,true,false,28860639,match
+277488,Rock outcrop,28710796,100,false,false,true,MA607,,true,false,,no valid soil
+277781,Rock outcrop,28716327,100,false,false,true,MA609,,true,false,,no valid soil
+279190,Rock outcrop,27936242,90,false,false,true,NH602,,true,false,27936242,match
+279422,Rock outcrop,28931024,100,true,false,true,VT017,,true,false,28931024,match
+279670,Rock outcrop,27933522,100,false,false,true,NH005,,true,false,,no valid soil
+279826,Rock outcrop,27935476,90,false,false,true,NH019,,true,false,,no valid soil
+279920,Rock outcrop,29247464,100,false,true,true,NH017,,true,false,29247464,match
+280432,Rock outcrop,27936607,85,false,false,true,NH607,,true,false,27936604,different component
+281307,Rock land,28501560,70,true,false,true,VT001,,false,false,28501560,match
+281748,Rock land,28929789,70,true,false,true,VT007,,false,false,28929789,match
+284580,Rock outcrop,27829917,92,true,true,true,ME027,,true,false,27829917,match
+284731,Rock outcrop,27830711,90,true,true,true,ME601,,true,false,27830711,match
+285262,Rock outcrop,27834615,92,true,true,true,ME614,,true,false,27834615,match
+286285,Rock outcrop,29230817,80,true,true,true,RI600,,true,false,29230815,different component
+294077,"Shale outcrop, steep",28285791,75,false,false,true,NY073,,false,false,28285791,match
+295922,Rock outcrop,28440033,90,true,true,true,NY113,,true,false,28440033,match
+300229,Rock outcrop,27842027,100,true,true,true,NJ013,Barren land,true,true,27842027,match
+326471,"Rock outcrop, limestone",29120222,100,false,false,true,PR682,,true,false,29120222,match
+326472,"Rock outcrop, sandstone",29120223,100,false,false,true,PR682,,true,false,29120223,match
+349500,Rock outcrop,29011954,90,true,true,false,WY045,,true,false,29011954,match
+350916,Rock outcrop,29180709,90,true,true,true,WY619,Barren land,true,true,29180709,match
+353333,"Rock outcrop, shale, 0 to 25 percent slopes",28219323,75,false,true,false,SD065,Barren land,true,false,28219323,match
+354242,"Rock outcrop, shale, 0 to 25 percent slopes",28210861,75,false,true,false,SD041,Barren land,true,false,28210861,match
+365146,Rock outcrop,28110439,100,false,true,true,TX125,Barren land,true,true,28110439,match
+366187,"Rock outcrop, granite",28120520,100,false,true,true,TX171,Barren land,true,true,28120520,match
+369817,"Rock outcrop, granite",28386764,100,false,true,true,TX299,Barren land,true,true,28386764,match
+370425,"Rock outcrop, granite, 1 to 25 percent slopes",28394621,95,false,true,true,TX319,Barren land,true,true,28394621,match
+376377,Rough broken and stony land,28432546,85,false,true,true,NM021,Barren land,false,true,28432546,match
+382179,"Rock outcrop, 20 to 90 percent slopes",28083748,90,true,true,true,OK031,Barren land,true,true,28083748,match
+383475,Rock outcrop,28179853,100,true,true,true,OK075,Barren land,true,true,28179853,match
+392394,"Rock outcrop, granite",28790526,100,true,true,true,OK065,Barren land,true,true,28790526,match
+422264,Rock outcrop,27999204,100,true,true,true,WI029,Barren land,true,true,27999204,match
+422591,Rock outcrop,28153389,90,false,false,true,WI087,Barren land,true,true,,no valid soil
+423202,"Rock outcrop, quartzite",28327031,90,true,false,true,WI111,Barren land,true,true,28327031,match
+423342,Rock land,27996102,100,true,true,true,WI021,Barren land,false,true,27996102,match
+423747,Rock outcrop,28011208,100,true,true,true,WI047,Barren land,true,true,28011208,match
+425551,Rock land,28007170,100,true,true,true,WI039,Barren land,false,true,28007170,match
+426367,Rock land,28396588,100,true,true,true,WI105,Barren land,false,true,28396588,match
+426555,Rock land,28509980,90,false,false,true,WI097,Barren land,false,true,28509978,different component
+458828,Rock outcrop,28568800,100,false,true,true,CA021,Barren land,true,true,28568800,match
+458999,Rock outcrop,29307499,100,false,true,true,CA055,Barren land,true,true,29307499,match
+459125,Rock outcrop,29083585,85,false,false,true,CA602,Barren land,true,true,29083585,match
+460343,Rock outcrop,27932735,100,false,false,true,CA620,Barren land,true,true,27932735,match
+464050,Rock outcrop,28673818,90,false,false,true,CA680,Barren land,true,true,28673818,match
+464212,Basic igneous rock land,28224258,85,true,true,true,CA654,Barren land,false,true,28224258,match
+465057,Rock outcrop,28318715,85,false,false,true,CA731,Barren land,true,true,28318715,match
+465122,Rock outcrop,28332994,90,false,false,true,CA750,Barren land,true,true,28332994,match
+465378,Rock outcrop,28731117,85,false,false,true,CA776,Barren land,true,true,28731117,match
+466087,ROCK OUTCROP,29090186,100,false,false,true,CA606,,true,false,29090186,match
+467925,Rock outcrop,29196457,100,false,true,true,HI960,Barren land,true,true,,no valid soil
+467979,Rock outcrop,29196946,100,false,true,true,HI970,Barren land,true,true,,no valid soil
+468217,Rock outcrop,29196230,100,false,true,true,HI950,Barren land,true,true,,no valid soil
+468371,Rock outcrop,29201233,100,false,true,true,HI980,Barren land,true,true,,no valid soil
+468532,Rock outcrop,29240167,100,false,true,true,HI990,Barren land,true,true,,no valid soil
+470306,"Rock outcrop, dioritic",29102267,70,false,false,true,CA701,,true,false,29102267,match
+470846,"Rock outcrop, basic intrusive",29108330,80,false,false,true,CA707,,true,false,29108330,match
+470847,"Rock outcrop, granitic.",29108335,80,false,false,true,CA707,,true,false,29108335,match
+470848,"Rock outcrop, limestone.",29108337,90,false,false,true,CA707,,true,false,29108337,match
+470849,"Rock outcrop, metamorphic.",29108340,85,false,false,true,CA707,,true,false,29108340,match
+470850,"Rock outcrop, sedimentary.",29108343,80,false,false,true,CA707,,true,false,29108343,match
+470851,"Rock outcrop, volcanic.",29108348,70,false,false,true,CA707,Barren land,true,true,29108348,match
+496513,Rock outcrop,28297769,95,true,false,false,CO627,,true,false,,no valid soil
+496827,Rock outcrop,28448280,100,true,true,true,CO684,Barren land,true,true,,no valid soil
+497032,Rock outcrop,28542106,90,false,false,true,CO685,,true,false,,no valid soil
+497416,"Rock outcrop, igneous and metamorphic",28309881,95,false,false,true,CO641,,true,false,,no valid soil
+497817,Rock outcrop,28366474,100,false,false,true,CO646,,true,false,,no valid soil
+498083,Rock outcrop,28440250,90,false,false,true,CO658,,true,false,,no valid soil
+498224,Rock outcrop,28440630,100,false,false,true,CO662,,true,false,,no valid soil
+498366,Rock outcrop,28307177,95,true,false,false,CO637,,true,false,,no valid soil
+498491,"Rock outcrop, steep",28305750,100,false,false,true,CO633,,true,false,,no valid soil
+498673,Rock outcrop,28300761,100,false,false,true,CO631,,true,false,,no valid soil
+502140,Rock outcrop,28447231,90,false,false,true,CO675,,true,false,28447231,match
+505200,Rock outcrop,28456723,90,true,false,true,CO674,,true,false,28456723,match
+505465,Rock outcrop,28263013,85,false,true,true,UT047,,true,false,,no valid soil
+506270,Rock outcrop,28545668,85,true,false,true,CO692,,true,false,28545668,match
+509544,Rock outcrop,28453216,80,false,false,true,CO660,,true,false,,no valid soil
+512721,"Rock outcrop, 30 to 100 percent slopes",28436827,90,true,false,true,CO653,,true,false,28436827,match
+526971,"Rockland, limestone (Rock outcrop)",27883247,100,true,true,true,TN011,,false,false,27883247,match
+526980,"Stony rolling and hilly land, limestone (Rock outcrop)",27883410,100,true,true,true,TN011,,false,false,27883410,match
+531404,Rock outcrop,28239361,100,true,true,true,GA651,,true,false,28239361,match
+531783,Rock outcrop,28237668,100,true,true,true,GA637,,true,false,28237668,match
+558453,Rock outcrop,28584243,100,false,true,true,PA071,,true,false,,no valid soil
+562972,Rock outcrop,28238317,100,true,true,true,GA648,,true,false,28238317,match
+635703,"Rock outcrop, 20 to 65 percent slopes",28700122,80,false,true,true,NM646,Barren land,true,true,28700122,match
+648180,"Rock outcrop, granite",28178793,100,true,true,true,OK055,Barren land,true,true,28178793,match
+656064,"Rock outcrop, Navajo Sandstone",29142256,90,true,true,true,UT686,,true,false,29142256,match
+696629,Igneous rock land,28694506,100,false,true,true,TX624,Barren land,false,true,28694506,match
+737665,Rock outcrop,28455755,80,true,false,true,CO672,,true,false,28455755,match
+763017,"Rock outcrop, 75 to 150 percent slopes",28365691,90,true,true,true,CO645,,true,false,28365691,match
+765512,Rock outcrop,28579701,100,false,true,true,CA113,Barren land,true,true,28579701,match
+800728,"Rock outcrop, gently sloping to steep",28265552,98,false,false,true,MI605,,true,false,28265550,different component
+816880,Rock outcrop,29275850,100,false,true,true,CA095,Barren land,true,true,29275850,match
+1018607,Rock outcrop,28245059,100,true,true,true,GA035,,true,false,28245059,match
+1390164,Rock outcrop,28212240,100,true,true,true,ID620,,true,false,28212240,match
+1406248,Rock outcrop,28483555,90,false,false,true,AZ646,Shrub cover,true,false,,no valid soil
+1444045,Rock outcrop,27848685,100,true,true,true,NJ027,Barren land,true,true,27848685,match
+1455996,"Rock outcrop, 75 to 100 percent slopes",27921902,90,true,false,true,MI053,,true,false,27921902,match
+1585946,Rock outcrop,28257333,100,false,false,true,CA719,Barren land,true,true,28257333,match
+1600889,Rock outcrop,27939365,90,false,false,true,NH603,,true,false,27939365,match
+1652135,"Rock outcrop, granitic",28362187,90,true,true,true,CA693,Barren land,true,true,28362187,match
+1652136,"Rock outcrop, volcanic",28362193,90,true,true,true,CA693,Barren land,true,true,28362193,match
+1868228,"Rock outcrop, dioritic",29109174,70,false,false,true,CA707,,true,false,29109174,match
+1898887,"Rock outcrop, volcanic.",29106210,70,false,false,true,CA703,Barren land,true,true,29106210,match
+1899877,Rock outcrop,28859697,100,true,false,true,WA649,,true,false,28859697,match
+1905809,"Rock outcrop, dioritic",29103479,70,false,false,true,CA702,,true,false,29103479,match
+1905962,Rock outcrop,29103824,85,false,false,true,CA702,Barren land,true,true,29103824,match
+1905996,"Rock outcrop, basic intrusive",29103893,80,false,false,true,CA702,,true,false,29103893,match
+1905998,"Rock outcrop, granitic.",29103898,80,false,false,true,CA702,,true,false,29103898,match
+1906000,"Rock outcrop, metamorphic.",29103901,85,false,false,true,CA702,,true,false,29103901,match
+1906086,"Rock outcrop, volcanic.",29103906,70,false,false,true,CA702,Barren land,true,true,29103906,match
+1949750,Rock outcrop,28023632,90,true,false,true,ID758,Barren land,true,false,28023632,match
+2229995,Rock outcrop,28322654,90,false,false,true,CA740,Barren land,true,true,28322654,match
+2370766,Rock outcrop,28337885,90,false,false,true,CA760,Barren land,true,true,28337885,match
+2370782,Basic igneous rock land,28337930,85,true,true,true,CA760,Barren land,false,true,28337930,match
+2396736,Rock outcrop,28128416,90,true,true,true,ID670,,true,false,,no valid soil
+2439156,"Rock outcrop, limestone",29139734,100,true,true,true,WY011,,true,false,29139734,match
+2515359,Rock outcrop,27843478,100,true,true,true,NJ017,Barren land,true,true,27843478,match
+2518396,Sandstone rock land,28337202,70,false,false,true,NY043,,false,false,28337202,match
+2589261,"Rock outcrop, serpentinite",28485438,90,true,true,true,NY085,Barren land,true,true,28485438,match
+2625839,"Rock outcrop, 75 to 150 percent slopes",28364520,90,true,true,true,CO642,,true,false,28364520,match
+2677437,"Rockland, sandstone and granite",28586056,70,false,false,true,NY033,,false,false,28586056,match
+2677785,"Rockland, limestone",28343977,70,false,false,true,NY049,,false,false,28343977,match
+2677786,"Rock outcrop, 45 to 70 percent slopes",28343984,100,false,false,true,NY049,,true,false,28343984,match
+2686342,Rock outcrop,28161825,100,true,true,true,ID609,,true,false,28161825,match
+2686589,Rock outcrop,28112089,100,true,true,true,ID671,,true,false,28112089,match
+2711044,Rock outcrop,29117006,100,false,true,true,OR657,,true,false,,no valid soil
+2745796,"Rock outcrop, limestone",29140781,90,true,true,true,WY011,Barren land,true,true,29140781,match
+2905855,Rock outcrop,28474977,100,true,true,true,AK692,,true,false,28474977,match
+2911778,"Rock outcrop, marine terrace escarpments",28703400,90,false,false,true,CA696,Barren land,true,true,28703396,different component
+2927438,Rock outcrop,28456711,100,false,false,true,CO674,,true,false,,no valid soil
+2936754,Rock outcrop,28129267,95,true,true,true,ID670,,true,false,28129267,match
+2936838,Rock outcrop,28128327,100,false,false,true,ID670,,true,false,28128327,match
+3028999,"Rock outcrop, serpentinite",27843614,90,true,true,true,NJ017,Barren land,true,true,27843614,match
+3114492,"Rock outcrop, basalt",29175132,100,true,true,true,WA714,Barren land,true,false,29175132,match
+3242434,Rock outcrop,28477475,100,true,true,true,AK646,,true,false,28477475,match
+3417641,Rock outcrop,29070773,100,true,true,true,ID700,,true,false,29070773,match
+3423235,Rock outcrop,28459684,100,true,true,true,AK693,,true,false,28459684,match
+3434800,Rock outcrop,28159899,90,true,true,true,OR618,Barren land,true,true,28159899,match
+3439533,Rock outcrop,28220999,100,false,true,true,OR639,,true,false,,no valid soil
+3439550,Rock outcrop,29049732,100,false,true,true,OR643,,true,false,,no valid soil
+3477705,"Rock outcrop, 25 to 80 percent slopes",28815762,100,true,true,true,AK621,Barren land,true,true,28815762,match
+3490474,Rock outcrop,28073375,100,true,true,true,OR605,,true,false,28073375,match

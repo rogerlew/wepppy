@@ -1,0 +1,17 @@
+file,mapping,entries,bare,armored_bare
+au-disturbed.json,au-disturbed,78,1,0
+c3s-disturbed-nigeria.json,c3s-disturbed-nigeria,38,0,0
+c3s-disturbed.json,c3s-disturbed,81,0,0
+ca-disturbed.json,ca-disturbed,35,1,0
+disturbed.json,disturbed,69,1,0
+esdac_map.json,esdac,23,0,0
+eu-corine-disturbed.json,eu-disturbed,80,0,0
+eu-esdac-disturbed.json,eu-esdac-disturbed,43,0,0
+lu10v5ua_map.json,lu10v5ua,43,0,0
+map.json,default,99,0,0
+palouse_agriculture_map.json,palouse-agriculture,54,1,0
+palouse_map.json,palouse,70,1,0
+revegetation.json,revegetation,57,1,0
+rred_map.json,rred,57,0,0
+turkey_map.json,turkey,6,0,0
+vi-disturbed.json,vi-disturbed,35,1,0

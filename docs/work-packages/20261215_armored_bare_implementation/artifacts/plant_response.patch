@@ -1,0 +1,69 @@
+--- a/replay.py
++++ b/replay.py
+@@ -13 +13 @@
+-from route import route
++
+@@ -18 +18 @@
+-binary = rs / "target/release/wepp-forest-rs"
++binary = Path(sys.argv[1])
+@@ -21 +21 @@
+-    == "87806bf9107455f6725d15027849e5a5f5e57980d9bf245c72582114945a4e2e"
++    == "74af63f23748689b2df8b84116bd8da201482a1a77fd4614e801203ec50c9b39"
+@@ -30 +30 @@
+-sites = [334, 535, 547, 550, 556]
++sites = [547]
+@@ -39 +39 @@
+-def management(cover):
++def management(cover,case):
+@@ -46,0 +47,6 @@
++    if 'sparse' in case:
++        m.set_cancov(float(case.split("_")[-1])/100)
++        m.set_xmxlai(0.1)
++    if 'zero' in case:
++        m.set_cancov(0.0)
++        m.set_xmxlai(0.1)
+@@ -71 +76,0 @@
+-            "ki10",
+@@ -73,3 +78,2 @@
+-            "both10",
+-            "k60",
+-            "both10_k60",
++            "kr10_initial90",
++            *[f"kr10_initial90_sparse_{canopy}" for canopy in (1,5,10,20,40,60)],
+@@ -79,0 +84,2 @@
++            if "sparse" in case:
++                pm.write_text(src.replace("bromegr1,0.65,", "Bnc_5010,0.95,"))
+@@ -81 +87 @@
+-                archived if case == "archive" else management(case == "initial90")
++                archived if case == "archive" else management("initial90" in case,case)
+@@ -102,8 +107,0 @@
+-            (work / case / "output").mkdir(exist_ok=True)
+-            with (work / case / f"output/H{h}.hbp").open("wb") as outpass:
+-                subprocess.run(
+-                    [binary, "write-pass", runs / f"p{h}.run", str(h)],
+-                    check=True,
+-                    env=env,
+-                    stdout=outpass,
+-                )
+@@ -128 +126,3 @@
+-            results.append([case, h, *totals])
++            wat=pd.read_parquet(out / "interchange/H.wat.parquet")
++            assert len(wat)==len(df) and np.isfinite(wat.Ep).all()
++            results.append([case, h, *totals,wat.Ep.sum()/13,wat.Es.sum()/13,wat.Er.sum()/13,wat.Area.iloc[0]])
+@@ -131 +131 @@
+-        results, columns=["case", "hill", "delivery_kg", "surface_m3", "oct25_1991_kg"]
++        results, columns=["case", "hill", "delivery_kg", "surface_m3", "oct25_1991_kg","plant_mm_yr","soil_mm_yr","residue_mm_yr","area_m2"]
+@@ -137,7 +137,6 @@
+-    basin = route(Path(scratch), binary, env, frame.case.unique(), sites)
+-    basin.to_csv(sys.argv[1], index=False, float_format="%.12g")
+-print(
+-    frame.groupby("case", sort=False).sum(numeric_only=True).drop(columns="hill"),
+-    file=sys.stderr,
+-)
+-frame.to_csv(sys.stdout, index=False, float_format="%.12g")
++    old=pd.read_csv("docs/work-packages/20261215_armored_bare/artifacts/replay.csv")
++    cols=["delivery_kg","surface_m3","oct25_1991_kg"]
++    overlap=frame.merge(old,on=["case","hill"])
++    assert len(overlap)==4
++    np.testing.assert_allclose(overlap[[c+"_x" for c in cols]],overlap[[c+"_y" for c in cols]],rtol=1e-9)
++frame.to_csv(sys.stdout,index=False,float_format="%.12g")

@@ -167,6 +167,8 @@ def report_soils(runid: str, config: str) -> Response:
             config=config,
             report=soils.report if soils.soil_summary_ready else [],
             esdac_fallback=soils.esdac_fallback_count,
+            soils=soils,
+            disturbed=Disturbed.getInstance(wd) if "disturbed" in (getattr(soils, "mods", ()) or ()) else None,
         )
     except Exception:  # broad-except: boundary contract
         # Boundary catch: preserve contract behavior while logging unexpected failures.

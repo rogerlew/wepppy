@@ -1,0 +1,8 @@
+method,selected,overlap,extra,missed,cover_supported,cover_conflicts,mixed,extraction_risk
+prior,172,172,0,0,52,4,0,0
+api_simple,317,172,145,0,114,5,14,1
+api_surface,124,117,7,55,37,3,7,0
+api_loose,181,172,9,0,52,4,7,0
+api_guarded,117,117,0,55,37,3,0,0
+unanchored_test,193,172,21,0,60,6,0,0
+same_component,60,52,8,120,60,0,0,0

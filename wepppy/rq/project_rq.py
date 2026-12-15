@@ -1970,6 +1970,9 @@ def modify_landuse_mapping_rq(
             # which makes the subsequent dump fail the stale-write guard.
             clear_nodb_file_cache(runid, pup_relpath="landuse.nodb")
             landuse = Landuse.getInstance(wd, ignore_lock=True)
+            from wepppy.nodb.armored_bare import record_selection
+            original_origins = copy.deepcopy(getattr(landuse, "_armored_bare_origins", {}))
+            original_selections = copy.deepcopy(getattr(landuse, "_armored_bare_selections", {}))
             original_domlc_d = dict(landuse.domlc_d)
             domlc_mofe_d = getattr(landuse, "domlc_mofe_d", None)
             original_domlc_mofe_d = copy.deepcopy(domlc_mofe_d) if isinstance(domlc_mofe_d, dict) else None
@@ -1997,6 +2000,7 @@ def modify_landuse_mapping_rq(
                     for topazid, current_dom in updated_domlc_d.items():
                         if str(current_dom) == source_dom:
                             updated_domlc_d[topazid] = target_dom
+                            record_selection(landuse, topazid, "0", target_dom)
 
                     if isinstance(updated_domlc_mofe_d, dict):
                         for _topaz_id, ofe_map in updated_domlc_mofe_d.items():
@@ -2005,6 +2009,7 @@ def modify_landuse_mapping_rq(
                             for ofe_id, current_dom in ofe_map.items():
                                 if str(current_dom) == source_dom:
                                     ofe_map[ofe_id] = target_dom
+                                    record_selection(landuse, _topaz_id, ofe_id, target_dom)
 
                 landuse.domlc_d = updated_domlc_d
                 if updated_domlc_mofe_d is not None:
@@ -2017,6 +2022,8 @@ def modify_landuse_mapping_rq(
             except Exception:
                 with landuse.locked():
                     landuse.domlc_d = original_domlc_d
+                    landuse._armored_bare_origins = original_origins
+                    landuse._armored_bare_selections = original_selections
                     if original_domlc_mofe_d is not None:
                         landuse.domlc_mofe_d = original_domlc_mofe_d
                     if original_managements is not None:
@@ -2087,6 +2094,7 @@ def build_soils_rq(
     *,
     admitted_soil_mode: int | None = None,
     esdac_subsoil_defaults: dict[str, float] | None = None,
+    armored_bare_admission: dict[str, Any] | None = None,
 ) -> None:
     """Build soil layers for the watershed.
 
@@ -2106,6 +2114,12 @@ def build_soils_rq(
         def _build_soils() -> None:
             clear_nodb_file_cache(runid, pup_relpath="soils.nodb")
             soils = Soils.getInstance(wd)
+            if armored_bare_admission is not None:
+                from wepppy.nodb.armored_bare import admission
+                clear_nodb_file_cache(runid, pup_relpath="landuse.nodb")
+                live = admission(soils, soils.landuse_instance, soils.armored_bare_enabled)
+                if int(soils.mode) != admitted_soil_mode or live != armored_bare_admission:
+                    raise ValueError("Armored Bare inputs changed. Rebuild soils with the current selection.")
             if admitted_soil_mode is None and esdac_subsoil_defaults is None:
                 soils.build()
             else:
@@ -2114,12 +2128,12 @@ def build_soils_rq(
                     esdac_subsoil_defaults=esdac_subsoil_defaults,
                 )
 
-        _run_with_directory_root_lock(
-            wd,
-            "soils",
-            _build_soils,
-            purpose="build-soils-rq",
-        )
+        if armored_bare_admission is None:
+            _run_with_directory_root_lock(wd, "soils", _build_soils, purpose="build-soils-rq")
+        else:
+            _run_with_directory_roots_lock(
+                wd, ("landuse", "soils"), _build_soils, purpose="build-armored-soils"
+            )
         StatusMessenger.publish(status_channel, f'rq:{job.id} COMPLETED {func_name}({runid})')
         StatusMessenger.publish(status_channel, f'rq:{job.id} TRIGGER   soils SOILS_BUILD_TASK_COMPLETED')
         

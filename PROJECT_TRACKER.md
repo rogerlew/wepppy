@@ -1,3 +1,13 @@
+Completed local pilot — [Armored Bare implementation](docs/work-packages/20261215_armored_bare_implementation/package.md).
+
+Completed contract amendment — [Armored Bare visibility](docs/work-packages/20261215_armored_bare_visibility/package.md).
+
+Completed study — [Armored Bare and the selected land use](docs/work-packages/20261215_armored_bare_landuse/package.md).
+
+Completed study — [Armored Bare validation and proposed Soils control](docs/work-packages/20261215_armored_bare_validation/package.md).
+
+Completed study — [Armored Bare for Disturbed](docs/work-packages/20261215_armored_bare/package.md).
+
 Implemented and verified locally — [Variable Channel Critical Shear Calculator](docs/work-packages/20261215_channel_critical_shear/package.md).
 
 Verified locally — [Deval report invalidation](docs/work-packages/20261214_deval_report_invalidation/package.md).

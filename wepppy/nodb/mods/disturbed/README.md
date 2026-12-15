@@ -4,6 +4,12 @@
 
 > **See also:** [ENDUSER.md](./ENDUSER.md) for the user-facing workflow guide. [AGENTS.md](../../../../AGENTS.md) for coding conventions. [Disturbed Land Soil Lookup](../../../weppcloud/routes/usersum/weppcloud/disturbed-land-soil-lookup.md) for the end-user parameter reference. [SBS Map Utilities](../baer/README.sbs_map.md) for raster classification details. [Soil File Specification](../../../weppcloud/routes/usersum/input-file-specifications/soil-file.spec.md) for WEPP soil format reference.
 
+## Armored Bare pilot
+
+All bundled management maps include key 998. For a Continental United States Disturbed preset, set `[disturbed] show_armored_bare = true` to offer the control. Independently set `[soils] armored_bare_enabled = true` to seed new runs as checked. Both default to false. Hiding a saved preference leaves it in effect. Use an explicit false and rebuild to turn it off.
+
+The [control contract](../../../../docs/ui-docs/contracts/armored-bare.md) specifies eligibility, persistence and recovery. The [parameter decision](../../../../docs/adrs/ADR-0179-armored-bare-pilot.md) explains the limited leaf area and conductivity choice. The survey snapshot is restricted to one supported JSON release. Review the stored Soils result, selected and effective keys, and the prepared management, soil and PMET files before interpreting model outputs. Treat a failed attempt as requiring a fresh build.
+
 ## What This Module Does
 
 After a wildfire, hillslope soils and vegetation change dramatically. Burned soils become water-repellent (hydrophobic), ground cover disappears, and erosion rates can increase by orders of magnitude. The Disturbed module automates the translation of a **Soil Burn Severity (SBS) map** into the specific soil and management parameters that the WEPP erosion model needs.

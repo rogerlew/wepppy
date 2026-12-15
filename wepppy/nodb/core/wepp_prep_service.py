@@ -274,6 +274,7 @@ class WeppPrepService:
 
                     if (
                         hillslope_cancovs is not None
+                        and disturbed_class_str != "armored bare"
                         and "mulch" not in disturbed_class_str
                         and "thinning" not in disturbed_class_str
                     ):
@@ -330,6 +331,8 @@ class WeppPrepService:
                         key = (texid, disturbed_class)
                         replacements = _land_soil_replacements_d.get(key)
 
+                    if replacements is None and disturbed_class_str == "armored bare":
+                        raise ValueError(f"Missing Armored Bare management lookup for {texid}")
                     if replacements is None:
                         wepp.logger.info(
                             f"     _prep_managements: {texid}:{disturbed_class} not in replacements_d"

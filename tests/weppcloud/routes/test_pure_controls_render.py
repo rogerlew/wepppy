@@ -43,6 +43,7 @@ from tests.weppcloud.routes.pure_controls.climate import (
 )
 from tests.weppcloud.routes.pure_controls.landuse import (
     test_soil_pure_template_renders_ssurgo_cache_checkbox,
+    test_soil_armored_bare_control_and_report,
     test_landuse_editor_templates_render_run_link_in_title_meta,
     test_landuse_catalog_template_renders_transport_and_upload_contract,
     test_landuse_map_template_renders_snapshot_and_mutation_contract,

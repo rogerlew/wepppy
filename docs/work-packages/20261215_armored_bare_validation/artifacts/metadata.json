@@ -1,0 +1,23 @@
+{
+  "observed_at": "2026-12-15T18:00:13.880104+00:00",
+  "server_code_revision_observed": "3b339c4a0cf44124e3a8d7f2b3a65abf7e925121",
+  "release_manifest": {
+    "datasets": [
+      {
+        "dataset": "SSURGO",
+        "release_id": "2026-10-01",
+        "scope": "United States and island jurisdictions; complete official national SSURGO GeoPackage",
+        "sha256": "b971fea0a1a40cad85a28b24b33eaeef1a850723cb993a2260a7f37548df11a2",
+        "source_url": "https://nrcs.app.box.com/index.php?rm=box_download_shared_file&shared_name=w0gtf7ooxqfcd0cgfht5zprcmc8qvu0i&file_id=f_2495234965465"
+      },
+      {
+        "dataset": "STATSGO2",
+        "release_id": "2016-10-13",
+        "scope": "United States national STATSGO2; Alaska, Hawaii, Puerto Rico and Virgin Islands subset coverage verified",
+        "sha256": "dc412554ec647352d1da09fc9a2686ea371226f80cfcd1f25c7893d9500b5728",
+        "source_url": "https://nrcs.app.box.com/index.php?rm=box_download_shared_file&shared_name=ug97v4dro9huoc16pima6xi86d606l3e&file_id=f_157053109886"
+      }
+    ],
+    "id": "forest-us-ssurgo-20261001-statsgo2-20161013-v1"
+  }
+}

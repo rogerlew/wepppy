@@ -508,3 +508,30 @@ def test_soil_anisotropy_template_eligibility(jinja_env, multi_ofe, hourly, enab
     assert 'max="100"' in upper and 'max="10"' in lower
     assert 'disable-readonly' in upper
     assert 'Values above 10 can cause numerical instabilities.' in rendered
+
+
+def test_soil_armored_bare_control_and_report(jinja_env: Environment) -> None:
+    template = jinja_env.get_template("controls/soil_pure.htm")
+    soils = SimpleNamespace(
+        mode=SimpleNamespace(value=0), initial_sat=0.75, single_selection=0, single_dbselection=None,
+        ksflag=True, clear_ssurgo_cache_on_rebuild=False, uses_esdac=lambda mode: False,
+        armored_bare_enabled=True, armored_bare_attempt="completed", armored_bare_unavailable=None,
+        armored_bare_result=dict(detected=2, applied=1, area_ha=0.04, inactive_reason=None,
+                                 release="20261001", reasons={"applied": 1, "selected_land_use": 1}),
+    )
+    disturbed = SimpleNamespace(sol_ver=9002, show_armored_bare=False)
+
+    def render():
+        return template.render(soils=soils, soildboptions=[], disturbed=disturbed)
+
+    field = 'id="armored_bare_enabled"'
+    assert field not in render() and "applied Armored Bare to 1 (0.04 ha)" in render()
+    disturbed.show_armored_bare = True
+    assert re.search(field + r"[^>]*checked", render())
+    soils.armored_bare_unavailable = "Build land use first."
+    assert re.search(field + r"[^>]*disabled", render())
+    assert "Build land use first." in render()
+    report = jinja_env.get_template("reports/soils.htm").render(
+        report=[], soils=soils, disturbed=disturbed, esdac_fallback=None,
+    )
+    assert "data-soil-armored-bare" in report and field in report

@@ -483,3 +483,60 @@ def test_esdac_admission_snapshots_profile_and_preserves_settings_on_conflict(
     assert prep_state["removed"] == [
         soils_routes.TaskEnum.build_soils, soils_routes.TaskEnum.run_geneva,
     ]
+
+
+def test_armored_bare_admission_and_recovery(monkeypatch):
+    from contextlib import nullcontext
+    from types import SimpleNamespace
+    from wepppy.nodb import armored_bare
+
+    _stub_auth(monkeypatch)
+    _stub_queue(monkeypatch)
+    _stub_prep(monkeypatch)
+    monkeypatch.setattr(soils_routes, "get_wd", lambda runid: "/tmp/run")
+    monkeypatch.setattr(soils_routes, "maintenance_lock", lambda *args, **kwargs: nullcontext())
+    soils = SimpleNamespace(
+        mode=soils_routes.SoilsMode.Gridded, mods={"disturbed"}, run_group="default",
+        initial_sat=0.75, uses_esdac=lambda mode: False, readonly=False,
+        landuse_instance=None, armored_bare_enabled=False, clear_ssurgo_cache_on_rebuild=False,
+    )
+    disturbed = SimpleNamespace(show_armored_bare=True, sol_ver=9002)
+    monkeypatch.setattr(soils_routes.Soils, "getInstance", lambda wd: soils)
+    monkeypatch.setattr(soils_routes.Disturbed, "getInstance", lambda wd: disturbed)
+    monkeypatch.setattr(armored_bare, "unavailable", lambda s, l, mode: "wrong mode" if mode else None)
+    monkeypatch.setattr(armored_bare, "admission", lambda s, l, enabled: {"enabled": enabled})
+    admitted = []
+
+    def enqueue(*args, **kwargs):
+        kwargs["before_enqueue"]()
+        value = kwargs["kwargs"]["armored_bare_admission"]["enabled"]
+        assert soils.armored_bare_enabled is value
+        if len(admitted) == 3:
+            raise soils_routes.RqSubmissionConflict("active")
+        admitted.append(value)
+        return SimpleNamespace(id="job")
+
+    monkeypatch.setattr(soils_routes, "enqueue_tracked_rq_job", enqueue)
+    url = "/api/runs/run-1/cfg/build-soils"
+    base = {"initial_sat": 0.42, "sol_ver": 9002}
+    field = "armored_bare_enabled"
+    with TestClient(rq_engine.app) as client:
+        for bad in ("", None, "unknown", [], [True], {}, 2):
+            assert client.post(url, json={**base, field: bad}).status_code == 400
+        assert client.post(url, json={**base, "show_armored_bare": True}).status_code == 400
+        assert client.post(url, json={**base, "soil_mode": 1, field: True}).status_code == 400
+        for content, media in [
+            ('{"initial_sat":0.5,"sol_ver":9002,"armored_bare_enabled":true,"armored_bare_enabled":false}', "application/json"),
+            ("initial_sat=0.5&sol_ver=9002&armored_bare_enabled=true&armored_bare_enabled=false", "application/x-www-form-urlencoded"),
+        ]:
+            assert client.post(url, content=content, headers={"content-type": media}).status_code == 400
+        assert not admitted and soils.initial_sat == 0.75
+        assert client.post(url, data={**base, field: "true"}).status_code == 200
+        disturbed.show_armored_bare = False
+        assert client.post(url, json={**base, field: False}).status_code == 400
+        assert client.post(url, json=base).status_code == 200
+        disturbed.show_armored_bare = True
+        assert client.post(url, json={**base, field: False}).status_code == 200
+        assert client.post(url, json={**base, field: True, "initial_sat": 0.6}).status_code == 409
+    assert admitted == [True, True, False]
+    assert soils.armored_bare_enabled is False and soils.initial_sat == 0.42

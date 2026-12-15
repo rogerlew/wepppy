@@ -4,5 +4,6 @@
   "3": {"Key": 3,   "Color": [230,238,166,255], "Description": "Bozuk_Orman", "ManagementFile": "Forest/DisturbedWEPPManagement/Tree-5 yr old forest.man"},
   "4": {"Key": 4,   "Color": [165,140,48,255],  "Description": "Kumul", "ManagementFile": "GeoWEPP/grass.man"},
   "5": {"Key": 5,   "Color": [28,99,48,255],    "Description": "ciplak_toprak", "ManagementFile": "GeoWEPP/grass.man"},
-  "-9999": {"Key": -9999,   "Color": [28,99,48,255],    "Description": "No Data", "ManagementFile": "GeoWEPP/grass.man"}
+  "-9999": {"Key": -9999,   "Color": [28,99,48,255],    "Description": "No Data", "ManagementFile": "GeoWEPP/grass.man"},
+"998": {"Key": 998, "Color": [119, 111, 99, 255], "DisturbedClass": "armored bare", "Description": "Armored Bare", "ManagementFile": "GIS/ArmoredBare.man"}
 }

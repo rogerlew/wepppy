@@ -33,5 +33,6 @@
 "129": {"Key": 129, "Color": [161,2,0,255],     "DisturbedClass": "grass high sev fire", "Description": "Grass High Severity Fire", "ManagementFile": "UnDisturbed/Grass_High_Severity_Fire.man"},
 "130": {"Key": 130, "Color": [234,204,0,255],   "DisturbedClass": "grass moderate sev fire", "Description": "Grass Moderate Severity Fire", "ManagementFile": "UnDisturbed/Grass_Moderate_Severity_Fire.man"},
 "131": {"Key": 131, "Color": [48,153,0,255],    "DisturbedClass": "grass low sev fire", "Description": "Grass Low Severity Fire", "ManagementFile": "UnDisturbed/Grass_Low_Severity_Fire.man"},
-"132": {"Key": 132, "Color": [44,145,0,255],    "DisturbedClass": "grass prescribed fire", "Description": "Grass Prescribed Fire", "ManagementFile": "UnDisturbed/Prescribed_Fire.man"}
+"132": {"Key": 132, "Color": [44,145,0,255],    "DisturbedClass": "grass prescribed fire", "Description": "Grass Prescribed Fire", "ManagementFile": "UnDisturbed/Prescribed_Fire.man"},
+"998": {"Key": 998, "Color": [119, 111, 99, 255], "DisturbedClass": "armored bare", "Description": "Armored Bare", "ManagementFile": "GIS/ArmoredBare.man"}
 }

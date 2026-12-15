@@ -59,6 +59,7 @@ import inspect
 import json
 import tempfile
 
+from wepppy.nodb.armored_bare import observe_build
 from wepppy.nodb.single_input_policy import single_input_uploads_enabled, require_single_input_policy, SingleInputPolicyError
 from wepppy.nodb.single_input_sources import source_metadata, write_generated_source
 from os.path import join as _join
@@ -259,6 +260,8 @@ class Soils(NoDbBase):
             self._clip_soils_minimum = self.config_get_bool('soils', 'clip_soils_minimum', False)
             self._clip_soils_minimum_depth = self.config_get_float('soils', 'clip_soils_minimum_depth', 0)
             self._clear_ssurgo_cache_on_rebuild = False
+            from wepppy.nodb.armored_bare import config_flag
+            self._armored_bare_enabled = config_flag(self, "soils", "armored_bare_enabled")
             self._soil_data_source, self._soil_data_policy = self._configured_soil_data_source()
             self._rosetta_wc_fc_from_disturbed_bd_override = self.config_get_bool(
                 'soils',
@@ -352,6 +355,44 @@ class Soils(NoDbBase):
     @nodb_setter
     def initial_sat(self, value: float) -> None:
         self._initial_sat = value
+
+    @property
+    def armored_bare_enabled(self) -> bool:
+        value = getattr(self, "_armored_bare_enabled", False)
+        if type(value) is not bool:
+            raise ValueError("Invalid saved Armored Bare preference")
+        return value
+
+    @armored_bare_enabled.setter
+    @nodb_setter
+    def armored_bare_enabled(self, value: bool) -> None:
+        if type(value) is not bool:
+            raise ValueError("Armored Bare requires a boolean")
+        self._armored_bare_enabled = value
+
+    @property
+    def armored_bare_result(self) -> dict:
+        return getattr(self, "_armored_bare_result", {})
+
+    @property
+    def armored_bare_attempt(self) -> str:
+        return getattr(self, "_armored_bare_attempt", "")
+
+    @property
+    def armored_bare_unavailable(self) -> str | None:
+        from wepppy.nodb.armored_bare import unavailable
+        return unavailable(self, self.landuse_instance, SoilsMode.Gridded)
+
+    def trigger(self, evt):
+        # Own reversal here so removing Disturbed cannot strand an automatic class.
+        if evt == TriggerEvents.SOILS_BUILD_COMPLETE and (
+            self.armored_bare_enabled or self.armored_bare_result.get("enabled")
+        ):
+            from wepppy.nodb.armored_bare import reconcile
+            with reconcile(self):
+                super().trigger(evt)
+        else:
+            super().trigger(evt)
 
     @property
     def clear_ssurgo_cache_on_rebuild(self) -> bool:
@@ -1264,6 +1305,7 @@ class Soils(NoDbBase):
             self._soils_is_vrt = False
             self._soils = soils
 
+    @observe_build
     def build(
         self, 
         initial_sat: Optional[float] = None, 
@@ -2227,6 +2269,9 @@ class Soils(NoDbBase):
 
 
             failed = dom_mukey is None
+            if self.armored_bare_enabled:
+                self._armored_bare_statsgo = failed
+                self.raw_ssurgo_domsoil_d = raw_domsoil_d
             if not failed:
                 (
                     domsoil_d,

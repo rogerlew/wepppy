@@ -1037,7 +1037,9 @@ def test_init_reads_depth_config_keys_with_expected_names(
 
     monkeypatch.setattr(Soils, "config_get_str", lambda self, section, option, default=None: default)
 
-    _ = Soils(str(wd), "dummy.cfg")
+    monkeypatch.setattr(Soils, "config_get_raw", lambda self, section, option, default=None: "true")
+    soils = Soils(str(wd), "dummy.cfg")
+    assert soils.armored_bare_enabled
 
     assert ("soils", "clip_soils_depth", 1000) in float_calls
     assert ("soils", "clip_soils_minimum_depth", 0) in float_calls

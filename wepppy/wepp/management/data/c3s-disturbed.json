@@ -79,5 +79,6 @@
 "455": {"Key": 455, "Color": [0, 255, 197, 255], "DisturbedClass": "thinning_70_93", "Description": "Thinning 70/93 Cover (Cable)", "IsTreatment": true, "ManagementFile": "UnDisturbed/Thinning_70_93.man"},
 "456": {"Key": 456, "Color": [0, 255, 197, 255], "DisturbedClass": "thinning_70_90", "Description": "Thinning 70/90 Cover (Forwarder)", "IsTreatment": true, "ManagementFile": "UnDisturbed/Thinning_70_90.man"},
 "457": {"Key": 457, "Color": [0, 255, 197, 255], "DisturbedClass": "thinning_70_85", "Description": "Thinning 70/85 Cover (Skidder)", "IsTreatment": true, "ManagementFile": "UnDisturbed/Thinning_70_85.man"},
-"458": {"Key": 458, "Color": [0, 245, 197, 255], "DisturbedClass": "thinning_70_75", "Description": "Thinning 70/75 Cover", "IsTreatment": true, "ManagementFile": "UnDisturbed/Thinning_70_75.man"}
+"458": {"Key": 458, "Color": [0, 245, 197, 255], "DisturbedClass": "thinning_70_75", "Description": "Thinning 70/75 Cover", "IsTreatment": true, "ManagementFile": "UnDisturbed/Thinning_70_75.man"},
+"998": {"Key": 998, "Color": [119, 111, 99, 255], "DisturbedClass": "armored bare", "Description": "Armored Bare", "ManagementFile": "GIS/ArmoredBare.man"}
 }

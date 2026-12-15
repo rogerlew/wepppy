@@ -1646,6 +1646,8 @@ class Landuse(NoDbBase):
             self._align_batch_user_defined_raster(batch_raw_digest)
 
         with self.locked():
+            self._armored_bare_origins = {}
+            self._armored_bare_selections = {}
             if self._mode != LanduseMode.UserDefined and retrieve_nlcd:
                 self.clean()
             if self._mode == LanduseMode.SingleUserDefined:
@@ -1726,7 +1728,7 @@ class Landuse(NoDbBase):
                     disturbed_class,
                 )
 
-                if disturbed_class is None or disturbed_class == '':
+                if disturbed_class in (None, '', 'armored bare'):
                     continue
 
                 cancov = 0.0
@@ -1761,6 +1763,8 @@ class Landuse(NoDbBase):
             with self.locked():
                 cancov = 0.0
                 for dom, values in area_data.items():
+                    if self.managements[dom].disturbed_class == "armored bare":
+                        continue
                     dom_total_area = sum(d['area'] for d in values)
                     x = sum(d['area'] * d['cancov'] for d in values)
                     if dom_total_area > 0.0:
@@ -2016,7 +2020,7 @@ class Landuse(NoDbBase):
                     if _land_soil_replacements_d is not None:
                         replacements = _land_soil_replacements_d.get((texid, disturbed_class))
 
-                    if rap is not None:
+                    if rap is not None and disturbed_class != "armored bare":
                         _tree_cov = rap.mofe_data[RAP_Band.TREE][topaz_id][mofe_id] / 100.0
                         _shrub_cov = rap.mofe_data[RAP_Band.SHRUB][topaz_id][mofe_id] / 100.0
                         _grass_cov = (rap.mofe_data[RAP_Band.ANNUAL_FORB_AND_GRASS][topaz_id][mofe_id] + rap.mofe_data[RAP_Band.PERENNIAL_FORB_AND_GRASS][topaz_id][mofe_id]) / 100.0
@@ -2347,6 +2351,7 @@ class Landuse(NoDbBase):
             self._build_multiple_ofe(domlc_mofe_override=deepcopy(self.domlc_mofe_d))
 
     def modify_mapping(self, dom: str, newdom: str) -> None:
+        from wepppy.nodb.armored_bare import record_selection
         with self.locked():
             dom = str(dom)
             newdom = str(newdom)
@@ -2355,6 +2360,7 @@ class Landuse(NoDbBase):
             for topazid in self.domlc_d:
                 if self.domlc_d[topazid] == dom:
                     self.domlc_d[topazid] = newdom
+                    record_selection(self, topazid, "0", newdom)
 
             # Multi-OFE runs track landuse assignments per OFE segment in
             # domlc_mofe_d; remap those values too so report reloads persist.
@@ -2366,6 +2372,7 @@ class Landuse(NoDbBase):
                     for ofe_id in ofe_map:
                         if str(ofe_map[ofe_id]) == dom:
                             ofe_map[ofe_id] = newdom
+                            record_selection(self, topaz_id, ofe_id, newdom)
 
         self.build_managements()
 
@@ -2679,12 +2686,15 @@ class Landuse(NoDbBase):
                         'MOFE landuse assignments have incomplete OFE segments for Topaz ID(s): '
                         + ', '.join(incomplete_state_ids)
                     )
+            from wepppy.nodb.armored_bare import record_selection
             for topaz_id in topaz_ids:
                 self.domlc_d[topaz_id] = landuse
+                record_selection(self, topaz_id, "0", landuse)
 
                 if self.multi_ofe:
                     for mofe_id in self.domlc_mofe_d[topaz_id]:
                         self.domlc_mofe_d[topaz_id][mofe_id] = landuse
+                        record_selection(self, topaz_id, mofe_id, landuse)
 
         if self.multi_ofe:
             self._build_multiple_ofe(domlc_mofe_override=self.domlc_mofe_d)
@@ -2710,7 +2720,7 @@ class Landuse(NoDbBase):
             dom = str(domlc_d[topaz_id])
             d = self.managements[dom].as_dict()
 
-            if self.hillslope_cancovs:
+            if self.hillslope_cancovs and self.managements[dom].disturbed_class != "armored bare":
                 d['cancov'] = self._hillslope_cancovs.get(topaz_id, d['cancov'])
             return d
         else:
@@ -2775,7 +2785,8 @@ class Landuse(NoDbBase):
 
         if hillslope_cancovs is not None:
             for topaz_id in hillslope_cancovs:
-                summary[topaz_id].update(dict(cancov=hillslope_cancovs[topaz_id]))
+                if self.managements[domlc_d[topaz_id]].disturbed_class != "armored bare":
+                    summary[topaz_id].update(dict(cancov=hillslope_cancovs[topaz_id]))
 
         return summary
 

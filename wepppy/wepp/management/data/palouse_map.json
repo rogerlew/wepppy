@@ -68,5 +68,6 @@
 "201": {"Key": 201, "Color": [170,112,40,255],  "Description": "Barley Fallow Int Precip CT 1", "ManagementFile": "Palouse/ww_barley_fallow_Int_Precip_ct_1.man"},
 "202": {"Key": 202, "Color": [170,112,40,255],  "Description": "Barley Fallow Int Precip MT 1", "ManagementFile": "Palouse/ww_barley_fallow_Int_Precip_mt_1.man"},
 "203": {"Key": 203, "Color": [170,112,40,255],  "Description": "Barley Fallow Int Precip NT 1", "ManagementFile": "Palouse/ww_barley_fallow_Int_Precip_nt_1.man"},
-"205": {"Key": 205, "Color": [170,112,40,255],  "DisturbedClass":"agriculture crops", "Description": "Spring Wheat, Winter Wheat, Garbanzo", "ManagementFile": "Agriculture/SprWht,WntrWht,Grbz_AS.man"}
+"205": {"Key": 205, "Color": [170,112,40,255],  "DisturbedClass":"agriculture crops", "Description": "Spring Wheat, Winter Wheat, Garbanzo", "ManagementFile": "Agriculture/SprWht,WntrWht,Grbz_AS.man"},
+"998": {"Key": 998, "Color": [119, 111, 99, 255], "DisturbedClass": "armored bare", "Description": "Armored Bare", "ManagementFile": "GIS/ArmoredBare.man"}
 }

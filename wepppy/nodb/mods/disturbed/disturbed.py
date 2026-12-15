@@ -152,6 +152,44 @@ LOOKUP_REQUIRED_KEYS: Tuple[Tuple[str, str], ...] = (
 )
 
 
+def armored_bare_exclusion(landuse, mapping, baseline, key, *, target=False) -> Optional[str]:
+    """Decide whether Disturbed may replace this selection or use this target.
+
+    The survey decision is independent of vegetation. Only the effective map
+    and current management can authorize automatic replacement of natural Bare.
+    """
+    from wepppy.wepp.management import WEPPPY_MAN_DIR
+
+    if not target and mapping.get(key, {}).get("DisturbedClass") != "bare":
+        return "selected_land_use"
+    row = mapping[key]
+    original = baseline.get(key, {})
+    # The map editor writes the default directory even for unchanged rows.
+    directory = Path(row.get("ManagementDir") or WEPPPY_MAN_DIR)
+    original_directory = Path(original.get("ManagementDir") or WEPPPY_MAN_DIR)
+    if directory.resolve() != original_directory.resolve() or any(
+        row.get(k) != original.get(k) for k in ("ManagementFile", "DisturbedClass")
+    ):
+        return "management_override"
+    man = landuse.managements.get(key)
+    if (
+        row.get("SoilFile")
+        or (
+            man
+            and (
+                man.sol_path
+                or man.disturbed_class != row.get("DisturbedClass")
+                or any(
+                    getattr(man, f"{k}_override", None) is not None
+                    for k in ("cancov", "inrcov", "rilcov")
+                )
+            )
+        )
+    ):
+        return "management_override"
+    return None
+
+
 def lookup_disturbed_class(disturbed_class: Optional[str]) -> Optional[str]:
     """
     Extract the base disturbed class from a treatment-modified class.
@@ -532,7 +570,8 @@ def upgrade_disturbed_land_soil_lookup(
 
     for row in default_rows:
         key = _lookup_row_key(row)
-        if key is None or key in present_keys:
+        if key is None or key in present_keys or key[0] == 'armored bare':
+            # Preserve legacy and custom CSVs. Pilot defaults are resolved in memory.
             continue
         normalized_rows.append({field: row.get(field, '') for field in normalized_fieldnames})
         present_keys.add(key)
@@ -1040,6 +1079,12 @@ class Disturbed(NoDbBase):
             self._fire_date = self.config_get_str('disturbed', 'fire_date')
             self._burn_shrubs = self.config_get_bool('disturbed', 'burn_shrubs', True)
             self._burn_grass = self.config_get_bool('disturbed', 'burn_grass', False)
+
+    @property
+    def show_armored_bare(self) -> bool:
+        """Only opted-in Continental US presets offer the Soils control."""
+        from wepppy.nodb.armored_bare import config_flag, in_scope
+        return config_flag(self, "disturbed", "show_armored_bare") and in_scope(self)
 
     @property
     def burn_shrubs(self) -> bool:
@@ -2084,6 +2129,13 @@ class Disturbed(NoDbBase):
 
         lookup = read_disturbed_land_soil_lookup(active_lookup_fn)
 
+        if (active_lookup_fn == base_lookup_fn
+                and Path(default_fn).resolve() == (Path(_data_dir) / "disturbed_land_soil_lookup.csv").resolve()
+                and not any(key[1] == "armored bare" for key in lookup)):
+            for key, row in read_disturbed_land_soil_lookup(default_fn).items():
+                if key[1] == "armored bare":
+                    lookup[key] = row
+
         expected_thinning_keys = {
             ('clay loam', 'thinning'),
             ('loam', 'thinning'),
@@ -2188,6 +2240,8 @@ class Disturbed(NoDbBase):
                     self.logger.info('      setting kcb and rawp for unclassified disturbed_class or developed')
                     kcb = 0.95
                     rawb = 0.80
+                elif replacements is None and disturbed_class == "armored bare":
+                    raise ValueError(f"Missing Armored Bare PMET lookup for {texid}")
                 elif replacements is None:
                     self.logger.info(
                         f'      no land_soil_lookup entry for {texid}-{disturbed_class}; using defaults'
@@ -2375,6 +2429,8 @@ class Disturbed(NoDbBase):
                     key = (texid, lookup_class)
                     replacements = _land_soil_replacements_d.get(key, None)
 
+                    if replacements is None and lookup_class == "armored bare":
+                        raise ValueError(f"Missing Armored Bare soil lookup for {texid}")
                     if replacements is None:  # e.g. developed low intensity
                         if sol_ver == 9002.0:
                             # MOFE 9002 stacks must stay same-version for SoilMultipleOfeSynth.
@@ -2747,6 +2803,8 @@ class Disturbed(NoDbBase):
                 lookup_class = 'thinning'
             key = (texid, lookup_class)
             if key not in _land_soil_replacements_d:
+                if lookup_class == "armored bare":
+                    raise ValueError(f"Missing Armored Bare soil lookup for {texid}")
                 # this is different from mofe.
                 # for mofe we have to migrate to 9002...
                 return mukey
