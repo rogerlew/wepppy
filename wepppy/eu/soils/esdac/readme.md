@@ -58,3 +58,7 @@ validated; the builder does not fabricate deeper soil where data are missing.
 In gridded ESDAC projects, **Soil Options → Advanced options** shows one editable subsoil profile. A new project starts with the fixed loam profile documented in [ADR-0151](../../../../docs/adrs/ADR-0151-esdac-missing-subsoil-defaults.md). The builder uses it only when the required six ESDAC subsoil material fields are all zero. Valid native subsoil and profiles that use only topsoil retain their normal behavior.
 
 When a successful build uses defaults, the Soils summary shows a **Subsoil defaults applied** warning with the number of affected hillslopes. Soil Quality Details records the locations and values used. Changes to the editable profile take effect on the next admitted build.
+
+Older projects that saved clay and sand under legacy field names recover the original values when opened. No manual migration is needed. If the saved profile is still invalid, the project opens with a warning and six blank fields. Enter a complete profile in **Soil Options → Advanced options** before rebuilding gridded soils. Opening the page leaves the saved profile and previous results intact. In a read-only project, ask the owner to make the correction.
+
+For support, verify the [saved profile contract](../../../../docs/schemas/esdac-soil-source-contract.md#project-defaults-for-a-missing-subsoil-material) on a fresh read. Preserve custom values. A subsequent normal save writes recovered names in canonical form. Never use a whole-file search and replace on `soils.nodb`.

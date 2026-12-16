@@ -51,6 +51,10 @@ runs are not rewritten; reruns may change runoff and sediment because the native
 reader responds differently to split and unsplit horizons. See the
 [boundary contract](../../../docs/schemas/soil-horizon-boundary-contract.md).
 
+## Correcting ESDAC subsoil values
+
+If Soil Options warns that the saved values were invalid, you can still view the project and its results. To rebuild gridded soils, open **Soil Options → Advanced options** and enter all six values. Clay, sand and silt should total 100%. Enter organic carbon and gravel as percentages and bulk density in g/cm³. Choose **Build Soils**. See [when ESDAC uses these values](../../eu/soils/esdac/readme.md#missing-subsoil-defaults).
+
 ## Quick Start
 
 ### Parse a WEPP Soil File

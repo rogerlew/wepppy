@@ -2729,15 +2729,23 @@ a.wc-maturity-pill:focus-visible {
 }
 
 @media (max-width: 768px) {
+  #soil_esdac_subsoil_defaults {
+    min-inline-size: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #soil_esdac_subsoil_defaults .wc-field__inline-row,
   .wc-feature-access .wc-field__inline-row {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  #soil_esdac_subsoil_defaults .wc-field__control--text,
   .wc-feature-access .wc-field__control--text {
     width: 100%;
     min-width: 0;
   }
 
+  #soil_esdac_subsoil_defaults .wc-field__unit--spacer,
   .wc-feature-access .wc-field__unit--spacer {
     display: none;
   }

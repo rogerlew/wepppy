@@ -5,6 +5,7 @@ from wepppy.observability.safe_traceback import render_current_exception, safe_t
 from wepppy.observability.safe_logging import current_profile
 from wepppy.observability.secret_profiles import WEB
 
+import logging
 import os
 import pathlib
 from wepppy.query_engine.catalog_refresh import catalog_lifecycle_guard, invalidate_catalog_incarnation
@@ -13,7 +14,6 @@ import math
 from datetime import datetime
 from numbers import Real
 import uuid
-from wepppy.eu.soils.esdac.subsoil import InvalidSubsoilProfile
 from wepppy.nodb.single_input_policy import EXCLUDED_FEATURES, single_input_uploads_enabled
 from wepppy.weppcloud.utils.runid import generate_runid
 import json
@@ -1471,7 +1471,7 @@ def _build_runs0_context(runid, config, playwright_load_all, fork_root=None):
         reveg_cover_transform_options=reveg_cover_transform_options,
         climate_catalog=climate_catalog,
         climate_default_catalog_id=climate_default_catalog_id,
-        soil_capability_modes=soil_capability_modes(soils),
+        **_soil_editor_context(soils),
         precisions=wepppy.nodb.unitizer.precisions,
         run_id=runid,
         runid=runid,
@@ -1634,7 +1634,7 @@ def runs0(runid, config):
         stacktrace = render_current_exception(source_profile=current_profile(WEB))
         # Reuse exception_factory for logging + run exception log side effects.
         exception_factory(msg=exc, stacktrace=stacktrace, runid=runid, details=stacktrace)
-        response = _render_run_internal_error_page(runid, config, stacktrace, exc)
+        response = _render_run_internal_error_page(runid, config, stacktrace)
         return finish_fork_page(runid, config, fork_status, response) if fork_status is not None else response
 
 
@@ -1802,6 +1802,24 @@ def _issue_rq_engine_token() -> str:
     return token
 
 
+def _soil_editor_context(soils: Soils) -> dict:
+    """Omit an ineligible editor and reserve None for a profile needing correction."""
+    from wepppy.eu.soils.esdac.subsoil import InvalidSubsoilProfile
+    from wepppy.nodb.core import SoilsMode
+
+    modes = soil_capability_modes(soils)
+    context: dict[str, object] = {"soil_capability_modes": modes}
+    if (modes is None or SoilsMode.Gridded in modes) and soils.uses_esdac(SoilsMode.Gridded):
+        try:
+            context["esdac_subsoil"] = soils.esdac_subsoil_defaults
+        except InvalidSubsoilProfile:
+            logging.getLogger(__name__).warning(
+                "Invalid saved ESDAC subsoil profile for run %s. Showing empty editor fields.", soils.runid,
+            )
+            context["esdac_subsoil"] = None
+    return context
+
+
 def _render_run_not_found_page() -> Response:
     view_args = getattr(request, "view_args", {}) or {}
     runid = view_args.get("runid") or request.args.get("runid") or ""
@@ -1818,12 +1836,11 @@ def _render_run_not_found_page() -> Response:
     return make_response(render_template("browse/not_found.htm", **context), 404)
 
 
-def _render_run_internal_error_page(runid: str, config: str, stacktrace: str, exc: Exception) -> Response:
+def _render_run_internal_error_page(runid: str, config: str, stacktrace: str) -> Response:
     context = {
         "runid": runid,
         "config": config,
         "stacktrace": stacktrace,
-        "invalid_subsoil_profile": isinstance(exc, InvalidSubsoilProfile),
     }
     return make_response(render_template("errors/run_0_internal_error.htm", **context), 500)
 

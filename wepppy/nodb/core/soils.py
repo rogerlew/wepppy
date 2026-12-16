@@ -212,16 +212,39 @@ class Soils(NoDbBase):
     """
     __name__ = 'Soils'
     
-    _js_decode_replacements = (
-        ("\"simple_texture\"", "\"_simple_texture\""),
-        ("\"texture\"", "\"_texture\""),
-        ("\"clay_pct\"", "\"_old_clay_pct\""),
-        ("\"sand\"", "\"_old_sand\""),
-        ("\"avke\"", "\"_old_avke\""),
-        ("\"ll\"", "\"_old_ll\""),
-        ("\"liquid_limit\"", "\"_old_liquid_limit\""),
-        ("\"clay\"", "\"_old_clay\""),
-    )
+    _legacy_fields = {
+        "simple_texture": "_simple_texture",
+        "texture": "_texture",
+        "clay_pct": "_old_clay_pct",
+        "sand": "_old_sand",
+        "avke": "_old_avke",
+        "ll": "_old_ll",
+        "liquid_limit": "_old_liquid_limit",
+        "clay": "_old_clay",
+    }
+
+    @classmethod
+    def _preprocess_json_for_decode(cls, json_text: str) -> str:
+        # Legacy attributes collide with read-only properties. A document-wide
+        # replacement also renames unrelated keys and even string values.
+        if not any(f'"{key}"' in json_text for key in cls._legacy_fields):
+            return json_text
+
+        def migrate_attributes(obj: dict) -> dict:
+            name = obj.get("py/object")
+            if not isinstance(name, str) or not name.endswith((".Soils", ".SoilSummary")):
+                return obj
+            state = obj.get("py/state", obj)
+            if not isinstance(state, dict) or cls._legacy_fields.keys().isdisjoint(state):
+                return obj
+            # Preserve traversal order for jsonpickle references.
+            migrated = {cls._legacy_fields.get(k, k): v for k, v in state.items()}
+            if state is obj:
+                return migrated
+            obj["py/state"] = migrated
+            return obj
+
+        return json.dumps(json.loads(json_text, object_hook=migrate_attributes))
 
     filename = 'soils.nodb'
     
@@ -275,6 +298,15 @@ class Soils(NoDbBase):
     @classmethod
     def _post_instance_loaded(cls, instance: "Soils") -> "Soils":
         instance = super()._post_instance_loaded(instance)
+        # Older readers could persist these two renamed keys on a later save.
+        # Recover only the exact historical shape, including from Redis.
+        saved = getattr(instance, "_esdac_subsoil_defaults", None)
+        if isinstance(saved, dict) and saved.keys() == {
+            "_old_clay", "_old_sand", "silt", "bulk_density", "organic_carbon", "gravel",
+        }:
+            instance._esdac_subsoil_defaults = {
+                key.removeprefix("_old_"): value for key, value in saved.items()
+            }
         instance._soils_map = instance._expand_config_path_tokens(getattr(instance, "_soils_map", None))
         instance._ssurgo_db = instance._expand_config_path_tokens(getattr(instance, "_ssurgo_db", None))
         if not hasattr(instance, "_clear_ssurgo_cache_on_rebuild"):
