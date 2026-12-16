@@ -1,3 +1,5 @@
+Active — [ESDAC run loading](docs/work-packages/20261215_esdac_run_loading/package.md).
+
 Completed local pilot — [Armored Bare implementation](docs/work-packages/20261215_armored_bare_implementation/package.md).
 
 Completed contract amendment — [Armored Bare visibility](docs/work-packages/20261215_armored_bare_visibility/package.md).

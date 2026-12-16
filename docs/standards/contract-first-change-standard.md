@@ -58,6 +58,8 @@ Contract-first sequencing applies to intended behavior changes anywhere across:
 
 ## Valid-State and User-Experience Gate (Required)
 
+Treat [page availability](../ui-docs/controller-contract.md#page-availability) as a compatibility requirement. Reject changes that let an optional control prevent an otherwise accessible user-facing page from loading. Require a regression that exercises the actual reader and rendered page or affected include, checks unrelated content remains available and verifies invalid dependent actions still fail.
+
 Before implementation, enumerate valid runtime states separately from request
 or flag combinations. At minimum assess absent or never-used optional state,
 present-empty state, populated state, supported legacy state, and malformed or

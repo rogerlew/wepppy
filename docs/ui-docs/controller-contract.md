@@ -9,6 +9,10 @@
 
 ## Required behaviors
 
+### Page availability
+
+Keep every otherwise accessible user-facing page loadable when an optional feature or saved setting is absent, stale or invalid. Keep unaffected controls and results usable. Handle the specific failure at the affected control, explain how to correct it and preserve saved data on read. Reject operations that require invalid inputs until corrected. Never hide unexpected errors, bypass authorization or project integrity checks, or silently substitute modeling inputs to make rendering succeed. Test the actual rendering boundary with persisted state, including supported legacy and malformed values.
+
 ### Singleton + bootstrap
 - Export `getInstance()`; never allow `new`.
 - Implement `bootstrap(context)` and make it safe to call multiple times: re-query DOM nodes, rebind delegates only when missing, and no-op if the section is absent.
