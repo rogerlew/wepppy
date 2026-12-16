@@ -1,0 +1,45 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.85in,headheight=15pt]{geometry}
+\usepackage{amsmath,booktabs,array,fancyhdr,graphicx,xcolor}
+\usepackage{microtype}
+\definecolor{ink}{HTML}{173447}
+\definecolor{water}{HTML}{006F66}
+\definecolor{soft}{HTML}{EDF6F4}
+\usepackage[colorlinks=true,urlcolor=water,citecolor=water,linkcolor=ink]{hyperref}
+\input{metadata}
+\hypersetup{pdftitle={WEPPpy Technical Brief, \BriefTitle},
+pdfauthor={\ReportAuthors},pdfsubject={\BriefID\space \DocumentStatus}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{ink}WEPPpy Technical Brief}
+\fancyhead[R]{\small\sffamily\color{ink}\BriefID}
+\fancyfoot[L]{\scriptsize\sffamily \DocumentStatus}
+\fancyfoot[R]{\small\sffamily\bfseries\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\topic}[2]{\par{\small\bfseries\sffamily\color{water}#1\par}\vspace{1pt}
+{\LARGE\bfseries\sffamily\color{ink}#2\par}\smallskip}
+\newcommand{\sub}[1]{\par\smallskip{\large\sffamily\bfseries\color{ink}#1\par}\nopagebreak}
+\newcommand{\plot}[2]{\par\smallskip{\centering\includegraphics[width=\linewidth]{figures/#1.pdf}\par}
+{\small\sffamily\color{ink}#2\par}\smallskip}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}
+\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{ink}\sffamily #1}}\par\endgroup}
+\newcommand{\units}{\ensuremath{\mathrm{m^3\,s^{-1}}}}
+\newcommand{\pin}[2]{\href{https://github.com/wepp-in-the-woods/wepp-forest-rs/blob/76ad74f49b61a13c52efc6d0408770bc8c57ad4f/#1}{#2}}
+\newcommand{\pkg}[2]{\pin{docs/work-packages/#1}{#2}}
+\begin{document}
+\thispagestyle{fancy}
+{\small\sffamily\bfseries\color{water}HILLSLOPE HYDROLOGY \quad / \quad WATERSHED ROUTING\par}
+{\fontsize{23}{26}\selectfont\sffamily\bfseries\color{ink}Hourly water and sediment routing\\in WEPP-Forest\par}
+{\small \textbf{\ReportAuthors}\quad \ReportAffiliation\quad
+\href{mailto:\ReportContact}{\ReportContact}\\
+Model change \ChangeDate\quad Document \DocumentDate\quad Revision \DocumentRevision\par}
+{\footnotesize\sffamily\color{water}\bfseries\DocumentStatus\par}
+{\footnotesize \textbf{AI assistance.} \AIDisclosure\par}
+\input{content}
+\input{references}
+\end{document}

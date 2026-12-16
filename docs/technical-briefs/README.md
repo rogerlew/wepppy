@@ -13,6 +13,11 @@ for publication on 2026-10-10; the PDF and manifest are in the static reports tr
 
 ## Review Drafts
 
+[Hourly water and sediment routing in WEPP-Forest](20261215-hourly-routing/README.md)
+follows three simulated storms from the hillslope to the stream. It explains
+hourly peak flow, erosion, paired HBP records and ten-minute channel routing,
+then compares the legacy double-exponential hydrograph with hourly inputs.
+
 [WEPP-Forest channel sediment dropout and remobilization](20261215-channel-sediment/README.md)
 explains why sediment can settle below transport capacity and how Blackwood Creek
 was used to evaluate delivery, event loads and bed storage. Release instructions

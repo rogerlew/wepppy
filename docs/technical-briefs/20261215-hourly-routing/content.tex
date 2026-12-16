@@ -1,0 +1,246 @@
+\textbf{Recheck the timing of runoff before carrying an erosion calibration forward.}
+In WEPP-Forest a short burst of runoff can widen rills and move sediment early in a
+storm. Water returning from saturated soil may keep the stream flowing long after
+the hillslope stops supplying sediment. A daily runoff total hides both effects.
+
+The revised hourly calculation follows water from the soil to the hillslope outlet,
+solves erosion during each active hour and sends separate water and sediment
+histories to the channel. The channel uses those histories every ten minutes.
+
+\plot{storms}{\textbf{Figure 1.} Three simulated 80 mm storms on the same wet hillslope.
+Each step is an hourly mean over the contributing area. Shortening the storm from
+12 to 1.3 hours raised the peak 4.28-fold while runoff depth rose just 3.3\%.}
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Hillslope outlet} & \multicolumn{2}{c}{Watershed outlet}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+Rain duration & Runoff & Peak & Sediment & Peak flow & Sediment\\
+(h) & (mm) & (mm/h) & (t) & (\units) & (t)\\
+\midrule
+1.3 & 75.26 & 67.98 & 31.01 & 1.995 & 13.14\\
+6   & 74.29 & 25.42 & 26.67 & 0.666 & 9.03\\
+12  & 72.84 & 15.89 & 18.92 & 0.418 & 6.01\\
+\bottomrule
+\end{tabular*}
+\end{center}
+{\small We ran the \pin{examples/run-files/p1.run.toml}{Grand Lake example} with one steep
+248.9 m hillslope and one 894 m channel. Three 12-hour storms of 80 mm wetted the
+soil on days 1--3. Only the duration of the day 4 storm varied. All runs kept the same relative time
+to peak and peak-to-mean rainfall intensity. These synthetic stress tests illustrate
+the calculation. They have no assigned recurrence interval.}
+
+\boxnote{\textbf{Reading the results.} The hillslope peak is the highest hourly surface
+runoff rate. The stream peak is the highest routed step endpoint, including slower
+water sources. Sediment is dry mass in metric tonnes. The next five pages follow
+the six-hour storm from rainfall to the watershed outlet.}
+
+\newpage
+\topic{01 \quad WATER BALANCE AND PEAK FLOW}{When does the soil return water?}
+A wet soil can accept rain early in a storm, fill up, then return water to the
+surface. The earlier hourly balance spread the day's infiltration evenly over
+24 hours. That could give the soil time to drain between small additions even
+when most rain fell in two hours.
+
+\sub{Put water into the soil when it arrives}
+The \pkg{20261214_hourly_event/package.md}{revised balance} retains the event
+infiltration, depression storage and recession calculations. On a single plane,
+let $E_h$ be the rainfall excess overlapping hour $h$ and $D$ the final direct
+runoff depth. When excess is positive, hour $h$ receives $D_h=D\,E_h/\sum_j E_j$.
+The remaining supply sets the timing of the water credited to the soil.
+Percolation, lateral drainage and surface return then respond hour by hour.
+Changes in soil storage carry into the next storm.
+
+\plot{balance}{\textbf{Figure 2.} Net rain after interception and the two components
+of surface runoff. Of 74.29 mm leaving the hillslope, 9.17 mm ran off directly
+and 65.12 mm returned from the soil. Water arriving in hours 3--6 still produced
+runoff after direct excess ended.}
+
+\sub{Use the largest flow that occurred in one hour}
+For direct depth $D_h$ and return depth $R_h$ in mm, the peak is
+$p=\max_h(D_h+R_h)/(1\,\mathrm{h})$. Direct runoff peaked in hour 1 at
+4.99 mm. Return peaked in hour 2 at 21.24 mm. Adding the separate maxima
+would give 26.23 mm/h. In hour 2 only 4.18 mm ran off directly, so the
+largest concurrent rate was \textbf{25.42 mm/h}.
+
+\sub{Why a peak can move in either direction}
+The April 260430 build compressed a day's return into periods of rainfall
+excess. October 261010 added the direct storm peak and maximum hourly
+return on a single noncontoured slope. Those peaks could occur hours apart.
+In a \pkg{20261214_hourly_runoff_trial/package.md}{60-profile trial}, the median peak
+on 2,657 days with both sources was 41.50 mm/h in April, 8.24 in October
+and 14.37 with the revised timing. On 9,016 direct-only days, hourly
+averaging lowered the 99th percentile from 55.44 to 24.49 mm/h.
+
+\boxnote{\textbf{The clock matters.} When CLIGEN gives no storm start, rain
+begins at midnight in the simulation. Snowmelt keeps its modeled hours and gaps. A separate
+\pkg{20261215_winter_rain/package.md}{winter correction} prevents water
+retained as snow from entering the soil a second time.
+Moving a short burst across an hour boundary can change the peak. Compare with
+observations averaged over the same intervals.}
+
+\newpage
+\topic{02 \quad HILLSLOPE EROSION}{How much sediment can each hour move?}
+Earlier calculations represented a day's flow with a single peak and an
+equivalent duration. That gives the high shear of the peak to water that may
+have arrived in a much weaker flow. In the six-hour storm, the equivalent
+duration is just $74.29/25.42=2.92$ hours.
+
+\sub{Solve along the slope, then advance the hour}
+For each active hour on an erosion day, WEPP-Forest solves the
+\href{https://www.ars.usda.gov/ARSUserFiles/50201000/WEPP/chap11.pdf}{WEPP sediment continuity equation}
+along distance $x$ downslope,
+\[
+  \frac{dG_h}{dx}=D_{i,h}+D_{f,h}.
+\]
+$G_h$ is sediment flow per meter of width (kg\,m$^{-1}$\,s$^{-1}$).
+Both terms on the right are rates per area (kg\,m$^{-2}$\,s$^{-1}$).
+Rain and local rainfall excess supply interrill sediment $D_{i,h}$.
+Rill exchange $D_{f,h}$ can add soil when shear exceeds the soil's
+resistance and the flow has carrying capacity, or remove sediment by deposition.
+Return flow can drive rill exchange even after rainfall excess stops.
+
+Each hour leaves a rill width for the next hour. The calculation keeps gross
+detachment and deposition separately at each location and adds hourly export
+to get daily delivery. It weights the daily particle mix by exported mass.
+
+\plot{profiles}{\textbf{Figure 3.} Cumulative delivery per meter of width over
+synthetic McKenzie weather, 2000--2099. The last two bars in each group
+use the same timed water balance. H4 and H44 are two severely burned forest
+profiles with opposite changes relative to October.}
+
+Across \pkg{20261214_hourly_sediment/profiles.csv}{60 Disturbed profiles},
+switching from one erosion calculation to hourly calculations reduced summed
+delivery by \textbf{21.5\%}. Days with export changed little, from 44,994 to
+44,959 slope-days. Against the October build, which also used different
+hydrology, 34 of 60 profiles delivered more. These are sensitivity tests across
+profiles, with no measured sediment yields.
+
+\boxnote{\textbf{Watch for concentrated return flow.} On a steep receiving
+slope, water from above can drive fresh erosion. In an early
+\pkg{20261214_hourly_event/verified.csv}{archive replay}, sediment increased
+on 352 of 424 multi-element hillslopes. On one five-element slope (P395,
+day 352 of 2025), runoff rose from 94.76 to 100.92 mm while delivery rose
+from 0.024 to 1,885 kg/m. Check the final slope's erodibility and how much
+return actually enters exposed rills before interpreting that increase.}
+
+\newpage
+\topic{03 \quad HILLSLOPE TO CHANNEL}{What does the channel know about a storm?}
+Legacy WEPP passed \textbf{one event summary per day} from each hillslope
+to the watershed. It gave the channel a runoff volume, peak flow, duration
+and sediment information. The channel had to reconstruct when the water
+arrived. The daily summary could not show whether the sediment came early
+in the storm or kept arriving as the flow receded.
+
+The revised hillslope binary pass (HBP) adds \textbf{24 water volumes in
+m$^3$ and 24 sediment masses in kg} to each paired 2.1 surface event.
+Dividing each water volume by 3,600 s gives that hour's mean flow.
+
+\plot{pass}{\textbf{Figure 4.} The six wet hours in the day 4 pass. Hour 2
+delivered 2,356 m$^3$ and 11,155 kg. Hours 5 and 6 together supplied another
+693 m$^3$ of water with zero hillslope sediment. All other hours had zero surface runoff.}
+
+\sub{Read the peak and the event duration}
+For hourly volumes $V_h$, the pass reports $Q_p=\max_h(V_h)/3{,}600$ in
+\units{} and an equivalent duration $T_e=\sum_h V_h/Q_p$ in seconds for
+positive flow. Here $Q_p=0.6545$ \units{} and $T_e=10{,}521$ s. The paired
+volumes preserve the six wet hours even though $T_e$ is much shorter.
+
+\sub{What crosses a boundary?}
+A hillslope can contain several overland flow elements (OFEs), each with its
+own soil or management. The next OFE receives that hour's flow, load,
+five particle fractions and hydraulic information. It can absorb all the
+incoming water and deposit the sediment. The model assumes no extra travel time between OFEs.
+On 9 January 2000 in the
+\pkg{20261214_hourly_event/package.md}{McMinnville road simulation},
+the third OFE deposited all 0.047 kg arriving from the second OFE in hour 1.
+Only the last OFE supplies surface runoff to the channel.
+
+\sub{Two layouts share the 2.1 label}
+The producer tag identifies the event layout. A source-component (SRC3)
+record separates storm runoff and return. It lacks hourly sediment masses.
+For the same six-hour storm, both layouts reported 6,886 m$^3$ of surface water,
+but SRC3 stored the storm duration (21,600 s) and the paired file stored
+the equivalent duration (10,521 s). Check the profile before comparing
+duration columns.
+
+\boxnote{\textbf{Check small events.} The 1 mm runoff threshold over
+effective length still controls surface-event admission. In the
+\pkg{20261214_hourly_event/delivery.csv}{H60 replay}, it excluded 5.07 kg
+from the pass over the full history. A day without a surface event can still
+supply subsurface water to the stream.}
+
+\newpage
+\topic{03 \quad HILLSLOPE TO CHANNEL \quad / \quad CONTINUED}{How the daily event became a hydrograph}
+For the six-hour storm, the legacy
+\pin{src/channel.rs}{channel inflow routine} fitted a \textbf{double exponential}
+to the daily event. Flow rose exponentially to the hillslope peak, then fell
+exponentially until the event ended. The hillslope supplied the peak rate.
+The channel model assumed when that peak occurred and scaled the curve
+to preserve runoff volume.
+
+For a shaped event of duration $T$, the assumed time to peak was $T/2.67$,
+about 2 hours 15 minutes here. The hourly pass supplies the sequence of
+volumes directly. Both methods route the resulting inflow through the same
+channel at ten-minute intervals.
+
+\plot{outlet}{\textbf{Figure 5.} Simulated discharge at the outlet of the
+894 m channel. Panel A compares the full daily and hourly calculations.
+Panel B changes only how the channel receives the day 4 surface runoff.
+The vertical scales differ. Dots mark the largest discharge sampled at ten-minute intervals.}
+
+\sub{Why did the peak move?}
+In panel A the daily run peaked at \textbf{1.497 \units{}} after 2 h 20 min.
+The hourly run peaked at \textbf{0.666 \units{}} after 1 h 20 min.
+Daily outlet volumes differed by only 1.8\% (7,329 and 7,463 m$^3$).
+The hillslope itself supplied different peaks, 1.710 and 0.6545 \units{},
+because the water balance and peak estimator changed too.
+
+In panel B we kept the hourly run's prior history, surface volume
+(6,886 m$^3$), hillslope peak (0.6545 \units{}) and slower flows. We gave
+the double exponential the actual six-hour storm duration. Its routed peak was
+0.636 \units{}, close to the hourly result, yet it arrived 70 minutes later.
+
+\boxnote{\textbf{The first two hours matter.} With the same hillslope volume
+and peak, 3,532 m$^3$ passed the outlet in the hourly run and 1,766 m$^3$
+with the reconstructed curve. That difference coincided with the largest hillslope sediment pulse.}
+
+\newpage
+\topic{04 \quad CHANNEL WATER AND SEDIMENT}{From hourly inputs to ten-minute flows}
+The Muskingum--Cunge water router (MC4) takes six 600 s steps
+per hour. Each step receives one sixth of the hour's surface volume.
+Tributaries and top hillslopes feed the reach head. Side hillslopes supply
+water along the reach. Lateral flow, tile drainage and baseflow also contribute
+to discharge. They bring no hillslope surface sediment of their own.
+
+Each of the five daily particle loads $L_k$ receives the same hourly mass
+shares. For hourly sediment masses $M_h$ and positive daily export, one
+step receives $L_k M_h/(6\sum_j M_j)$. Zero export supplies zero mass.
+The pass cannot resolve changes in particle composition within a day.
+
+\plot{channel}{\textbf{Figure 6.} Watershed outlet in the six-hour case.
+Both sediment runs use the hourly water series from Figure 5. Using the simulated
+mass fractions places more sediment in the second hour. Allocating the loads
+by water volume prolongs the pulse. Daily exports were 9.03 and 8.83 t, respectively.}
+
+\sub{Account for the bed at every step}
+The \pkg{20261215_channel_sediment_storage/package.md}{revised channel solver}
+uses the mean of accepted discharge endpoints to calculate shear. Excess
+shear can release deposits and erode fresh material. Settling can remove
+particles even below the Yalin transport limit. Deposits persist to future
+steps. Export enters the next reach in the same step, with no separate
+suspended load carried forward.
+
+For a given particle class, let $I$ be incoming mass, $R$ release from the
+bed, $E$ fresh erosion and $D$ deposition, all in kg per step. The
+outgoing mass $O$ and change in loose bed stock $\Delta B$ satisfy
+\[
+ O=I+R+E-D,\qquad \Delta B=D-R,\qquad O+\Delta B=I+E.
+\]
+Bed release moves existing material. Only fresh erosion adds a new source.
+
+\boxnote{\textbf{Day 4 balance in kg.} Hillslope input 26,665.07 plus bed release
+35.63 plus fresh erosion 0, less deposition 17,671.48, gives 9,029.22 at the
+outlet. The bed gained 17,635.85 kg. This is one wet day with material
+already on the bed from the preceding storms.}
