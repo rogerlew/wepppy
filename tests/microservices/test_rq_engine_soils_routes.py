@@ -540,3 +540,48 @@ def test_armored_bare_admission_and_recovery(monkeypatch):
         assert client.post(url, json={**base, field: True, "initial_sat": 0.6}).status_code == 409
     assert admitted == [True, True, False]
     assert soils.armored_bare_enabled is False and soils.initial_sat == 0.42
+
+
+def test_esdac_admission_requires_valid_replacement_for_invalid_saved_profile(monkeypatch, tmp_path):
+    from contextlib import nullcontext
+    from types import SimpleNamespace
+
+    import wepppy.nodb.base as base
+    from tests.nodb.test_base_boundary_characterization import _RedisStub
+    from wepppy.eu.soils.esdac.subsoil import DEFAULT_SUBSOIL
+
+    _stub_auth(monkeypatch)
+    _stub_queue(monkeypatch)
+    prep = _stub_prep(monkeypatch)
+    monkeypatch.setattr(base, "redis_lock_client", _RedisStub())
+    monkeypatch.setattr(base, "redis_nodb_cache_client", None)
+    monkeypatch.setattr(soils_routes, "get_wd", lambda runid: str(tmp_path))
+    monkeypatch.setattr(soils_routes, "maintenance_lock", lambda *args, **kwargs: nullcontext())
+    monkeypatch.setattr(soils_routes.Disturbed, "getInstance", lambda wd: SimpleNamespace(sol_ver=7778))
+    soils = soils_routes.Soils(str(tmp_path), "eu-disturbed.cfg")
+    with soils.locked():
+        soils._esdac_subsoil_defaults = {"clay": 25}
+    path = tmp_path / "soils.nodb"
+    before = path.read_bytes()
+    replacement = dict(DEFAULT_SUBSOIL, clay=22.0, sand=43.0)
+
+    def enqueue(*args, **kwargs):
+        assert kwargs["kwargs"]["esdac_subsoil_defaults"] == replacement
+        kwargs["before_enqueue"]()
+        return SimpleNamespace(id="corrected")
+
+    monkeypatch.setattr(soils_routes, "enqueue_tracked_rq_job", enqueue)
+    endpoint = "/api/runs/run-1/cfg/build-soils"
+    inputs = {"initial_sat": "0.5", "sol_ver": "7778"}
+    fields = {"esdac_subsoil_" + key: str(value) for key, value in replacement.items()}
+    try:
+        with TestClient(rq_engine.app) as client:
+            for bad in ({}, {"esdac_subsoil_clay": "25"}, dict.fromkeys(fields, "")):
+                response = client.post(endpoint, data={**inputs, **bad})
+                assert response.status_code == 400 and "invalid_esdac_subsoil" in response.text
+                assert path.read_bytes() == before and not prep["removed"]
+            response = client.post(endpoint, data={**inputs, **fields})
+            assert response.status_code == 200 and response.json()["job_id"] == "corrected"
+        assert soils_routes.Soils.load_detached(str(tmp_path)).esdac_subsoil_defaults == replacement
+    finally:
+        soils_routes.Soils.cleanup_run_instances(str(tmp_path))

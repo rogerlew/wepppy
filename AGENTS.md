@@ -6,8 +6,7 @@
 
 ## Purpose
 - This is the global, high-signal onboarding map for agent work in this repository.
-- Keep root guidance concise; place deep subsystem details in nested `AGENTS.md` files and docs.
-- Prefer progressive disclosure: read only the docs needed for the task at hand.
+- Read only task-relevant docs. Keep root guidance concise and place deep subsystem details in nested `AGENTS.md` files and docs.
 
 ## Instruction Discovery
 - Instruction precedence is nearest-to-workdir: global defaults -> repo root -> nested directories.
@@ -17,6 +16,7 @@
 ## Core Directives
 - `??` in prompt means provide critical analysis only; do not implement code.
 - Ask for human clarification when requirements or debug context are ambiguous.
+- **Keep user-facing pages loadable.** An optional feature or invalid saved setting must never block an otherwise accessible page. Isolate the error, offer correction, preserve unrelated work and test the real page. Keep access checks and action validation intact. See [page availability](docs/ui-docs/controller-contract.md#page-availability).
 - **Artifacts are the executable truth:** follow [artifact observability](docs/standards/artifact-observability-standard.md) and [generated-artifact validation](docs/standards/generated-artifact-validation-standard.md); persisted state or job success alone cannot prove output correctness.
 - Keep docs terse: Codex loads context in bulk and does not compress verbose guidance.
 - Do not add fallback wrappers that silently mask missing required dependencies; prefer explicit failures over hidden recovery paths.

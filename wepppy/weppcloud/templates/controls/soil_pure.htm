@@ -126,7 +126,8 @@
     <p class="wc-text-muted">Hillslopes with burn severity landuses will have soils altered to model burn severity.</p>
   {% endif %}
 
-  {% call ui.collapsible_card(title="Advanced options") %}
+  {% set invalid_subsoil = esdac_subsoil is defined and esdac_subsoil is none %}
+  {% call ui.collapsible_card(title="Advanced options", expanded=invalid_subsoil and current_mode == 0) %}
     <div class="wc-stack">
       <h4 class="wc-heading wc-heading--sm">Use internal hydraulic conductivity adjustments (ksflag)</h4>
       <p class="wc-text-muted">New projects without Disturbed enable this setting by default. Rebuild soils after changing it. For SSURGO soils, it affects every hillslope using the map unit. Disturbed can set the final flag from its soil lookup.</p>
@@ -146,12 +147,22 @@
 
     <div id="soil_armored_bare">{% include "controls/_armored_bare.htm" %}</div>
 
-    {% if soils.uses_esdac(0) and (soil_capability_modes is not defined or soil_capability_modes is none or 0 in soil_capability_modes) %}
-    {% set subsoil = soils.esdac_subsoil_defaults %}
+    {% if esdac_subsoil is defined %}
     <fieldset id="soil_esdac_subsoil_defaults" class="wc-stack"
               {% if current_mode != 0 %}hidden{% endif %}
               {% if ron.readonly %}data-readonly="true"{% endif %}>
       <legend>ESDAC subsoil defaults</legend>
+      {% if invalid_subsoil %}
+      <div class="wc-alert wc-alert--warning" role="status">
+        <p class="wc-alert__body">The saved subsoil values were incomplete or invalid when this page opened.
+          {% if ron.readonly %}
+            This project is read-only. Ask the project owner to correct the values before rebuilding soils.
+          {% else %}
+            Enter all six values before rebuilding soils. Clay, sand and silt should total 100%.
+          {% endif %}
+        </p>
+      </div>
+      {% endif %}
       <p class="wc-text-muted">These values apply only where ESDAC is missing the required subsoil material.</p>
       {% for field, label in (
         ('clay', 'Clay (%)'),
@@ -165,7 +176,7 @@
         {% if current_mode != 0 or ron.readonly %}
           {% set attrs = {'step': 'any', 'disabled': true} %}
         {% endif %}
-        {{ ui.text_field('esdac_subsoil_' ~ field, label, value=subsoil[field],
+        {{ ui.text_field('esdac_subsoil_' ~ field, label, value='' if invalid_subsoil else esdac_subsoil[field],
                          type='number', attrs=attrs, extra_control_class='disable-readonly') }}
       {% endfor %}
     </fieldset>
