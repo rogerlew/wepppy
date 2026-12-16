@@ -1,8 +1,17 @@
 # ESDAC run loading
 
-All times UTC on 2026-12-16. See the [execution plan](prompts/active/implementation.md).
+All times UTC on 2026-12-16. See the [execution plan](prompts/completed/implementation.md).
 
 - 00:23 Confirmed the persisted profile on wepp1 had the six preset values, with two keys rewritten by legacy decoder substitutions. The cold reader rewrites canonical inputs too.
 - 00:24:52 Saved a private backup, verified the original SHA-256 and exact preset under the soil maintenance and NoDb locks and removed only the redundant override. The NoDb timestamp changed. All seven soil files retained identical SHA-256 hashes, including the regenerated Parquet summary. A detached read returned the preset and a ready summary. No job or restart.
 - 00:25 In the deployed web container, rendered runs0_pure.htm with the actual project context, both soil and WEPP forms and all six field names. The public anonymous URL presents verification. No claim of a signed-in browser check.
 - Recovery requires comparing the backup with current state under the same locks. Preserve any later edits. Restoring the legacy keys on the old release would reproduce the failure.
+- 00:27 Reviewed contract ancestor ce699cf816cdec53dd62c712293bf96e3be39f05. Implementation and testing follow this commit.
+- 00:28 Eight initial regressions failed at the strict reader. The first correction exposed an assumption that detached controllers have loggers. Use the module logger and real singleton hydration for writes.
+- 00:32 Independent [correctness](artifacts/20261215_correctness_review.md) and [security](artifacts/20261215_security_review.md) reviews passed. Focused tests exercised disk and cache, the run page, error handling, soil admission, existing Pure controls and downstream Disturbed generation.
+- 00:35 Chromium desktop and narrow-screen checks passed after containing the editor on small screens. Verified all seven production artifact checksums again at 00:35:49 UTC. No other project was changed.
+- 00:35 Committed implementation 514eef51864fcee96d86d27fdb8e72353c3bca9e. The earlier expanded run passed assertions but overlapped a route edit. The committed tree was tested again for acceptance.
+- 00:36 Independent reviewer approved the final code commit. Frontend lint, 1,142 Jest tests and nine Node tests passed on the candidate with the locked npm install using --legacy-peer-deps. The broad-exception checker and root guidance size gate passed.
+- Broad wctl run-pytest tests --maxfail=1 stopped before collection. Controller generation and Chromium preflight passed. The image lacks shape_parser_cli and geoparquet_parser_cli with provenance and the database import requires comrak. Focused testing used the Python profile with pinned comrak-ext 0.2.8 and joserfc 1.8.0 under the worktree's ignored test directory.
+- 00:37 Final candidate validation passed with 578 tests and no source drift. Local receipt is .wctl-test-runs/3eb9ef8931e646e98ff0715a3a0f6fbc/receipt.json. The command was `wctl run-pytest --profile python -- -o pythonpath=.wctl-test-runs/esdac-deps -q tests/weppcloud/routes/test_esdac_run_loading.py tests/weppcloud/routes/test_run_0_openet_admin_gate.py tests/microservices/test_rq_engine_soils_routes.py tests/weppcloud/routes/test_pure_controls_render.py tests/nodb/test_soils_ssurgo_cache.py tests/nodb/test_soils_gridded_root_creation.py tests/eu/soils --tb=short`.
+- Local implementation verified and live project repaired. No branch publication, integration or release deployment. The old production code can reintroduce the key rewrite on another ESDAC build.

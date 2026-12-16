@@ -7,8 +7,9 @@ A project page must open even when the saved soil editor cannot supply usable in
 ## Progress
 
 - [x] 2026-12-16 00:25 UTC. Identified the rewrite and verified the one-project repair.
-- [ ] Review and commit the decision before implementation.
-- [ ] Reproduce disk and rendering failures, correct both and verify the results.
+- [x] 2026-12-16 00:27 UTC. Ratified the page and legacy profile rules in ce699cf81 before code edits.
+- [x] 2026-12-16 00:35 UTC. Reproduced both failures and committed the reviewed correction in 514eef518.
+- [x] 2026-12-16 00:37 UTC. Verified the committed tree with 578 passing Python tests and documented broad preflight limits.
 
 ## Surprises & Discoveries
 
@@ -24,6 +25,10 @@ From the repository root, follow artifacts/20261215_contract_decision.md in this
 
 ## Outcomes & Retrospective
 
-Production project access restored at the template boundary. Candidate verification pending.
+Production project access restored at the template boundary. Local implementation verified. See the package tracker for test commands and the missing native parsers and database import that prevent a full-suite claim.
 
 Initial plan recorded after project recovery to separate the operational fix from source changes.
+
+Revision at 00:36 UTC. Chromium exposed narrow-screen overflow. Reused the mobile layout of the feature access fields within the ESDAC fieldset and verified the actual blank controls on desktop and phone widths. A second independent look at the final wording confirmed it describes the failure at page load and avoids implying a later correction failed.
+
+Closed locally at 00:37 UTC after the repeat run verified the committed source. Production rollout remains separate.
