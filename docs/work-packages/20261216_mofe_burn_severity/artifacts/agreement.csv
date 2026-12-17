@@ -1,0 +1,43 @@
+watershed,layout,method,agreement_pct
+Gate Creek,single,source_classified,69.00284223
+Gate Creek,multiple,source_classified,83.44407993
+Gate Creek,single,common_classified,69.00286836
+Gate Creek,multiple,common_classified,83.44409389
+Gate Creek,single,common_background,69.00286836
+Gate Creek,multiple,common_background,83.44409389
+Fish Creek,single,source_classified,73.37635958
+Fish Creek,multiple,source_classified,80.40090177
+Fish Creek,single,common_classified,75.53220528
+Fish Creek,multiple,common_classified,82.23155644
+Fish Creek,single,common_background,75.68293634
+Fish Creek,multiple,common_background,82.34101692
+Quartz Creek,single,source_classified,74.46247567
+Quartz Creek,multiple,source_classified,86.23916151
+Quartz Creek,single,common_classified,81.29878766
+Quartz Creek,multiple,common_classified,89.83873855
+Quartz Creek,single,common_background,85.92571918
+Quartz Creek,multiple,common_background,92.35277133
+North Fork Quartz Creek,single,source_classified,79.28058225
+North Fork Quartz Creek,multiple,source_classified,80.32876116
+North Fork Quartz Creek,single,common_classified,86.42193011
+North Fork Quartz Creek,multiple,common_classified,87.44318503
+North Fork Quartz Creek,single,common_background,86.42193011
+North Fork Quartz Creek,multiple,common_background,87.44318503
+Lookout Creek,single,source_classified,82.13875141
+Lookout Creek,multiple,source_classified,84.58099883
+Lookout Creek,single,common_classified,86.53475342
+Lookout Creek,multiple,common_classified,88.36134807
+Lookout Creek,single,common_background,86.53475342
+Lookout Creek,multiple,common_background,88.36134807
+Bull Creek,single,source_classified,69.21455514
+Bull Creek,multiple,source_classified,77.27978700
+Bull Creek,single,common_classified,69.21455514
+Bull Creek,multiple,common_classified,77.27978700
+Bull Creek,single,common_background,69.21455514
+Bull Creek,multiple,common_background,77.27978700
+South Fork Bull Run River,single,source_classified,67.20964111
+South Fork Bull Run River,multiple,source_classified,67.71288571
+South Fork Bull Run River,single,common_classified,73.92585393
+South Fork Bull Run River,multiple,common_classified,75.38690521
+South Fork Bull Run River,single,common_background,94.98166832
+South Fork Bull Run River,multiple,common_background,95.40360570

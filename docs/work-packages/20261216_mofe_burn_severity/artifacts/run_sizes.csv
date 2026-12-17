@@ -1,0 +1,15 @@
+watershed,layout,runid,hills,ofes,model_hillslope_ha,slope_file_ha,native_pixels,native_unknown_pct
+Gate Creek,single,ebon-singlet,4892,4892,12035.30590000,12035.39655300,1203533,0.00000000
+Gate Creek,multiple,suppressive-dove,4892,9682,12034.51830000,12034.64156570,1203454,0.00000000
+Fish Creek,single,neat-collodion,3306,3306,11485.99300000,11485.91748400,1148601,0.61492198
+Fish Creek,multiple,tweedy-coordinate,3345,9196,11488.90290000,11488.77234880,1148892,0.61763856
+Quartz Creek,single,proof-carbonation,3894,3894,10553.94810000,10553.96336700,1055397,24.71060653
+Quartz Creek,multiple,patrician-ambivalence,4001,8680,10550.86310000,10550.81179140,1055088,24.75262727
+North Fork Quartz Creek,single,poetic-crosier,399,399,1071.11680000,1071.10853100,107112,0.00000000
+North Fork Quartz Creek,multiple,carved-letter,370,833,1072.31850000,1072.34780560,107232,0.00000000
+Lookout Creek,single,uneasy-antinomian,2385,2385,6026.97980000,6027.01996600,602699,0.00000000
+Lookout Creek,multiple,tough-woodshed,2404,4989,6027.72800000,6027.70155380,602774,0.00000000
+Bull Creek,single,elegant-footrace,77,77,181.49990000,181.50622600,18150,0.00000000
+Bull Creek,multiple,horned-reference,78,170,181.84940000,181.84113450,18185,0.00000000
+South Fork Bull Run River,single,slashing-adenopathy,1246,1246,3635.18400000,3635.20144000,40391,81.44388601
+South Fork Bull Run River,multiple,secretarial-paraphilia,1377,3105,3904.74350000,3904.65016350,390475,81.44106537

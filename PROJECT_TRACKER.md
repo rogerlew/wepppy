@@ -1,3 +1,5 @@
+Completed study — [Western Cascades burn-severity representation](docs/work-packages/20261216_mofe_burn_severity/package.md).
+
 Verified locally — [ESDAC run loading](docs/work-packages/20261215_esdac_run_loading/package.md).
 
 Completed local pilot — [Armored Bare implementation](docs/work-packages/20261215_armored_bare_implementation/package.md).

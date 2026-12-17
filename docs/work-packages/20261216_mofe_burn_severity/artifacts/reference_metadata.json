@@ -1,0 +1,1945 @@
+{
+ "Gate": {
+  "single": {
+   "dem/topaz/SUBWTA.ARC": {
+    "sha256": "c2b960ff044ca855d7ad15ad6f7a404d55eefc6ad3b0693134c2700f19813cf1",
+    "shape": [
+     2315,
+     2353
+    ],
+    "geotransform": [
+     530525.0,
+     10.0,
+     0.0,
+     4899932.0,
+     0.0,
+     -10.0
+    ],
+    "crs": "PROJCS[\"WGS 84 / UTM zone 10N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+    "nodata": 0.0
+   },
+   "disturbed/sbs_4class.tif": {
+    "sha256": "bbbd8466f6b0f5927f1c2b5ad67642015626272d121d01f243b1939809aae3fa",
+    "shape": [
+     1448,
+     2270
+    ],
+    "geotransform": [
+     517347.7844699473,
+     19.999999999999975,
+     0.0,
+     4904114.418559566,
+     0.0,
+     -20.0
+    ],
+    "crs": "PROJCS[\"NAD83 / UTM zone 10N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26910\"]]",
+    "nodata": 255.0
+   },
+   "disturbed/HolidayFarm_SBS_final.tif": {
+    "sha256": "43f6ea60f3e1c017f8ee6293b26f7c7b8457dcab2feb4b16b0af2b467dbe4399",
+    "shape": [
+     1448,
+     2270
+    ],
+    "geotransform": [
+     517347.7844699473,
+     19.999999999999975,
+     0.0,
+     4904114.418559566,
+     0.0,
+     -20.0
+    ],
+    "crs": "PROJCS[\"NAD83 / UTM zone 10N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26910\"]]",
+    "nodata": null
+   },
+   "disturbed/baer.cropped.tif": {
+    "sha256": "4b16ef7e8f25a75f85a880caed91e25ae1b0d134ad7cd887a1c7183283ec3a1d",
+    "shape": [
+     2315,
+     2353
+    ],
+    "geotransform": [
+     530525.3985547128,
+     10.0,
+     0.0,
+     4899931.901258009,
+     0.0,
+     -10.0
+    ],
+    "crs": "PROJCS[\"WGS 84 / UTM zone 10N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32610\"]]",
+    "nodata": null
+   },
+   "crop_vs_normalized_on_hills": [
+    [
+     1,
+     0,
+     14398
+    ],
+    [
+     2,
+     1,
+     206471
+    ],
+    [
+     3,
+     2,
+     783268
+    ],
+    [
+     4,
+     3,
+     199395
+    ],
+    [
+     127,
+     0,
+     1
+    ]
+   ],
+   "classification": {
+    "_ct": null,
+    "_breaks": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "_nodata_vals": [
+     127
+    ],
+    "_disturbed_fn": "HolidayFarm_SBS_final.tif"
+   },
+   "ofe_counts_on_hills": {
+    "1": 1203533
+   }
+  },
+  "mofe": {
+   "dem/topaz/SUBWTA.ARC": {
+    "sha256": "c317cb1761eaac26914235707d37efb720580522cb25d0aaa6c6824c74780990",
+    "shape": [
+     2013,
+     2047
+    ],
+    "geotransform": [
+     532081.0,
+     10.0,
+     0.0,
+     4898468.0,
+     0.0,
+     -10.0
+    ],
+    "crs": "PROJCS[\"WGS 84 / UTM zone 10N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+    "nodata": 0.0
+   },
+   "disturbed/sbs_4class.tif": {
+    "sha256": "bbbd8466f6b0f5927f1c2b5ad67642015626272d121d01f243b1939809aae3fa",
+    "shape": [
+     1448,
+     2270
+    ],
+    "geotransform": [
+     517347.7844699473,
+     19.999999999999975,
+     0.0,
+     4904114.418559566,
+     0.0,
+     -20.0
+    ],
+    "crs": "PROJCS[\"NAD83 / UTM zone 10N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26910\"]]",
+    "nodata": 255.0
+   },
+   "watershed/mofe.tif": {
+    "sha256": "78744164966be61166ffa0d512266a2c31d00d7d8a35adced984a2e73d783655",
+    "shape": [
+     2013,
+     2047
+    ],
+    "geotransform": [
+     532081.0,
+     10.0,
+     0.0,
+     4898468.0,
+     0.0,
+     -10.0
+    ],
+    "crs": "PROJCS[\"WGS 84 / UTM zone 10N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32610\"]]",
+    "nodata": null
+   },
+   "disturbed/HolidayFarm_SBS_final.tif": {
+    "sha256": "43f6ea60f3e1c017f8ee6293b26f7c7b8457dcab2feb4b16b0af2b467dbe4399",
+    "shape": [
+     1448,
+     2270
+    ],
+    "geotransform": [
+     517347.7844699473,
+     19.999999999999975,
+     0.0,
+     4904114.418559566,
+     0.0,
+     -20.0
+    ],
+    "crs": "PROJCS[\"NAD83 / UTM zone 10N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26910\"]]",
+    "nodata": null
+   },
+   "disturbed/baer.cropped.tif": {
+    "sha256": "76eef8f65510209f1576dbc6c009b830372a5a23f694bb6f9e081922fcaf4670",
+    "shape": [
+     2013,
+     2047
+    ],
+    "geotransform": [
+     532081.3801059551,
+     10.0,
+     0.0,
+     4898468.271588013,
+     0.0,
+     -10.0
+    ],
+    "crs": "PROJCS[\"WGS 84 / UTM zone 10N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32610\"]]",
+    "nodata": null
+   },
+   "crop_vs_normalized_on_hills": [
+    [
+     1,
+     0,
+     14534
+    ],
+    [
+     2,
+     1,
+     206142
+    ],
+    [
+     3,
+     2,
+     783315
+    ],
+    [
+     4,
+     3,
+     199463
+    ]
+   ],
+   "classification": {
+    "_ct": null,
+    "_breaks": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "_nodata_vals": [
+     127
+    ],
+    "_disturbed_fn": "HolidayFarm_SBS_final.tif"
+   },
+   "ofe_counts_on_hills": {
+    "1": 622197,
+    "2": 342741,
+    "3": 159755,
+    "4": 62522,
+    "5": 16239
+   }
+  },
+  "single_id": "ebon-singlet",
+  "mofe_id": "suppressive-dove",
+  "intersection_pixels": 1186042,
+  "common_grid_id": "ebon-singlet",
+  "common_pixel_m2": 100.0,
+  "single_pixels": 1203533,
+  "mofe_pixels_native": 1203454,
+  "reference_disagreements": 0,
+  "gdal": "GDAL 3.8.4, released 2024/02/08"
+ },
+ "Fish": {
+  "single": {
+   "dem/topaz/SUBWTA.ARC": {
+    "sha256": "9a466444e652c8ee0ac7dbf1493ff2737e8dcffebf6f7fd382a2a479780b42df",
+    "shape": [
+     2508,
+     2568
+    ],
+    "geotransform": [
+     551545.0,
+     10.0,
+     0.0,
+     5006582.0,
+     0.0,
+     -10.0
+    ],
+    "crs": "PROJCS[\"WGS 84 / UTM zone 10N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+    "nodata": 0.0
+   },
+   "disturbed/sbs_4class.tif": {
+    "sha256": "8730d002ab13f863995c63e165355d704615212822bd78d7566b5bd98642be16",
+    "shape": [
+     1585,
+     1854
+    ],
+    "geotransform": [
+     542475.114071906,
+     20.0,
+     0.0,
+     5014712.665709775,
+     0.0,
+     -20.0
+    ],
+    "crs": "PROJCS[\"NAD83 / UTM zone 10N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26910\"]]",
+    "nodata": 255.0
+   },
+   "disturbed/Riverside_SBS_final.tif": {
+    "sha256": "bb0007c509a716050d3a9a1f4973e7ab3f11994b7d31d577e208410e55fedbba",
+    "shape": [
+     1585,
+     1854
+    ],
+    "geotransform": [
+     542475.114071906,
+     20.0,
+     0.0,
+     5014712.665709775,
+     0.0,
+     -20.0
+    ],
+    "crs": "PROJCS[\"NAD83 / UTM zone 10N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26910\"]]",
+    "nodata": null
+   },
+   "disturbed/baer.cropped.tif": {
+    "sha256": "421902a9cdddaedcf48eb062d75c120f9cf03e25c2738b87d1b9d0feff47e815",
+    "shape": [
+     2508,
+     2568
+    ],
+    "geotransform": [
+     551544.8179796254,
+     10.0,
+     0.0,
+     5006582.434775789,
+     0.0,
+     -10.0
+    ],
+    "crs": "PROJCS[\"WGS 84 / UTM zone 10N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32610\"]]",
+    "nodata": null
+   },
+   "crop_vs_normalized_on_hills": [
+    [
+     0,
+     255,
+     7063
+    ],
+    [
+     1,
+     0,
+     74420
+    ],
+    [
+     2,
+     1,
+     212887
+    ],
+    [
+     3,
+     2,
+     491598
+    ],
+    [
+     4,
+     3,
+     251079
+    ],
+    [
+     127,
+     0,
+     111554
+    ]
+   ],
+   "classification": {
+    "_ct": null,
+    "_breaks": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "_nodata_vals": [
+     127
+    ],
+    "_disturbed_fn": "Riverside_SBS_final.tif"
+   },
+   "ofe_counts_on_hills": {
+    "1": 1148601
+   }
+  },
+  "mofe": {
+   "dem/topaz/SUBWTA.ARC": {
+    "sha256": "7280b809774761fa48085d40de03d9dd298a5ab73beecdb5f03658f6409ad4b3",
+    "shape": [
+     3031,
+     3103
+    ],
+    "geotransform": [
+     548507.0,
+     10.0,
+     0.0,
+     5001275.0,
+     0.0,
+     -10.0
+    ],
+    "crs": "PROJCS[\"WGS 84 / UTM zone 10N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+    "nodata": 0.0
+   },
+   "disturbed/sbs_4class.tif": {
+    "sha256": "8730d002ab13f863995c63e165355d704615212822bd78d7566b5bd98642be16",
+    "shape": [
+     1585,
+     1854
+    ],
+    "geotransform": [
+     542475.114071906,
+     20.0,
+     0.0,
+     5014712.665709775,
+     0.0,
+     -20.0
+    ],
+    "crs": "PROJCS[\"NAD83 / UTM zone 10N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26910\"]]",
+    "nodata": 255.0
+   },
+   "watershed/mofe.tif": {
+    "sha256": "dbfcd8bfd72b557aaeee9a2c4f89a1c908003c9cbbc792208acc615ba44cd105",
+    "shape": [
+     3031,
+     3103
+    ],
+    "geotransform": [
+     548507.0,
+     10.0,
+     0.0,
+     5001275.0,
+     0.0,
+     -10.0
+    ],
+    "crs": "PROJCS[\"WGS 84 / UTM zone 10N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32610\"]]",
+    "nodata": null
+   },
+   "disturbed/Riverside_SBS_final.tif": {
+    "sha256": "bb0007c509a716050d3a9a1f4973e7ab3f11994b7d31d577e208410e55fedbba",
+    "shape": [
+     1585,
+     1854
+    ],
+    "geotransform": [
+     542475.114071906,
+     20.0,
+     0.0,
+     5014712.665709775,
+     0.0,
+     -20.0
+    ],
+    "crs": "PROJCS[\"NAD83 / UTM zone 10N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26910\"]]",
+    "nodata": null
+   },
+   "disturbed/baer.cropped.tif": {
+    "sha256": "e58277d085a40b0a3f1f4f9cc4ec40a64429a9cc71c112189dec825d205b10e0",
+    "shape": [
+     3031,
+     3103
+    ],
+    "geotransform": [
+     548507.4933267263,
+     10.0,
+     0.0,
+     5001274.666430432,
+     0.0,
+     -10.0
+    ],
+    "crs": "PROJCS[\"WGS 84 / UTM zone 10N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32610\"]]",
+    "nodata": null
+   },
+   "crop_vs_normalized_on_hills": [
+    [
+     0,
+     255,
+     7096
+    ],
+    [
+     1,
+     0,
+     74319
+    ],
+    [
+     2,
+     1,
+     212853
+    ],
+    [
+     3,
+     2,
+     491607
+    ],
+    [
+     4,
+     3,
+     251202
+    ],
+    [
+     127,
+     0,
+     111815
+    ]
+   ],
+   "classification": {
+    "_ct": null,
+    "_breaks": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "_nodata_vals": [
+     127
+    ],
+    "_disturbed_fn": "Riverside_SBS_final.tif"
+   },
+   "ofe_counts_on_hills": {
+    "1": 463824,
+    "2": 315870,
+    "3": 185660,
+    "4": 112353,
+    "5": 71185
+   }
+  },
+  "single_id": "neat-collodion",
+  "mofe_id": "tweedy-coordinate",
+  "intersection_pixels": 1139052,
+  "common_grid_id": "neat-collodion",
+  "common_pixel_m2": 100.0,
+  "single_pixels": 1148601,
+  "mofe_pixels_native": 1148892,
+  "reference_disagreements": 0,
+  "gdal": "GDAL 3.8.4, released 2024/02/08"
+ },
+ "Quartz": {
+  "single": {
+   "dem/topaz/SUBWTA.ARC": {
+    "sha256": "cc474534666f91988e23146a1ede5b1d4ef7055a1b39a354021a677a0330ac22",
+    "shape": [
+     3069,
+     3132
+    ],
+    "geotransform": [
+     540377.0,
+     10.0,
+     0.0,
+     4888052.0,
+     0.0,
+     -10.0
+    ],
+    "crs": "PROJCS[\"WGS 84 / UTM zone 10N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+    "nodata": 0.0
+   },
+   "disturbed/sbs_4class.tif": {
+    "sha256": "bbbd8466f6b0f5927f1c2b5ad67642015626272d121d01f243b1939809aae3fa",
+    "shape": [
+     1448,
+     2270
+    ],
+    "geotransform": [
+     517347.7844699473,
+     19.999999999999975,
+     0.0,
+     4904114.418559566,
+     0.0,
+     -20.0
+    ],
+    "crs": "PROJCS[\"NAD83 / UTM zone 10N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26910\"]]",
+    "nodata": 255.0
+   },
+   "disturbed/HolidayFarm_SBS_final.tif": {
+    "sha256": "43f6ea60f3e1c017f8ee6293b26f7c7b8457dcab2feb4b16b0af2b467dbe4399",
+    "shape": [
+     1448,
+     2270
+    ],
+    "geotransform": [
+     517347.7844699473,
+     19.999999999999975,
+     0.0,
+     4904114.418559566,
+     0.0,
+     -20.0
+    ],
+    "crs": "PROJCS[\"NAD83 / UTM zone 10N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26910\"]]",
+    "nodata": null
+   },
+   "disturbed/baer.cropped.tif": {
+    "sha256": "cb52a96545fad90b6393c75e61317142b291de48eed762c6eee923d26bc36d50",
+    "shape": [
+     3069,
+     3132
+    ],
+    "geotransform": [
+     540377.0737338123,
+     10.0,
+     0.0,
+     4888052.083744944,
+     0.0,
+     -10.0
+    ],
+    "crs": "PROJCS[\"WGS 84 / UTM zone 10N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32610\"]]",
+    "nodata": null
+   },
+   "crop_vs_normalized_on_hills": [
+    [
+     0,
+     255,
+     260795
+    ],
+    [
+     1,
+     0,
+     12724
+    ],
+    [
+     2,
+     1,
+     70234
+    ],
+    [
+     3,
+     2,
+     440988
+    ],
+    [
+     4,
+     3,
+     41872
+    ],
+    [
+     127,
+     0,
+     228784
+    ]
+   ],
+   "classification": {
+    "_ct": null,
+    "_breaks": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "_nodata_vals": [
+     127
+    ],
+    "_disturbed_fn": "HolidayFarm_SBS_final.tif"
+   },
+   "ofe_counts_on_hills": {
+    "1": 1055397
+   }
+  },
+  "mofe": {
+   "dem/topaz/SUBWTA.ARC": {
+    "sha256": "88d53bec02a23aee573a861af796a1b63b933534e5ecd6811d97e1ccc631d9a2",
+    "shape": [
+     2951,
+     3012
+    ],
+    "geotransform": [
+     541164.0,
+     10.0,
+     0.0,
+     4887977.0,
+     0.0,
+     -10.0
+    ],
+    "crs": "PROJCS[\"WGS 84 / UTM zone 10N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+    "nodata": 0.0
+   },
+   "disturbed/sbs_4class.tif": {
+    "sha256": "bbbd8466f6b0f5927f1c2b5ad67642015626272d121d01f243b1939809aae3fa",
+    "shape": [
+     1448,
+     2270
+    ],
+    "geotransform": [
+     517347.7844699473,
+     19.999999999999975,
+     0.0,
+     4904114.418559566,
+     0.0,
+     -20.0
+    ],
+    "crs": "PROJCS[\"NAD83 / UTM zone 10N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26910\"]]",
+    "nodata": 255.0
+   },
+   "watershed/mofe.tif": {
+    "sha256": "0652364f410ca878a3d679a6710d52df1d80f11c06eba372bfe5202f7e89bdbf",
+    "shape": [
+     2951,
+     3012
+    ],
+    "geotransform": [
+     541164.0,
+     10.0,
+     0.0,
+     4887977.0,
+     0.0,
+     -10.0
+    ],
+    "crs": "PROJCS[\"WGS 84 / UTM zone 10N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32610\"]]",
+    "nodata": null
+   },
+   "disturbed/HolidayFarm_SBS_final.tif": {
+    "sha256": "43f6ea60f3e1c017f8ee6293b26f7c7b8457dcab2feb4b16b0af2b467dbe4399",
+    "shape": [
+     1448,
+     2270
+    ],
+    "geotransform": [
+     517347.7844699473,
+     19.999999999999975,
+     0.0,
+     4904114.418559566,
+     0.0,
+     -20.0
+    ],
+    "crs": "PROJCS[\"NAD83 / UTM zone 10N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26910\"]]",
+    "nodata": null
+   },
+   "disturbed/baer.cropped.tif": {
+    "sha256": "e93654c706c4e27d6f5211e980de8828dfa0306464c5dec59a3fe9a25fac0d8d",
+    "shape": [
+     2951,
+     3012
+    ],
+    "geotransform": [
+     541163.6140935697,
+     10.0,
+     0.0,
+     4887976.783249386,
+     0.0,
+     -10.0
+    ],
+    "crs": "PROJCS[\"WGS 84 / UTM zone 10N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32610\"]]",
+    "nodata": null
+   },
+   "crop_vs_normalized_on_hills": [
+    [
+     0,
+     255,
+     261162
+    ],
+    [
+     1,
+     0,
+     12750
+    ],
+    [
+     2,
+     1,
+     70139
+    ],
+    [
+     3,
+     2,
+     440345
+    ],
+    [
+     4,
+     3,
+     41821
+    ],
+    [
+     127,
+     0,
+     228871
+    ]
+   ],
+   "classification": {
+    "_ct": null,
+    "_breaks": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "_nodata_vals": [
+     127
+    ],
+    "_disturbed_fn": "HolidayFarm_SBS_final.tif"
+   },
+   "ofe_counts_on_hills": {
+    "1": 504043,
+    "2": 291491,
+    "3": 154355,
+    "4": 74782,
+    "5": 30417
+   }
+  },
+  "single_id": "proof-carbonation",
+  "mofe_id": "patrician-ambivalence",
+  "intersection_pixels": 1039030,
+  "common_grid_id": "proof-carbonation",
+  "common_pixel_m2": 100.0,
+  "single_pixels": 1055397,
+  "mofe_pixels_native": 1055088,
+  "reference_disagreements": 0,
+  "gdal": "GDAL 3.8.4, released 2024/02/08"
+ },
+ "North Fork Quartz": {
+  "single": {
+   "dem/topaz/SUBWTA.ARC": {
+    "sha256": "ad62a1622c86d9bd9d52b72e0a0f31ee4be9be6aa9abb44fae2501aa0b0a9eeb",
+    "shape": [
+     1538,
+     1568
+    ],
+    "geotransform": [
+     544408.0,
+     10.0,
+     0.0,
+     4900501.0,
+     0.0,
+     -10.0
+    ],
+    "crs": "PROJCS[\"WGS 84 / UTM zone 10N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+    "nodata": 0.0
+   },
+   "disturbed/sbs_4class.tif": {
+    "sha256": "bbbd8466f6b0f5927f1c2b5ad67642015626272d121d01f243b1939809aae3fa",
+    "shape": [
+     1448,
+     2270
+    ],
+    "geotransform": [
+     517347.7844699473,
+     19.999999999999975,
+     0.0,
+     4904114.418559566,
+     0.0,
+     -20.0
+    ],
+    "crs": "PROJCS[\"NAD83 / UTM zone 10N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26910\"]]",
+    "nodata": 255.0
+   },
+   "disturbed/HolidayFarm_SBS_final.tif": {
+    "sha256": "43f6ea60f3e1c017f8ee6293b26f7c7b8457dcab2feb4b16b0af2b467dbe4399",
+    "shape": [
+     1448,
+     2270
+    ],
+    "geotransform": [
+     517347.7844699473,
+     19.999999999999975,
+     0.0,
+     4904114.418559566,
+     0.0,
+     -20.0
+    ],
+    "crs": "PROJCS[\"NAD83 / UTM zone 10N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26910\"]]",
+    "nodata": null
+   },
+   "disturbed/baer.cropped.tif": {
+    "sha256": "71bc92535500e5b12e161a3c41943194a79931451c66828c932dab8a8729845b",
+    "shape": [
+     1538,
+     1568
+    ],
+    "geotransform": [
+     544407.5443220205,
+     10.0,
+     0.0,
+     4900501.401884683,
+     0.0,
+     -10.0
+    ],
+    "crs": "PROJCS[\"WGS 84 / UTM zone 10N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32610\"]]",
+    "nodata": null
+   },
+   "crop_vs_normalized_on_hills": [
+    [
+     1,
+     0,
+     5684
+    ],
+    [
+     2,
+     1,
+     45649
+    ],
+    [
+     3,
+     2,
+     12658
+    ],
+    [
+     4,
+     3,
+     1009
+    ],
+    [
+     127,
+     0,
+     42112
+    ]
+   ],
+   "classification": {
+    "_ct": null,
+    "_breaks": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "_nodata_vals": [
+     127
+    ],
+    "_disturbed_fn": "HolidayFarm_SBS_final.tif"
+   },
+   "ofe_counts_on_hills": {
+    "1": 107112
+   }
+  },
+  "mofe": {
+   "dem/topaz/SUBWTA.ARC": {
+    "sha256": "589ea9596ad8bc6890272c1f13b14b6cd61fe421320266cf2c3efc2e29ab0de3",
+    "shape": [
+     1249,
+     1274
+    ],
+    "geotransform": [
+     548134.0,
+     10.0,
+     0.0,
+     4899349.0,
+     0.0,
+     -10.0
+    ],
+    "crs": "PROJCS[\"WGS 84 / UTM zone 10N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+    "nodata": 0.0
+   },
+   "disturbed/sbs_4class.tif": {
+    "sha256": "bbbd8466f6b0f5927f1c2b5ad67642015626272d121d01f243b1939809aae3fa",
+    "shape": [
+     1448,
+     2270
+    ],
+    "geotransform": [
+     517347.7844699473,
+     19.999999999999975,
+     0.0,
+     4904114.418559566,
+     0.0,
+     -20.0
+    ],
+    "crs": "PROJCS[\"NAD83 / UTM zone 10N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26910\"]]",
+    "nodata": 255.0
+   },
+   "watershed/mofe.tif": {
+    "sha256": "71605c2f6cb889f1f837e7004d09136c02a5f42d62a0d016d0d26e67749bd561",
+    "shape": [
+     1249,
+     1274
+    ],
+    "geotransform": [
+     548134.0,
+     10.0,
+     0.0,
+     4899349.0,
+     0.0,
+     -10.0
+    ],
+    "crs": "PROJCS[\"WGS 84 / UTM zone 10N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32610\"]]",
+    "nodata": null
+   },
+   "disturbed/HolidayFarm_SBS_final.tif": {
+    "sha256": "43f6ea60f3e1c017f8ee6293b26f7c7b8457dcab2feb4b16b0af2b467dbe4399",
+    "shape": [
+     1448,
+     2270
+    ],
+    "geotransform": [
+     517347.7844699473,
+     19.999999999999975,
+     0.0,
+     4904114.418559566,
+     0.0,
+     -20.0
+    ],
+    "crs": "PROJCS[\"NAD83 / UTM zone 10N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26910\"]]",
+    "nodata": null
+   },
+   "disturbed/baer.cropped.tif": {
+    "sha256": "107a07f54d5d3f12416175bdbbb9f307a489951a431c46fb7c917780e9276fc0",
+    "shape": [
+     1249,
+     1274
+    ],
+    "geotransform": [
+     548134.2362215702,
+     10.0,
+     0.0,
+     4899348.933580496,
+     0.0,
+     -10.0
+    ],
+    "crs": "PROJCS[\"WGS 84 / UTM zone 10N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32610\"]]",
+    "nodata": null
+   },
+   "crop_vs_normalized_on_hills": [
+    [
+     1,
+     0,
+     5722
+    ],
+    [
+     2,
+     1,
+     45925
+    ],
+    [
+     3,
+     2,
+     12704
+    ],
+    [
+     4,
+     3,
+     998
+    ],
+    [
+     127,
+     0,
+     41883
+    ]
+   ],
+   "classification": {
+    "_ct": null,
+    "_breaks": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "_nodata_vals": [
+     127
+    ],
+    "_disturbed_fn": "HolidayFarm_SBS_final.tif"
+   },
+   "ofe_counts_on_hills": {
+    "1": 48413,
+    "2": 35261,
+    "3": 15421,
+    "4": 6614,
+    "5": 1523
+   }
+  },
+  "single_id": "poetic-crosier",
+  "mofe_id": "carved-letter",
+  "intersection_pixels": 106046,
+  "common_grid_id": "poetic-crosier",
+  "common_pixel_m2": 100.0,
+  "single_pixels": 107112,
+  "mofe_pixels_native": 107232,
+  "reference_disagreements": 0,
+  "gdal": "GDAL 3.8.4, released 2024/02/08"
+ },
+ "Lookout": {
+  "single": {
+   "dem/topaz/SUBWTA.ARC": {
+    "sha256": "421e8c81669abf6aa0c0cb0e3aa47c46bd29f67ffbd18649678a078654b343e6",
+    "shape": [
+     2494,
+     2551
+    ],
+    "geotransform": [
+     550215.0,
+     10.0,
+     0.0,
+     4906396.0,
+     0.0,
+     -10.0
+    ],
+    "crs": "PROJCS[\"WGS 84 / UTM zone 10N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+    "nodata": 0.0
+   },
+   "disturbed/sbs_4class.tif": {
+    "sha256": "e2e73184a053200f557d1762208541c9e8a7284455503a4a9bb7e8a6a43caf52",
+    "shape": [
+     1589,
+     1536
+    ],
+    "geotransform": [
+     555206.5166975751,
+     20.0,
+     0.0,
+     4909001.630417348,
+     0.0,
+     -20.0
+    ],
+    "crs": "PROJCS[\"NAD83 / UTM zone 10N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26910\"]]",
+    "nodata": 255.0
+   },
+   "disturbed/lookout_or4422212214620230806_sbs.tif": {
+    "sha256": "8602b75a6e7f02282999137e009fce381876d671a3be89b7097913e8ca2d4b12",
+    "shape": [
+     1589,
+     1536
+    ],
+    "geotransform": [
+     555206.5166975751,
+     20.0,
+     0.0,
+     4909001.630417348,
+     0.0,
+     -20.0
+    ],
+    "crs": "PROJCS[\"NAD83 / UTM zone 10N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26910\"]]",
+    "nodata": null
+   },
+   "disturbed/baer.cropped.tif": {
+    "sha256": "c9c4a37bdace612e6dd8cdfba143a70d50e1a68967008d905bcfee23c2fdbb9c",
+    "shape": [
+     2494,
+     2551
+    ],
+    "geotransform": [
+     550215.1576745964,
+     10.0,
+     0.0,
+     4906395.776264486,
+     0.0,
+     -10.0
+    ],
+    "crs": "PROJCS[\"WGS 84 / UTM zone 10N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32610\"]]",
+    "nodata": null
+   },
+   "crop_vs_normalized_on_hills": [
+    [
+     1,
+     0,
+     34019
+    ],
+    [
+     2,
+     1,
+     317964
+    ],
+    [
+     3,
+     2,
+     55606
+    ],
+    [
+     4,
+     3,
+     11396
+    ],
+    [
+     15,
+     0,
+     183714
+    ]
+   ],
+   "classification": {
+    "_ct": {
+     "unburned": [
+      0,
+      1,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "low": [
+      2
+     ],
+     "mod": [
+      3
+     ],
+     "high": [
+      4
+     ]
+    },
+    "_breaks": null,
+    "_nodata_vals": [],
+    "_disturbed_fn": "lookout_or4422212214620230806_sbs.tif"
+   },
+   "ofe_counts_on_hills": {
+    "1": 602699
+   }
+  },
+  "mofe": {
+   "dem/topaz/SUBWTA.ARC": {
+    "sha256": "5050b37f46a3e3903764aaf421bdabff0e77f2195fce8de2c987894880c71543",
+    "shape": [
+     2387,
+     2443
+    ],
+    "geotransform": [
+     552795.0,
+     10.0,
+     0.0,
+     4906191.0,
+     0.0,
+     -10.0
+    ],
+    "crs": "PROJCS[\"WGS 84 / UTM zone 10N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+    "nodata": 0.0
+   },
+   "disturbed/sbs_4class.tif": {
+    "sha256": "e2e73184a053200f557d1762208541c9e8a7284455503a4a9bb7e8a6a43caf52",
+    "shape": [
+     1589,
+     1536
+    ],
+    "geotransform": [
+     555206.5166975751,
+     20.0,
+     0.0,
+     4909001.630417348,
+     0.0,
+     -20.0
+    ],
+    "crs": "PROJCS[\"NAD83 / UTM zone 10N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26910\"]]",
+    "nodata": 255.0
+   },
+   "watershed/mofe.tif": {
+    "sha256": "6d3b75000bcbfd00426601cc14ced521f53598ea66750d9b1a7aa703594b2c9d",
+    "shape": [
+     2387,
+     2443
+    ],
+    "geotransform": [
+     552795.0,
+     10.0,
+     0.0,
+     4906191.0,
+     0.0,
+     -10.0
+    ],
+    "crs": "PROJCS[\"WGS 84 / UTM zone 10N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32610\"]]",
+    "nodata": null
+   },
+   "disturbed/lookout_or4422212214620230806_sbs.tif": {
+    "sha256": "8602b75a6e7f02282999137e009fce381876d671a3be89b7097913e8ca2d4b12",
+    "shape": [
+     1589,
+     1536
+    ],
+    "geotransform": [
+     555206.5166975751,
+     20.0,
+     0.0,
+     4909001.630417348,
+     0.0,
+     -20.0
+    ],
+    "crs": "PROJCS[\"NAD83 / UTM zone 10N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26910\"]]",
+    "nodata": null
+   },
+   "disturbed/baer.cropped.tif": {
+    "sha256": "85e904719b7b01609ebeee54538f40c904692424fbc4e5ef3dc37192e427b249",
+    "shape": [
+     2387,
+     2443
+    ],
+    "geotransform": [
+     552794.6212233425,
+     10.0,
+     0.0,
+     4906191.109727406,
+     0.0,
+     -10.0
+    ],
+    "crs": "PROJCS[\"WGS 84 / UTM zone 10N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32610\"]]",
+    "nodata": null
+   },
+   "crop_vs_normalized_on_hills": [
+    [
+     1,
+     0,
+     34089
+    ],
+    [
+     2,
+     1,
+     317653
+    ],
+    [
+     3,
+     2,
+     55543
+    ],
+    [
+     4,
+     3,
+     11390
+    ],
+    [
+     15,
+     0,
+     184099
+    ]
+   ],
+   "classification": {
+    "_ct": {
+     "unburned": [
+      0,
+      1,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "low": [
+      2
+     ],
+     "mod": [
+      3
+     ],
+     "high": [
+      4
+     ]
+    },
+    "_breaks": null,
+    "_nodata_vals": [],
+    "_disturbed_fn": "lookout_or4422212214620230806_sbs.tif"
+   },
+   "ofe_counts_on_hills": {
+    "1": 320749,
+    "2": 153414,
+    "3": 74100,
+    "4": 37565,
+    "5": 16946
+   }
+  },
+  "single_id": "uneasy-antinomian",
+  "mofe_id": "tough-woodshed",
+  "intersection_pixels": 594330,
+  "common_grid_id": "uneasy-antinomian",
+  "common_pixel_m2": 100.0,
+  "single_pixels": 602699,
+  "mofe_pixels_native": 602774,
+  "reference_disagreements": 0,
+  "gdal": "GDAL 3.8.4, released 2024/02/08"
+ },
+ "Bull": {
+  "single": {
+   "dem/topaz/SUBWTA.ARC": {
+    "sha256": "73c11f001c15540efbcac8d61ed45bc52903e0cda0ab2170abe8dab4b78c1409",
+    "shape": [
+     756,
+     770
+    ],
+    "geotransform": [
+     543837.0,
+     10.0,
+     0.0,
+     4981043.0,
+     0.0,
+     -10.0
+    ],
+    "crs": "PROJCS[\"WGS 84 / UTM zone 10N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+    "nodata": 0.0
+   },
+   "disturbed/sbs_4class.tif": {
+    "sha256": "e40801fbba215a078af13088ca5f1d22805acc16f637081defe359e8625e4040",
+    "shape": [
+     1894,
+     2316
+    ],
+    "geotransform": [
+     388929.1900886197,
+     20.0,
+     0.0,
+     1221242.266743171,
+     0.0,
+     -20.0
+    ],
+    "crs": "PROJCS[\"IMAGINE GeoTIFF Support\nERDAS IMAGINE 2014  14.0.0.181\nProjection = Albers Conical Equal Area\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101004,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Albers_Conic_Equal_Area\"],PARAMETER[\"latitude_of_center\",34],PARAMETER[\"longitude_of_center\",-120],PARAMETER[\"standard_parallel_1\",43],PARAMETER[\"standard_parallel_2\",48],PARAMETER[\"false_easting\",600000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+    "nodata": 255.0
+   },
+   "disturbed/BeachieCreek_SBS_final.tif": {
+    "sha256": "bab76b705f9729827e89f3b5f260ef925961d6ef4e9efd1117852ec5c4a21afc",
+    "shape": [
+     1894,
+     2316
+    ],
+    "geotransform": [
+     388929.1900886197,
+     20.0,
+     0.0,
+     1221242.266743171,
+     0.0,
+     -20.0
+    ],
+    "crs": "PROJCS[\"IMAGINE GeoTIFF Support\nERDAS IMAGINE 2014  14.0.0.181\nProjection = Albers Conical Equal Area\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101004,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Albers_Conic_Equal_Area\"],PARAMETER[\"latitude_of_center\",34],PARAMETER[\"longitude_of_center\",-120],PARAMETER[\"standard_parallel_1\",43],PARAMETER[\"standard_parallel_2\",48],PARAMETER[\"false_easting\",600000],PARAMETER[\"false_northing\",0],UNIT[\"meters\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+    "nodata": null
+   },
+   "disturbed/baer.cropped.tif": {
+    "sha256": "d11f1efcfe397c67a857235a9bad994fb519fd5df53552217428f9be69cee1e4",
+    "shape": [
+     756,
+     770
+    ],
+    "geotransform": [
+     543837.0639746714,
+     10.0,
+     0.0,
+     4981042.722581078,
+     0.0,
+     -10.0
+    ],
+    "crs": "PROJCS[\"WGS 84 / UTM zone 10N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32610\"]]",
+    "nodata": null
+   },
+   "crop_vs_normalized_on_hills": [
+    [
+     1,
+     0,
+     3444
+    ],
+    [
+     1,
+     1,
+     7
+    ],
+    [
+     2,
+     0,
+     9
+    ],
+    [
+     2,
+     1,
+     11139
+    ],
+    [
+     2,
+     2,
+     5
+    ],
+    [
+     3,
+     1,
+     13
+    ],
+    [
+     3,
+     2,
+     3472
+    ],
+    [
+     4,
+     3,
+     61
+    ]
+   ],
+   "classification": {
+    "_ct": null,
+    "_breaks": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "_nodata_vals": [
+     127
+    ],
+    "_disturbed_fn": "BeachieCreek_SBS_final.tif"
+   },
+   "ofe_counts_on_hills": {
+    "1": 18150
+   }
+  },
+  "mofe": {
+   "dem/topaz/SUBWTA.ARC": {
+    "sha256": "ab83e7a747dd8c5036ea425dc8498b381f9a94ce7462d8b45d54fd72108d260d",
+    "shape": [
+     857,
+     873
+    ],
+    "geotransform": [
+     543899.0,
+     10.0,
+     0.0,
+     4981903.0,
+     0.0,
+     -10.0
+    ],
+    "crs": "PROJCS[\"WGS 84 / UTM zone 10N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+    "nodata": 0.0
+   },
+   "disturbed/sbs_4class.tif": {
+    "sha256": "e40801fbba215a078af13088ca5f1d22805acc16f637081defe359e8625e4040",
+    "shape": [
+     1894,
+     2316
+    ],
+    "geotransform": [
+     388929.1900886197,
+     20.0,
+     0.0,
+     1221242.266743171,
+     0.0,
+     -20.0
+    ],
+    "crs": "PROJCS[\"IMAGINE GeoTIFF Support\nERDAS IMAGINE 2014  14.0.0.181\nProjection = Albers Conical Equal Area\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101004,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Albers_Conic_Equal_Area\"],PARAMETER[\"latitude_of_center\",34],PARAMETER[\"longitude_of_center\",-120],PARAMETER[\"standard_parallel_1\",43],PARAMETER[\"standard_parallel_2\",48],PARAMETER[\"false_easting\",600000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+    "nodata": 255.0
+   },
+   "watershed/mofe.tif": {
+    "sha256": "7407abef9c09761bedc0bd3d4f7cd0dcaf46e375fb257e4b2a86f15b63afc1a6",
+    "shape": [
+     857,
+     873
+    ],
+    "geotransform": [
+     543899.0,
+     10.0,
+     0.0,
+     4981903.0,
+     0.0,
+     -10.0
+    ],
+    "crs": "PROJCS[\"WGS 84 / UTM zone 10N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32610\"]]",
+    "nodata": null
+   },
+   "disturbed/BeachieCreek_SBS_final.tif": {
+    "sha256": "bab76b705f9729827e89f3b5f260ef925961d6ef4e9efd1117852ec5c4a21afc",
+    "shape": [
+     1894,
+     2316
+    ],
+    "geotransform": [
+     388929.1900886197,
+     20.0,
+     0.0,
+     1221242.266743171,
+     0.0,
+     -20.0
+    ],
+    "crs": "PROJCS[\"IMAGINE GeoTIFF Support\nERDAS IMAGINE 2014  14.0.0.181\nProjection = Albers Conical Equal Area\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101004,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Albers_Conic_Equal_Area\"],PARAMETER[\"latitude_of_center\",34],PARAMETER[\"longitude_of_center\",-120],PARAMETER[\"standard_parallel_1\",43],PARAMETER[\"standard_parallel_2\",48],PARAMETER[\"false_easting\",600000],PARAMETER[\"false_northing\",0],UNIT[\"meters\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+    "nodata": null
+   },
+   "disturbed/baer.cropped.tif": {
+    "sha256": "a36ed73176b8c606225183b7b3af6bed1e531a8cbffe45b212a7f388e9f94d7f",
+    "shape": [
+     857,
+     873
+    ],
+    "geotransform": [
+     543898.5849717623,
+     10.0,
+     0.0,
+     4981902.889360501,
+     0.0,
+     -10.0
+    ],
+    "crs": "PROJCS[\"WGS 84 / UTM zone 10N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32610\"]]",
+    "nodata": null
+   },
+   "crop_vs_normalized_on_hills": [
+    [
+     1,
+     0,
+     3420
+    ],
+    [
+     1,
+     1,
+     10
+    ],
+    [
+     2,
+     0,
+     11
+    ],
+    [
+     2,
+     1,
+     11176
+    ],
+    [
+     2,
+     2,
+     12
+    ],
+    [
+     3,
+     1,
+     15
+    ],
+    [
+     3,
+     2,
+     3479
+    ],
+    [
+     3,
+     3,
+     1
+    ],
+    [
+     4,
+     2,
+     1
+    ],
+    [
+     4,
+     3,
+     60
+    ]
+   ],
+   "classification": {
+    "_ct": null,
+    "_breaks": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "_nodata_vals": [
+     127
+    ],
+    "_disturbed_fn": "BeachieCreek_SBS_final.tif"
+   },
+   "ofe_counts_on_hills": {
+    "1": 9008,
+    "2": 5132,
+    "3": 2346,
+    "4": 1236,
+    "5": 463
+   }
+  },
+  "single_id": "elegant-footrace",
+  "mofe_id": "horned-reference",
+  "intersection_pixels": 18028,
+  "common_grid_id": "elegant-footrace",
+  "common_pixel_m2": 100.0,
+  "single_pixels": 18150,
+  "mofe_pixels_native": 18185,
+  "reference_disagreements": 0,
+  "gdal": "GDAL 3.8.4, released 2024/02/08"
+ },
+ "South Fork Bull Run": {
+  "single": {
+   "dem/topaz/SUBWTA.ARC": {
+    "sha256": "3a3256ec62e237792a47b280a6a61cd219c644efbba52853d00e7493c7fc07ef",
+    "shape": [
+     594,
+     611
+    ],
+    "geotransform": [
+     568640.0,
+     30.0,
+     0.0,
+     5037515.0,
+     0.0,
+     -30.0
+    ],
+    "crs": "PROJCS[\"WGS 84 / UTM zone 10N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+    "nodata": 0.0
+   },
+   "disturbed/sbs_4class.tif": {
+    "sha256": "a3fc0b5ec38f187fbee4c3becae9e3368fcd7e65bb54e5a3eb15def7d94087aa",
+    "shape": [
+     149,
+     242
+    ],
+    "geotransform": [
+     569466.2153767756,
+     20.0,
+     0.0,
+     5034862.656100344,
+     0.0,
+     -20.0
+    ],
+    "crs": "PROJCS[\"NAD83 / UTM zone 10N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26910\"]]",
+    "nodata": 255.0
+   },
+   "disturbed/camp_creek_or4545812208520230825_sbs.tif": {
+    "sha256": "574cbfe3f340f12b645610f05164ac4efd7754c9940f22ec6237545c17ab6a20",
+    "shape": [
+     149,
+     242
+    ],
+    "geotransform": [
+     569466.2153767756,
+     20.0,
+     0.0,
+     5034862.656100344,
+     0.0,
+     -20.0
+    ],
+    "crs": "PROJCS[\"NAD83 / UTM zone 10N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26910\"]]",
+    "nodata": null
+   },
+   "disturbed/baer.cropped.tif": {
+    "sha256": "1bfe7ff1604640a1acaddf304278926531730f33997218ac855aab621f0a6952",
+    "shape": [
+     594,
+     611
+    ],
+    "geotransform": [
+     568639.9791297017,
+     30.0,
+     0.0,
+     5037515.225806438,
+     0.0,
+     -30.0
+    ],
+    "crs": "PROJCS[\"WGS 84 / UTM zone 10N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32610\"]]",
+    "nodata": null
+   },
+   "crop_vs_normalized_on_hills": [
+    [
+     0,
+     255,
+     32896
+    ],
+    [
+     1,
+     0,
+     318
+    ],
+    [
+     2,
+     1,
+     2754
+    ],
+    [
+     3,
+     2,
+     1840
+    ],
+    [
+     4,
+     3,
+     214
+    ],
+    [
+     15,
+     0,
+     2369
+    ]
+   ],
+   "classification": {
+    "_ct": {
+     "unburned": [
+      0,
+      1,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "low": [
+      2
+     ],
+     "mod": [
+      3
+     ],
+     "high": [
+      4
+     ]
+    },
+    "_breaks": null,
+    "_nodata_vals": [],
+    "_disturbed_fn": "camp_creek_or4545812208520230825_sbs.tif"
+   },
+   "ofe_counts_on_hills": {
+    "1": 40391
+   }
+  },
+  "mofe": {
+   "dem/topaz/SUBWTA.ARC": {
+    "sha256": "0498bbccdf9c1339c03624909836fa3a3b1240c4c6c16d5dd364648e3c730e7d",
+    "shape": [
+     1986,
+     2043
+    ],
+    "geotransform": [
+     567309.0,
+     10.0,
+     0.0,
+     5036986.0,
+     0.0,
+     -10.0
+    ],
+    "crs": "PROJCS[\"WGS 84 / UTM zone 10N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+    "nodata": 0.0
+   },
+   "disturbed/sbs_4class.tif": {
+    "sha256": "a3fc0b5ec38f187fbee4c3becae9e3368fcd7e65bb54e5a3eb15def7d94087aa",
+    "shape": [
+     149,
+     242
+    ],
+    "geotransform": [
+     569466.2153767756,
+     20.0,
+     0.0,
+     5034862.656100344,
+     0.0,
+     -20.0
+    ],
+    "crs": "PROJCS[\"NAD83 / UTM zone 10N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26910\"]]",
+    "nodata": 255.0
+   },
+   "watershed/mofe.tif": {
+    "sha256": "03dc906a4b16d1c2c4daae3bfb1e6c3e3d3ba6dbb6c490c3cdfdb724b158bc3a",
+    "shape": [
+     1986,
+     2043
+    ],
+    "geotransform": [
+     567309.0,
+     10.0,
+     0.0,
+     5036986.0,
+     0.0,
+     -10.0
+    ],
+    "crs": "PROJCS[\"WGS 84 / UTM zone 10N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32610\"]]",
+    "nodata": null
+   },
+   "disturbed/camp_creek_or4545812208520230825_sbs.tif": {
+    "sha256": "574cbfe3f340f12b645610f05164ac4efd7754c9940f22ec6237545c17ab6a20",
+    "shape": [
+     149,
+     242
+    ],
+    "geotransform": [
+     569466.2153767756,
+     20.0,
+     0.0,
+     5034862.656100344,
+     0.0,
+     -20.0
+    ],
+    "crs": "PROJCS[\"NAD83 / UTM zone 10N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26910\"]]",
+    "nodata": null
+   },
+   "disturbed/baer.cropped.tif": {
+    "sha256": "4bcb3d8f115dd8d18a6fadc79b64a8109df4a79f552ccf2527193b4132284ffd",
+    "shape": [
+     1986,
+     2043
+    ],
+    "geotransform": [
+     567308.6117921986,
+     10.0,
+     0.0,
+     5036985.7375161005,
+     0.0,
+     -10.0
+    ],
+    "crs": "PROJCS[\"WGS 84 / UTM zone 10N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32610\"]]",
+    "nodata": null
+   },
+   "crop_vs_normalized_on_hills": [
+    [
+     0,
+     255,
+     318007
+    ],
+    [
+     1,
+     0,
+     3277
+    ],
+    [
+     2,
+     1,
+     27380
+    ],
+    [
+     3,
+     2,
+     17600
+    ],
+    [
+     4,
+     3,
+     1995
+    ],
+    [
+     15,
+     0,
+     22216
+    ]
+   ],
+   "classification": {
+    "_ct": {
+     "unburned": [
+      0,
+      1,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "low": [
+      2
+     ],
+     "mod": [
+      3
+     ],
+     "high": [
+      4
+     ]
+    },
+    "_breaks": null,
+    "_nodata_vals": [],
+    "_disturbed_fn": "camp_creek_or4545812208520230825_sbs.tif"
+   },
+   "ofe_counts_on_hills": {
+    "1": 175696,
+    "2": 100272,
+    "3": 60183,
+    "4": 33645,
+    "5": 20679
+   }
+  },
+  "single_id": "slashing-adenopathy",
+  "mofe_id": "secretarial-paraphilia",
+  "intersection_pixels": 356214,
+  "common_grid_id": "secretarial-paraphilia",
+  "common_pixel_m2": 100.0,
+  "single_pixels": 40391,
+  "mofe_pixels_native": 390475,
+  "reference_disagreements": 0,
+  "gdal": "GDAL 3.8.4, released 2024/02/08"
+ }
+}

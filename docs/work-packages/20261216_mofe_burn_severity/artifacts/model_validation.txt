@@ -1,0 +1,14 @@
+carved-letter 370 833 0 7
+ebon-singlet 4892 4892 28 6
+elegant-footrace 77 77 0 6
+horned-reference 78 170 0 7
+neat-collodion 3306 3306 0 6
+patrician-ambivalence 4001 8680 0 7
+poetic-crosier 399 399 0 6
+proof-carbonation 3894 3894 0 6
+secretarial-paraphilia 1377 3105 0 7
+slashing-adenopathy 1246 1246 5 6
+suppressive-dove 4892 9682 0 7
+tough-woodshed 2404 4989 0 7
+tweedy-coordinate 3345 9196 0 7
+uneasy-antinomian 2385 2385 0 6

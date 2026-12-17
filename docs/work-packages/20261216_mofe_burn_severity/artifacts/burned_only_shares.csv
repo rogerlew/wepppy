@@ -1,0 +1,211 @@
+watershed,runid,layout,method,severity,reference_pct,modeled_pct,bias_pp
+Gate Creek,ebon-singlet,single,whole_model,low,17.36313990,16.62208003,-0.74105987
+Gate Creek,ebon-singlet,single,whole_model,moderate,65.86877509,67.42462424,1.55584915
+Gate Creek,ebon-singlet,single,whole_model,high,16.76808501,15.95329573,-0.81478928
+Gate Creek,ebon-singlet,single,slope_area,low,17.36313990,16.62234196,-0.74079794
+Gate Creek,ebon-singlet,single,slope_area,moderate,65.86877509,67.42420022,1.55542512
+Gate Creek,ebon-singlet,single,slope_area,high,16.76808501,15.95345783,-0.81462718
+Gate Creek,suppressive-dove,multiple,whole_model,low,17.33859301,16.19930984,-1.13928317
+Gate Creek,suppressive-dove,multiple,whole_model,moderate,65.88458433,69.11369587,3.22911154
+Gate Creek,suppressive-dove,multiple,whole_model,high,16.77682266,14.68699429,-2.08982837
+Gate Creek,suppressive-dove,multiple,slope_area,low,17.33859301,16.19935319,-1.13923981
+Gate Creek,suppressive-dove,multiple,slope_area,moderate,65.88458433,69.11391952,3.22933519
+Gate Creek,suppressive-dove,multiple,slope_area,high,16.77682266,14.68672729,-2.09009537
+Gate Creek,ebon-singlet,single,source_classified,low,17.27124809,16.61103685,-0.66021124
+Gate Creek,ebon-singlet,single,source_classified,moderate,65.85928774,67.42440433,1.56511658
+Gate Creek,ebon-singlet,single,source_classified,high,16.86946417,15.96455882,-0.90490534
+Gate Creek,suppressive-dove,multiple,source_classified,low,17.27124809,16.10762676,-1.16362133
+Gate Creek,suppressive-dove,multiple,source_classified,moderate,65.85928774,69.09726374,3.23797600
+Gate Creek,suppressive-dove,multiple,source_classified,high,16.86946417,14.79510950,-2.07435466
+Gate Creek,ebon-singlet,single,common_classified,low,17.27124809,16.61103685,-0.66021124
+Gate Creek,ebon-singlet,single,common_classified,moderate,65.85928774,67.42440433,1.56511658
+Gate Creek,ebon-singlet,single,common_classified,high,16.86946417,15.96455882,-0.90490534
+Gate Creek,suppressive-dove,multiple,common_classified,low,17.27124809,16.10762676,-1.16362133
+Gate Creek,suppressive-dove,multiple,common_classified,moderate,65.85928774,69.09726374,3.23797600
+Gate Creek,suppressive-dove,multiple,common_classified,high,16.86946417,14.79510950,-2.07435466
+Gate Creek,ebon-singlet,single,common_background,low,17.27124809,16.61103685,-0.66021124
+Gate Creek,ebon-singlet,single,common_background,moderate,65.85928774,67.42440433,1.56511658
+Gate Creek,ebon-singlet,single,common_background,high,16.86946417,15.96455882,-0.90490534
+Gate Creek,suppressive-dove,multiple,common_background,low,17.27124809,16.10762676,-1.16362133
+Gate Creek,suppressive-dove,multiple,common_background,moderate,65.85928774,69.09726374,3.23797600
+Gate Creek,suppressive-dove,multiple,common_background,high,16.86946417,14.79510950,-2.07435466
+Fish Creek,neat-collodion,single,whole_model,low,22.27867521,22.01475837,-0.26391684
+Fish Creek,neat-collodion,single,whole_model,moderate,51.44584769,54.42720062,2.98135294
+Fish Creek,neat-collodion,single,whole_model,high,26.27547710,23.55804101,-2.71743609
+Fish Creek,neat-collodion,single,slope_area,low,22.27867521,22.01430503,-0.26437018
+Fish Creek,neat-collodion,single,slope_area,moderate,51.44584769,54.42736873,2.98152104
+Fish Creek,neat-collodion,single,slope_area,high,26.27547710,23.55832624,-2.71715086
+Fish Creek,tweedy-coordinate,multiple,whole_model,low,22.27283286,21.41394495,-0.85888792
+Fish Creek,tweedy-coordinate,multiple,whole_model,moderate,51.44151384,53.35892216,1.91740832
+Fish Creek,tweedy-coordinate,multiple,whole_model,high,26.28565330,25.22713289,-1.05852041
+Fish Creek,tweedy-coordinate,multiple,slope_area,low,22.27283286,21.41358256,-0.85925030
+Fish Creek,tweedy-coordinate,multiple,slope_area,moderate,51.44151384,53.35916318,1.91764934
+Fish Creek,tweedy-coordinate,multiple,slope_area,high,26.28565330,25.22725426,-1.05839903
+Fish Creek,neat-collodion,single,source_classified,low,22.22625404,21.66406826,-0.56218578
+Fish Creek,neat-collodion,single,source_classified,moderate,51.40177255,54.61266196,3.21088941
+Fish Creek,neat-collodion,single,source_classified,high,26.37197341,23.72326978,-2.64870363
+Fish Creek,tweedy-coordinate,multiple,source_classified,low,22.22625404,21.31823279,-0.90802125
+Fish Creek,tweedy-coordinate,multiple,source_classified,moderate,51.40177255,53.31147262,1.90970007
+Fish Creek,tweedy-coordinate,multiple,source_classified,high,26.37197341,25.37029459,-1.00167882
+Fish Creek,neat-collodion,single,common_classified,low,22.22625404,21.99188734,-0.23436670
+Fish Creek,neat-collodion,single,common_classified,moderate,51.40177255,54.40941161,3.00763906
+Fish Creek,neat-collodion,single,common_classified,high,26.37197341,23.59870105,-2.77327236
+Fish Creek,tweedy-coordinate,multiple,common_classified,low,22.22625404,21.37393070,-0.85232334
+Fish Creek,tweedy-coordinate,multiple,common_classified,moderate,51.40177255,53.28085578,1.87908323
+Fish Creek,tweedy-coordinate,multiple,common_classified,high,26.37197341,25.34521352,-1.02675989
+Fish Creek,neat-collodion,single,common_background,low,22.22625404,21.99188734,-0.23436670
+Fish Creek,neat-collodion,single,common_background,moderate,51.40177255,54.40941161,3.00763906
+Fish Creek,neat-collodion,single,common_background,high,26.37197341,23.59870105,-2.77327236
+Fish Creek,tweedy-coordinate,multiple,common_background,low,22.22625404,21.37393070,-0.85232334
+Fish Creek,tweedy-coordinate,multiple,common_background,moderate,51.40177255,53.28085578,1.87908323
+Fish Creek,tweedy-coordinate,multiple,common_background,high,26.37197341,25.34521352,-1.02675989
+Quartz Creek,proof-carbonation,single,whole_model,low,12.69838400,8.87183712,-3.82654688
+Quartz Creek,proof-carbonation,single,whole_model,moderate,79.73111261,85.37637787,5.64526526
+Quartz Creek,proof-carbonation,single,whole_model,high,7.57050339,5.75178501,-1.81871838
+Quartz Creek,proof-carbonation,single,slope_area,low,12.69838400,8.87172273,-3.82666127
+Quartz Creek,proof-carbonation,single,slope_area,moderate,79.73111261,85.37619447,5.64508185
+Quartz Creek,proof-carbonation,single,slope_area,high,7.57050339,5.75208280,-1.81842058
+Quartz Creek,patrician-ambivalence,multiple,whole_model,low,12.69932374,9.97570318,-2.72362056
+Quartz Creek,patrician-ambivalence,multiple,whole_model,moderate,79.72859199,83.99823008,4.26963808
+Quartz Creek,patrician-ambivalence,multiple,whole_model,high,7.57208427,6.02606674,-1.54601752
+Quartz Creek,patrician-ambivalence,multiple,slope_area,low,12.69932374,9.97565413,-2.72366961
+Quartz Creek,patrician-ambivalence,multiple,slope_area,moderate,79.72859199,83.99827319,4.26968120
+Quartz Creek,patrician-ambivalence,multiple,slope_area,high,7.57208427,6.02607267,-1.54601159
+Quartz Creek,proof-carbonation,single,source_classified,low,12.66329738,8.61967673,-4.04362065
+Quartz Creek,proof-carbonation,single,source_classified,moderate,79.73945904,85.60258080,5.86312176
+Quartz Creek,proof-carbonation,single,source_classified,high,7.59724358,5.77774247,-1.81950111
+Quartz Creek,patrician-ambivalence,multiple,source_classified,low,12.66329738,9.73048633,-2.93281105
+Quartz Creek,patrician-ambivalence,multiple,source_classified,moderate,79.73945904,84.19564502,4.45618598
+Quartz Creek,patrician-ambivalence,multiple,source_classified,high,7.59724358,6.07386865,-1.52337493
+Quartz Creek,proof-carbonation,single,common_classified,low,12.66329738,8.85162157,-3.81167581
+Quartz Creek,proof-carbonation,single,common_classified,moderate,79.73945904,85.41902928,5.67957024
+Quartz Creek,proof-carbonation,single,common_classified,high,7.59724358,5.72934915,-1.86789443
+Quartz Creek,patrician-ambivalence,multiple,common_classified,low,12.66329738,9.97272966,-2.69056773
+Quartz Creek,patrician-ambivalence,multiple,common_classified,moderate,79.73945904,83.98541120,4.24595216
+Quartz Creek,patrician-ambivalence,multiple,common_classified,high,7.59724358,6.04185914,-1.55538444
+Quartz Creek,proof-carbonation,single,common_background,low,12.66329738,8.85162157,-3.81167581
+Quartz Creek,proof-carbonation,single,common_background,moderate,79.73945904,85.41902928,5.67957024
+Quartz Creek,proof-carbonation,single,common_background,high,7.59724358,5.72934915,-1.86789443
+Quartz Creek,patrician-ambivalence,multiple,common_background,low,12.66329738,9.97272966,-2.69056773
+Quartz Creek,patrician-ambivalence,multiple,common_background,moderate,79.73945904,83.98541120,4.24595216
+Quartz Creek,patrician-ambivalence,multiple,common_background,high,7.59724358,6.04185914,-1.55538444
+North Fork Quartz Creek,poetic-crosier,single,whole_model,low,76.95899926,80.05084529,3.09184603
+North Fork Quartz Creek,poetic-crosier,single,whole_model,moderate,21.33994201,18.92716348,-2.41277852
+North Fork Quartz Creek,poetic-crosier,single,whole_model,high,1.70105874,1.02199123,-0.67906751
+North Fork Quartz Creek,poetic-crosier,single,slope_area,low,76.95899926,80.05098895,3.09198969
+North Fork Quartz Creek,poetic-crosier,single,slope_area,moderate,21.33994201,18.92690671,-2.41303529
+North Fork Quartz Creek,poetic-crosier,single,slope_area,high,1.70105874,1.02210433,-0.67895440
+North Fork Quartz Creek,carved-letter,multiple,whole_model,low,77.02047730,79.85027341,2.82979611
+North Fork Quartz Creek,carved-letter,multiple,whole_model,moderate,21.30578429,18.44938328,-2.85640101
+North Fork Quartz Creek,carved-letter,multiple,whole_model,high,1.67373841,1.70034331,0.02660490
+North Fork Quartz Creek,carved-letter,multiple,slope_area,low,77.02047730,79.84950593,2.82902863
+North Fork Quartz Creek,carved-letter,multiple,slope_area,moderate,21.30578429,18.44988713,-2.85589716
+North Fork Quartz Creek,carved-letter,multiple,slope_area,high,1.67373841,1.70060694,0.02686853
+North Fork Quartz Creek,poetic-crosier,single,source_classified,low,76.96267258,79.71823899,2.75556642
+North Fork Quartz Creek,poetic-crosier,single,source_classified,moderate,21.33969661,19.23522013,-2.10447648
+North Fork Quartz Creek,poetic-crosier,single,source_classified,high,1.69763082,1.04654088,-0.65108994
+North Fork Quartz Creek,carved-letter,multiple,source_classified,low,76.96267258,79.48074709,2.51807452
+North Fork Quartz Creek,carved-letter,multiple,source_classified,moderate,21.33969661,18.78382790,-2.55586871
+North Fork Quartz Creek,carved-letter,multiple,source_classified,high,1.69763082,1.73542501,0.03779419
+North Fork Quartz Creek,poetic-crosier,single,common_classified,low,76.96267258,80.07775819,3.11508562
+North Fork Quartz Creek,poetic-crosier,single,common_classified,moderate,21.33969661,18.89425215,-2.44544445
+North Fork Quartz Creek,poetic-crosier,single,common_classified,high,1.69763082,1.02798965,-0.66964116
+North Fork Quartz Creek,carved-letter,multiple,common_classified,low,76.96267258,79.71324704,2.75057446
+North Fork Quartz Creek,carved-letter,multiple,common_classified,moderate,21.33969661,18.57099174,-2.76870486
+North Fork Quartz Creek,carved-letter,multiple,common_classified,high,1.69763082,1.71576122,0.01813040
+North Fork Quartz Creek,poetic-crosier,single,common_background,low,76.96267258,80.07775819,3.11508562
+North Fork Quartz Creek,poetic-crosier,single,common_background,moderate,21.33969661,18.89425215,-2.44544445
+North Fork Quartz Creek,poetic-crosier,single,common_background,high,1.69763082,1.02798965,-0.66964116
+North Fork Quartz Creek,carved-letter,multiple,common_background,low,76.96267258,79.71324704,2.75057446
+North Fork Quartz Creek,carved-letter,multiple,common_background,moderate,21.33969661,18.57099174,-2.76870486
+North Fork Quartz Creek,carved-letter,multiple,common_background,high,1.69763082,1.71576122,0.01813040
+Lookout Creek,uneasy-antinomian,single,whole_model,low,82.59534608,86.10864605,3.51329997
+Lookout Creek,uneasy-antinomian,single,whole_model,moderate,14.44439249,11.71738891,-2.72700358
+Lookout Creek,uneasy-antinomian,single,whole_model,high,2.96026143,2.17396504,-0.78629639
+Lookout Creek,uneasy-antinomian,single,slope_area,low,82.59534608,86.10840289,3.51305681
+Lookout Creek,uneasy-antinomian,single,slope_area,moderate,14.44439249,11.71768660,-2.72670589
+Lookout Creek,uneasy-antinomian,single,slope_area,high,2.96026143,2.17391051,-0.78635092
+Lookout Creek,tough-woodshed,multiple,whole_model,low,82.59609034,85.59357708,2.99748674
+Lookout Creek,tough-woodshed,multiple,whole_model,moderate,14.44228339,11.82292260,-2.61936079
+Lookout Creek,tough-woodshed,multiple,whole_model,high,2.96162627,2.58350032,-0.37812595
+Lookout Creek,tough-woodshed,multiple,slope_area,low,82.59609034,85.59331660,2.99722626
+Lookout Creek,tough-woodshed,multiple,slope_area,moderate,14.44228339,11.82328936,-2.61899403
+Lookout Creek,tough-woodshed,multiple,slope_area,high,2.96162627,2.58339404,-0.37823223
+Lookout Creek,uneasy-antinomian,single,source_classified,low,82.55015346,85.88704786,3.33689440
+Lookout Creek,uneasy-antinomian,single,source_classified,moderate,14.47106709,11.89874441,-2.57232267
+Lookout Creek,uneasy-antinomian,single,source_classified,high,2.97877946,2.21420773,-0.76457173
+Lookout Creek,tough-woodshed,multiple,source_classified,low,82.55015346,85.37073172,2.82057826
+Lookout Creek,tough-woodshed,multiple,source_classified,moderate,14.47106709,11.99105639,-2.48001070
+Lookout Creek,tough-woodshed,multiple,source_classified,high,2.97877946,2.63821189,-0.34056756
+Lookout Creek,uneasy-antinomian,single,common_classified,low,82.55015346,86.10574770,3.55559424
+Lookout Creek,uneasy-antinomian,single,common_classified,moderate,14.47106709,11.71435681,-2.75671028
+Lookout Creek,uneasy-antinomian,single,common_classified,high,2.97877946,2.17989550,-0.79888396
+Lookout Creek,tough-woodshed,multiple,common_classified,low,82.55015346,85.57282368,3.02267023
+Lookout Creek,tough-woodshed,multiple,common_classified,moderate,14.47106709,11.82540927,-2.64565782
+Lookout Creek,tough-woodshed,multiple,common_classified,high,2.97877946,2.60176705,-0.37701241
+Lookout Creek,uneasy-antinomian,single,common_background,low,82.55015346,86.10574770,3.55559424
+Lookout Creek,uneasy-antinomian,single,common_background,moderate,14.47106709,11.71435681,-2.75671028
+Lookout Creek,uneasy-antinomian,single,common_background,high,2.97877946,2.17989550,-0.79888396
+Lookout Creek,tough-woodshed,multiple,common_background,low,82.55015346,85.57282368,3.02267023
+Lookout Creek,tough-woodshed,multiple,common_background,moderate,14.47106709,11.82540927,-2.64565782
+Lookout Creek,tough-woodshed,multiple,common_background,high,2.97877946,2.60176705,-0.37701241
+Bull Creek,elegant-footrace,single,whole_model,low,75.92705994,79.37041613,3.44335619
+Bull Creek,elegant-footrace,single,whole_model,moderate,23.65788937,20.62958387,-3.02830550
+Bull Creek,elegant-footrace,single,whole_model,high,0.41505069,0.00000000,-0.41505069
+Bull Creek,elegant-footrace,single,slope_area,low,75.92705994,79.36888834,3.44182840
+Bull Creek,elegant-footrace,single,slope_area,moderate,23.65788937,20.63111166,-3.02677770
+Bull Creek,elegant-footrace,single,slope_area,high,0.41505069,0.00000000,-0.41505069
+Bull Creek,horned-reference,multiple,whole_model,low,75.91839501,77.46107451,1.54267949
+Bull Creek,horned-reference,multiple,whole_model,moderate,23.66815779,22.53892549,-1.12923229
+Bull Creek,horned-reference,multiple,whole_model,high,0.41344720,0.00000000,-0.41344720
+Bull Creek,horned-reference,multiple,slope_area,low,75.91839501,77.45944212,1.54104711
+Bull Creek,horned-reference,multiple,slope_area,moderate,23.66815779,22.54055788,-1.12759991
+Bull Creek,horned-reference,multiple,slope_area,high,0.41344720,0.00000000,-0.41344720
+Bull Creek,elegant-footrace,single,source_classified,low,75.86702237,79.38936184,3.52233947
+Bull Creek,elegant-footrace,single,source_classified,moderate,23.71571243,20.61063816,-3.10507427
+Bull Creek,elegant-footrace,single,source_classified,high,0.41726520,0.00000000,-0.41726520
+Bull Creek,horned-reference,multiple,source_classified,low,75.86702237,77.38504228,1.51801992
+Bull Creek,horned-reference,multiple,source_classified,moderate,23.71571243,22.61495772,-1.10075471
+Bull Creek,horned-reference,multiple,source_classified,high,0.41726520,0.00000000,-0.41726520
+Bull Creek,elegant-footrace,single,common_classified,low,75.86702237,79.38936184,3.52233947
+Bull Creek,elegant-footrace,single,common_classified,moderate,23.71571243,20.61063816,-3.10507427
+Bull Creek,elegant-footrace,single,common_classified,high,0.41726520,0.00000000,-0.41726520
+Bull Creek,horned-reference,multiple,common_classified,low,75.86702237,77.38504228,1.51801992
+Bull Creek,horned-reference,multiple,common_classified,moderate,23.71571243,22.61495772,-1.10075471
+Bull Creek,horned-reference,multiple,common_classified,high,0.41726520,0.00000000,-0.41726520
+Bull Creek,elegant-footrace,single,common_background,low,75.86702237,79.38936184,3.52233947
+Bull Creek,elegant-footrace,single,common_background,moderate,23.71571243,20.61063816,-3.10507427
+Bull Creek,elegant-footrace,single,common_background,high,0.41726520,0.00000000,-0.41726520
+Bull Creek,horned-reference,multiple,common_background,low,75.86702237,77.38504228,1.51801992
+Bull Creek,horned-reference,multiple,common_background,moderate,23.71571243,22.61495772,-1.10075471
+Bull Creek,horned-reference,multiple,common_background,high,0.41726520,0.00000000,-0.41726520
+South Fork Bull Run River,slashing-adenopathy,single,whole_model,low,57.27953411,59.59352673,2.31399262
+South Fork Bull Run River,slashing-adenopathy,single,whole_model,moderate,38.26955075,40.04061887,1.77106812
+South Fork Bull Run River,slashing-adenopathy,single,whole_model,high,4.45091514,0.36585440,-4.08506074
+South Fork Bull Run River,slashing-adenopathy,single,slope_area,low,57.27953411,59.59630529,2.31677118
+South Fork Bull Run River,slashing-adenopathy,single,slope_area,moderate,38.26955075,40.03779898,1.76824823
+South Fork Bull Run River,slashing-adenopathy,single,slope_area,high,4.45091514,0.36589573,-4.08501941
+South Fork Bull Run River,secretarial-paraphilia,multiple,whole_model,low,58.28632251,56.90866428,-1.37765823
+South Fork Bull Run River,secretarial-paraphilia,multiple,whole_model,moderate,37.46673763,42.17219679,4.70545917
+South Fork Bull Run River,secretarial-paraphilia,multiple,whole_model,high,4.24693986,0.91913893,-3.32780093
+South Fork Bull Run River,secretarial-paraphilia,multiple,slope_area,low,58.28632251,56.90519596,-1.38112656
+South Fork Bull Run River,secretarial-paraphilia,multiple,slope_area,moderate,37.46673763,42.17569939,4.70896177
+South Fork Bull Run River,secretarial-paraphilia,multiple,slope_area,high,4.24693986,0.91910465,-3.32783521
+South Fork Bull Run River,slashing-adenopathy,single,source_classified,low,56.85655003,57.41911583,0.56256580
+South Fork Bull Run River,slashing-adenopathy,single,source_classified,moderate,38.46081298,42.18819462,3.72738164
+South Fork Bull Run River,slashing-adenopathy,single,source_classified,high,4.68263699,0.39268955,-4.28994744
+South Fork Bull Run River,secretarial-paraphilia,multiple,source_classified,low,56.85655003,54.55649747,-2.30005257
+South Fork Bull Run River,secretarial-paraphilia,multiple,source_classified,moderate,38.46081298,44.37609842,5.91528544
+South Fork Bull Run River,secretarial-paraphilia,multiple,source_classified,high,4.68263699,1.06740411,-3.61523287
+South Fork Bull Run River,slashing-adenopathy,single,common_classified,low,56.85655003,59.00658848,2.15003844
+South Fork Bull Run River,slashing-adenopathy,single,common_classified,moderate,38.46081298,40.62193355,2.16112058
+South Fork Bull Run River,slashing-adenopathy,single,common_classified,high,4.68263699,0.37147797,-4.31115902
+South Fork Bull Run River,secretarial-paraphilia,multiple,common_classified,low,56.85655003,55.91507326,-0.94147678
+South Fork Bull Run River,secretarial-paraphilia,multiple,common_classified,moderate,38.46081298,43.05934939,4.59853641
+South Fork Bull Run River,secretarial-paraphilia,multiple,common_classified,high,4.68263699,1.02557735,-3.65705964
+South Fork Bull Run River,slashing-adenopathy,single,common_background,low,56.85655003,59.60468858,2.74813854
+South Fork Bull Run River,slashing-adenopathy,single,common_background,moderate,38.46081298,40.02987819,1.56906521
+South Fork Bull Run River,slashing-adenopathy,single,common_background,high,4.68263699,0.36543323,-4.31720376
+South Fork Bull Run River,secretarial-paraphilia,multiple,common_background,low,56.85655003,56.09713876,-0.75941127
+South Fork Bull Run River,secretarial-paraphilia,multiple,common_background,moderate,38.46081298,42.88151940,4.42070642
+South Fork Bull Run River,secretarial-paraphilia,multiple,common_background,high,4.68263699,1.02134184,-3.66129515

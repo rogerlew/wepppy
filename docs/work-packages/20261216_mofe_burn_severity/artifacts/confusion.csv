@@ -1,0 +1,598 @@
+watershed,layout,method,observed,predicted,pixels
+Gate Creek,single,source_classified,unburned,unburned,7842
+Gate Creek,single,source_classified,unburned,low,5624
+Gate Creek,single,source_classified,unburned,moderate,552
+Gate Creek,single,source_classified,low,unburned,10852
+Gate Creek,single,source_classified,low,low,128957
+Gate Creek,single,source_classified,low,moderate,61344
+Gate Creek,single,source_classified,low,high,1270
+Gate Creek,single,source_classified,moderate,unburned,132111
+Gate Creek,single,source_classified,moderate,low,35517
+Gate Creek,single,source_classified,moderate,moderate,561394
+Gate Creek,single,source_classified,moderate,high,42864
+Gate Creek,single,source_classified,high,unburned,5812
+Gate Creek,single,source_classified,high,low,900
+Gate Creek,single,source_classified,high,moderate,70793
+Gate Creek,single,source_classified,high,high,120209
+Gate Creek,multiple,source_classified,unburned,unburned,9297
+Gate Creek,multiple,source_classified,unburned,low,4326
+Gate Creek,multiple,source_classified,unburned,moderate,395
+Gate Creek,multiple,source_classified,low,unburned,4898
+Gate Creek,multiple,source_classified,low,low,149255
+Gate Creek,multiple,source_classified,low,moderate,47677
+Gate Creek,multiple,source_classified,low,high,593
+Gate Creek,multiple,source_classified,moderate,unburned,7928
+Gate Creek,multiple,source_classified,moderate,low,32861
+Gate Creek,multiple,source_classified,moderate,moderate,695413
+Gate Creek,multiple,source_classified,moderate,high,35684
+Gate Creek,multiple,source_classified,high,unburned,1419
+Gate Creek,multiple,source_classified,high,low,809
+Gate Creek,multiple,source_classified,high,moderate,59770
+Gate Creek,multiple,source_classified,high,high,135716
+Gate Creek,single,common_classified,unburned,unburned,7843
+Gate Creek,single,common_classified,unburned,low,5624
+Gate Creek,single,common_classified,unburned,moderate,552
+Gate Creek,single,common_classified,low,unburned,10852
+Gate Creek,single,common_classified,low,low,128957
+Gate Creek,single,common_classified,low,moderate,61344
+Gate Creek,single,common_classified,low,high,1270
+Gate Creek,single,common_classified,moderate,unburned,132111
+Gate Creek,single,common_classified,moderate,low,35517
+Gate Creek,single,common_classified,moderate,moderate,561394
+Gate Creek,single,common_classified,moderate,high,42864
+Gate Creek,single,common_classified,high,unburned,5812
+Gate Creek,single,common_classified,high,low,900
+Gate Creek,single,common_classified,high,moderate,70793
+Gate Creek,single,common_classified,high,high,120209
+Gate Creek,multiple,common_classified,unburned,unburned,9298
+Gate Creek,multiple,common_classified,unburned,low,4326
+Gate Creek,multiple,common_classified,unburned,moderate,395
+Gate Creek,multiple,common_classified,low,unburned,4898
+Gate Creek,multiple,common_classified,low,low,149255
+Gate Creek,multiple,common_classified,low,moderate,47677
+Gate Creek,multiple,common_classified,low,high,593
+Gate Creek,multiple,common_classified,moderate,unburned,7928
+Gate Creek,multiple,common_classified,moderate,low,32861
+Gate Creek,multiple,common_classified,moderate,moderate,695413
+Gate Creek,multiple,common_classified,moderate,high,35684
+Gate Creek,multiple,common_classified,high,unburned,1419
+Gate Creek,multiple,common_classified,high,low,809
+Gate Creek,multiple,common_classified,high,moderate,59770
+Gate Creek,multiple,common_classified,high,high,135716
+Gate Creek,single,common_background,unburned,unburned,7843
+Gate Creek,single,common_background,unburned,low,5624
+Gate Creek,single,common_background,unburned,moderate,552
+Gate Creek,single,common_background,low,unburned,10852
+Gate Creek,single,common_background,low,low,128957
+Gate Creek,single,common_background,low,moderate,61344
+Gate Creek,single,common_background,low,high,1270
+Gate Creek,single,common_background,moderate,unburned,132111
+Gate Creek,single,common_background,moderate,low,35517
+Gate Creek,single,common_background,moderate,moderate,561394
+Gate Creek,single,common_background,moderate,high,42864
+Gate Creek,single,common_background,high,unburned,5812
+Gate Creek,single,common_background,high,low,900
+Gate Creek,single,common_background,high,moderate,70793
+Gate Creek,single,common_background,high,high,120209
+Gate Creek,multiple,common_background,unburned,unburned,9298
+Gate Creek,multiple,common_background,unburned,low,4326
+Gate Creek,multiple,common_background,unburned,moderate,395
+Gate Creek,multiple,common_background,low,unburned,4898
+Gate Creek,multiple,common_background,low,low,149255
+Gate Creek,multiple,common_background,low,moderate,47677
+Gate Creek,multiple,common_background,low,high,593
+Gate Creek,multiple,common_background,moderate,unburned,7928
+Gate Creek,multiple,common_background,moderate,low,32861
+Gate Creek,multiple,common_background,moderate,moderate,695413
+Gate Creek,multiple,common_background,moderate,high,35684
+Gate Creek,multiple,common_background,high,unburned,1419
+Gate Creek,multiple,common_background,high,low,809
+Gate Creek,multiple,common_background,high,moderate,59770
+Gate Creek,multiple,common_background,high,high,135716
+Fish Creek,single,source_classified,unburned,unburned,47962
+Fish Creek,single,source_classified,unburned,low,22069
+Fish Creek,single,source_classified,unburned,moderate,3269
+Fish Creek,single,source_classified,unburned,high,233
+Fish Creek,single,source_classified,low,unburned,20350
+Fish Creek,single,source_classified,low,low,141277
+Fish Creek,single,source_classified,low,moderate,45958
+Fish Creek,single,source_classified,low,high,3123
+Fish Creek,single,source_classified,moderate,unburned,3300
+Fish Creek,single,source_classified,moderate,low,37250
+Fish Creek,single,source_classified,moderate,moderate,392616
+Fish Creek,single,source_classified,moderate,high,54130
+Fish Creek,single,source_classified,high,unburned,635
+Fish Creek,single,source_classified,high,low,5061
+Fish Creek,single,source_classified,high,moderate,76595
+Fish Creek,single,source_classified,high,high,167719
+Fish Creek,multiple,source_classified,unburned,unburned,57183
+Fish Creek,multiple,source_classified,unburned,low,14911
+Fish Creek,multiple,source_classified,unburned,moderate,1254
+Fish Creek,multiple,source_classified,unburned,high,185
+Fish Creek,multiple,source_classified,low,unburned,19429
+Fish Creek,multiple,source_classified,low,low,155734
+Fish Creek,multiple,source_classified,low,moderate,33106
+Fish Creek,multiple,source_classified,low,high,2439
+Fish Creek,multiple,source_classified,moderate,unburned,3176
+Fish Creek,multiple,source_classified,moderate,low,27609
+Fish Creek,multiple,source_classified,moderate,moderate,414433
+Fish Creek,multiple,source_classified,moderate,high,42078
+Fish Creek,multiple,source_classified,high,unburned,954
+Fish Creek,multiple,source_classified,high,low,2309
+Fish Creek,multiple,source_classified,high,moderate,52764
+Fish Creek,multiple,source_classified,high,high,193983
+Fish Creek,single,common_classified,unburned,unburned,153439
+Fish Creek,single,common_classified,unburned,low,26283
+Fish Creek,single,common_classified,unburned,moderate,4066
+Fish Creek,single,common_classified,unburned,high,233
+Fish Creek,single,common_classified,low,unburned,20350
+Fish Creek,single,common_classified,low,low,141277
+Fish Creek,single,common_classified,low,moderate,45958
+Fish Creek,single,common_classified,low,high,3123
+Fish Creek,single,common_classified,moderate,unburned,3300
+Fish Creek,single,common_classified,moderate,low,37250
+Fish Creek,single,common_classified,moderate,moderate,392616
+Fish Creek,single,common_classified,moderate,high,54130
+Fish Creek,single,common_classified,high,unburned,635
+Fish Creek,single,common_classified,high,low,5061
+Fish Creek,single,common_classified,high,moderate,76595
+Fish Creek,single,common_classified,high,high,167719
+Fish Creek,multiple,common_classified,unburned,unburned,166740
+Fish Creek,multiple,common_classified,unburned,low,15634
+Fish Creek,multiple,common_classified,unburned,moderate,1462
+Fish Creek,multiple,common_classified,unburned,high,185
+Fish Creek,multiple,common_classified,low,unburned,19429
+Fish Creek,multiple,common_classified,low,low,155734
+Fish Creek,multiple,common_classified,low,moderate,33106
+Fish Creek,multiple,common_classified,low,high,2439
+Fish Creek,multiple,common_classified,moderate,unburned,3176
+Fish Creek,multiple,common_classified,moderate,low,27609
+Fish Creek,multiple,common_classified,moderate,moderate,414433
+Fish Creek,multiple,common_classified,moderate,high,42078
+Fish Creek,multiple,common_classified,high,unburned,954
+Fish Creek,multiple,common_classified,high,low,2309
+Fish Creek,multiple,common_classified,high,moderate,52764
+Fish Creek,multiple,common_classified,high,high,193983
+Fish Creek,single,common_background,unburned,unburned,160456
+Fish Creek,single,common_background,unburned,low,26283
+Fish Creek,single,common_background,unburned,moderate,4066
+Fish Creek,single,common_background,unburned,high,233
+Fish Creek,single,common_background,low,unburned,20350
+Fish Creek,single,common_background,low,low,141277
+Fish Creek,single,common_background,low,moderate,45958
+Fish Creek,single,common_background,low,high,3123
+Fish Creek,single,common_background,moderate,unburned,3300
+Fish Creek,single,common_background,moderate,low,37250
+Fish Creek,single,common_background,moderate,moderate,392616
+Fish Creek,single,common_background,moderate,high,54130
+Fish Creek,single,common_background,high,unburned,635
+Fish Creek,single,common_background,high,low,5061
+Fish Creek,single,common_background,high,moderate,76595
+Fish Creek,single,common_background,high,high,167719
+Fish Creek,multiple,common_background,unburned,unburned,173757
+Fish Creek,multiple,common_background,unburned,low,15634
+Fish Creek,multiple,common_background,unburned,moderate,1462
+Fish Creek,multiple,common_background,unburned,high,185
+Fish Creek,multiple,common_background,low,unburned,19429
+Fish Creek,multiple,common_background,low,low,155734
+Fish Creek,multiple,common_background,low,moderate,33106
+Fish Creek,multiple,common_background,low,high,2439
+Fish Creek,multiple,common_background,moderate,unburned,3176
+Fish Creek,multiple,common_background,moderate,low,27609
+Fish Creek,multiple,common_background,moderate,moderate,414433
+Fish Creek,multiple,common_background,moderate,high,42078
+Fish Creek,multiple,common_background,high,unburned,954
+Fish Creek,multiple,common_background,high,low,2309
+Fish Creek,multiple,common_background,high,moderate,52764
+Fish Creek,multiple,common_background,high,high,193983
+Quartz Creek,single,source_classified,unburned,unburned,7307
+Quartz Creek,single,source_classified,unburned,low,3673
+Quartz Creek,single,source_classified,unburned,moderate,1503
+Quartz Creek,single,source_classified,low,unburned,12230
+Quartz Creek,single,source_classified,low,low,28520
+Quartz Creek,single,source_classified,low,moderate,27634
+Quartz Creek,single,source_classified,low,high,546
+Quartz Creek,single,source_classified,moderate,unburned,57832
+Quartz Creek,single,source_classified,moderate,low,8781
+Quartz Creek,single,source_classified,moderate,moderate,359566
+Quartz Creek,single,source_classified,moderate,high,7866
+Quartz Creek,single,source_classified,high,unburned,1142
+Quartz Creek,single,source_classified,high,low,254
+Quartz Creek,single,source_classified,high,moderate,20735
+Quartz Creek,single,source_classified,high,high,19223
+Quartz Creek,multiple,source_classified,unburned,unburned,7879
+Quartz Creek,multiple,source_classified,unburned,low,3307
+Quartz Creek,multiple,source_classified,unburned,moderate,1297
+Quartz Creek,multiple,source_classified,low,unburned,7133
+Quartz Creek,multiple,source_classified,low,low,38535
+Quartz Creek,multiple,source_classified,low,moderate,22949
+Quartz Creek,multiple,source_classified,low,high,313
+Quartz Creek,multiple,source_classified,moderate,unburned,6664
+Quartz Creek,multiple,source_classified,moderate,low,10220
+Quartz Creek,multiple,source_classified,moderate,moderate,409374
+Quartz Creek,multiple,source_classified,moderate,high,7787
+Quartz Creek,multiple,source_classified,high,unburned,24
+Quartz Creek,multiple,source_classified,high,low,7
+Quartz Creek,multiple,source_classified,high,moderate,16921
+Quartz Creek,multiple,source_classified,high,high,24402
+Quartz Creek,single,common_classified,unburned,unburned,228415
+Quartz Creek,single,common_classified,unburned,low,5140
+Quartz Creek,single,common_classified,unburned,moderate,4076
+Quartz Creek,single,common_classified,low,unburned,12230
+Quartz Creek,single,common_classified,low,low,28520
+Quartz Creek,single,common_classified,low,moderate,27634
+Quartz Creek,single,common_classified,low,high,546
+Quartz Creek,single,common_classified,moderate,unburned,57832
+Quartz Creek,single,common_classified,moderate,low,8781
+Quartz Creek,single,common_classified,moderate,moderate,359566
+Quartz Creek,single,common_classified,moderate,high,7866
+Quartz Creek,single,common_classified,high,unburned,1142
+Quartz Creek,single,common_classified,high,low,254
+Quartz Creek,single,common_classified,high,moderate,20735
+Quartz Creek,single,common_classified,high,high,19223
+Quartz Creek,multiple,common_classified,unburned,unburned,230192
+Quartz Creek,multiple,common_classified,unburned,low,4886
+Quartz Creek,multiple,common_classified,unburned,moderate,2553
+Quartz Creek,multiple,common_classified,low,unburned,7133
+Quartz Creek,multiple,common_classified,low,low,38535
+Quartz Creek,multiple,common_classified,low,moderate,22949
+Quartz Creek,multiple,common_classified,low,high,313
+Quartz Creek,multiple,common_classified,moderate,unburned,6664
+Quartz Creek,multiple,common_classified,moderate,low,10220
+Quartz Creek,multiple,common_classified,moderate,moderate,409374
+Quartz Creek,multiple,common_classified,moderate,high,7787
+Quartz Creek,multiple,common_classified,high,unburned,24
+Quartz Creek,multiple,common_classified,high,low,7
+Quartz Creek,multiple,common_classified,high,moderate,16921
+Quartz Creek,multiple,common_classified,high,high,24402
+Quartz Creek,single,common_background,unburned,unburned,485485
+Quartz Creek,single,common_background,unburned,low,5140
+Quartz Creek,single,common_background,unburned,moderate,4076
+Quartz Creek,single,common_background,low,unburned,12230
+Quartz Creek,single,common_background,low,low,28520
+Quartz Creek,single,common_background,low,moderate,27634
+Quartz Creek,single,common_background,low,high,546
+Quartz Creek,single,common_background,moderate,unburned,57832
+Quartz Creek,single,common_background,moderate,low,8781
+Quartz Creek,single,common_background,moderate,moderate,359566
+Quartz Creek,single,common_background,moderate,high,7866
+Quartz Creek,single,common_background,high,unburned,1142
+Quartz Creek,single,common_background,high,low,254
+Quartz Creek,single,common_background,high,moderate,20735
+Quartz Creek,single,common_background,high,high,19223
+Quartz Creek,multiple,common_background,unburned,unburned,487262
+Quartz Creek,multiple,common_background,unburned,low,4886
+Quartz Creek,multiple,common_background,unburned,moderate,2553
+Quartz Creek,multiple,common_background,low,unburned,7133
+Quartz Creek,multiple,common_background,low,low,38535
+Quartz Creek,multiple,common_background,low,moderate,22949
+Quartz Creek,multiple,common_background,low,high,313
+Quartz Creek,multiple,common_background,moderate,unburned,6664
+Quartz Creek,multiple,common_background,moderate,low,10220
+Quartz Creek,multiple,common_background,moderate,moderate,409374
+Quartz Creek,multiple,common_background,moderate,high,7787
+Quartz Creek,multiple,common_background,high,unburned,24
+Quartz Creek,multiple,common_background,high,low,7
+Quartz Creek,multiple,common_background,high,moderate,16921
+Quartz Creek,multiple,common_background,high,high,24402
+North Fork Quartz Creek,single,source_classified,unburned,unburned,2294
+North Fork Quartz Creek,single,source_classified,unburned,low,3338
+North Fork Quartz Creek,single,source_classified,low,unburned,2315
+North Fork Quartz Creek,single,source_classified,low,low,40113
+North Fork Quartz Creek,single,source_classified,low,moderate,2726
+North Fork Quartz Creek,single,source_classified,moderate,unburned,68
+North Fork Quartz Creek,single,source_classified,moderate,low,4078
+North Fork Quartz Creek,single,source_classified,moderate,moderate,8161
+North Fork Quartz Creek,single,source_classified,moderate,high,213
+North Fork Quartz Creek,single,source_classified,high,low,3
+North Fork Quartz Creek,single,source_classified,high,moderate,582
+North Fork Quartz Creek,single,source_classified,high,high,411
+North Fork Quartz Creek,multiple,source_classified,unburned,unburned,2950
+North Fork Quartz Creek,multiple,source_classified,unburned,low,2677
+North Fork Quartz Creek,multiple,source_classified,unburned,moderate,5
+North Fork Quartz Creek,multiple,source_classified,low,unburned,2896
+North Fork Quartz Creek,multiple,source_classified,low,low,39849
+North Fork Quartz Creek,multiple,source_classified,low,moderate,2387
+North Fork Quartz Creek,multiple,source_classified,low,high,22
+North Fork Quartz Creek,multiple,source_classified,moderate,unburned,257
+North Fork Quartz Creek,multiple,source_classified,moderate,low,3633
+North Fork Quartz Creek,multiple,source_classified,moderate,moderate,8248
+North Fork Quartz Creek,multiple,source_classified,moderate,high,382
+North Fork Quartz Creek,multiple,source_classified,high,low,98
+North Fork Quartz Creek,multiple,source_classified,high,moderate,292
+North Fork Quartz Creek,multiple,source_classified,high,high,606
+North Fork Quartz Creek,single,common_classified,unburned,unburned,42962
+North Fork Quartz Creek,single,common_classified,unburned,low,4414
+North Fork Quartz Creek,single,common_classified,low,unburned,2315
+North Fork Quartz Creek,single,common_classified,low,low,40113
+North Fork Quartz Creek,single,common_classified,low,moderate,2726
+North Fork Quartz Creek,single,common_classified,moderate,unburned,68
+North Fork Quartz Creek,single,common_classified,moderate,low,4078
+North Fork Quartz Creek,single,common_classified,moderate,moderate,8161
+North Fork Quartz Creek,single,common_classified,moderate,high,213
+North Fork Quartz Creek,single,common_classified,high,low,3
+North Fork Quartz Creek,single,common_classified,high,moderate,582
+North Fork Quartz Creek,single,common_classified,high,high,411
+North Fork Quartz Creek,multiple,common_classified,unburned,unburned,44027
+North Fork Quartz Creek,multiple,common_classified,unburned,low,3344
+North Fork Quartz Creek,multiple,common_classified,unburned,moderate,5
+North Fork Quartz Creek,multiple,common_classified,low,unburned,2896
+North Fork Quartz Creek,multiple,common_classified,low,low,39849
+North Fork Quartz Creek,multiple,common_classified,low,moderate,2387
+North Fork Quartz Creek,multiple,common_classified,low,high,22
+North Fork Quartz Creek,multiple,common_classified,moderate,unburned,257
+North Fork Quartz Creek,multiple,common_classified,moderate,low,3633
+North Fork Quartz Creek,multiple,common_classified,moderate,moderate,8248
+North Fork Quartz Creek,multiple,common_classified,moderate,high,382
+North Fork Quartz Creek,multiple,common_classified,high,low,98
+North Fork Quartz Creek,multiple,common_classified,high,moderate,292
+North Fork Quartz Creek,multiple,common_classified,high,high,606
+North Fork Quartz Creek,single,common_background,unburned,unburned,42962
+North Fork Quartz Creek,single,common_background,unburned,low,4414
+North Fork Quartz Creek,single,common_background,low,unburned,2315
+North Fork Quartz Creek,single,common_background,low,low,40113
+North Fork Quartz Creek,single,common_background,low,moderate,2726
+North Fork Quartz Creek,single,common_background,moderate,unburned,68
+North Fork Quartz Creek,single,common_background,moderate,low,4078
+North Fork Quartz Creek,single,common_background,moderate,moderate,8161
+North Fork Quartz Creek,single,common_background,moderate,high,213
+North Fork Quartz Creek,single,common_background,high,low,3
+North Fork Quartz Creek,single,common_background,high,moderate,582
+North Fork Quartz Creek,single,common_background,high,high,411
+North Fork Quartz Creek,multiple,common_background,unburned,unburned,44027
+North Fork Quartz Creek,multiple,common_background,unburned,low,3344
+North Fork Quartz Creek,multiple,common_background,unburned,moderate,5
+North Fork Quartz Creek,multiple,common_background,low,unburned,2896
+North Fork Quartz Creek,multiple,common_background,low,low,39849
+North Fork Quartz Creek,multiple,common_background,low,moderate,2387
+North Fork Quartz Creek,multiple,common_background,low,high,22
+North Fork Quartz Creek,multiple,common_background,moderate,unburned,257
+North Fork Quartz Creek,multiple,common_background,moderate,low,3633
+North Fork Quartz Creek,multiple,common_background,moderate,moderate,8248
+North Fork Quartz Creek,multiple,common_background,moderate,high,382
+North Fork Quartz Creek,multiple,common_background,high,low,98
+North Fork Quartz Creek,multiple,common_background,high,moderate,292
+North Fork Quartz Creek,multiple,common_background,high,high,606
+Lookout Creek,single,source_classified,unburned,unburned,7460
+Lookout Creek,single,source_classified,unburned,low,25953
+Lookout Creek,single,source_classified,unburned,moderate,145
+Lookout Creek,single,source_classified,unburned,high,42
+Lookout Creek,single,source_classified,low,unburned,9866
+Lookout Creek,single,source_classified,low,low,292990
+Lookout Creek,single,source_classified,low,moderate,9964
+Lookout Creek,single,source_classified,low,high,528
+Lookout Creek,single,source_classified,moderate,unburned,186
+Lookout Creek,single,source_classified,moderate,low,19418
+Lookout Creek,single,source_classified,moderate,moderate,33035
+Lookout Creek,single,source_classified,moderate,high,2291
+Lookout Creek,single,source_classified,high,unburned,1
+Lookout Creek,single,source_classified,high,low,1470
+Lookout Creek,single,source_classified,high,moderate,3936
+Lookout Creek,single,source_classified,high,high,5900
+Lookout Creek,multiple,source_classified,unburned,unburned,11819
+Lookout Creek,multiple,source_classified,unburned,low,21712
+Lookout Creek,multiple,source_classified,unburned,moderate,60
+Lookout Creek,multiple,source_classified,unburned,high,9
+Lookout Creek,multiple,source_classified,low,unburned,10964
+Lookout Creek,multiple,source_classified,low,low,294088
+Lookout Creek,multiple,source_classified,low,moderate,7774
+Lookout Creek,multiple,source_classified,low,high,522
+Lookout Creek,multiple,source_classified,moderate,unburned,354
+Lookout Creek,multiple,source_classified,moderate,low,16289
+Lookout Creek,multiple,source_classified,moderate,moderate,36049
+Lookout Creek,multiple,source_classified,moderate,high,2238
+Lookout Creek,multiple,source_classified,high,unburned,49
+Lookout Creek,multiple,source_classified,high,low,856
+Lookout Creek,multiple,source_classified,high,moderate,2882
+Lookout Creek,multiple,source_classified,high,high,7520
+Lookout Creek,single,common_classified,unburned,unburned,182377
+Lookout Creek,single,common_classified,unburned,low,32181
+Lookout Creek,single,common_classified,unburned,moderate,145
+Lookout Creek,single,common_classified,unburned,high,42
+Lookout Creek,single,common_classified,low,unburned,9866
+Lookout Creek,single,common_classified,low,low,292990
+Lookout Creek,single,common_classified,low,moderate,9964
+Lookout Creek,single,common_classified,low,high,528
+Lookout Creek,single,common_classified,moderate,unburned,186
+Lookout Creek,single,common_classified,moderate,low,19418
+Lookout Creek,single,common_classified,moderate,moderate,33035
+Lookout Creek,single,common_classified,moderate,high,2291
+Lookout Creek,single,common_classified,high,unburned,1
+Lookout Creek,single,common_classified,high,low,1470
+Lookout Creek,single,common_classified,high,moderate,3936
+Lookout Creek,single,common_classified,high,high,5900
+Lookout Creek,multiple,common_classified,unburned,unburned,187501
+Lookout Creek,multiple,common_classified,unburned,low,27175
+Lookout Creek,multiple,common_classified,unburned,moderate,60
+Lookout Creek,multiple,common_classified,unburned,high,9
+Lookout Creek,multiple,common_classified,low,unburned,10964
+Lookout Creek,multiple,common_classified,low,low,294088
+Lookout Creek,multiple,common_classified,low,moderate,7774
+Lookout Creek,multiple,common_classified,low,high,522
+Lookout Creek,multiple,common_classified,moderate,unburned,354
+Lookout Creek,multiple,common_classified,moderate,low,16289
+Lookout Creek,multiple,common_classified,moderate,moderate,36049
+Lookout Creek,multiple,common_classified,moderate,high,2238
+Lookout Creek,multiple,common_classified,high,unburned,49
+Lookout Creek,multiple,common_classified,high,low,856
+Lookout Creek,multiple,common_classified,high,moderate,2882
+Lookout Creek,multiple,common_classified,high,high,7520
+Lookout Creek,single,common_background,unburned,unburned,182377
+Lookout Creek,single,common_background,unburned,low,32181
+Lookout Creek,single,common_background,unburned,moderate,145
+Lookout Creek,single,common_background,unburned,high,42
+Lookout Creek,single,common_background,low,unburned,9866
+Lookout Creek,single,common_background,low,low,292990
+Lookout Creek,single,common_background,low,moderate,9964
+Lookout Creek,single,common_background,low,high,528
+Lookout Creek,single,common_background,moderate,unburned,186
+Lookout Creek,single,common_background,moderate,low,19418
+Lookout Creek,single,common_background,moderate,moderate,33035
+Lookout Creek,single,common_background,moderate,high,2291
+Lookout Creek,single,common_background,high,unburned,1
+Lookout Creek,single,common_background,high,low,1470
+Lookout Creek,single,common_background,high,moderate,3936
+Lookout Creek,single,common_background,high,high,5900
+Lookout Creek,multiple,common_background,unburned,unburned,187501
+Lookout Creek,multiple,common_background,unburned,low,27175
+Lookout Creek,multiple,common_background,unburned,moderate,60
+Lookout Creek,multiple,common_background,unburned,high,9
+Lookout Creek,multiple,common_background,low,unburned,10964
+Lookout Creek,multiple,common_background,low,low,294088
+Lookout Creek,multiple,common_background,low,moderate,7774
+Lookout Creek,multiple,common_background,low,high,522
+Lookout Creek,multiple,common_background,moderate,unburned,354
+Lookout Creek,multiple,common_background,moderate,low,16289
+Lookout Creek,multiple,common_background,moderate,moderate,36049
+Lookout Creek,multiple,common_background,moderate,high,2238
+Lookout Creek,multiple,common_background,high,unburned,49
+Lookout Creek,multiple,common_background,high,low,856
+Lookout Creek,multiple,common_background,high,moderate,2882
+Lookout Creek,multiple,common_background,high,high,7520
+Bull Creek,single,source_classified,unburned,unburned,1549
+Bull Creek,single,source_classified,unburned,low,1836
+Bull Creek,single,source_classified,unburned,moderate,24
+Bull Creek,single,source_classified,low,unburned,855
+Bull Creek,single,source_classified,low,low,9015
+Bull Creek,single,source_classified,low,moderate,1221
+Bull Creek,single,source_classified,moderate,unburned,1
+Bull Creek,single,source_classified,moderate,low,1552
+Bull Creek,single,source_classified,moderate,moderate,1914
+Bull Creek,single,source_classified,high,moderate,61
+Bull Creek,multiple,source_classified,unburned,unburned,2191
+Bull Creek,multiple,source_classified,unburned,low,1190
+Bull Creek,multiple,source_classified,unburned,moderate,28
+Bull Creek,multiple,source_classified,low,unburned,701
+Bull Creek,multiple,source_classified,low,low,9395
+Bull Creek,multiple,source_classified,low,moderate,995
+Bull Creek,multiple,source_classified,moderate,low,1121
+Bull Creek,multiple,source_classified,moderate,moderate,2346
+Bull Creek,multiple,source_classified,high,low,7
+Bull Creek,multiple,source_classified,high,moderate,54
+Bull Creek,single,common_classified,unburned,unburned,1549
+Bull Creek,single,common_classified,unburned,low,1836
+Bull Creek,single,common_classified,unburned,moderate,24
+Bull Creek,single,common_classified,low,unburned,855
+Bull Creek,single,common_classified,low,low,9015
+Bull Creek,single,common_classified,low,moderate,1221
+Bull Creek,single,common_classified,moderate,unburned,1
+Bull Creek,single,common_classified,moderate,low,1552
+Bull Creek,single,common_classified,moderate,moderate,1914
+Bull Creek,single,common_classified,high,moderate,61
+Bull Creek,multiple,common_classified,unburned,unburned,2191
+Bull Creek,multiple,common_classified,unburned,low,1190
+Bull Creek,multiple,common_classified,unburned,moderate,28
+Bull Creek,multiple,common_classified,low,unburned,701
+Bull Creek,multiple,common_classified,low,low,9395
+Bull Creek,multiple,common_classified,low,moderate,995
+Bull Creek,multiple,common_classified,moderate,low,1121
+Bull Creek,multiple,common_classified,moderate,moderate,2346
+Bull Creek,multiple,common_classified,high,low,7
+Bull Creek,multiple,common_classified,high,moderate,54
+Bull Creek,single,common_background,unburned,unburned,1549
+Bull Creek,single,common_background,unburned,low,1836
+Bull Creek,single,common_background,unburned,moderate,24
+Bull Creek,single,common_background,low,unburned,855
+Bull Creek,single,common_background,low,low,9015
+Bull Creek,single,common_background,low,moderate,1221
+Bull Creek,single,common_background,moderate,unburned,1
+Bull Creek,single,common_background,moderate,low,1552
+Bull Creek,single,common_background,moderate,moderate,1914
+Bull Creek,single,common_background,high,moderate,61
+Bull Creek,multiple,common_background,unburned,unburned,2191
+Bull Creek,multiple,common_background,unburned,low,1190
+Bull Creek,multiple,common_background,unburned,moderate,28
+Bull Creek,multiple,common_background,low,unburned,701
+Bull Creek,multiple,common_background,low,low,9395
+Bull Creek,multiple,common_background,low,moderate,995
+Bull Creek,multiple,common_background,moderate,low,1121
+Bull Creek,multiple,common_background,moderate,moderate,2346
+Bull Creek,multiple,common_background,high,low,7
+Bull Creek,multiple,common_background,high,moderate,54
+South Fork Bull Run River,single,source_classified,unburned,unburned,1176
+South Fork Bull Run River,single,source_classified,unburned,low,1566
+South Fork Bull Run River,single,source_classified,unburned,moderate,152
+South Fork Bull Run River,single,source_classified,low,unburned,3185
+South Fork Bull Run River,single,source_classified,low,low,17481
+South Fork Bull Run River,single,source_classified,low,moderate,3436
+South Fork Bull Run River,single,source_classified,low,high,12
+South Fork Bull Run River,single,source_classified,moderate,unburned,455
+South Fork Bull Run River,single,source_classified,moderate,low,4065
+South Fork Bull Run River,single,source_classified,moderate,moderate,11719
+South Fork Bull Run River,single,source_classified,moderate,high,73
+South Fork Bull Run River,single,source_classified,high,low,137
+South Fork Bull Run River,single,source_classified,high,moderate,1775
+South Fork Bull Run River,single,source_classified,high,high,74
+South Fork Bull Run River,multiple,source_classified,unburned,unburned,1630
+South Fork Bull Run River,multiple,source_classified,unburned,low,1206
+South Fork Bull Run River,multiple,source_classified,unburned,moderate,58
+South Fork Bull Run River,multiple,source_classified,low,unburned,3980
+South Fork Bull Run River,multiple,source_classified,low,low,16668
+South Fork Bull Run River,multiple,source_classified,low,moderate,3453
+South Fork Bull Run River,multiple,source_classified,low,high,13
+South Fork Bull Run River,multiple,source_classified,moderate,unburned,954
+South Fork Bull Run River,multiple,source_classified,moderate,low,3048
+South Fork Bull Run River,multiple,source_classified,moderate,moderate,12145
+South Fork Bull Run River,multiple,source_classified,moderate,high,165
+South Fork Bull Run River,multiple,source_classified,high,unburned,50
+South Fork Bull Run River,multiple,source_classified,high,low,187
+South Fork Bull Run River,multiple,source_classified,high,moderate,1514
+South Fork Bull Run River,multiple,source_classified,high,high,235
+South Fork Bull Run River,single,common_classified,unburned,unburned,19401
+South Fork Bull Run River,single,common_classified,unburned,low,3573
+South Fork Bull Run River,single,common_classified,unburned,moderate,457
+South Fork Bull Run River,single,common_classified,low,unburned,3185
+South Fork Bull Run River,single,common_classified,low,low,17481
+South Fork Bull Run River,single,common_classified,low,moderate,3436
+South Fork Bull Run River,single,common_classified,low,high,12
+South Fork Bull Run River,single,common_classified,moderate,unburned,455
+South Fork Bull Run River,single,common_classified,moderate,low,4065
+South Fork Bull Run River,single,common_classified,moderate,moderate,11719
+South Fork Bull Run River,single,common_classified,moderate,high,73
+South Fork Bull Run River,single,common_classified,high,low,137
+South Fork Bull Run River,single,common_classified,high,moderate,1775
+South Fork Bull Run River,single,common_classified,high,high,74
+South Fork Bull Run River,multiple,common_classified,unburned,unburned,20589
+South Fork Bull Run River,multiple,common_classified,unburned,low,2614
+South Fork Bull Run River,multiple,common_classified,unburned,moderate,228
+South Fork Bull Run River,multiple,common_classified,low,unburned,3980
+South Fork Bull Run River,multiple,common_classified,low,low,16668
+South Fork Bull Run River,multiple,common_classified,low,moderate,3453
+South Fork Bull Run River,multiple,common_classified,low,high,13
+South Fork Bull Run River,multiple,common_classified,moderate,unburned,954
+South Fork Bull Run River,multiple,common_classified,moderate,low,3048
+South Fork Bull Run River,multiple,common_classified,moderate,moderate,12145
+South Fork Bull Run River,multiple,common_classified,moderate,high,165
+South Fork Bull Run River,multiple,common_classified,high,unburned,50
+South Fork Bull Run River,multiple,common_classified,high,low,187
+South Fork Bull Run River,multiple,common_classified,high,moderate,1514
+South Fork Bull Run River,multiple,common_classified,high,high,235
+South Fork Bull Run River,single,common_background,unburned,unburned,309064
+South Fork Bull Run River,single,common_background,unburned,low,4251
+South Fork Bull Run River,single,common_background,unburned,moderate,487
+South Fork Bull Run River,single,common_background,low,unburned,3185
+South Fork Bull Run River,single,common_background,low,low,17481
+South Fork Bull Run River,single,common_background,low,moderate,3436
+South Fork Bull Run River,single,common_background,low,high,12
+South Fork Bull Run River,single,common_background,moderate,unburned,455
+South Fork Bull Run River,single,common_background,moderate,low,4065
+South Fork Bull Run River,single,common_background,moderate,moderate,11719
+South Fork Bull Run River,single,common_background,moderate,high,73
+South Fork Bull Run River,single,common_background,high,low,137
+South Fork Bull Run River,single,common_background,high,moderate,1775
+South Fork Bull Run River,single,common_background,high,high,74
+South Fork Bull Run River,multiple,common_background,unburned,unburned,310793
+South Fork Bull Run River,multiple,common_background,unburned,low,2781
+South Fork Bull Run River,multiple,common_background,unburned,moderate,228
+South Fork Bull Run River,multiple,common_background,low,unburned,3980
+South Fork Bull Run River,multiple,common_background,low,low,16668
+South Fork Bull Run River,multiple,common_background,low,moderate,3453
+South Fork Bull Run River,multiple,common_background,low,high,13
+South Fork Bull Run River,multiple,common_background,moderate,unburned,954
+South Fork Bull Run River,multiple,common_background,moderate,low,3048
+South Fork Bull Run River,multiple,common_background,moderate,moderate,12145
+South Fork Bull Run River,multiple,common_background,moderate,high,165
+South Fork Bull Run River,multiple,common_background,high,unburned,50
+South Fork Bull Run River,multiple,common_background,high,low,187
+South Fork Bull Run River,multiple,common_background,high,moderate,1514
+South Fork Bull Run River,multiple,common_background,high,high,235
