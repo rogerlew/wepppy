@@ -1,0 +1,5 @@
+# Study tracker
+
+2026-12-17 UTC. Verified seven pairs against USGS stations and archived project metadata. Reconstructed assignments and length-based weights for all 14 WEPP decks. Two investigators independently compared archived and live spatial inputs. The source-map audit identified treatment of background as a material denominator choice. Paired comparison and independent review are in progress.
+
+2026-12-17 UTC. Completed the seven paired comparisons and both definitions of mixed hillslopes. The same six watershed pairs improved across five four-class comparisons. The reviewer independently reproduced the shared-source scores, conditional burned-only scores and hillslope counts. All 91 archive-to-live file comparisons in the independent spatial check passed. The result applies to the retained projects. Manuscript Table 1's Bull Creek high-severity share still needs reconciliation with the authors. [Report](results.md) · [Completed plan](prompts/completed/analysis.md) · [Correctness review](artifacts/correctness_review.md)

@@ -1,0 +1,77 @@
+watershed,runid,classes_present,hills
+Gate Creek,suppressive-dove,high,434
+Gate Creek,suppressive-dove,low,633
+Gate Creek,suppressive-dove,low|high,8
+Gate Creek,suppressive-dove,low|moderate,375
+Gate Creek,suppressive-dove,low|moderate|high,15
+Gate Creek,suppressive-dove,moderate,2805
+Gate Creek,suppressive-dove,moderate|high,424
+Gate Creek,suppressive-dove,unburned,77
+Gate Creek,suppressive-dove,unburned|high,11
+Gate Creek,suppressive-dove,unburned|low,30
+Gate Creek,suppressive-dove,unburned|low|moderate,11
+Gate Creek,suppressive-dove,unburned|low|moderate|high,1
+Gate Creek,suppressive-dove,unburned|moderate,45
+Gate Creek,suppressive-dove,unburned|moderate|high,23
+Fish Creek,tweedy-coordinate,high,394
+Fish Creek,tweedy-coordinate,low,370
+Fish Creek,tweedy-coordinate,low|high,16
+Fish Creek,tweedy-coordinate,low|moderate,286
+Fish Creek,tweedy-coordinate,low|moderate|high,31
+Fish Creek,tweedy-coordinate,moderate,998
+Fish Creek,tweedy-coordinate,moderate|high,482
+Fish Creek,tweedy-coordinate,unburned,498
+Fish Creek,tweedy-coordinate,unburned|high,6
+Fish Creek,tweedy-coordinate,unburned|low,178
+Fish Creek,tweedy-coordinate,unburned|low|high,7
+Fish Creek,tweedy-coordinate,unburned|low|moderate,38
+Fish Creek,tweedy-coordinate,unburned|low|moderate|high,5
+Fish Creek,tweedy-coordinate,unburned|moderate,20
+Fish Creek,tweedy-coordinate,unburned|moderate|high,16
+Quartz Creek,patrician-ambivalence,high,91
+Quartz Creek,patrician-ambivalence,low,143
+Quartz Creek,patrician-ambivalence,low|high,1
+Quartz Creek,patrician-ambivalence,low|moderate,105
+Quartz Creek,patrician-ambivalence,low|moderate|high,3
+Quartz Creek,patrician-ambivalence,moderate,1569
+Quartz Creek,patrician-ambivalence,moderate|high,104
+Quartz Creek,patrician-ambivalence,unburned,1873
+Quartz Creek,patrician-ambivalence,unburned|low,41
+Quartz Creek,patrician-ambivalence,unburned|low|moderate,25
+Quartz Creek,patrician-ambivalence,unburned|moderate,43
+Quartz Creek,patrician-ambivalence,unburned|moderate|high,3
+North Fork Quartz Creek,carved-letter,high,2
+North Fork Quartz Creek,carved-letter,low,138
+North Fork Quartz Creek,carved-letter,low|moderate,23
+North Fork Quartz Creek,carved-letter,low|moderate|high,1
+North Fork Quartz Creek,carved-letter,moderate,18
+North Fork Quartz Creek,carved-letter,moderate|high,3
+North Fork Quartz Creek,carved-letter,unburned,142
+North Fork Quartz Creek,carved-letter,unburned|low,38
+North Fork Quartz Creek,carved-letter,unburned|low|moderate,3
+North Fork Quartz Creek,carved-letter,unburned|moderate,2
+Lookout Creek,tough-woodshed,high,18
+Lookout Creek,tough-woodshed,low,1180
+Lookout Creek,tough-woodshed,low|high,8
+Lookout Creek,tough-woodshed,low|moderate,81
+Lookout Creek,tough-woodshed,low|moderate|high,5
+Lookout Creek,tough-woodshed,moderate,127
+Lookout Creek,tough-woodshed,moderate|high,15
+Lookout Creek,tough-woodshed,unburned,835
+Lookout Creek,tough-woodshed,unburned|low,125
+Lookout Creek,tough-woodshed,unburned|low|high,1
+Lookout Creek,tough-woodshed,unburned|low|moderate,7
+Lookout Creek,tough-woodshed,unburned|moderate,2
+Bull Creek,horned-reference,low,40
+Bull Creek,horned-reference,low|moderate,11
+Bull Creek,horned-reference,moderate,7
+Bull Creek,horned-reference,unburned,6
+Bull Creek,horned-reference,unburned|low,13
+Bull Creek,horned-reference,unburned|low|moderate,1
+South Fork Bull Run River,secretarial-paraphilia,low,75
+South Fork Bull Run River,secretarial-paraphilia,low|moderate,21
+South Fork Bull Run River,secretarial-paraphilia,moderate,41
+South Fork Bull Run River,secretarial-paraphilia,moderate|high,5
+South Fork Bull Run River,secretarial-paraphilia,unburned,1210
+South Fork Bull Run River,secretarial-paraphilia,unburned|low,22
+South Fork Bull Run River,secretarial-paraphilia,unburned|low|moderate,3

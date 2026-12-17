@@ -1,0 +1,36 @@
+watershed,method,multiple,single,gain_pp
+Bull Creek,common_background,3.45018860,7.27756823,3.82737963
+Bull Creek,common_classified,3.45018860,7.27756823,3.82737963
+Bull Creek,slope_area,3.46404624,7.28158500,3.81753876
+Bull Creek,source_classified,3.45018860,7.27756823,3.82737963
+Bull Creek,whole_model,3.46723327,7.28372935,3.81649608
+Fish Creek,common_background,1.82142694,2.80399841,0.98257147
+Fish Creek,common_classified,1.83271719,2.82137920,0.98866201
+Fish Creek,slope_area,1.86020649,2.79068584,0.93047935
+Fish Creek,source_classified,2.10171436,3.04851368,0.94679932
+Fish Creek,whole_model,1.86014291,2.79044029,0.93029737
+Gate Creek,common_background,3.44785429,12.02309868,8.57524438
+Gate Creek,common_classified,3.44785429,12.02309868,8.57524438
+Gate Creek,slope_area,3.43356123,12.02152936,8.58796813
+Gate Creek,source_classified,3.44785720,12.02310881,8.57525161
+Gate Creek,whole_model,3.43331307,12.02177494,8.58846187
+Lookout Creek,common_background,4.21651271,5.50384467,1.28733195
+Lookout Creek,common_classified,4.21651271,5.50384467,1.28733195
+Lookout Creek,slope_area,4.18849326,5.48392927,1.29543601
+Lookout Creek,source_classified,4.74291177,6.40947759,1.66656582
+Lookout Creek,whole_model,4.18832954,5.48383589,1.29550635
+North Fork Quartz Creek,common_background,1.68228882,3.25707712,1.57478830
+North Fork Quartz Creek,common_classified,1.68228882,3.25707712,1.57478830
+North Fork Quartz Creek,slope_area,1.61204452,3.23332285,1.62127833
+North Fork Quartz Creek,source_classified,2.46959659,3.69817424,1.22857765
+North Fork Quartz Creek,whole_model,1.61222208,3.23306140,1.62083932
+Quartz Creek,common_background,2.32274333,5.96594901,3.64320568
+Quartz Creek,common_classified,3.08634713,7.92725971,4.84091258
+Quartz Creek,slope_area,2.32577744,5.95451533,3.62873789
+Quartz Creek,source_classified,4.61789617,11.85822145,7.24032528
+Quartz Creek,whole_model,2.32575137,5.95473009,3.62897872
+South Fork Bull Run River,common_background,0.84303256,0.82113561,-0.02189695
+South Fork Bull Run River,common_classified,4.81448294,3.36710053,-1.44738241
+South Fork Bull Run River,slope_area,0.87970945,0.76219338,-0.11751606
+South Fork Bull Run River,source_classified,10.10462190,5.94181786,-4.16280404
+South Fork Bull Run River,whole_model,0.87916652,0.76254139,-0.11662514

@@ -1,0 +1,28 @@
+Gate Creek single 1186041 12.02311
+Gate Creek multiple 1186041 3.44786
+Fish Creek single 1021547 3.04851
+Fish Creek multiple 1021547 2.10171
+Quartz Creek single 556812 11.85822
+Quartz Creek multiple 556812 4.6179
+North Fork Quartz Creek single 64302 3.69817
+North Fork Quartz Creek multiple 64302 2.4696
+Lookout Creek single 413185 6.40948
+Lookout Creek multiple 413185 4.74291
+Bull Creek single 18028 7.27757
+Bull Creek multiple 18028 3.45019
+South Fork Bull Run River single 45306 5.94182
+South Fork Bull Run River multiple 45306 10.10462
+Burned classes Gate Creek single 1.56512
+Burned classes Gate Creek multiple 3.23798
+Burned classes Fish Creek single 3.21089
+Burned classes Fish Creek multiple 1.9097
+Burned classes Quartz Creek single 5.86312
+Burned classes Quartz Creek multiple 4.45619
+Burned classes North Fork Quartz Creek single 2.75557
+Burned classes North Fork Quartz Creek multiple 2.55587
+Burned classes Lookout Creek single 3.33689
+Burned classes Lookout Creek multiple 2.82058
+Burned classes Bull Creek single 3.52234
+Burned classes Bull Creek multiple 1.51802
+Burned classes South Fork Bull Run River single 4.28995
+Burned classes South Fork Bull Run River multiple 5.91529
