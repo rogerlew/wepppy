@@ -1,6 +1,6 @@
 # Tracker for WEPP-Forest Rust support
 
-**2026-12-18 01:23 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
+**2026-12-18 01:25 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
 
 ## Status
 
@@ -11,7 +11,7 @@ Scaffold, local probes and [independent planning review](artifacts/review-dispos
 | Stage | Owner | Status and exit evidence |
 | --- | --- | --- |
 | 0. Establish baseline | WEPPpy | Done. Released Linux pair, example output, installed extension, pinned package and isolated source build compared. |
-| 1. Decide scope and contracts | Operator and WEPPpy | In progress. R1 and R2 designs approved. R3 no-prep workload sizing is next. Record reviewed ancestor revision. |
+| 1. Decide scope and contracts | Operator and WEPPpy | In progress. R1–R3 designs approved. R4 executable selection is next. Record reviewed ancestor revision. |
 | 2. Qualify native consumers | Forest and wepppyo3 | Blocked on original Parquet compatibility, full catalog schemas and packaged HBP 2.2 support for pass readers. Require paired artifact and preflight evidence. |
 | 3. Prepare and run | Runner and NoDb | Pending. Resolve both libgfortran checks and verify metadata dispatch, serialized inputs, connected passes, fresh outputs and legacy regressions. |
 | 4. Wire reports and jobs | WEPPpy | Pending. Verify direct output consumption, reruns, catalog and real page. |
@@ -19,6 +19,7 @@ Scaffold, local probes and [independent planning review](artifacts/review-dispos
 
 ## Decisions and risks
 
+- **2026-12-18 01:25 UTC** — Operator approved [R3 workload sizing](artifacts/20261217_contract_decision.md). Keep WRT-01 and the 2 MiB positional reader. Allow 8 MiB for Rust TOML. Runtime comparisons remain unmeasured.
 - **2026-12-18 01:23 UTC** — Operator approved [R2 Bootstrap support](artifacts/20261217_contract_decision.md) with generic validation. Forest owns the TOML schema. WEPPpy protects generated controls and checks authorized file access.
 - **2026-12-18 01:20 UTC** — Operator approved [R1 provenance and vendoring](artifacts/20261217_contract_decision.md) for `wepp_forest_rs_261218`. Implementation and qualification remain open.
 - **2026-12-18 00:43 UTC** — Operator limited this turn to scaffolding and readiness. No implementation or release changes.
@@ -32,8 +33,8 @@ Scaffold, local probes and [independent planning review](artifacts/review-dispos
 
 **2026-12-18 01:16 UTC** — Accepted all four agents’ planning findings. Replayed both diagnostic paths against fresh output copies and verified failures now exit 1. Full and subset catalog probes returned 0/20 and 20/20 populated Parquet schemas, respectively. Both existing binary provenance checks independently rejected the release. The [review record](artifacts/review-disposition.md) maps each finding to evidence and milestones.
 
-**2026-12-18 01:23 UTC** — R3 sizing evidence only. Expanding the Forest `f672459` example `pw0.run.toml` to 50,000 hillslope blocks with `../output/H<ID>.hbp` and one blank line per block produced 4,229,028 bytes with LF and 4,429,060 with CRLF. This synthetic size check uses the existing WEPPpy capacity target. It does not establish Rust model capacity or an approved limit.
+**2026-12-18 01:23 UTC** — R3 sizing evidence only. Expanding the Forest `f672459` example `pw0.run.toml` to 50,000 hillslope blocks with `../output/H<ID>.hbp` and one blank line per block produced 4,229,028 bytes with LF and 4,429,060 with CRLF. This synthetic size check uses the existing WEPPpy capacity target. Rust model capacity remains unverified.
 
 ## Handoff
 
-Continue milestone 1 with R3. Record the approved contract revision and review dispositions here. Track producer and consumer revisions, release hashes, preflight, real run identity, output comparisons, failure cases and remaining restrictions as separate evidence. Retain the legacy run as a control. No project data was changed.
+Continue milestone 1 with R4. Record the approved contract revision and review dispositions here. Track producer and consumer revisions, release hashes, preflight, real run identity, output comparisons, failure cases and remaining restrictions as separate evidence. Retain the legacy run as a control. No project data was changed.

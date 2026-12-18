@@ -12,7 +12,8 @@ A modeler should be able to choose a qualified Rust executable, reopen the proje
 - [x] 2026-12-18 01:14 UTC — Recorded decisions from four independent planning reviews. See the [review record](../../artifacts/review-disposition.md).
 - [x] 2026-12-18 01:20 UTC — Recorded R1 approval for the initial release and provenance design.
 - [x] 2026-12-18 01:23 UTC — Recorded R2 initial Bootstrap support and generic validation.
-- [ ] 1. Resolve R3–R12, starting with no-prep workload sizing. Complete the reviewed contract checkpoint.
+- [x] 2026-12-18 01:25 UTC — Recorded R3 approval for WRT-01 and the 8 MiB Rust control limit.
+- [ ] 1. Resolve R4–R12, starting with executable selection. Complete the reviewed contract checkpoint.
 - [ ] 2. Qualify the paired native consumers against original Forest artifacts.
 - [ ] 3. Implement and test preparation and execution on an isolated candidate.
 - [ ] 4. Wire NoDb, job finalization, reports and compatible selection.
@@ -34,6 +35,8 @@ On 2026-12-18 01:20 UTC the operator approved [R1](../../artifacts/20261217_cont
 
 On 2026-12-18 01:23 UTC the operator approved [R2](../../artifacts/20261217_contract_decision.md). Use generic file and control checks to avoid maintaining a second model schema in WEPPpy.
 
+On 2026-12-18 01:25 UTC the operator approved [R3](../../artifacts/20261217_contract_decision.md). Keep existing runtime allowances while collecting Rust timings. The 50,000-block example exceeds the positional reader limit.
+
 ## Outcomes & Retrospective
 
 The CLI connected a fresh pass to a watershed and wrote 20 tables. The development build passed 23 selected Rust tests and seven native Python writer tests. The original outputs exposed a separate reader failure. Review added negative controls for unsupported modes, failure recovery and missing catalog fields. No production behavior changed. This scaffold cannot count as implemented or wired. Resume at milestone 1 when implementation is authorized.
@@ -54,7 +57,7 @@ Apply the approved R1 design. `docs/binary-lifecycle.md` and `wepp_runner/AGENTS
 
 The release requires explicit evidence at `tools/check_wepp_binary_provenance.sh` and `wepp_runner/wepp_runner.py::_assert_binary_runtime_provenance`. Define a Rust rule bound to a verified release and both exact roles. Preserve the system loader, dependency path, RPATH and Fortran library checks. Do not infer Rust from a missing dependency or use a bypass. Test both real binaries, an untrusted pair and a legacy control before discovery and at launch.
 
-Reconcile `docs/schemas/bootstrap-git-input-contract.md`, `docs/weppcloud-bootstrap-spec.md` and WRT-01 in the run input contract. Today `wepppy/weppcloud/bootstrap/pre_receive.py` protects only `.run` controls and `wepppy/rq/watershed_timeout.py` parses only `pw0.run`. Apply R2 to both no-prep pipelines. Protect generated `.run.toml` controls by identity through the actual Git hook and verify the admitted controls at execution. Preserve supported input edits and checked-out bytes. Use shared path checks for file references. Forest owns the model schema. Demonstrate that an added non-path parameter requires no Bootstrap validation change. Resolve R3 for bounded workload extraction before any child is queued. Decide the TOML size limit explicitly. Preserve legacy 2 MiB handling. Test protected file changes, missing and malformed decks, files over the limit and conflicting controls, both no-prep pipelines, actual job timeout metadata and unchanged input bytes.
+Reconcile `docs/schemas/bootstrap-git-input-contract.md`, `docs/weppcloud-bootstrap-spec.md` and WRT-01 in the run input contract. Today `wepppy/weppcloud/bootstrap/pre_receive.py` protects only `.run` controls and `wepppy/rq/watershed_timeout.py` parses only `pw0.run`. Apply R2 to both no-prep pipelines. Protect generated `.run.toml` controls by identity through the actual Git hook and verify the admitted controls at execution. Preserve supported input edits and checked-out bytes. Use shared path checks for file references. Forest owns the model schema. Demonstrate that an added non-path parameter requires no Bootstrap validation change. Apply R3 before any child is queued. Read `years` and count validated `inputs.hillslopes_block` entries in the selected `pw0.run.toml` with an 8 MiB limit and one overflow detection byte. Preserve WRT-01 and the 2 MiB positional limit. Document the format-specific limit in an ADR. Test protected file changes, missing and malformed decks, files over the limit and conflicting controls, both no-prep pipelines, actual job timeout metadata and unchanged input bytes.
 
 Inventory inputs, controls, passes, intermediate and partial work, diagnostics, release identity and results with visible attempt and archive paths in the domain contract. Follow `docs/standards/artifact-observability-standard.md`. Use the Daymet observed attempts in `tests/nodb/test_batch_daymet_multiple_contention.py` as a reference for failure visibility.
 
@@ -137,3 +140,5 @@ Revision 2026-12-18 01:14 UTC — Incorporated independent scaffold reviews to c
 Revision 2026-12-18 01:20 UTC — Recorded the approved initial release and Rust provenance rules. Qualification remains pending.
 
 Revision 2026-12-18 01:23 UTC — Included Bootstrap in initial scope and separated generic control protection from Forest schema validation.
+
+Revision 2026-12-18 01:25 UTC — Recorded R3 approval and separated control size from runtime allowance.
