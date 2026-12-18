@@ -1,6 +1,6 @@
 # Tracker for WEPP-Forest Rust support
 
-**2026-12-18 01:16 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
+**2026-12-18 01:20 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
 
 ## Status
 
@@ -11,7 +11,7 @@ Scaffold, local probes and [independent planning review](artifacts/review-dispos
 | Stage | Owner | Status and exit evidence |
 | --- | --- | --- |
 | 0. Establish baseline | WEPPpy | Done. Released Linux pair, example output, installed extension, pinned package and isolated source build compared. |
-| 1. Decide scope and contracts | Operator and WEPPpy | Next. Agree supported modes, publication semantics and release provenance. Record reviewed ancestor revision. |
+| 1. Decide scope and contracts | Operator and WEPPpy | In progress. R1 design approved. R2 Bootstrap protection is next. Record reviewed ancestor revision. |
 | 2. Qualify native consumers | Forest and wepppyo3 | Blocked on original Parquet compatibility, full catalog schemas and packaged HBP 2.2 support for pass readers. Require paired artifact and preflight evidence. |
 | 3. Prepare and run | Runner and NoDb | Pending. Resolve both libgfortran checks and verify metadata dispatch, serialized inputs, connected passes, fresh outputs and legacy regressions. |
 | 4. Wire reports and jobs | WEPPpy | Pending. Verify direct output consumption, reruns, catalog and real page. |
@@ -19,6 +19,7 @@ Scaffold, local probes and [independent planning review](artifacts/review-dispos
 
 ## Decisions and risks
 
+- **2026-12-18 01:20 UTC** — Operator approved [R1 provenance and vendoring](artifacts/20261217_contract_decision.md) for `wepp_forest_rs_261218`. Implementation and qualification remain open.
 - **2026-12-18 00:43 UTC** — Operator limited this turn to scaffolding and readiness. No implementation or release changes.
 - **2026-12-18 00:47 UTC** — Use the tagged 1.2.0 example for repeatable checks because the sibling working tree is on an older build. Leave the target release and production mode matrix open.
 - Keep selection disabled until the supported route is proven. Merely placing a matching file under `wepp_runner/bin` affects discovery. Existing vendoring guidance assumes the Fortran source tree.
@@ -32,4 +33,4 @@ Scaffold, local probes and [independent planning review](artifacts/review-dispos
 
 ## Handoff
 
-Start at milestone 1. Record the approved contract revision and review dispositions here. Track producer and consumer revisions, release hashes, preflight, real run identity, output comparisons, failure cases and remaining restrictions as separate evidence. Retain the legacy run as a control. No project data was changed.
+Continue milestone 1 with R2. Record the approved contract revision and review dispositions here. Track producer and consumer revisions, release hashes, preflight, real run identity, output comparisons, failure cases and remaining restrictions as separate evidence. Retain the legacy run as a control. No project data was changed.

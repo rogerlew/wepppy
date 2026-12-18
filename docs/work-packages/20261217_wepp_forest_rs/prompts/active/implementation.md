@@ -10,7 +10,8 @@ A modeler should be able to choose a qualified Rust executable, reopen the proje
 - [x] 2026-12-18 00:47 UTC — Replayed the connected storm and isolated packaged and source reader behavior. Retained [reproduction steps and results](../../artifacts/readiness.md).
 - [x] 2026-12-18 00:51 UTC — Repeated the documented probe on fresh output and confirmed the same pass digest and consumer results.
 - [x] 2026-12-18 01:14 UTC — Recorded decisions from four independent planning reviews. See the [review record](../../artifacts/review-disposition.md).
-- [ ] 1. Obtain the supported mode and release decisions. Complete the reviewed contract checkpoint.
+- [x] 2026-12-18 01:20 UTC — Recorded R1 approval for the initial release and provenance design.
+- [ ] 1. Resolve R2–R12, starting with Bootstrap controls. Complete the reviewed contract checkpoint.
 - [ ] 2. Qualify the paired native consumers against original Forest artifacts.
 - [ ] 3. Implement and test preparation and execution on an isolated candidate.
 - [ ] 4. Wire NoDb, job finalization, reports and compatible selection.
@@ -24,9 +25,11 @@ The full catalog scan returned zero populated schemas for 20 tables while the di
 
 ## Decision Log
 
-On 2026-12-18 00:43 UTC the operator limited this turn to the scaffold and readiness. On 2026-12-18 00:47 UTC Codex selected the tagged 1.2.0 connected storm as a reproducible initial control. The older sibling tree and the development extension have local edits. The release for eventual use, supported modes and implementation remain undecided.
+On 2026-12-18 00:43 UTC the operator limited this turn to the scaffold and readiness. On 2026-12-18 00:47 UTC Codex selected the tagged 1.2.0 connected storm as a reproducible initial control. The older sibling tree and the development extension have local edits. Release selection was pending at that point.
 
 On 2026-12-18 01:14 UTC Codex accepted the four reviewers’ planning corrections. Keep the initial proof on generated inputs. Bootstrap no-prep needs a separate decision on protected controls and workload parsing. The scaffold review confers no contract or release approval.
+
+On 2026-12-18 01:20 UTC the operator approved [R1](../../artifacts/20261217_contract_decision.md) for the official `wepp_forest_rs_261218` Linux pair. Verify engine identity before applying the Fortran-only dependency check. Preserve all common runtime protections and defaults.
 
 ## Outcomes & Retrospective
 
@@ -42,9 +45,9 @@ Forest v1 run controls are TOML files with named fields. Forest reads paths rela
 
 ### 1. Agree on the contract before implementation
 
-Start from the readiness identities and record the actual base. Use `docs/standards/contract-first-change-standard.md`. Create a dated `artifacts/<date>_contract_decision.md` with the exact change, alternatives, operator approval, valid states and tests. Reconcile `docs/schemas/wepp-executable-selection-contract.md`, `docs/ui-docs/contracts/wepp-exec-version-selection-contract.md`, `docs/schemas/wepp-run-input-contract.md` and applicable project-owned config, soil, pass, WQ, output scope, persistence and RQ contracts. Define direct dataset ownership, calendar mapping, invalidation, no-prep and rerun semantics. Compare the mode list in [the package](../../package.md) against both roles and downstream consumers. State how to correct an unsupported choice without blocking page load.
+Start from the readiness identities and record the actual base. Use `docs/standards/contract-first-change-standard.md`. Complete `artifacts/20261217_contract_decision.md` with the exact change, alternatives, operator approval, valid states and tests. Reconcile `docs/schemas/wepp-executable-selection-contract.md`, `docs/ui-docs/contracts/wepp-exec-version-selection-contract.md`, `docs/schemas/wepp-run-input-contract.md` and applicable project-owned config, soil, pass, WQ, output scope, persistence and RQ contracts. Define direct dataset ownership, calendar mapping, invalidation, no-prep and rerun semantics. Compare the mode list in [the package](../../package.md) against both roles and downstream consumers. State how to correct an unsupported choice without blocking page load.
 
-Resolve Rust provenance explicitly. `docs/binary-lifecycle.md` and `wepp_runner/AGENTS.md` describe Fortran builds and source authority. The released pair identifies a Rust build branch merged into main. Record accepted source and equivalent verification requirements before vendoring. Keep both binaries outside discovery until qualified. After explicit approval, amend the canonical documents with conformance pending, obtain two independent read-only reviews of those amendments, disposition findings and commit a standalone checkpoint. Record its SHA in the tracker. Verify it precedes implementation with `git merge-base --is-ancestor <checkpoint> HEAD`.
+Apply the approved R1 design. `docs/binary-lifecycle.md` and `wepp_runner/AGENTS.md` describe Fortran builds and source authority. The released pair identifies a Rust build branch merged into main. Record accepted source and equivalent verification requirements before vendoring. Keep both binaries outside discovery until qualified. After explicit approval, amend the canonical documents with conformance pending, obtain two independent read-only reviews of those amendments, disposition findings and commit a standalone checkpoint. Record its SHA in the tracker. Verify it precedes implementation with `git merge-base --is-ancestor <checkpoint> HEAD`.
 
 The release requires explicit evidence at `tools/check_wepp_binary_provenance.sh` and `wepp_runner/wepp_runner.py::_assert_binary_runtime_provenance`. Define a Rust rule bound to a verified release and both exact roles. Preserve the system loader, dependency path, RPATH and Fortran library checks. Do not infer Rust from a missing dependency or use a bypass. Test both real binaries, an untrusted pair and a legacy control before discovery and at launch.
 
@@ -127,3 +130,5 @@ Store compact commands, hashes, comparisons and outstanding risks under `artifac
 Revision 2026-12-18 00:49 UTC — Initial plan reflects the scoped handoff and two independently reproduced native compatibility failures.
 
 Revision 2026-12-18 01:14 UTC — Incorporated independent scaffold reviews to cover actual launch, publication, recovery and user-facing acceptance boundaries.
+
+Revision 2026-12-18 01:20 UTC — Recorded the approved initial release and Rust provenance rules. Qualification remains pending.
