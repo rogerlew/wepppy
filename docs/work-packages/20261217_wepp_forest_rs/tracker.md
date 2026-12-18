@@ -1,6 +1,6 @@
 # Tracker for WEPP-Forest Rust support
 
-**2026-12-18 01:45 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
+**2026-12-18 04:23 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
 
 ## Status
 
@@ -19,6 +19,7 @@ Scaffold, local probes and [independent planning review](artifacts/review-dispos
 
 ## Decisions and risks
 
+- **2026-12-18 04:23 UTC** — Operator confirmed [WaTAR compatibility and deferred native model](artifacts/20261217_contract_decision.md#watar-compatibility-and-deferred-native-model). Preserve Fortran TotalWatSed3 in wepppyo3. Native WaTAR is future work.
 - **2026-12-18 01:45 UTC** — Operator approved [native parallelism and TotalWatSed3](artifacts/20261217_contract_decision.md#native-parallelism-and-totalwatsed3). Forest owns Rust consolidation and may fork the calculation. Keep wepppyo3 interchange for Fortran WEPP.
 - **2026-12-18 01:40 UTC** — Operator selected [R7 batch execution](artifacts/20261217_contract_decision.md). Keep established project directories and one Forest writer. Extend Forest batch support where necessary.
 - **2026-12-18 01:38 UTC** — Operator proposed a dedicated `wepp_rs_runner`. [Two-hill probe](artifacts/readiness.md#r7-runner-experiment) confirmed isolated invocations can reproduce the combined hill outputs. This was a diagnostic comparison only.
@@ -41,6 +42,8 @@ Scaffold, local probes and [independent planning review](artifacts/review-dispos
 **2026-12-18 01:16 UTC** — Accepted all four agents’ planning findings. Replayed both diagnostic paths against fresh output copies and verified failures now exit 1. Full and subset catalog probes returned 0/20 and 20/20 populated Parquet schemas, respectively. Both existing binary provenance checks independently rejected the release. The [review record](artifacts/review-disposition.md) maps each finding to evidence and milestones.
 
 **2026-12-18 01:23 UTC** — R3 sizing evidence only. Expanding the Forest `f672459` example `pw0.run.toml` to 50,000 hillslope blocks with `../output/H<ID>.hbp` and one blank line per block produced 4,229,028 bytes with LF and 4,429,060 with CRLF. This synthetic size check uses the existing WEPPpy capacity target. Rust model capacity remains unverified.
+
+**2026-12-18 04:23 UTC** — The [WaTAR water input probe](artifacts/readiness.md#watar-water-input-probe) read all 365 daily records and bound the source fingerprint. Full ash execution, AshPost and Rust aggregation remain unverified.
 
 ## Handoff
 

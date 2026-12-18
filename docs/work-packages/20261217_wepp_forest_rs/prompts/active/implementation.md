@@ -20,6 +20,7 @@ A modeler should be able to choose a qualified Rust executable, reopen the proje
 - [x] 2026-12-18 01:38 UTC — Compared combined and isolated two-hill execution for the proposed runner.
 - [x] 2026-12-18 01:40 UTC — Recorded R7 batch invocation and unchanged project layout.
 - [x] 2026-12-18 01:45 UTC — Recorded R7 native parallelism and Forest ownership of TotalWatSed3.
+- [x] 2026-12-18 04:23 UTC — Recorded WaTAR compatibility and deferred native ash modeling.
 - [ ] 1. Resolve R7 later aggregation, timeout and retries, R6 chemistry and R8–R12. Complete the reviewed contract checkpoint.
 - [ ] 2. Implement and qualify native Forest batch outputs and their WEPPpy consumers.
 - [ ] 3. Implement and test preparation and execution on an isolated candidate.
@@ -59,6 +60,8 @@ On 2026-12-18 at 01:38 UTC the operator proposed `wepp_rs_runner`. Evaluate the 
 On 2026-12-18 at 01:40 UTC the operator selected [R7 batch execution](../../artifacts/20261217_contract_decision.md) to preserve existing project paths and native table ownership. Extend Forest as needed. Per-hill output trees and a WEPPpy merge step are outside the design.
 
 On 2026-12-18 at 01:45 UTC the operator selected [native parallelism and TotalWatSed3](../../artifacts/20261217_contract_decision.md#native-parallelism-and-totalwatsed3). Forest may fork the existing kernel. WEPPpy supervises and verifies. Keep wepppyo3 WEPP interchange for Fortran.
+
+On 2026-12-18 at 04:23 UTC the operator confirmed [WaTAR compatibility](../../artifacts/20261217_contract_decision.md#watar-compatibility-and-deferred-native-model) with the existing ash model. Keep Fortran TotalWatSed3 in wepppyo3. Defer the native WaTAR port. The standalone aggregation interface remains open.
 
 ## Outcomes & Retrospective
 
@@ -111,6 +114,8 @@ In the run service and runner, use argument vectors matching the interfaces belo
 ### 4. Wire the result into the normal workflow
 
 For continuous Rust runs verify native TotalWatSed3 before declaring the batch complete. Prevent duplicate writes in `wepppy/nodb/core/wepp_run_service.py` and `_build_totalwatsed3_rq`. Retain downstream readiness, documentation and catalog refresh. Preserve the existing Fortran path. Trace later ash refresh in `wepppy/rq/project_rq.py`, partitioned DSS exports in `wepppy/wepp/interchange/watershed_totalwatsed_export.py`, Observed, Roads, AgFields and migration consumers. Test that later recalculation uses the correct generation and scope and preserves the full result during subset export.
+
+Qualify existing WaTAR in `wepppy/nodb/mods/ash_transport/ash.py` and `wepppy/nodb/batch_runner.py` with fresh Forest output. Test daily water and provenance binding, actual ash transport, AshPost, subsequent ash-aware TotalWatSed3 and the displayed report. Keep the existing AshPost dependency separate from WEPP model aggregation. Ensure `run_ash_rq` dispatches the post-ash refresh to the correct implementation. Exercise changed ash inputs and failure recovery without silently falling back to Fortran interchange. Defer native ash physics.
 
 Exercise both direct `Wepp.run_watershed` and `wepppy/rq/wepp_rq.py::run_watershed_rq`. The latter calls the runner directly. In `wepppy/rq/wepp_rq_pipeline.py` watershed work can overlap hillslope postprocessing. Test both completion orders and stale jobs. Bind each reader and writer to the same admitted release and attempt, including after reload. Forest compares the interchange manifest byte for byte and uses hard links to extend a dataset. Test the actual mount, conflicting files, altered manifest formatting, partial publication, interruption and clean retry. Keep the original manifest intact while routing.
 
@@ -183,3 +188,5 @@ Revision 2026-12-18 01:38 UTC — Captured the proposed runner and isolated exec
 Revision 2026-12-18 01:40 UTC — Selected one Forest batch invocation and preserved canonical project paths.
 
 Revision 2026-12-18 01:45 UTC — Assigned parallel simulation and TotalWatSed3 production to Forest and identified later aggregation consumers.
+
+Revision 2026-12-18 04:23 UTC — Separated current WaTAR compatibility from the deferred native model.

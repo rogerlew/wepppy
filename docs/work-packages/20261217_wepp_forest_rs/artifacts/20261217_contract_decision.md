@@ -83,3 +83,11 @@ Forest owns the Rust implementation of TotalWatSed3. Produce `wepp/output/interc
 WEPPpy must consume and validate the native result without recomputing it in the synchronous or queued completion path. Retain documentation, catalog refresh and downstream dependencies. Keep existing Fortran generation unchanged. Verify schema, units, physical dates, missing values, area weighting, runoff, sediment and groundwater accounting against matched reference cases. Compare serial and parallel output and test failure before publication.
 
 Later ash processing and channel-specific exports require additional aggregation after the original run. Decide how Forest will support these requests without rerunning hillslopes or overwriting the full result with a subset. R9 must also cover the shared catalog and water balance consumers. The 1.2.0 baseline alone cannot satisfy the enhanced batch contract.
+
+### WaTAR compatibility and deferred native model
+
+**Operator direction on 2026-12-18 at 04:23 UTC.** Fortran TotalWatSed3 stays in wepppyo3. WEPP-Forest Rust owns its own TotalWatSed3 and should support WaTAR. Keep the existing WEPPpy ash transport workflow for this integration. Defer implementing the WaTAR model itself in `wepp-forest-rs` to future work.
+
+The existing WaTAR model consumes daily hillslope water data after WEPP runs. Qualify Forest’s `H.wat.parquet` with that reader and its source fingerprint checks. Preserve the existing ash model and AshPost workflow. When WaTAR finishes, the Rust workflow needs to incorporate the new ash results into TotalWatSed3 without rerunning the hydrology or calling the Fortran TotalWatSed3 implementation. Preserve the Fortran path unchanged. The standalone aggregation command remains a proposal.
+
+Check fresh ash data, changed and missing ash results, hill identity, dates, area, ash type and density, transport values, units and report refresh. Exercise normal and batch workflows. Verify stale ash cannot be presented as current and failed aggregation remains visible. This interface allows later migration of the model independently of current ash reporting.

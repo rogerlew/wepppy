@@ -20,7 +20,7 @@ WEPP NoDb is the primary input producer. Generate TOML controls directly from ef
 
 Preserve the requested daily or hourly balance in generated TOML for every soil format. WEPP-Forest decides soil compatibility. Assess multiple OFEs, special climate modes, single storms, batches, flowpaths, irrigation, ponds, uploaded inputs, WQ, legacy phosphorus, SWAT recall, Roads, AgFields and Omni separately. Record supported, rejected and deferred combinations. Never silently substitute a binary, drop a requested output or convert interval events to a coarser routing input.
 
-The [R7 batch runner](artifacts/20261217_contract_decision.md) uses one Forest `hillslopes` invocation per selected set. Keep controls and inputs in `wepp/runs`, routing passes in `wepp/output` and combined tables in `wepp/output/interchange`. Forest owns bounded parallel execution, progress, deterministic consolidation and native TotalWatSed3 production. Keep wepppyo3 WEPP interchange for Fortran releases.
+The [R7 batch runner](artifacts/20261217_contract_decision.md) uses one Forest `hillslopes` invocation per selected set. Keep controls and inputs in `wepp/runs`, routing passes in `wepp/output` and combined tables in `wepp/output/interchange`. Forest owns bounded parallel execution, progress, deterministic consolidation and native TotalWatSed3 production. Keep Fortran TotalWatSed3 in wepppyo3. Support the existing WEPPpy WaTAR workflow with Rust outputs. Defer porting the ash model itself to Forest.
 
 ## Complexity budget and exclusions
 
