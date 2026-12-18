@@ -1,6 +1,6 @@
 # Tracker for WEPP-Forest Rust support
 
-**2026-12-18 01:35 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
+**2026-12-18 01:40 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
 
 ## Status
 
@@ -11,7 +11,7 @@ Scaffold, local probes and [independent planning review](artifacts/review-dispos
 | Stage | Owner | Status and exit evidence |
 | --- | --- | --- |
 | 0. Establish baseline | WEPPpy | Done. Released Linux pair, example output, installed extension, pinned package and isolated source build compared. |
-| 1. Decide scope and contracts | Operator and WEPPpy | In progress. R1–R4 designs approved. R5 input ownership and water balance decided. R6 water quality is next. Record reviewed ancestor revision. |
+| 1. Decide scope and contracts | Operator and WEPPpy | In progress. R1–R4 designs approved. R5 input ownership and water balance decided. R7 batch and layout selected. Resolve batch behavior and R6 water quality. Record reviewed ancestor revision. |
 | 2. Qualify native consumers | Forest and wepppyo3 | Blocked on original Parquet compatibility, full catalog schemas and packaged HBP 2.2 support for pass readers. Require paired artifact and preflight evidence. |
 | 3. Prepare and run | Runner and NoDb | Pending. Resolve both libgfortran checks and verify metadata dispatch, serialized inputs, connected passes, fresh outputs and legacy regressions. |
 | 4. Wire reports and jobs | WEPPpy | Pending. Verify direct output consumption, reruns, catalog and real page. |
@@ -19,6 +19,8 @@ Scaffold, local probes and [independent planning review](artifacts/review-dispos
 
 ## Decisions and risks
 
+- **2026-12-18 01:40 UTC** — Operator selected [R7 batch execution](artifacts/20261217_contract_decision.md). Keep established project directories and one Forest writer. Extend Forest batch support where necessary.
+- **2026-12-18 01:38 UTC** — Operator proposed a dedicated `wepp_rs_runner`. [Two-hill probe](artifacts/readiness.md#r7-runner-experiment) confirmed isolated invocations can reproduce the combined hill outputs. This was a diagnostic comparison only.
 - **2026-12-18 01:35 UTC** — Under [R5 water balance and soil compatibility](artifacts/20261217_contract_decision.md#water-balance-and-soil-compatibility), pass the requested mode to Forest even for 2006-format soils. Keep Fortran behavior unchanged.
 - **2026-12-18 01:33 UTC** — Operator identified [WEPP NoDb as the primary input producer under R5](artifacts/20261217_contract_decision.md). Forest’s converter is a development utility only.
 - **2026-12-18 01:31 UTC** — Operator approved [R4 unified selection](artifacts/20261217_contract_decision.md). Use existing controls and verified capabilities across projects, API and execution.
@@ -41,4 +43,4 @@ Scaffold, local probes and [independent planning review](artifacts/review-dispos
 
 ## Handoff
 
-Continue milestone 1 with R6. Record the approved contract revision and review dispositions here. Track producer and consumer revisions, release hashes, preflight, real run identity, output comparisons, failure cases and remaining restrictions as separate evidence. Retain the legacy run as a control. No project data was changed.
+Continue milestone 1 with R7 batch execution details and R6 chemistry. Record the approved contract revision and review dispositions here. Track producer and consumer revisions, release hashes, preflight, real run identity, output comparisons, failure cases and remaining restrictions as separate evidence. Retain the legacy run as a control. No project data was changed.

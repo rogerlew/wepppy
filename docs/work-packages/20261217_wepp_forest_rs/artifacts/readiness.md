@@ -163,3 +163,22 @@ git -C "$tmp/reader.git" archive "$src" release/linux/py312/wepppyo3/__init__.py
 ```
 
 Expect 23 selected Rust tests and seven Python tests to pass, followed by 365 pass rows and exit 1 from the catalog and report failures. The debug library has no release approval. A green probe alone would still leave the [semantic and environment checks](../prompts/active/implementation.md#validation-and-acceptance) open.
+
+## R7 runner experiment
+
+On 2026-12-18 at 01:38 UTC, tested the verified Linux 1.2.0 hillslope role in a disposable directory. Forest `f672459`, `src/continuous/parquet.rs`, reads the controls, sorts them by ID, simulates each hill in a sequential loop and publishes one combined dataset after all succeed. The watershed thread option does not parallelize that loop. WEPPpy currently schedules hills separately in `wepppy/nodb/core/wepp_run_service.py`.
+
+Reproduce with the release and inputs above. Duplicate `examples/run-files/p1.run.toml` beside the original as `p2.run.toml` and change only `hillslope_id` to 2 and `outputs.pass` to `H2.hbp`. These are two IDs using identical one-year forcing and physical inputs. Use a fresh destination for each test except the deliberate collision.
+
+| Experiment | Observed result |
+| --- | --- |
+| One `hillslopes` invocation with p2 then p1 | Exit 0, both passes and seven tables in numeric ID order. Peak resident memory 11,464 KiB. |
+| One invocation with p1 followed by p2 referencing an absent climate file | Exit 1 identifying hillslope 2. Output directory empty, including no hill 1 pass. |
+| Two successive single-hill invocations into the same directory | Second exited 1 on an existing `H.loss.parquet`. Only the first pass remained. |
+| Two concurrent single-hill invocations into separate directories | Both exited 0. Peak resident memory 11,084 and 11,080 KiB per process. Each HBP SHA-256 matched its counterpart in the combined run. |
+
+For each of the seven names, read both isolated tables with PyArrow and compare `pa.concat_tables([hill1, hill2]).equals(joint, check_metadata=True)`. All returned true. The pass, peak, soil and water tables each contained 730 rows, element 48, loss 10 and event 2. This checks logical table equality with schema metadata. It does not test a production merge writer, diverse inputs, WQ, a routed two-hill network or a representative performance envelope. The original native reader and catalog failures remain open.
+
+A host-only argument length check on 2026-12-18 at 01:40 UTC passed `hillslopes`, `../output` and `p1.run.toml` through `p50000.run.toml` as separate arguments to `/usr/bin/true` in an empty temporary directory. The argument strings used 788,915 bytes including terminators, excluding the executable, pointers and environment. Host `ARG_MAX` was 2,097,152. This tests process launch only. Repeat under the actual worker environment with the selected Forest release before claiming capacity.
+
+At 01:40 UTC the connected single-hill fixture also passed with the proposed project layout. Copy the contents of `examples/run-files`, the referenced `p1.man`, `p1.sol`, `p1.slp`, `pmetpara.txt`, `channel.man` and `channel.sol` into a fresh `wepp/runs`. Use local basenames for those references and `../output/H1.hbp` for the watershed pass. From that directory run the verified hill role with `hillslopes ../output p1.run.toml`, then the watershed role with `watershed pw0.run.toml ../output`. The HBP digest matched the original, 20 tables were present under `wepp/output/interchange`, the pass table contained 365 rows and day-one outlet export remained 6263.243014742341 kg. This exercise used manually staged example files. NoDb and RQ qualification remains open.

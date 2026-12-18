@@ -59,3 +59,17 @@ Validate by comparing project settings with the actual files under `wepp/runs`, 
 The model owns compatibility because support can change between releases. Preserve existing soil validation and capacity checks. Surface any model rejection with its diagnostic. Never silently switch to daily mode or retry with another release. Under R2 the checked-out TOML remains authoritative for no-prep execution.
 
 Test both settings with 2006 and other supported soil formats through synchronous and RQ preparation. Read back the controls with the marker absent and stale, run the actual release and verify either fresh outputs for the requested mode or a visible model rejection. Retain a Fortran regression. Include this rule in the [run input contract](../../../schemas/wepp-run-input-contract.md) at the checkpoint.
+
+## R7 — Batch execution and project directories
+
+**Operator direction on 2026-12-18 at 01:40 UTC.** Keep the existing project layout. Use a dedicated `wepp_rs_runner` to invoke Forest’s `hillslopes` batch command once for the selected set, including a single hillslope. Forest owns combined output. Revise its batch interface as needed to support the runner. This decision concerns continuous hillslope execution, independent of WEPPcloud batch projects and single-storm batches.
+
+| Path | Responsibility |
+| --- | --- |
+| `wepp/runs/` | WEPP NoDb prepares physical inputs, `p<ID>.run.toml` controls and `pw0.run.toml`. |
+| `wepp/output/H<ID>.hbp` | Forest writes requested routing passes. The watershed control references them as `../output/H<ID>.hbp`. |
+| `wepp/output/interchange/` | Forest publishes one set of hillslope tables. The watershed stage adds its tables. WEPPpy verifies the generation and produces derived reports. |
+
+The [two-hill experiment](readiness.md#r7-runner-experiment) showed that separate invocations collide in a shared destination. Per-hill directories would require extra consolidation and diverge from established project paths. Keep one native writer and preserve the existing NoDb and RQ stage boundaries. Start watershed execution only after the complete requested pass set is verified.
+
+Use 1.2.0 as the baseline. Its hillslope loop is sequential. Qualify any new Forest behavior against a separately identified build and paired metadata. Parallelism, progress, time limits, retry handling and R6 chemistry require explicit decisions and evidence. Test large control lists in the worker environment, cancellation, a failing second hill, retained diagnostics and rerun freshness. Prevent partial or stale output from reaching routing or reports.

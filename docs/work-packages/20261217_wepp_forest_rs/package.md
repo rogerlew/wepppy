@@ -20,6 +20,8 @@ WEPP NoDb is the primary input producer. Generate TOML controls directly from ef
 
 Preserve the requested daily or hourly balance in generated TOML for every soil format. WEPP-Forest decides soil compatibility. Assess multiple OFEs, special climate modes, single storms, batches, flowpaths, irrigation, ponds, uploaded inputs, WQ, legacy phosphorus, SWAT recall, Roads, AgFields and Omni separately. Record supported, rejected and deferred combinations. Never silently substitute a binary, drop a requested output or convert interval events to a coarser routing input.
 
+The [R7 batch runner](artifacts/20261217_contract_decision.md) uses one Forest `hillslopes` invocation per selected set. Keep controls and inputs in `wepp/runs`, routing passes in `wepp/output` and combined tables in `wepp/output/interchange`. Extend the Forest batch interface where required to preserve this layout.
+
 ## Complexity budget and exclusions
 
 Use the existing runner, NoDb services, RQ jobs, native interchange and report readers. Keep model physics in Forest. Prefer direct output consumption with one owner per dataset. No new service, queue, storage system, external dependency, runtime identity or deployment topology is proposed. Retain evidence and cost before escalating. No default switch, model recalibration, historical migration, publication or deployment is authorized here. A change to scientific defaults, formulas, thresholds, conversions or fallback rules requires the [parameterization ADR gate](../../standards/parameterization-adr-standard.md).

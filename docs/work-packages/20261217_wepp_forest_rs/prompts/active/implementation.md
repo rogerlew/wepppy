@@ -17,7 +17,9 @@ A modeler should be able to choose a qualified Rust executable, reopen the proje
 - [x] 2026-12-18 01:31 UTC — Recorded R4 selection and compatibility approval.
 - [x] 2026-12-18 01:33 UTC — Recorded R5 input ownership and development-only converter scope.
 - [x] 2026-12-18 01:35 UTC — Recorded R5 water balance mapping and Forest ownership of soil compatibility.
-- [ ] 1. Resolve R6–R12, starting with water quality. Complete the reviewed contract checkpoint.
+- [x] 2026-12-18 01:38 UTC — Compared combined and isolated two-hill execution for the proposed runner.
+- [x] 2026-12-18 01:40 UTC — Recorded R7 batch invocation and unchanged project layout.
+- [ ] 1. Resolve R7 batch behavior, R6 chemistry and R8–R12. Complete the reviewed contract checkpoint.
 - [ ] 2. Qualify the paired native consumers against original Forest artifacts.
 - [ ] 3. Implement and test preparation and execution on an isolated candidate.
 - [ ] 4. Wire NoDb, job finalization, reports and compatible selection.
@@ -28,6 +30,8 @@ A modeler should be able to choose a qualified Rust executable, reopen the proje
 Forest 1.2.0 emits native Parquet and a binary hillslope pass (HBP) for each routing input. The shipped wepppyo3 Python extension rejects hourly HBP 2.2. A scratch build from main decodes it for daily reporting. Both fail to read native Parquet metadata for water balance and TotalWatSed3, the daily combined water and sediment report. A reader upgrade needs tests for both formats. A successful startup preflight proves import, API and artifact identity only.
 
 The full catalog scan returned zero populated schemas for 20 tables while the directory scan returned 20. The current runtime and vendoring guards independently reject both roles for missing `libgfortran`. Passing the standalone example therefore leaves three distinct checks open for launch, native reporting and discovery.
+
+The [R7 experiment](../../artifacts/readiness.md#r7-runner-experiment) confirmed sequential execution inside one Forest invocation and collisions across invocations sharing a destination. Two isolated processes reproduced both passes and all seven logical tables.
 
 ## Decision Log
 
@@ -48,6 +52,10 @@ On 2026-12-18 01:31 UTC the operator approved [R4 unified selection](../../artif
 On 2026-12-18 01:33 UTC the operator clarified [R5 input ownership](../../artifacts/20261217_contract_decision.md). WEPP NoDb produces the project inputs. Forest validates and consumes them. Its conversion tool serves developers only.
 
 On 2026-12-18 01:35 UTC the operator assigned [hourly soil compatibility](../../artifacts/20261217_contract_decision.md#water-balance-and-soil-compatibility) to WEPP-Forest. Preserve the selected mode in Rust controls even when the soil version is 2006.
+
+On 2026-12-18 at 01:38 UTC the operator proposed `wepp_rs_runner`. Evaluate the execution boundary before settling WQ. The experiment compared execution choices.
+
+On 2026-12-18 at 01:40 UTC the operator selected [R7 batch execution](../../artifacts/20261217_contract_decision.md) to preserve existing project paths and native table ownership. Extend Forest as needed. Per-hill output trees and a WEPPpy merge step are outside the design.
 
 ## Outcomes & Retrospective
 
@@ -95,7 +103,7 @@ Use the following as release qualification cases. Avoid mirroring the model pars
 
 Separate explicit WQ requests from inherited worker settings. The example commands reject any of `WEPP_WQ_CONFIG`, `WEPP_WQ_BUDGET_FILE`, `WEPP_WQ_CARBON_FILE`, `WEPP_WQ_SURFACE_FILE` and `WEPP_WQ_LAYER_FILE`. For non-WQ runs isolate all five in the child environment only. Test each and preserve legacy WQ. Decide legacy phosphorus independently because `Wepp.has_phosphorus` reads settings and a file while Forest loss pollutant fields are null.
 
-In the run service and runner, use argument vectors matching the interfaces below. Preserve process supervision, cancellation, logging, resource bounds and failure reporting. Test a two-hill batch because the current per-hill loop would contend for combined output names. Use a fresh run-owned destination per attempt. Verify pass inventory and dates before routing. Prove a failed or repeated run cannot publish mixed generations. Validate isolated CLI versus prepared inputs before enabling discovery.
+In the run service and runner, use argument vectors matching the interfaces below. Preserve process supervision, cancellation, logging, resource bounds and failure reporting. Use the two-hill control to verify the chosen runner. Dispatch the entire selected set to `wepp_rs_runner` before the existing Fortran per-hill executor loop. Give Forest sole ownership of the combined native tables. Any parallel hillslope work belongs inside Forest. Verify numeric ID ordering, schema metadata, pass identity, bounded memory and cleanup after a failed hill. Measure batch memory and elapsed time on representative projects. Keep canonical paths stable across attempts and retain diagnostics per R11. Verify pass inventory and dates before routing. Prove a failed or repeated run cannot publish mixed generations. Validate isolated CLI versus prepared inputs before enabling discovery.
 
 ### 4. Wire the result into the normal workflow
 
@@ -126,12 +134,12 @@ Expect the new regressions to demonstrate the failure before correction and pass
 
 ## Interfaces and dependencies
 
-Launch the two roles in this order.
+Run `wepp_rs_runner` with the child working directory set to `wepp/runs`. Supply explicit admitted control basenames as separate arguments in numeric ID order. The example shows a two-hill run and the subsequent routing stage.
 
-    <hill-role> hillslopes <output-dir> <p1.run.toml> [<p2.run.toml> ...]
-    <watershed-role> watershed <pw0.run.toml> <output-dir>
+    <hill-role> hillslopes ../output p1.run.toml p2.run.toml
+    <watershed-role> watershed pw0.run.toml ../output
 
-Use the approved paired binaries, existing wepppyo3 extension and existing `Wepp.run_hillslopes` and `Wepp.run_watershed` entry points. Keep selection durable via `wepp_bin`. Keep scientific routing in Forest and native report processing in wepppyo3.
+Test the largest supported argument list on the actual worker. Reproduce the failed second hill and verify the watershed job does not consume an old or incomplete pass set. Qualify any revised batch interface against the exact new release. Use the approved paired binaries, existing wepppyo3 extension and existing `Wepp.run_hillslopes` and `Wepp.run_watershed` entry points. Keep selection durable via `wepp_bin`. Keep scientific routing in Forest and native report processing in wepppyo3.
 
 ## Validation and acceptance
 
@@ -164,3 +172,7 @@ Revision 2026-12-18 01:31 UTC — Recorded the approved selection policy and adv
 Revision 2026-12-18 01:33 UTC — Clarified R5 input ownership and how to validate generated controls independently of the development converter.
 
 Revision 2026-12-18 01:35 UTC — Recorded the R5 water balance decision and regression cases.
+
+Revision 2026-12-18 01:38 UTC — Captured the proposed runner and isolated execution experiment ahead of the WQ decision.
+
+Revision 2026-12-18 01:40 UTC — Selected one Forest batch invocation and preserved canonical project paths.
