@@ -1,3 +1,5 @@
+Active — [Peridot synchronization](docs/work-packages/20261217_peridot_sync/package.md).
+
 Completed study — [Western Cascades burn-severity representation](docs/work-packages/20261216_mofe_burn_severity/package.md).
 
 Verified locally — [ESDAC run loading](docs/work-packages/20261215_esdac_run_loading/package.md).

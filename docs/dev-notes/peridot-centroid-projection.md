@@ -6,7 +6,7 @@ The Peridot release at `3cef07bdc93a595016d80d0619718809a1bdccc8` converts each 
 
 The geographic columns in hillslope/channel/flowpath Parquet and sub-field CSV now use pointwise PROJ. Pixel centroid indices and their existing corner-based affine convention remain unchanged. One transformer is reused within each writer. Projection failures are explicit errors; no approximate fallback is used. Bedrock classes, kslast fallback values, and nearest-cell sampling policy are unchanged.
 
-The three vendored binaries are `abstract_watershed`, `wbt_abstract_watershed`, and `sub_fields_abstraction` under `wepppy/topo/peridot/bin/`. Build command: `cargo build --release --bin abstract_watershed --bin wbt_abstract_watershed --bin sub_fields_abstraction` in the Peridot repository. Copy the resulting binaries from `target/release/` using Peridot's operations runbook. [Release hashes](../work-packages/20260909_peridot_centroid_projection/artifacts/release_manifest.json) identify this build.
+The [September release hashes](../work-packages/20260909_peridot_centroid_projection/artifacts/release_manifest.json) cover the three executables rebuilt for this correction. For current builds, follow the [four-binary Peridot release procedure](peridot-release.md).
 
 ## Existing runs
 
