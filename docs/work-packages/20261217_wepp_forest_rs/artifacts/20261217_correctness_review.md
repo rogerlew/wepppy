@@ -23,7 +23,7 @@ Trace a real request through locked reload, TOML readback, exact consumed files,
 
 ## Artifact observability and recovery
 
-Apply the [observability gate](../../../standards/artifact-observability-standard.md). Compare the canonical inventory with the Daymet observed-attempt precedent. Check normal browser and download access to controls, intermediates, provenance, diagnostics and partial or failed work. Verify archive member names and byte-preserving restoration of real successful and failed attempts. Record any explicitly approved exception. Missing evidence blocks approval.
+Apply the [observability gate](../../../standards/artifact-observability-standard.md). Compare the approved R11 inventory with the single WEPP working set before and after retry. Check normal browser and download access to controls, intermediates, provenance, diagnostics and partial or failed work. Verify archive member names and byte-preserving restoration of real successful and failed attempts. Record any explicitly approved exception. Missing evidence blocks approval.
 
 Test failure after loss publication and before reporting, cleanup, stale jobs, damaged manifests and rerun after changed inputs. Verify retained history, distinct current status, full and subset catalog fields and successful recovery. Compare dates, units, null peaks, hill mappings and derived values with a direct run.
 

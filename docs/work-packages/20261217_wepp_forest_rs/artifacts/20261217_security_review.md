@@ -20,7 +20,7 @@ Project settings, prepared inputs and stale artifacts can influence execution. V
 
 Exercise both provenance checks on matched roles and an invalid pair, plus the real Bootstrap hook and worker path validation for any admitted no-prep mode. Test inherited WQ settings, stale job identity, interrupted hard-link publication and disallowed references alongside valid project-relative and approved linked inputs.
 
-Apply the [observability gate](../../../standards/artifact-observability-standard.md). Compare the approved inventory and Daymet precedent against visible attempt records. Confirm normal authorized browser and download access, forbidden access rejection, retention under real failure, canonical archive member paths and byte-preserving restoration. Missing evidence or unapproved exclusions block approval.
+Apply the [observability gate](../../../standards/artifact-observability-standard.md). Compare the approved R11 inventory with visible WEPP files and status before and after retry. Confirm normal authorized browser and download access, forbidden access rejection, retention under real failure, canonical archive member paths and byte-preserving restoration. Missing evidence or unapproved exclusions block approval.
 
 ## Findings and verdict
 

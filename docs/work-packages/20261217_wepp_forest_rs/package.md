@@ -30,6 +30,8 @@ Forest embeds [field descriptions and applicable units](artifacts/20261217_contr
 
 [Catalog activation and report access](artifacts/20261217_contract_decision.md#r10--retire-automatic-interchange-regeneration) discover existing interchange tables for both engines. Preserve normal post-run Fortran conversion and explicit legacy migration. Retire automatic regeneration and manifest-triggered deletion.
 
+Use [shared run and failure behavior](artifacts/20261217_contract_decision.md#r11--shared-run-and-failure-behavior) for both engines. Keep one working set in the established project paths and use the existing status and retry workflow. Avoid per-attempt copies. Compare equivalent successes and failures through the same report and recovery checks.
+
 ### Initial qualification matrix
 
 | Combination | Planning disposition |

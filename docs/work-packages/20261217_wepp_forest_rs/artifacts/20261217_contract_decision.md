@@ -237,15 +237,27 @@ Apply this rule to MCP forced activation, WEPPcloudR Deval, ordinary queries and
 
 Retire manifest-triggered directory deletion in both aggregate writers. Preserve validation and prevent mixing incompatible results. Leave existing files intact when the producer, version or source coverage is uncertain. Explain which affected reports require migration, restoration or a fresh run. Keep unrelated datasets available. Require verified Fortran inputs before explicit migration and preserve prior outputs through any failed conversion.
 
+## R11 — Shared run and failure behavior
+
+**Operator direction on 2026-12-18 at 05:25 UTC.** Keep the Fortran and Rust contracts substantially similar. Use the same project layout, NoDb and RQ status conventions, report readiness rules and retry workflow. Keep one working set for both engines. Do not copy or accumulate per-attempt trees. Duplicating decks, passes and Parquet on each attempt would add substantial file churn and storage costs.
+
+Keep controls, inputs and diagnostics in `wepp/runs/`, model results and passes in `wepp/output/` and report tables in `wepp/output/interchange/`. Preserve the existing project browser, downloads and archive behavior. Let the runners handle format and execution differences such as positional versus TOML controls, per-hill versus batch execution, and converted versus native Parquet. Expose the failing stage, hill when applicable and cause through the usual logs and job status. Preserve R7 batch failure reporting.
+
+**Proposed retry boundary.** Failure leaves the current files available in place for inspection, download and normal project archive. No automatic snapshot. A subsequent authorized rerun may replace the working files it normally owns. A no-prep rerun must preserve its prepared inputs. Retrying one downstream stage must preserve the other stage’s results. Catalog and report access never trigger cleanup.
+
+Before changing cleanup, inventory the exact paths subject to replacement and the failure details available in existing logs and job status after retry. Record any exception for loss of the only copy under the [artifact observability standard](../../../standards/artifact-observability-standard.md#required-design-and-review-gate) at the contract checkpoint. The decision against snapshots does not authorize additional deletion.
+
+For a new run, verify the outputs required by the requested stages against that run before marking it complete. A loss file alone can survive a later failure. Allow independent stages to use verified prerequisites as soon as available. Preserve access to historical runs without requiring new records retroactively. Test both engines before changing shared Fortran behavior.
+
 ## Native results and recovery
 
-R9 and R10 are agreed. R11 and R12 remain proposals from the [planning review](review-disposition.md#open-implementation-gates). Implementation evidence is pending.
+R9 and R10 are agreed. R11 has a shared direction with recovery details open. R12 remains a [planning review proposal](review-disposition.md#open-implementation-gates). Implementation evidence is pending.
 
 | Finding | Owner and required result | Failure control |
 | --- | --- | --- |
 | R9. Water balance and catalog | Forest supplies native results. WEPPpy verifies correct water-year summaries, ID mapping, MOFE area weighting and source freshness. Verify [catalog compatibility](#r9--parquet-schemas-and-catalog-compatibility) through both scan paths. Execute real queries on the original files. | Replay the [missing catalog fields and water balance failures](readiness.md#additional-checks-during-independent-review). A listing alone is insufficient. Avoid rewriting the source tables to make them readable. |
 | R10. Interchange preservation | Verify [discovery without regeneration](#r10--retire-automatic-interchange-regeneration) for both engines. Identify the producing attempt before migration or cleanup. Protect original Parquet and routing passes. | Remove or corrupt a manifest, change its major version, omit a required table and leave stale text. Require a recoverable error with original bytes intact. |
-| R11. Failed attempts | WEPPpy records the exact inputs, release, diagnostics, intermediate results and publication status. Keep attempts distinguishable through browser access, downloads and archive restore. | Fail before consolidation, during routing and after loss publication. Verify reports never treat partial or earlier output as fresh. Retry from clean staging and compare restored bytes. |
+| R11. Failed attempts | Apply [shared run and failure behavior](#r11--shared-run-and-failure-behavior) to equivalent Fortran and Rust cases. Verify status, browser access, downloads and archive restore. | Fail before consolidation, during routing and after loss publication. Verify reports never treat partial or earlier output as fresh. Check the failed state in place and through archive restore before retry. Verify retry uses a single working set. |
 | R12. Peaks and dates | Forest publishes `H.peak.parquet` with physical dates. WEPPpy preserves the separate five-minute estimate, existing pass peak and routed outlet peak. | Check an ineligible null, a dry zero with no start, a wet event, leap day and water-year rollover. Never substitute a reporting estimate for the routing input. |
 
 For R9, compare the exact post-merge producer with the deployed readers. Verify [the native summary](#r9--native-hillslope-water-balance) against the existing report schema and numerical results.
