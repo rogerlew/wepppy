@@ -1,0 +1,26 @@
+# Correctness and user experience review for WEPP-Forest Rust
+
+**Pending** as of 2026-12-18 00:50 UTC. No implementation reviewed. The independent reviewer must record their name, date, base, checkpoint and candidate revisions, affected contracts and direct evidence using the [review template](../../../prompt_templates/correctness_review_template.md). See [readiness](readiness.md) and the separate [security review](20261217_security_review.md).
+
+## User outcome and valid states
+
+Verify a compatible project can reload the chosen release, run both stages and see fresh reports. Exercise these states separately from the approved input combinations.
+
+| State | Required observation | Evidence |
+| --- | --- | --- |
+| Rust release absent | Existing projects and page remain usable | Pending |
+| Empty output directory | First execution produces a complete generation | Pending |
+| Populated project | Rerun and retry avoid stale results and preserve unrelated work | Pending |
+| Legacy executable or stored alias | Existing selection, positional controls and reports work | Pending |
+| Unavailable saved release | Page loads and offers correction. Invalid execution is blocked. | Pending |
+| Malformed metadata, hostile path or inconsistent pass | Bounded rejection and no false success | Pending |
+
+## Errors and artifact evidence
+
+For each reachable failure, cite the approved contract, user message, retained state and recovery test. Cover incompatible modes, no-prep mismatch, missing requested inputs, timeout, partial batch, routing failure and unreadable native tables. Verify optional output absence separately.
+
+Trace a real request through locked reload, TOML readback, exact consumed files, fresh HBP and direct tables, native derived products and displayed results. Record project and environment, comparisons, legacy control and highest supported completion claim. The [standalone probe](readiness.md#results) covers only a subset of these boundaries.
+
+## Findings and verdict
+
+Pending independent assessment. Record severity, evidence, owner, disposition and retest per finding. Hold closure until all medium and high findings are resolved.
