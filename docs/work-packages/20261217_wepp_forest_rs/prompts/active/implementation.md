@@ -11,7 +11,8 @@ A modeler should be able to choose a qualified Rust executable, reopen the proje
 - [x] 2026-12-18 00:51 UTC — Repeated the documented probe on fresh output and confirmed the same pass digest and consumer results.
 - [x] 2026-12-18 01:14 UTC — Recorded decisions from four independent planning reviews. See the [review record](../../artifacts/review-disposition.md).
 - [x] 2026-12-18 01:20 UTC — Recorded R1 approval for the initial release and provenance design.
-- [ ] 1. Resolve R2–R12, starting with Bootstrap controls. Complete the reviewed contract checkpoint.
+- [x] 2026-12-18 01:23 UTC — Recorded R2 initial Bootstrap support and generic validation.
+- [ ] 1. Resolve R3–R12, starting with no-prep workload sizing. Complete the reviewed contract checkpoint.
 - [ ] 2. Qualify the paired native consumers against original Forest artifacts.
 - [ ] 3. Implement and test preparation and execution on an isolated candidate.
 - [ ] 4. Wire NoDb, job finalization, reports and compatible selection.
@@ -30,6 +31,8 @@ On 2026-12-18 00:43 UTC the operator limited this turn to the scaffold and readi
 On 2026-12-18 01:14 UTC Codex accepted the four reviewers’ planning corrections. Keep the initial proof on generated inputs. Bootstrap no-prep needs a separate decision on protected controls and workload parsing. The scaffold review confers no contract or release approval.
 
 On 2026-12-18 01:20 UTC the operator approved [R1](../../artifacts/20261217_contract_decision.md) for the official `wepp_forest_rs_261218` Linux pair. Verify engine identity before applying the Fortran-only dependency check. Preserve all common runtime protections and defaults.
+
+On 2026-12-18 01:23 UTC the operator approved [R2](../../artifacts/20261217_contract_decision.md). Use generic file and control checks to avoid maintaining a second model schema in WEPPpy.
 
 ## Outcomes & Retrospective
 
@@ -51,7 +54,7 @@ Apply the approved R1 design. `docs/binary-lifecycle.md` and `wepp_runner/AGENTS
 
 The release requires explicit evidence at `tools/check_wepp_binary_provenance.sh` and `wepp_runner/wepp_runner.py::_assert_binary_runtime_provenance`. Define a Rust rule bound to a verified release and both exact roles. Preserve the system loader, dependency path, RPATH and Fortran library checks. Do not infer Rust from a missing dependency or use a bypass. Test both real binaries, an untrusted pair and a legacy control before discovery and at launch.
 
-Reconcile `docs/schemas/bootstrap-git-input-contract.md`, `docs/weppcloud-bootstrap-spec.md` and WRT-01 in the run input contract. Today `wepppy/weppcloud/bootstrap/pre_receive.py` protects only `.run` controls and `wepppy/rq/watershed_timeout.py` parses only `pw0.run`. Either reject Rust no-prep before mutation or enqueue, or qualify equivalent immutable `.run.toml` controls through the actual Git hook and validate bounded years and distinct hill count from the exact consumed control before any child is queued. Decide the TOML size limit explicitly. Preserve legacy 2 MiB handling. Test protected file changes, missing and malformed decks, files over the limit and conflicting controls, both no-prep pipelines, actual job timeout metadata and unchanged input bytes.
+Reconcile `docs/schemas/bootstrap-git-input-contract.md`, `docs/weppcloud-bootstrap-spec.md` and WRT-01 in the run input contract. Today `wepppy/weppcloud/bootstrap/pre_receive.py` protects only `.run` controls and `wepppy/rq/watershed_timeout.py` parses only `pw0.run`. Apply R2 to both no-prep pipelines. Protect generated `.run.toml` controls by identity through the actual Git hook and verify the admitted controls at execution. Preserve supported input edits and checked-out bytes. Use shared path checks for file references. Forest owns the model schema. Demonstrate that an added non-path parameter requires no Bootstrap validation change. Resolve R3 for bounded workload extraction before any child is queued. Decide the TOML size limit explicitly. Preserve legacy 2 MiB handling. Test protected file changes, missing and malformed decks, files over the limit and conflicting controls, both no-prep pipelines, actual job timeout metadata and unchanged input bytes.
 
 Inventory inputs, controls, passes, intermediate and partial work, diagnostics, release identity and results with visible attempt and archive paths in the domain contract. Follow `docs/standards/artifact-observability-standard.md`. Use the Daymet observed attempts in `tests/nodb/test_batch_daymet_multiple_contention.py` as a reference for failure visibility.
 
@@ -71,7 +74,7 @@ Today `wepppy/nodb/core/wepp_prep_service.py` and `wepppy/rq/wepp_rq_stage_prep.
 
 Follow `make_hillslope_runs` in the prep service and `Wepp._make_watershed_run`. Generate controls from the same prepared inputs. Check years, hill IDs, water balance, climate, management, slope, soil, optional parameter files, channel geometry, structure and requested reports. Read back TOML with `tomllib`. Resolve `inputs.soil` relative to the control for `_validate_run_soil_capacity`. Check the actual selected capacity and preserve the current soil validation. Match every `outputs.pass` to exactly one correct `inputs.hillslopes_block` entry by ID.
 
-For Forest 1.2.0 read back `pw0.str`, `pw0.chn`, `chan.inp`, channel management and `pw0.cli`. Require an unimpounded network, stable fallow channel management, parabolic MC4 (`ishape=2`, `ipeak=4`), normalized 600 seconds, zero constant channel inflow, `ichout` 1 or 3 and non-breakpoint channel forcing. Exercise a saved 300-second override without coercion. Require IDs 1 through N exactly once, matching `H<ID>.hbp` headers, calendars and compatible event layouts. Reject mixed daily and hourly histories.
+Use the following as release qualification cases. Avoid mirroring the model parser in Bootstrap. For Forest 1.2.0 read back `pw0.str`, `pw0.chn`, `chan.inp`, channel management and `pw0.cli`. Require an unimpounded network, stable fallow channel management, parabolic MC4 (`ishape=2`, `ipeak=4`), normalized 600 seconds, zero constant channel inflow, `ichout` 1 or 3 and non-breakpoint channel forcing. Exercise a saved 300-second override without coercion. Require IDs 1 through N exactly once, matching `H<ID>.hbp` headers, calendars and compatible event layouts. Reject mixed daily and hourly histories.
 
 Separate explicit WQ requests from inherited worker settings. The example commands reject any of `WEPP_WQ_CONFIG`, `WEPP_WQ_BUDGET_FILE`, `WEPP_WQ_CARBON_FILE`, `WEPP_WQ_SURFACE_FILE` and `WEPP_WQ_LAYER_FILE`. For non-WQ runs isolate all five in the child environment only. Test each and preserve legacy WQ. Decide legacy phosphorus independently because `Wepp.has_phosphorus` reads settings and a file while Forest loss pollutant fields are null.
 
@@ -132,3 +135,5 @@ Revision 2026-12-18 00:49 UTC — Initial plan reflects the scoped handoff and t
 Revision 2026-12-18 01:14 UTC — Incorporated independent scaffold reviews to cover actual launch, publication, recovery and user-facing acceptance boundaries.
 
 Revision 2026-12-18 01:20 UTC — Recorded the approved initial release and Rust provenance rules. Qualification remains pending.
+
+Revision 2026-12-18 01:23 UTC — Included Bootstrap in initial scope and separated generic control protection from Forest schema validation.

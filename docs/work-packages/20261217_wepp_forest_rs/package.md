@@ -6,7 +6,7 @@
 
 A modeler should be able to select a qualified WEPP-Forest Rust release on a compatible project, reload it, run hillslopes and route their output through a watershed, then open the usual reports. Existing saved releases, defaults and historical results must remain usable.
 
-The operator requested planning, readiness testing and independent review. The proposed first qualification case is a continuous metric, hourly, rainfed project with one overland flow element (OFE) per hillslope and an unimpounded watershed. Use parabolic MC4 channels, a 600-second step, zero constant channel base inflow, peak or timestep output and non-breakpoint channel climate. The operator approved the 1.2.0 Linux pair as the [initial integration target under R1](artifacts/20261217_contract_decision.md). This fixture bounds the first proof. The supported mode matrix remains open.
+The operator requested planning, readiness testing and independent review. The proposed first qualification case is a continuous metric, hourly, rainfed project with one overland flow element (OFE) per hillslope and an unimpounded watershed. Use parabolic MC4 channels, a 600-second step, zero constant channel base inflow, peak or timestep output and non-breakpoint channel climate. The operator approved the 1.2.0 Linux pair as the [initial integration target under R1](artifacts/20261217_contract_decision.md). The operator also approved initial Bootstrap no-prep support with generic control and file checks under R2. The remaining mode decisions are open.
 
 ## Why this needs coordinated work
 
@@ -18,7 +18,7 @@ The packaged wepppyo3 reader rejects hourly HBP 2.2. New source reads it for dai
 
 Reuse the locked `Wepp.wepp_bin` selection. Propose no new NoDb key, payload, queue edge or existing column change. Keep positional releases on their current path. Decide how to expose capabilities, handle incompatible saved choices, preserve no-prep behavior and publish fresh outputs before changing code. Validate both new and existing projects from the rendered page through reload, exact prepared files, model outputs and reports.
 
-Assess daily balance, multiple OFEs, special climate modes, single storms, batches, flowpaths, irrigation, ponds, uploaded inputs, WQ, legacy phosphorus, SWAT recall, Roads, AgFields, Bootstrap no-prep and Omni separately. Record supported, rejected and deferred combinations. Never silently substitute a binary, drop a requested output or convert interval events to a coarser routing input.
+Assess daily balance, multiple OFEs, special climate modes, single storms, batches, flowpaths, irrigation, ponds, uploaded inputs, WQ, legacy phosphorus, SWAT recall, Roads, AgFields and Omni separately. Record supported, rejected and deferred combinations. Never silently substitute a binary, drop a requested output or convert interval events to a coarser routing input.
 
 ## Complexity budget and exclusions
 
