@@ -15,6 +15,16 @@ and [ADR-0031](../../adrs/ADR-0031-fork-destination-readiness-retry-budget.md)
 continue to govern shared behavior. Authorization, CSRF, job arguments, queue
 topology, copy/reset execution, and the readiness retry budget remain unchanged.
 
+## Active source projects
+
+FORK-ACTIVE-01, 2026-12-18. Verified locally.
+
+The console remains accessible while tasks run. All fork options and target
+types use the [source admission rule](../../schemas/rq-response-contract.md#active-source-projects).
+Show the server's conflict message on refusal and allow a fresh submission
+after tasks finish. Do not start tracking a new job on rejection. Skipping
+outputs still requires copying under the source lock.
+
 ## Option availability
 
 The server resolves current source state when rendering the console. It must

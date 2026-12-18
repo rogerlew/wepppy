@@ -1,4 +1,4 @@
-"""Admission transaction for opted-in input builds; legacy routes remain unchanged."""
+"""Shared project activity checks and admission for opted-in input builds."""
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -16,7 +16,13 @@ from wepppy.runtime_paths.thaw_freeze import maintenance_lock
 from wepppy.wepp.single_input import MAX_SOURCE_BYTES, SingleInputError
 
 
-def require_idle(prep, connection):
+def require_idle(
+    prep,
+    connection,
+    *,
+    include_deferred: bool = True,
+    conflict_message: str = "Project work is active; retry the input build after it finishes.",
+):
     """Inspect receipts and descendants without canceling or replacing work."""
     pending = list(prep.get_rq_job_ids().values())
     archive_job = prep.get_archive_job_id()
@@ -32,12 +38,20 @@ def require_idle(prep, connection):
             raise RqSubmissionConflict("Cannot verify that the project is idle.")
         try:
             job = Job.fetch(job_id, connection=connection)
-        except NoSuchJobError:
+        except NoSuchJobError as exc:
+            # RQ also reports a surviving hash without job data as missing.
+            if connection.exists(Job.key_for(job_id)):
+                raise RqSubmissionConflict("Cannot verify that the project is idle.") from exc
             continue
-        status = job.get_status(refresh=True)
+        # A later status read could pair a finished parent with stale child IDs.
+        status = job.get_status(refresh=False)
         status = getattr(status, "value", status)
-        if status not in {"finished", "failed", "stopped", "canceled"}:
-            raise RqSubmissionConflict("Project work is active; retry the input build after it finishes.")
+        # Ordinary forks can follow a failed build with stranded deferred jobs.
+        # Still visit their descendants in case another branch is running.
+        if status not in {"finished", "failed", "stopped", "canceled"} and (
+            include_deferred or status != "deferred"
+        ):
+            raise RqSubmissionConflict(conflict_message)
         pending.extend(value for key, value in (job.meta or {}).items() if key.startswith("jobs:"))
         for raw in connection.smembers(job.dependents_key):
             pending.append(raw.decode() if isinstance(raw, bytes) else str(raw))

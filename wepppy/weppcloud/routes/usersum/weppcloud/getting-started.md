@@ -217,6 +217,10 @@ The **Fork** button in the header creates a complete copy of your project under 
 - **Create a baseline copy** before making changes
 - **Share a starting point** with a colleague
 
+Wait for WEPP and other project tasks to finish before you fork, even if you
+plan to skip model outputs. If the fork console reports active tasks, your work
+continues and no copy starts. Try **Fork** again when the tasks finish.
+
 When forking, you also have the option to **Undisturbify** — this creates the copy, removes fire-related disturbance data (burn severity maps and fire-modified soils/landuse), resets the project to undisturbed baseline conditions, and reruns WEPP. This lets you quickly set up a "before fire" comparison scenario from an existing post-fire project.
 
 Wait for the fork console to confirm completion before opening the new run's

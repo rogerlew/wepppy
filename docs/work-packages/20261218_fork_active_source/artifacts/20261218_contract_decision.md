@@ -1,0 +1,9 @@
+# FORK-ACTIVE-01 decision, 2026-12-18
+
+Base `932ad0b3c1e8e1c964e5b5e712fc5966dab4477f`. The operator explicitly requested “let's make fork reject starting jobs if the project has active tasks running”. This is a bounded change to intended admission behavior. A finished WEPP root with a running hillslope child exposed the hazard of assuming that a source could be copied.
+
+Amend docs/schemas/rq-response-contract.md and docs/ui-docs/contracts/fork-console-contract.md under “Active source projects”. Preserve docs/schemas/single-user-defined-inputs-contract.md idle checks, rq-controller-state-contract.md success results, rq-engine-agent-api-contract.md access, and request-payload-contract.md booleans. No change to workers, queue wiring, copy flags, destination recovery or page availability.
+
+Check after access and input validation under both submission leases. Reject recorded queued, started and scheduled work including descendants, and running tasks identified with the source even without a receipt. No source cancellation, destination preparation or job disclosure. All option combinations and both generated and specified destinations use this rule. Terminal, empty, absent and expired records alone allow ordinary forks. Deferred-only remnants behind a failure cannot run and must not obstruct recovery. Existing stricter single-input protections remain. Malformed or unknown live state must not silently authorize a copy.
+
+High security triage for a public handler. Test an authorized active child, a running task without a receipt, an unrelated task, terminal and stale receipts, stricter checks and retry with real RQ records. Verify denial precedes mutation, existing access checks and destination recovery still apply, and errors use the canonical envelope. Implementation pending independent reviews and checkpoint.
