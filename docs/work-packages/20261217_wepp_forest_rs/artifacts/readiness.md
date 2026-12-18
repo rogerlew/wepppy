@@ -240,3 +240,14 @@ The current `wepppy/wepp/interchange/totalwatsed3.py` takes `H.pass.parquet`, `H
 On 2026-12-18 at 05:06 UTC at `afbc17644`, a synthetic `WeppTopTranslator` with Topaz hillslopes `[22,23,31,32,33,41,42,43]` and network `{24:[34,44],34:[],44:[]}` exercised the real `_channel_wepp_ids` in `wepppy/wepp/interchange/watershed_totalwatsed_export.py`. Channels 34 and 44 selected WEPP hills 3–5 and 6–8. Channel 24 selected 1–8 including its two local hills.
 
 A second probe used empty pass and water placeholders in a temporary interchange directory and intercepted `call_wepppyo3_interchange` before any native read or write. `run_totalwatsed3` passed the same `wepp/output/interchange/totalwatsed3.parquet` destination for the full run and both tributary subsets. The test double in `tests/wepp/interchange/test_watershed_totalwatsed_export.py` uses different files per channel. This establishes a destination collision risk. No numerical aggregation, file overwrite or DSS generation was tested.
+
+## Water year summary reference
+
+On 2026-12-18 at 05:09 UTC, the verified 1.2.0 Linux hillslope role ran `examples/run-files/p1.run.toml` with WQ environment variables unset. The original `H.wat.parquet` contained one OFE, area 92,690.36 m² and 365 days. Grouping by calendar year plus one for October through December gave the following sums in mm.
+
+| Water year | Days | P | Dp | Q | latqcc | Ep + Es + Er |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 273 | 361.6000 | 1.0526 | 36.6665 | 55.8871 | 325.8482 |
+| 2 | 92 | 59.8000 | 0 | 0 | 0 | 52.1798 |
+
+For comparison only, write a PyArrow copy of the daily table to scratch. Run the pinned `fd01cc0` extension’s `hillslope_watbal_to_parquet` on that copy with mapping `{1: 11}`. The two rows had marker `mofe-water-v2`. All ten unrounded values matched independent `math.fsum` totals from the original daily rows exactly. This establishes a single-OFE reference. Direct reading by the pinned extension remains blocked. Multi-OFE equivalence and the proposed Forest writer have yet to be tested.

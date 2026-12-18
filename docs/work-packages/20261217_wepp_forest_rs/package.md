@@ -24,6 +24,8 @@ Specify the optional `.wq` path in each hillslope run file under [R6](artifacts/
 
 The [R7 batch runner](artifacts/20261217_contract_decision.md) uses one Forest `hillslopes` invocation per selected set. Keep controls and inputs in `wepp/runs`, routing passes in `wepp/output` and combined tables in `wepp/output/interchange`. Forest owns bounded parallel execution, live progress within hills and during finalization, deterministic consolidation and native TotalWatSed3 production. Use [one calculation with two interfaces](artifacts/20261217_contract_decision.md#totalwatsed3-interfaces-and-rq-dependencies). RQ uses the standalone Forest command so routing can start independently of aggregation. Inline aggregation remains available to direct batch callers. Keep Fortran TotalWatSed3 in wepppyo3. Support the existing WEPPpy WaTAR workflow with Rust outputs. Defer WaTAR-specific TotalWatSed3 recalculation and porting the ash model itself to Forest.
 
+Forest also supplies [annual hillslope water balance](artifacts/20261217_contract_decision.md#r9--native-hillslope-water-balance) by WEPP ID and water year during consolidation. WEPPpy maps Topaz IDs and preserves the existing reports. Keep the daily water data for other consumers.
+
 ### Initial qualification matrix
 
 | Combination | Planning disposition |

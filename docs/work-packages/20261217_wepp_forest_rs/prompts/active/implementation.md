@@ -31,6 +31,7 @@ A modeler should be able to choose a qualified Rust executable, reopen the proje
 - [x] 2026-12-18 04:57 UTC — Specified observable Rust progress and deferred WaTAR-specific TotalWatSed3 recalculation and Rust SWAT recall.
 - [x] 2026-12-18 05:03 UTC — Recorded both TotalWatSed3 interfaces and verified the existing RQ dependency split in source.
 - [x] 2026-12-18 05:06 UTC — Confirmed channel subset support and probed current upstream mapping and destination selection.
+- [x] 2026-12-18 05:09 UTC — Recorded Forest ownership of annual hillslope water balance and checked ten single-OFE reference values.
 - [ ] Before WEPPpy implementation, verify the pending merge on Forest `main`, qualify the enhanced native release and record its exact identity.
 - [ ] 1. Reconcile the released R6 and R7 interfaces, specify subset arguments and progress details, verify the R8 exclusion and incorporate the R9–R12 acceptance cases. Complete the reviewed contract checkpoint.
 - [ ] 2. Validate released native outputs and their WEPPpy consumers.
@@ -65,6 +66,8 @@ The [batch progress probe](../../artifacts/readiness.md#batch-progress-probe) co
 The [RQ dependency check](../../artifacts/readiness.md#rq-dependency-check) found that both full pipelines already allow routing and summary production to overlap. Computing TotalWatSed3 unconditionally inside the queued hillslope process would serialize them.
 
 The [channel subset probe](../../artifacts/readiness.md#channel-subset-probe) confirmed upstream ID translation and a shared destination for current full and subset requests. The existing export test double uses separate paths.
+
+The [water-year reference](../../artifacts/readiness.md#water-year-summary-reference) spans two partial water years. Annual values retain both. Existing multi-OFE rules distinguish terminal physical runoff from the PASS export and weight lateral flow differently from runoff.
 
 ## Decision Log
 
@@ -114,9 +117,11 @@ On 2026-12-18 at 05:03 UTC the operator selected [both TotalWatSed3 interfaces](
 
 On 2026-12-18 at 05:06 UTC the operator selected [channel subsets](../../artifacts/20261217_contract_decision.md#channel-subsets-for-dss-export) through the standalone command. WEPPpy resolves the contributing hillslopes and Forest writes each selection to a distinct destination.
 
+On 2026-12-18 at 05:09 UTC the operator approved [R9 native water balance](../../artifacts/20261217_contract_decision.md#r9--native-hillslope-water-balance). Forest calculates per-hill water-year rows during consolidation. WEPPpy owns mapping, caching and presentation.
+
 ## Outcomes & Retrospective
 
-The CLI connected a fresh pass to a watershed and wrote 20 tables. The development build passed 23 selected Rust tests and seven native Python writer tests. The original outputs exposed a separate reader failure. Review added negative controls for unsupported modes, failure recovery and missing catalog fields. The WQ and multiple-failure probes identify required Forest changes. The copied deck control establishes a baseline for testing input selection and report consistency. Legacy phosphorus implementation is outside this package. WQ output selection and the default six fluxes are settled. Native mapping, detail semantics and performance qualification remain open. The inventory rehearsal isolated the exact six WQ replacements. Binary removal and Palouse integration remain implementation work. The release must expose work completed within a hill and during consolidation. Stall thresholds and automatic recovery remain undecided. The RQ split is established in source. Concurrent execution, retry isolation and equivalent outputs remain to be proven. Channel subsets are in scope. End-to-end DSS readback and destination isolation remain unverified. No production behavior changed. This scaffold cannot count as implemented or wired. Start with the Forest prerequisite after the merge when implementation is authorized.
+The CLI connected a fresh pass to a watershed and wrote 20 tables. The development build passed 23 selected Rust tests and seven native Python writer tests. The original outputs exposed a separate reader failure. Review added negative controls for unsupported modes, failure recovery and missing catalog fields. The WQ and multiple-failure probes identify required Forest changes. The copied deck control establishes a baseline for testing input selection and report consistency. Legacy phosphorus implementation is outside this package. WQ output selection and the default six fluxes are settled. Native mapping, detail semantics and performance qualification remain open. The inventory rehearsal isolated the exact six WQ replacements. Binary removal and Palouse integration remain implementation work. The release must expose work completed within a hill and during consolidation. Stall thresholds and automatic recovery remain undecided. The RQ split is established in source. Concurrent execution, retry isolation and equivalent outputs remain to be proven. Channel subsets are in scope. End-to-end DSS readback and destination isolation remain unverified. The single-OFE reference is available for native qualification. The full catalog scan still needs a separate fix. No production behavior changed. This scaffold cannot count as implemented or wired. Start with the Forest prerequisite after the merge when implementation is authorized.
 
 ## Context and orientation
 
@@ -144,6 +149,8 @@ During consolidation preserve every emitted measure and requested OFE and layer 
 
 Replace early returns for individual control and simulation failures. Repeat the four-hill probe with one and multiple threads. Require attempts for all four, success for 2 and 4, both failures reported with causes, a nonzero final exit and no published generation. Repeat with malformed TOML and an invalid WQ reference. Check final counts and the full failure list from the CLI. Verify cancellation and batch-wide failure report outstanding work accurately.
 
+Accumulate water-year results alongside `src/continuous/parquet.rs` daily WAT writes. Use the [R9 contract](../../artifacts/20261217_contract_decision.md#r9--native-hillslope-water-balance) and `wepp_interchange/src/hillslope_watbal.rs` at `fd01cc0` as references. Verify all five measures, geometry, water-year rollover, subthreshold events, unequal OFEs, missing terminal observations and serial versus parallel output. Publish the summary with the hillslope generation even when inline TotalWatSed3 is off.
+
 Implement one Forest TotalWatSed3 calculation. Support inline batch publication and standalone `totalwatsed3` on the same consolidated inputs. Test both on equivalent fresh attempts, including explicit and omitted groundwater inputs. Verify the standalone command works without watershed preparation and writes only its result. Test overlap with watershed publication, interrupted writes and a summary-only retry. Use the R7 source reference and WEPPpy’s `tests/wepp/interchange/test_totalwatsed3.py` to define matched controls. Track any fork explicitly. Preserve date keys, schema metadata, units, null handling, single and multiple OFE weighting, configured groundwater and sediment accounting. Verify that groundwater is counted once. Compare native values against independent expected results on common fixtures. The historical count of 20 tables and old pass digest apply to the original example only. Verify the revised release’s complete inventory separately.
 
 Add optional hillslope selection and a distinct subset output destination to standalone `totalwatsed3`. Check coverage, units, groundwater history and overlapping upstream selections. Compare a full outlet selection with the original full result. Test empty and unknown IDs, alias rejection, concurrent runs and isolated failures.
@@ -153,6 +160,8 @@ Follow the Forest release checklist and retain the candidate evidence. Pass the 
 ### 1. Agree on the WEPPpy contract before implementation
 
 Start from the readiness identities and record the actual base. Use `docs/standards/contract-first-change-standard.md`. Complete `artifacts/20261217_contract_decision.md` with the exact change, alternatives, operator approval, valid states and tests. Reconcile `docs/schemas/wepp-executable-selection-contract.md`, `docs/ui-docs/contracts/wepp-exec-version-selection-contract.md`, `docs/schemas/wepp-run-input-contract.md` and applicable project-owned config, soil, pass, WQ, output scope, persistence and RQ contracts. Define direct dataset ownership, calendar mapping, invalidation, no-prep and rerun semantics. Compare the mode list in [the package](../../package.md) against both roles and downstream consumers. State how to correct an unsupported choice without blocking page load.
+
+Reconcile `docs/schemas/hillslope-water-aggregation-contract.md`, `docs/schemas/report-cache-freshness-contract.md` and `docs/schemas/output-scope-contract.md` for the R9 native source. Preserve the established formulas and mapped report schema.
 
 For R6 reconcile `docs/schemas/wepp-wq-daily-chemistry.md` and `docs/ui-docs/contracts/gl-dashboard-wepp-wq.md` with ADR-0163. Define schema identity, the six defaults, requested measures, reporting levels, units, missing values and coverage. Specify how to distinguish hillslope, OFE and layer records in one file, including mixed selections. Document approved aggregation formulas under the parameterization ADR standard. State explicitly that the detailed Fortran WQ layout receives no compatibility reader.
 
@@ -197,6 +206,8 @@ In the run service and runner, use argument vectors matching the interfaces belo
 Consume progress during execution and publish concise updates through existing status and logging paths. Test a healthy batch longer than the old per-hill limit, a stuck hill alongside advancing peers, unchanged or out-of-order messages, slow consolidation and interruption. Retain the last completed work on failure. Avoid inherited Fortran timeouts and automatic retries based on elapsed time. Check cancellation and the enclosing job deadline independently.
 
 ### 4. Wire the result into the normal workflow
+
+For Rust, have `HillslopeWatbalReport` and `_run_hillslope_watbal_rq` use the compact native summary. Verify the aggregation marker, attempt identity, source coverage, area and mapping before cache publication. Check changed mappings, corrupt or stale summaries and scope isolation. Compare the HTML and exported annual averages using the existing divisor and the area-weighted watershed years. Confirm the report does not aggregate the full daily table again. Preserve the Fortran reader.
 
 Keep Rust chemistry preflight and reporting bound to the executed controls and verified outputs. Check `wepppy/wepp/interchange/hill_interchange.py`, `hill_chemistry.py` and `wepppy/wepp/reports/agriculture_fertilizer.py` for scans, constructed names or positional reads. Verify that unrelated files cannot require a chemistry writer or introduce a hill into a report. Use the new output schema for both default and detailed Rust runs.
 
@@ -305,3 +316,5 @@ Revision 2026-12-18 04:57 UTC — Replace the per-hill timeout proposal with obs
 Revision 2026-12-18 05:03 UTC — Approved two Forest TotalWatSed3 interfaces with independent watershed and aggregation scheduling in RQ.
 
 Revision 2026-12-18 05:06 UTC — Added channel subsets to standalone TotalWatSed3 and recorded the current destination collision risk.
+
+Revision 2026-12-18 05:09 UTC — Added the Forest water-year summary and the WEPPpy report and cache checks.
