@@ -1,6 +1,6 @@
 # Tracker for WEPP-Forest Rust support
 
-**2026-12-18 05:03 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
+**2026-12-18 05:06 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
 
 ## Status
 
@@ -12,7 +12,7 @@ Planning only. The [Forest release](artifacts/forest-release-plan.md) follows th
 | --- | --- | --- |
 | 0. Establish baseline | WEPPpy | Done. Released Linux pair, example output, installed extension, pinned package and isolated source build compared. |
 | Forest prerequisite | Forest | Wait for the pending merge, verify the actual revision, then implement run files, WQ, batch and native consolidation. Hand off the tested bundle and evidence. |
-| 1. Decide scope and contracts | Operator and WEPPpy | R1–R8 recorded. Resolve progress details and channel subsets under R7. Reconcile the enhanced release with the mode matrix and R9–R12 criteria. Record reviewed ancestor revision. |
+| 1. Decide scope and contracts | Operator and WEPPpy | R1–R8 recorded. Specify R7 progress and channel subset arguments. Reconcile the enhanced release with the mode matrix and R9–R12 criteria. Record reviewed ancestor revision. |
 | 2. Qualify native outputs | Forest and WEPPpy | Verify the released batch, both TotalWatSed3 interfaces, water balance and catalog schemas. Preserve Fortran interchange regression coverage. |
 | 3. Prepare and run | Runner and NoDb | Pending. Replace six WQ beta pairs and update both Palouse presets under R1. Resolve both libgfortran checks and verify metadata dispatch, serialized inputs, connected passes, fresh outputs and legacy regressions. |
 | 4. Wire reports and jobs | WEPPpy | Pending. Verify independent routing and aggregation, direct output consumption, reruns, catalog and real page. |
@@ -20,7 +20,9 @@ Planning only. The [Forest release](artifacts/forest-release-plan.md) follows th
 
 ## Decisions and risks
 
-- **2026-12-18 05:03 UTC** — Operator approved [inline and standalone TotalWatSed3](artifacts/20261217_contract_decision.md#totalwatsed3-interfaces-and-rq-dependencies). RQ uses the standalone command. Routing can start once hillslopes and any required watershed preparation finish. Channel subsets remain open.
+- **2026-12-18 05:06 UTC** — Operator approved [channel subsets for DSS](artifacts/20261217_contract_decision.md#channel-subsets-for-dss-export). Pass upstream WEPP hillslope IDs to standalone Forest TotalWatSed3 and keep each subset separate from the full-run summary.
+
+- **2026-12-18 05:03 UTC** — Operator approved [inline and standalone TotalWatSed3](artifacts/20261217_contract_decision.md#totalwatsed3-interfaces-and-rq-dependencies). RQ uses the standalone command. Routing can start once hillslopes and any required watershed preparation finish.
 
 - **2026-12-18 04:57 UTC** — Operator requested [live batch progress](artifacts/20261217_contract_decision.md#batch-supervision-and-later-aggregation) and deferred [Rust post-ash TotalWatSed3](artifacts/20261217_contract_decision.md#watar-compatibility-and-deferred-native-model) and [SWAT recall](artifacts/20261217_contract_decision.md#r8--swat-recall). Preserve initial batch aggregation, existing WaTAR inputs and Fortran behavior.
 
@@ -79,6 +81,8 @@ Planning only. The [Forest release](artifacts/forest-release-plan.md) follows th
 **2026-12-18 04:55 UTC** — [Batch progress probe](artifacts/readiness.md#batch-progress-probe) confirmed 1.2.0 completed both hills with zero bytes on either process stream.
 
 **2026-12-18 05:03 UTC** — [RQ source inspection](artifacts/readiness.md#rq-dependency-check) confirmed that prepared and no-prep pipelines already schedule independent branches. Prove overlap and failure isolation on the actual workers during implementation.
+
+**2026-12-18 05:06 UTC** — [Channel subset probe](artifacts/readiness.md#channel-subset-probe) confirmed tributary and outlet membership and the current shared output path. Actual DSS and concurrent publication tests remain pending.
 
 ## Handoff
 

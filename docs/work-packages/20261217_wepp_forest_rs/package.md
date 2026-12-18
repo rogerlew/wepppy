@@ -29,7 +29,7 @@ The [R7 batch runner](artifacts/20261217_contract_decision.md) uses one Forest `
 | Combination | Planning disposition |
 | --- | --- |
 | Continuous single and multiple OFEs | Verify the connected baseline first, then multiple OFEs, both water balances, WQ on and off, and the two Palouse presets. Cover preparation, full no-prep and watershed-only no-prep. |
-| WQ, WaTAR and derived reports | Verify the six daily hillslope fluxes from NoDb, explicit detailed deck outputs and WaTAR water inputs. Defer post-ash recalculation. Channel subsets remain open. Keep native WaTAR physics and legacy phosphorus deferred. |
+| WQ, WaTAR and derived reports | Verify the six daily hillslope fluxes from NoDb, explicit detailed deck outputs and WaTAR water inputs. Defer post-ash recalculation. Support [channel subsets for DSS export](artifacts/20261217_contract_decision.md#channel-subsets-for-dss-export) with isolated output paths. Keep native WaTAR physics and legacy phosphorus deferred. |
 | SWAT recall and weighted AgFields routing | [SWAT recall](artifacts/20261217_contract_decision.md#r8--swat-recall) is deferred for Rust. Preserve Fortran recall. Weighted AgFields needs its own lossless routing qualification. Never use stale ASCII or daily summaries in place of interval passes. |
 | Other workflows | Qualify single storms, flowpaths, specialized climates, irrigation, impoundments, uploads, Roads, Omni and project batches against the actual release before advertising support. Track individual results separately. |
 

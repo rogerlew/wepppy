@@ -30,8 +30,9 @@ A modeler should be able to choose a qualified Rust executable, reopen the proje
 - [x] 2026-12-18 04:52 UTC — Sequenced the pending Forest merge, native release, then WEPPpy integration. Added the [release handoff](../../artifacts/forest-release-plan.md).
 - [x] 2026-12-18 04:57 UTC — Specified observable Rust progress and deferred WaTAR-specific TotalWatSed3 recalculation and Rust SWAT recall.
 - [x] 2026-12-18 05:03 UTC — Recorded both TotalWatSed3 interfaces and verified the existing RQ dependency split in source.
+- [x] 2026-12-18 05:06 UTC — Confirmed channel subset support and probed current upstream mapping and destination selection.
 - [ ] Before WEPPpy implementation, verify the pending merge on Forest `main`, qualify the enhanced native release and record its exact identity.
-- [ ] 1. Reconcile the released R6 and R7 interfaces, resolve channel subsets and progress details, verify the R8 exclusion and incorporate the R9–R12 acceptance cases. Complete the reviewed contract checkpoint.
+- [ ] 1. Reconcile the released R6 and R7 interfaces, specify subset arguments and progress details, verify the R8 exclusion and incorporate the R9–R12 acceptance cases. Complete the reviewed contract checkpoint.
 - [ ] 2. Validate released native outputs and their WEPPpy consumers.
 - [ ] 3. Implement and test preparation and execution on an isolated candidate.
 - [ ] 4. Wire NoDb, job finalization, reports and compatible selection.
@@ -62,6 +63,8 @@ The pre-merge Forest worktree starts at `6abb51b`. Several branches are active. 
 The [batch progress probe](../../artifacts/readiness.md#batch-progress-probe) confirmed that the 1.2.0 two-hill batch produced both passes with empty stdout and stderr. Hill completion counts alone would leave the runner blind during a long simulation or finalization.
 
 The [RQ dependency check](../../artifacts/readiness.md#rq-dependency-check) found that both full pipelines already allow routing and summary production to overlap. Computing TotalWatSed3 unconditionally inside the queued hillslope process would serialize them.
+
+The [channel subset probe](../../artifacts/readiness.md#channel-subset-probe) confirmed upstream ID translation and a shared destination for current full and subset requests. The existing export test double uses separate paths.
 
 ## Decision Log
 
@@ -109,9 +112,11 @@ On 2026-12-18 at 04:55–04:57 UTC the operator requested [visible batch progres
 
 On 2026-12-18 at 05:03 UTC the operator selected [both TotalWatSed3 interfaces](../../artifacts/20261217_contract_decision.md#totalwatsed3-interfaces-and-rq-dependencies). Keep one calculation in Forest and run it in the existing separate RQ task so watershed execution can start independently.
 
+On 2026-12-18 at 05:06 UTC the operator selected [channel subsets](../../artifacts/20261217_contract_decision.md#channel-subsets-for-dss-export) through the standalone command. WEPPpy resolves the contributing hillslopes and Forest writes each selection to a distinct destination.
+
 ## Outcomes & Retrospective
 
-The CLI connected a fresh pass to a watershed and wrote 20 tables. The development build passed 23 selected Rust tests and seven native Python writer tests. The original outputs exposed a separate reader failure. Review added negative controls for unsupported modes, failure recovery and missing catalog fields. The WQ and multiple-failure probes identify required Forest changes. The copied deck control establishes a baseline for testing input selection and report consistency. Legacy phosphorus implementation is outside this package. WQ output selection and the default six fluxes are settled. Native mapping, detail semantics and performance qualification remain open. The inventory rehearsal isolated the exact six WQ replacements. Binary removal and Palouse integration remain implementation work. The release must expose work completed within a hill and during consolidation. Stall thresholds and automatic recovery remain undecided. The RQ split is established in source. Concurrent execution, retry isolation and equivalent outputs remain to be proven. No production behavior changed. This scaffold cannot count as implemented or wired. Start with the Forest prerequisite after the merge when implementation is authorized.
+The CLI connected a fresh pass to a watershed and wrote 20 tables. The development build passed 23 selected Rust tests and seven native Python writer tests. The original outputs exposed a separate reader failure. Review added negative controls for unsupported modes, failure recovery and missing catalog fields. The WQ and multiple-failure probes identify required Forest changes. The copied deck control establishes a baseline for testing input selection and report consistency. Legacy phosphorus implementation is outside this package. WQ output selection and the default six fluxes are settled. Native mapping, detail semantics and performance qualification remain open. The inventory rehearsal isolated the exact six WQ replacements. Binary removal and Palouse integration remain implementation work. The release must expose work completed within a hill and during consolidation. Stall thresholds and automatic recovery remain undecided. The RQ split is established in source. Concurrent execution, retry isolation and equivalent outputs remain to be proven. Channel subsets are in scope. End-to-end DSS readback and destination isolation remain unverified. No production behavior changed. This scaffold cannot count as implemented or wired. Start with the Forest prerequisite after the merge when implementation is authorized.
 
 ## Context and orientation
 
@@ -140,6 +145,8 @@ During consolidation preserve every emitted measure and requested OFE and layer 
 Replace early returns for individual control and simulation failures. Repeat the four-hill probe with one and multiple threads. Require attempts for all four, success for 2 and 4, both failures reported with causes, a nonzero final exit and no published generation. Repeat with malformed TOML and an invalid WQ reference. Check final counts and the full failure list from the CLI. Verify cancellation and batch-wide failure report outstanding work accurately.
 
 Implement one Forest TotalWatSed3 calculation. Support inline batch publication and standalone `totalwatsed3` on the same consolidated inputs. Test both on equivalent fresh attempts, including explicit and omitted groundwater inputs. Verify the standalone command works without watershed preparation and writes only its result. Test overlap with watershed publication, interrupted writes and a summary-only retry. Use the R7 source reference and WEPPpy’s `tests/wepp/interchange/test_totalwatsed3.py` to define matched controls. Track any fork explicitly. Preserve date keys, schema metadata, units, null handling, single and multiple OFE weighting, configured groundwater and sediment accounting. Verify that groundwater is counted once. Compare native values against independent expected results on common fixtures. The historical count of 20 tables and old pass digest apply to the original example only. Verify the revised release’s complete inventory separately.
+
+Add optional hillslope selection and a distinct subset output destination to standalone `totalwatsed3`. Check coverage, units, groundwater history and overlapping upstream selections. Compare a full outlet selection with the original full result. Test empty and unknown IDs, alias rejection, concurrent runs and isolated failures.
 
 Follow the Forest release checklist and retain the candidate evidence. Pass the release identities and fixtures to the WEPPpy contract review. Keep distribution and deployment separate.
 
@@ -199,7 +206,7 @@ For Rust RQ runs, finish `_run_hillslopes_rq` after verifying native hillslope t
 
 Test with at least two available workers. Hold the standalone command before publication and prove routing starts. Reverse completion order, fail each branch separately and retry only aggregation against unchanged source data. Check artifact hashes, job statuses, return-period dependencies and final completion. Cover a failed hillslope batch, hillslope-only and watershed-only jobs. Record actual job trees and confirm that the separate command never consumes a different attempt.
 
-Trace partitioned DSS exports in `wepppy/wepp/interchange/watershed_totalwatsed_export.py`, Observed, Roads, AgFields and migration consumers. Channel subset support remains open. Verify any subset export preserves the full result.
+In `wepppy/wepp/interchange/watershed_totalwatsed_export.py` use the admitted attempt’s mapping and network to translate Topaz channel selections to unique upstream WEPP hillslope IDs. Dispatch Rust subsets through `wepp_rs_runner`. Preserve the existing Fortran producer. Exercise `Wepp._export_partitioned_totalwatsed2_dss` and `post_dss_export_rq` with actual aggregation. Check date filtering after baseflow calculation, DSS series and units, sediment CSV and ZIP contents. Keep routed `chanout_dss_export` distinct. Extend `tests/wepp/interchange/test_watershed_totalwatsed_export.py` beyond its fake per-channel writer. Hash the full summary before and after subset processing and verify other channel results survive failures. Trace Observed, Roads, AgFields and migration consumers separately.
 
 Qualify existing WaTAR in `wepppy/nodb/mods/ash_transport/ash.py` and `wepppy/nodb/batch_runner.py` with fresh Forest output. Test daily water and provenance binding, ash transport, AshPost and the displayed ash report. In `wepppy/rq/project_rq.py::run_ash_rq` preserve the Fortran refresh. For Rust, verify no post-ash TotalWatSed3 computation occurs, the original summary stays byte-identical and reports never present stale ash values. Native ash physics and Rust post-ash TotalWatSed3 support are deferred.
 
@@ -296,3 +303,5 @@ Revision 2026-12-18 04:53 UTC — Made the post-merge Forest release the first d
 Revision 2026-12-18 04:57 UTC — Replace the per-hill timeout proposal with observable progress. Defer Rust post-ash TotalWatSed3 and SWAT recall.
 
 Revision 2026-12-18 05:03 UTC — Approved two Forest TotalWatSed3 interfaces with independent watershed and aggregation scheduling in RQ.
+
+Revision 2026-12-18 05:06 UTC — Added channel subsets to standalone TotalWatSed3 and recorded the current destination collision risk.

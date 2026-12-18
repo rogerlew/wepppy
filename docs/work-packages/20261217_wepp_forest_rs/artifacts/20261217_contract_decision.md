@@ -177,7 +177,7 @@ Routing must not wait for the summary. Return-period analysis waits for both the
 
 Use independent staging and publish disjoint files in the same interchange directory. Preserve the original manifest and source tables. A retry or cancellation must never roll back its sibling’s files. Refresh documentation and catalog entries without losing concurrent additions. Test both completion orders and hold aggregation open while confirming that routing actually starts with available workers.
 
-Channel-specific exports remain a separate decision. WaTAR-specific recalculation is deferred. R9 also covers the shared catalog and water balance consumers.
+The standalone command also supports [channel subsets](#channel-subsets-for-dss-export). WaTAR-specific recalculation is deferred. R9 also covers the shared catalog and water balance consumers.
 
 ### WaTAR compatibility and deferred native model
 
@@ -195,7 +195,17 @@ Continue to qualify the existing WEPPpy WaTAR reader, source fingerprint checks,
 
 `wepp_rs_runner` should consume updates continuously and forward a concise status through the existing job log and status channel. Track the last advance for each active hill and stage. Repeated heartbeats, log noise or other hills advancing cannot prove a particular hill advanced. A silent interval warrants diagnostics. Choose any threshold or automatic recovery policy only after measuring representative gaps. An elapsed-time cutoff or automatic replay of a progressing batch is inappropriate. Verify completion from process exit, final counts and fresh artifacts.
 
-**Channel subset proposal, awaiting operator direction.** Decide separately whether the standalone command should accept an upstream hillslope selection for channel-specific exports. A subset needs its own destination and must preserve the original full result. Verify matched hill IDs, source generation and dates. The full-run command is required for RQ independently of subset support.
+### Channel subsets for DSS export
+
+**Operator decision on 2026-12-18 at 05:06 UTC.** Support partitioned DSS exports through an optional selection of WEPP hillslope IDs on the standalone Forest `totalwatsed3` command. Reuse the full-run calculation on the selected inputs. A channel subset summarizes its contributing hillslopes. The separate `chan.inp` file selects routed channel reports.
+
+WEPPpy resolves each requested Topaz channel against the matching project network. Reuse `_channel_wepp_ids` and `upland_hillslopes` to include local and upstream hillslopes and supply sorted, unique WEPP IDs. Retain the Topaz channel ID for DSS naming. If a channel has no contributing hillslopes, follow the existing export skip behavior. Never expand an empty selection to the full watershed.
+
+Forest treats an omitted selection as the full run. Validate explicit nonempty selections against the same completed hillslope generation. Reject unknown or incomplete inputs. Apply the selection consistently to all contributing tables before calculating areas, daily totals and baseflow. Use the complete simulation history with the original groundwater settings. WEPPpy then applies the DSS date filter.
+
+Require a separate destination for each subset and export attempt. Protect the source tables, manifest and canonical full-run summary from replacement or aliasing, including through links. Publish each complete subset independently. Use the returned path for DSS conversion. Keep the existing direct and queued exports, channel filters, dates, units, sediment CSV and archive conventions. Preserve independent watershed and full-run aggregation scheduling. The [selection and destination probe](readiness.md#channel-subset-probe) shows why the shared output path is unsafe.
+
+Compare nested and disjoint channels, a single hill and an outlet covering all hills. Check overlapping membership once per channel, selection order, invalid IDs and an empty set. Run subsets alongside full aggregation. Verify a failed subset or retry leaves the full summary and other channels intact. WaTAR-specific aggregation remains deferred.
 
 ## R8 — SWAT recall
 
