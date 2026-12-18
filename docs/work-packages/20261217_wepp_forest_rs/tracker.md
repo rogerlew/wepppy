@@ -1,6 +1,6 @@
 # Tracker for WEPP-Forest Rust support
 
-**2026-12-18 05:09 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
+**2026-12-18 05:15 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
 
 ## Status
 
@@ -12,14 +12,15 @@ Planning only. The [Forest release](artifacts/forest-release-plan.md) follows th
 | --- | --- | --- |
 | 0. Establish baseline | WEPPpy | Done. Released Linux pair, example output, installed extension, pinned package and isolated source build compared. |
 | Forest prerequisite | Forest | Wait for the pending merge, verify the actual revision, then implement run files, WQ, batch and native consolidation. Hand off the tested bundle and evidence. |
-| 1. Decide scope and contracts | Operator and WEPPpy | R1–R8 and the R9 water-balance decision recorded. Specify R7 progress and channel subset arguments. Reconcile the enhanced release with the mode matrix and R9–R12 criteria. Record reviewed ancestor revision. |
-| 2. Qualify native outputs | Forest and WEPPpy | Verify the released batch, both TotalWatSed3 interfaces, water balance and catalog schemas. Preserve Fortran interchange regression coverage. |
+| 1. Decide scope and contracts | Operator and WEPPpy | R1–R9 decisions recorded. Specify R7 progress and channel subset arguments. Reconcile the enhanced release with the mode matrix and R9–R12 criteria. Record reviewed ancestor revision. |
+| 2. Qualify native outputs | Forest, wepppyo3 and WEPPpy | Verify the released batch, both TotalWatSed3 interfaces, water balance and catalog schemas. Preserve Fortran interchange regression coverage. |
 | 3. Prepare and run | Runner and NoDb | Pending. Replace six WQ beta pairs and update both Palouse presets under R1. Resolve both libgfortran checks and verify metadata dispatch, serialized inputs, connected passes, fresh outputs and legacy regressions. |
 | 4. Wire reports and jobs | WEPPpy | Pending. Verify independent routing and aggregation, direct output consumption, reruns, catalog and real page. |
 | 5. Accept | Independent reviewers and operator | Pending [correctness](artifacts/20261217_correctness_review.md), [security](artifacts/20261217_security_review.md), regression and environment evidence. |
 
 ## Decisions and risks
 
+- **2026-12-18 05:15 UTC** — Operator approved [R9 schema ownership](artifacts/20261217_contract_decision.md#r9--parquet-schemas-and-catalog-compatibility). Forest completes descriptions and applicable units. The shared wepppyo3 scanner must read the embedded fields.
 - **2026-12-18 05:09 UTC** — Operator approved [R9 native hillslope water balance](artifacts/20261217_contract_decision.md#r9--native-hillslope-water-balance). Forest produces compact water-year rows. WEPPpy maps IDs and presents the report. Catalog compatibility remains open.
 
 - **2026-12-18 05:06 UTC** — Operator approved [channel subsets for DSS](artifacts/20261217_contract_decision.md#channel-subsets-for-dss-export). Pass upstream WEPP hillslope IDs to standalone Forest TotalWatSed3 and keep each subset separate from the full-run summary.
@@ -87,6 +88,8 @@ Planning only. The [Forest release](artifacts/forest-release-plan.md) follows th
 **2026-12-18 05:06 UTC** — [Channel subset probe](artifacts/readiness.md#channel-subset-probe) confirmed tributary and outlet membership and the current shared output path. Actual DSS and concurrent publication tests remain pending.
 
 **2026-12-18 05:09 UTC** — [Water-year reference](artifacts/readiness.md#water-year-summary-reference) matched all ten annual values from a single OFE using a diagnostic copy for the pinned reader. The proposed Forest writer and MOFE cases remain unverified.
+
+**2026-12-18 05:15 UTC** — [Schema readback](artifacts/readiness.md#embedded-schema-probe) found 315 fields across 20 files, 173 descriptions and 189 unit annotations. The pinned full scanner still returned no fields.
 
 ## Handoff
 

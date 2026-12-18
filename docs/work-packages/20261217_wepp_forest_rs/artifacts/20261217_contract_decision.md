@@ -221,15 +221,23 @@ WEPPpy maps the native IDs to Topaz IDs, retains existing report labels and annu
 
 Confirm the native filename and schema with Forest. Compare the [single-OFE reference](readiness.md#water-year-summary-reference), unequal-area multiple OFEs, leap years, changed mappings, stale summaries and missing terminal data. Validate both report and export values. The new summary is independent of standalone TotalWatSed3 and watershed routing.
 
+## R9 — Parquet schemas and catalog compatibility
+
+**Operator decision on 2026-12-18 at 05:15 UTC.** Forest owns the schema embedded in each Parquet file. Define ordered field names and types, a description for every field and units wherever applicable in the native writer. Describe identifiers and flags without inventing physical units. Cover existing hillslope and watershed tables, selected WQ measures and detail, annual water balance and both TotalWatSed3 interfaces. Keeping the definitions with the writer lets the catalog reflect the actual output selection.
+
+Fix the shared wepppyo3 catalog scanner so it reads these schemas directly. The [1.2.0 probe](readiness.md#embedded-schema-probe) found both incomplete field metadata and a full scan that lost every field. Completing descriptions alone cannot resolve the reader failure. Diagnose the reader error against untouched files and preserve existing Fortran catalog behavior.
+
+For every emitted table compare the full scan and directory refresh to PyArrow readback of the same file. Require matching ordered names, types, units and descriptions. Check metadata completeness independently of reader agreement. Execute real queries on the original outputs. A path with no fields fails qualification.
+
 ## Native results and recovery
 
-These are proposed acceptance criteria for the [remaining review findings](review-disposition.md#open-implementation-gates). The evidence is still pending.
+R9 is agreed. R10–R12 remain proposals from the [planning review](review-disposition.md#open-implementation-gates). Implementation evidence is pending.
 
 | Finding | Owner and required result | Failure control |
 | --- | --- | --- |
-| R9. Water balance and catalog | Forest supplies native results. WEPPpy verifies correct water-year summaries, ID mapping, MOFE area weighting and source freshness. Full and directory scans must agree on actual columns, types and units. Execute real queries on the original files. | Replay the [missing catalog fields and water balance failures](readiness.md#additional-checks-during-independent-review). A listing alone is insufficient. Avoid rewriting the source tables to make them readable. |
+| R9. Water balance and catalog | Forest supplies native results. WEPPpy verifies correct water-year summaries, ID mapping, MOFE area weighting and source freshness. Verify [catalog compatibility](#r9--parquet-schemas-and-catalog-compatibility) through both scan paths. Execute real queries on the original files. | Replay the [missing catalog fields and water balance failures](readiness.md#additional-checks-during-independent-review). A listing alone is insufficient. Avoid rewriting the source tables to make them readable. |
 | R10. Native interchange | WEPPpy identifies the producing attempt before activation, migration or cleanup. Protect original Parquet and routing passes. Enable legacy regeneration only for eligible Fortran runs. | Remove or corrupt a manifest, change its major version, omit a required table and leave stale text. Require a recoverable error with original bytes intact. |
 | R11. Failed attempts | WEPPpy records the exact inputs, release, diagnostics, intermediate results and publication status. Keep attempts distinguishable through browser access, downloads and archive restore. | Fail before consolidation, during routing and after loss publication. Verify reports never treat partial or earlier output as fresh. Retry from clean staging and compare restored bytes. |
 | R12. Peaks and dates | Forest publishes `H.peak.parquet` with physical dates. WEPPpy preserves the separate five-minute estimate, existing pass peak and routed outlet peak. | Check an ineligible null, a dry zero with no start, a wet event, leap day and water-year rollover. Never substitute a reporting estimate for the routing input. |
 
-For R9, first compare the exact post-merge producer with the deployed readers. Investigate shared Parquet metadata compatibility separately from the model calculations. Verify [the native summary](#r9--native-hillslope-water-balance) against the existing report schema and numerical results. The new table does not resolve the separate catalog reader failure. Preserve the Fortran path and the shared catalog service.
+For R9, compare the exact post-merge producer with the deployed readers. Verify [the native summary](#r9--native-hillslope-water-balance) against the existing report schema and numerical results.

@@ -26,6 +26,8 @@ The [R7 batch runner](artifacts/20261217_contract_decision.md) uses one Forest `
 
 Forest also supplies [annual hillslope water balance](artifacts/20261217_contract_decision.md#r9--native-hillslope-water-balance) by WEPP ID and water year during consolidation. WEPPpy maps Topaz IDs and preserves the existing reports. Keep the daily water data for other consumers.
 
+Forest embeds [field descriptions and applicable units](artifacts/20261217_contract_decision.md#r9--parquet-schemas-and-catalog-compatibility) in every output schema. Repair the shared wepppyo3 catalog reader and check both scan paths against the original files.
+
 ### Initial qualification matrix
 
 | Combination | Planning disposition |

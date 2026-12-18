@@ -41,6 +41,12 @@ Both the pin and isolated source build produced **0 of 20** Parquet schemas with
 
 The native reviewer also changed the example routing step to 300 seconds on a disposable copy. The watershed command exited 1 with `expected parabolic MC4 channels at 600 seconds with peak or timestep output`. The unchanged example uses 600 seconds. See the [dispositions](review-disposition.md) for the linked implementation gates.
 
+## Embedded schema probe
+
+On 2026-12-18 at 05:15 UTC the fresh 1.2.0 connected example produced 20 Parquet files. PyArrow read `schema_version` on all 20 and 315 field occurrences with names and types. Of these, 173 had nonempty descriptions and 189 had nonempty units. The counts include repeated fields across tables. Some fields have no physical unit. For a field with both annotations, `H.wat.parquet` field `Q` has type `double`, units `mm` and a description explaining the physical terminal runoff depth.
+
+The pinned `catalog_scan` listed all 20 files and returned zero populated field lists. Forest already embeds schemas. The probe distinguishes missing annotations from reader failure and leaves the underlying reader error unresolved.
+
 ## Repeat the local probes
 
 This is a diagnostic reproduction of known failures. It exits nonzero on reader errors or missing schemas. Use Bash from the WEPPpy worktree, Linux CPython 3.12 and PyArrow. Set `ARCHIVE` to the absolute path of the Linux archive. Use the exact Git objects above. The unmodified fixture is synthetic year 1. Run the blocks in the same shell and keep scratch output outside any checkout.
@@ -101,6 +107,11 @@ tables = out / "interchange"
 wat = str(tables / "H.wat.parquet")
 counts = {p.name: pq.read_table(p).num_rows for p in tables.glob("*.parquet")}
 print(counts)
+embedded = [pq.read_schema(tables / name) for name in counts]
+print("versioned tables", sum(bool((s.metadata or {}).get(b"schema_version")) for s in embedded))
+print("fields", sum(map(len, embedded)))
+for key in (b"description", b"units"):
+    print(key, sum(bool((f.metadata or {}).get(key)) for s in embedded for f in s))
 peak = pq.read_table(tables / "H.peak.parquet")
 print("null starts", peak["peak_5min_start_s"].null_count)
 failed = len(counts) != 20 or peak.num_rows != 365
