@@ -770,3 +770,22 @@ A configured fork/archive worker may stop the exact active fork execution when i
 Each ORNL single-pixel request uses a 90-second connection and read-inactivity timeout. The existing three attempts and 5- and 10-second retry delays apply. If the last attempt fails because the service cannot be reached, times out, returns HTTP 408 or 429, or reports a server error, the climate job fails and its run-scoped status tells the user that Daymet is unavailable and to retry the climate build later. Other request or data errors retain distinct diagnostics. Only locally generated text may be included in the outage status.
 
 Publish job-correlated progress before each Daymet request, including attempt number, maximum attempts and timeout. After an unsuccessful attempt, report its locally classified reason and the next retry delay or exhaustion. Report a successful download. For concurrent pixel requests, distinguish the requests within the job without exposing geographic coordinates.
+
+## Read-only fork storage
+
+December 18 amendment, implementation pending. When the fork worker receives
+EROFS acquiring a source or destination catalog guard or the source project
+configuration guard, retain failed status, failure signals and destination
+outcome. Supply the existing controlled error with code
+`fork_storage_read_only`, an opaque error ID and an actionable message in
+both jobinfo and jobstatus with matching empty details and null jobinfo
+exc_info. Publish the message to fork status through normal sanitization.
+Identify the affected project or destination
+and the read-only lock location separately when they differ. Use only fixed
+labels for recognized storage roots and coordination directories. Never copy
+arbitrary paths or exception text into this message. Use a role description
+when the directory is unknown. For a legacy source under
+`/geodata/weppcloud_runs`, recommend asking an administrator to migrate to
+`/wc1/runs`. For other storage ask an administrator to check write access.
+A lock can be outside the project, so the lock filename alone can mislead.
+Other failures retain their existing handling.

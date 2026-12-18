@@ -119,3 +119,13 @@ and destination authorization and exact-job binding tests. Recheck the deployed
 incident destinations under the web runtime identity using a read-only candidate
 check before claiming environment validation. An RQ success or filesystem
 existence check alone does not certify model outputs.
+
+## Read-only fork storage
+
+December 18 amendment, implementation pending. Display the controlled
+[read-only storage error](../../schemas/rq-response-contract.md#read-only-fork-storage)
+from the tracked job as text in the existing console, including its error ID.
+Keep the actionable explanation visible after failure even if the live log
+is unavailable. Clear it on a new submission. Without a controlled summary
+retain generic failure handling. Polling remains authoritative because a
+status stream can miss the failure or carry another job's messages.
