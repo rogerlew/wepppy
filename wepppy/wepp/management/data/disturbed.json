@@ -1,7 +1,7 @@
 {
   "0": {"Key": 0,   "Color": [0,0,0,255],       "DisturbedClass": "", "Description": "No Data", "ManagementFile": "GeoWEPP/grass.man"},
  "11": {"Key": 11,  "Color": [71,107,160,255],  "DisturbedClass": "", "Description": "Open Water", "ManagementFile": "GeoWEPP/grass.man"},
- "12": {"Key": 12,  "Color": [209,221,249,255], "DisturbedClass": "", "Description": "Perennial Ice/Snow", "ManagementFile": "GIS/Bare.man"},
+ "12": {"Key": 12,  "Color": [209,221,249,255], "DisturbedClass": "", "Description": "Perennial Ice/Snow", "ManagementFile": "UnDisturbed/Tall_Grass.man"},
  "21": {"Key": 21,  "Color": [221,201,201,255], "DisturbedClass": "developed low intensity", "Description": "Low Intensity Residential", "ManagementFile": "UnDisturbed/Developed_Low_Intensity.man", "SoilFile": "UnDisturbed/Developed_Low_Intensity.sol"},
  "22": {"Key": 22,  "Color": [216,147,130,255], "DisturbedClass": "developed moderate intensity", "Description": "High Intensity Residential", "ManagementFile": "UnDisturbed/Developed_Moderate_Intensity.man", "SoilFile": "UnDisturbed/Developed_Moderate_Intensity.sol"},
  "23": {"Key": 23,  "Color": [237,0,0,255],     "DisturbedClass": "developed high intensity", "Description": "Commercial/Industrial/Transportation", "ManagementFile": "UnDisturbed/Developed_High_Intensity.man", "SoilFile": "UnDisturbed/Developed_High_Intensity.sol"},

@@ -36,6 +36,6 @@
  "201": {"Key": 201,  "Color": [255,245,215,255], "DisturbedClass": "", "Description": "Bare areas", "ManagementFile": "GeoWEPP/grass.man"},
  "202": {"Key": 202,  "Color": [255,245,215,255], "DisturbedClass": "", "Description": "Bare areas", "ManagementFile": "GeoWEPP/grass.man"},
  "210": {"Key": 210,  "Color": [0,70,200,255],  "DisturbedClass": "", "Description": "Open Water", "ManagementFile": "GeoWEPP/grass.man"},
- "220": {"Key": 220,  "Color": [255,255,255,255], "DisturbedClass": "", "Description": "Perennial Ice/Snow", "ManagementFile": "GIS/Bare.man"},
+ "220": {"Key": 220,  "Color": [255,255,255,255], "DisturbedClass": "", "Description": "Perennial Ice/Snow", "ManagementFile": "UnDisturbed/Tall_Grass.man"},
 "998": {"Key": 998, "Color": [119, 111, 99, 255], "DisturbedClass": "armored bare", "Description": "Armored Bare", "ManagementFile": "GIS/ArmoredBare.man"}
 }

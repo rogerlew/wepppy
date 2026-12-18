@@ -36,7 +36,7 @@
  "201": {"Key": 201,  "Color": [255,245,215,255], "DisturbedClass": "", "Description": "Bare areas", "ManagementFile": "GeoWEPP/grass.man"},
  "202": {"Key": 202,  "Color": [255,245,215,255], "DisturbedClass": "", "Description": "Bare areas", "ManagementFile": "GeoWEPP/grass.man"},
  "210": {"Key": 210,  "Color": [0,70,200,255],  "DisturbedClass": "", "Description": "Open Water", "ManagementFile": "GeoWEPP/grass.man"},
- "220": {"Key": 220,  "Color": [255,255,255,255], "DisturbedClass": "", "Description": "Perennial Ice/Snow", "ManagementFile": "GIS/Bare.man"},
+ "220": {"Key": 220,  "Color": [255,255,255,255], "DisturbedClass": "", "Description": "Perennial Ice/Snow", "ManagementFile": "UnDisturbed/Tall_Grass.man"},
  "405": {"Key": 405, "Color": [255,0,0,255],     "DisturbedClass": "forest high sev fire", "Description": "High Severity Fire", "ManagementFile": "UnDisturbed/High_Severity_Fire.man"},
  "418": {"Key": 418, "Color": [255,255,0,255],   "DisturbedClass": "forest moderate sev fire", "Description": "Moderate Severity Fire", "ManagementFile": "UnDisturbed/Moderate_Severity_Fire.man"},
  "406": {"Key": 406, "Color": [77,230,0,255],    "DisturbedClass": "forest low sev fire", "Description": "Low Severity Fire", "ManagementFile": "UnDisturbed/Low_Severity_Fire.man"},

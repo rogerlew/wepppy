@@ -377,7 +377,7 @@
         ],
         "DisturbedClass": "",
         "Description": "Bare rocks",
-        "ManagementFile": "GIS/Bare.man"
+        "ManagementFile": "UnDisturbed/Tall_Grass.man"
     },
     "32": {
         "Key": 32,
@@ -413,7 +413,7 @@
         ],
         "DisturbedClass": "",
         "Description": "Glaciers and perpetual snow",
-        "ManagementFile": "GIS/Bare.man"
+        "ManagementFile": "UnDisturbed/Tall_Grass.man"
     },
     "35": {
         "Key": 35,
