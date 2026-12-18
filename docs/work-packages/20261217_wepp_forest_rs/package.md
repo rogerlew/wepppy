@@ -16,7 +16,7 @@ The packaged wepppyo3 reader rejects hourly HBP 2.2. New source reads it for dai
 
 ## Compatibility and regression plan
 
-Reuse the locked `Wepp.wepp_bin` selection. Propose no new NoDb key, payload, queue edge or existing column change. Keep positional releases on their current path. Under R4, keep one WEPP Exec selector and use verified release capabilities across Builder, the run page, API and workers. Keep incompatible saved choices visible for correction. Decide how to publish fresh outputs before changing code. Validate both new and existing projects from the rendered page through reload, exact prepared files, model outputs and reports.
+WEPP NoDb is the primary input producer. Generate TOML controls directly from effective settings and staged files. Reuse the locked `Wepp.wepp_bin` selection. Propose no new NoDb key, payload, queue edge or existing column change. Keep positional releases on their current path. Under R4, keep one WEPP Exec selector and use verified release capabilities across Builder, the run page, API and workers. Keep incompatible saved choices visible for correction. Decide how to publish fresh outputs before changing code. Validate both new and existing projects from the rendered page through reload, exact prepared files, model outputs and reports.
 
 Assess daily balance, multiple OFEs, special climate modes, single storms, batches, flowpaths, irrigation, ponds, uploaded inputs, WQ, legacy phosphorus, SWAT recall, Roads, AgFields and Omni separately. Record supported, rejected and deferred combinations. Never silently substitute a binary, drop a requested output or convert interval events to a coarser routing input.
 

@@ -38,8 +38,16 @@ Retain 0.05 seconds per hillslope-year through 1,908 hillslopes and 0.08 above t
 
 **Operator approved unified selection and metadata-driven compatibility on 2026-12-18 at 01:31 UTC.** Offer compatible releases through the existing WEPP Exec selector and Config Builder. Persist the exact installed ID through the existing `Wepp.wepp_bin` lock and reload path. Existing projects can select a compatible release without recreating their configuration. Preserve defaults, saved choices, historical graphs and existing alias rules. No separate Rust switch or project type is needed.
 
-Use verified paired declarations for workflow compatibility and dispatch across selection, schema, submission and execution. Avoid release-name lists and duplicate model validation. Forest owns scientific inputs and solver constraints. A new release with unchanged interfaces should be selectable through its capabilities. A capability does not by itself qualify a new execution or output interface.
+Use verified paired declarations for workflow compatibility and dispatch across selection, schema, submission and execution. Avoid release-name lists and duplicate model validation. Forest validates scientific inputs and solver constraints. A new release with unchanged interfaces should be selectable through its capabilities. A capability does not by itself qualify a new execution or output interface.
 
 Keep a project with an unavailable or incompatible saved choice loadable and offer correction. Validate the effective release even for omitted or unchanged selections before mutation and again before destructive preparation. Never silently substitute another release.
 
 Reconcile [executable selection](../../../schemas/wepp-executable-selection-contract.md), [run-page version selection](../../../ui-docs/contracts/wepp-exec-version-selection-contract.md) and [project-owned configuration](../../../schemas/project-owned-config-contract.md). Test ordinary and Builder projects, persisted selection, the real rendered page, incompatible submissions and capability-only changes to both Builder and live schema revisions.
+
+## R5 — WEPP NoDb input production
+
+**Operator clarified input ownership on 2026-12-18 at 01:33 UTC.** WEPP NoDb is the primary producer of WEPP-Forest project inputs. Its preparation workflow generates physical inputs and writes the selected release’s controls directly from effective project settings and the files staged for that run. Both synchronous and RQ preparation must honor this ownership. Bootstrap no-prep continues to consume the checked-out inputs unchanged under R2.
+
+For TOML releases, generate `p<ID>.run.toml` and `pw0.run.toml` without first generating or parsing positional controls. Forest’s `tools/convert_run.py` is a development utility only. It supplies neither the production workflow nor the expected answers for acceptance tests. This keeps project intent and optional input selection under one producer even when the development tool changes.
+
+Validate by comparing project settings with the actual files under `wepp/runs`, checking their meaning against the selected Forest run-file specification and executing those exact inputs with the qualified pair. Verify fresh results and reports. Retain the standalone Forest fixture as an independent model smoke test.

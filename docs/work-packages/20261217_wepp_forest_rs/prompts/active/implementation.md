@@ -15,7 +15,8 @@ A modeler should be able to choose a qualified Rust executable, reopen the proje
 - [x] 2026-12-18 01:25 UTC — Recorded R3 approval for WRT-01 and the 8 MiB Rust control limit.
 - [x] 2026-12-18 01:28 UTC — Recorded the shared WEPP-Forest lineage under R4.
 - [x] 2026-12-18 01:31 UTC — Recorded R4 selection and compatibility approval.
-- [ ] 1. Resolve R5–R12, starting with input preparation. Complete the reviewed contract checkpoint.
+- [x] 2026-12-18 01:33 UTC — Recorded R5 input ownership and development-only converter scope.
+- [ ] 1. Resolve R5 input mapping and R6–R12. Complete the reviewed contract checkpoint.
 - [ ] 2. Qualify the paired native consumers against original Forest artifacts.
 - [ ] 3. Implement and test preparation and execution on an isolated candidate.
 - [ ] 4. Wire NoDb, job finalization, reports and compatible selection.
@@ -42,6 +43,8 @@ On 2026-12-18 01:25 UTC the operator approved [R3](../../artifacts/20261217_cont
 On 2026-12-18 01:28 UTC the operator clarified [R4](../../artifacts/20261217_contract_decision.md). The Rust series continues WEPP-Forest. Keep the release history together while preserving executable identity and implementation-specific checks.
 
 On 2026-12-18 01:31 UTC the operator approved [R4 unified selection](../../artifacts/20261217_contract_decision.md). Use the existing selector and verified metadata so compatible releases can be introduced without a separate project type or version-specific branches. Forest retains scientific validation.
+
+On 2026-12-18 01:33 UTC the operator clarified [R5 input ownership](../../artifacts/20261217_contract_decision.md). WEPP NoDb produces the project inputs. Forest validates and consumes them. Its conversion tool serves developers only.
 
 ## Outcomes & Retrospective
 
@@ -81,7 +84,7 @@ Extend paired validation while preserving the existing boolean capability API. V
 
 Today `wepppy/nodb/core/wepp_prep_service.py` and `wepppy/rq/wepp_rq_stage_prep.py` generate controls before refreshing optional inputs. Bind the final TOML to this attempt's staged frost, groundwater, plant and evaporation parameters, snow, vegetation and WEPP UI settings. Test enabled, disabled and re-enabled runs on both paths. Validate the control and every required and optional file and pass at worker consumption. Resolve against authorized project roots, retaining approved links and legitimate `../output` references. Reject wrong-run targets and changed bindings.
 
-Follow `make_hillslope_runs` in the prep service and `Wepp._make_watershed_run`. Generate controls from the same prepared inputs. Check years, hill IDs, water balance, climate, management, slope, soil, optional parameter files, channel geometry, structure and requested reports. Read back TOML with `tomllib`. Resolve `inputs.soil` relative to the control for `_validate_run_soil_capacity`. Check the actual selected capacity and preserve the current soil validation. Match every `outputs.pass` to exactly one correct `inputs.hillslopes_block` entry by ID.
+Follow `make_hillslope_runs` in the prep service and `Wepp._make_watershed_run`. Have WEPP NoDb generate `p<ID>.run.toml` and `pw0.run.toml` directly from the effective settings and staged inputs. Exercise both preparation paths with no legacy controls or `tools/convert_run.py` present. Verify generated values against project intent and the selected Forest run-file specification. Run the exact files through Forest and inspect the outputs. Check years, hill IDs, water balance, climate, management, slope, soil, optional parameter files, channel geometry, structure and requested reports. Read back TOML with `tomllib`. Resolve `inputs.soil` relative to the control for `_validate_run_soil_capacity`. Check the actual selected capacity and preserve the current soil validation. Match every `outputs.pass` to exactly one correct `inputs.hillslopes_block` entry by ID.
 
 Use the following as release qualification cases. Avoid mirroring the model parser in Bootstrap. For Forest 1.2.0 read back `pw0.str`, `pw0.chn`, `chan.inp`, channel management and `pw0.cli`. Require an unimpounded network, stable fallow channel management, parabolic MC4 (`ishape=2`, `ipeak=4`), normalized 600 seconds, zero constant channel inflow, `ichout` 1 or 3 and non-breakpoint channel forcing. Exercise a saved 300-second override without coercion. Require IDs 1 through N exactly once, matching `H<ID>.hbp` headers, calendars and compatible event layouts. Reject mixed daily and hourly histories.
 
@@ -152,3 +155,5 @@ Revision 2026-12-18 01:25 UTC — Recorded R3 approval and separated control siz
 Revision 2026-12-18 01:28 UTC — Recorded release continuity separately from the open selection policy.
 
 Revision 2026-12-18 01:31 UTC — Recorded the approved selection policy and advanced the discussion to R5.
+
+Revision 2026-12-18 01:33 UTC — Clarified R5 input ownership and how to validate generated controls independently of the development converter.

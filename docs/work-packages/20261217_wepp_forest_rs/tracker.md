@@ -1,6 +1,6 @@
 # Tracker for WEPP-Forest Rust support
 
-**2026-12-18 01:31 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
+**2026-12-18 01:33 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
 
 ## Status
 
@@ -11,7 +11,7 @@ Scaffold, local probes and [independent planning review](artifacts/review-dispos
 | Stage | Owner | Status and exit evidence |
 | --- | --- | --- |
 | 0. Establish baseline | WEPPpy | Done. Released Linux pair, example output, installed extension, pinned package and isolated source build compared. |
-| 1. Decide scope and contracts | Operator and WEPPpy | In progress. R1–R4 designs approved. R5 input preparation is next. Record reviewed ancestor revision. |
+| 1. Decide scope and contracts | Operator and WEPPpy | In progress. R1–R4 designs approved. R5 input ownership clarified. Water balance mapping remains open. Record reviewed ancestor revision. |
 | 2. Qualify native consumers | Forest and wepppyo3 | Blocked on original Parquet compatibility, full catalog schemas and packaged HBP 2.2 support for pass readers. Require paired artifact and preflight evidence. |
 | 3. Prepare and run | Runner and NoDb | Pending. Resolve both libgfortran checks and verify metadata dispatch, serialized inputs, connected passes, fresh outputs and legacy regressions. |
 | 4. Wire reports and jobs | WEPPpy | Pending. Verify direct output consumption, reruns, catalog and real page. |
@@ -19,6 +19,7 @@ Scaffold, local probes and [independent planning review](artifacts/review-dispos
 
 ## Decisions and risks
 
+- **2026-12-18 01:33 UTC** — Operator identified [WEPP NoDb as the primary input producer under R5](artifacts/20261217_contract_decision.md). Forest’s converter is a development utility only.
 - **2026-12-18 01:31 UTC** — Operator approved [R4 unified selection](artifacts/20261217_contract_decision.md). Use existing controls and verified capabilities across projects, API and execution.
 - **2026-12-18 01:28 UTC** — Operator clarified [R4 release continuity](artifacts/20261217_contract_decision.md). The Rust series continues WEPP-Forest. Preserve one model history and exact release identities.
 - **2026-12-18 01:25 UTC** — Operator approved [R3 workload sizing](artifacts/20261217_contract_decision.md). Keep WRT-01 and the 2 MiB positional reader. Allow 8 MiB for Rust TOML. Runtime comparisons remain unmeasured.
