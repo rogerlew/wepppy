@@ -185,7 +185,11 @@ def climate_client(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
             self.latest_cli_filename = filename
             return {"filename": filename}
 
-        def find_closest_stations(self) -> list[dict[str, Any]]:
+        def islocked(self):
+            return False
+
+        def find_closest_stations(self, *, set_mode=True) -> list[dict[str, Any]]:
+            assert not set_mode
             self.closest_calls += 1
             return list(self.closest_stations)
 
@@ -1027,3 +1031,91 @@ def test_task_set_silent_pass_observed_quality_guard_updates_flag(climate_client
 def test_malformed_payload_route_matrix(climate_client, tmp_path):
     from tests.factories.request_payload import assert_malformed_routes
     assert_malformed_routes(climate_client[0], RUN_ID, CONFIG, tmp_path)
+
+
+@pytest.mark.parametrize("method", ["closest", "heuristic", "eu_heuristic", "au_heuristic"])
+def test_readonly_rankings_keep_cached_choice_and_escape_labels(climate_client, method):
+    client, cls, wd = climate_client
+    c = cls.getInstance(str(wd))
+    c.readonly = True
+    c.cligen_db = "2015"
+    c.climatestation = "wa452030"
+    c.closest_stations[0].update(id="wa452030", desc='A & B <test>', rank_based_on_query_location=1)
+    c.heuristic_stations = c.closest_stations
+    response = client.get(f"/runs/{RUN_ID}/{CONFIG}/view/{method}_stations/")
+    assert response.status_code == 200
+    html = response.get_data(as_text=True)
+    assert 'A &amp; B &lt;test&gt;' in html
+    assert 'value="wa452030" selected' in html
+    assert c.closest_calls == 0
+
+
+@pytest.mark.parametrize("saved", ["wa452030", "wa45203", '"><img src=x>', None])
+def test_station_options_preserve_exact_saved_choice_on_disk(tmp_path, monkeypatch, saved):
+    import json
+    from tests.nodb.lock_contention_utils import ensure_climate_stub
+    from wepppy.nodb.core.climate import Climate, ClimateStationMode
+
+    ensure_climate_stub(str(tmp_path))
+    climate = Climate.getInstance(str(tmp_path))
+    with climate.locked():
+        climate._cligen_db = "2015_stations.db"
+        climate._climatestation_mode = ClimateStationMode.FindClosestAtRuntime
+        climate._climatestation = saved
+        climate._closest_stations = None
+    # Use a distant centroid so even a valid saved Dayton falls outside the ten.
+    watershed = SimpleNamespace(require_centroid=lambda: (-116.2, 43.6))
+    monkeypatch.setattr(Climate, "watershed_instance", property(lambda _: watershed))
+    monkeypatch.setattr(climate_module, "get_wd", lambda _: str(tmp_path))
+    app = Flask(__name__)
+    app.config["TESTING"] = True
+    app.register_blueprint(climate_module.climate_bp)
+    with app.test_client() as client:
+        for _ in range(2):
+            response = client.get(f"/runs/{RUN_ID}/{CONFIG}/view/closest_stations/")
+            assert response.status_code == 200
+            html = response.get_data(as_text=True)
+            state = json.loads((tmp_path / "climate.nodb").read_text())["py/state"]
+            assert state["_climatestation"] == (saved or state["_closest_stations"][0]["id"])
+            assert Climate.getInstance(str(tmp_path), ignore_lock=True).climatestation_mode == ClimateStationMode.FindClosestAtRuntime
+            assert html.count(" selected") == 1
+            if saved is None or saved == "wa452030":
+                assert f'value="{state["_climatestation"]}" selected' in html
+            else:
+                assert 'value="" selected disabled' in html
+                assert "wa452030" not in html and "<img" not in html
+
+        changed = client.post(f"/runs/{RUN_ID}/{CONFIG}/tasks/set_climatestation/",
+                              json={"station": "wa458928"})
+        assert changed.status_code == 200
+        refreshed = client.get(f"/runs/{RUN_ID}/{CONFIG}/view/closest_stations/")
+        assert 'value="wa458928" selected' in refreshed.get_data(as_text=True)
+        assert json.loads((tmp_path / "climate.nodb").read_text())["py/state"]["_climatestation"] == "wa458928"
+
+
+def test_stale_readonly_station_is_not_an_active_option(climate_client):
+    client, cls, wd = climate_client
+    c = cls.getInstance(str(wd))
+    c.readonly = True
+    c.cligen_db = "2015"
+    c.climatestation = "wa45203"
+    c.closest_stations[0]["id"] = c.climatestation
+    html = client.get(f"/runs/{RUN_ID}/{CONFIG}/view/closest_stations/").get_data(as_text=True)
+    assert 'value="" selected disabled' in html
+    assert "wa45203" not in html
+
+
+@pytest.mark.parametrize("method", ["heuristic", "eu_heuristic", "au_heuristic"])
+def test_readonly_tenerife_rejects_unsupported_rankings(climate_client, method, monkeypatch):
+    from wepppy.nodb.core.climate import Climate
+
+    client, cls, wd = climate_client
+    c = cls.getInstance(str(wd))
+    c.readonly = True
+    c.uses_tenerife_station_catalog = True
+    c.heuristic_stations = c.closest_stations
+    monkeypatch.setattr(cls, "_validate_station_catalog_constraints", Climate._validate_station_catalog_constraints)
+    monkeypatch.setattr(climate_module, "exception_factory", lambda *a, **kw: ("unsupported", 400))
+    response = client.get(f"/runs/{RUN_ID}/{CONFIG}/view/{method}_stations/")
+    assert response.status_code == 400
+    assert "Station One" not in response.get_data(as_text=True)

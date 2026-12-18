@@ -1,6 +1,6 @@
 # Climate station ranking and selection
 
-Accepted 2026-12-18. Implementation pending. See [ADR-0182](../../adrs/ADR-0182-cligen-station-elevation.md).
+Accepted 2026-12-18. Implementation verified in the task checkout. Deployment pending. See [ADR-0182](../../adrs/ADR-0182-cligen-station-elevation.md).
 
 ## Ranking units
 

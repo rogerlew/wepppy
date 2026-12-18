@@ -859,7 +859,10 @@ var Climate = (function () {
                 });
         };
 
+        var stationListRevision = 0;
+
         climate.setStationMode = function (mode, options) {
+            stationListRevision += 1;
             var opts = options || {};
             var parsedMode = parseInteger(mode, -1);
             setRadioValue(climate.stationModeRadios, parsedMode);
@@ -925,6 +928,7 @@ var Climate = (function () {
         };
 
         climate.refreshStationSelection = function () {
+            var revision = ++stationListRevision;
             if (!climate.stationSelect) {
                 return;
             }
@@ -955,6 +959,9 @@ var Climate = (function () {
 
             http.request(endpoint, { params: { mode: mode } })
                 .then(function (response) {
+                    if (revision !== stationListRevision) {
+                        return;
+                    }
                     var body = response.body;
                     climate.stationSelect.innerHTML = typeof body === "string" ? body : "";
                     climate.triggerEvent("CLIMATE_SETSTATION_TASK_COMPLETED", { mode: mode });
@@ -977,6 +984,7 @@ var Climate = (function () {
             infoAdapter.text("");
             stacktraceAdapter.text("");
 
+            stationListRevision += 1;
             climate.events.emit("climate:station:selected", { station: selectedStation });
 
             http.postJson(url_for_run("tasks/set_climatestation/"), { station: selectedStation }, { form: formElement })

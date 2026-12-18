@@ -1,4 +1,4 @@
-Active — [CLIGEN station ranking and saved selections](docs/work-packages/20261218_cligen_station_ranking/package.md).
+Verified locally — [CLIGEN station ranking and saved selections](docs/work-packages/20261218_cligen_station_ranking/package.md).
 
 Verified locally — [Reject forks during active project tasks](docs/work-packages/20261218_fork_active_source/package.md).
 

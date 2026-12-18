@@ -1218,11 +1218,13 @@ class Climate(NoDbBase):
     #
     # station search
     #
-    def find_closest_stations(self, num_stations: int = 10) -> Optional[List[Dict[str, Any]]]:
+    def find_closest_stations(self, num_stations: int = 10, *, set_mode: bool = True) -> Optional[List[Dict[str, Any]]]:
         self._validate_station_catalog_constraints(
             climatestation_mode=ClimateStationMode.Closest
         )
-        return _CLIMATE_STATION_CATALOG_SERVICE.find_closest_stations(self, num_stations=num_stations)
+        return _CLIMATE_STATION_CATALOG_SERVICE.find_closest_stations(
+            self, num_stations=num_stations, set_mode=set_mode
+        )
         
     @property
     def closest_stations(self) -> Optional[List[Dict[str, Any]]]:

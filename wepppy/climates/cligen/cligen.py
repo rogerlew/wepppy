@@ -1638,7 +1638,7 @@ class StationMeta:
             longitude: Station longitude in decimal degrees.
             years: Span of record years contained in the station files.
             _type: Station classification flag emitted by CLIGEN.
-            elevation: Elevation in metres (may be missing).
+            elevation: Raw CLIGEN PAR elevation in feet (may be missing).
             tp5: TP5 metadata column from the station table.
             tp6: TP6 metadata column from the station table.
             annual_ppt: Average annual precipitation in inches.
@@ -1879,15 +1879,11 @@ class CligenStationsManager:
 
     @staticmethod
     def _resolve_station_elevation(station: StationMeta) -> float:
-        """
-        Return the best available elevation estimate for a station.
-        Prefers the value stored in the station metadata (populated from the
-        SQLite databases). Falls back to elevationquery only when the station
-        lacks an embedded elevation.
-        """
+        """Return meters for ranking. Catalog rows retain PAR feet (ADR-0182)."""
         if station.elevation is not None and not math.isnan(station.elevation):
-            return station.elevation
+            return station.elevation * 0.3048
 
+        # The elevation service already returns meters.
         try:
             resolved = elevationquery(station.longitude, station.latitude)
         except Exception:

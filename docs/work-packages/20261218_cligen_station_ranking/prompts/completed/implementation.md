@@ -7,8 +7,8 @@ A climate page should show a saved station even if a different station now score
 ## Progress
 
 - [x] 2026-12-18 23:28 UTC. Replayed Mill Creek and drafted the contract.
-- [ ] Review and commit contract.
-- [ ] Demonstrate regression, repair, validate and integrate.
+- [x] 2026-12-18 23:30 UTC. Reviewed and committed the contract as bfeb5f06b.
+- [x] 2026-12-18 23:41 UTC. Reproduced both regressions, repaired and validated the candidate for PR integration.
 
 ## Surprises & Discoveries
 
@@ -32,4 +32,4 @@ Repeat against temporary runs. No production mutation. Revert implementation by 
 
 ## Outcomes & Retrospective
 
-Pending validation and integration.
+Mill Creek now ranks Dayton first by multi-factor and retains explicit choices. Both implementation reviews passed. See tracker.md for test limits and the PR for integration status. This closes local implementation, with deployment excluded.

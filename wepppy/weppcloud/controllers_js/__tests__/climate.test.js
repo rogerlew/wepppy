@@ -604,6 +604,19 @@ describe("Climate controller", () => {
         expect(handler).toHaveBeenCalledWith({ state: true });
     });
 
+    test("late ranking cannot replace an explicit station choice", async () => {
+        let finish;
+        document.querySelector('input[name="climatestation_mode"][value="0"]').checked = true;
+        requestMock.mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }));
+        climate.refreshStationSelection();
+        const select = document.getElementById("climate_station_selection");
+        select.innerHTML = "<option value='DAYTON'>Dayton</option>";
+        select.dispatchEvent(new Event("change", { bubbles: true }));
+        finish({ body: "<option value='WALLA'>Walla Walla</option>" });
+        await Promise.resolve();
+        expect(select.value).toBe("DAYTON");
+    });
+
     test("station selection posts update", async () => {
         requestMock.mockImplementationOnce(() => Promise.resolve({ body: "<option value='STA-1'>Station 1</option>" }));
         const stationSelect = document.getElementById("climate_station_selection");

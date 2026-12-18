@@ -107,7 +107,7 @@ def test_catalog_station_facade_methods_delegate(
     monkeypatch.setattr(
         climate_module._CLIMATE_STATION_CATALOG_SERVICE,
         "find_closest_stations",
-        lambda instance, num_stations=10: [{"id": "A"}],
+        lambda instance, num_stations=10, *, set_mode=True: [{"id": "A"}],
     )
     monkeypatch.setattr(
         climate_module._CLIMATE_STATION_CATALOG_SERVICE,
