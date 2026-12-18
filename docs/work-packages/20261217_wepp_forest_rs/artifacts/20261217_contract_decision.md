@@ -77,7 +77,22 @@ wq = "p12.wq"
 
 Resolve the path relative to the run file under the existing input path rules. Omission disables WQ on that hill even if a stale file exists. A missing or invalid referenced file is a hill failure. Use the same control for individual and batch execution so a batch can mix hills with different chemistry and hills without it. Remove `WEPP_WQ_CONFIG` as a Rust input selector. Do not use a separate batch mapping. [Existing WEPPpy chemistry processing](readiness.md#water-quality-selection-and-copied-decks) includes file discovery and positional control assumptions. For Rust, preflight and reporting must follow the declared selections for the completed attempt. A receipt can record what ran but cannot select inputs. Leave positional Fortran execution unchanged. The new WQ output contract applies to Rust alone.
 
-[Forest 1.2.0 rejects the proposed field](readiness.md#run-file-chemistry-and-batch-failures). Require a capable release before accepting WQ runs. See the [daily output decision](#daily-hillslope-chemistry).
+[Forest 1.2.0 rejects the proposed field](readiness.md#run-file-chemistry-and-batch-failures). Require a capable release before accepting WQ runs. The referenced manifest controls [WQ output selection](#wq-output-selection).
+
+### WQ output selection
+
+**Operator direction on 2026-12-18 at 04:45 UTC.** The referenced `.wq` file selects measures and whether to emit OFE and soil layer detail. Reduce the NoDb default to the six nutrient fluxes below, with OFE and layer detail off. Keep a single source for output choices so a copied deck reproduces both the simulation and requested outputs.
+
+Proposed `.wq` syntax and NoDb defaults for Rust
+
+```toml
+[outputs]
+measures = ["runoff_n", "sediment_n", "vertical_n", "runoff_p", "sediment_p", "vertical_p"]
+ofes = false
+soil_layers = false
+```
+
+Honor explicit measure selections. Forest validates requested measures and flags. The flags control output only. `ofes` requests daily results by OFE. `soil_layers` requests soil layer rows with their parent OFE IDs. Preserve the actual reporting level of each value. Surface and profile-bottom losses must never be repeated across layers. Define the applicable layer boundaries for each requested flux. [Forest 1.2.0 requires a manifest parser change](readiness.md#wq-output-selection-probe).
 
 ### Deferred legacy phosphorus
 
@@ -87,13 +102,15 @@ Forest 1.2.0 leaves outlet pollutant masses and annual phosphorus discharge null
 
 ### Daily hillslope chemistry
 
-**Operator decision on 2026-12-18 at 04:40 UTC.** Forest must aggregate WQ before publication. The query engine should read exactly one row per WQ-enabled hillslope and physical day, keyed by `(wepp_id, date)`. The current OFE and soil layer detail overwhelms queries even on small watersheds. Forest owns the reduction during native consolidation. Exclude OFE, layer and species as row dimensions. Keep any optional detailed diagnostics outside the query dataset.
+**Operator decision at 04:40 UTC, clarified at 04:45 UTC on 2026-12-18.** Forest aggregates to one row per WQ-enabled hillslope and physical day by default. This reduces query load even for small watersheds. The `.wq` file controls the output detail. `H.wq.daily.parquet` consolidates **all measures and rows actually emitted** by the current WQ runs, including requested OFE and soil layer detail in that same file. The six defaults are a producer choice. The writer must never filter to a fixed list, discard requested detail or force every output through a second hillslope reduction.
 
-Target `wepp/output/interchange/H.wq.daily.parquet` with an explicit schema version and grain. Include modeled hillslope area in hectares and units for each measure. Do not backport this output to Fortran, migrate its few historical WQ runs or maintain a second reader for the old layout. Leave existing artifacts untouched. Check the schema before offering WQ results so a legacy file at the same path cannot be mistaken for an aggregate.
+Use `(wepp_id, date)` for daily hillslope rows. Preserve `ofe_id` for OFE rows and both `ofe_id` and `soil_layer` for layer rows. Distinguish reporting levels unambiguously when combined. For mixed selections, propose the union of emitted measures with nulls where a hill or level did not request a measure. Preserve real zeros. Check each hill’s outputs against its manifest before publication. A missing requested result must be reported. Keep summaries and their contributing detail out of the same sum.
 
-**Proposed measures pending confirmation.** Carry forward the six [ADR-0163](../../../adrs/ADR-0163-annual-hillslope-nutrient-flux.md) fluxes. For nitrogen and phosphorus, report runoff, sediment and loss below the soil profile in kg N/ha or kg P/ha for each day. These WQ phosphorus measures are separate from deferred legacy phosphorus. Use one surface or bottom contribution per OFE for each pathway. Combine both sediment P components. Weight per-hectare values by modeled OFE area and divide by total modeled area. Preserve valid zeros and missing values. Require complete coverage for the affected measure.
+Target `wepp/output/interchange/H.wq.daily.parquet` with an explicit schema version and identifiable reporting levels. Include modeled hillslope area in hectares and units for each measure. Do not backport this output to Fortran, migrate its few historical WQ runs or maintain a second reader for the old layout. Leave existing artifacts untouched. Check the schema before offering WQ results so a legacy file at the same path cannot be mistaken for an aggregate.
 
-Verify the Rust species, units, internal transfers and boundary definitions before adopting field names. Forest distinguishes `bottom` from `vertical`, which includes internal movement. Avoid double counting transfers between OFEs. Preserve the distinction between area-weighted hillslope processes and outlet delivery. Decide which other WQ fields to retain and how to aggregate them. Stocks, concentrations and stresses need their own definitions.
+Use the six [ADR-0163](../../../adrs/ADR-0163-annual-hillslope-nutrient-flux.md) fluxes for the default hillslope summary. For nitrogen and phosphorus, report runoff, sediment and loss below the soil profile in kg N/ha or kg P/ha for each day. These WQ phosphorus measures are separate from deferred legacy phosphorus. Use one surface or bottom contribution per OFE for each pathway. Combine both sediment P components. Weight per-hectare values by modeled OFE area and divide by total modeled area. Preserve valid zeros and missing values. Require complete coverage for the affected measure.
+
+Verify the Rust species, units, internal transfers and boundary definitions before adopting field names. Forest distinguishes `bottom` from `vertical`, which includes internal movement. Avoid double counting transfers between OFEs. Preserve the distinction between area-weighted hillslope processes and outlet delivery. Preserve other explicitly emitted measures with their native meanings and units. A request for additional fields does not imply an aggregation formula for stocks, concentrations or stresses.
 
 The [readiness comparison](readiness.md#daily-hillslope-aggregation-probe) checks the time and area calculations on retained examples. Update query, dashboard and Agriculture readers together. Keep annual and scenario summaries consistent and measure actual query performance before acceptance.
 

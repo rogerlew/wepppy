@@ -1,6 +1,6 @@
 # Tracker for WEPP-Forest Rust support
 
-**2026-12-18 04:40 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
+**2026-12-18 04:45 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
 
 ## Status
 
@@ -11,7 +11,7 @@ Scaffold, local probes and [independent planning review](artifacts/review-dispos
 | Stage | Owner | Status and exit evidence |
 | --- | --- | --- |
 | 0. Establish baseline | WEPPpy | Done. Released Linux pair, example output, installed extension, pinned package and isolated source build compared. |
-| 1. Decide scope and contracts | Operator and WEPPpy | In progress. R1–R4 designs approved. R5 input ownership and water balance decided. R6 per-hill WQ inputs, daily hillslope aggregation and R7 complete failure reporting, parallel batch and TotalWatSed3 selected. Legacy phosphorus deferred for Rust. Resolve later aggregation and WQ measure definitions. Record reviewed ancestor revision. |
+| 1. Decide scope and contracts | Operator and WEPPpy | In progress. R1–R4 designs approved. R5 input ownership and water balance decided. R6 per-hill WQ inputs, daily hillslope aggregation and R7 complete failure reporting, parallel batch and TotalWatSed3 selected. Legacy phosphorus deferred for Rust. Six WQ fluxes by default. Resolve later aggregation and qualify WQ reporting levels. Record reviewed ancestor revision. |
 | 2. Qualify native outputs | Forest and WEPPpy | Pending enhanced Forest batch, native TotalWatSed3, compatible water balance and catalog schemas. Preserve Fortran interchange regression coverage. |
 | 3. Prepare and run | Runner and NoDb | Pending. Resolve both libgfortran checks and verify metadata dispatch, serialized inputs, connected passes, fresh outputs and legacy regressions. |
 | 4. Wire reports and jobs | WEPPpy | Pending. Verify direct output consumption, reruns, catalog and real page. |
@@ -19,7 +19,9 @@ Scaffold, local probes and [independent planning review](artifacts/review-dispos
 
 ## Decisions and risks
 
-- **2026-12-18 04:40 UTC** — Operator chose [daily hillslope WQ aggregation](artifacts/20261217_contract_decision.md#daily-hillslope-chemistry) in Forest to reduce query load. Exclude Fortran WQ backports and historical compatibility readers.
+- **2026-12-18 04:45 UTC** — Operator set [WQ output selection](artifacts/20261217_contract_decision.md#wq-output-selection) in `.wq`. Default to six daily hillslope fluxes. [Consolidate all emitted measures and requested OFE and layer rows](artifacts/20261217_contract_decision.md#daily-hillslope-chemistry) in the same `H.wq.daily.parquet`.
+
+- **2026-12-18 04:40 UTC** — Operator chose [daily hillslope WQ aggregation](artifacts/20261217_contract_decision.md#daily-hillslope-chemistry) in Forest to reduce query load. The 04:45 clarification makes this the default. Exclude Fortran WQ backports and historical compatibility readers.
 
 - **2026-12-18 04:35 UTC** — Operator [deferred legacy phosphorus](artifacts/20261217_contract_decision.md#deferred-legacy-phosphorus) for Rust. Retain WQ chemistry and Fortran support. Check null outputs and stale settings.
 
@@ -59,6 +61,8 @@ Scaffold, local probes and [independent planning review](artifacts/review-dispos
 
 **2026-12-18 04:40 UTC** — [Daily WQ comparison](artifacts/readiness.md#daily-hillslope-aggregation-probe) reduced rows ninefold or tenfold while preserving 150 annual flux values within 1.5e-14 kg/ha. Native Rust mapping and query performance remain unverified.
 
+**2026-12-18 04:45 UTC** — [WQ parser probe](artifacts/readiness.md#wq-output-selection-probe) confirmed that WEPPpy reads the proposed `[outputs]` table but Forest 1.2.0 rejects it.
+
 ## Handoff
 
-Continue milestone 1 with later ash and subset aggregation, batch timeout and retries, and R6 WQ measure definitions. Record the approved contract revision and review dispositions here. Track producer and consumer revisions, release hashes, preflight, real run identity, output comparisons, failure cases and remaining restrictions as separate evidence. Retain the legacy run as a control. No project data was changed.
+Continue milestone 1 with later ash and subset aggregation, batch timeout and retries, and R6 native flux mapping and layer semantics. Record the approved contract revision and review dispositions here. Track producer and consumer revisions, release hashes, preflight, real run identity, output comparisons, failure cases and remaining restrictions as separate evidence. Retain the legacy run as a control. No project data was changed.

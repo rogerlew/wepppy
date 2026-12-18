@@ -212,3 +212,7 @@ On 2026-12-18 at 04:40 UTC, a read-only DuckDB check used the retained [dashboar
 | Three OFEs, year 2000 | 3,294 | 366 | 1 | 4.17e-17 or less |
 
 All 150 annual values agreed within 1.5e-14 kg/ha. The probe measures row reduction and arithmetic on existing outputs. It establishes neither query latency nor native Rust equivalence. At `f672459`, `src/continuous/wq/mod.rs` writes daily OFE and species budgets with optional layer profiles. In `src/continuous/wq/transport.rs`, `bottom` tracks mass leaving the profile and `vertical` tracks internal transfers. Inspect the actual fluxes and routed runon before mapping fields to the dashboard definitions.
+
+## WQ output selection probe
+
+On 2026-12-18 at 04:45 UTC, the proposed [output table](20261217_contract_decision.md#wq-output-selection) was placed immediately after `schema_version = 1` in a synthetic TOML `p1.wq`. WEPPpy’s `wepppy/wepp/wq_manifest.py::parse_wq_manifest` returned the table unchanged. It checks TOML and schema version only. With `WEPP_WQ_CONFIG` pointing to that file, the verified 1.2.0 hillslope role running `run p1.run.toml --parquet OUTPUT 1` exited 1 at line 2 on unknown field `outputs` before reading chemistry inputs. At `f672459` the strict `Manifest` in `src/continuous/wq/input.rs` accepts only `schema_version`, `files`, `denitrification` and `ofe`. This was a parser probe only. Existing optional profiles in `src/continuous/wq/mod.rs` contain layer pools and cannot establish layer flux support.
