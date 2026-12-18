@@ -1,0 +1,12 @@
+{
+  "accepted_sha": "b2fd80e0280274e8911deb6556e189dafa552ad5",
+  "branch": "main",
+  "claim": "remote_integration_snapshot",
+  "integration_mode": "merge-preserving",
+  "observed_at": "2026-12-18T00:34:28.026153+00:00",
+  "observed_remote_sha": "27f4e198a7536b4383c4735909c1ca7fba3560b7",
+  "remote": "origin",
+  "repository": "https://github.com/wepp-in-the-woods/peridot",
+  "schema_version": 1,
+  "validation_scope": "ancestry-only; not behavioral acceptance or release approval"
+}

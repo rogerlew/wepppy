@@ -1,0 +1,24 @@
+{
+  "source_repository": "https://github.com/wepp-in-the-woods/peridot",
+  "source_commit": "27f4e198a7536b4383c4735909c1ca7fba3560b7",
+  "cargo_lock_sha256": "ad0e18051ff0ce0efac1062ead487e9c63815bc93de24d4970376bdd58227e50",
+  "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+  "binaries": {
+    "abstract_watershed": {
+      "sha256": "dd0339bc73c7d354c1224fc19e85003b3a90adc12d32b623376fec9bd7e1d54f",
+      "version": "peridot 0.1.0 (built 2026-12-17T16:33:55.393223966-08:00)"
+    },
+    "wbt_abstract_watershed": {
+      "sha256": "a5d9f0d4142f6c4e67f04db9ab5b8a17f5aebfdc0ec7d3d58a9d39ad9b903967",
+      "version": "peridot 0.1.0 (built 2026-12-17T16:33:55.393223966-08:00)"
+    },
+    "sub_fields_abstraction": {
+      "sha256": "78d5e24050a96103e391fe728c077b9de1599bfa6e91e31bff3e0ba4cb7ca5f7",
+      "version": "peridot 0.1.0 (built 2026-12-17T16:33:55.393223966-08:00)"
+    },
+    "subfield_channel_connectivity": {
+      "sha256": "8bb3dee298f5a68d0c605aa9be99222145d3d3d3ac042e240449460f8fa1f5fe",
+      "version": "peridot 0.1.0 (built 2026-12-17T16:33:55.393223966-08:00)"
+    }
+  }
+}

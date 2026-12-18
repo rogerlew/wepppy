@@ -66,6 +66,7 @@
 - Any change that modifies parameterization defaults, formulas, thresholds, unit conversions, or fallback heuristics must include an ADR per `docs/standards/parameterization-adr-standard.md` before merge (or within one business day for urgent incident fixes).
 
 ## Dependency and Performance Discipline (Required)
+- Every Peridot commit requires a [paired WEPPpy release](docs/dev-notes/peridot-release.md). Rebuild all four binaries, update the manifest, and verify the exact source and generated outputs, even for documentation or merge commits.
 - Before recommending or integrating a new external dependency, run the precedent check and evaluation gates in `docs/standards/dependency-evaluation-standard.md`.
 - For geospatial/raster/hydrology/climate/model execution paths, treat `weppcloud-wbt`, `wepppyo3`, `oxidized-rasterstats`, and `peridot` as the performance baseline.
 - Do not propose pure-Python replacements for those paths without benchmark and parity evidence on WEPPpy-representative workloads.
@@ -155,6 +156,5 @@
 - Ask a human when requirements are unclear or an external dependency blocks progress.
 - When work is possible but unnecessarily difficult, note the friction and recommend the smallest doc/tooling/interface improvement in handoff for human review.
 ## Root Size Policy
-- Keep this file within roughly 100-160 lines.
-- If a section grows beyond quick onboarding value, move detail to a canonical doc and leave a pointer.
+- Keep this file within roughly 100-160 lines. If a section grows beyond quick onboarding value, move detail to a canonical doc and leave a pointer.
 - Prefer stable links over copied prose; re-check line count after major edits.
