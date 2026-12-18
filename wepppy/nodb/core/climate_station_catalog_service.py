@@ -169,10 +169,20 @@ class ClimateStationCatalogService:
         assert station_meta is not None
         return station_meta
 
+    @staticmethod
+    def _initialize_station(climate: "Climate", results: list[Any]) -> bool:
+        """Rankings may supply an initial choice, never supersede a saved one."""
+        if results and getattr(climate, "_climatestation", None) in (None, ""):
+            climate._climatestation = results[0].id
+            return True
+        return False
+
     def find_closest_stations(
         self,
         climate: "Climate",
         num_stations: int = 10,
+        *,
+        set_mode: bool = True,
     ) -> Optional[List[Dict[str, Any]]]:
         from wepppy.nodb.core.climate import ClimateStationMode
 
@@ -185,8 +195,9 @@ class ClimateStationCatalogService:
             station_manager = CligenStationsManager(version=climate.cligen_db)
             results = station_manager.get_closest_stations((lng, lat), num_stations)
             climate._closest_stations = results
-            climate._climatestation_mode = ClimateStationMode.Closest
-            climate._climatestation = results[0].id
+            initialized = self._initialize_station(climate, results)
+            if initialized and set_mode and climate._climatestation_mode == ClimateStationMode.FindClosestAtRuntime:
+                climate._climatestation_mode = ClimateStationMode.Closest
             return climate.closest_stations
 
     def find_heuristic_stations(
@@ -214,7 +225,7 @@ class ClimateStationCatalogService:
             station_manager = CligenStationsManager(version=climate.cligen_db)
             results = station_manager.get_stations_heuristic_search((lng, lat), num_stations)
             climate._heuristic_stations = results
-            climate._climatestation = results[0].id
+            self._initialize_station(climate, results)
             return climate.heuristic_stations
 
     def find_eu_heuristic_stations(
@@ -233,7 +244,7 @@ class ClimateStationCatalogService:
             station_manager = CligenStationsManager(version=climate.cligen_db)
             results = station_manager.get_stations_eu_heuristic_search((lng, lat), elev, num_stations)
             climate._heuristic_stations = results
-            climate._climatestation = results[0].id
+            self._initialize_station(climate, results)
             return climate.heuristic_stations
 
     def find_au_heuristic_stations(
@@ -252,5 +263,5 @@ class ClimateStationCatalogService:
             station_manager = CligenStationsManager(version=climate.cligen_db)
             results = station_manager.get_stations_au_heuristic_search((lng, lat), elev, num_stations)
             climate._heuristic_stations = results
-            climate._climatestation = results[0].id
+            self._initialize_station(climate, results)
             return climate.heuristic_stations

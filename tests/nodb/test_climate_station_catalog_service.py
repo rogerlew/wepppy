@@ -213,3 +213,27 @@ def test_europe_graph_catalog_is_ordered_and_exact(
         dataset.catalog_id
         for dataset in service.available_catalog_datasets(climate)
     ] == ["vanilla_cligen", "eobs_modified", "user_defined_cli"]
+
+
+@pytest.mark.parametrize("method", ["closest", "heuristic", "eu_heuristic", "au_heuristic"])
+@pytest.mark.parametrize("saved", [None, "", "STA-2"])
+def test_ranked_search_defaults_only_an_unset_station(monkeypatch, method, saved):
+    from wepppy.nodb.core import climate_station_catalog_service as module
+
+    climate = _DummyClimate()
+    climate._climatestation = saved
+    climate._climatestation_mode = ClimateStationMode.Heuristic
+    candidates = [_Station("STA-1"), _Station("STA-2")]
+    manager = SimpleNamespace(
+        get_closest_stations=lambda *_: candidates,
+        get_stations_heuristic_search=lambda *_: candidates,
+        get_stations_eu_heuristic_search=lambda *_: candidates,
+        get_stations_au_heuristic_search=lambda *_: candidates,
+    )
+    monkeypatch.setattr(module, "CligenStationsManager", lambda **_: manager)
+    monkeypatch.setattr(module, "RasterDatasetInterpolator",
+                        lambda _: SimpleNamespace(get_location_info=lambda *a, **kw: 500))
+    search = getattr(ClimateStationCatalogService(), f"find_{method}_stations")
+    assert search(climate) == [{"id": "STA-1"}, {"id": "STA-2"}]
+    assert climate.climatestation == (saved or "STA-1")
+    assert climate._climatestation_mode == ClimateStationMode.Heuristic

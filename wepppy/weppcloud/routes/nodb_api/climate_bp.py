@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from wepppy.request_payload import RequestPayloadError
 
+from html import escape as escape_html
 from pathlib import Path
 from typing import Any, List, MutableMapping, Sequence
 import uuid
@@ -19,7 +20,7 @@ from wepppy.weppcloud.utils.helpers import (
 
 from .._common import *  # noqa: F401,F403
 
-from wepppy.climates.cligen import StationMeta
+from wepppy.climates.cligen import CligenStationsManager, StationMeta
 from wepppy.nodb.core.climate import (
     Climate,
     ClimateMode,
@@ -735,6 +736,53 @@ def set_climate_spatialmode(runid: str, config: str) -> Response:
     return success_factory()
 
 
+def _station_options(climate: Climate, results: Sequence[StationOption] | None, method: str) -> Response:
+    """Render a ranked list without allowing the browser to replace a saved choice."""
+    saved = getattr(climate, "climatestation", None)
+    rows = results or ()
+    outside_list = saved not in (None, "") and all(row["id"] != saved for row in rows)
+    # Only cached rows and off-list choices need a separate catalog lookup.
+    # get_station_fromid accepts substrings, which cannot establish exact identity.
+    catalog = None
+    if outside_list or climate.readonly or climate.islocked():
+        manager = CligenStationsManager(version=climate.cligen_db)
+        catalog = {station.id: station for station in manager.stations}
+
+    options = []
+    matched = False
+    for row in rows:
+        station_id = row["id"]
+        if not isinstance(station_id, str) or (catalog is not None and station_id not in catalog):
+            continue
+        selected = " selected" if station_id == saved else ""
+        if selected:
+            matched = True
+        details = []
+        if method != "closest":
+            details.append(str(row["rank_based_on_query_location"]))
+        distance = row.get("distance_to_query_location")
+        if method in ("closest", "heuristic") and distance is not None:
+            details.append(f"{distance:.1f} km")
+        details.append(f"{row['years']} years")
+        label = f"{row['desc']} ({' | '.join(details)})"
+        options.append(
+            f'<option value="{escape_html(station_id)}"{selected}>'
+            f'{escape_html(label)}</option>'
+        )
+
+    if saved not in (None, "") and not matched:
+        station = catalog.get(saved) if catalog is not None and isinstance(saved, str) else None
+        if station is None:
+            options.append('<option value="" selected disabled>Saved station unavailable. Choose a station.</option>')
+        else:
+            options.append(
+                f'<option value="{escape_html(station.id)}" selected>'
+                f'{escape_html(station.desc)} (saved station)</option>'
+            )
+
+    return Response("\n".join(options), mimetype="text/html")
+
+
 @climate_bp.route('/runs/<string:runid>/<config>/view/closest_stations/')
 def view_closest_stations(runid: str, config: str) -> Response:
     """Render `<option>` markup for the closest climate stations.
@@ -749,27 +797,17 @@ def view_closest_stations(runid: str, config: str) -> Response:
     wd = get_wd(runid)
     climate = Climate.getInstance(wd, ignore_lock=True)
 
-    if climate.readonly:
-        results: Sequence[StationOption] | None = climate.closest_stations
-    else:
-        try:
-            results = climate.find_closest_stations()
-        except Exception:
-            # Boundary catch: preserve contract behavior while logging unexpected failures.
-            __import__("logging").getLogger(__name__).exception("Boundary exception at wepppy/weppcloud/routes/nodb_api/climate_bp.py:381", extra={"runid": locals().get("runid"), "config": locals().get("config"), "job_id": locals().get("job_id")})
-            return exception_factory('Error finding closest stations', runid=runid)
-
-    if results is None:
-        return Response('<!-- closest_stations is None -->', mimetype='text/html')
-
-    options: List[str] = []
-    for r in results:
-        r['selected'] = ('', 'selected')[r['id'] == climate.climatestation]
-        options.append('<option value="{id}" {selected}>'
-                       '{desc} ({distance_to_query_location:0.1f} km | {years} years)</option>'
-                       .format(**r))
-
-    return Response('\n'.join(options), mimetype='text/html')
+    try:
+        if climate.readonly:
+            climate._validate_station_catalog_constraints(climatestation_mode=ClimateStationMode.Closest)
+            results = climate.closest_stations
+        else:
+            results = climate.find_closest_stations(set_mode=False)
+        return _station_options(climate, results, "closest")
+    except Exception:
+        # Boundary catch: preserve contract behavior while logging unexpected failures.
+        __import__("logging").getLogger(__name__).exception("Boundary exception at wepppy/weppcloud/routes/nodb_api/climate_bp.py:381", extra={"runid": locals().get("runid"), "config": locals().get("config"), "job_id": locals().get("job_id")})
+        return exception_factory('Error finding closest stations', runid=runid)
 
 
 @climate_bp.route('/runs/<string:runid>/<config>/view/heuristic_stations/')
@@ -786,34 +824,17 @@ def view_heuristic_stations(runid: str, config: str) -> Response:
     wd = get_wd(runid)
     climate = Climate.getInstance(wd, ignore_lock=True)
 
-    if climate.readonly:
-        results: Sequence[StationOption] | None = climate.heuristic_stations
-    else:
-        try:
+    try:
+        if climate.readonly:
+            climate._validate_station_catalog_constraints(climatestation_mode=ClimateStationMode.Heuristic)
+            results = climate.heuristic_stations
+        else:
             results = climate.find_heuristic_stations()
-        except Exception:
-            # Boundary catch: preserve contract behavior while logging unexpected failures.
-            __import__("logging").getLogger(__name__).exception("Boundary exception at wepppy/weppcloud/routes/nodb_api/climate_bp.py:416", extra={"runid": locals().get("runid"), "config": locals().get("config"), "job_id": locals().get("job_id")})
-            return exception_factory('Error finding heuristic stations', runid=runid)
-
-    if results is None:
-        return Response('<!-- heuristic_stations is None -->', mimetype='text/html')
-
-#    return jsonify(results)
-
-    options: List[str] = []
-    for r in results:
-        r['selected'] = ('', 'selected')[r['id'] == climate.climatestation]
-
-        if r['distance_to_query_location'] is None:
-            r['distance_to_query_location'] == -1
-
-        options.append('<option value="{id}" {selected}>'
-                       '{desc} ({rank_based_on_query_location} | '
-                       '{distance_to_query_location:0.1f} km | {years} years)</option>'
-                       .format(**r))
-
-    return Response('\n'.join(options), mimetype='text/html')
+        return _station_options(climate, results, "heuristic")
+    except Exception:
+        # Boundary catch: preserve contract behavior while logging unexpected failures.
+        __import__("logging").getLogger(__name__).exception("Boundary exception at wepppy/weppcloud/routes/nodb_api/climate_bp.py:416", extra={"runid": locals().get("runid"), "config": locals().get("config"), "job_id": locals().get("job_id")})
+        return exception_factory('Error finding heuristic stations', runid=runid)
 
 
 @climate_bp.route('/runs/<string:runid>/<config>/view/par/')
@@ -848,23 +869,16 @@ def view_eu_heuristic_stations(runid: str, config: str) -> Response:
     climate = Climate.getInstance(wd)
 
     try:
-        results: Sequence[StationOption] | None = climate.find_eu_heuristic_stations()
+        if climate.readonly:
+            climate._validate_station_catalog_constraints(climatestation_mode=ClimateStationMode.EUHeuristic)
+            results = climate.heuristic_stations
+        else:
+            results = climate.find_eu_heuristic_stations()
+        return _station_options(climate, results, "eu_heuristic")
     except Exception:
         # Boundary catch: preserve contract behavior while logging unexpected failures.
         __import__("logging").getLogger(__name__).exception("Boundary exception at wepppy/weppcloud/routes/nodb_api/climate_bp.py:472", extra={"runid": locals().get("runid"), "config": locals().get("config"), "job_id": locals().get("job_id")})
         return exception_factory('Error finding heuristic stations', runid=runid)
-
-    if results is None:
-        return Response('<!-- heuristic_stations is None -->', mimetype='text/html')
-
-    options: List[str] = []
-    for r in results:
-        r['selected'] = ('', 'selected')[r['id'] == climate.climatestation]
-        options.append('<option value="{id}" {selected}>'
-                       '{desc} ({rank_based_on_query_location} | {years} years)</option>'
-                       .format(**r))
-
-    return Response('\n'.join(options), mimetype='text/html')
 
 
 @climate_bp.route('/runs/<string:runid>/<config>/view/au_heuristic_stations/')
@@ -882,23 +896,16 @@ def view_au_heuristic_stations(runid: str, config: str) -> Response:
     climate = Climate.getInstance(wd)
 
     try:
-        results: Sequence[StationOption] | None = climate.find_au_heuristic_stations()
+        if climate.readonly:
+            climate._validate_station_catalog_constraints(climatestation_mode=ClimateStationMode.AUHeuristic)
+            results = climate.heuristic_stations
+        else:
+            results = climate.find_au_heuristic_stations()
+        return _station_options(climate, results, "au_heuristic")
     except Exception:
         # Boundary catch: preserve contract behavior while logging unexpected failures.
         __import__("logging").getLogger(__name__).exception("Boundary exception at wepppy/weppcloud/routes/nodb_api/climate_bp.py:504", extra={"runid": locals().get("runid"), "config": locals().get("config"), "job_id": locals().get("job_id")})
         return exception_factory('Error finding heuristic stations', runid=runid)
-
-    if results is None:
-        return Response('<!-- heuristic_stations is None -->', mimetype='text/html')
-
-    options: List[str] = []
-    for r in results:
-        r['selected'] = ('', 'selected')[r['id'] == climate.climatestation]
-        options.append('<option value="{id}" {selected}>'
-                       '{desc} ({rank_based_on_query_location} | {years} years)</option>'
-                       .format(**r))
-
-    return Response('\n'.join(options), mimetype='text/html')
 
 
 @climate_bp.route('/runs/<string:runid>/<config>/view/climate_monthlies')

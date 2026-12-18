@@ -1,3 +1,5 @@
+Verified locally — [CLIGEN station ranking and saved selections](docs/work-packages/20261218_cligen_station_ranking/package.md).
+
 Verified locally — [Reject forks during active project tasks](docs/work-packages/20261218_fork_active_source/package.md).
 
 Active mitigation — [NOAA Atlas 14 worker TLS recovery](docs/work-packages/20261218_noaa_pfds_tls/package.md). Verified fresh report data in four production containers. Retire after the original CA bundle passes.
