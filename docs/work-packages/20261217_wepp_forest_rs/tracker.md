@@ -1,6 +1,6 @@
 # Tracker for WEPP-Forest Rust support
 
-**2026-12-18 05:15 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
+**2026-12-18 05:20 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
 
 ## Status
 
@@ -20,6 +20,7 @@ Planning only. The [Forest release](artifacts/forest-release-plan.md) follows th
 
 ## Decisions and risks
 
+- **2026-12-18 05:20 UTC** — [R10 proposal](artifacts/20261217_contract_decision.md#r10--automatic-regeneration-proposal) pending. Separate normal Fortran production and explicit migration from automatic regeneration on access.
 - **2026-12-18 05:15 UTC** — Operator approved [R9 schema ownership](artifacts/20261217_contract_decision.md#r9--parquet-schemas-and-catalog-compatibility). Forest completes descriptions and applicable units. The shared wepppyo3 scanner must read the embedded fields.
 - **2026-12-18 05:09 UTC** — Operator approved [R9 native hillslope water balance](artifacts/20261217_contract_decision.md#r9--native-hillslope-water-balance). Forest produces compact water-year rows. WEPPpy maps IDs and presents the report. Catalog compatibility remains open.
 
@@ -90,6 +91,8 @@ Planning only. The [Forest release](artifacts/forest-release-plan.md) follows th
 **2026-12-18 05:09 UTC** — [Water-year reference](artifacts/readiness.md#water-year-summary-reference) matched all ten annual values from a single OFE using a diagnostic copy for the pinned reader. The proposed Forest writer and MOFE cases remain unverified.
 
 **2026-12-18 05:15 UTC** — [Schema readback](artifacts/readiness.md#embedded-schema-probe) found 315 fields across 20 files, 173 descriptions and 189 unit annotations. The pinned full scanner still returned no fields.
+
+**2026-12-18 05:20 UTC** — [History and scratch check](artifacts/readiness.md#interchange-regeneration-history) confirmed removal for absent, malformed and 2.0 manifests. The three released 1.x versions survived.
 
 ## Handoff
 

@@ -262,3 +262,15 @@ On 2026-12-18 at 05:09 UTC, the verified 1.2.0 Linux hillslope role ran `example
 | 2 | 92 | 59.8000 | 0 | 0 | 0 | 52.1798 |
 
 For comparison only, write a PyArrow copy of the daily table to scratch. Run the pinned `fd01cc0` extension’s `hillslope_watbal_to_parquet` on that copy with mapping `{1: 11}`. The two rows had marker `mofe-water-v2`. All ten unrounded values matched independent `math.fsum` totals from the original daily rows exactly. This establishes a single-OFE reference. Direct reading by the pinned extension remains blocked. Multi-OFE equivalence and the proposed Forest writer have yet to be tested.
+
+## Interchange regeneration history
+
+On 2026-12-18 at 05:20 UTC, source history and a scratch check distinguished three operations.
+
+- **Legacy conversion during activation.** `16dc70626` (2025-10-09) generated Parquet when a run lacked an interchange directory. `517370036` (2025-10-13) added version 1.0, manifest checks and removal before rebuilding. The diff shows the intended version refresh. The commit message gives no further rationale. The only later version changes were 1.1 and 1.2 on 2026-01-02 (`999e8edc5` and `c3b6b450f`). Neither triggered a major refresh.
+- **Normal Fortran production.** `wepppy/rq/wepp_rq_stage_post.py` explicitly converts fresh outputs. Both aggregate writers also call `remove_incompatible_interchange` before conversion. Cleanup introduced in `29bfb28c2` (2026-01-28) can remove source files after conversion. Four presets including `disturbed9002_wbt.cfg` enable `delete_after_interchange`. A later rebuild can lack the original inputs.
+- **Migration.** `wepppy/rq/interchange_rq.py` and `wepppy/tools/migrations/` already have separate conversion paths for older projects. Forced migrations can move the existing directory before conversion. Include both migration scripts and the RQ path in preservation tests.
+
+Ordinary HTTP catalog activation, async refresh and NoDb finalization pass `run_interchange=False`. MCP forced activation uses the default `True`. WEPPcloudR Deval explicitly passes `True` when preparing the report, though an existing readable catalog can bypass generation. Disabling automatic conversion would leave text-only runs needing explicit migration before those consumers can use the tables. This caller review does not measure how many such runs remain.
+
+To reproduce the removal check, create six disposable interchange directories containing a marker file. Leave `interchange_version.json` absent, write malformed JSON (`{`), or write a JSON string for version 1.0, 1.1, 1.2 or 2.0. Call `needs_major_refresh` and `remove_incompatible_interchange` from `wepppy/wepp/interchange/versioning.py` on each. Both returned true and the marker disappeared for absent, malformed and 2.0 manifests. All three 1.x markers survived. This tests the helper alone.

@@ -33,6 +33,7 @@ A modeler should be able to choose a qualified Rust executable, reopen the proje
 - [x] 2026-12-18 05:06 UTC — Confirmed channel subset support and probed current upstream mapping and destination selection.
 - [x] 2026-12-18 05:09 UTC — Recorded Forest ownership of annual hillslope water balance and checked ten single-OFE reference values.
 - [x] 2026-12-18 05:15 UTC — Checked embedded metadata and recorded separate Forest writer and wepppyo3 scanner responsibilities.
+- [x] 2026-12-18 05:20 UTC — Traced regeneration history and callers and checked six manifest cases in scratch.
 - [ ] Before WEPPpy implementation, verify the pending merge on Forest `main`, qualify the enhanced native release and record its exact identity.
 - [ ] 1. Reconcile the released R6 and R7 interfaces, specify subset arguments and progress details, verify the R8 exclusion and incorporate the R9–R12 acceptance cases. Complete the reviewed contract checkpoint.
 - [ ] 2. Validate released native outputs and their WEPPpy consumers.
@@ -71,6 +72,8 @@ The [channel subset probe](../../artifacts/readiness.md#channel-subset-probe) co
 The [water-year reference](../../artifacts/readiness.md#water-year-summary-reference) spans two partial water years. Annual values retain both. Existing multi-OFE rules distinguish terminal physical runoff from the PASS export and weight lateral flow differently from runoff.
 
 The [embedded schema probe](../../artifacts/readiness.md#embedded-schema-probe) found descriptions for 173 of 315 fields and units for 189. PyArrow read every field while the full scanner returned none.
+
+The [regeneration history](../../artifacts/readiness.md#interchange-regeneration-history) shows the version check predates optional source deletion. The only major version issued is 1. Fortran can also lose its sole copy.
 
 ## Decision Log
 
@@ -124,9 +127,11 @@ On 2026-12-18 at 05:09 UTC the operator approved [R9 native water balance](../..
 
 On 2026-12-18 at 05:15 UTC the operator approved [R9 schema ownership and scanner repair](../../artifacts/20261217_contract_decision.md#r9--parquet-schemas-and-catalog-compatibility). Forest defines the metadata and wepppyo3 reads it for the shared catalog.
 
+On 2026-12-18 at 05:20 UTC the operator asked about retiring automatic regeneration. The [R10 proposal](../../artifacts/20261217_contract_decision.md#r10--automatic-regeneration-proposal) remains open.
+
 ## Outcomes & Retrospective
 
-The CLI connected a fresh pass to a watershed and wrote 20 tables. The development build passed 23 selected Rust tests and seven native Python writer tests. The original outputs exposed a separate reader failure. Review added negative controls for unsupported modes, failure recovery and missing catalog fields. The WQ and multiple-failure probes identify required Forest changes. The copied deck control establishes a baseline for testing input selection and report consistency. Legacy phosphorus implementation is outside this package. WQ output selection and the default six fluxes are settled. Native mapping, detail semantics and performance qualification remain open. The inventory rehearsal isolated the exact six WQ replacements. Binary removal and Palouse integration remain implementation work. The release must expose work completed within a hill and during consolidation. Stall thresholds and automatic recovery remain undecided. The RQ split is established in source. Concurrent execution, retry isolation and equivalent outputs remain to be proven. Channel subsets are in scope. End-to-end DSS readback and destination isolation remain unverified. The single-OFE reference is available for native qualification. Forest metadata completion and shared catalog reader repair remain unverified. No production behavior changed. This scaffold cannot count as implemented or wired. Start with the Forest prerequisite after the merge when implementation is authorized.
+The CLI connected a fresh pass to a watershed and wrote 20 tables. The development build passed 23 selected Rust tests and seven native Python writer tests. The original outputs exposed a separate reader failure. Review added negative controls for unsupported modes, failure recovery and missing catalog fields. The WQ and multiple-failure probes identify required Forest changes. The copied deck control establishes a baseline for testing input selection and report consistency. Legacy phosphorus implementation is outside this package. WQ output selection and the default six fluxes are settled. Native mapping, detail semantics and performance qualification remain open. The inventory rehearsal isolated the exact six WQ replacements. Binary removal and Palouse integration remain implementation work. The release must expose work completed within a hill and during consolidation. Stall thresholds and automatic recovery remain undecided. The RQ split is established in source. Concurrent execution, retry isolation and equivalent outputs remain to be proven. Channel subsets are in scope. End-to-end DSS readback and destination isolation remain unverified. The single-OFE reference is available for native qualification. Forest metadata completion and shared catalog reader repair remain unverified. The impact on older text-only runs remains unmeasured. No production behavior changed. This scaffold cannot count as implemented or wired. Start with the Forest prerequisite after the merge when implementation is authorized.
 
 ## Context and orientation
 
@@ -232,7 +237,7 @@ Exercise both direct `Wepp.run_watershed` and `wepppy/rq/wepp_rq.py::run_watersh
 
 Handle direct tables in both `WeppRunService` and `wepppy/rq/wepp_rq_stage_post.py`. Trace `_build_hillslope_interchange_rq`, `_post_watershed_interchange_rq`, `_build_totalwatsed3_rq` and `_run_hillslope_watbal_rq`. Bypass obsolete text waits and conversions only for validated direct output. Include `_post_run_cleanup_out_rq` with stale `*.out` and `tc_out.txt`. Defer Rust SWAT recall. Reject explicit incompatible requests before mutation or enqueue. Test both deletion settings with HBP alone and stale `H<ID>.pass.dat` present. Ensure Fortran recall still works and unrelated Rust projects can run.
 
-Audit `wepppy/rq/interchange_rq.py` and `wepppy/query_engine/activate.py::_ensure_interchange`. Today `wepppy/wepp/interchange/versioning.py` can remove incompatible interchange before legacy conversion. Preserve the sole native tables on missing, invalid or wrong-major manifests. Test byte preservation and a recoverable error on activation and migration. A valid manifest with missing tables must also fail readiness. Keep derived products, documentation, catalog refresh, cleanup, report readiness and errors consistent. Protect passes until routing completes. Verify `delete_after_interchange` and partial retries. Preserve the existing queue graph where possible.
+Resolve R10 before changing regeneration. Exercise MCP activation and WEPPcloudR Deval with and without a catalog, a text-only legacy run, a fresh Fortran run and a run after source cleanup. Audit both aggregate writers, `wepppy/tools/migrations/`, `wepppy/rq/interchange_rq.py` and `wepppy/query_engine/activate.py::_ensure_interchange`. Today `wepppy/wepp/interchange/versioning.py` can remove incompatible interchange before legacy conversion. Preserve the sole native tables on missing, invalid or wrong-major manifests. Test byte preservation and a recoverable error on activation and migration. A valid manifest with missing tables must also fail readiness. Keep derived products, documentation, catalog refresh, cleanup, report readiness and errors consistent. Protect passes until routing completes. Verify `delete_after_interchange` and partial retries. Preserve the existing queue graph where possible.
 
 Distinguish rendering and preserving saved state from permission to execute. `wepppy/nodb/wepp_binary_policy.py` permits unchanged or omitted choices and ordinary single-OFE projects can bypass the governed list. Validate effective compatibility before mutation and again before `run_wepp_rq` calls `Wepp.clean`, which resets input and result directories. Test both ordinary and flattened projects. A sidecar-only change must reach the Builder registry snapshot and live schema revision independently. Check `wepppy/nodb/config_builder/registry.py`, `wepppy/nodb/locales/capability_graph.py` and `wepppy/microservices/rq_engine/schema_defaults_runtime.py`. Preserve previously stored graphs.
 
@@ -327,3 +332,5 @@ Revision 2026-12-18 05:06 UTC — Added channel subsets to standalone TotalWatSe
 Revision 2026-12-18 05:09 UTC — Added the Forest water-year summary and the WEPPpy report and cache checks.
 
 Revision 2026-12-18 05:15 UTC — Recorded Forest schema ownership, measured metadata coverage and the separate wepppyo3 reader fix.
+
+Revision 2026-12-18 05:20 UTC — Added regeneration history and the pending R10 proposal covering both engines.
