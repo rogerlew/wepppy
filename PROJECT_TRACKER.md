@@ -1,3 +1,5 @@
+Active mitigation — [NOAA Atlas 14 worker TLS recovery](docs/work-packages/20261218_noaa_pfds_tls/package.md). Verified fresh report data in four production containers. Retire after the original CA bundle passes.
+
 Verified locally — [Blackwood Armored Bare selection](docs/work-packages/20261217_blackwood_outcrop/package.md).
 
 Verified locally — [Peridot synchronization](docs/work-packages/20261217_peridot_sync/package.md).
