@@ -152,19 +152,40 @@ After all hills finish, return a nonzero status if any failed. Retain diagnostic
 
 **Operator approved the native batch enhancements and selected option B on 2026-12-18 at 01:45 UTC.** Extend Forest’s `hillslopes` command with `--threads N` using the CPU allocation passed by `wepp_rs_runner`. Forest must bound memory, process hills concurrently, report incremental progress, identify failing hillslopes and publish consolidated Parquet in deterministic numeric hill order only after success. The runner supervises the process, forwards progress and verifies the outputs.
 
-Forest owns the Rust implementation of TotalWatSed3. Produce `wepp/output/interchange/totalwatsed3.parquet` during native batch consolidation. Keep `wepppyo3.wepp_interchange` for Fortran WEPP interchange. The Rust calculation may fork from `wepp_interchange/src/totalwatsed.rs` and `totalwatsed_schema.rs` in wepppyo3 revision `fd01cc0c642a5c0e2703837d7708961edc458782` and evolve independently. Record the source and any deliberate differences. This removes a second reader and calculation step for the initial Rust run. Preserve the downstream data contract and numerical meaning unless a separate change is approved.
+Forest owns the Rust implementation of TotalWatSed3. Keep `wepppyo3.wepp_interchange` for Fortran WEPP interchange. The Rust calculation may fork from `wepp_interchange/src/totalwatsed.rs` and `totalwatsed_schema.rs` in wepppyo3 revision `fd01cc0c642a5c0e2703837d7708961edc458782` and evolve independently. Record the source and any deliberate differences.
 
-WEPPpy must consume and validate the native result without recomputing it in the synchronous or queued completion path. Retain documentation, catalog refresh and downstream dependencies. Keep existing Fortran generation unchanged. Verify schema, units, physical dates, missing values, area weighting, runoff, sediment and groundwater accounting against matched reference cases. Compare serial and parallel output and test failure before publication.
+### TotalWatSed3 interfaces and RQ dependencies
 
-Channel-specific exports remain a separate decision. WaTAR-specific recalculation is deferred. R9 must also cover the shared catalog and water balance consumers. The 1.2.0 baseline alone cannot satisfy the enhanced batch contract.
+**Operator decision on 2026-12-18 at 05:03 UTC.** Expose one Forest calculation through both an optional inline step in `hillslopes` and a standalone `totalwatsed3` command. The earlier assumption that every batch must produce the summary before returning would delay watershed routing. Queued runs use the standalone command. Inline mode remains available to callers that want a single invocation.
+
+| Execution | Responsibility |
+| --- | --- |
+| Inline | Calculate from the successfully consolidated hillslope data, include `totalwatsed3.parquet` in publication and verify it once. Skip duplicate work in subsequent processing. |
+| Separate | Publish the complete HBP set and native hillslope tables first. Run `totalwatsed3` against those verified tables without repeating hydrology or requiring watershed outputs. Publish only `wepp/output/interchange/totalwatsed3.parquet`. |
+
+Both interfaces must use the same effective baseflow settings from the admitted hillslope inputs, including the case where groundwater is disabled. Avoid rereading mutable NoDb state or depending on preparation of `pw0.run.toml`. Compare schema, units, physical dates, missing values, area weighting, runoff, sediment and groundwater accounting for identical inputs. Verify serial and parallel results.
+
+Preserve the [existing RQ split](readiness.md#rq-dependency-check) for full and no-prep continuous runs. `_run_hillslopes_rq` must verify the complete pass set and native tables before success. A failed batch releases neither branch. With a successful batch, both branches become eligible independently, subject to available workers.
+
+```text
+_run_hillslopes_rq
+  ├─ _prep_watershed_rq (prepared runs only) → run_watershed_rq
+  └─ _build_hillslope_interchange_rq (verify) → _build_totalwatsed3_rq
+```
+
+Routing must not wait for the summary. Return-period analysis waits for both the watershed postprocessing and TotalWatSed3. Overall success requires all requested jobs. If aggregation fails, preserve valid routing results and diagnostics and allow a summary-only retry against unchanged inputs. If routing fails, preserve a valid summary. Neither failure can mark the whole run complete.
+
+Use independent staging and publish disjoint files in the same interchange directory. Preserve the original manifest and source tables. A retry or cancellation must never roll back its sibling’s files. Refresh documentation and catalog entries without losing concurrent additions. Test both completion orders and hold aggregation open while confirming that routing actually starts with available workers.
+
+Channel-specific exports remain a separate decision. WaTAR-specific recalculation is deferred. R9 also covers the shared catalog and water balance consumers.
 
 ### WaTAR compatibility and deferred native model
 
 **Operator direction on 2026-12-18 at 04:23 UTC.** Fortran TotalWatSed3 stays in wepppyo3. WEPP-Forest Rust owns its own TotalWatSed3 and should support WaTAR. Keep the existing WEPPpy ash transport workflow for this integration. Defer implementing the WaTAR model itself in `wepp-forest-rs` to future work.
 
-**Operator clarification on 2026-12-18 at 04:56 UTC.** Defer TotalWatSed3 support for WaTAR on Rust runs. Keep the original batch summary intact when WaTAR finishes. Do not run a second aggregation or fall back to Fortran interchange. Reports must distinguish the original summary from ash products and never claim that it includes the new ash results. Preserve Fortran behavior.
+**Operator clarification on 2026-12-18 at 04:56 UTC.** Defer TotalWatSed3 support for WaTAR on Rust runs. Keep the original full-run summary intact when WaTAR finishes. Do not run a second aggregation or fall back to Fortran interchange. Reports must distinguish the original summary from ash products and never claim that it includes the new ash results. Preserve Fortran behavior.
 
-Continue to qualify the existing WEPPpy WaTAR reader, source fingerprint checks, ash transport and AshPost against fresh Forest `H.wat.parquet`. Test normal and batch workflows, missing or stale ash products and unchanged batch summary bytes after ash processing.
+Continue to qualify the existing WEPPpy WaTAR reader, source fingerprint checks, ash transport and AshPost against fresh Forest `H.wat.parquet`. Test normal and batch workflows, missing or stale ash products and unchanged full-run summary bytes after ash processing.
 
 ### Batch supervision and later aggregation
 
@@ -174,7 +195,7 @@ Continue to qualify the existing WEPPpy WaTAR reader, source fingerprint checks,
 
 `wepp_rs_runner` should consume updates continuously and forward a concise status through the existing job log and status channel. Track the last advance for each active hill and stage. Repeated heartbeats, log noise or other hills advancing cannot prove a particular hill advanced. A silent interval warrants diagnostics. Choose any threshold or automatic recovery policy only after measuring representative gaps. An elapsed-time cutoff or automatic replay of a progressing batch is inappropriate. Verify completion from process exit, final counts and fresh artifacts.
 
-**Channel subset proposal, awaiting operator direction.** Decide separately whether to expose Forest’s TotalWatSed3 calculation on validated outputs for channel-specific exports. A subset needs its own destination and must preserve the original full result. Verify matched hill IDs, source generation and dates. WaTAR creates no standalone command requirement.
+**Channel subset proposal, awaiting operator direction.** Decide separately whether the standalone command should accept an upstream hillslope selection for channel-specific exports. A subset needs its own destination and must preserve the original full result. Verify matched hill IDs, source generation and dates. The full-run command is required for RQ independently of subset support.
 
 ## R8 — SWAT recall
 

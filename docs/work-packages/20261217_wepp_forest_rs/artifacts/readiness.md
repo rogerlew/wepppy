@@ -228,3 +228,9 @@ On 2026-12-18 at 04:48 UTC, a temporary runner directory combined the verified R
 ## Batch progress probe
 
 On 2026-12-18 at 04:55 UTC the verified 1.2.0 Linux hillslope role ran the [two-hill case](#r7-runner-experiment) into fresh output with `WEPP_WQ_*` unset and both process streams captured. It exited 0 with both HBP files and zero bytes on stdout and stderr. The runner could not observe progress through those streams. At `f672459`, the simulation day loop in `src/continuous/mod.rs` and table writes and finalization in `src/interchange/mod.rs` provide candidate points for reporting completed work. This probe measures no stall threshold.
+
+## RQ dependency check
+
+At WEPPpy `ce37ce513`, static inspection of `wepppy/rq/wepp_rq_pipeline.py` shows that `enqueue_wepp_pipeline` schedules watershed preparation after hillslopes and routing after preparation. In `enqueue_wepp_noprep_pipeline` routing depends directly on hillslopes. Both schedule `_build_totalwatsed3_rq` after hillslope interchange and wait for it at return-period analysis and final completion. The queued `run_watershed_rq` calls the runner directly. The synchronous `WeppRunService.run_watershed` separately calls `wepp._build_totalwatsed3()` in its continuous postprocessing path. Guard both paths against duplicate computation.
+
+The current `wepppy/wepp/interchange/totalwatsed3.py` takes `H.pass.parquet`, `H.wat.parquet`, optional `H.soil.parquet` and `H.element.parquet` and configured `gwstorage`, `bfcoeff` and `dscoeff`. These inputs require no routed result. Forest `f672459` stages its interchange additions and checks the existing manifest before publishing by hard links. Test concurrent publication on the worker filesystem. This inspection establishes queue dependencies only. No job tree was run.
