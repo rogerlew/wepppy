@@ -10,7 +10,7 @@ This page is the parameter reference. For the recommended calibration order, wha
 
 Armored Bare is an experimental management for exposed rock. For each of the four textures, its standard rill erodibility is 10% of the Bare value. Initial cover in rills and between rills is 90%. The maximum leaf area index is 0.1 to limit plant water use. Conductivity and the basal crop coefficient retain the standard Bare values.
 
-Where the project offers **Soils → Advanced options → Use Armored Bare on exposed rock**, rebuild soils after changing the option. Forest and shrub selections stay in place. A user-supplied lookup needs an Armored Bare row for the texture in use. Check sediment delivery and runoff together.
+Where the project offers **Soils → Advanced options → Use Armored Bare on exposed rock**, rebuild soils and WEPP inputs after changing the option. Only units with natural Bare selected and verified outcrop soil on more than half the hillslope or flow element can change automatically. Check mixed areas closely. The entire unit receives the selected management even if Bare covers less than half the map cells. Forest and shrub selections stay in place. A user-supplied lookup needs an Armored Bare row for the texture in use. Check sediment delivery and runoff together.
 
 ## Making the extended table available
 

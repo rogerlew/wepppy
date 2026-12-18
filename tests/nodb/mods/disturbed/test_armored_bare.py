@@ -211,14 +211,84 @@ def test_mixed_units_and_user_edits(run):
         assert lu.domlc_mofe_d["101"]["1"] == "998"
 
 
-def test_joint_majority_explicit_choice_and_rollback(run):
+@pytest.mark.parametrize(
+    "total,soil,mapped,joint,effective",
+    [
+        pytest.param(57, 33, 29, 28, "998", id="381"),
+        pytest.param(60, 42, 23, 23, "998", id="591-plurality"),
+        pytest.param(28, 12, 11, 11, "31", id="383"),
+        pytest.param(17, 7, 9, 7, "31", id="532"),
+        pytest.param(76, 55, 59, 53, "998", id="553"),
+        pytest.param(55, 40, 44, 39, "998", id="569"),
+        pytest.param(8, 5, 3, 0, "998", id="disjoint"),
+        pytest.param(8, 5, 0, 0, "998", id="missing-cover-pixels"),
+        pytest.param(8, 4, 8, 4, "31", id="tie"),
+        pytest.param(8, 3, 8, 3, "31", id="below"),
+    ],
+)
+def test_selected_bare_soil_majority(run, total, soil, mapped, joint, effective):
     lu = run.landuse_instance
     lu.multi_ofe = False
     lu.domlc_mofe_d = None
+    _grid(run.watershed_instance.subwta, [101] * total)
+    _grid(run.ssurgo_fn, [80854] * soil + [-1] * (total - soil))
+    # Place exactly 'joint' Bare cells on the verified soil.
+    other = [52, 41, 42] if mapped else [-1]
+    cover = [other[i % len(other)] for i in range(total)]
+    cover[soil - joint : soil - joint + mapped] = [31] * mapped
+    _grid(lu.lc_fn, cover)
+    with pilot.reconcile(run):
+        assert lu.domlc_d["101"] == effective
+    row = run._armored_bare_result["units"]["101:0"]
+    assert row["selected"] == "31"
+    assert row["reason"] == ("applied" if effective == "998" else "insufficient_overlap")
+    assert (row["cells"], row["soil_cells"], row["mapped_cells"]) == (total, soil, mapped)
+    assert row["joint"] == row["mapped_joint"] == joint
+
+
+def test_sibling_bare_segments_use_their_own_soil_cells(run):
+    lu = run.landuse_instance
+    lu.domlc_mofe_d["101"]["2"] = "31"
+    _grid(run.ssurgo_fn, [80854, 80854, 12, -1, 80854, 80854, 80854, -1])
+    _grid(lu.lc_fn, [31, 31, 31, 31, 52, 41, 31, 31])
+    for enabled in (True, False, True, True):
+        run.armored_bare_enabled = enabled
+        with pilot.reconcile(run):
+            assert lu.domlc_mofe_d["101"] == {"1": "31", "2": "998" if enabled else "31"}
+        if enabled:
+            rows = run._armored_bare_result["units"]
+            assert rows["101:1"]["soil_cells"] == 2
+            assert rows["101:2"]["soil_cells"] == 3
+            assert rows["101:2"]["joint"] == 1
+
+
+def test_gridded_requires_aligned_sources_even_for_explicit_bare(run):
+    lu = run.landuse_instance
+    pilot.record_selection(lu, "101", "1", "31")
+    _grid(lu.lc_fn, [31])
+    with pytest.raises(ValueError, match="aligned"):
+        pilot._decisions(run, lu, True)
+    lu.lc_fn.unlink()
+    with pytest.raises(rasterio.errors.RasterioIOError):
+        pilot._decisions(run, lu, True)
+    lu.mode = LanduseMode.Single
+    row = pilot._decisions(run, lu, True)[0]["101:1"]
+    assert row["effective"] == "998"
+    assert row["soil_cells"] == row["joint"] == 4
+    assert "mapped_cells" not in row and "mapped_joint" not in row
+
+
+def test_soil_majority_explicit_choice_and_rollback(run):
+    lu = run.landuse_instance
+    lu.multi_ofe = False
+    lu.domlc_mofe_d = None
+    _grid(run.ssurgo_fn, [80854] * 4 + [-1] * 4)
     with pilot.reconcile(run):
         assert lu.domlc_d["101"] == "31"
     assert run._armored_bare_result["reasons"] == {"insufficient_overlap": 1}
     pilot.record_selection(lu, "101", "0", "31")
+    assert not pilot._decisions(run, lu, True)[1]
+    _grid(run.ssurgo_fn, [80854] * 8)
     with pytest.raises(RuntimeError, match="writer"), pilot.reconcile(run):
         assert lu.domlc_d["101"] == "998"
         raise RuntimeError("writer")
@@ -227,6 +297,9 @@ def test_joint_majority_explicit_choice_and_rollback(run):
     assert run._armored_bare_result["applied"] == 0
     with pilot.reconcile(run):
         assert lu.domlc_d["101"] == "998"
+    row = run._armored_bare_result["units"]["101:0"]
+    assert row["joint"] == row["soil_cells"] == 8
+    assert row["mapped_joint"] == row["mapped_cells"] == 4
     run.mode = SoilsMode.Single
     with pilot.reconcile(run):
         assert lu.domlc_d["101"] == "31"

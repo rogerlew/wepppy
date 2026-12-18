@@ -37,3 +37,7 @@ On 15 December 2026 at 22:12 UTC in the workspace conversation, the project oper
 Set `[disturbed] show_armored_bare` and `[soils] armored_bare_enabled` from inherited false to explicit true in `disturbed`, `disturbed9002`, `disturbed9002-10-mofe`, `disturbed9002-mofe`, `disturbed9002-wbt-mofe` and `disturbed9002_wbt`. This exposes the checkbox and starts new eligible projects checked. A visibility-only change would still require manual activation. Keep the shared defaults off to limit the change to the requested presets.
 
 The H547 runoff change warrants checking local water balance. Remove the six pairs of overrides to restore the shared defaults for new projects. Existing projects retain their saved choices. To revert an existing automatic assignment, uncheck the option and rebuild soils and WEPP inputs.
+
+## Proposed spatial amendment
+
+[ADR-0180](ADR-0180-armored-bare-soil-majority.md) proposes replacing only the joint-majority test for local verification. The original pilot decision and evidence above describe the historical rule.
