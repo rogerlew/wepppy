@@ -1,10 +1,10 @@
 # Tracker for WEPP-Forest Rust support
 
-**2026-12-18 00:47 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
+**2026-12-18 01:16 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
 
 ## Status
 
-Scaffold and local compatibility probes complete. Production implementation, wiring, environment qualification, publication and deployment remain open. No contract checkpoint has been approved.
+Scaffold, local probes and [independent planning review](artifacts/review-disposition.md) complete. Two diagnostic findings corrected. Twelve implementation items remain open. Production implementation, wiring, environment qualification, publication and deployment have yet to start. No contract checkpoint has been approved.
 
 ## Task board
 
@@ -12,8 +12,8 @@ Scaffold and local compatibility probes complete. Production implementation, wir
 | --- | --- | --- |
 | 0. Establish baseline | WEPPpy | Done. Released Linux pair, example output, installed extension, pinned package and isolated source build compared. |
 | 1. Decide scope and contracts | Operator and WEPPpy | Next. Agree supported modes, publication semantics and release provenance. Record reviewed ancestor revision. |
-| 2. Qualify native consumers | Forest and wepppyo3 | Blocked on original Parquet compatibility and packaged HBP 2.2 support for pass readers. Require paired artifact and preflight evidence. |
-| 3. Prepare and run | Runner and NoDb | Pending. Verify metadata dispatch, serialized inputs, connected passes, fresh outputs and legacy regressions. |
+| 2. Qualify native consumers | Forest and wepppyo3 | Blocked on original Parquet compatibility, full catalog schemas and packaged HBP 2.2 support for pass readers. Require paired artifact and preflight evidence. |
+| 3. Prepare and run | Runner and NoDb | Pending. Resolve both libgfortran checks and verify metadata dispatch, serialized inputs, connected passes, fresh outputs and legacy regressions. |
 | 4. Wire reports and jobs | WEPPpy | Pending. Verify direct output consumption, reruns, catalog and real page. |
 | 5. Accept | Independent reviewers and operator | Pending [correctness](artifacts/20261217_correctness_review.md), [security](artifacts/20261217_security_review.md), regression and environment evidence. |
 
@@ -27,6 +27,8 @@ Scaffold and local compatibility probes complete. Production implementation, wir
 ## Verification log
 
 **2026-12-18 00:51 UTC** — Replayed the documented commands in a second fresh directory. Both runs produced the same HBP digest and day-one outlet mass. The packaged reader rejected the pass again, the source build returned 365 days and both reproduced the two native report failures. Worktree-local wctl2 lint covered the six package files and both root pointers. The AGENTS size gate passed. WEPPpy implementation tests and worker qualification remain pending.
+
+**2026-12-18 01:16 UTC** — Accepted all four agents’ planning findings. Replayed both diagnostic paths against fresh output copies and verified failures now exit 1. Full and subset catalog probes returned 0/20 and 20/20 populated Parquet schemas, respectively. Both existing binary provenance checks independently rejected the release. The [review record](artifacts/review-disposition.md) maps each finding to evidence and milestones.
 
 ## Handoff
 

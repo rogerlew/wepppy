@@ -1,24 +1,24 @@
 # WEPP-Forest Rust support in WEPP NoDb
 
-**Scaffolded 2026-12-18 00:47 UTC.** Implementation awaits a contract decision and native compatibility work. [Tracker](tracker.md) · [Active ExecPlan](prompts/active/implementation.md) · [Readiness evidence](artifacts/readiness.md)
+**Scaffolded 2026-12-18 00:47 UTC.** Implementation awaits a contract decision and native compatibility work. [Tracker](tracker.md) · [Active ExecPlan](prompts/active/implementation.md) · [Readiness evidence](artifacts/readiness.md) · [Review dispositions](artifacts/review-disposition.md)
 
 ## User outcome and scope
 
 A modeler should be able to select a qualified WEPP-Forest Rust release on a compatible project, reload it, run hillslopes and route their output through a watershed, then open the usual reports. Existing saved releases, defaults and historical results must remain usable.
 
-The operator requested a work package and readiness check only in this session. The proposed first qualification case is a continuous metric, hourly, rainfed project with one overland flow element (OFE) per hillslope and an unimpounded watershed. Use the 1.2.0 Linux pair as the reference. This fixture bounds the first proof. The supported mode matrix and release choice still need approval.
+The operator requested planning, readiness testing and independent review. The proposed first qualification case is a continuous metric, hourly, rainfed project with one overland flow element (OFE) per hillslope and an unimpounded watershed. Use parabolic MC4 channels, a 600-second step, zero constant channel base inflow, peak or timestep output and non-breakpoint channel climate. Use the 1.2.0 Linux pair as the reference. This fixture bounds the first proof. The supported mode matrix and release choice still need approval.
 
 ## Why this needs coordinated work
 
 The model reads versioned TOML control files, writes binary hillslope passes (HBP) for routing and publishes Parquet tables directly. Today's runner supplies positional input and parts of the job chain wait for text files. A new executable alone would appear in the selector before those paths work.
 
-The packaged wepppyo3 reader rejects hourly HBP 2.2. New source reads it for daily reporting but deliberately rejects weighted routing. Even when using direct Parquet, two native report consumers fail on the original files. See the [measured boundaries](artifacts/readiness.md#results).
+The packaged wepppyo3 reader rejects hourly HBP 2.2. New source reads it for daily reporting but deliberately rejects weighted routing. Even when using direct Parquet, two native report consumers fail on the original files. The full catalog scan loses field definitions for all 20 example tables. Both WEPPpy provenance gates also reject the released pair because they require the Fortran runtime. See the [measured boundaries](artifacts/readiness.md#results).
 
 ## Compatibility and regression plan
 
 Reuse the locked `Wepp.wepp_bin` selection. Propose no new NoDb key, payload, queue edge or existing column change. Keep positional releases on their current path. Decide how to expose capabilities, handle incompatible saved choices, preserve no-prep behavior and publish fresh outputs before changing code. Validate both new and existing projects from the rendered page through reload, exact prepared files, model outputs and reports.
 
-Assess daily balance, multiple OFEs, special climate modes, single storms, batches, flowpaths, irrigation, ponds, uploaded inputs, WQ, Roads, AgFields and Omni separately. Record supported, rejected and deferred combinations. Never silently substitute a binary, drop a requested output or convert interval events to a coarser routing input.
+Assess daily balance, multiple OFEs, special climate modes, single storms, batches, flowpaths, irrigation, ponds, uploaded inputs, WQ, legacy phosphorus, SWAT recall, Roads, AgFields, Bootstrap no-prep and Omni separately. Record supported, rejected and deferred combinations. Never silently substitute a binary, drop a requested output or convert interval events to a coarser routing input.
 
 ## Complexity budget and exclusions
 
@@ -30,7 +30,7 @@ The implementation target is faithful integration. The scaffold cannot close imp
 
 - Forest maintainers supply verified role binaries, compatible metadata, model fixtures and output definitions. WEPPpyo3 maintainers qualify and package the reader and derived products against original output.
 - WEPPpy maintainers reconcile the [selection contract](../../schemas/wepp-executable-selection-contract.md), [run input contract](../../schemas/wepp-run-input-contract.md), [binary lifecycle](../../binary-lifecycle.md) and relevant output contracts before implementation. Keep Builder, run page, schema, admission and workers consistent.
-- Demonstrate direct CLI and NoDb agreement on IDs, actual dates, units, runoff, sediment and outlet results. Check passes, optional peaks, manifest, derived tables, catalog, reports and failed reruns. Record every stage per the [artifact standard](../../standards/generated-artifact-validation-standard.md).
+- Demonstrate direct CLI and NoDb agreement on IDs, actual dates, units, runoff, sediment and outlet results. Check passes, the 1.2.0 peak table and its nullable estimates, manifest, derived tables, catalog schemas, reports and failed reruns. Verify [artifact visibility and restoration](../../standards/artifact-observability-standard.md) on successful and interrupted attempts. Record every stage per the [artifact standard](../../standards/generated-artifact-validation-standard.md).
 - Verify the real worker workflow under production-equivalent identities, filesystem and orchestration. Distinguish implementation, wiring, local validation, environment qualification and deployment.
 
 ## Security impact and review gate

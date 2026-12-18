@@ -27,15 +27,23 @@ The working trees differ. `/workdir/wepp-forest-rs` was on `build/1.0.0` at `8f6
 | [Connected storm](https://github.com/wepp-in-the-woods/wepp-forest-rs/tree/f6724597f9b819397e547bc5b5dbc696094f56ca/examples/run-files) | Both role commands exited 0. Generated `H1.hbp`, 20 Parquet tables readable with PyArrow 16.1.0, interchange 1.2 manifest and three CSVs. Day 1 outlet sediment was 6263.243014742341 kg in `sediment_budget.csv`. |
 | HBP header and direct tables | `WFPHBP01`, major 2, minor 2, producer `wepp-forest-rs/interval-v1`. Pass SHA-256 `a3c85b25658c6a240e0d20c6d6b5209700de2760df97b32e8e0ca40154c6ab17`. `H.pass`, `H.wat` and `H.peak` each have 365 rows. Day 1 five-minute peak was 1.8048204051730015 m³/s. |
 | Packaged pass APIs | `hillslope_pass_to_columns` and `ag_fields_hbp_header` raised `unsupported schema minor`. |
-| Isolated source build of main | Both reporting APIs decoded 365 rows. Day 1 runoff volume 3398.627685547 m³ and detachment 16324.685988173002 kg agreed with direct output to displayed rounding. Weighted AgFields composition still rejects 2.2 by design, including dry shards. |
+| Isolated source build of main | `hillslope_pass_to_columns` and `hillslope_pass_files_to_parquet` each yielded 365 daily records. Day 1 runoff volume 3398.627685547 m³ and detachment 16324.685988173002 kg agreed with direct output to displayed rounding. Weighted AgFields composition still rejects 2.2 by design, including dry shards. |
 | Original Parquet with packaged and rebuilt extensions | `hillslope_watbal_wepp_ids` and WEPPpy `run_totalwatsed3` failed with `Could not parse metadata: bad data`. Packaged `hillslope_watbal_to_parquet` failed directly too. |
 | Diagnostic control | PyArrow read and rewrote copies of `H.wat`, `H.pass`, `H.soil` and `H.element`. Both extensions then returned hill ID 1, two water balance rows and 365 TotalWatSed3 rows. This isolates a file compatibility issue. It does not establish its precise cause, numerical parity or an acceptable production workaround. |
 
 Forest uses Parquet 60.1.0 and the isolated reader resolved 53.4.1. Inspect writer metadata and reader compatibility before deciding which side to change. Preserve direct consumer tests even after a new HBP reader ships. Daily reporting and weighted routing have distinct requirements.
 
+## Additional checks during independent review
+
+On 2026-12-18 01:11–01:13 UTC the release archive and both role hashes matched again. The existing `tools/check_wepp_binary_provenance.sh` exited 1 for the pair. Calling `wepp_runner.wepp_runner._assert_binary_runtime_provenance` separately on each raised `ldd did not resolve libgfortran`. Both roles are dynamically linked without that library. Direct CLI success does not qualify WEPPpy launch. Preserve the Fortran guard and require a reviewed Rust rule at both checks.
+
+Both the pin and isolated source build produced **0 of 20** Parquet schemas with fields through `wepppy.query_engine.activate._build_catalog` and **20 of 20** via `_build_catalog_subset`. The full scan listed all 20 paths. The native `wepp_interchange/src/catalog.rs` discards reader initialization errors, while the subset uses PyArrow. Test actual field content even when a refresh succeeds.
+
+The native reviewer also changed the example routing step to 300 seconds on a disposable copy. The watershed command exited 1 with `expected parabolic MC4 channels at 600 seconds with peak or timestep output`. The unchanged example uses 600 seconds. See the [dispositions](review-disposition.md) for the linked implementation gates.
+
 ## Repeat the local probes
 
-Use a clean scratch directory, the archive above and repositories containing the named commits. Set `ARCHIVE` to the verified Linux tarball. Run from the WEPPpy root with CPython 3.12 and PyArrow. The source probe used a standalone crate because the full workspace also resolves a sibling Peridot checkout.
+This is a diagnostic reproduction of known failures. It exits nonzero on reader errors or missing schemas. Use Bash from the WEPPpy worktree, Linux CPython 3.12 and PyArrow. Set `ARCHIVE` to the absolute path of the Linux archive. Use the exact Git objects above. The unmodified fixture is synthetic year 1. Run the blocks in the same shell and keep scratch output outside any checkout.
 
 ```bash
 set -euo pipefail
@@ -45,46 +53,113 @@ tmp=$(mktemp -d)
 tag=wepp_forest_rs_261218
 pin=fd01cc0c642a5c0e2703837d7708961edc458782
 src=4a38afac97ee30eb520f355d636bd4a6e5840442
+verify_file() { printf '%s  %s\n' "$1" "$2" | sha256sum --check --strict -; }
+verify_file fb76297f4f218fa0325c0a4e1454e828d19c95257d05313b4ec2da40f917fb9d "$ARCHIVE"
 tar -xf "$ARCHIVE" -C "$tmp"
 git -C /workdir/wepp-forest-rs archive f6724597f9b819397e547bc5b5dbc696094f56ca \
   examples/run-files examples/delicate-game tests/fixtures/channel-runon | tar -xC "$tmp"
 git -C /workdir/wepppyo3 archive "$pin" release/linux/py312/wepppyo3 | tar -xC "$tmp"
 cd "$tmp"
 bin="$tmp/$tag/$tag"
-sha256sum "$bin" "${bin}_hill"
-case=examples/run-files
-"${bin}_hill" hillslopes "$case/output" "$case/p1.run.toml"
-"$bin" watershed "$case/pw0.run.toml" "$case/output"
-head -2 "$case/output/sediment_budget.csv"
+for role in "$bin" "${bin}_hill"; do
+  verify_file 3f1220d6b30f5e886d5a307820e7912e653eb748ab169dd52fb565bd1df4b57c "$role"
+done
 export WEPPPYO3_INTERCHANGE_RELEASE_ROOT="$tmp/release/linux/py312"
 export PYTHONPATH="$WEPPPYO3_INTERCHANGE_RELEASE_ROOT:$root"
+verify_file 0803db0fbea346792760eff535a1912010027d3f17c4739f41598874c49133ba \
+  "$WEPPPYO3_INTERCHANGE_RELEASE_ROOT/wepppyo3/wepp_interchange/wepp_interchange_rust.so"
 "$py" "$root/docker/wepppyo3-interchange-preflight.py"
+case=examples/run-files
+(
+  unset WEPP_WQ_{CONFIG,BUDGET_FILE,CARBON_FILE,SURFACE_FILE,LAYER_FILE}
+  "${bin}_hill" hillslopes "$case/output" "$case/p1.run.toml"
+  "$bin" watershed "$case/pw0.run.toml" "$case/output"
+)
+verify_file a3c85b25658c6a240e0d20c6d6b5209700de2760df97b32e8e0ca40154c6ab17 "$case/output/H1.hbp"
+head -2 "$case/output/sediment_budget.csv"
 ```
 
-Run the following with `"$py"` in that shell. Each operation prints its own result so the first failure does not hide the second. The baseflow values exercise the report interface only.
+Save this Python block as `$tmp/check.py`. Each invocation copies the original generation to a new directory because TotalWatSed3 writes to its input directory. The baseflow values and hill 1 to TOPAZ 11 mapping exercise the report interfaces only.
 
 ```python
 from pathlib import Path
+import shutil, sys, tempfile
 from types import SimpleNamespace
 import pyarrow.parquet as pq
 import wepppyo3.wepp_interchange as native
+from wepppy.query_engine.activate import _build_catalog, _build_catalog_subset
 from wepppy.wepp.interchange.totalwatsed3 import run_totalwatsed3
 
-out = Path("examples/run-files/output")
+extension = Path(native.wepp_interchange_rust.__file__).resolve()
+print(extension)
+if not extension.is_relative_to(Path(sys.argv[1]).resolve()):
+    raise SystemExit("wrong extension")
+project = Path(tempfile.mkdtemp(dir=Path.cwd()))
+out = project / "wepp/output"
+shutil.copytree("examples/run-files/output", out)
 tables = out / "interchange"
-print(native.wepp_interchange_rust.__file__)
-print({p.name: pq.read_table(p).num_rows for p in tables.glob("*.parquet")})
+wat = str(tables / "H.wat.parquet")
+counts = {p.name: pq.read_table(p).num_rows for p in tables.glob("*.parquet")}
+print(counts)
+peak = pq.read_table(tables / "H.peak.parquet")
+print("null starts", peak["peak_5min_start_s"].null_count)
+failed = len(counts) != 20 or peak.num_rows != 365
+schemas = []
+for rows in (_build_catalog(project), _build_catalog_subset(project, tables)):
+    fields = {r["path"]: (r.get("schema") or {}).get("fields")
+              for r in rows if r["path"].endswith(".parquet")}
+    print("schemas", sum(bool(f) for f in fields.values()), "of", len(fields))
+    schemas.append(fields)
+failed |= len(schemas[0]) != 20 or not all(schemas[0].values()) or schemas[0] != schemas[1]
 opts = SimpleNamespace(gwstorage=200, bfcoeff=0.04, dscoeff=0)
-for label, operation in [
+
+def water():
+    dest = project / "water.parquet"
+    native.hillslope_watbal_to_parquet(wat, str(dest), {1: 11})
+    t = pq.read_table(dest)
+    return (t.num_rows, set(t["TopazID"].to_pylist()),
+            (t.schema.metadata or {}).get(b"hillslope_watbal_aggregation"))
+
+for label, operation, expected in [
     ("pass", lambda: len(native.hillslope_pass_to_columns(
-        str(out / "H1.hbp"), 1, 2, pass_family="hbp")["year"])),
-    ("water", lambda: native.hillslope_watbal_wepp_ids(str(tables / "H.wat.parquet"))),
-    ("total", lambda: pq.read_table(run_totalwatsed3(tables, opts)).num_rows),
+        str(out / "H1.hbp"), 1, 2, pass_family="hbp")["year"]), 365),
+    ("IDs", lambda: native.hillslope_watbal_wepp_ids(wat), [1]),
+    ("water", water, (2, {11}, b"mofe-water-v2")),
+    ("total", lambda: pq.read_table(run_totalwatsed3(tables, opts)).num_rows, 365),
 ]:
     try:
-        print(label, operation())
+        result = operation()
+        print(label, result)
+        failed |= result != expected
     except (RuntimeError, ValueError) as error:
         print(label, error)
+        failed = True
+sys.exit(int(failed))
 ```
 
-For the source comparison, extract `wepp_interchange` from `$src` into an empty directory outside any Cargo workspace. From that crate run `PYO3_PYTHON="$py" cargo build --offline` and `PYO3_PYTHON="$py" cargo test --offline --locked --lib hill_hbp`. The generated lockfile hashed to `d868b159f619c03b2695183b5923f673ed36a8df5ca7f1b90a1d4a2fac2458d8`. The filtered Rust tests passed 23 cases. Stage the debug library as `wepppyo3/wepp_interchange/wepp_interchange_rust.so` with both package initializers from `$src` in a separate scratch import root. Prepend that root to `PYTHONPATH` and repeat the Python probe in a fresh process. From the source tree, `"$py" -B -m pytest -q tests/wepp_interchange/test_native_parquet_writers.py` passed 7 cases. This debug build was never installed or approved for release.
+Run the pinned probe separately with `"$py" check.py "$WEPPPYO3_INTERCHANGE_RELEASE_ROOT" || echo "pin exit $?"` so the known exit 1 is visible and the shell stays open for diagnosis. For qualification run each check directly and require exit 0. Keep the same shell variables for the rebuild. Use a clean import root and an isolated Git fetch because the local sibling may lack the source object. The standalone build avoids unrelated workspace requirements for Peridot. Offline Cargo needs cached dependencies. A different lock digest means a different dependency resolution and needs a separate record.
+
+```bash
+git init -q --bare "$tmp/reader.git"
+git -C "$tmp/reader.git" fetch --depth=1 https://github.com/wepp-in-the-woods/wepppyo3.git "$src"
+git -C "$tmp/reader.git" archive "$src" wepp_interchange \
+  tests/wepp_interchange/test_native_parquet_writers.py | tar -xC "$tmp"
+mkdir "$tmp/probe"
+git -C "$tmp/reader.git" archive "$src" release/linux/py312/wepppyo3/__init__.py \
+  release/linux/py312/wepppyo3/wepp_interchange/__init__.py | tar -xC "$tmp/probe" --strip-components=3
+(
+  cd wepp_interchange
+  export PYO3_PYTHON="$py" CARGO_TARGET_DIR="$PWD/target"
+  cargo build --offline
+  verify_file d868b159f619c03b2695183b5923f673ed36a8df5ca7f1b90a1d4a2fac2458d8 Cargo.lock
+  cargo test --offline --locked --lib hill_hbp
+  cp target/debug/libwepp_interchange_rust.so "$tmp/probe/wepppyo3/wepp_interchange/wepp_interchange_rust.so"
+)
+(
+  export PYTHONPATH="$tmp/probe:$root"
+  "$py" -B -m pytest -q tests/wepp_interchange/test_native_parquet_writers.py
+  "$py" check.py "$tmp/probe"
+)
+```
+
+Expect 23 selected Rust tests and seven Python tests to pass, followed by 365 pass rows and exit 1 from the catalog and report failures. The debug library has no release approval. A green probe alone would still leave the [semantic and environment checks](../prompts/active/implementation.md#validation-and-acceptance) open.

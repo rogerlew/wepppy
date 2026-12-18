@@ -21,6 +21,12 @@ For each reachable failure, cite the approved contract, user message, retained s
 
 Trace a real request through locked reload, TOML readback, exact consumed files, fresh HBP and direct tables, native derived products and displayed results. Record project and environment, comparisons, legacy control and highest supported completion claim. The [standalone probe](readiness.md#results) covers only a subset of these boundaries.
 
+## Artifact observability and recovery
+
+Apply the [observability gate](../../../standards/artifact-observability-standard.md). Compare the canonical inventory with the Daymet observed-attempt precedent. Check normal browser and download access to controls, intermediates, provenance, diagnostics and partial or failed work. Verify archive member names and byte-preserving restoration of real successful and failed attempts. Record any explicitly approved exception. Missing evidence blocks approval.
+
+Test failure after loss publication and before reporting, cleanup, stale jobs, damaged manifests and rerun after changed inputs. Verify retained history, distinct current status, full and subset catalog fields and successful recovery. Compare dates, units, null peaks, hill mappings and derived values with a direct run.
+
 ## Findings and verdict
 
-Pending independent assessment. Record severity, evidence, owner, disposition and retest per finding. Hold closure until all medium and high findings are resolved.
+The [planning review](review-disposition.md) identified these cases. Independent implementation assessment remains pending. Record severity, evidence, owner, disposition and retest per finding. Hold closure until all medium and high findings are resolved.
