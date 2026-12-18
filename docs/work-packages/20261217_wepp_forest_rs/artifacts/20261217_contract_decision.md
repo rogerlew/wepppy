@@ -51,3 +51,11 @@ Reconcile [executable selection](../../../schemas/wepp-executable-selection-cont
 For TOML releases, generate `p<ID>.run.toml` and `pw0.run.toml` without first generating or parsing positional controls. Forest’s `tools/convert_run.py` is a development utility only. It supplies neither the production workflow nor the expected answers for acceptance tests. This keeps project intent and optional input selection under one producer even when the development tool changes.
 
 Validate by comparing project settings with the actual files under `wepp/runs`, checking their meaning against the selected Forest run-file specification and executing those exact inputs with the qualified pair. Verify fresh results and reports. Retain the standalone Forest fixture as an independent model smoke test.
+
+### Water balance and soil compatibility
+
+**Operator decision on 2026-12-18 at 01:35 UTC.** WEPP-Forest determines whether the selected soil format supports hourly water balance. For Rust preparation, write `water_balance = "hourly"` when the effective `run_wepp_ui` choice is true and `"daily"` when false. Apply this mapping to 2006-format soils too. The legacy `wepp_ui.txt` marker and its soil-version check must have no effect on TOML. Keep the Fortran preparation path unchanged.
+
+The model owns compatibility because support can change between releases. Preserve existing soil validation and capacity checks. Surface any model rejection with its diagnostic. Never silently switch to daily mode or retry with another release. Under R2 the checked-out TOML remains authoritative for no-prep execution.
+
+Test both settings with 2006 and other supported soil formats through synchronous and RQ preparation. Read back the controls with the marker absent and stale, run the actual release and verify either fresh outputs for the requested mode or a visible model rejection. Retain a Fortran regression. Include this rule in the [run input contract](../../../schemas/wepp-run-input-contract.md) at the checkpoint.

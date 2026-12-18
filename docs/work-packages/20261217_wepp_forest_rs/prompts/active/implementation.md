@@ -16,7 +16,8 @@ A modeler should be able to choose a qualified Rust executable, reopen the proje
 - [x] 2026-12-18 01:28 UTC — Recorded the shared WEPP-Forest lineage under R4.
 - [x] 2026-12-18 01:31 UTC — Recorded R4 selection and compatibility approval.
 - [x] 2026-12-18 01:33 UTC — Recorded R5 input ownership and development-only converter scope.
-- [ ] 1. Resolve R5 input mapping and R6–R12. Complete the reviewed contract checkpoint.
+- [x] 2026-12-18 01:35 UTC — Recorded R5 water balance mapping and Forest ownership of soil compatibility.
+- [ ] 1. Resolve R6–R12, starting with water quality. Complete the reviewed contract checkpoint.
 - [ ] 2. Qualify the paired native consumers against original Forest artifacts.
 - [ ] 3. Implement and test preparation and execution on an isolated candidate.
 - [ ] 4. Wire NoDb, job finalization, reports and compatible selection.
@@ -45,6 +46,8 @@ On 2026-12-18 01:28 UTC the operator clarified [R4](../../artifacts/20261217_con
 On 2026-12-18 01:31 UTC the operator approved [R4 unified selection](../../artifacts/20261217_contract_decision.md). Use the existing selector and verified metadata so compatible releases can be introduced without a separate project type or version-specific branches. Forest retains scientific validation.
 
 On 2026-12-18 01:33 UTC the operator clarified [R5 input ownership](../../artifacts/20261217_contract_decision.md). WEPP NoDb produces the project inputs. Forest validates and consumes them. Its conversion tool serves developers only.
+
+On 2026-12-18 01:35 UTC the operator assigned [hourly soil compatibility](../../artifacts/20261217_contract_decision.md#water-balance-and-soil-compatibility) to WEPP-Forest. Preserve the selected mode in Rust controls even when the soil version is 2006.
 
 ## Outcomes & Retrospective
 
@@ -85,6 +88,8 @@ Extend paired validation while preserving the existing boolean capability API. V
 Today `wepppy/nodb/core/wepp_prep_service.py` and `wepppy/rq/wepp_rq_stage_prep.py` generate controls before refreshing optional inputs. Bind the final TOML to this attempt's staged frost, groundwater, plant and evaporation parameters, snow, vegetation and WEPP UI settings. Test enabled, disabled and re-enabled runs on both paths. Validate the control and every required and optional file and pass at worker consumption. Resolve against authorized project roots, retaining approved links and legitimate `../output` references. Reject wrong-run targets and changed bindings.
 
 Follow `make_hillslope_runs` in the prep service and `Wepp._make_watershed_run`. Have WEPP NoDb generate `p<ID>.run.toml` and `pw0.run.toml` directly from the effective settings and staged inputs. Exercise both preparation paths with no legacy controls or `tools/convert_run.py` present. Verify generated values against project intent and the selected Forest run-file specification. Run the exact files through Forest and inspect the outputs. Check years, hill IDs, water balance, climate, management, slope, soil, optional parameter files, channel geometry, structure and requested reports. Read back TOML with `tomllib`. Resolve `inputs.soil` relative to the control for `_validate_run_soil_capacity`. Check the actual selected capacity and preserve the current soil validation. Match every `outputs.pass` to exactly one correct `inputs.hillslopes_block` entry by ID.
+
+For Rust, map effective `run_wepp_ui` directly to `water_balance` (true selects hourly, false selects daily). Avoid the legacy `Wepp._prep_wepp_ui` marker check for this decision. Test both modes on 2006 and other soils with absent and stale markers. Preserve normal soil validation and Fortran behavior. Run the prepared controls and report any native incompatibility without a mode change.
 
 Use the following as release qualification cases. Avoid mirroring the model parser in Bootstrap. For Forest 1.2.0 read back `pw0.str`, `pw0.chn`, `chan.inp`, channel management and `pw0.cli`. Require an unimpounded network, stable fallow channel management, parabolic MC4 (`ishape=2`, `ipeak=4`), normalized 600 seconds, zero constant channel inflow, `ichout` 1 or 3 and non-breakpoint channel forcing. Exercise a saved 300-second override without coercion. Require IDs 1 through N exactly once, matching `H<ID>.hbp` headers, calendars and compatible event layouts. Reject mixed daily and hourly histories.
 
@@ -157,3 +162,5 @@ Revision 2026-12-18 01:28 UTC — Recorded release continuity separately from th
 Revision 2026-12-18 01:31 UTC — Recorded the approved selection policy and advanced the discussion to R5.
 
 Revision 2026-12-18 01:33 UTC — Clarified R5 input ownership and how to validate generated controls independently of the development converter.
+
+Revision 2026-12-18 01:35 UTC — Recorded the R5 water balance decision and regression cases.
