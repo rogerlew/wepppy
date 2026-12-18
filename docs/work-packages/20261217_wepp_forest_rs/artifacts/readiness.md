@@ -200,3 +200,15 @@ At `beb6947e3`, `WeppWq.for_run` checks the project module list. In `wepppy/nodb
 Discovery exists downstream. In `wepppy/wepp/interchange/`, `hill_interchange.py` checks for matching files to require the chemistry writer. In `hill_chemistry.py`, `finalize_chemistry` normally uses `wq-selected-hillslopes.txt` but scans local `p<ID>.wq` files without a regular, non-symlink receipt. Its `_source` reads positional `.run` records. The agriculture fertilizer report also constructs conventional filenames. These paths can misidentify inputs in copied decks. Keep them out of Rust selection.
 
 To repeat the 2026-12-18 04:34 UTC probe, copy the original verified Forest 1.2.0 example tree with relative paths intact and add an unreferenced `p1.wq` containing `invalid chemistry` beside the copied control. With `WEPP_WQ_*` unset, run both commands from the [R6 probe](#run-file-chemistry-and-batch-failures) on both trees in separate fresh destinations. Relative filenames and SHA-256 digests matched for all eight `run` files and all nine `hillslopes` files. Setting `WEPP_WQ_CONFIG` to the absolute path of that file made `run` reject the malformed manifest and `hillslopes` reject WQ environment selection. Both exited 1. This verifies current CLI behavior only. The proposed TOML selector still needs a new Forest release.
+
+## Daily hillslope aggregation probe
+
+On 2026-12-18 at 04:40 UTC, a read-only DuckDB check used the retained [dashboard fixtures](../../20261203_wepp_wq_dashboard/artifacts/verify_annual.py) under `/home/workdir/wq-output-evidence`. For each file, group by `wepp_id` and physical `date`. Select surface runoff and sediment at layer 1 and below-profile loss at each OFE’s deepest layer. Add mineral and organic sediment P. For each complete measure, divide the sum of daily flux times OFE area by the sum of those areas. Use length times width divided by 10,000 for hectares. Sum by hillslope and calendar year. Compare modeled area and all six measures against `wepppy/wepp/reports/agriculture_chemistry.py::chemistry_series` on the original file.
+
+| Fixture | Detailed rows | Daily hillslope rows | Hillslope-years | Maximum absolute annual difference (kg/ha) |
+| --- | ---: | ---: | ---: | ---: |
+| Agriculture 221 | 43,840 | 4,384 | 12 | 1.43e-14 or less |
+| Agriculture 222 | 43,840 | 4,384 | 12 | 1.25e-14 or less |
+| Three OFEs, year 2000 | 3,294 | 366 | 1 | 4.17e-17 or less |
+
+All 150 annual values agreed within 1.5e-14 kg/ha. The probe measures row reduction and arithmetic on existing outputs. It establishes neither query latency nor native Rust equivalence. At `f672459`, `src/continuous/wq/mod.rs` writes daily OFE and species budgets with optional layer profiles. In `src/continuous/wq/transport.rs`, `bottom` tracks mass leaving the profile and `vertical` tracks internal transfers. Inspect the actual fluxes and routed runon before mapping fields to the dashboard definitions.

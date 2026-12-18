@@ -75,15 +75,27 @@ Test both settings with 2006 and other supported soil formats through synchronou
 wq = "p12.wq"
 ```
 
-Resolve the path relative to the run file under the existing input path rules. Omission disables WQ on that hill even if a stale file exists. A missing or invalid referenced file is a hill failure. Use the same control for individual and batch execution so a batch can mix hills with different chemistry and hills without it. Remove `WEPP_WQ_CONFIG` as a Rust input selector. Do not use a separate batch mapping. [Existing WEPPpy chemistry processing](readiness.md#water-quality-selection-and-copied-decks) includes file discovery and positional control assumptions. For Rust, preflight and reporting must follow the declared selections for the completed attempt. A receipt can record what ran but cannot select inputs. Preserve the existing positional Fortran workflow.
+Resolve the path relative to the run file under the existing input path rules. Omission disables WQ on that hill even if a stale file exists. A missing or invalid referenced file is a hill failure. Use the same control for individual and batch execution so a batch can mix hills with different chemistry and hills without it. Remove `WEPP_WQ_CONFIG` as a Rust input selector. Do not use a separate batch mapping. [Existing WEPPpy chemistry processing](readiness.md#water-quality-selection-and-copied-decks) includes file discovery and positional control assumptions. For Rust, preflight and reporting must follow the declared selections for the completed attempt. A receipt can record what ran but cannot select inputs. Leave positional Fortran execution unchanged. The new WQ output contract applies to Rust alone.
 
-[Forest 1.2.0 rejects the proposed field](readiness.md#run-file-chemistry-and-batch-failures). Require a capable release before accepting WQ runs. The WQ chemistry output contract remains open.
+[Forest 1.2.0 rejects the proposed field](readiness.md#run-file-chemistry-and-batch-failures). Require a capable release before accepting WQ runs. See the [daily output decision](#daily-hillslope-chemistry).
 
 ### Deferred legacy phosphorus
 
 **Operator decision on 2026-12-18 at 04:35 UTC.** Defer implementing legacy phosphorus in WEPP-Forest Rust. Keep explicit `.wq` chemistry in scope and preserve Fortran phosphorus support and saved settings.
 
 Forest 1.2.0 leaves outlet pollutant masses and annual phosphorus discharge null. Keep these values unavailable in Rust reports. A saved configuration, stale `phosphorus.txt` or WQ selection cannot establish that phosphorus was modeled. Verify that an explicit request for unsupported legacy phosphorus is surfaced before execution and that unrelated runs and reports remain available.
+
+### Daily hillslope chemistry
+
+**Operator decision on 2026-12-18 at 04:40 UTC.** Forest must aggregate WQ before publication. The query engine should read exactly one row per WQ-enabled hillslope and physical day, keyed by `(wepp_id, date)`. The current OFE and soil layer detail overwhelms queries even on small watersheds. Forest owns the reduction during native consolidation. Exclude OFE, layer and species as row dimensions. Keep any optional detailed diagnostics outside the query dataset.
+
+Target `wepp/output/interchange/H.wq.daily.parquet` with an explicit schema version and grain. Include modeled hillslope area in hectares and units for each measure. Do not backport this output to Fortran, migrate its few historical WQ runs or maintain a second reader for the old layout. Leave existing artifacts untouched. Check the schema before offering WQ results so a legacy file at the same path cannot be mistaken for an aggregate.
+
+**Proposed measures pending confirmation.** Carry forward the six [ADR-0163](../../../adrs/ADR-0163-annual-hillslope-nutrient-flux.md) fluxes. For nitrogen and phosphorus, report runoff, sediment and loss below the soil profile in kg N/ha or kg P/ha for each day. These WQ phosphorus measures are separate from deferred legacy phosphorus. Use one surface or bottom contribution per OFE for each pathway. Combine both sediment P components. Weight per-hectare values by modeled OFE area and divide by total modeled area. Preserve valid zeros and missing values. Require complete coverage for the affected measure.
+
+Verify the Rust species, units, internal transfers and boundary definitions before adopting field names. Forest distinguishes `bottom` from `vertical`, which includes internal movement. Avoid double counting transfers between OFEs. Preserve the distinction between area-weighted hillslope processes and outlet delivery. Decide which other WQ fields to retain and how to aggregate them. Stocks, concentrations and stresses need their own definitions.
+
+The [readiness comparison](readiness.md#daily-hillslope-aggregation-probe) checks the time and area calculations on retained examples. Update query, dashboard and Agriculture readers together. Keep annual and scenario summaries consistent and measure actual query performance before acceptance.
 
 ## R7 — Batch execution and project directories
 

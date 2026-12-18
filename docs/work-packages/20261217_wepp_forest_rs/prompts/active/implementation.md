@@ -24,7 +24,8 @@ A modeler should be able to choose a qualified Rust executable, reopen the proje
 - [x] 2026-12-18 04:30 UTC — Recorded per-hill WQ input and complete batch failure reporting. Reproduced both gaps in Forest 1.2.0.
 - [x] 2026-12-18 04:34 UTC — Confirmed run file authority for Rust and traced WQ execution and downstream discovery.
 - [x] 2026-12-18 04:35 UTC — Deferred legacy phosphorus for Rust under R6.
-- [ ] 1. Resolve R6 WQ chemistry outputs, R7 later aggregation, timeout and retries, and R8–R12. Complete the reviewed contract checkpoint.
+- [x] 2026-12-18 04:40 UTC — Recorded daily hillslope WQ aggregation and excluded Fortran compatibility work for the new dataset.
+- [ ] 1. Resolve R6 WQ measure definitions, R7 later aggregation, timeout and retries, and R8–R12. Complete the reviewed contract checkpoint.
 - [ ] 2. Implement and qualify native Forest batch outputs and their WEPPpy consumers.
 - [ ] 3. Implement and test preparation and execution on an isolated candidate.
 - [ ] 4. Wire NoDb, job finalization, reports and compatible selection.
@@ -43,6 +44,8 @@ The [four-hill probe](../../artifacts/readiness.md#run-file-chemistry-and-batch-
 In the [copied deck probe](../../artifacts/readiness.md#water-quality-selection-and-copied-decks) an extra malformed `p1.wq` left all 1.2.0 output bytes unchanged. An environment selection changed execution. Legacy interchange can still discover controls by filename.
 
 At `f672459`, `src/interchange/watershed.rs` writes null pollutant masses and `src/interchange/loss.rs` writes null annual phosphorus discharge. `Wepp.has_phosphorus` checks settings and `phosphorus.txt`, which can outlive the run that produced them.
+
+The [daily aggregation probe](../../artifacts/readiness.md#daily-hillslope-aggregation-probe) reduced rows by a factor of nine or ten on three fixtures. All 150 annual nutrient values matched within 1.5e-14 kg/ha. Rust distinguishes internal vertical transfers from bottom loss.
 
 ## Decision Log
 
@@ -78,9 +81,11 @@ On 2026-12-18 at 04:34 UTC the operator made [the Rust run files authoritative](
 
 On 2026-12-18 at 04:35 UTC the operator [deferred legacy phosphorus](../../artifacts/20261217_contract_decision.md#deferred-legacy-phosphorus) for Rust. Keep `.wq` chemistry in scope and retain existing Fortran behavior.
 
+On 2026-12-18 at 04:40 UTC the operator chose [one WQ row per hillslope per physical day](../../artifacts/20261217_contract_decision.md#daily-hillslope-chemistry) because detailed data overwhelms the query engine. Forest aggregates before publication. No Fortran WQ backport or historical reader is required.
+
 ## Outcomes & Retrospective
 
-The CLI connected a fresh pass to a watershed and wrote 20 tables. The development build passed 23 selected Rust tests and seven native Python writer tests. The original outputs exposed a separate reader failure. Review added negative controls for unsupported modes, failure recovery and missing catalog fields. The WQ and multiple-failure probes identify required Forest changes. The copied deck control establishes a baseline for testing input selection and report consistency. Legacy phosphorus implementation is outside this package. No production behavior changed. This scaffold cannot count as implemented or wired. Resume at milestone 1 when implementation is authorized.
+The CLI connected a fresh pass to a watershed and wrote 20 tables. The development build passed 23 selected Rust tests and seven native Python writer tests. The original outputs exposed a separate reader failure. Review added negative controls for unsupported modes, failure recovery and missing catalog fields. The WQ and multiple-failure probes identify required Forest changes. The copied deck control establishes a baseline for testing input selection and report consistency. Legacy phosphorus implementation is outside this package. The WQ grain is settled. The measure list, native mapping and performance qualification remain open. No production behavior changed. This scaffold cannot count as implemented or wired. Resume at milestone 1 when implementation is authorized.
 
 ## Context and orientation
 
@@ -93,6 +98,8 @@ Forest v1 run controls are TOML files with named fields. Forest reads paths rela
 ### 1. Agree on the contract before implementation
 
 Start from the readiness identities and record the actual base. Use `docs/standards/contract-first-change-standard.md`. Complete `artifacts/20261217_contract_decision.md` with the exact change, alternatives, operator approval, valid states and tests. Reconcile `docs/schemas/wepp-executable-selection-contract.md`, `docs/ui-docs/contracts/wepp-exec-version-selection-contract.md`, `docs/schemas/wepp-run-input-contract.md` and applicable project-owned config, soil, pass, WQ, output scope, persistence and RQ contracts. Define direct dataset ownership, calendar mapping, invalidation, no-prep and rerun semantics. Compare the mode list in [the package](../../package.md) against both roles and downstream consumers. State how to correct an unsupported choice without blocking page load.
+
+For R6 reconcile `docs/schemas/wepp-wq-daily-chemistry.md` and `docs/ui-docs/contracts/gl-dashboard-wepp-wq.md` with ADR-0163. Define the new schema identity, measures, units, missing values and coverage. Document approved aggregation formulas under the parameterization ADR standard. State explicitly that the detailed Fortran WQ layout receives no compatibility reader.
 
 Apply the approved R1 design. `docs/binary-lifecycle.md` and `wepp_runner/AGENTS.md` describe Fortran builds and source authority. The released pair identifies a Rust build branch merged into main. Record accepted source and equivalent verification requirements before vendoring. Keep both binaries outside discovery until qualified. After explicit approval, amend the canonical documents with conformance pending, obtain two independent read-only reviews of those amendments, disposition findings and commit a standalone checkpoint. Record its SHA in the tracker. Verify it precedes implementation with `git merge-base --is-ancestor <checkpoint> HEAD`.
 
@@ -107,6 +114,8 @@ Inventory inputs, controls, passes, intermediate and partial work, diagnostics, 
 Use the 1.2.0 [readiness probe](../../artifacts/readiness.md#repeat-the-local-probes) only as a historical control. In a separate Forest task checkout follow that repository’s instructions. Extend `src/main.rs` and `src/continuous/parquet.rs` for bounded `--threads N` execution, incremental progress and hill-specific errors. Coordinate ordered publication via `src/interchange/mod.rs`. Test one and multiple threads with varied hill sizes, unsorted IDs, dry and wet cases, an interrupted batch and a failed later hill. Check deterministic ordering and values, process memory, CPU allocation and absence of false success. Publish the full set only on success.
 
 Extend `HillInputs` in `src/runfile.rs` and pass each optional WQ path to `src/continuous/wq/mod.rs` for both individual and batch runs. Keep chemistry state local to each hill. Test distinct WQ inputs, omitted inputs and matching individual and parallel results.
+
+Produce the R6 daily table in Forest during consolidation. Compare each measure with independent native budgets for unequal areas, unequal layer counts, multiple OFEs with runon and a single OFE. Verify no repeated transfers, species rows or layer crossings. Check units, field metadata, valid zero, missing components, leap days, selection changes and failure before publication. Require exactly one row per selected hill per physical date with complete unique keys. Include mixed batches and an all-disabled rerun. Avoid retaining a full collection of detailed rows in memory.
 
 Replace early returns for individual control and simulation failures. Repeat the four-hill probe with one and multiple threads. Require attempts for all four, success for 2 and 4, both failures reported with causes, a nonzero final exit and no published generation. Repeat with malformed TOML and an invalid WQ reference. Check the final counts and full failure list in direct and queued execution. Verify cancellation and batch-wide failure report outstanding work accurately.
 
@@ -128,7 +137,7 @@ For Rust, map effective `run_wepp_ui` directly to `water_balance` (true selects 
 
 Use the following as release qualification cases. Avoid mirroring the model parser in Bootstrap. For Forest 1.2.0 read back `pw0.str`, `pw0.chn`, `chan.inp`, channel management and `pw0.cli`. Require an unimpounded network, stable fallow channel management, parabolic MC4 (`ishape=2`, `ipeak=4`), normalized 600 seconds, zero constant channel inflow, `ichout` 1 or 3 and non-breakpoint channel forcing. Exercise a saved 300-second override without coercion. Require IDs 1 through N exactly once, matching `H<ID>.hbp` headers, calendars and compatible event layouts. Reject mixed daily and hourly histories.
 
-Generate the optional `[inputs]` entry `wq = "p<ID>.wq"` (proposed spelling) from effective WQ selection. Test manual and management-driven inputs, a stale unselected file, path handling and a requested file that is missing. Verify the selected release supports the field before use. Isolate `WEPP_WQ_CONFIG`, `WEPP_WQ_BUDGET_FILE`, `WEPP_WQ_CARBON_FILE`, `WEPP_WQ_SURFACE_FILE` and `WEPP_WQ_LAYER_FILE` in the Rust child environment for all runs. Test each and preserve legacy WQ.
+Generate the optional `[inputs]` entry `wq = "p<ID>.wq"` (proposed spelling) from effective WQ selection. Test manual and management-driven inputs, a stale unselected file, path handling and a requested file that is missing. Verify the selected release supports the field before use. Isolate `WEPP_WQ_CONFIG`, `WEPP_WQ_BUDGET_FILE`, `WEPP_WQ_CARBON_FILE`, `WEPP_WQ_SURFACE_FILE` and `WEPP_WQ_LAYER_FILE` in the Rust child environment for all runs. Test each. Leave Fortran execution alone.
 
 Verify that Rust reports preserve unavailable legacy phosphorus values without converting nulls to zero. Test a stale `phosphorus.txt`, saved settings, a WQ-enabled hill and a switch back to Fortran. Surface an explicit unsupported request before execution. Preserve saved settings and verify unrelated reports remain accessible.
 
@@ -136,7 +145,9 @@ In the run service and runner, use argument vectors matching the interfaces belo
 
 ### 4. Wire the result into the normal workflow
 
-Keep Rust chemistry preflight and reporting bound to the executed controls and verified outputs. Check `wepppy/wepp/interchange/hill_interchange.py`, `hill_chemistry.py` and `wepppy/wepp/reports/agriculture_fertilizer.py` for scans, constructed names or positional reads. Verify that unrelated files cannot require a chemistry writer or introduce a hill into a report. Preserve Fortran regressions.
+Keep Rust chemistry preflight and reporting bound to the executed controls and verified outputs. Check `wepppy/wepp/interchange/hill_interchange.py`, `hill_chemistry.py` and `wepppy/wepp/reports/agriculture_fertilizer.py` for scans, constructed names or positional reads. Verify that unrelated files cannot require a chemistry writer or introduce a hill into a report. Keep the new WQ readers specific to the daily hillslope schema.
+
+Update `wepppy/wepp/reports/agriculture_chemistry.py` and `wepppy/weppcloud/static/js/gl-dashboard/data/water-quality.js` to consume daily hillslope values directly. Remove OFE shape queries and layer filters. Check schema-aware discovery in `gl_dashboard_water_quality.py`, Agriculture reports, scenario isolation in `wepppy/query_engine/core.py`, catalog refresh, generated dataset descriptions and user help. Test legacy files at the same path without offering incompatible results or modifying old files. Confirm complete-year statistics and matched scenarios. Measure row counts, query time and peak memory on small and representative watersheds through the real query engine. Check that report and dashboard requests never scan detailed profiles.
 
 For continuous Rust runs verify native TotalWatSed3 before declaring the batch complete. Prevent duplicate writes in `wepppy/nodb/core/wepp_run_service.py` and `_build_totalwatsed3_rq`. Retain downstream readiness, documentation and catalog refresh. Preserve the existing Fortran path. Trace later ash refresh in `wepppy/rq/project_rq.py`, partitioned DSS exports in `wepppy/wepp/interchange/watershed_totalwatsed_export.py`, Observed, Roads, AgFields and migration consumers. Test that later recalculation uses the correct generation and scope and preserves the full result during subset export.
 
@@ -221,3 +232,5 @@ Revision 2026-12-18 04:30 UTC — Added R6 run file selection and R7 full batch 
 Revision 2026-12-18 04:34 UTC — Recorded run file authority and copied deck controls from preparation through reporting.
 
 Revision 2026-12-18 04:35 UTC — Deferred legacy phosphorus and retained checks for unsupported requests and report accuracy.
+
+Revision 2026-12-18 04:40 UTC — Set the WQ publication grain, recorded fixture comparisons and removed Fortran compatibility work for that dataset.
