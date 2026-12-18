@@ -1,5 +1,5 @@
 {
-  "0": {"Key": 0,   "Color": [0,0,0,255],       "Description": "No information", "ManagementFile": "GIS/Bare.man"},
+  "0": {"Key": 0,   "Color": [0,0,0,255],       "Description": "No information", "ManagementFile": "UnDisturbed/Tall_Grass.man"},
   "1": {"Key": 1,   "Color": [226,226,193,255], "Description": "Pasture, grassland, grazing land", "ManagementFile": "GeoWEPP/Mountain Big Sagebrush.man"},
   "2": {"Key": 2,   "Color": [104,170,99,255],  "Description": "Poplars", "ManagementFile": "GeoWEPP/forest_perrenial.man"},
   "3": {"Key": 3,   "Color": [230,238,166,255], "Description": "Arable land, cereals", "ManagementFile": "GeoWEPP/winter wheat, Conventional till.man"},
