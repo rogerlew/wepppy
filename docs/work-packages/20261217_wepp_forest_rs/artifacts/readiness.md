@@ -274,3 +274,15 @@ On 2026-12-18 at 05:20 UTC, source history and a scratch check distinguished thr
 Ordinary HTTP catalog activation, async refresh and NoDb finalization pass `run_interchange=False`. MCP forced activation uses the default `True`. WEPPcloudR Deval explicitly passes `True` when preparing the report, though an existing readable catalog can bypass generation. Disabling automatic conversion would leave text-only runs needing explicit migration before those consumers can use the tables. This caller review does not measure how many such runs remain.
 
 To reproduce the removal check, create six disposable interchange directories containing a marker file. Leave `interchange_version.json` absent, write malformed JSON (`{`), or write a JSON string for version 1.0, 1.1, 1.2 or 2.0. Call `needs_major_refresh` and `remove_incompatible_interchange` from `wepppy/wepp/interchange/versioning.py` on each. Both returned true and the marker disappeared for absent, malformed and 2.0 manifests. All three 1.x markers survived. This tests the helper alone.
+
+## Peak comparison
+
+On 2026-12-18 at 05:28 UTC the verified 1.2.0 archive reran the connected example in scratch. Read the first storm from the original Parquet files with PyArrow. The three quantities share units but describe different processes.
+
+| Field | Example value in m³/s |
+| --- | ---: |
+| `H.peak.peak_5min_m3_s`, maximum rolling five-minute mean direct runoff | 1.804820405 |
+| `H.pass.peakro`, existing hillslope pass peak | 0.931169942 |
+| `ebe_pw0.peak_runoff`, routed watershed discharge | 0.985270858 |
+
+The rolling estimate was 70.097402 mm/h with a window starting 1,460 seconds after midnight. The other 364 rows had a zero rate and null start. Forest `docs/user-guide.md` under “Five-minute hillslope peaks” distinguishes unavailable estimates from a valid zero. Check null rates separately and repeat with the post-merge release.
