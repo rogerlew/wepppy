@@ -9,7 +9,7 @@ WEPPpy launches four executables from wepppy/topo/peridot/bin. Peridot is the si
 - [x] 2026-12-18 00:26 UTC — Checked container hashes and fast-forwarded the clean Peridot checkout to aae724c.
 - [x] 2026-12-18 00:29 UTC — Committed the producer handoff, lock and public drift check at d99d1bf.
 - [x] 2026-12-18 00:31 UTC — Fresh build verified. All 29 Peridot tests passed.
-- [ ] Install locally, inspect generated artifacts and record validation.
+- [x] 2026-12-18 00:35 UTC — Installed merged Peridot 27f4e19 and checked fresh outputs in WEPPcloud and RQ.
 
 ## Surprises & Discoveries
 
@@ -25,7 +25,7 @@ First update Peridot AGENTS.md and docs/operations.md and check the public WEPPp
 
 ## Validation and acceptance
 
-Run cargo test --locked --release --test wbt_bieger_width in Peridot and wctl run-pytest tests/topo in WEPPpy. Run the new executables on disposable fixtures via wctl exec weppcloud. Check generated slopes, tables and connectivity and compare the actual executable hashes with the manifest.
+Run cargo test --target-dir target/release-check --locked --release --test wbt_bieger_width in Peridot and wctl run-pytest tests/topo in WEPPpy. Run the new executables on disposable fixtures via wctl exec weppcloud. Check generated slopes, tables and connectivity and compare the actual executable hashes with the manifest.
 
 ## Idempotence and recovery
 
@@ -33,6 +33,8 @@ Recheck without rebuilding using the check command. Rebuild only from clean sour
 
 ## Outcomes & Retrospective
 
-Local output qualification pending. The slope rounding test failed on the original checkout as well as the candidate. Record remote integration separately.
+All four binaries verified at Peridot main. The focused suite passed 29 tests. The broad suite was blocked by runtime prerequisites. The slope rounding test failed on the original checkout as well as the candidate. Record remote integration separately.
 
 Initial plan written 2026-12-18 UTC to bind the two local changes to a single acceptance test.
+
+Updated 2026-12-18 UTC after the operator requested publication and merge. The final build uses the producer merge commit. See the tracker for verification and the public workflow for publication status.

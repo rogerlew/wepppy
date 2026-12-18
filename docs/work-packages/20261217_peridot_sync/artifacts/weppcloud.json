@@ -1,0 +1,18 @@
+{
+  "source_commit": "27f4e198a7536b4383c4735909c1ca7fba3560b7",
+  "rows": {
+    "topaz/channels": 18,
+    "topaz/hillslopes": 39,
+    "wbt/channels": 7,
+    "wbt/hillslopes": 17,
+    "wbt/flowpaths": 2291,
+    "fields": 17,
+    "field_flowpaths": 2291
+  },
+  "connectivity": {
+    "subfields_total": 17,
+    "subfields_with_direct_channel_drainage": 17,
+    "subfields_without_direct_channel_drainage": 0,
+    "direct_channel_outlet_cells": 145
+  }
+}
