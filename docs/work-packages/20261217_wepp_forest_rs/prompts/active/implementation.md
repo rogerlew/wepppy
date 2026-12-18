@@ -22,6 +22,7 @@ A modeler should be able to choose a qualified Rust executable, reopen the proje
 - [x] 2026-12-18 01:45 UTC — Recorded R7 native parallelism and Forest ownership of TotalWatSed3.
 - [x] 2026-12-18 04:23 UTC — Recorded WaTAR compatibility and deferred native ash modeling.
 - [x] 2026-12-18 04:30 UTC — Recorded per-hill WQ input and complete batch failure reporting. Reproduced both gaps in Forest 1.2.0.
+- [x] 2026-12-18 04:34 UTC — Confirmed run file authority for Rust and traced WQ execution and downstream discovery.
 - [ ] 1. Resolve R7 later aggregation, timeout and retries, R6 chemistry outputs and legacy phosphorus and R8–R12. Complete the reviewed contract checkpoint.
 - [ ] 2. Implement and qualify native Forest batch outputs and their WEPPpy consumers.
 - [ ] 3. Implement and test preparation and execution on an isolated candidate.
@@ -37,6 +38,8 @@ The full catalog scan returned zero populated schemas for 20 tables while the di
 The [R7 experiment](../../artifacts/readiness.md#r7-runner-experiment) confirmed sequential execution inside one Forest invocation and collisions across invocations sharing a destination. Two isolated processes reproduced both passes and all seven logical tables.
 
 The [four-hill probe](../../artifacts/readiness.md#run-file-chemistry-and-batch-failures) found that Forest 1.2.0 reports the first of two missing climate files. Both individual and batch commands reject the proposed `inputs.wq` field.
+
+In the [copied deck probe](../../artifacts/readiness.md#water-quality-selection-and-copied-decks) an extra malformed `p1.wq` left all 1.2.0 output bytes unchanged. An environment selection changed execution. Legacy interchange can still discover controls by filename.
 
 ## Decision Log
 
@@ -68,9 +71,11 @@ On 2026-12-18 at 04:23 UTC the operator confirmed [WaTAR compatibility](../../ar
 
 On 2026-12-18 at 04:30 UTC the operator selected [per-hill WQ run file inputs](../../artifacts/20261217_contract_decision.md#r6--water-quality-in-hillslope-run-files) and [attempting every hill](../../artifacts/20261217_contract_decision.md#attempt-every-hillslope-and-report-all-failures). Each control carries its own chemistry choice. A hill failure must leave the rest of the batch running so users receive all errors together.
 
+On 2026-12-18 at 04:34 UTC the operator made [the Rust run files authoritative](../../artifacts/20261217_contract_decision.md#run-file-authority). Copying a prepared deck must preserve input selection. Remove sidecar discovery throughout the Rust workflow and retire environment selection for Rust WQ.
+
 ## Outcomes & Retrospective
 
-The CLI connected a fresh pass to a watershed and wrote 20 tables. The development build passed 23 selected Rust tests and seven native Python writer tests. The original outputs exposed a separate reader failure. Review added negative controls for unsupported modes, failure recovery and missing catalog fields. The WQ and multiple-failure probes identify required Forest changes. No production behavior changed. This scaffold cannot count as implemented or wired. Resume at milestone 1 when implementation is authorized.
+The CLI connected a fresh pass to a watershed and wrote 20 tables. The development build passed 23 selected Rust tests and seven native Python writer tests. The original outputs exposed a separate reader failure. Review added negative controls for unsupported modes, failure recovery and missing catalog fields. The WQ and multiple-failure probes identify required Forest changes. The copied deck control establishes a baseline for testing input selection and report consistency. No production behavior changed. This scaffold cannot count as implemented or wired. Resume at milestone 1 when implementation is authorized.
 
 ## Context and orientation
 
@@ -112,6 +117,8 @@ Today `wepppy/nodb/core/wepp_prep_service.py` and `wepppy/rq/wepp_rq_stage_prep.
 
 Follow `make_hillslope_runs` in the prep service and `Wepp._make_watershed_run`. Have WEPP NoDb generate `p<ID>.run.toml` and `pw0.run.toml` directly from the effective settings and staged inputs. Exercise both preparation paths with no legacy controls or `tools/convert_run.py` present. Verify generated values against project intent and the selected Forest run-file specification. Run the exact files through Forest and inspect the outputs. Check years, hill IDs, water balance, climate, management, slope, soil, optional parameter files, channel geometry, structure and requested reports. Read back TOML with `tomllib`. Resolve `inputs.soil` relative to the control for `_validate_run_soil_capacity`. Check the actual selected capacity and preserve the current soil validation. Match every `outputs.pass` to exactly one correct `inputs.hillslopes_block` entry by ID.
 
+Copy a prepared hillslope and watershed deck with all referenced inputs into a fresh project. Replay with unrelated marker files, an extra malformed `.wq`, an old selection receipt, conflicting environment settings and changed NoDb preferences. Verify the same admitted controls, effective inputs, model results and report selection as the clean copy. Test an explicitly referenced WQ file with a different permitted basename. Remove it while leaving a conventional file in place and require a named hill failure. Cover single, batch and no-prep execution.
+
 For Rust, map effective `run_wepp_ui` directly to `water_balance` (true selects hourly, false selects daily). Avoid the legacy `Wepp._prep_wepp_ui` marker check for this decision. Test both modes on 2006 and other soils with absent and stale markers. Preserve normal soil validation and Fortran behavior. Run the prepared controls and report any native incompatibility without a mode change.
 
 Use the following as release qualification cases. Avoid mirroring the model parser in Bootstrap. For Forest 1.2.0 read back `pw0.str`, `pw0.chn`, `chan.inp`, channel management and `pw0.cli`. Require an unimpounded network, stable fallow channel management, parabolic MC4 (`ishape=2`, `ipeak=4`), normalized 600 seconds, zero constant channel inflow, `ichout` 1 or 3 and non-breakpoint channel forcing. Exercise a saved 300-second override without coercion. Require IDs 1 through N exactly once, matching `H<ID>.hbp` headers, calendars and compatible event layouts. Reject mixed daily and hourly histories.
@@ -121,6 +128,8 @@ Generate the optional `[inputs]` entry `wq = "p<ID>.wq"` (proposed spelling) fro
 In the run service and runner, use argument vectors matching the interfaces below. Preserve process supervision, cancellation, logging, resource bounds and failure reporting. Use the two-hill control to verify the chosen runner. Dispatch the entire selected set to `wepp_rs_runner` before the existing Fortran per-hill executor loop. Give Forest sole ownership of the combined native tables. Any parallel hillslope work belongs inside Forest. Verify numeric ID ordering, schema metadata, pass identity, bounded memory and cleanup after a failed hill. Measure batch memory and elapsed time on representative projects. Keep canonical paths stable across attempts and retain diagnostics per R11. Verify pass inventory and dates before routing. Prove a failed or repeated run cannot publish mixed generations. Validate isolated CLI versus prepared inputs before enabling discovery.
 
 ### 4. Wire the result into the normal workflow
+
+Keep Rust chemistry preflight and reporting bound to the executed controls and verified outputs. Check `wepppy/wepp/interchange/hill_interchange.py`, `hill_chemistry.py` and `wepppy/wepp/reports/agriculture_fertilizer.py` for scans, constructed names or positional reads. Verify that unrelated files cannot require a chemistry writer or introduce a hill into a report. Preserve Fortran regressions.
 
 For continuous Rust runs verify native TotalWatSed3 before declaring the batch complete. Prevent duplicate writes in `wepppy/nodb/core/wepp_run_service.py` and `_build_totalwatsed3_rq`. Retain downstream readiness, documentation and catalog refresh. Preserve the existing Fortran path. Trace later ash refresh in `wepppy/rq/project_rq.py`, partitioned DSS exports in `wepppy/wepp/interchange/watershed_totalwatsed_export.py`, Observed, Roads, AgFields and migration consumers. Test that later recalculation uses the correct generation and scope and preserves the full result during subset export.
 
@@ -201,3 +210,5 @@ Revision 2026-12-18 01:45 UTC — Assigned parallel simulation and TotalWatSed3 
 Revision 2026-12-18 04:23 UTC — Separated current WaTAR compatibility from the deferred native model.
 
 Revision 2026-12-18 04:30 UTC — Added R6 run file selection and R7 full batch failure reporting with baseline controls.
+
+Revision 2026-12-18 04:34 UTC — Recorded run file authority and copied deck controls from preparation through reporting.

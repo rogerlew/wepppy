@@ -52,6 +52,12 @@ For TOML releases, generate `p<ID>.run.toml` and `pw0.run.toml` without first ge
 
 Validate by comparing project settings with the actual files under `wepp/runs`, checking their meaning against the selected Forest run-file specification and executing those exact inputs with the qualified pair. Verify fresh results and reports. Retain the standalone Forest fixture as an independent model smoke test.
 
+### Run file authority
+
+**Operator clarification on 2026-12-18 at 04:34 UTC.** For Rust, the hillslope and watershed TOML controls are authoritative for model input selection. NoDb uses project settings to prepare the deck. Once written, the controls and their explicit references determine the inputs for execution, replay and reports. Copying a deck with its referenced files must preserve those choices even when unrelated files differ between directories.
+
+Remove input discovery by sidecar existence from the Rust workflow. Use the schema defaults for omitted optional settings. Never infer an input from a conventional filename, a directory scan, an inherited environment variable, a prior selection receipt or current NoDb settings at execution time. Validate declared references under R2 and surface missing or invalid inputs without substitution. This applies to both stages, including individual and batch hillslopes and Bootstrap no-prep. Keep output verification and executable provenance checks intact.
+
 ### Water balance and soil compatibility
 
 **Operator decision on 2026-12-18 at 01:35 UTC.** WEPP-Forest determines whether the selected soil format supports hourly water balance. For Rust preparation, write `water_balance = "hourly"` when the effective `run_wepp_ui` choice is true and `"daily"` when false. Apply this mapping to 2006-format soils too. The legacy `wepp_ui.txt` marker and its soil-version check must have no effect on TOML. Keep the Fortran preparation path unchanged.
@@ -69,7 +75,7 @@ Test both settings with 2006 and other supported soil formats through synchronou
 wq = "p12.wq"
 ```
 
-Resolve the path relative to the run file under the existing input path rules. Omission disables WQ on that hill even if a stale file exists. A missing or invalid referenced file is a hill failure. Use the same control for individual and batch execution so a batch can mix hills with different chemistry and hills without it. No separate batch mapping or process-wide WQ setting is needed. Preserve Fortran behavior.
+Resolve the path relative to the run file under the existing input path rules. Omission disables WQ on that hill even if a stale file exists. A missing or invalid referenced file is a hill failure. Use the same control for individual and batch execution so a batch can mix hills with different chemistry and hills without it. Remove `WEPP_WQ_CONFIG` as a Rust input selector. Do not use a separate batch mapping. [Existing WEPPpy chemistry processing](readiness.md#water-quality-selection-and-copied-decks) includes file discovery and positional control assumptions. For Rust, preflight and reporting must follow the declared selections for the completed attempt. A receipt can record what ran but cannot select inputs. Preserve the existing positional Fortran workflow.
 
 [Forest 1.2.0 rejects the proposed field](readiness.md#run-file-chemistry-and-batch-failures). Require a capable release before accepting WQ runs. Keep legacy phosphorus and the chemistry output contract separate from this input decision.
 

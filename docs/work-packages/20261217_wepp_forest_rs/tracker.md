@@ -1,6 +1,6 @@
 # Tracker for WEPP-Forest Rust support
 
-**2026-12-18 04:30 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
+**2026-12-18 04:34 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
 
 ## Status
 
@@ -18,6 +18,8 @@ Scaffold, local probes and [independent planning review](artifacts/review-dispos
 | 5. Accept | Independent reviewers and operator | Pending [correctness](artifacts/20261217_correctness_review.md), [security](artifacts/20261217_security_review.md), regression and environment evidence. |
 
 ## Decisions and risks
+
+- **2026-12-18 04:34 UTC** — Operator made [Rust run files authoritative](artifacts/20261217_contract_decision.md#run-file-authority) for input selection. Remove sidecar discovery from Rust execution and reporting so copied decks retain their meaning.
 
 - **2026-12-18 04:30 UTC** — Operator specified [WQ in each hillslope run file](artifacts/20261217_contract_decision.md#r6--water-quality-in-hillslope-run-files) and [attempts for every hill with all failures reported](artifacts/20261217_contract_decision.md#attempt-every-hillslope-and-report-all-failures). Keep incomplete generations out of routing and reports.
 
@@ -48,6 +50,8 @@ Scaffold, local probes and [independent planning review](artifacts/review-dispos
 **2026-12-18 04:23 UTC** — The [WaTAR water input probe](artifacts/readiness.md#watar-water-input-probe) read all 365 daily records and bound the source fingerprint. Full ash execution, AshPost and Rust aggregation remain unverified.
 
 **2026-12-18 04:30 UTC** — [Forest 1.2.0 probes](artifacts/readiness.md#run-file-chemistry-and-batch-failures) rejected `inputs.wq` and reported only the first missing climate file in a four-hill batch.
+
+**2026-12-18 04:34 UTC** — [Copied deck probe](artifacts/readiness.md#water-quality-selection-and-copied-decks) matched all output bytes with an unselected malformed `p1.wq`. Confirmed environment selection in Forest and a separate filename fallback in legacy reporting.
 
 ## Handoff
 
