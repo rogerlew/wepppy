@@ -13,7 +13,8 @@ A modeler should be able to choose a qualified Rust executable, reopen the proje
 - [x] 2026-12-18 01:20 UTC — Recorded R1 approval for the initial release and provenance design.
 - [x] 2026-12-18 01:23 UTC — Recorded R2 initial Bootstrap support and generic validation.
 - [x] 2026-12-18 01:25 UTC — Recorded R3 approval for WRT-01 and the 8 MiB Rust control limit.
-- [ ] 1. Resolve R4–R12, starting with executable selection. Complete the reviewed contract checkpoint.
+- [x] 2026-12-18 01:28 UTC — Recorded the shared WEPP-Forest lineage under R4.
+- [ ] 1. Resolve R4 selection policy and R5–R12. Complete the reviewed contract checkpoint.
 - [ ] 2. Qualify the paired native consumers against original Forest artifacts.
 - [ ] 3. Implement and test preparation and execution on an isolated candidate.
 - [ ] 4. Wire NoDb, job finalization, reports and compatible selection.
@@ -36,6 +37,8 @@ On 2026-12-18 01:20 UTC the operator approved [R1](../../artifacts/20261217_cont
 On 2026-12-18 01:23 UTC the operator approved [R2](../../artifacts/20261217_contract_decision.md). Use generic file and control checks to avoid maintaining a second model schema in WEPPpy.
 
 On 2026-12-18 01:25 UTC the operator approved [R3](../../artifacts/20261217_contract_decision.md). Keep existing runtime allowances while collecting Rust timings. The 50,000-block example exceeds the positional reader limit.
+
+On 2026-12-18 01:28 UTC the operator clarified [R4](../../artifacts/20261217_contract_decision.md). The Rust series continues WEPP-Forest. Keep the release history together while preserving executable identity and implementation-specific checks.
 
 ## Outcomes & Retrospective
 
@@ -93,7 +96,7 @@ Audit `wepppy/rq/interchange_rq.py` and `wepppy/query_engine/activate.py::_ensur
 
 Distinguish rendering and preserving saved state from permission to execute. `wepppy/nodb/wepp_binary_policy.py` permits unchanged or omitted choices and ordinary single-OFE projects can bypass the governed list. Validate effective compatibility before mutation and again before `run_wepp_rq` calls `Wepp.clean`, which resets input and result directories. Test both ordinary and flattened projects. A sidecar-only change must reach the Builder registry snapshot and live schema revision independently. Check `wepppy/nodb/config_builder/registry.py`, `wepppy/nodb/locales/capability_graph.py` and `wepppy/microservices/rq_engine/schema_defaults_runtime.py`. Preserve previously stored graphs.
 
-Exercise Builder, existing project, schema freshness, admission before mutation, lock and reload, normal runs and checked-out no-prep runs. Verify selection, real page recovery, access checks and error messages before making the qualified pair discoverable. Update affected user, operator and developer documentation and the NoDb playbook.
+Exercise Builder, existing project, schema freshness, admission before mutation, lock and reload, normal runs and checked-out no-prep runs. Verify selection, real page recovery, access checks and error messages before making the qualified pair discoverable. Check the WEPP-Forest Change Log linked from `wepppy/weppcloud/templates/controls/wepp_pure_advanced_options/wepp_bin.htm` for release continuity. Update affected user, operator and developer documentation and the NoDb playbook.
 
 ### 5. Verify and review
 
@@ -142,3 +145,5 @@ Revision 2026-12-18 01:20 UTC — Recorded the approved initial release and Rust
 Revision 2026-12-18 01:23 UTC — Included Bootstrap in initial scope and separated generic control protection from Forest schema validation.
 
 Revision 2026-12-18 01:25 UTC — Recorded R3 approval and separated control size from runtime allowance.
+
+Revision 2026-12-18 01:28 UTC — Recorded release continuity separately from the open selection policy.

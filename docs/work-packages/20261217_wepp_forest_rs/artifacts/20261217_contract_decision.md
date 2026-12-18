@@ -6,7 +6,7 @@ Starting WEPPpy revision `8910a13ead44542f74a026252c864c05d3c67123`. This record
 
 **Operator approved the design and initial target on 2026-12-18 at 01:20 UTC.** Use the official Linux x86-64 WEPP-Forest Rust 1.2.0 release. After qualification, vendor `wepp_forest_rs_261218` and `wepp_forest_rs_261218_hill` with their respective `.json` sidecars under `wepp_runner/bin` using the original names. See [release identities](readiness.md#identities) for the exact source, archive and executable digests.
 
-This is an extension to the Fortran-only provenance rule. The released Rust roles have identical bytes and different duties. Verify the official release identity and each executable hash, then validate the paired names, distinct roles, source repository, branch, commit, release tag, package version and capabilities. Use verified metadata to determine engine and control format. A missing library or filename alone cannot establish Rust identity.
+This is an extension to the Fortran-only provenance rule. The released Rust roles have identical bytes and different duties. Verify the official release identity and each executable hash, then validate the paired names, distinct roles, source repository, branch, commit, release tag, package version and capabilities. Use verified metadata to determine the release implementation and control format. A missing library or filename alone cannot establish Rust identity.
 
 Retain the ELF interpreter, RPATH/RUNPATH and system-library protections in both `tools/check_wepp_binary_provenance.sh` and `wepp_runner/wepp_runner.py`. Apply the existing `libgfortran` requirement to Fortran only. Both current checks reject the verified Rust pair because it does not link that runtime. A blanket bypass would remove protections for unrelated binaries. Preserve historical releases, positional controls, saved selections and defaults.
 
@@ -31,3 +31,9 @@ For full and watershed-only continuous no-prep jobs, use the control format sele
 Read at most 8 MiB plus one overflow detection byte for TOML. Accept exactly 8 MiB. Keep the existing positional `pw0.run` limit of 2 MiB. The [50,000-block sizing exercise](../tracker.md#verification-log) reached 4.23 MiB with CRLF, exceeding the positional limit. Record this format-specific extension to [ADR-0165](../../../adrs/ADR-0165-prepared-watershed-reader-capacity.md) at the contract checkpoint.
 
 Retain 0.05 seconds per hillslope-year through 1,908 hillslopes and 0.08 above that threshold across the full workload. Round up to whole hours, preserve the 12-hour floor and any larger supplied pipeline timeout. Preserve alarm range checks, job metadata and dependency edges. Verify both size boundaries, conflicting control formats, malformed workloads, threshold cases, serialized child budgets and input byte equality.
+
+## R4 — WEPP-Forest release continuity and selection
+
+**Operator clarified the release lineage on 2026-12-18 at 01:28 UTC.** The Rust series continues WEPP-Forest. Treat Fortran and Rust as implementations in the same model history. Preserve the exact release ID for reproducibility. Use the implementation distinction where it affects provenance, controls and output handling. The existing WEPP Exec selector already links to the WEPP-Forest Change Log. Include the Rust series in that history when updating user documentation.
+
+The proposed selection policy uses the existing WEPP Exec and Builder choices, `Wepp.wepp_bin` persistence and verified release capabilities. The lineage clarification leaves the selection policy open for confirmation. R1 preserves defaults and saved choices.

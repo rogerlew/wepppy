@@ -4,7 +4,7 @@
 
 ## User outcome and scope
 
-A modeler should be able to select a qualified WEPP-Forest Rust release on a compatible project, reload it, run hillslopes and route their output through a watershed, then open the usual reports. Existing saved releases, defaults and historical results must remain usable.
+The Rust series continues the WEPP-Forest release history. A modeler should be able to select a qualified release from that series on a compatible project, reload it, run hillslopes and route their output through a watershed, then open the usual reports. Existing saved releases, defaults and historical results must remain usable.
 
 The operator requested planning, readiness testing and independent review. The proposed first qualification case is a continuous metric, hourly, rainfed project with one overland flow element (OFE) per hillslope and an unimpounded watershed. Use parabolic MC4 channels, a 600-second step, zero constant channel base inflow, peak or timestep output and non-breakpoint channel climate. The operator approved the 1.2.0 Linux pair as the [initial integration target under R1](artifacts/20261217_contract_decision.md). The operator also approved initial Bootstrap no-prep support with generic control and file checks under R2. The remaining mode decisions are open.
 
