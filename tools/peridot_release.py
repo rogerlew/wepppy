@@ -40,7 +40,7 @@ def check(root: Path, expected: str | None = None, lock: str | None = None) -> s
     if manifest["source_repository"] != REPOSITORY or not re.fullmatch("[0-9a-f]{40}", commit):
         raise ValueError("Invalid Peridot source identity")
     if expected is not None and commit != expected:
-        raise ValueError(f"Stale Peridot release {commit}, expected {expected}")
+        raise ValueError(f"Peridot revision mismatch. Installed {commit}, expected {expected}")
     if not re.fullmatch("[0-9a-f]{64}", manifest["cargo_lock_sha256"]):
         raise ValueError("Invalid Peridot Cargo.lock digest")
     if lock is not None and manifest["cargo_lock_sha256"] != lock:
@@ -111,4 +111,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
+        raise SystemExit(f"Peridot release check failed. {exc}") from exc

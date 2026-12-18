@@ -27,7 +27,7 @@ def test_installed_release_matches_runner_and_versions():
 
 
 def test_release_rejects_stale_source_or_lock():
-    with pytest.raises(ValueError, match="Stale Peridot"):
+    with pytest.raises(ValueError, match="Peridot revision mismatch"):
         release.check(release.ROOT, expected="0" * 40)
     with pytest.raises(ValueError, match="Cargo.lock mismatch"):
         release.check(release.ROOT, lock="0" * 64)
