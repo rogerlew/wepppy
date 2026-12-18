@@ -28,6 +28,8 @@ Forest also supplies [annual hillslope water balance](artifacts/20261217_contrac
 
 Forest embeds [field descriptions and applicable units](artifacts/20261217_contract_decision.md#r9--parquet-schemas-and-catalog-compatibility) in every output schema. Repair the shared wepppyo3 catalog reader and check both scan paths against the original files.
 
+[Catalog activation and report access](artifacts/20261217_contract_decision.md#r10--retire-automatic-interchange-regeneration) discover existing interchange tables for both engines. Preserve normal post-run Fortran conversion and explicit legacy migration. Retire automatic regeneration and manifest-triggered deletion.
+
 ### Initial qualification matrix
 
 | Combination | Planning disposition |

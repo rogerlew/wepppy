@@ -229,20 +229,22 @@ Fix the shared wepppyo3 catalog scanner so it reads these schemas directly. The 
 
 For every emitted table compare the full scan and directory refresh to PyArrow readback of the same file. Require matching ordered names, types, units and descriptions. Check metadata completeness independently of reader agreement. Execute real queries on the original outputs. A path with no fields fails qualification.
 
-## R10 — Automatic regeneration proposal
+## R10 — Retire automatic interchange regeneration
 
-**Open for operator review.** Retire automatic conversion during catalog activation and report access for both engines. Keep normal Fortran conversion after model execution and explicit migration of legacy Fortran outputs. The [history and caller review](readiness.md#interchange-regeneration-history) shows that cleanup can leave Parquet as the only surviving copy for either engine.
+**Operator decision on 2026-12-18 at 05:23 UTC.** For both Rust and Fortran, catalog activation and refresh discover existing datasets only. Rebuilding a catalog may update its index. Neither catalog operations nor report access may create, replace or delete WEPP interchange tables. Keep normal Fortran conversion after model execution and explicit migration of legacy Fortran outputs. The [history and caller review](readiness.md#interchange-regeneration-history) shows that cleanup can leave Parquet as the only surviving copy for either engine.
+
+Apply this rule to MCP forced activation, WEPPcloudR Deval, ordinary queries and direct Python callers, including the existing `run_interchange=True` path. A text-only legacy run needs explicit migration before a report that depends on those tables can run.
 
 Retire manifest-triggered directory deletion in both aggregate writers. Preserve validation and prevent mixing incompatible results. Leave existing files intact when the producer, version or source coverage is uncertain. Explain which affected reports require migration, restoration or a fresh run. Keep unrelated datasets available. Require verified Fortran inputs before explicit migration and preserve prior outputs through any failed conversion.
 
 ## Native results and recovery
 
-R9 is agreed. R10–R12 remain proposals from the [planning review](review-disposition.md#open-implementation-gates). Implementation evidence is pending.
+R9 and R10 are agreed. R11 and R12 remain proposals from the [planning review](review-disposition.md#open-implementation-gates). Implementation evidence is pending.
 
 | Finding | Owner and required result | Failure control |
 | --- | --- | --- |
 | R9. Water balance and catalog | Forest supplies native results. WEPPpy verifies correct water-year summaries, ID mapping, MOFE area weighting and source freshness. Verify [catalog compatibility](#r9--parquet-schemas-and-catalog-compatibility) through both scan paths. Execute real queries on the original files. | Replay the [missing catalog fields and water balance failures](readiness.md#additional-checks-during-independent-review). A listing alone is insufficient. Avoid rewriting the source tables to make them readable. |
-| R10. Native interchange | WEPPpy identifies the producing attempt before activation, migration or cleanup. Protect original Parquet and routing passes. Review the [proposal to retire automatic regeneration](#r10--automatic-regeneration-proposal) for both engines. | Remove or corrupt a manifest, change its major version, omit a required table and leave stale text. Require a recoverable error with original bytes intact. |
+| R10. Interchange preservation | Verify [discovery without regeneration](#r10--retire-automatic-interchange-regeneration) for both engines. Identify the producing attempt before migration or cleanup. Protect original Parquet and routing passes. | Remove or corrupt a manifest, change its major version, omit a required table and leave stale text. Require a recoverable error with original bytes intact. |
 | R11. Failed attempts | WEPPpy records the exact inputs, release, diagnostics, intermediate results and publication status. Keep attempts distinguishable through browser access, downloads and archive restore. | Fail before consolidation, during routing and after loss publication. Verify reports never treat partial or earlier output as fresh. Retry from clean staging and compare restored bytes. |
 | R12. Peaks and dates | Forest publishes `H.peak.parquet` with physical dates. WEPPpy preserves the separate five-minute estimate, existing pass peak and routed outlet peak. | Check an ineligible null, a dry zero with no start, a wet event, leap day and water-year rollover. Never substitute a reporting estimate for the routing input. |
 
