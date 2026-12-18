@@ -2,15 +2,27 @@
 
 Starting WEPPpy revision `8910a13ead44542f74a026252c864c05d3c67123`. This record collects operator decisions for milestone 1. Canonical amendments, independent contract reviews and the standalone checkpoint remain pending. No production change or deployment has been approved through this record.
 
+## Release sequence
+
+**Operator direction on 2026-12-18 at 04:50 UTC.** Continue planning in WEPPpy. Wait for the pending Forest worktree to merge into `main` before starting implementation. Confirm the merged source, then complete the [Forest release plan](forest-release-plan.md) first. WEPPpy integration and the WQ binary replacement follow the enhanced release. The public 1.2.0 build is the qualified model baseline. Keep the new release ID open until Forest assigns it.
+
 ## R1 — Rust binary provenance and vendoring
 
-**Operator approved the design and initial target on 2026-12-18 at 01:20 UTC.** Use the official Linux x86-64 WEPP-Forest Rust 1.2.0 release. After qualification, vendor `wepp_forest_rs_261218` and `wepp_forest_rs_261218_hill` with their respective `.json` sidecars under `wepp_runner/bin` using the original names. See [release identities](readiness.md#identities) for the exact source, archive and executable digests.
+**Operator approved the design and initial target on 2026-12-18 at 01:20 UTC.** Use the official Linux x86-64 WEPP-Forest Rust 1.2.0 release (`wepp_forest_rs_261218` and `wepp_forest_rs_261218_hill`) as the baseline. For integration, vendor the enhanced pair with its own names and `.json` sidecars under `wepp_runner/bin`. See [release identities](readiness.md#identities) for the exact source, archive and executable digests.
 
 This is an extension to the Fortran-only provenance rule. The released Rust roles have identical bytes and different duties. Verify the official release identity and each executable hash, then validate the paired names, distinct roles, source repository, branch, commit, release tag, package version and capabilities. Use verified metadata to determine the release implementation and control format. A missing library or filename alone cannot establish Rust identity.
 
-Retain the ELF interpreter, RPATH/RUNPATH and system-library protections in both `tools/check_wepp_binary_provenance.sh` and `wepp_runner/wepp_runner.py`. Apply the existing `libgfortran` requirement to Fortran only. Both current checks reject the verified Rust pair because it does not link that runtime. A blanket bypass would remove protections for unrelated binaries. Preserve historical releases, positional controls, saved selections and defaults.
+Retain the ELF interpreter, RPATH/RUNPATH and system-library protections in both `tools/check_wepp_binary_provenance.sh` and `wepp_runner/wepp_runner.py`. Apply the existing `libgfortran` requirement to Fortran only. Both current checks reject the verified Rust pair because it does not link that runtime. A blanket bypass would remove protections for unrelated binaries. Preserve unrelated historical releases, positional controls, saved selections and defaults. The WQ replacement below is the specific exception.
 
 Add the Rust qualification procedure to [binary lifecycle](../../../binary-lifecycle.md) and reconcile [runner guidance](../../../../wepp_runner/AGENTS.md) and [executable selection](../../../schemas/wepp-executable-selection-contract.md) at the contract checkpoint. Test both real roles at vendoring and launch, mismatched roles, tampered hashes, conflicting declarations, untrusted dependencies and legacy Fortran behavior. Keep the candidate outside shared discovery until the supported workflow qualifies.
+
+### WQ binary replacement
+
+**Operator direction on 2026-12-18 at 04:48 UTC.** WEPP-Forest Rust 1.2.0 (`wepp_forest_rs_261218`) is the qualified replacement for the vendored Fortran WEPP-WQ betas. Remove all [six WQ beta pairs](readiness.md#vendored-wq-inventory) from `wepp_runner/bin` with their paired metadata in the WEPPpy integration change. Keep `wepp_261207` and `wepp_261210` because they are separately selectable, chemistry-disabled releases. Preserve `wepp`, `latest`, source notices and release history.
+
+Coordinate both Palouse presets and the beta-6-only preparation guard with this replacement. Use verified capabilities for WQ admission and the qualified Rust release for new Palouse selections. Keep stored beta IDs visible as unavailable with a correction path. Do not silently change saved projects, use a hydrology alias for WQ or discard historical results.
+
+Model qualification is settled. The [integration probe](readiness.md#vendored-wq-inventory) found that discovery alone leaves the 1.2.0 pair unavailable to the current WQ runner. Resolve the TOML manifest, native batch and WQ output gaps under R6 and R7. Identify and test any revised build separately from the published 1.2.0 digest. Verify replacement and removal together so the Palouse presets can still prepare and execute.
 
 ## R2 — Bootstrap controls and file access
 
@@ -36,7 +48,7 @@ Retain 0.05 seconds per hillslope-year through 1,908 hillslopes and 0.08 above t
 
 **Operator clarified the release lineage on 2026-12-18 at 01:28 UTC.** The Rust series continues WEPP-Forest. Treat Fortran and Rust as implementations in the same model history. Preserve the exact release ID for reproducibility. Use the implementation distinction where it affects provenance, controls and output handling. The existing WEPP Exec selector already links to the WEPP-Forest Change Log. Include the Rust series in that history when updating user documentation.
 
-**Operator approved unified selection and metadata-driven compatibility on 2026-12-18 at 01:31 UTC.** Offer compatible releases through the existing WEPP Exec selector and Config Builder. Persist the exact installed ID through the existing `Wepp.wepp_bin` lock and reload path. Existing projects can select a compatible release without recreating their configuration. Preserve defaults, saved choices, historical graphs and existing alias rules. No separate Rust switch or project type is needed.
+**Operator approved unified selection and metadata-driven compatibility on 2026-12-18 at 01:31 UTC.** Offer compatible releases through the existing WEPP Exec selector and Config Builder. Persist the exact installed ID through the existing `Wepp.wepp_bin` lock and reload path. Existing projects can select a compatible release without recreating their configuration. Preserve defaults outside the [WQ replacement](#wq-binary-replacement), saved choices, historical graphs and existing alias rules. No separate Rust switch or project type is needed.
 
 Use verified paired declarations for workflow compatibility and dispatch across selection, schema, submission and execution. Avoid release-name lists and duplicate model validation. Forest validates scientific inputs and solver constraints. A new release with unchanged interfaces should be selectable through its capabilities. A capability does not by itself qualify a new execution or output interface.
 
@@ -83,7 +95,9 @@ Resolve the path relative to the run file under the existing input path rules. O
 
 **Operator direction on 2026-12-18 at 04:45 UTC.** The referenced `.wq` file selects measures and whether to emit OFE and soil layer detail. Reduce the NoDb default to the six nutrient fluxes below, with OFE and layer detail off. Keep a single source for output choices so a copied deck reproduces both the simulation and requested outputs.
 
-Proposed `.wq` syntax and NoDb defaults for Rust
+**Operator clarification on 2026-12-18 at 04:47 UTC.** WeppWq NoDb explicitly requests daily hillslope output with OFE and soil layer detail disabled. Apply that selection when preparing both management-driven and manually supplied WQ inputs. Keep the original saved chemistry intact. Once a deck is prepared, Forest follows its referenced manifest. Existing no-prep decks remain authoritative under R2.
+
+The proposed NoDb-generated `.wq` section is
 
 ```toml
 [outputs]
@@ -92,7 +106,7 @@ ofes = false
 soil_layers = false
 ```
 
-Honor explicit measure selections. Forest validates requested measures and flags. The flags control output only. `ofes` requests daily results by OFE. `soil_layers` requests soil layer rows with their parent OFE IDs. Preserve the actual reporting level of each value. Surface and profile-bottom losses must never be repeated across layers. Define the applicable layer boundaries for each requested flux. [Forest 1.2.0 requires a manifest parser change](readiness.md#wq-output-selection-probe).
+For separately authored decks, honor the manifest’s explicit output selections. Forest validates requested measures and flags. The flags control output only. `ofes` requests daily results by OFE. `soil_layers` requests soil layer rows with their parent OFE IDs. Preserve the actual reporting level of each value. Surface and profile-bottom losses must never be repeated across layers. Define the applicable layer boundaries for each requested flux. [Forest 1.2.0 requires a manifest parser change](readiness.md#wq-output-selection-probe).
 
 ### Deferred legacy phosphorus
 
@@ -126,7 +140,7 @@ The [readiness comparison](readiness.md#daily-hillslope-aggregation-probe) check
 
 The [two-hill experiment](readiness.md#r7-runner-experiment) showed that separate invocations collide in a shared destination. Per-hill directories would require extra consolidation and diverge from established project paths. Keep one native writer and preserve the existing NoDb and RQ stage boundaries. Start watershed execution only after the complete requested pass set is verified.
 
-Use 1.2.0 as the baseline. Its hillslope loop is sequential. Qualify any new Forest behavior against a separately identified build and paired metadata. Batch timeout and retry policy still need decisions. Test large control lists in the worker environment, cancellation, a failing second hill, retained diagnostics and rerun freshness. Prevent partial or stale output from reaching routing or reports.
+Use 1.2.0 as the baseline. Its hillslope loop is sequential. Qualify any new Forest behavior against a separately identified build and paired metadata. See the [supervision proposal](#batch-supervision-and-later-aggregation). Test large control lists in the worker environment, cancellation, a failing second hill, retained diagnostics and rerun freshness. Prevent partial or stale output from reaching routing or reports.
 
 ### Attempt every hillslope and report all failures
 
@@ -148,6 +162,29 @@ Later ash processing and channel-specific exports require additional aggregation
 
 **Operator direction on 2026-12-18 at 04:23 UTC.** Fortran TotalWatSed3 stays in wepppyo3. WEPP-Forest Rust owns its own TotalWatSed3 and should support WaTAR. Keep the existing WEPPpy ash transport workflow for this integration. Defer implementing the WaTAR model itself in `wepp-forest-rs` to future work.
 
-The existing WaTAR model consumes daily hillslope water data after WEPP runs. Qualify Forest’s `H.wat.parquet` with that reader and its source fingerprint checks. Preserve the existing ash model and AshPost workflow. When WaTAR finishes, the Rust workflow needs to incorporate the new ash results into TotalWatSed3 without rerunning the hydrology or calling the Fortran TotalWatSed3 implementation. Preserve the Fortran path unchanged. The standalone aggregation command remains a proposal.
+The existing WaTAR model consumes daily hillslope water data after WEPP runs. Qualify Forest’s `H.wat.parquet` with that reader and its source fingerprint checks. Preserve the existing ash model and AshPost workflow. When WaTAR finishes, the Rust workflow needs to incorporate the new ash results into TotalWatSed3 without rerunning the hydrology or calling the Fortran TotalWatSed3 implementation. Preserve the Fortran path unchanged. The batch and subsequent refresh must agree on the same aggregation semantics.
 
 Check fresh ash data, changed and missing ash results, hill identity, dates, area, ash type and density, transport values, units and report refresh. Exercise normal and batch workflows. Verify stale ash cannot be presented as current and failed aggregation remains visible. This interface allows later migration of the model independently of current ash reporting.
+
+### Batch supervision and later aggregation
+
+**Planning proposals, awaiting operator direction.** Keep the overall RQ deadline. Use the existing 120 s single-OFE, 300 s multiple-OFE and 1,800 s WQ allowances as starting points for a period without progress, separate from the R3 watershed timeout. A large healthy batch can exceed a single hill’s budget. Count real work such as hill completions or consolidation progress. Test a long healthy batch, a stalled last hill, slow finalization, cancellation and job timeout. Report which hills completed before interruption. Prefer explicit retry into a clean attempt after failure. Record any new timeout semantics in an ADR.
+
+Expose Forest’s TotalWatSed3 calculation as a standalone operation on validated outputs. Use the same calculation as the batch. Post-WaTAR refresh replaces the current summary only on success. Channel-specific exports use a separate destination. Compare the standalone result without ash to the original batch result. Reject mismatched hill IDs, source generations or dates. The CLI name and arguments remain open.
+
+## R8 — SWAT recall
+
+**Planning proposal, awaiting operator direction.** The current SWAT recall reader requires ASCII `H<ID>.pass.dat`. Until an HBP reader is qualified, block the Rust and SWAT recall combination before mutation or enqueue and explain how to choose a compatible workflow. Preserve existing Fortran recall. Test Rust with HBP alone, both stale ASCII and HBP, and each `delete_after_interchange` setting. Retaining an HBP does not make it readable as ASCII.
+
+## Native results and recovery
+
+These are proposed acceptance criteria for the [remaining review findings](review-disposition.md#open-implementation-gates). The evidence is still pending.
+
+| Finding | Owner and required result | Failure control |
+| --- | --- | --- |
+| R9. Water balance and catalog | Forest supplies native results. WEPPpy verifies correct water-year summaries, ID mapping, MOFE area weighting and source freshness. Full and directory scans must agree on actual columns, types and units. Execute real queries on the original files. | Replay the [missing catalog fields and water balance failures](readiness.md#additional-checks-during-independent-review). A listing alone is insufficient. Avoid rewriting the source tables to make them readable. |
+| R10. Native interchange | WEPPpy identifies the producing attempt before activation, migration or cleanup. Protect original Parquet and routing passes. Enable legacy regeneration only for eligible Fortran runs. | Remove or corrupt a manifest, change its major version, omit a required table and leave stale text. Require a recoverable error with original bytes intact. |
+| R11. Failed attempts | WEPPpy records the exact inputs, release, diagnostics, intermediate results and publication status. Keep attempts distinguishable through browser access, downloads and archive restore. | Fail before consolidation, during routing and after loss publication. Verify reports never treat partial or earlier output as fresh. Retry from clean staging and compare restored bytes. |
+| R12. Peaks and dates | Forest publishes `H.peak.parquet` with physical dates. WEPPpy preserves the separate five-minute estimate, existing pass peak and routed outlet peak. | Check an ineligible null, a dry zero with no start, a wet event, leap day and water-year rollover. Never substitute a reporting estimate for the routing input. |
+
+For R9, first compare the exact post-merge producer with the deployed readers. Investigate shared Parquet metadata compatibility separately from the model calculations. A candidate design is for Forest to calculate a compact hillslope water-year summary keyed by WEPP ID and for WEPPpy to apply project mappings and cache dependencies. Check the existing report schema and numerical parity before adopting that design. Preserve the Fortran path and the shared catalog service.

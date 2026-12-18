@@ -1,23 +1,28 @@
 # Tracker for WEPP-Forest Rust support
 
-**2026-12-18 04:45 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
+**2026-12-18 04:53 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
 
 ## Status
 
-Scaffold, local probes and [independent planning review](artifacts/review-disposition.md) complete. Two diagnostic findings corrected. Twelve implementation items remain open. Production implementation, wiring, environment qualification, publication and deployment have yet to start. No contract checkpoint has been approved.
+Planning only. The [Forest release](artifacts/forest-release-plan.md) follows the pending merge to Forest `main` and precedes WEPPpy implementation. Scaffold, local probes and [independent planning review](artifacts/review-disposition.md) complete. Two diagnostic findings corrected. Twelve implementation items remain open. Production implementation, wiring, environment qualification, publication and deployment have yet to start. No contract checkpoint has been approved.
 
 ## Task board
 
 | Stage | Owner | Status and exit evidence |
 | --- | --- | --- |
 | 0. Establish baseline | WEPPpy | Done. Released Linux pair, example output, installed extension, pinned package and isolated source build compared. |
-| 1. Decide scope and contracts | Operator and WEPPpy | In progress. R1–R4 designs approved. R5 input ownership and water balance decided. R6 per-hill WQ inputs, daily hillslope aggregation and R7 complete failure reporting, parallel batch and TotalWatSed3 selected. Legacy phosphorus deferred for Rust. Six WQ fluxes by default. Resolve later aggregation and qualify WQ reporting levels. Record reviewed ancestor revision. |
-| 2. Qualify native outputs | Forest and WEPPpy | Pending enhanced Forest batch, native TotalWatSed3, compatible water balance and catalog schemas. Preserve Fortran interchange regression coverage. |
-| 3. Prepare and run | Runner and NoDb | Pending. Resolve both libgfortran checks and verify metadata dispatch, serialized inputs, connected passes, fresh outputs and legacy regressions. |
+| Forest prerequisite | Forest | Wait for the pending merge, verify the actual revision, then implement run files, WQ, batch and native consolidation. Hand off the tested bundle and evidence. |
+| 1. Decide scope and contracts | Operator and WEPPpy | R1–R6 recorded. Confirm remaining R7 and R8 proposals. Reconcile the enhanced release with the mode matrix and R9–R12 criteria. Record reviewed ancestor revision. |
+| 2. Qualify native outputs | Forest and WEPPpy | Verify the released batch, native TotalWatSed3, water balance and catalog schemas. Preserve Fortran interchange regression coverage. |
+| 3. Prepare and run | Runner and NoDb | Pending. Replace six WQ beta pairs and update both Palouse presets under R1. Resolve both libgfortran checks and verify metadata dispatch, serialized inputs, connected passes, fresh outputs and legacy regressions. |
 | 4. Wire reports and jobs | WEPPpy | Pending. Verify direct output consumption, reruns, catalog and real page. |
 | 5. Accept | Independent reviewers and operator | Pending [correctness](artifacts/20261217_correctness_review.md), [security](artifacts/20261217_security_review.md), regression and environment evidence. |
 
 ## Decisions and risks
+
+- **2026-12-18 04:53 UTC** — [Release sequence](artifacts/20261217_contract_decision.md#release-sequence) recorded. Keep implementation on hold through the pending Forest merge. The enhanced Forest release must precede WEPPpy integration and beta removal. Review [remaining decisions](artifacts/20261217_contract_decision.md#batch-supervision-and-later-aggregation) and [native result checks](artifacts/20261217_contract_decision.md#native-results-and-recovery).
+
+- **2026-12-18 04:48 UTC** — Operator qualified [Rust 1.2.0 as the replacement](artifacts/20261217_contract_decision.md#wq-binary-replacement) for all six vendored WQ beta pairs. Remove them with their sidecars during integration. [WeppWq NoDb](artifacts/20261217_contract_decision.md#wq-output-selection) explicitly specifies daily hillslope output with OFE and layer detail off.
 
 - **2026-12-18 04:45 UTC** — Operator set [WQ output selection](artifacts/20261217_contract_decision.md#wq-output-selection) in `.wq`. Default to six daily hillslope fluxes. [Consolidate all emitted measures and requested OFE and layer rows](artifacts/20261217_contract_decision.md#daily-hillslope-chemistry) in the same `H.wq.daily.parquet`.
 
@@ -63,6 +68,10 @@ Scaffold, local probes and [independent planning review](artifacts/review-dispos
 
 **2026-12-18 04:45 UTC** — [WQ parser probe](artifacts/readiness.md#wq-output-selection-probe) confirmed that WEPPpy reads the proposed `[outputs]` table but Forest 1.2.0 rejects it.
 
+**2026-12-18 04:48 UTC** — [Isolated inventory check](artifacts/readiness.md#vendored-wq-inventory) verified all 12 WQ binary hashes. Removing 24 beta files and adding the Rust pair changed discovery from 86 to 81 choices. The current WQ helper rejects the Rust metadata. The live inventory is unchanged.
+
+**2026-12-18 04:54 UTC** — Validated all nine package documents and checked local links and internal headings. The separate Forest planning checkout remains clean at `6abb51b`. This revision changes WEPPpy planning documents only.
+
 ## Handoff
 
-Continue milestone 1 with later ash and subset aggregation, batch timeout and retries, and R6 native flux mapping and layer semantics. Record the approved contract revision and review dispositions here. Track producer and consumer revisions, release hashes, preflight, real run identity, output comparisons, failure cases and remaining restrictions as separate evidence. Retain the legacy run as a control. No project data was changed.
+Continue planning until implementation is requested. Confirm which merge landed and record the remote Forest `main` SHA. Follow the [release handoff](artifacts/forest-release-plan.md) before WEPPpy work. Preserve the pending worktree, live binaries and both Palouse defaults. Use the merged source and the delivered bundle to settle the remaining interface details. No project data was changed.

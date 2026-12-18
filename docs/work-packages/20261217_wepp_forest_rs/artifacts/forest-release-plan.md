@@ -1,0 +1,47 @@
+# WEPP-Forest release for WEPPpy
+
+**Planning only.** Wait for the operator’s pending Forest worktree to merge to `main`. Build the native release first. WEPPpy integration, WQ beta removal and changes to Palouse presets follow a verified release. The [decisions](20261217_contract_decision.md) and [baseline probes](readiness.md) define the handoff.
+
+## Start from the merged source
+
+At planning time the remote Forest default was `main` at `6abb51b8be64890f926a40ea4f39a27cc4310973`. The existing planning checkout points there. Multiple worktrees are active. Confirm the intended merge by its actual result on remote `main` before starting a Forest task branch. Record its SHA, reread the Forest instructions, roadmap, work-package index and release checklist, then compare the merged behavior with the gaps below. Keep the other worktrees intact.
+
+The operator qualified Forest 1.2.0 as the Fortran WQ replacement. Use the [released pair](readiness.md#identities) as the comparison baseline. Its current interface lacks the requested batch and WQ features. Give the enhanced build its own source identity, role hashes and release metadata. Do not replace the contents of an issued release.
+
+## Native work in dependency order
+
+| Step | Deliverable | Acceptance evidence |
+| --- | --- | --- |
+| 1. Authoritative controls | Extend the hillslope TOML schema in `src/runfile.rs` and WQ manifest in `src/continuous/wq/input.rs`. Document run-relative references, omitted inputs, output selection and capabilities. | A copied deck uses the same files with stale markers, extra manifests and inherited settings. A missing declared input identifies its hill. Exercise daily and hourly balance and let Forest reject unsupported soils. |
+| 2. WQ execution | Pass each hill’s manifest into `src/continuous/wq`. Use the same semantics for one hill and a batch. Preserve the existing physical model. | Compare individual and mixed WQ runs including a disabled hill. Check species, units, surface and bottom boundaries, runon and unequal OFE areas against independent native budgets. |
+| 3. Batch execution | Extend `hillslopes` in `src/main.rs` and `src/continuous/parquet.rs` with bounded `--threads N`, progress and deterministic per-hill results. | One and multiple threads attempt all independent controls after parse, input or simulation errors. Repeat the [four-hill case](readiness.md#run-file-chemistry-and-batch-failures). Require both failures, both successes, nonzero exit and no published generation. Test interruption separately. |
+| 4. Consolidation | Use a single coordinated writer in `src/interchange` for the native reports, WQ and TotalWatSed3. Preserve `H<ID>.hbp` and the existing interchange directory through watershed routing. | Compare schemas and ordered values across thread counts. Verify passes, physical dates, leap days, event timing, peak eligibility, measured memory and failure before publication. Confirm a fresh retry never mixes attempts. |
+| 5. Release verification | Update the run-file documentation, `capabilities --json`, `tools/release_sidecars.py` and packaging tests together. Include exact role names, source, features, hashes and repeatable fixtures. | Extract the candidate into a fresh directory. Run both roles from that bundle, verify metadata against the programs and compare actual artifacts to the expected inventory. |
+
+## Output contracts
+
+- **WQ.** The run file selects the optional `.wq` manifest. The manifest selects the measures and detail. Use a fixture matching [WeppWq NoDb](20261217_contract_decision.md#wq-output-selection) with six nutrient fluxes, daily hillslope rows, OFEs off and layers off. Also test explicit subsets, OFE detail, layer detail and mixed selections. Consolidate every emitted measure and requested row in `H.wq.daily.parquet`. Distinguish the reporting levels and verify keys against actual selections. Do not count surface losses on every layer or confuse internal vertical movement with bottom export.
+- **TotalWatSed3.** Produce `totalwatsed3.parquet` on successful batch consolidation. Use the [R7 references](20261217_contract_decision.md#native-parallelism-and-totalwatsed3) for units, area, sediment and groundwater checks. Preserve Fortran production in wepppyo3. Support subsequent ash results without rerunning hydrology. Native WaTAR physics and legacy phosphorus remain deferred.
+- **Routing.** Use `wepp/runs` for the controls, `wepp/output` for the passes and `wepp/output/interchange` for tables. Keep the hillslope generation intact as the watershed adds results. Exercise the connected storm and leap-year cases. Preserve nulls for unavailable estimates and distinguish a valid dry zero. Record any difference from the 1.2.0 reference after the pending merge, including the input, date, quantity, units and both values.
+
+## Decisions to settle before freezing the interface
+
+- Agree on [batch supervision and later aggregation](20261217_contract_decision.md#batch-supervision-and-later-aggregation). Document which progress events the runner can use, how completion counts survive a failure and how later ash or subset requests identify their sources and destination.
+- Verify whether the enhanced producer resolves the [water balance and catalog reader failures](20261217_contract_decision.md#native-results-and-recovery). Record whether Forest will supply a compact water-year summary. Preserve source files and test readers against unmodified outputs.
+- Document each WQ field’s units and physical boundaries. Specify how to identify reporting levels and unrequested measures when different hills select different detail. Use [the retained aggregation comparison](readiness.md#daily-hillslope-aggregation-probe) as an arithmetic check only.
+
+## Candidate evidence
+
+From the post-merge Forest checkout, use the repository’s existing native workflow. Start focused verification with the following checks and extend the suites above as the interfaces change.
+
+```sh
+git rev-parse HEAD
+cargo test --locked --test run_files --test parquet
+cargo test --workspace --locked
+cargo build --release --locked
+target/release/wepp-forest-rs capabilities --json
+```
+
+Exercise real WQ histories through `tools/replay_wq.py` with Rust selection moved into the controls. Keep historical reference inputs reproducible. Follow `docs/release-checklist.md` and `release/README.md` for native builds, packaging, numerical comparisons, notices and review. Record the exact commands and pass or failure evidence in the Forest package. Keep scientific approval, publication and deployment separate.
+
+Return the paired bundle, checksums, run-file and manifest examples, CLI help, progress and error samples, schemas and comparison report to the [WEPPpy ExecPlan](../prompts/active/implementation.md#plan-of-work). Verify the new release with WEPPpy probes before replacing the six Fortran WQ beta pairs. A successful native run alone cannot establish compatibility with NoDb, workers, queries or reports.
