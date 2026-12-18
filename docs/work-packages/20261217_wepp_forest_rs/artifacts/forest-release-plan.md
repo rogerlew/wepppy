@@ -16,7 +16,8 @@ The operator qualified Forest 1.2.0 as the Fortran WQ replacement. Use the [rele
 | 2. WQ execution | Pass each hill’s manifest into `src/continuous/wq`. Use the same semantics for one hill and a batch. Preserve the existing physical model. | Compare individual and mixed WQ runs including a disabled hill. Check species, units, surface and bottom boundaries, runon and unequal OFE areas against independent native budgets. |
 | 3. Batch execution | Extend `hillslopes` in `src/main.rs` and `src/continuous/parquet.rs` with bounded `--threads N`, progress and deterministic per-hill results. | One and multiple threads attempt all independent controls after parse, input or simulation errors. Repeat the [four-hill case](readiness.md#run-file-chemistry-and-batch-failures). Require both failures, both successes, nonzero exit and no published generation. Test interruption separately. |
 | 4. Consolidation | Consolidate native hillslope reports and WQ in `src/interchange`. Allow inline TotalWatSed3 to be skipped so routing and standalone aggregation can start independently. Preserve `H<ID>.hbp` and the existing interchange directory through watershed routing. | Compare schemas and ordered values across thread counts. Verify passes, physical dates, leap days, event timing, peak eligibility, measured memory and failure before publication. Confirm a fresh retry never mixes attempts. |
-| 5. Release verification | Update the run-file documentation, `capabilities --json`, `tools/release_sidecars.py` and packaging tests together. Include exact role names, source, features, hashes and repeatable fixtures. | Extract the candidate into a fresh directory. Run both roles from that bundle, verify metadata against the programs and compare actual artifacts to the expected inventory. |
+| 5. Hillslope runoff timing | Deliver the [resolved outlet hydrograph](#hillslope-to-watershed-timing) to watershed routing for ordinary CLIGEN and preserve timed arrivals. | Require decoded pass intervals, water and sediment budgets and routed outlet comparisons before qualifying the release for WEPPpy. |
+| 6. Release verification | Update the run-file documentation, `capabilities --json`, `tools/release_sidecars.py` and packaging tests together. Include exact role names, source, features, hashes and repeatable fixtures. | Extract the candidate into a fresh directory. Run both roles from that bundle, verify metadata against the programs and compare actual artifacts to the expected inventory. |
 
 ## Output contracts
 
@@ -29,7 +30,7 @@ The operator qualified Forest 1.2.0 as the Fortran WQ replacement. Use the [rele
 
 ## Hillslope to watershed timing
 
-Qualify [R12](20261217_contract_decision.md#r12--route-resolved-hillslope-runoff) in Forest before WEPPpy integration. Recheck the merged solver first. Trace `src/continuous/mod.rs` through `erosion.rs`, `erosion/timed.rs`, `hbp.rs`, `pass_store.rs` and `channel.rs`. Keep `peakflow.rs` reporting separate from the water and sediment budgets.
+The operator approved [R12](20261217_contract_decision.md#r12--route-resolved-hillslope-runoff) as a Forest release prerequisite. The 1.2.0 peak report alone cannot establish delivery of the hydrograph. Recheck the merged solver first. Trace `src/continuous/mod.rs` through `erosion.rs`, `erosion/timed.rs`, `hbp.rs`, `pass_store.rs` and `channel.rs`. Keep `peakflow.rs` reporting separate from the water and sediment budgets.
 
 1. Replay the [ordinary storm](readiness.md#what-the-watershed-receives) and [scheduled pair](readiness.md#timed-storm-control). Include breakpoint rain, a short pulse straddling an interval, two pulses within an hour, a midnight recession, return-only water, multiple OFEs and converging hills. Keep the forcing fixed when comparing solvers.
 2. Independently integrate accepted outlet departures over each pass interval. Compare decoded water and five sediment class amounts to the outlet and channel inlet. Check hourly and daily totals, return flow, storage carryover and dry periods. Detect uniform splitting of a resolved pulse, duplicate transfers, timing shifts and mixed dates.
@@ -41,6 +42,7 @@ The [1.2.0 batch probe](readiness.md#batch-progress-probe) completed silently. E
 
 ## Decisions to settle before freezing the interface
 
+- Use the timing tests to determine whether HBP 2.2 and the 600-second MC4 grid suffice. Document the selected resolution and any resulting compatibility changes for both roles.
 - Specify progress framing, update cadence and how to identify completed work. Document how to select inline or separate aggregation and bind the same baseflow inputs. Specify the ID selection and destination arguments and test the largest supported selection against worker argument limits.
 - Agree on the water-year table filename, schema and source binding.
 - Document each WQ field’s units and physical boundaries. Specify how to identify reporting levels and unrequested measures when different hills select different detail. Use [the retained aggregation comparison](readiness.md#daily-hillslope-aggregation-probe) as an arithmetic check only.

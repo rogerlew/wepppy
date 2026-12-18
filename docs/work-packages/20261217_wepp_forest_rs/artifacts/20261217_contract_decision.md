@@ -253,7 +253,7 @@ For a new run, verify the outputs required by the requested stages against that 
 
 ## R12 — Route resolved hillslope runoff
 
-**Operator direction on 2026-12-18 at 05:35 UTC.** Forest must carry the resolved hillslope outlet hydrograph through the pass into watershed routing. Include ordinary non-breakpoint CLIGEN in the release work. The [1.2.0 example](readiness.md#what-the-watershed-receives) splits each wet hour equally while the [scheduled rain control](readiness.md#timed-storm-control) preserves timing. Qualify both paths after the pending merge.
+**Operator approval on 2026-12-18 at 05:37 UTC.** Qualify resolved hillslope runoff in Forest before the WEPPpy integration release. Forest must carry the hillslope outlet hydrograph through the binary pass into watershed routing, including ordinary non-breakpoint CLIGEN. The [1.2.0 example](readiness.md#what-the-watershed-receives) splits each wet hour equally while the [scheduled rain control](readiness.md#timed-storm-control) preserves timing. Qualify both paths after the pending merge.
 
 Use actual outlet departures wherever the model resolves them. For ordinary CLIGEN, determine how to resolve within-hour outflow from the modeled storm and hillslope processes. Label any reconstructed timing and document where inputs support hourly resolution only. Preserve return flow, water in storage across midnight and sediment delivery by class. Avoid routing a resolved wave twice. Keep this calculation in Forest. WEPPpy consumes the resulting pass and tables without reshaping the hydrograph.
 
@@ -263,7 +263,7 @@ A rolling five-minute maximum cannot specify a sequence of arrivals. Preserve th
 
 ## Native results and recovery
 
-R9 through R11 are agreed. R12 has an agreed routing objective with numerical design open. See the [planning review](review-disposition.md#open-implementation-gates). Implementation evidence is pending.
+R9 through R12 are agreed. Forest still needs to qualify the numerical design for R12. See the [planning review](review-disposition.md#open-implementation-gates). Implementation evidence is pending.
 
 | Finding | Owner and required result | Failure control |
 | --- | --- | --- |
