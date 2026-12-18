@@ -672,6 +672,29 @@ HTTP 400 `invalid_request`, bounded diagnostics and rejection before side effect
   `job_id`. The documented named-child compatibility form follows the root/child
   relationship above.
 
+## Active source projects
+
+FORK-ACTIVE-01, 2026-12-18. Implementation pending.
+
+After authorization and request validation, `POST /api/runs/{runid}/{config}/fork`
+must hold source and destination submission leases in run ID order through
+enqueue. Check source work before any destination recovery, reservation,
+registration or enqueue. Reject a busy source with HTTP 409, code `conflict`
+and a message to wait for project tasks to finish and retry the fork. Do not
+expose task identities, cancel work or replace receipts on this path.
+
+Check project job and archive receipts, including descendants of finished
+parents. Queued, started and scheduled jobs count as active. Also check started
+RQ jobs associated with the source even if its receipt is absent or superseded.
+Missing, expired or terminal records alone allow submission. Deferred jobs alone
+do not block ordinary projects because failed prerequisites can strand them.
+Keep the stricter single-input idle check, including deferred jobs. If activity
+cannot be verified, fail explicitly. This rule covers admission only.
+
+A copy can prevent a running simulation from recording completion even when
+the fork omits model outputs. Rejecting before enqueue keeps the source work
+and any existing destination intact.
+
 ## Fork Prerequisite Failure Reporting (FORK-READ-01)
 
 Implemented locally (2026-09-07 UTC); production rollout validation pending. WEPP pipeline children
