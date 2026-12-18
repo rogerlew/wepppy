@@ -294,3 +294,22 @@ On 2026-12-18 at 05:32 UTC a fresh `H1.hbp` matched the [baseline digest](#resul
 In Forest 1.2.0, `src/continuous/hbp.rs` defines hourly event duration as volume divided by that peak (3,398.628 m³ / 0.931170 m³/s ≈ 3,649.85 s). The default paired sediment path in `src/pass_store.rs` checks the peak against the hourly volumes. In `src/channel.rs` the HBP 2.2 inlet uses interval volumes. Timed departures can vary within an hour. The hourly-only path in `src/continuous/erosion.rs` divides each hour evenly. Event duration can influence channel transmission losses in `src/continuous/channel_water.rs`. The routed peak is the maximum of the solved reach discharge series. Daily HBP 2.0 instead reconstructs storm inflow using volume, duration and peak.
 
 Forest’s rolling five-minute direct runoff estimate excludes soil return and supplies no complete inflow series. Replacing the scalar alone would violate the hourly consistency check and leave the interval timing unchanged. Recheck the post-merge producer and router before freezing R12.
+
+### Timed storm control
+
+On 2026-12-18 at 05:35 UTC two fresh copies of the 1.2.0 connected example tested whether the watershed receives a timing shift. Set day 1 precipitation, duration, time to peak and intensity in `p1.cli` to zero. Append `[[inputs.rain_events]]` to `p1.run.toml` with `start_day = 1`, `duration_s = 4680`, `depth_mm = 80.0` and `start_s` of 0 or 600. Keep the channel climate identical in both copies. Run both roles, decode `H1.hbp` as above and find the day-one maximum of `mean_m3_s` in `sediment_steps.csv`. These two scheduled storms share a shape. The [original CLIGEN storm](#what-the-watershed-receives) has a different shape and serves only as a separate control.
+
+| Quantity | Start at 0 s | Start at 600 s |
+| --- | ---: | ---: |
+| HBP surface water (m³) | 3,424.537 | 3,424.537 |
+| HBP clock-hour peak (m³/s) | 0.533150 | 0.575953 |
+| HBP highest ten-minute mean (m³/s) | 0.967315 | 0.967315 |
+| End of that HBP interval (s) | 4,200 | 4,800 |
+| End of highest ten-minute mean outlet interval (s) | 4,800 | 5,400 |
+| Routed `ebe_pw0.peak_runoff` (m³/s) | 0.966824 | 0.967232 |
+
+The shift survived routing. The clock-hour peak changed because the pulse crossed different hour boundaries. The routed outlet volume and sediment yield also differed slightly between runs. This check establishes timing response only. It does not establish the cause of those differences or validate a proposed solver.
+
+In `src/continuous/mod.rs`, the hourly solver selects timed routing for supplied rain clocks or continuing surface water and recession under supported conditions. With a timed history, pass generation uses the accepted outlet departures. Without one, `HourlyChain::arrivals` divides water and sediment classes evenly within each hour. The independent `src/continuous/peakflow.rs` reporting calculation reconstructs excess for ordinary CLIGEN, starts with empty routing storage and returns a rolling maximum. Its result alone cannot represent the complete, continuous outlet flow.
+
+Remote Forest `main` still pointed to `6abb51b`. The local `r3-candidate` and `exchange-time` source changes inspected against that branch concern channel sediment exchange. No pending fix for the hourly-only path was identified. The intended merge remains unconfirmed.

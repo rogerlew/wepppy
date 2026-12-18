@@ -251,15 +251,25 @@ At the contract checkpoint document the exact files affected by normal cleanup, 
 
 For a new run, verify the outputs required by the requested stages against that run before marking it complete. A loss file alone can survive a later failure. Allow independent stages to use verified prerequisites as soon as available. Preserve access to historical runs without requiring new records retroactively. Test both engines before changing shared Fortran behavior.
 
+## R12 — Route resolved hillslope runoff
+
+**Operator direction on 2026-12-18 at 05:35 UTC.** Forest must carry the resolved hillslope outlet hydrograph through the pass into watershed routing. Include ordinary non-breakpoint CLIGEN in the release work. The [1.2.0 example](readiness.md#what-the-watershed-receives) splits each wet hour equally while the [scheduled rain control](readiness.md#timed-storm-control) preserves timing. Qualify both paths after the pending merge.
+
+Use actual outlet departures wherever the model resolves them. For ordinary CLIGEN, determine how to resolve within-hour outflow from the modeled storm and hillslope processes. Label any reconstructed timing and document where inputs support hourly resolution only. Preserve return flow, water in storage across midnight and sediment delivery by class. Avoid routing a resolved wave twice. Keep this calculation in Forest. WEPPpy consumes the resulting pass and tables without reshaping the hydrograph.
+
+A rolling five-minute maximum cannot specify a sequence of arrivals. Preserve the distinction between the five-minute direct runoff estimate, the clock-hour pass peak and the routed watershed peak. Check the peak and duration contract, including channel transmission losses. Keep the 1.2.0 output as a comparison baseline. Any changed physical results need explanation and qualification.
+
+**Open design choice.** Evaluate the existing HBP 2.2 and 600-second MC4 path first. It can preserve the volume delivered in each ten-minute interval. It cannot distinguish two pulses within that same interval. Assess whether finer resolution is needed with short and shifted storms before selecting a new time step or pass format. See the [Forest checks](forest-release-plan.md#hillslope-to-watershed-timing).
+
 ## Native results and recovery
 
-R9 through R11 are agreed. R12 remains a [planning review proposal](review-disposition.md#open-implementation-gates). Implementation evidence is pending.
+R9 through R11 are agreed. R12 has an agreed routing objective with numerical design open. See the [planning review](review-disposition.md#open-implementation-gates). Implementation evidence is pending.
 
 | Finding | Owner and required result | Failure control |
 | --- | --- | --- |
 | R9. Water balance and catalog | Forest supplies native results. WEPPpy verifies correct water-year summaries, ID mapping, MOFE area weighting and source freshness. Verify [catalog compatibility](#r9--parquet-schemas-and-catalog-compatibility) through both scan paths. Execute real queries on the original files. | Replay the [missing catalog fields and water balance failures](readiness.md#additional-checks-during-independent-review). A listing alone is insufficient. Avoid rewriting the source tables to make them readable. |
 | R10. Interchange preservation | Verify [discovery without regeneration](#r10--retire-automatic-interchange-regeneration) for both engines. Identify the producing attempt before migration or cleanup. Protect original Parquet and routing passes. | Remove or corrupt a manifest, change its major version, omit a required table and leave stale text. Require a recoverable error with original bytes intact. |
 | R11. Failed attempts | Apply [shared run and failure behavior](#r11--shared-run-and-failure-behavior) to equivalent Fortran and Rust cases. Verify status, browser access, downloads and archive restore. | Fail before consolidation, during routing and after loss publication. Verify reports never treat partial or earlier output as fresh. Check the failed state in place and through archive restore before retry. Repeat a deterministic failure and clear a transient failure on retry using one working set. |
-| R12. Peaks and dates | Forest publishes `H.peak.parquet` with physical dates. WEPPpy preserves the separate five-minute estimate, existing pass peak and routed outlet peak. | Check an ineligible null, a dry zero with no start, a wet event, leap day and water-year rollover. Never substitute a reporting estimate for the routing input. |
+| R12. Peaks and dates | Forest [routes resolved arrivals](#r12--route-resolved-hillslope-runoff) and publishes `H.peak.parquet` with physical dates. WEPPpy preserves the separate five-minute estimate, existing pass peak and routed outlet peak. | Check an ineligible null, a dry zero with no start, a wet event, leap day and water-year rollover. Never substitute a reporting estimate for the routing input. |
 
 For R9, compare the exact post-merge producer with the deployed readers. Verify [the native summary](#r9--native-hillslope-water-balance) against the existing report schema and numerical results.

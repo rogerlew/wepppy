@@ -1,6 +1,6 @@
 # Tracker for WEPP-Forest Rust support
 
-**2026-12-18 05:32 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
+**2026-12-18 05:35 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
 
 ## Status
 
@@ -12,7 +12,7 @@ Planning only. The [Forest release](artifacts/forest-release-plan.md) follows th
 | --- | --- | --- |
 | 0. Establish baseline | WEPPpy | Done. Released Linux pair, example output, installed extension, pinned package and isolated source build compared. |
 | Forest prerequisite | Forest | Wait for the pending merge, verify the actual revision, then implement run files, WQ, batch and native consolidation. Hand off the tested bundle and evidence. |
-| 1. Decide scope and contracts | Operator and WEPPpy | R1–R11 decisions recorded. Settle R12. Specify R7 progress and channel subset arguments. Reconcile the enhanced release with the mode matrix and R9–R12 criteria. Record reviewed ancestor revision. |
+| 1. Decide scope and contracts | Operator and WEPPpy | R1–R12 directions recorded. Qualify the R12 timing design. Specify R7 progress and channel subset arguments. Reconcile the enhanced release with the mode matrix and R9–R12 criteria. Record reviewed ancestor revision. |
 | 2. Qualify native outputs | Forest, wepppyo3 and WEPPpy | Verify the released batch, both TotalWatSed3 interfaces, water balance and catalog schemas. Preserve Fortran interchange regression coverage. |
 | 3. Prepare and run | Runner and NoDb | Pending. Replace six WQ beta pairs and update both Palouse presets under R1. Resolve both libgfortran checks and verify metadata dispatch, serialized inputs, connected passes, fresh outputs and legacy regressions. |
 | 4. Wire reports and jobs | WEPPpy | Pending. Verify independent routing and aggregation, direct output consumption, reruns, catalog discovery without regeneration, explicit migration and real page. |
@@ -20,6 +20,7 @@ Planning only. The [Forest release](artifacts/forest-release-plan.md) follows th
 
 ## Decisions and risks
 
+- **2026-12-18 05:35 UTC** — Operator requested [resolved hillslope runoff in watershed routing](artifacts/20261217_contract_decision.md#r12--route-resolved-hillslope-runoff). Forest owns the solver and pass changes. Routing resolution remains open.
 - **2026-12-18 05:28 UTC** — Operator approved [R11 retry behavior](artifacts/20261217_contract_decision.md#r11--shared-run-and-failure-behavior). Normal reruns can replace earlier diagnostics. Deterministic failures should reproduce. Transient failures can clear without keeping a snapshot.
 - **2026-12-18 05:25 UTC** — Operator requested [substantially similar contracts for both engines](artifacts/20261217_contract_decision.md#r11--shared-run-and-failure-behavior). Keep a single working set and inspect failed work in place. Per-attempt copies would cause excessive file churn. Check what existing logs retain after a rerun.
 - **2026-12-18 05:23 UTC** — Operator approved [R10](artifacts/20261217_contract_decision.md#r10--retire-automatic-interchange-regeneration) for both engines. Retire automatic conversion on access and manifest-triggered deletion. Keep normal Fortran production and explicit legacy migration.
@@ -101,6 +102,8 @@ Planning only. The [Forest release](artifacts/forest-release-plan.md) follows th
 **2026-12-18 05:28 UTC** — Replayed the [three peak measurements](artifacts/readiness.md#peak-comparison) from the connected 1.2.0 example. The five-minute estimate, pass peak and watershed discharge differ. R12 remains open.
 
 **2026-12-18 05:32 UTC** — [Decoded the 1.2.0 binary pass](artifacts/readiness.md#what-the-watershed-receives). The example has six equal rates per wet hour. Confirm the merged release’s actual interval timing separately from the reported peak.
+
+**2026-12-18 05:35 UTC** — [Scheduled rain control](artifacts/readiness.md#timed-storm-control) shifted the inlet and outlet maxima by one ten-minute interval. The ordinary CLIGEN example still needs separate work. Remote Forest `main` remained at `6abb51b`.
 
 ## Handoff
 

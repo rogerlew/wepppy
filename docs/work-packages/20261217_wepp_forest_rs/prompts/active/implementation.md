@@ -38,6 +38,7 @@ A modeler should be able to choose a qualified Rust executable, reopen the proje
 - [x] 2026-12-18 05:25 UTC — Recorded shared R11 direction and identified cleanup and log overwrite points.
 - [x] 2026-12-18 05:28 UTC — Recorded the R11 retry decision and compared the three R12 peak values in the 1.2.0 example.
 - [x] 2026-12-18 05:32 UTC — Decoded hourly and interval runoff and traced the watershed use of peak and duration.
+- [x] 2026-12-18 05:35 UTC — Compared a scheduled storm pair through the binary pass and outlet. Added the R12 routing objective to Forest qualification.
 - [ ] Before WEPPpy implementation, verify the pending merge on Forest `main`, qualify the enhanced native release and record its exact identity.
 - [ ] 1. Reconcile the released R6 and R7 interfaces, specify subset arguments and progress details, verify the R8 exclusion and incorporate the R9–R12 acceptance cases. Complete the reviewed contract checkpoint.
 - [ ] 2. Validate released native outputs and their WEPPpy consumers.
@@ -84,6 +85,8 @@ The Fortran runner writes `p<ID>.err` and `pw0.err` under `wepp/runs/`. A prepar
 The [peak comparison](../../artifacts/readiness.md#peak-comparison) found three different rates in m³/s in the same example. The rolling hillslope estimate excludes soil return and has its own eligibility rules.
 
 The [decoded HBP 2.2 event](../../artifacts/readiness.md#what-the-watershed-receives) has six equal rates per wet hour. A ten-minute routing grid alone cannot establish subhourly source resolution. Check timed and hourly-only inputs separately after the merge.
+
+The [timed rain control](../../artifacts/readiness.md#timed-storm-control) shifted the largest ten-minute mean at both inlet and outlet by 600 seconds. Ordinary CLIGEN needs separate qualification. The five-minute reporting calculation does not retain continuous routing storage.
 
 ## Decision Log
 
@@ -143,9 +146,11 @@ On 2026-12-18 at 05:25 UTC the operator requested [substantially similar Fortran
 
 On 2026-12-18 at 05:28 UTC the operator accepted loss of earlier diagnostics under normal rerun behavior. Repeated deterministic failures should leave current evidence. A successful retry can clear a transient failure. Use existing logging and one working set.
 
+On 2026-12-18 at 05:35 UTC the operator requested [resolved hillslope runoff through watershed routing](../../artifacts/20261217_contract_decision.md#r12--route-resolved-hillslope-runoff). Forest owns the physical solution. The grid and pass design remain open.
+
 ## Outcomes & Retrospective
 
-The CLI connected a fresh pass to a watershed and wrote 20 tables. The development build passed 23 selected Rust tests and seven native Python writer tests. The original outputs exposed a separate reader failure. Review added negative controls for unsupported modes, failure recovery and missing catalog fields. The WQ and multiple-failure probes identify required Forest changes. The copied deck control establishes a baseline for testing input selection and report consistency. Legacy phosphorus implementation is outside this package. WQ output selection and the default six fluxes are settled. Native mapping, detail semantics and performance qualification remain open. The inventory rehearsal isolated the exact six WQ replacements. Binary removal and Palouse integration remain implementation work. The release must expose work completed within a hill and during consolidation. Stall thresholds and automatic recovery remain undecided. The RQ split is established in source. Concurrent execution, retry isolation and equivalent outputs remain to be proven. Channel subsets are in scope. End-to-end DSS readback and destination isolation remain unverified. The single-OFE reference is available for native qualification. Forest metadata completion and shared catalog reader repair remain unverified. Text-only runs will require explicit migration for affected reports. Their prevalence remains unmeasured. R11 is agreed and needs verification on both engines. R12 has a numerical baseline. No production behavior changed. This scaffold cannot count as implemented or wired. Start with the Forest prerequisite after the merge when implementation is authorized.
+The CLI connected a fresh pass to a watershed and wrote 20 tables. The development build passed 23 selected Rust tests and seven native Python writer tests. The original outputs exposed a separate reader failure. Review added negative controls for unsupported modes, failure recovery and missing catalog fields. The WQ and multiple-failure probes identify required Forest changes. The copied deck control establishes a baseline for testing input selection and report consistency. Legacy phosphorus implementation is outside this package. WQ output selection and the default six fluxes are settled. Native mapping, detail semantics and performance qualification remain open. The inventory rehearsal isolated the exact six WQ replacements. Binary removal and Palouse integration remain implementation work. The release must expose work completed within a hill and during consolidation. Stall thresholds and automatic recovery remain undecided. The RQ split is established in source. Concurrent execution, retry isolation and equivalent outputs remain to be proven. Channel subsets are in scope. End-to-end DSS readback and destination isolation remain unverified. The single-OFE reference is available for native qualification. Forest metadata completion and shared catalog reader repair remain unverified. Text-only runs will require explicit migration for affected reports. Their prevalence remains unmeasured. R11 is agreed and needs verification on both engines. R12 has ordinary and scheduled baselines. The ordinary CLIGEN timing change remains unqualified. No production behavior changed. This scaffold cannot count as implemented or wired. Start with the Forest prerequisite after the merge when implementation is authorized.
 
 ## Context and orientation
 
@@ -180,6 +185,8 @@ Accumulate water-year results alongside `src/continuous/parquet.rs` daily WAT wr
 Implement one Forest TotalWatSed3 calculation. Support inline batch publication and standalone `totalwatsed3` on the same consolidated inputs. Test both on equivalent fresh attempts, including explicit and omitted groundwater inputs. Verify the standalone command works without watershed preparation and writes only its result. Test overlap with watershed publication, interrupted writes and a summary-only retry. Use the R7 source reference and WEPPpy’s `tests/wepp/interchange/test_totalwatsed3.py` to define matched controls. Track any fork explicitly. Preserve date keys, schema metadata, units, null handling, single and multiple OFE weighting, configured groundwater and sediment accounting. Verify that groundwater is counted once. Compare native values against independent expected results on common fixtures. The historical count of 20 tables and old pass digest apply to the original example only. Verify the revised release’s complete inventory separately.
 
 Add optional hillslope selection and a distinct subset output destination to standalone `totalwatsed3`. Check coverage, units, groundwater history and overlapping upstream selections. Compare a full outlet selection with the original full result. Test empty and unknown IDs, alias rejection, concurrent runs and isolated failures.
+
+Run the [R12 timing checks](../../artifacts/forest-release-plan.md#hillslope-to-watershed-timing) before qualifying the release. Use decoded pass intervals and a routed storm. Confirm ordinary CLIGEN behavior independently of the five-minute report. Compare single and batch runs and document any solver changes.
 
 Follow the Forest release checklist and retain the candidate evidence. Pass the release identities and fixtures to the WEPPpy contract review. Keep distribution and deployment separate.
 
@@ -362,3 +369,5 @@ Revision 2026-12-18 05:25 UTC — Aligned R11 across engines around a single wor
 Revision 2026-12-18 05:28 UTC — Recorded approval of normal rerun replacement and the R12 peak comparison.
 
 Revision 2026-12-18 05:32 UTC — Traced hourly peak, interval volumes and effective duration through routing. R12 remains open.
+
+Revision 2026-12-18 05:35 UTC — Added Forest hydrograph delivery to R12 and recorded the scheduled storm comparison.
