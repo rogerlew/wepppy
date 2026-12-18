@@ -286,3 +286,11 @@ On 2026-12-18 at 05:28 UTC the verified 1.2.0 archive reran the connected exampl
 | `ebe_pw0.peak_runoff`, routed watershed discharge | 0.985270858 |
 
 The rolling estimate was 70.097402 mm/h with a window starting 1,460 seconds after midnight. The other 364 rows had a zero rate and null start. Forest `docs/user-guide.md` under “Five-minute hillslope peaks” distinguishes unavailable estimates from a valid zero. Check null rates separately and repeat with the post-merge release.
+
+### What the watershed receives
+
+On 2026-12-18 at 05:32 UTC a fresh `H1.hbp` matched the [baseline digest](#results). Decode the event as in Forest `tests/parquet.rs::check_hourly_pass` with `EventLayout::HourlySurfaces`. Compare `peak_runoff_m3_s` to the largest hourly volume divided by 3,600 and each `intervals[i][0]` divided by 600. The stored peak and maximum hourly mean both equal 0.931169942 m³/s. All six first-hour intervals carry that same rate. The next six carry 0.012893304 m³/s each. The rest of the 144 intervals are dry. This example transmits no within-hour variation.
+
+In Forest 1.2.0, `src/continuous/hbp.rs` defines hourly event duration as volume divided by that peak (3,398.628 m³ / 0.931170 m³/s ≈ 3,649.85 s). The default paired sediment path in `src/pass_store.rs` checks the peak against the hourly volumes. In `src/channel.rs` the HBP 2.2 inlet uses interval volumes. Timed departures can vary within an hour. The hourly-only path in `src/continuous/erosion.rs` divides each hour evenly. Event duration can influence channel transmission losses in `src/continuous/channel_water.rs`. The routed peak is the maximum of the solved reach discharge series. Daily HBP 2.0 instead reconstructs storm inflow using volume, duration and peak.
+
+Forest’s rolling five-minute direct runoff estimate excludes soil return and supplies no complete inflow series. Replacing the scalar alone would violate the hourly consistency check and leave the interval timing unchanged. Recheck the post-merge producer and router before freezing R12.

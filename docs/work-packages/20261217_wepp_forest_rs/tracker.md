@@ -1,6 +1,6 @@
 # Tracker for WEPP-Forest Rust support
 
-**2026-12-18 05:28 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
+**2026-12-18 05:32 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
 
 ## Status
 
@@ -99,6 +99,8 @@ Planning only. The [Forest release](artifacts/forest-release-plan.md) follows th
 **2026-12-18 05:25 UTC** — Source review found that `wepp_runner/wepp_runner.py` opens `p<ID>.err` and `pw0.err` for writing in the runs directory. `run_wepp_rq` calls `Wepp.clean()` before a prepared run. A retry can erase diagnostics before the next model invocation. No retry was executed.
 
 **2026-12-18 05:28 UTC** — Replayed the [three peak measurements](artifacts/readiness.md#peak-comparison) from the connected 1.2.0 example. The five-minute estimate, pass peak and watershed discharge differ. R12 remains open.
+
+**2026-12-18 05:32 UTC** — [Decoded the 1.2.0 binary pass](artifacts/readiness.md#what-the-watershed-receives). The example has six equal rates per wet hour. Confirm the merged release’s actual interval timing separately from the reported peak.
 
 ## Handoff
 

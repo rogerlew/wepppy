@@ -37,6 +37,7 @@ A modeler should be able to choose a qualified Rust executable, reopen the proje
 - [x] 2026-12-18 05:23 UTC — Recorded approval to retire automatic regeneration for both engines and defined preservation checks.
 - [x] 2026-12-18 05:25 UTC — Recorded shared R11 direction and identified cleanup and log overwrite points.
 - [x] 2026-12-18 05:28 UTC — Recorded the R11 retry decision and compared the three R12 peak values in the 1.2.0 example.
+- [x] 2026-12-18 05:32 UTC — Decoded hourly and interval runoff and traced the watershed use of peak and duration.
 - [ ] Before WEPPpy implementation, verify the pending merge on Forest `main`, qualify the enhanced native release and record its exact identity.
 - [ ] 1. Reconcile the released R6 and R7 interfaces, specify subset arguments and progress details, verify the R8 exclusion and incorporate the R9–R12 acceptance cases. Complete the reviewed contract checkpoint.
 - [ ] 2. Validate released native outputs and their WEPPpy consumers.
@@ -81,6 +82,8 @@ The [regeneration history](../../artifacts/readiness.md#interchange-regeneration
 The Fortran runner writes `p<ID>.err` and `pw0.err` under `wepp/runs/`. A prepared RQ run clears that directory via `Wepp.clean()`. A direct retry can also truncate a log when opening it for writing.
 
 The [peak comparison](../../artifacts/readiness.md#peak-comparison) found three different rates in m³/s in the same example. The rolling hillslope estimate excludes soil return and has its own eligibility rules.
+
+The [decoded HBP 2.2 event](../../artifacts/readiness.md#what-the-watershed-receives) has six equal rates per wet hour. A ten-minute routing grid alone cannot establish subhourly source resolution. Check timed and hourly-only inputs separately after the merge.
 
 ## Decision Log
 
@@ -357,3 +360,5 @@ Revision 2026-12-18 05:23 UTC — Recorded R10 approval and separated catalog di
 Revision 2026-12-18 05:25 UTC — Aligned R11 across engines around a single working set and in-place failure inspection.
 
 Revision 2026-12-18 05:28 UTC — Recorded approval of normal rerun replacement and the R12 peak comparison.
+
+Revision 2026-12-18 05:32 UTC — Traced hourly peak, interval volumes and effective duration through routing. R12 remains open.
