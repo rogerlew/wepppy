@@ -538,6 +538,16 @@ def get_wepppy_rq_job_status(job_id: str) -> Dict[str, Any]:
                 "updated_at": progress_updated_at,
             },
         }
+        error = all_jobs_tree.get("error")
+        if (
+            aggregated_status == "failed"
+            and all_jobs_tree["status"] == "failed"
+            and isinstance(error, dict)
+            and error.get("code") == "fork_storage_read_only"
+            and getattr(job, "func_name", None) == "wepppy.rq.project_rq.fork_rq"
+            and all_jobs_tree.get("error_id")
+        ):
+            response.update(error=error, error_id=all_jobs_tree["error_id"])
         if "batch" in all_jobs_tree:
             response["batch"] = all_jobs_tree["batch"]
         queue_snapshot = _build_queue_snapshot(redis_conn, queue_candidates)

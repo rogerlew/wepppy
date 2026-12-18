@@ -658,7 +658,10 @@
       }
       if (consoleBlock) {
         consoleBlock.dataset.state = "critical";
-        consoleBlock.textContent = "Fork job failed. Review the status log for details.";
+        // controlBase renders controlled jobinfo errors before dispatching job:error.
+        if (!consoleBlock.querySelector(".wc-control__error-card")) {
+          consoleBlock.textContent = "Fork job failed. Review the status log for details.";
+        }
       }
       appendStatus("Fork job failed.");
     }
@@ -836,6 +839,7 @@
       }
       poller = controlBase();
       poller.form = form;
+      poller.summary = consoleBlock;
       poller.rq_job = rqJob;
       poller.stacktrace = stacktraceBody;
       poller.hint = hintAdapter;

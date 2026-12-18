@@ -10,9 +10,9 @@ any exception. Owners need the storage location and an action they can take.
 ## Progress
 
 - [x] Reproduce both conditions and verify the original project migration.
-- [ ] Review and commit the contracts.
-- [ ] Test and implement the controlled failure and disabled-token handling.
-- [ ] Verify publication and browser behavior, review, record remaining gaps.
+- [x] Review and commit the contracts.
+- [x] Test and implement the controlled failure and disabled-token handling.
+- [x] Verify publication and browser behavior, review, record remaining gaps.
 
 ## Surprises & Discoveries
 
@@ -26,7 +26,7 @@ Keep unknown paths private. Preserve the existing failure and queue policy.
 
 ## Outcomes & Retrospective
 
-Investigation complete. Implementation pending. Keep rollback independent
+Local implementation and direct checks complete. See the tracker for limits. Keep rollback independent
 of the prior project move.
 
 ## Plan of Work and milestones
@@ -61,3 +61,7 @@ Reuse the controlled RQ error, jobinfo polling and controlBase summary.
 Use standard library filesystem metadata. No dependencies added.
 
 Initial plan created December 18 to document two interacting production failures.
+
+December 18 update. Both reviews completed. Fixed SEC-01 by narrowing
+the missing-file handler. Validated 319 focused tests and the rendered
+browser summary. See the [tracker](../../tracker.md) for suite results.

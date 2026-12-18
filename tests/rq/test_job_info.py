@@ -437,3 +437,23 @@ def test_rq_timestamps_preserve_elapsed_and_legacy_wire_values(aware, finished):
     assert payload["elapsed_s"] == (5 if finished else 10)
     assert payload["started_at"] == "2026-10-27 12:00:00"
     assert payload["ended_at"] == ("2026-10-27 12:00:05" if finished else None)
+
+
+@pytest.mark.parametrize("state", ["failed", "started"])
+def test_fork_storage_error_polling(monkeypatch, state):
+    from contextlib import nullcontext
+
+    error = {"code": "fork_storage_read_only", "message": "Read-only storage", "details": {}}
+    job = _FakeJob(status=state, meta={"error": error, "error_id": "error-1", "runid": "source"})
+    job.func_name = "wepppy.rq.project_rq.fork_rq"
+    job.origin = "fork-archive"
+    monkeypatch.setattr(job_info.redis, "Redis", lambda **kwargs: nullcontext(object()))
+    monkeypatch.setattr(job_info.Job, "fetch", lambda job_id, connection: job)
+    status = job_info.get_wepppy_rq_job_status(job.id)
+    if state == "started":
+        assert "error" not in status
+        return
+    info = job_info.get_wepppy_rq_job_info(job.id)
+    assert status["error"] == info["error"] == error
+    assert status["error_id"] == info["error_id"] == "error-1"
+    assert info["exc_info"] is None

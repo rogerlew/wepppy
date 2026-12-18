@@ -2692,3 +2692,72 @@ def test_prepare_fork_refuses_copied_catalog_metadata_symlink(tmp_path, monkeypa
         )
     assert before == {p.relative_to(outside): p.read_bytes() for p in outside.rglob("*") if p.is_file()}
     assert sorted(p.name for p in outside.iterdir()) == ["evidence.json"]
+
+
+@pytest.mark.parametrize("stage", ["source", "destination", "config", "unknown", "permission", "copy"])
+def test_fork_read_only_guard_diagnostic(monkeypatch, stage):
+    import errno
+    import wepppy.rq.project_rq as project
+
+    source = "/private/untrusted" if stage == "unknown" else "/geodata/weppcloud_runs/source"
+    destination = "/wc1/runs/de/destination"
+    coordination = "/wc1" if stage == "destination" else "/geodata/wc1"
+    lock = f"{coordination}/query-engine-coordination/locks/secret-key.lock"
+    if stage in ("config", "unknown"):
+        lock = f"{source}/.config-amendment.lock"
+    error = OSError(errno.EACCES if stage == "permission" else errno.EROFS, "hostile text", lock)
+    messages, states = [], []
+    job = SimpleNamespace(
+        id="job-fork", meta={}, save_meta=lambda: None,
+        connection=SimpleNamespace(eval=lambda *args: states.append(args[-1])),
+    )
+    monkeypatch.setattr(project, "get_current_job", lambda: job)
+    monkeypatch.setattr(project, "get_wd", lambda runid: source)
+    monkeypatch.setattr(project, "get_primary_wd", lambda runid: destination)
+    monkeypatch.setattr(project.StatusMessenger, "publish", lambda channel, message: messages.append(message))
+
+    @contextmanager
+    def catalog(path, **kwargs):
+        if stage == "destination" and path == destination:
+            raise error
+        if stage in ("source", "permission", "unknown") and path == source:
+            raise error
+        yield
+
+    @contextmanager
+    def config(path):
+        if stage == "config":
+            raise error
+        yield
+
+    def copy(*args, **kwargs):
+        assert stage == "copy"
+        raise error
+
+    monkeypatch.setattr(project, "catalog_lifecycle_guard", catalog)
+    monkeypatch.setattr(project, "project_config_lifecycle_guard", config)
+    monkeypatch.setattr(project._fork_helpers, "prepare_fork_run", copy)
+    with pytest.raises(OSError) as raised:
+        project.fork_rq.__wrapped__("source", "destination", skip_wepp_runs_output=True)
+    assert raised.value is error
+    assert states == ["running", "failed"]
+    assert messages[-1].endswith("fork FORK_FAILED")
+    if stage in ("permission", "copy"):
+        assert "error" not in job.meta
+        return
+    failure = job.meta["error"]
+    assert failure["code"] == "fork_storage_read_only"
+    assert failure["details"] == {}
+    assert job.meta["error_id"]
+    message = failure["message"]
+    assert "read-only" in message
+    assert any(message in item for item in messages)
+    assert all(text not in message for text in ("hostile text", "secret-key", "untrusted"))
+    if stage in ("source", "config"):
+        assert "/geodata/weppcloud_runs" in message and "/wc1/runs" in message
+    else:
+        assert "/geodata/weppcloud_runs" not in message
+    if stage in ("source", "destination"):
+        assert str(Path(lock).parent) in message
+    if stage == "destination":
+        assert "destination" in message.lower()

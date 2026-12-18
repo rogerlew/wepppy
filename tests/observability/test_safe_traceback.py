@@ -250,3 +250,37 @@ def test_auth_explanations_remain_readable_without_credential_exemptions(message
     result = safe.safe_text(with_credential, source_profile=profiles.SHAPE)
     assert message in result
     assert "synthetic-credential-canary" not in result
+
+
+def test_optional_discord_null_device_is_disabled_only_for_that_source(tmp_path, monkeypatch):
+    package = tmp_path / "weppcloud2"
+    token = package / "discord_bot" / ".bot_token"
+    token.parent.mkdir(parents=True)
+    (package / "__init__.py").touch()
+    monkeypatch.syspath_prepend(str(tmp_path))
+    monkeypatch.setenv("OTHER_SECRET", "other-secret-canary")
+    profile = safe.SecretSourceProfile("test", (*profiles.DISCORD, safe.SecretSourceSpec("OTHER_SECRET")))
+
+    def render():
+        return safe.safe_text("fork other-secret-canary discord-canary", source_profile=profile)
+
+    assert render() == "fork [REDACTED] discord-canary"
+    token.symlink_to("/dev/null")
+    assert render() == "fork [REDACTED] discord-canary"
+    unrelated = safe.SecretSourceProfile("test", (safe.SecretSourceSpec(None, path="/dev/null"),))
+    assert safe.safe_text("fork", source_profile=unrelated) == safe.UNAVAILABLE
+    token.unlink()
+    token.touch()
+    assert render() == safe.UNAVAILABLE
+    token.write_bytes(b"\xff")
+    assert render() == safe.UNAVAILABLE
+    token.write_text("discord-canary\n")
+    assert render() == "fork [REDACTED] [REDACTED]"
+
+    def unavailable_descriptor(_fd):
+        raise FileNotFoundError("device identity unavailable")
+
+    with monkeypatch.context() as local:
+        local.setattr(safe.os, "fstat", unavailable_descriptor)
+        result = render()
+    assert result == safe.UNAVAILABLE

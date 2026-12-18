@@ -12,3 +12,6 @@ public failure messages change. Require independent security and correctness
 reviews. See [decision](artifacts/20261218_contract_decision.md) and
 [tracker](tracker.md). Exit requires direct readback of the UI, job error
 and sanitized diagnostics. No queue, mount, permission or rollout changes.
+
+Local scope completed December 18, 2026. The tracker records the unrelated
+broad-suite failure and separate production rollout boundary.

@@ -13,7 +13,7 @@ emitting status updates for the front-end while coordinating NoDb controllers.
 import errno
 import base64
 import copy
-from contextlib import ExitStack, contextmanager
+from contextlib import AbstractContextManager, ExitStack, contextmanager
 import fcntl
 import inspect
 import logging
@@ -2723,6 +2723,37 @@ def _fork_retention_actor(job: Job) -> RetentionActor:
     return RetentionActor("unattributed", None)
 
 
+def _fork_read_only_message(wd: str, *, destination: bool, filename: str | None) -> str:
+    # Job polling can be public. Only report recognized storage roots, never
+    # arbitrary filenames, project identifiers or exception text.
+    roots = (
+        "/geodata/weppcloud_runs", "/wc1/runs", "/geodata/wc1/runs",
+        "/wc1/batch", "/wc1/culverts", "/geodata/wc1/batch", "/geodata/wc1/culverts",
+    )
+    lock_dirs = ("/geodata/wc1/query-engine-coordination/locks", "/wc1/query-engine-coordination/locks")
+
+    def label(path: str | None, choices: tuple[str, ...]) -> str:
+        if not isinstance(path, str):
+            return ""
+        candidate = Path(path)
+        if ".." in candidate.parts:
+            return ""
+        return next((root for root in choices if candidate.is_relative_to(root)), "")
+
+    root = label(wd, roots)
+    location = label(filename, lock_dirs + roots)
+    project = "The fork destination" if destination else "This project"
+    if root:
+        project += f" is under {root}."
+    else:
+        project += " could not be locked."
+    storage = location or "The storage needed for the project lock"
+    action = "Ask an administrator to check write access before retrying."
+    if not destination and root == "/geodata/weppcloud_runs":
+        action = "Ask an administrator to move the project to /wc1/runs before retrying."
+    return f"Fork failed. {project} {storage} is read-only for the fork worker. {action}"
+
+
 @with_exception_logging
 def fork_rq(
     runid: str,
@@ -2776,12 +2807,30 @@ def fork_rq(
             return _build_fork_rsync_cmd(run_right, **kwargs)
 
         with ExitStack() as catalog_guards:
+            def enter_guard(wd: str, guard: AbstractContextManager) -> None:
+                try:
+                    catalog_guards.enter_context(guard)
+                except OSError as exc:
+                    if exc.errno != errno.EROFS:
+                        raise
+                    message = _fork_read_only_message(wd, destination=wd == new_wd, filename=exc.filename)
+                    job.meta["error"] = {"code": "fork_storage_read_only", "message": message, "details": {}}
+                    job.meta["error_id"] = uuid.uuid4().hex
+                    try:
+                        job.save_meta()
+                        StatusMessenger.publish(status_channel, f"rq:{job.id} STATUS {message}")
+                    except redis.RedisError:
+                        _logger.warning("Could not report read-only fork storage for job %s", job.id, exc_info=True)
+                    raise
+
             owners = {catalog_guard_identity(path): path for path in (get_wd(runid), new_wd)}
             for owner in sorted(owners):
-                catalog_guards.enter_context(catalog_lifecycle_guard(
-                    owners[owner], allow_missing=True, reject_active_fork_writer=True,
+                path = owners[owner]
+                enter_guard(path, catalog_lifecycle_guard(
+                    path, allow_missing=True, reject_active_fork_writer=True,
                 ))
-            catalog_guards.enter_context(project_config_lifecycle_guard(_project_config_authority_wd(runid)))
+            config_wd = _project_config_authority_wd(runid)
+            enter_guard(config_wd, project_config_lifecycle_guard(config_wd))
             new_wd = _fork_helpers.prepare_fork_run(
                 runid,
                 new_runid,

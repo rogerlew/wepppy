@@ -525,6 +525,49 @@ describe("Fork console smoke", () => {
         delete global.alert;
     });
 
+    test("failed poll keeps the controlled storage message and error ID until resubmission", async () => {
+        const form = document.getElementById("fork_form");
+        const submit = () => form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+        submit();
+        await flushPromises();
+
+        await import("../control_base.js");
+        const base = Object.assign(window.controlBase(), poller);
+        const message = "Read-only storage in /geodata/weppcloud_runs. <b>Ask an administrator.</b>";
+        window.WCHttp = {
+            request: jest.fn(),
+            getJson: jest.fn().mockResolvedValue({
+                job_id: "job-456", status: "failed", error_id: "err-456",
+                error: { code: "fork_storage_read_only", message, details: {} },
+            }),
+        };
+        try {
+            base.handle_job_status_response(base, { status: "failed" });
+            await flushPromises();
+            const output = document.getElementById("the_console");
+            expect(output.dataset.state).toBe("critical");
+            expect(output.textContent).toContain(message);
+            expect(output.textContent).toContain("err-456");
+            expect(output.querySelector("b")).toBeNull();
+            expect(document.getElementById("submit_button").disabled).toBe(false);
+            submit();
+            expect(output.textContent).not.toContain("err-456");
+            await flushPromises();
+        } finally {
+            delete window.WCHttp;
+        }
+    });
+
+    test("a failed poll without a controlled error retains the generic failure", async () => {
+        const form = document.getElementById("fork_form");
+        form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+        await flushPromises();
+        poller.triggerEvent("job:error", { source: "poll", status: "failed", job_id: "job-456" });
+        const output = document.getElementById("the_console");
+        expect(output.dataset.state).toBe("critical");
+        expect(output.textContent).toBe("Fork job failed. Review the status log for details.");
+    });
+
     test("submitting fork form posts the fork job", async () => {
         expect(global.StatusStream.attach).not.toHaveBeenCalled();
         const undisturbifyCheckbox = document.getElementById("undisturbify_checkbox");

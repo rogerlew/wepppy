@@ -12,6 +12,7 @@ import base64
 import binascii
 import os
 import re
+import stat
 import sys
 import traceback
 from uuid import uuid4
@@ -145,13 +146,20 @@ def _snapshot(profile: SecretSourceProfile) -> _Snapshot:
             path = os.path.join(locations[0], relative)
         if path:
             try:
-                with open(path, 'rb') as stream:
-                    raw_bytes = stream.read(MAX_SOURCE + 1)
+                stream = open(path, 'rb')
             except FileNotFoundError:
                 # The optional Discord consumer disables itself when its file is absent.
                 if spec.package_file and not spec.required:
                     continue
                 raise
+            with stream:
+                # Compose binds /dev/null when Discord notifications are disabled.
+                # Check the opened device, never infer this from an empty token.
+                if not spec.required and spec.package_file == ('weppcloud2', 'discord_bot/.bot_token'):
+                    info = os.fstat(stream.fileno())
+                    if stat.S_ISCHR(info.st_mode) and info.st_rdev == os.stat(os.devnull).st_rdev:
+                        continue
+                raw_bytes = stream.read(MAX_SOURCE + 1)
             if len(raw_bytes) > MAX_SOURCE:
                 raise ValueError('source byte limit')
             raw = raw_bytes.decode('utf-8')

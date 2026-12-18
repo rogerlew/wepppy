@@ -221,3 +221,21 @@ status message. If a result cannot load, **Retry** checks the catalog again. Ope
 destination or retrying catalog readiness does not submit WEPP work.
 
 [Destination project page contract](contracts/fork-run-page-contract.md)
+
+## Read-only storage during fork setup
+
+If the fork console says the project is under `/geodata/weppcloud_runs`
+and the worker has read-only access, send the project ID and error ID to
+a WEPPcloud administrator. Ask them to move the project to `/wc1/runs`
+before you retry. Skipping WEPP outputs does not bypass the lock.
+
+For other locations, ask the administrator to check write access to the
+directory named in the error. The project and lock directories can differ.
+The live log hides paths. The console summary uses the controlled message
+from job information and includes recognized storage locations.
+
+Operators can check the worker's view of the source, destination and
+coordination mounts. Keep the lock files in place. Verify both project and
+catalog locking after any authorized migration. For unrecognized storage
+roots, use the error ID and job ID to investigate without exposing private
+paths. See the [fork failure contract](../schemas/rq-response-contract.md#read-only-fork-storage).

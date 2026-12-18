@@ -514,3 +514,59 @@ def test_browse_http_4xx_output(diagnostic_source, shape, source_failure, monkey
         assert isinstance(json.loads(response.body), dict if shape == 'dict' else list)
         if source_failure:
             assert json.loads(response.body) == ({} if shape == 'dict' else [])
+
+
+@pytest.mark.integration
+@pytest.mark.slow
+def test_read_only_fork_guard_persists_controlled_failure(f5_redis_socket, tmp_path, monkeypatch):
+    """Use a real read-only catalog lock, RQ record and status channel."""
+    import errno
+    import os
+    import redis
+    from rq.job import Job, JobStatus
+    from wepppy.rq import job_info, project_rq
+    from wepppy.observability.secret_profiles import DISCORD
+
+    if not os.statvfs("/sys").f_flag & os.ST_RDONLY:
+        pytest.skip("requires a read-only /sys mount in the test container")
+    package = tmp_path / "weppcloud2"
+    token = package / "discord_bot" / ".bot_token"
+    token.parent.mkdir(parents=True)
+    (package / "__init__.py").touch()
+    token.symlink_to("/dev/null")
+    monkeypatch.syspath_prepend(str(tmp_path))
+    monkeypatch.setattr(safe_logging, "_PROFILE", safe.SecretSourceProfile("test", DISCORD))
+    source = tmp_path / "legacy" / "source"
+    source.mkdir(parents=True)
+    monkeypatch.setenv("QUERY_CATALOG_ROOTS_JSON", json.dumps([{
+        "namespace": "legacy:runs", "path": str(source.parent), "layout": "flat", "coordination": "/sys",
+    }]))
+    monkeypatch.setattr(project_rq, "get_wd", lambda runid: str(source))
+    monkeypatch.setattr(project_rq, "get_primary_wd", lambda runid: str(tmp_path / "destination"))
+    connection = redis.StrictRedis(unix_socket_path=f5_redis_socket, db=2)
+    job = Job.create(project_rq.fork_rq, args=("source", "destination"), connection=connection,
+                     origin="fork-archive", status=JobStatus.STARTED)
+    job.save()
+    monkeypatch.setattr(project_rq, "get_current_job", lambda: job)
+    monkeypatch.setattr(project_rq.StatusMessenger, "_client", connection)
+    with connection.pubsub() as channel:
+        channel.subscribe("source:fork")
+        assert channel.get_message(timeout=2)["type"] == "subscribe"
+        with pytest.raises(OSError) as exc:
+            project_rq.fork_rq.__wrapped__(*job.args)
+        assert exc.value.errno == errno.EROFS
+        job.set_status(JobStatus.FAILED)
+        retained = Job.fetch(job.id, connection=connection)
+        messages = []
+        while item := channel.get_message(timeout=0.1):
+            messages.append(item["data"].decode())
+    message = retained.meta["error"]["message"]
+    assert "read-only" in message and "/sys" not in message
+    assert any(message in line for line in messages)
+    assert messages[-1].endswith("fork FORK_FAILED")
+    monkeypatch.setattr(job_info.redis, "Redis", lambda **kw: redis.StrictRedis(unix_socket_path=f5_redis_socket, db=2))
+    status = job_info.get_wepppy_rq_job_status(job.id)
+    info = job_info.get_wepppy_rq_job_info(job.id)
+    assert status["error"] == info["error"] == retained.meta["error"]
+    assert status["error_id"] == info["error_id"] == retained.meta["error_id"]
+    assert info["exc_info"] is None
