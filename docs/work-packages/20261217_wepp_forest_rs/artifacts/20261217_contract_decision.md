@@ -140,7 +140,7 @@ The [readiness comparison](readiness.md#daily-hillslope-aggregation-probe) check
 
 The [two-hill experiment](readiness.md#r7-runner-experiment) showed that separate invocations collide in a shared destination. Per-hill directories would require extra consolidation and diverge from established project paths. Keep one native writer and preserve the existing NoDb and RQ stage boundaries. Start watershed execution only after the complete requested pass set is verified.
 
-Use 1.2.0 as the baseline. Its hillslope loop is sequential. Qualify any new Forest behavior against a separately identified build and paired metadata. See the [supervision proposal](#batch-supervision-and-later-aggregation). Test large control lists in the worker environment, cancellation, a failing second hill, retained diagnostics and rerun freshness. Prevent partial or stale output from reaching routing or reports.
+Use 1.2.0 as the baseline. Its hillslope loop is sequential. Qualify any new Forest behavior against a separately identified build and paired metadata. See the [progress requirements](#batch-supervision-and-later-aggregation). Test large control lists in the worker environment, cancellation, a failing second hill, retained diagnostics and rerun freshness. Prevent partial or stale output from reaching routing or reports.
 
 ### Attempt every hillslope and report all failures
 
@@ -156,25 +156,29 @@ Forest owns the Rust implementation of TotalWatSed3. Produce `wepp/output/interc
 
 WEPPpy must consume and validate the native result without recomputing it in the synchronous or queued completion path. Retain documentation, catalog refresh and downstream dependencies. Keep existing Fortran generation unchanged. Verify schema, units, physical dates, missing values, area weighting, runoff, sediment and groundwater accounting against matched reference cases. Compare serial and parallel output and test failure before publication.
 
-Later ash processing and channel-specific exports require additional aggregation after the original run. Decide how Forest will support these requests without rerunning hillslopes or overwriting the full result with a subset. R9 must also cover the shared catalog and water balance consumers. The 1.2.0 baseline alone cannot satisfy the enhanced batch contract.
+Channel-specific exports remain a separate decision. WaTAR-specific recalculation is deferred. R9 must also cover the shared catalog and water balance consumers. The 1.2.0 baseline alone cannot satisfy the enhanced batch contract.
 
 ### WaTAR compatibility and deferred native model
 
 **Operator direction on 2026-12-18 at 04:23 UTC.** Fortran TotalWatSed3 stays in wepppyo3. WEPP-Forest Rust owns its own TotalWatSed3 and should support WaTAR. Keep the existing WEPPpy ash transport workflow for this integration. Defer implementing the WaTAR model itself in `wepp-forest-rs` to future work.
 
-The existing WaTAR model consumes daily hillslope water data after WEPP runs. Qualify Forest’s `H.wat.parquet` with that reader and its source fingerprint checks. Preserve the existing ash model and AshPost workflow. When WaTAR finishes, the Rust workflow needs to incorporate the new ash results into TotalWatSed3 without rerunning the hydrology or calling the Fortran TotalWatSed3 implementation. Preserve the Fortran path unchanged. The batch and subsequent refresh must agree on the same aggregation semantics.
+**Operator clarification on 2026-12-18 at 04:56 UTC.** Defer TotalWatSed3 support for WaTAR on Rust runs. Keep the original batch summary intact when WaTAR finishes. Do not run a second aggregation or fall back to Fortran interchange. Reports must distinguish the original summary from ash products and never claim that it includes the new ash results. Preserve Fortran behavior.
 
-Check fresh ash data, changed and missing ash results, hill identity, dates, area, ash type and density, transport values, units and report refresh. Exercise normal and batch workflows. Verify stale ash cannot be presented as current and failed aggregation remains visible. This interface allows later migration of the model independently of current ash reporting.
+Continue to qualify the existing WEPPpy WaTAR reader, source fingerprint checks, ash transport and AshPost against fresh Forest `H.wat.parquet`. Test normal and batch workflows, missing or stale ash products and unchanged batch summary bytes after ash processing.
 
 ### Batch supervision and later aggregation
 
-**Planning proposals, awaiting operator direction.** Keep the overall RQ deadline. Use the existing 120 s single-OFE, 300 s multiple-OFE and 1,800 s WQ allowances as starting points for a period without progress, separate from the R3 watershed timeout. A large healthy batch can exceed a single hill’s budget. Count real work such as hill completions or consolidation progress. Test a long healthy batch, a stalled last hill, slow finalization, cancellation and job timeout. Report which hills completed before interruption. Prefer explicit retry into a clean attempt after failure. Record any new timeout semantics in an ADR.
+**Operator direction on 2026-12-18 at 04:55 UTC.** Forest must expose real progress while a batch runs. The older runner used elapsed time because it could not observe the simulation. Drop the proposal to reuse Fortran per-hill limits for Rust stall detection. Healthy progress may continue beyond those limits. Keep cancellation, the enclosing job deadline and the R3 watershed budget separate.
 
-Expose Forest’s TotalWatSed3 calculation as a standalone operation on validated outputs. Use the same calculation as the batch. Post-WaTAR refresh replaces the current summary only on success. Channel-specific exports use a separate destination. Compare the standalone result without ash to the original batch result. Reject mismatched hill IDs, source generations or dates. The CLI name and arguments remain open.
+**Proposed reporting contract.** Emit bounded, machine-readable progress during control validation, simulation, consolidation and publication. Report active hill IDs and completed simulation days within long hills, then completed work such as batches written or tables finalized during consolidation. Flush updates while work is in progress. Preserve terminal outcomes for every hill and the final counts. Keep diagnostics separate. Coalesce frequent updates so the cost stays bounded on large projects.
+
+`wepp_rs_runner` should consume updates continuously and forward a concise status through the existing job log and status channel. Track the last advance for each active hill and stage. Repeated heartbeats, log noise or other hills advancing cannot prove a particular hill advanced. A silent interval warrants diagnostics. Choose any threshold or automatic recovery policy only after measuring representative gaps. An elapsed-time cutoff or automatic replay of a progressing batch is inappropriate. Verify completion from process exit, final counts and fresh artifacts.
+
+**Channel subset proposal, awaiting operator direction.** Decide separately whether to expose Forest’s TotalWatSed3 calculation on validated outputs for channel-specific exports. A subset needs its own destination and must preserve the original full result. Verify matched hill IDs, source generation and dates. WaTAR creates no standalone command requirement.
 
 ## R8 — SWAT recall
 
-**Planning proposal, awaiting operator direction.** The current SWAT recall reader requires ASCII `H<ID>.pass.dat`. Until an HBP reader is qualified, block the Rust and SWAT recall combination before mutation or enqueue and explain how to choose a compatible workflow. Preserve existing Fortran recall. Test Rust with HBP alone, both stale ASCII and HBP, and each `delete_after_interchange` setting. Retaining an HBP does not make it readable as ASCII.
+**Operator decision on 2026-12-18 at 04:57 UTC.** Defer SWAT recall compatibility for Rust. Native WEPP-WQ reduces the incremental benefit of building a new HBP recall reader. The current SWAT recall reader requires ASCII `H<ID>.pass.dat`. For this integration, block the Rust and SWAT recall combination before mutation or enqueue and explain how to choose a compatible workflow. Preserve existing Fortran recall. Test Rust with HBP alone, both stale ASCII and HBP, and each `delete_after_interchange` setting. Retaining an HBP does not make it readable as ASCII.
 
 ## Native results and recovery
 
