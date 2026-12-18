@@ -77,7 +77,13 @@ wq = "p12.wq"
 
 Resolve the path relative to the run file under the existing input path rules. Omission disables WQ on that hill even if a stale file exists. A missing or invalid referenced file is a hill failure. Use the same control for individual and batch execution so a batch can mix hills with different chemistry and hills without it. Remove `WEPP_WQ_CONFIG` as a Rust input selector. Do not use a separate batch mapping. [Existing WEPPpy chemistry processing](readiness.md#water-quality-selection-and-copied-decks) includes file discovery and positional control assumptions. For Rust, preflight and reporting must follow the declared selections for the completed attempt. A receipt can record what ran but cannot select inputs. Preserve the existing positional Fortran workflow.
 
-[Forest 1.2.0 rejects the proposed field](readiness.md#run-file-chemistry-and-batch-failures). Require a capable release before accepting WQ runs. Keep legacy phosphorus and the chemistry output contract separate from this input decision.
+[Forest 1.2.0 rejects the proposed field](readiness.md#run-file-chemistry-and-batch-failures). Require a capable release before accepting WQ runs. The WQ chemistry output contract remains open.
+
+### Deferred legacy phosphorus
+
+**Operator decision on 2026-12-18 at 04:35 UTC.** Defer implementing legacy phosphorus in WEPP-Forest Rust. Keep explicit `.wq` chemistry in scope and preserve Fortran phosphorus support and saved settings.
+
+Forest 1.2.0 leaves outlet pollutant masses and annual phosphorus discharge null. Keep these values unavailable in Rust reports. A saved configuration, stale `phosphorus.txt` or WQ selection cannot establish that phosphorus was modeled. Verify that an explicit request for unsupported legacy phosphorus is surfaced before execution and that unrelated runs and reports remain available.
 
 ## R7 — Batch execution and project directories
 

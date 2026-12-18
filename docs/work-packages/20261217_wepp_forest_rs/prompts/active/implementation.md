@@ -23,7 +23,8 @@ A modeler should be able to choose a qualified Rust executable, reopen the proje
 - [x] 2026-12-18 04:23 UTC — Recorded WaTAR compatibility and deferred native ash modeling.
 - [x] 2026-12-18 04:30 UTC — Recorded per-hill WQ input and complete batch failure reporting. Reproduced both gaps in Forest 1.2.0.
 - [x] 2026-12-18 04:34 UTC — Confirmed run file authority for Rust and traced WQ execution and downstream discovery.
-- [ ] 1. Resolve R7 later aggregation, timeout and retries, R6 chemistry outputs and legacy phosphorus and R8–R12. Complete the reviewed contract checkpoint.
+- [x] 2026-12-18 04:35 UTC — Deferred legacy phosphorus for Rust under R6.
+- [ ] 1. Resolve R6 WQ chemistry outputs, R7 later aggregation, timeout and retries, and R8–R12. Complete the reviewed contract checkpoint.
 - [ ] 2. Implement and qualify native Forest batch outputs and their WEPPpy consumers.
 - [ ] 3. Implement and test preparation and execution on an isolated candidate.
 - [ ] 4. Wire NoDb, job finalization, reports and compatible selection.
@@ -40,6 +41,8 @@ The [R7 experiment](../../artifacts/readiness.md#r7-runner-experiment) confirmed
 The [four-hill probe](../../artifacts/readiness.md#run-file-chemistry-and-batch-failures) found that Forest 1.2.0 reports the first of two missing climate files. Both individual and batch commands reject the proposed `inputs.wq` field.
 
 In the [copied deck probe](../../artifacts/readiness.md#water-quality-selection-and-copied-decks) an extra malformed `p1.wq` left all 1.2.0 output bytes unchanged. An environment selection changed execution. Legacy interchange can still discover controls by filename.
+
+At `f672459`, `src/interchange/watershed.rs` writes null pollutant masses and `src/interchange/loss.rs` writes null annual phosphorus discharge. `Wepp.has_phosphorus` checks settings and `phosphorus.txt`, which can outlive the run that produced them.
 
 ## Decision Log
 
@@ -73,9 +76,11 @@ On 2026-12-18 at 04:30 UTC the operator selected [per-hill WQ run file inputs](.
 
 On 2026-12-18 at 04:34 UTC the operator made [the Rust run files authoritative](../../artifacts/20261217_contract_decision.md#run-file-authority). Copying a prepared deck must preserve input selection. Remove sidecar discovery throughout the Rust workflow and retire environment selection for Rust WQ.
 
+On 2026-12-18 at 04:35 UTC the operator [deferred legacy phosphorus](../../artifacts/20261217_contract_decision.md#deferred-legacy-phosphorus) for Rust. Keep `.wq` chemistry in scope and retain existing Fortran behavior.
+
 ## Outcomes & Retrospective
 
-The CLI connected a fresh pass to a watershed and wrote 20 tables. The development build passed 23 selected Rust tests and seven native Python writer tests. The original outputs exposed a separate reader failure. Review added negative controls for unsupported modes, failure recovery and missing catalog fields. The WQ and multiple-failure probes identify required Forest changes. The copied deck control establishes a baseline for testing input selection and report consistency. No production behavior changed. This scaffold cannot count as implemented or wired. Resume at milestone 1 when implementation is authorized.
+The CLI connected a fresh pass to a watershed and wrote 20 tables. The development build passed 23 selected Rust tests and seven native Python writer tests. The original outputs exposed a separate reader failure. Review added negative controls for unsupported modes, failure recovery and missing catalog fields. The WQ and multiple-failure probes identify required Forest changes. The copied deck control establishes a baseline for testing input selection and report consistency. Legacy phosphorus implementation is outside this package. No production behavior changed. This scaffold cannot count as implemented or wired. Resume at milestone 1 when implementation is authorized.
 
 ## Context and orientation
 
@@ -123,7 +128,9 @@ For Rust, map effective `run_wepp_ui` directly to `water_balance` (true selects 
 
 Use the following as release qualification cases. Avoid mirroring the model parser in Bootstrap. For Forest 1.2.0 read back `pw0.str`, `pw0.chn`, `chan.inp`, channel management and `pw0.cli`. Require an unimpounded network, stable fallow channel management, parabolic MC4 (`ishape=2`, `ipeak=4`), normalized 600 seconds, zero constant channel inflow, `ichout` 1 or 3 and non-breakpoint channel forcing. Exercise a saved 300-second override without coercion. Require IDs 1 through N exactly once, matching `H<ID>.hbp` headers, calendars and compatible event layouts. Reject mixed daily and hourly histories.
 
-Generate the optional `[inputs]` entry `wq = "p<ID>.wq"` (proposed spelling) from effective WQ selection. Test manual and management-driven inputs, a stale unselected file, path handling and a requested file that is missing. Verify the selected release supports the field before use. Isolate `WEPP_WQ_CONFIG`, `WEPP_WQ_BUDGET_FILE`, `WEPP_WQ_CARBON_FILE`, `WEPP_WQ_SURFACE_FILE` and `WEPP_WQ_LAYER_FILE` in the Rust child environment for all runs. Test each and preserve legacy WQ. Decide legacy phosphorus independently because `Wepp.has_phosphorus` reads settings and a file while Forest loss pollutant fields are null.
+Generate the optional `[inputs]` entry `wq = "p<ID>.wq"` (proposed spelling) from effective WQ selection. Test manual and management-driven inputs, a stale unselected file, path handling and a requested file that is missing. Verify the selected release supports the field before use. Isolate `WEPP_WQ_CONFIG`, `WEPP_WQ_BUDGET_FILE`, `WEPP_WQ_CARBON_FILE`, `WEPP_WQ_SURFACE_FILE` and `WEPP_WQ_LAYER_FILE` in the Rust child environment for all runs. Test each and preserve legacy WQ.
+
+Verify that Rust reports preserve unavailable legacy phosphorus values without converting nulls to zero. Test a stale `phosphorus.txt`, saved settings, a WQ-enabled hill and a switch back to Fortran. Surface an explicit unsupported request before execution. Preserve saved settings and verify unrelated reports remain accessible.
 
 In the run service and runner, use argument vectors matching the interfaces below. Preserve process supervision, cancellation, logging, resource bounds and failure reporting. Use the two-hill control to verify the chosen runner. Dispatch the entire selected set to `wepp_rs_runner` before the existing Fortran per-hill executor loop. Give Forest sole ownership of the combined native tables. Any parallel hillslope work belongs inside Forest. Verify numeric ID ordering, schema metadata, pass identity, bounded memory and cleanup after a failed hill. Measure batch memory and elapsed time on representative projects. Keep canonical paths stable across attempts and retain diagnostics per R11. Verify pass inventory and dates before routing. Prove a failed or repeated run cannot publish mixed generations. Validate isolated CLI versus prepared inputs before enabling discovery.
 
@@ -212,3 +219,5 @@ Revision 2026-12-18 04:23 UTC — Separated current WaTAR compatibility from the
 Revision 2026-12-18 04:30 UTC — Added R6 run file selection and R7 full batch failure reporting with baseline controls.
 
 Revision 2026-12-18 04:34 UTC — Recorded run file authority and copied deck controls from preparation through reporting.
+
+Revision 2026-12-18 04:35 UTC — Deferred legacy phosphorus and retained checks for unsupported requests and report accuracy.

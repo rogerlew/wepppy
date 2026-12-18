@@ -1,6 +1,6 @@
 # Tracker for WEPP-Forest Rust support
 
-**2026-12-18 04:34 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
+**2026-12-18 04:35 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
 
 ## Status
 
@@ -11,13 +11,15 @@ Scaffold, local probes and [independent planning review](artifacts/review-dispos
 | Stage | Owner | Status and exit evidence |
 | --- | --- | --- |
 | 0. Establish baseline | WEPPpy | Done. Released Linux pair, example output, installed extension, pinned package and isolated source build compared. |
-| 1. Decide scope and contracts | Operator and WEPPpy | In progress. R1–R4 designs approved. R5 input ownership and water balance decided. R6 per-hill WQ inputs and R7 complete failure reporting, parallel batch and TotalWatSed3 selected. Resolve later aggregation, chemistry outputs and legacy phosphorus. Record reviewed ancestor revision. |
+| 1. Decide scope and contracts | Operator and WEPPpy | In progress. R1–R4 designs approved. R5 input ownership and water balance decided. R6 per-hill WQ inputs and R7 complete failure reporting, parallel batch and TotalWatSed3 selected. Legacy phosphorus deferred for Rust. Resolve later aggregation and WQ chemistry outputs. Record reviewed ancestor revision. |
 | 2. Qualify native outputs | Forest and WEPPpy | Pending enhanced Forest batch, native TotalWatSed3, compatible water balance and catalog schemas. Preserve Fortran interchange regression coverage. |
 | 3. Prepare and run | Runner and NoDb | Pending. Resolve both libgfortran checks and verify metadata dispatch, serialized inputs, connected passes, fresh outputs and legacy regressions. |
 | 4. Wire reports and jobs | WEPPpy | Pending. Verify direct output consumption, reruns, catalog and real page. |
 | 5. Accept | Independent reviewers and operator | Pending [correctness](artifacts/20261217_correctness_review.md), [security](artifacts/20261217_security_review.md), regression and environment evidence. |
 
 ## Decisions and risks
+
+- **2026-12-18 04:35 UTC** — Operator [deferred legacy phosphorus](artifacts/20261217_contract_decision.md#deferred-legacy-phosphorus) for Rust. Retain WQ chemistry and Fortran support. Check null outputs and stale settings.
 
 - **2026-12-18 04:34 UTC** — Operator made [Rust run files authoritative](artifacts/20261217_contract_decision.md#run-file-authority) for input selection. Remove sidecar discovery from Rust execution and reporting so copied decks retain their meaning.
 
@@ -55,4 +57,4 @@ Scaffold, local probes and [independent planning review](artifacts/review-dispos
 
 ## Handoff
 
-Continue milestone 1 with later ash and subset aggregation, batch timeout and retries, and R6 chemistry outputs and legacy phosphorus. Record the approved contract revision and review dispositions here. Track producer and consumer revisions, release hashes, preflight, real run identity, output comparisons, failure cases and remaining restrictions as separate evidence. Retain the legacy run as a control. No project data was changed.
+Continue milestone 1 with later ash and subset aggregation, batch timeout and retries, and R6 WQ chemistry outputs. Record the approved contract revision and review dispositions here. Track producer and consumer revisions, release hashes, preflight, real run identity, output comparisons, failure cases and remaining restrictions as separate evidence. Retain the legacy run as a control. No project data was changed.
