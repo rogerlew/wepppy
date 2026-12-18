@@ -14,7 +14,8 @@ A modeler should be able to choose a qualified Rust executable, reopen the proje
 - [x] 2026-12-18 01:23 UTC — Recorded R2 initial Bootstrap support and generic validation.
 - [x] 2026-12-18 01:25 UTC — Recorded R3 approval for WRT-01 and the 8 MiB Rust control limit.
 - [x] 2026-12-18 01:28 UTC — Recorded the shared WEPP-Forest lineage under R4.
-- [ ] 1. Resolve R4 selection policy and R5–R12. Complete the reviewed contract checkpoint.
+- [x] 2026-12-18 01:31 UTC — Recorded R4 selection and compatibility approval.
+- [ ] 1. Resolve R5–R12, starting with input preparation. Complete the reviewed contract checkpoint.
 - [ ] 2. Qualify the paired native consumers against original Forest artifacts.
 - [ ] 3. Implement and test preparation and execution on an isolated candidate.
 - [ ] 4. Wire NoDb, job finalization, reports and compatible selection.
@@ -39,6 +40,8 @@ On 2026-12-18 01:23 UTC the operator approved [R2](../../artifacts/20261217_cont
 On 2026-12-18 01:25 UTC the operator approved [R3](../../artifacts/20261217_contract_decision.md). Keep existing runtime allowances while collecting Rust timings. The 50,000-block example exceeds the positional reader limit.
 
 On 2026-12-18 01:28 UTC the operator clarified [R4](../../artifacts/20261217_contract_decision.md). The Rust series continues WEPP-Forest. Keep the release history together while preserving executable identity and implementation-specific checks.
+
+On 2026-12-18 01:31 UTC the operator approved [R4 unified selection](../../artifacts/20261217_contract_decision.md). Use the existing selector and verified metadata so compatible releases can be introduced without a separate project type or version-specific branches. Forest retains scientific validation.
 
 ## Outcomes & Retrospective
 
@@ -147,3 +150,5 @@ Revision 2026-12-18 01:23 UTC — Included Bootstrap in initial scope and separa
 Revision 2026-12-18 01:25 UTC — Recorded R3 approval and separated control size from runtime allowance.
 
 Revision 2026-12-18 01:28 UTC — Recorded release continuity separately from the open selection policy.
+
+Revision 2026-12-18 01:31 UTC — Recorded the approved selection policy and advanced the discussion to R5.
