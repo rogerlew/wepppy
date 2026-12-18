@@ -6,7 +6,7 @@ In WEPPcloud's `(Un)Disturbed` interfaces, the Disturbed module is part of the n
 
 In a Continental United States project that offers this pilot, build land use first. Under **Soils → Advanced options**, choose **Use Armored Bare on exposed rock** and rebuild gridded soils. Check the number of detected units, the number that changed and the affected area. Rebuild the WEPP inputs before running a comparison. After changing land use, rebuild soils again.
 
-Only selected natural Bare land can change automatically. Disturbed keeps forest, shrub, treatments and custom managements. A survey outcrop may lack a usable soil or occupy too little of the same ground as Bare. A detected outcrop can therefore remain unchanged.
+Only selected natural Bare land can change automatically. Disturbed keeps forest, shrub, treatments and custom managements. The verified outcrop soil must cover more than half the hillslope or individual flow element. The selected management applies to the whole unit, even where fewer than half its cells map to Bare. Check mixed areas closely because the model can give them too much protection.
 
 The management starts with 90% ground cover and limits plant growth. It can still produce sediment and affect runoff. Use it for sensitivity tests. To undo automatic changes, uncheck the option and rebuild soils and WEPP inputs. To undo a manual choice of Armored Bare, change that selection directly.
 

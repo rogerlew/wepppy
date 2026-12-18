@@ -6,8 +6,9 @@ Maintain this plan per docs/prompt_templates/codex_exec_plans.md. A project with
 
 - [x] 2026-12-18 06:10 UTC — Read the archive and independently count aligned cells.
 - [x] 2026-12-18 06:13 UTC — Review and commit the contract checkpoint.
-- [ ] Reproduce with synthetic rasters and correct the classifier.
-- [ ] Verify private rebuild, model response and regression gates.
+- [x] 2026-12-18 06:17 UTC — Reproduce with synthetic rasters and correct the classifier.
+- [x] 2026-12-18 06:21 UTC — Verify private rebuild and model response.
+- [x] 2026-12-18 06:28 UTC — Finish checks and independent review. Four failing checks reproduced on the parent.
 
 ## Surprises & Discoveries
 
@@ -23,12 +24,16 @@ In wepppy/nodb/armored_bare.py extend _overlap and _decisions. Each hillslope or
 
 ## Milestones and validation
 
-In the task worktree review the domain contract and ADR, then commit the checkpoint separately. Add regressions to tests/nodb/mods/disturbed/test_armored_bare.py. Run wctl run-pytest --profile python -- tests/nodb/mods/disturbed/test_armored_bare.py before and after. Expect 381 to change from 31 to 998. Check threshold, missing data, sibling elements, user edits and rollback. Run wctl run-pytest --runtime-root /home/workdir/wepppy -- tests --maxfail=1 and the ADR and documentation gates.
+In the task worktree review the domain contract and ADR, then commit the checkpoint separately. Add regressions to tests/nodb/mods/disturbed/test_armored_bare.py. Run wctl run-pytest --profile python -- tests/nodb/mods/disturbed/test_armored_bare.py before and after. Expect 381 to change from 31 to 998. Check threshold, missing data, sibling elements, user edits and rollback. Use the validation image and parser options in the tracker for wctl run-pytest -- tests --maxfail=1 and the ADR and documentation gates.
 
 Use a private, path-rebound copy of /home/workdir/wepp-forest-rs-blackwood-120/target/blackwood/fresh/input/straightforward-periodical and disposable loopback Redis. Follow docs/work-packages/20261215_armored_bare_implementation/artifacts/rebuild.py from the original soil profiles through SOILS_BUILD_COMPLETE and WEPP preparation. Compare persisted state, both summaries and generated management, soil and PMET inputs for enabled, disabled and repeated builds. Expect only 381 and 591 added, 22.32 ha total. Run the pinned v120 write-pass for 1980–86 with regenerated files and sum daily pass-boundary data. Preserve the original studies. Retry from a fresh copy on failure. Uncheck and rebuild soils and WEPP inputs to reverse automatic selections.
 
 ## Outcomes & Retrospective
 
-Archive baseline reproduced. Generated-input validation pending.
+Archive baseline reproduced. Only 381 and 591 changed and the repeated inputs were stable. See [readback](../../artifacts/validation.md).
 
 Revision 2026-12-18 06:11 UTC — Initial plan records the data compatibility and regression strategy before implementation.
+
+Revision 2026-12-18 06:21 UTC — The private replay requires project config reading and fresh catalog coordination. Recorded rebuild evidence and runtime prerequisites.
+
+Revision 2026-12-18 06:28 UTC — Closed the local exercise after independent first-build comparisons and review. The [tracker](../../tracker.md) records preexisting test failures. Keep scientific adoption separate from the observed model sensitivity.

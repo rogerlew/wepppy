@@ -43,7 +43,7 @@ Canonical behavioral contract:
   contents and overrides; generated soil/management files are readback evidence.
   Reset removes overrides against the bound baseline, not current repository
   defaults. Validate native input propagation and legacy binding/invalidation.
-* Armored Bare follows `docs/ui-docs/contracts/armored-bare.md` and ADR-0179.
+* Armored Bare follows `docs/ui-docs/contracts/armored-bare.md` and ADR-0179 with the proposed ADR-0180 spatial amendment.
   Keep SSURGO evidence independent of the selected management and verify reversibility in prepared inputs.
 
 * Treatment soil class selection follows `docs/schemas/disturbed-treatment-soil-lookup-contract.md`:

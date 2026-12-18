@@ -14,10 +14,7 @@ For the local correction, use the selected natural Bare management and require i
 
 ## Decision Provenance
 
-Decision Venue: Codex workspace, 2026-12-17 22:11 PST (proposal recorded)
-Participants Present: Project operator and Codex
-Decision Owner(s): Operator requested the local fix. Codex proposes the spatial rule pending scientific review.
-Implementer(s): Codex
+The project operator and Codex participated in the workspace conversation. On 2026-12-17 at 22:11 PST, Codex recorded this proposal as implementer. The operator requested the local correction and retains the decision on scientific adoption.
 
 ## Change Summary
 
@@ -37,7 +34,7 @@ A plurality, sparse land-cover data or even zero spatial coincidence can lead to
 
 ## Evidence
 
-The [Blackwood package](../work-packages/20261217_blackwood_outcrop/package.md) records the archived counts and verification scope.
+The [Blackwood rebuild and replay](../work-packages/20261217_blackwood_outcrop/artifacts/validation.md) added 381 and 591, increasing the automatically assigned area from 11.79 to 22.32 ha. With regenerated inputs, simulated delivery on 381 fell 96.8% and surface runoff fell 5.7% over 1980–86.
 
 ## Risk and Rollback Notes
 

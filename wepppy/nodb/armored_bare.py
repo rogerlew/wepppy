@@ -218,7 +218,9 @@ def _overlap(soils, landuse, candidates):
         stride = int(keys[:, 1].max()) + 1
         ids = keys[:, 0] * stride + keys[:, 1]
         target = np.array([candidates[tuple(key)] for key in keys], dtype=np.int64)
-        counts = np.zeros((2, len(keys)), dtype=np.int64)
+        cells, soil_cells, mapped_cells, mapped_joint = np.zeros(
+            (4, len(keys)), dtype=np.int64
+        )
         for _, window in hills.block_windows(1):
 
             def read(dataset, window=window):
@@ -247,16 +249,21 @@ def _overlap(soils, landuse, candidates):
                 continue
             positions = index[selected]
             expected = target[positions]
-            match = read(sources[0])[selected] == expected[:, 0]
+            soil = read(sources[0])[selected] == expected[:, 0]
+            cells += np.bincount(positions, minlength=len(ids))
+            soil_cells += np.bincount(positions[soil], minlength=len(ids))
             if landuse.mode == LanduseMode.Gridded:
-                match &= (expected[:, 1] < 0) | (
-                    read(sources[-1])[selected] == expected[:, 1]
-                )
-            counts[0] += np.bincount(positions, minlength=len(ids))
-            counts[1] += np.bincount(positions[match], minlength=len(ids))
-    return {
-        tuple(key): (int(total), int(joint)) for key, total, joint in zip(keys, *counts)
-    }
+                mapped = read(sources[-1])[selected] == expected[:, 1]
+                mapped_cells += np.bincount(positions[mapped], minlength=len(ids))
+                mapped_joint += np.bincount(positions[soil & mapped], minlength=len(ids))
+
+    counts = {}
+    for i, key in enumerate(keys):
+        row = {"cells": int(cells[i]), "soil_cells": int(soil_cells[i])}
+        if landuse.mode == LanduseMode.Gridded:
+            row.update(mapped_cells=int(mapped_cells[i]), mapped_joint=int(mapped_joint[i]))
+        counts[tuple(key)] = row
+    return counts
 
 
 def _decisions(soils, landuse, enabled):
@@ -326,20 +333,20 @@ def _decisions(soils, landuse, enabled):
         if not selected.isdecimal():
             record["reason"] = "unsupported_raster_key"
             continue
-        candidates[int(hill), int(segment)] = (
-            int(raw),
-            -1 if explicit.get(unit) == selected else int(selected),
-        )
+        candidates[int(hill), int(segment)] = (int(raw), int(selected))
 
     origins = {}
     if candidates:
-        for (hill, segment), (total, joint) in _overlap(
-            soils, landuse, candidates
-        ).items():
+        for (hill, segment), counts in _overlap(soils, landuse, candidates).items():
             unit = f"{hill}:{segment}"
             record = records[unit]
-            record.update(cells=total, joint=joint, reason="insufficient_overlap")
-            if joint * 2 <= total:
+            # Preserve the historical joint count for whole-unit choices.
+            joint = counts["soil_cells"]
+            if "mapped_joint" in counts and explicit.get(unit) != record["selected"]:
+                joint = counts["mapped_joint"]
+            record.update(counts, joint=joint, reason="insufficient_overlap")
+            # The selected management already applies to the entire footprint.
+            if counts["soil_cells"] * 2 <= counts["cells"]:
                 continue
             if len(targets) != 1:
                 raise ValueError(

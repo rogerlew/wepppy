@@ -1,4 +1,4 @@
-Active local verification — [Blackwood Armored Bare selection](docs/work-packages/20261217_blackwood_outcrop/package.md).
+Verified locally — [Blackwood Armored Bare selection](docs/work-packages/20261217_blackwood_outcrop/package.md).
 
 Verified locally — [Peridot synchronization](docs/work-packages/20261217_peridot_sync/package.md).
 
