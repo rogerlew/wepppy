@@ -19,15 +19,16 @@ A modeler should be able to choose a qualified Rust executable, reopen the proje
 - [x] 2026-12-18 01:35 UTC — Recorded R5 water balance mapping and Forest ownership of soil compatibility.
 - [x] 2026-12-18 01:38 UTC — Compared combined and isolated two-hill execution for the proposed runner.
 - [x] 2026-12-18 01:40 UTC — Recorded R7 batch invocation and unchanged project layout.
-- [ ] 1. Resolve R7 batch behavior, R6 chemistry and R8–R12. Complete the reviewed contract checkpoint.
-- [ ] 2. Qualify the paired native consumers against original Forest artifacts.
+- [x] 2026-12-18 01:45 UTC — Recorded R7 native parallelism and Forest ownership of TotalWatSed3.
+- [ ] 1. Resolve R7 later aggregation, timeout and retries, R6 chemistry and R8–R12. Complete the reviewed contract checkpoint.
+- [ ] 2. Implement and qualify native Forest batch outputs and their WEPPpy consumers.
 - [ ] 3. Implement and test preparation and execution on an isolated candidate.
 - [ ] 4. Wire NoDb, job finalization, reports and compatible selection.
 - [ ] 5. Qualify the real workflow and close independent reviews.
 
 ## Surprises & Discoveries
 
-Forest 1.2.0 emits native Parquet and a binary hillslope pass (HBP) for each routing input. The shipped wepppyo3 Python extension rejects hourly HBP 2.2. A scratch build from main decodes it for daily reporting. Both fail to read native Parquet metadata for water balance and TotalWatSed3, the daily combined water and sediment report. A reader upgrade needs tests for both formats. A successful startup preflight proves import, API and artifact identity only.
+Forest 1.2.0 emits native Parquet and a binary hillslope pass (HBP) for each routing input. The shipped wepppyo3 Python extension rejects hourly HBP 2.2. A scratch build from main decodes it for daily reporting. Both fail to read native Parquet metadata for water balance and TotalWatSed3, the daily combined water and sediment report. These findings describe the baseline. The selected Rust workflow removes the dependency on this extension for model interchange. A successful startup preflight proves import, API and artifact identity only.
 
 The full catalog scan returned zero populated schemas for 20 tables while the directory scan returned 20. The current runtime and vendoring guards independently reject both roles for missing `libgfortran`. Passing the standalone example therefore leaves three distinct checks open for launch, native reporting and discovery.
 
@@ -57,6 +58,8 @@ On 2026-12-18 at 01:38 UTC the operator proposed `wepp_rs_runner`. Evaluate the 
 
 On 2026-12-18 at 01:40 UTC the operator selected [R7 batch execution](../../artifacts/20261217_contract_decision.md) to preserve existing project paths and native table ownership. Extend Forest as needed. Per-hill output trees and a WEPPpy merge step are outside the design.
 
+On 2026-12-18 at 01:45 UTC the operator selected [native parallelism and TotalWatSed3](../../artifacts/20261217_contract_decision.md#native-parallelism-and-totalwatsed3). Forest may fork the existing kernel. WEPPpy supervises and verifies. Keep wepppyo3 WEPP interchange for Fortran.
+
 ## Outcomes & Retrospective
 
 The CLI connected a fresh pass to a watershed and wrote 20 tables. The development build passed 23 selected Rust tests and seven native Python writer tests. The original outputs exposed a separate reader failure. Review added negative controls for unsupported modes, failure recovery and missing catalog fields. No production behavior changed. This scaffold cannot count as implemented or wired. Resume at milestone 1 when implementation is authorized.
@@ -81,13 +84,13 @@ Reconcile `docs/schemas/bootstrap-git-input-contract.md`, `docs/weppcloud-bootst
 
 Inventory inputs, controls, passes, intermediate and partial work, diagnostics, release identity and results with visible attempt and archive paths in the domain contract. Follow `docs/standards/artifact-observability-standard.md`. Use the Daymet observed attempts in `tests/nodb/test_batch_daymet_multiple_contention.py` as a reference for failure visibility.
 
-### 2. Establish an interoperable native pair
+### 2. Produce and qualify native Forest outputs
 
-Repeat the readiness commands in an empty directory. Reduce the Parquet metadata failure to an original writer file and native consumer. Compare Forest `src/interchange/mod.rs` and wepppyo3 `wepp_interchange` metadata handling. Qualify the smallest compatible producer or reader correction. Require both water balance and TotalWatSed3 to consume untouched output. Include daily and hourly HBP coverage where consumed, malformed intervals, common-year padding and legacy pass regressions. Preserve the weighted routing rejection until a separately qualified combiner preserves interval data.
+Use the 1.2.0 [readiness probe](../../artifacts/readiness.md#repeat-the-local-probes) only as a historical control. In a separate Forest task checkout follow that repository’s instructions. Extend `src/main.rs` and `src/continuous/parquet.rs` for bounded `--threads N` execution, incremental progress and hill-specific errors. Coordinate ordered publication via `src/interchange/mod.rs`. Test one and multiple threads with varied hill sizes, unsorted IDs, dry and wet cases, an interrupted batch and a failed later hill. Check deterministic ordering and values, process memory, CPU allocation and absence of false success. Publish the full set only on success.
 
-The [readiness probe](../../artifacts/readiness.md#repeat-the-local-probes) reproduces failures. For qualification require successful exits, then verify derived values against the approved oracle. Check the real `wepppy/wepp/reports/hillslope_watbal.py` mapping and `mofe-water-v2` aggregation marker. Compare `_build_catalog` and `_build_catalog_subset` in `wepppy/query_engine/activate.py` against PyArrow on every expected original file. Require matching paths, fields, types, units and descriptions. Exercise a report query against the published catalog.
+Produce `totalwatsed3.parquet` during Forest hillslope consolidation. Use the R7 source reference and `tests/wepp/interchange/test_totalwatsed3.py` to define matched controls. Track any fork explicitly. Preserve date keys, schema metadata, units, null handling, single and multiple OFE weighting, configured groundwater and sediment accounting. Verify that groundwater is counted once. Compare native values against independent expected results on common fixtures. The historical count of 20 tables and old pass digest apply to the original example only. Verify the revised release’s complete inventory separately.
 
-Verify the actual packaged CPython 3.12 library in a fresh process. Align the WEPPpy Dockerfile pins, preflight SHA and release evidence when refreshing it. Run `python docker/wepppyo3-interchange-preflight.py` in the intended runtime and verify module origins. Require the same file and API to pass the connected example. Do not introduce Python rewrites or a silent text fallback.
+Keep the Fortran producer and its normal preflight intact. Do not require a wepppyo3 HBP 2.2 release for Rust execution. In R9, trace `wepppy/wepp/reports/hillslope_watbal.py` and full and subset scans in `wepppy/query_engine/activate.py`. Resolve the remaining Rust output dependencies without redirecting Rust runs through Fortran interchange. Check mappings, aggregation semantics, catalog fields, types, units, descriptions and real queries on untouched native output. Preserve rejection of lossy weighted routing.
 
 ### 3. Prepare exact controls and execute the selected pair
 
@@ -106,6 +109,8 @@ Separate explicit WQ requests from inherited worker settings. The example comman
 In the run service and runner, use argument vectors matching the interfaces below. Preserve process supervision, cancellation, logging, resource bounds and failure reporting. Use the two-hill control to verify the chosen runner. Dispatch the entire selected set to `wepp_rs_runner` before the existing Fortran per-hill executor loop. Give Forest sole ownership of the combined native tables. Any parallel hillslope work belongs inside Forest. Verify numeric ID ordering, schema metadata, pass identity, bounded memory and cleanup after a failed hill. Measure batch memory and elapsed time on representative projects. Keep canonical paths stable across attempts and retain diagnostics per R11. Verify pass inventory and dates before routing. Prove a failed or repeated run cannot publish mixed generations. Validate isolated CLI versus prepared inputs before enabling discovery.
 
 ### 4. Wire the result into the normal workflow
+
+For continuous Rust runs verify native TotalWatSed3 before declaring the batch complete. Prevent duplicate writes in `wepppy/nodb/core/wepp_run_service.py` and `_build_totalwatsed3_rq`. Retain downstream readiness, documentation and catalog refresh. Preserve the existing Fortran path. Trace later ash refresh in `wepppy/rq/project_rq.py`, partitioned DSS exports in `wepppy/wepp/interchange/watershed_totalwatsed_export.py`, Observed, Roads, AgFields and migration consumers. Test that later recalculation uses the correct generation and scope and preserves the full result during subset export.
 
 Exercise both direct `Wepp.run_watershed` and `wepppy/rq/wepp_rq.py::run_watershed_rq`. The latter calls the runner directly. In `wepppy/rq/wepp_rq_pipeline.py` watershed work can overlap hillslope postprocessing. Test both completion orders and stale jobs. Bind each reader and writer to the same admitted release and attempt, including after reload. Forest compares the interchange manifest byte for byte and uses hard links to extend a dataset. Test the actual mount, conflicting files, altered manifest formatting, partial publication, interruption and clean retry. Keep the original manifest intact while routing.
 
@@ -139,7 +144,7 @@ Run `wepp_rs_runner` with the child working directory set to `wepp/runs`. Supply
     <hill-role> hillslopes ../output p1.run.toml p2.run.toml
     <watershed-role> watershed pw0.run.toml ../output
 
-Test the largest supported argument list on the actual worker. Reproduce the failed second hill and verify the watershed job does not consume an old or incomplete pass set. Qualify any revised batch interface against the exact new release. Use the approved paired binaries, existing wepppyo3 extension and existing `Wepp.run_hillslopes` and `Wepp.run_watershed` entry points. Keep selection durable via `wepp_bin`. Keep scientific routing in Forest and native report processing in wepppyo3.
+These commands show the 1.2.0 baseline. For the enhanced batch pass the allocated worker count via `--threads N` once the verified release supports it. Test the largest supported argument list on the actual worker. Reproduce the failed second hill and verify the watershed job does not consume an old or incomplete pass set. Qualify any revised batch interface against the exact new release. Use the qualified paired binaries and existing `Wepp.run_hillslopes` and `Wepp.run_watershed` entry points. Keep selection durable via `wepp_bin`. Keep Rust routing and TotalWatSed3 in Forest.
 
 ## Validation and acceptance
 
@@ -176,3 +181,5 @@ Revision 2026-12-18 01:35 UTC — Recorded the R5 water balance decision and reg
 Revision 2026-12-18 01:38 UTC — Captured the proposed runner and isolated execution experiment ahead of the WQ decision.
 
 Revision 2026-12-18 01:40 UTC — Selected one Forest batch invocation and preserved canonical project paths.
+
+Revision 2026-12-18 01:45 UTC — Assigned parallel simulation and TotalWatSed3 production to Forest and identified later aggregation consumers.

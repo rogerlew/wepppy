@@ -20,7 +20,7 @@ WEPP NoDb is the primary input producer. Generate TOML controls directly from ef
 
 Preserve the requested daily or hourly balance in generated TOML for every soil format. WEPP-Forest decides soil compatibility. Assess multiple OFEs, special climate modes, single storms, batches, flowpaths, irrigation, ponds, uploaded inputs, WQ, legacy phosphorus, SWAT recall, Roads, AgFields and Omni separately. Record supported, rejected and deferred combinations. Never silently substitute a binary, drop a requested output or convert interval events to a coarser routing input.
 
-The [R7 batch runner](artifacts/20261217_contract_decision.md) uses one Forest `hillslopes` invocation per selected set. Keep controls and inputs in `wepp/runs`, routing passes in `wepp/output` and combined tables in `wepp/output/interchange`. Extend the Forest batch interface where required to preserve this layout.
+The [R7 batch runner](artifacts/20261217_contract_decision.md) uses one Forest `hillslopes` invocation per selected set. Keep controls and inputs in `wepp/runs`, routing passes in `wepp/output` and combined tables in `wepp/output/interchange`. Forest owns bounded parallel execution, progress, deterministic consolidation and native TotalWatSed3 production. Keep wepppyo3 WEPP interchange for Fortran releases.
 
 ## Complexity budget and exclusions
 
@@ -30,7 +30,7 @@ Use the existing runner, NoDb services, RQ jobs, native interchange and report r
 
 The implementation target is faithful integration. The scaffold cannot close implementation. The [plan](prompts/active/implementation.md) carries it through milestones 1–5.
 
-- Forest maintainers supply verified role binaries, compatible metadata, model fixtures and output definitions. WEPPpyo3 maintainers qualify and package the reader and derived products against original output.
+- Forest maintainers supply verified role binaries, compatible metadata, model fixtures and output definitions. Qualify the revised Forest producer on its own release identity. Preserve the wepppyo3 Fortran path as a regression control.
 - WEPPpy maintainers reconcile the [selection contract](../../schemas/wepp-executable-selection-contract.md), [run input contract](../../schemas/wepp-run-input-contract.md), [binary lifecycle](../../binary-lifecycle.md) and relevant output contracts before implementation. Keep Builder, run page, schema, admission and workers consistent.
 - Demonstrate direct CLI and NoDb agreement on IDs, actual dates, units, runoff, sediment and outlet results. Check passes, the 1.2.0 peak table and its nullable estimates, manifest, derived tables, catalog schemas, reports and failed reruns. Verify [artifact visibility and restoration](../../standards/artifact-observability-standard.md) on successful and interrupted attempts. Record every stage per the [artifact standard](../../standards/generated-artifact-validation-standard.md).
 - Verify the real worker workflow under production-equivalent identities, filesystem and orchestration. Distinguish implementation, wiring, local validation, environment qualification and deployment.
