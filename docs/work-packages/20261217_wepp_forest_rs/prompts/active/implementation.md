@@ -21,7 +21,8 @@ A modeler should be able to choose a qualified Rust executable, reopen the proje
 - [x] 2026-12-18 01:40 UTC — Recorded R7 batch invocation and unchanged project layout.
 - [x] 2026-12-18 01:45 UTC — Recorded R7 native parallelism and Forest ownership of TotalWatSed3.
 - [x] 2026-12-18 04:23 UTC — Recorded WaTAR compatibility and deferred native ash modeling.
-- [ ] 1. Resolve R7 later aggregation, timeout and retries, R6 chemistry and R8–R12. Complete the reviewed contract checkpoint.
+- [x] 2026-12-18 04:30 UTC — Recorded per-hill WQ input and complete batch failure reporting. Reproduced both gaps in Forest 1.2.0.
+- [ ] 1. Resolve R7 later aggregation, timeout and retries, R6 chemistry outputs and legacy phosphorus and R8–R12. Complete the reviewed contract checkpoint.
 - [ ] 2. Implement and qualify native Forest batch outputs and their WEPPpy consumers.
 - [ ] 3. Implement and test preparation and execution on an isolated candidate.
 - [ ] 4. Wire NoDb, job finalization, reports and compatible selection.
@@ -34,6 +35,8 @@ Forest 1.2.0 emits native Parquet and a binary hillslope pass (HBP) for each rou
 The full catalog scan returned zero populated schemas for 20 tables while the directory scan returned 20. The current runtime and vendoring guards independently reject both roles for missing `libgfortran`. Passing the standalone example therefore leaves three distinct checks open for launch, native reporting and discovery.
 
 The [R7 experiment](../../artifacts/readiness.md#r7-runner-experiment) confirmed sequential execution inside one Forest invocation and collisions across invocations sharing a destination. Two isolated processes reproduced both passes and all seven logical tables.
+
+The [four-hill probe](../../artifacts/readiness.md#run-file-chemistry-and-batch-failures) found that Forest 1.2.0 reports the first of two missing climate files. Both individual and batch commands reject the proposed `inputs.wq` field.
 
 ## Decision Log
 
@@ -63,9 +66,11 @@ On 2026-12-18 at 01:45 UTC the operator selected [native parallelism and TotalWa
 
 On 2026-12-18 at 04:23 UTC the operator confirmed [WaTAR compatibility](../../artifacts/20261217_contract_decision.md#watar-compatibility-and-deferred-native-model) with the existing ash model. Keep Fortran TotalWatSed3 in wepppyo3. Defer the native WaTAR port. The standalone aggregation interface remains open.
 
+On 2026-12-18 at 04:30 UTC the operator selected [per-hill WQ run file inputs](../../artifacts/20261217_contract_decision.md#r6--water-quality-in-hillslope-run-files) and [attempting every hill](../../artifacts/20261217_contract_decision.md#attempt-every-hillslope-and-report-all-failures). Each control carries its own chemistry choice. A hill failure must leave the rest of the batch running so users receive all errors together.
+
 ## Outcomes & Retrospective
 
-The CLI connected a fresh pass to a watershed and wrote 20 tables. The development build passed 23 selected Rust tests and seven native Python writer tests. The original outputs exposed a separate reader failure. Review added negative controls for unsupported modes, failure recovery and missing catalog fields. No production behavior changed. This scaffold cannot count as implemented or wired. Resume at milestone 1 when implementation is authorized.
+The CLI connected a fresh pass to a watershed and wrote 20 tables. The development build passed 23 selected Rust tests and seven native Python writer tests. The original outputs exposed a separate reader failure. Review added negative controls for unsupported modes, failure recovery and missing catalog fields. The WQ and multiple-failure probes identify required Forest changes. No production behavior changed. This scaffold cannot count as implemented or wired. Resume at milestone 1 when implementation is authorized.
 
 ## Context and orientation
 
@@ -91,6 +96,10 @@ Inventory inputs, controls, passes, intermediate and partial work, diagnostics, 
 
 Use the 1.2.0 [readiness probe](../../artifacts/readiness.md#repeat-the-local-probes) only as a historical control. In a separate Forest task checkout follow that repository’s instructions. Extend `src/main.rs` and `src/continuous/parquet.rs` for bounded `--threads N` execution, incremental progress and hill-specific errors. Coordinate ordered publication via `src/interchange/mod.rs`. Test one and multiple threads with varied hill sizes, unsorted IDs, dry and wet cases, an interrupted batch and a failed later hill. Check deterministic ordering and values, process memory, CPU allocation and absence of false success. Publish the full set only on success.
 
+Extend `HillInputs` in `src/runfile.rs` and pass each optional WQ path to `src/continuous/wq/mod.rs` for both individual and batch runs. Keep chemistry state local to each hill. Test distinct WQ inputs, omitted inputs and matching individual and parallel results.
+
+Replace early returns for individual control and simulation failures. Repeat the four-hill probe with one and multiple threads. Require attempts for all four, success for 2 and 4, both failures reported with causes, a nonzero final exit and no published generation. Repeat with malformed TOML and an invalid WQ reference. Check the final counts and full failure list in direct and queued execution. Verify cancellation and batch-wide failure report outstanding work accurately.
+
 Produce `totalwatsed3.parquet` during Forest hillslope consolidation. Use the R7 source reference and `tests/wepp/interchange/test_totalwatsed3.py` to define matched controls. Track any fork explicitly. Preserve date keys, schema metadata, units, null handling, single and multiple OFE weighting, configured groundwater and sediment accounting. Verify that groundwater is counted once. Compare native values against independent expected results on common fixtures. The historical count of 20 tables and old pass digest apply to the original example only. Verify the revised release’s complete inventory separately.
 
 Keep the Fortran producer and its normal preflight intact. Do not require a wepppyo3 HBP 2.2 release for Rust execution. In R9, trace `wepppy/wepp/reports/hillslope_watbal.py` and full and subset scans in `wepppy/query_engine/activate.py`. Resolve the remaining Rust output dependencies without redirecting Rust runs through Fortran interchange. Check mappings, aggregation semantics, catalog fields, types, units, descriptions and real queries on untouched native output. Preserve rejection of lossy weighted routing.
@@ -107,7 +116,7 @@ For Rust, map effective `run_wepp_ui` directly to `water_balance` (true selects 
 
 Use the following as release qualification cases. Avoid mirroring the model parser in Bootstrap. For Forest 1.2.0 read back `pw0.str`, `pw0.chn`, `chan.inp`, channel management and `pw0.cli`. Require an unimpounded network, stable fallow channel management, parabolic MC4 (`ishape=2`, `ipeak=4`), normalized 600 seconds, zero constant channel inflow, `ichout` 1 or 3 and non-breakpoint channel forcing. Exercise a saved 300-second override without coercion. Require IDs 1 through N exactly once, matching `H<ID>.hbp` headers, calendars and compatible event layouts. Reject mixed daily and hourly histories.
 
-Separate explicit WQ requests from inherited worker settings. The example commands reject any of `WEPP_WQ_CONFIG`, `WEPP_WQ_BUDGET_FILE`, `WEPP_WQ_CARBON_FILE`, `WEPP_WQ_SURFACE_FILE` and `WEPP_WQ_LAYER_FILE`. For non-WQ runs isolate all five in the child environment only. Test each and preserve legacy WQ. Decide legacy phosphorus independently because `Wepp.has_phosphorus` reads settings and a file while Forest loss pollutant fields are null.
+Generate the optional `[inputs]` entry `wq = "p<ID>.wq"` (proposed spelling) from effective WQ selection. Test manual and management-driven inputs, a stale unselected file, path handling and a requested file that is missing. Verify the selected release supports the field before use. Isolate `WEPP_WQ_CONFIG`, `WEPP_WQ_BUDGET_FILE`, `WEPP_WQ_CARBON_FILE`, `WEPP_WQ_SURFACE_FILE` and `WEPP_WQ_LAYER_FILE` in the Rust child environment for all runs. Test each and preserve legacy WQ. Decide legacy phosphorus independently because `Wepp.has_phosphorus` reads settings and a file while Forest loss pollutant fields are null.
 
 In the run service and runner, use argument vectors matching the interfaces below. Preserve process supervision, cancellation, logging, resource bounds and failure reporting. Use the two-hill control to verify the chosen runner. Dispatch the entire selected set to `wepp_rs_runner` before the existing Fortran per-hill executor loop. Give Forest sole ownership of the combined native tables. Any parallel hillslope work belongs inside Forest. Verify numeric ID ordering, schema metadata, pass identity, bounded memory and cleanup after a failed hill. Measure batch memory and elapsed time on representative projects. Keep canonical paths stable across attempts and retain diagnostics per R11. Verify pass inventory and dates before routing. Prove a failed or repeated run cannot publish mixed generations. Validate isolated CLI versus prepared inputs before enabling discovery.
 
@@ -190,3 +199,5 @@ Revision 2026-12-18 01:40 UTC — Selected one Forest batch invocation and prese
 Revision 2026-12-18 01:45 UTC — Assigned parallel simulation and TotalWatSed3 production to Forest and identified later aggregation consumers.
 
 Revision 2026-12-18 04:23 UTC — Separated current WaTAR compatibility from the deferred native model.
+
+Revision 2026-12-18 04:30 UTC — Added R6 run file selection and R7 full batch failure reporting with baseline controls.

@@ -186,3 +186,9 @@ At 01:40 UTC the connected single-hill fixture also passed with the proposed pro
 ## WaTAR water input probe
 
 On 2026-12-18 at 04:23 UTC the verified 1.2.0 hillslope role ran the original `examples/run-files/p1.run.toml` into a fresh `wepp/output`. Using an empty shared cache, `load_hill_wat_dataframe(output, 1, collapse="daily", _source_fingerprint_cache=cache)` returned 365 rows and 32 columns with Julian days 1 through 365. The first row had `Q` 36.66646576 mm and `Area` 92,690.36 m². `water_provenance.bind_model_source(frame, cache)` accepted the fingerprint. This DuckDB-based read is distinct from the failing native hillslope summary reader. NoDb import logged local Redis connection failures. The probe did not run the ash model, AshPost, RQ or the post-ash TotalWatSed3 refresh.
+
+## Run file chemistry and batch failures
+
+On 2026-12-18 at 04:30 UTC, using the verified Linux release above, fresh output directories and all five `WEPP_WQ_*` variables unset, both `run p1.run.toml --parquet OUTPUT 1` and `hillslopes OUTPUT p1.run.toml` succeeded on the original example. Adding only `wq = "p1.wq"` under `[inputs]` made both exit 1 with `unknown field` for `wq` before file lookup. At `f672459`, `src/runfile.rs` defines a strict `HillInputs` and `src/continuous/wq/mod.rs` reads `WEPP_WQ_CONFIG`. The CLI rejects WQ environment settings for `hillslopes`.
+
+For a separate test, copy the original example for IDs 1 through 4, matching `hillslope_id` and `outputs.pass` to each ID. Change `inputs.climate` to `missing1.cli` and `missing3.cli` on hills 1 and 3 respectively. With all four controls in order, `hillslopes` exited 1 reporting only hill 1. Hill 3 alone exited 1 citing its own missing climate. Hills 2 and 4 together exited 0 and produced both passes. In `src/continuous/parquet.rs` both control collection and simulation propagate the first error. Test both stages when qualifying the revised release.

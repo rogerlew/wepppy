@@ -60,6 +60,19 @@ The model owns compatibility because support can change between releases. Preser
 
 Test both settings with 2006 and other supported soil formats through synchronous and RQ preparation. Read back the controls with the marker absent and stale, run the actual release and verify either fresh outputs for the requested mode or a visible model rejection. Retain a Fortran regression. Include this rule in the [run input contract](../../../schemas/wepp-run-input-contract.md) at the checkpoint.
 
+## R6 — Water quality in hillslope run files
+
+**Operator direction on 2026-12-18 at 04:30 UTC.** Each Rust hillslope run file specifies its own optional `.wq` input. WEPP NoDb stages the selected file alongside `p<ID>.run.toml` in `wepp/runs/`. The proposed Forest spelling for hillslope 12 is
+
+```toml
+[inputs]
+wq = "p12.wq"
+```
+
+Resolve the path relative to the run file under the existing input path rules. Omission disables WQ on that hill even if a stale file exists. A missing or invalid referenced file is a hill failure. Use the same control for individual and batch execution so a batch can mix hills with different chemistry and hills without it. No separate batch mapping or process-wide WQ setting is needed. Preserve Fortran behavior.
+
+[Forest 1.2.0 rejects the proposed field](readiness.md#run-file-chemistry-and-batch-failures). Require a capable release before accepting WQ runs. Keep legacy phosphorus and the chemistry output contract separate from this input decision.
+
 ## R7 — Batch execution and project directories
 
 **Operator direction on 2026-12-18 at 01:40 UTC.** Keep the existing project layout. Use a dedicated `wepp_rs_runner` to invoke Forest’s `hillslopes` batch command once for the selected set, including a single hillslope. Forest owns combined output. Revise its batch interface as needed to support the runner. This decision concerns continuous hillslope execution, independent of WEPPcloud batch projects and single-storm batches.
@@ -72,7 +85,13 @@ Test both settings with 2006 and other supported soil formats through synchronou
 
 The [two-hill experiment](readiness.md#r7-runner-experiment) showed that separate invocations collide in a shared destination. Per-hill directories would require extra consolidation and diverge from established project paths. Keep one native writer and preserve the existing NoDb and RQ stage boundaries. Start watershed execution only after the complete requested pass set is verified.
 
-Use 1.2.0 as the baseline. Its hillslope loop is sequential. Qualify any new Forest behavior against a separately identified build and paired metadata. Batch timeout and retry policy and R6 chemistry still need decisions. Test large control lists in the worker environment, cancellation, a failing second hill, retained diagnostics and rerun freshness. Prevent partial or stale output from reaching routing or reports.
+Use 1.2.0 as the baseline. Its hillslope loop is sequential. Qualify any new Forest behavior against a separately identified build and paired metadata. Batch timeout and retry policy still need decisions. Test large control lists in the worker environment, cancellation, a failing second hill, retained diagnostics and rerun freshness. Prevent partial or stale output from reaching routing or reports.
+
+### Attempt every hillslope and report all failures
+
+**Operator direction on 2026-12-18 at 04:30 UTC.** Attempt every selected hill. Collect failures during run file parsing, input validation and simulation. Continue scheduling independent hills after each failure, including with one thread. This lets users fix all offending inputs in one pass. Keep incremental progress and report every failure through `wepp_rs_runner` to the caller and job log. Include the hill ID when known, control path, failed stage and cause. Use the control path to identify unreadable files. Give final attempted, succeeded and failed counts and order the failure list deterministically.
+
+After all hills finish, return a nonzero status if any failed. Retain diagnostics and keep incomplete results out of published tables, TotalWatSed3, routing and reports. Honor cancellation, timeouts and fatal errors affecting the entire batch. Distinguish any unattempted hills from failed hills in an interrupted batch. [The baseline stops at the first failed hill](readiness.md#run-file-chemistry-and-batch-failures).
 
 ### Native parallelism and TotalWatSed3
 
