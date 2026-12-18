@@ -674,7 +674,7 @@ HTTP 400 `invalid_request`, bounded diagnostics and rejection before side effect
 
 ## Active source projects
 
-FORK-ACTIVE-01, 2026-12-18. Implementation pending.
+FORK-ACTIVE-01, 2026-12-18. Verified locally.
 
 After authorization and request validation, `POST /api/runs/{runid}/{config}/fork`
 must hold source and destination submission leases in run ID order through

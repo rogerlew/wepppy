@@ -105,6 +105,9 @@ def _stub_queue(
         id = job_id
 
     class DummyQueue:
+        @classmethod
+        def all(cls, connection): return []
+
         def __init__(self, *args, **kwargs) -> None:
             constructor_calls.append((args, kwargs))
 
@@ -177,6 +180,9 @@ def _stub_prep(
 
         def set_rq_job_id(self, *args, **kwargs) -> None:
             return None
+
+        def get_rq_job_ids(self):
+            return {}
 
         def get_rq_job_id(self, key):
             return None
@@ -1107,6 +1113,9 @@ def test_profile_fork_target_has_exclusive_job_claim_and_redis_namespace(
             self.id = job_id
 
     class DummyQueue:
+        @classmethod
+        def all(cls, connection): return []
+
         def __init__(self, *args, **kwargs) -> None:
             pass
 
@@ -1889,6 +1898,7 @@ def test_fork_existing_target_reconciles_and_records_before_replacement(
     class Prep:
         def get_rq_job_id(self, _key): return None
         def get_rq_job_ids(self): return {}
+        def get_archive_job_id(self): return None
         def set_rq_job_id(self, _key, _job_id): events.append("source-hint")
 
     monkeypatch.setattr(fork_archive_routes.RedisPrep, "getInstance", lambda _wd: Prep())
@@ -1901,6 +1911,8 @@ def test_fork_existing_target_reconciles_and_records_before_replacement(
     monkeypatch.setattr(fork_archive_routes.os, "replace", replace)
 
     class Queue:
+        @classmethod
+        def all(cls, connection): return []
         def __init__(self, *_args, **_kwargs): pass
         def enqueue_call(self, *_args, **kwargs):
             events.append("enqueue")

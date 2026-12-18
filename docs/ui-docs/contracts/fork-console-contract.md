@@ -17,7 +17,7 @@ topology, copy/reset execution, and the readiness retry budget remain unchanged.
 
 ## Active source projects
 
-FORK-ACTIVE-01, 2026-12-18. Implementation pending.
+FORK-ACTIVE-01, 2026-12-18. Verified locally.
 
 The console remains accessible while tasks run. All fork options and target
 types use the [source admission rule](../../schemas/rq-response-contract.md#active-source-projects).

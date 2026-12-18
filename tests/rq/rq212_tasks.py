@@ -62,13 +62,13 @@ def main():
     sys.addaudithook(audit)
     from wepppy.config import redis_settings
 
-    def isolated_redis_kwargs(_db, *, decode_responses=None, extra=None):
-        # NoDb's import-time pools pass `extra`; direct clients do not. Configure
-        # both real Redis entry points for this test's Unix socket and database.
+    def isolated_redis_kwargs(_db, *, decode_responses=None, extra=None, for_pool=False):
+        # Use the same disposable socket for direct clients and NoDb pools.
         options = {"db": 2, "decode_responses": bool(decode_responses)}
         if extra is not None:
             options.update({key: value for key, value in extra.items()
                             if key not in {"socket_keepalive", "socket_keepalive_options", "socket_connect_timeout"}})
+        if for_pool:
             options.update(connection_class=redis.UnixDomainSocketConnection, path=args.socket)
         else:
             options["unix_socket_path"] = args.socket

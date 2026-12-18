@@ -26,7 +26,7 @@ from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
 from rq import Queue
-from rq.exceptions import NoSuchJobError
+from rq.exceptions import DeserializationError, NoSuchJobError
 from rq.job import Job
 from rq.registry import (
     CanceledJobRegistry,
@@ -1152,6 +1152,43 @@ def _authorize_fork_destination(
     return None
 
 
+def _started_job_uses_source(job: Job, runid: str) -> bool:
+    """Include both sides of a fork and respect nonstandard run argument positions."""
+    if job.get_status(refresh=False) != "started":
+        return False
+    # A fork uses both projects. Other jobs may have a batch name or
+    # configuration in their arguments, so prefer explicit project identity.
+    if job.func_name in {
+        f"{fork_rq.__module__}.{fork_rq.__qualname__}",
+        f"{_finish_fork_rq.__module__}.{_finish_fork_rq.__qualname__}",
+    }:
+        return runid in job.args[:2]
+    recorded = job.meta.get("runid") or job.kwargs.get("runid")
+    if recorded:
+        return recorded == runid
+    policy = TARGET_MUTATION_POLICY.get(job.func_name)
+    index = policy[1] if policy else 0
+    return len(job.args) > index and job.args[index] == runid
+
+
+def _require_idle_fork_source(
+    runid: str, prep: RedisPrep, connection: redis.Redis, *, single_input: bool,
+) -> None:
+    message = "This project has active tasks. Wait for them to finish, then try forking again."
+    require_idle(prep, connection, include_deferred=single_input, conflict_message=message)
+    # A running job can outlive its receipt. Inspect only started registries,
+    # without triggering RQ cleanup or changing another project's work.
+    started = {
+        job_id
+        for queue in Queue.all(connection=connection)
+        for job_id in queue.started_job_registry.get_job_ids(cleanup=False)
+    }
+    if started:
+        jobs = Job.fetch_many(started, connection=connection)
+        if any(_started_job_uses_source(job, runid) for job in jobs if job is not None):
+            raise RqSubmissionConflict(message)
+
+
 def _prior_fork_job_id(
     redis_conn: Any, receipt_key: str, wd: str, runid: str, new_runid: str,
 ) -> str | None:
@@ -1478,6 +1515,7 @@ def _register_fork_owners(
         success_description="Fork job accepted and fork target metadata returned.",
         extra={
             404: "Source run was not found or not anonymously accessible. Returns the canonical error payload.",
+            409: "Source tasks are active or the fork conflicts with an existing operation.",
             507: "Retained evidence accounting could not authorize target replacement. Returns the canonical error payload.",
         },
     ),
@@ -1547,21 +1585,14 @@ async def fork_project(runid: str, config: str, request: Request) -> JSONRespons
         fork_job_id = new_rq_job_id()
         conn_kwargs = redis_connection_kwargs(RedisDB.RQ)
         redis_conn = fork_admission.enter_context(redis.Redis(**conn_kwargs))
-        source_lease = None
-        if single_input_source:
-            # Order source and destination lifecycle leases before target writes.
-            leases = {}
-            for scoped_runid in sorted({runid, new_runid}):
-                leases[scoped_runid] = fork_admission.enter_context(
-                    rq_submission_lock(redis_conn, f"{scoped_runid}:fork", lifecycle_key=scoped_runid)
-                )
-            source_lease = leases[runid]
-            lease = leases[new_runid]
-            require_idle(RedisPrep.getInstance(wd), redis_conn)
-        else:
-            lease = fork_admission.enter_context(
-                rq_submission_lock(redis_conn, f"{new_runid}:fork", lifecycle_key=new_runid)
+        # Serialize source submissions and target replacement in a stable order.
+        leases = {}
+        for scoped_runid in sorted({runid, new_runid}):
+            leases[scoped_runid] = fork_admission.enter_context(
+                rq_submission_lock(redis_conn, f"{scoped_runid}:fork", lifecycle_key=scoped_runid)
             )
+        source_lease = leases[runid]
+        lease = leases[new_runid]
         receipt_key = f"{FORK_DESTINATION_RECEIPT_KEY_PREFIX}:{new_runid}"
         planned_key = f"{FORK_DESTINATION_PLANNED_KEY_PREFIX}:{new_runid}"
         planned = redis_conn.hgetall(planned_key)
@@ -1587,6 +1618,13 @@ async def fork_project(runid: str, config: str, request: Request) -> JSONRespons
         if authorization_error is not None:
             return authorization_error
 
+        prep = RedisPrep.getInstance(wd)
+        try:
+            _require_idle_fork_source(runid, prep, redis_conn, single_input=single_input_source)
+        except (NoSuchJobError, DeserializationError, ValueError) as exc:
+            # Malformed RQ records can include private job data in the exception.
+            raise RqSubmissionConflict("Cannot verify that the project is idle.") from exc
+        source_lease.checkpoint()
         prior_job_id = _prior_fork_job_id(redis_conn, receipt_key, wd, runid, new_runid)
         recoverable = _can_recover_fork_destination(
             redis_conn, prior_job_id, plan, lease,
@@ -1653,20 +1691,17 @@ async def fork_project(runid: str, config: str, request: Request) -> JSONRespons
         if registration_error is not None:
             return registration_error
 
-        prep = RedisPrep.getInstance(wd)
         q = Queue(FORK_ARCHIVE_QUEUE, connection=redis_conn)
         lease.checkpoint()
         if replacement_lease is not None:
             replacement_lease.checkpoint()
-        if source_lease is not None:
-            source_lease.checkpoint()
+        source_lease.checkpoint()
         prep.set_rq_job_id("fork_rq", fork_job_id)
         redis_conn.set(receipt_key, fork_job_id)
         lease.checkpoint()
         if replacement_lease is not None:
             replacement_lease.checkpoint()
-        if source_lease is not None:
-            source_lease.checkpoint()
+        source_lease.checkpoint()
         job = q.enqueue_call(
             fork_rq,
             (

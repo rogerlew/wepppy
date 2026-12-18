@@ -73,6 +73,13 @@ Module: `wepppy/microservices/rq_engine/fork_archive_routes.py`
   - Payload: form fields `undisturbify`, `skip_wepp_runs_output`, `skip_omni_scenarios_contrasts`, and optional `target_runid`.
   - Validates permissions (run owners, admin users, public runs, or ownerless runs).
   - Session tokens that cannot resolve to an authenticated user are treated as anonymous requests (public-run checks + CAPTCHA required).
+  - Holds both submission leases in run ID order. Before destination recovery
+    or registration, checks source job and archive receipts, descendants
+    (including children of finished parents) and started jobs in RQ registries.
+    A busy source returns HTTP 409 with code `conflict`. Leave active jobs
+    running and retry the fork when they finish. No queue cleanup is needed.
+    See [Active source projects](../schemas/rq-response-contract.md#active-source-projects)
+    for deferred jobs and single-input projects.
   - Allocates a new run ID via `awesome_codename` when no target is supplied.
   - Registers the new run in the user database when owner/user context is available (authenticated `user` and authenticated `session` token classes).
   - Responds with `{ job_id, new_runid, undisturbify, skip_wepp_runs_output, skip_omni_scenarios_contrasts }`.

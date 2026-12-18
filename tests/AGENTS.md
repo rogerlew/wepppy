@@ -35,6 +35,7 @@ A test used as a gate must fail when its acceptance condition fails. Keep inform
 | Roads drainage validation | `tests/tools/test_roads_drainage_validation.py`, `test_roads_drainage_runtime.py` | Buffer-only invariants, zero references, native UI activation and runtime inventory; `20261029_roads_drainage_validation` study |
 | Roads parameterization program | `tests/tools/test_roads_parameterization_*.py`, `test_roads_engineered_surface.py` | Generated-material preservation, conductivity cap scope, numerical/physical gates and failed-case denominators; native runs remain isolated study artifacts |
 | Microservices | `tests/microservices/` | Starlette/FastAPI endpoints, payload validation |
+| Fork source activity | `tests/microservices/test_fork_source_activity.py` | Real RQ worker, RedisPrep receipts and leases using the RQ lifecycle fixture and optional `RQ212_TEST_REDIS_SOCKET` |
 | WEPP admission persistence | `tests/microservices/test_wepp_admission_persistence.py` | Real NoDb rejection/readback, disposable Redis leases/replay, and prepared soil inputs; uses the RQ lifecycle fixture and optional `RQ212_TEST_REDIS_SOCKET` |
 | Shared project asset declarations | `tests/test_project_assets.py`, `tests/nodb/test_shared_asset_publication.py` | Declaration invariants, real writer output, managed refresh receipts, query values and Feature Export source digests |
 | Query engine | `tests/query_engine/` | DuckDB-backed analytics, MCP endpoints |

@@ -1,5 +1,7 @@
 # Reject forks while source tasks are active
 
+Local outcome on 2026-12-18. Fork admission and retry verified with a real worker. The unrelated PRISM failure remains open.
+
 ## Purpose and milestones
 
 A fork can hold the project lock that a running simulation needs at completion. Users should see an actionable conflict and be able to retry once the source is idle. First checkpoint the reviewed rule. Then test and implement the admission check. Finally exercise the route, review security and valid cases, and record local results. Follow docs/prompt_templates/codex_exec_plans.md.
@@ -7,8 +9,8 @@ A fork can hold the project lock that a running simulation needs at completion. 
 ## Progress
 
 - [x] 2026-12-18 21:09 UTC. Traced the failure and mapped admission.
-- [ ] Review and commit the contract before implementation.
-- [ ] Test, implement, validate and record the outcome.
+- [x] 2026-12-18 21:10 UTC. Reviewed and committed the contract as 0fe8dd686 before implementation.
+- [x] 2026-12-18 21:18 UTC. Reproduced the failure, implemented the check, resolved review findings and validated locally.
 
 ## Surprises & Discoveries
 
@@ -32,6 +34,8 @@ Repeat tests with fresh temporary projects. No migration is needed. Revert the i
 
 ## Outcomes & Retrospective
 
-Pending. The tracker holds evidence and links to review artifacts.
+The pre-change test returned HTTP 200 while a child ran. The revised route rejected the request and allowed retry after completion. The shared worker fixture needed the current Redis pool keyword to run against the disposable socket. Keep parent status and child IDs in the same snapshot. See the tracker for receipts and limitations.
 
 Created 2026-12-18 for the active-source incident.
+
+Updated 2026-12-18 after the local validation and independent reviews.
