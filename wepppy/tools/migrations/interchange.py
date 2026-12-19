@@ -165,7 +165,8 @@ def migrate_interchange(wd: str, *, force: bool = False, dry_run: bool = False) 
             except Exception as exc:
                 return False, safe_text(f"Interchange documentation failed: {exc}", source_profile=current_profile(WORKER))
 
-            publish_migration(stage, wepp_output_dir)
+            publish_migration(stage, wepp_output_dir, storm=is_single_storm, watershed=has_watershed,
+                              pass_family=pass_family)
     except (OSError, ValueError) as exc:
         return False, safe_text(str(exc), source_profile=current_profile(WORKER))
     return True, f"Generated interchange: {', '.join(generated)}"

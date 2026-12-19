@@ -48,7 +48,7 @@ Examples:
     
     parser.add_argument("run_dir", help="Path to the run directory")
     parser.add_argument("--force", action="store_true", 
-                       help="Force regeneration even if interchange already exists")
+                       help="Recheck eligibility without replacing existing results")
     
     args = parser.parse_args()
     

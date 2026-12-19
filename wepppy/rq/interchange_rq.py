@@ -140,10 +140,12 @@ def run_interchange_migration(runid: str, wepp_output_subpath: Optional[str] = N
                     run_chnwb_interchange=not is_single_storm,
                 )
 
-            run_totalwatsed3(interchange_dir, baseflow_opts=wepp.baseflow_opts)
+            if not is_single_storm:
+                run_totalwatsed3(interchange_dir, baseflow_opts=wepp.baseflow_opts)
             generate_interchange_documentation(interchange_dir)
 
-            publish_migration(stage, wepp_output_dir)
+            publish_migration(stage, wepp_output_dir, storm=is_single_storm, watershed=not missing,
+                              pass_family=wepp.pass_family)
         interchange_dir = wepp_output_dir / "interchange"
 
         StatusMessenger.publish(

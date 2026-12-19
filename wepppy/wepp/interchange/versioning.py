@@ -128,7 +128,20 @@ def migration_workspace(output: Path):
     """Isolate partial conversions, including legacy writers that remove their sources."""
     require_migration_target(output / "interchange")
     with tempfile.TemporaryDirectory(prefix=".migration-", dir=output) as tmp:
-        stage = Path(tmp)
+        stage = Path(tmp) / output.parent.name / "output"
+        stage.mkdir(parents=True)
+        runs = output.parent / "runs"
+        if runs.is_symlink():
+            raise ValueError("Linked migration inputs require manual verification")
+        if output.parent.name == "wepp" and runs.exists():
+            staged_runs = stage.parent / "runs"
+            staged_runs.mkdir()
+            for pattern in ("p*.wq", "p*.wq.dailyChemicals.txt", "p*.run", "p*.cli",
+                            "wq-selected-hillslopes.txt"):
+                for source in runs.glob(pattern):
+                    if source.is_symlink() or not source.is_file():
+                        raise ValueError("Linked migration inputs require manual verification")
+                    shutil.copy2(source, staged_runs / source.name)
         for source in output.iterdir():
             if source.is_symlink():
                 raise ValueError("Linked migration source requires manual verification")
@@ -137,14 +150,38 @@ def migration_workspace(output: Path):
         yield stage
 
 
-def publish_migration(stage: Path, output: Path):
+def migration_products(*, storm: bool, watershed: bool, pass_family: str):
+    names = {"H.pass", "H.ebe", "H.element"}
+    if not storm:
+        names.update({"H.wat", "H.soil", "H.loss", "totalwatsed3"})
+    if watershed:
+        names.update({"loss_pw0.out", "loss_pw0.hill", "loss_pw0.chn", "loss_pw0.class_data",
+                      "chan.out", "chanwb", "ebe_pw0"})
+        if not storm:
+            names.update({"soil_pw0", "chnwb"})
+        if pass_family != "hbp":
+            names.update({"pass_pw0.events", "pass_pw0.metadata"})
+    return {name + ".parquet" for name in names}
+
+
+def publish_migration(stage: Path, output: Path, *, storm: bool, watershed: bool, pass_family: str):
     import pyarrow.parquet as pq
     tables = stage / "interchange"
     if tables.is_symlink() or read_version_manifest(tables) != INTERCHANGE_VERSION:
         raise ValueError("Incomplete interchange migration")
     files = list(tables.glob("*.parquet"))
-    if not files:
-        raise ValueError("Empty interchange migration")
+    expected = migration_products(storm=storm, watershed=watershed, pass_family=pass_family)
+    missing = expected - {path.name for path in files}
+    if missing:
+        raise ValueError(f"Missing interchange migration products: {sorted(missing)}")
+    # A complete hill set must be represented in each required raw group.
+    suffixes = ["hbp" if pass_family == "hbp" else "pass.dat", "ebe.dat", "element.dat"]
+    if not storm:
+        suffixes.extend(["wat.dat", "soil.dat", "loss.dat"])
+    groups = [{p.name.split(".")[0] for p in output.glob("H[0-9]*." + suffix + "*")
+               if p.name.endswith(("." + suffix, "." + suffix + ".gz"))} for suffix in suffixes]
+    if not groups[0] or any(group != groups[0] for group in groups[1:]):
+        raise ValueError("Incomplete hillslope sources for interchange migration")
     for path in files:
         if path.is_symlink():
             raise ValueError("Linked interchange product")
@@ -152,6 +189,8 @@ def publish_migration(stage: Path, output: Path):
     target = output / "interchange"
     require_migration_target(target)
     tables.rename(target)
+    from wepppy.query_engine import request_catalog_refresh
+    request_catalog_refresh(output.parents[1], str(target))
 
 
 def require_conversion_target(interchange_dir: Path) -> None:

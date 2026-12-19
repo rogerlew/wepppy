@@ -192,16 +192,17 @@ def _enqueue_no_prep_job(
                 )
                 ensure_no_active_wepp_job(runid, prep, redis_conn)
             lease.checkpoint()
+            effective_binary = getattr(resolved_wepp, "wepp_bin", None)
             if enforce_wepp_singleflight and job_key != "run_swat_noprep_rq":
                 from wepppy.nodb.wepp_binary_policy import require_execution_binary
                 try:
-                    require_execution_binary(resolved_wepp, (payload or {}).get("wepp_bin"))
+                    effective_binary = require_execution_binary(resolved_wepp, (payload or {}).get("wepp_bin"))
                 except ValueError as exc:
                     return error_response(str(exc), status_code=400)
             enqueue_options = {}
             if enforce_wepp_singleflight:
                 from wepppy.nodb.core import forest
-                if forest.selected(resolved_wepp):
+                if effective_binary == forest.RELEASE:
                     if job_key == "run_swat_noprep_rq":
                         raise ValueError("SWAT recall requires a compatible positional WEPP run")
                     enqueue_options["meta"] = {"forest": forest.admission(

@@ -46,9 +46,14 @@ def require_execution_binary(wepp, requested=None):
         requested = next((v for v in requested if v not in (None, "")), None)
     effective = getattr(wepp, "wepp_bin", None) if requested is None else requested
     if effective is None:
-        return  # Legacy default alias.
+        effective = "wepp"  # Legacy default alias.
     if not isinstance(effective, str) or effective not in ("wepp", *get_linux_wepp_bin_opts()):
         raise ValueError("WEPP executable is not installed or does not support this project: " + repr(effective))
+    import os
+    from wepp_runner.wepp_runner import get_linux_wepp_bin_role_paths
+    paths = get_linux_wepp_bin_role_paths(effective)
+    if any(not os.path.isfile(path) or not os.access(path, os.X_OK) for path in paths):
+        raise ValueError(f"WEPP role unavailable for {effective!r}")
     choices = project_wepp_binary_options(wepp)
     if choices is not None and effective not in choices:
         raise ValueError("WEPP executable does not support this project: " + repr(effective))
@@ -57,3 +62,4 @@ def require_execution_binary(wepp, requested=None):
         if not forest.selected(wepp):
             raise ValueError("Native WEPP-Forest is unavailable pending application qualification")
         forest.require_installed(wepp)
+    return effective

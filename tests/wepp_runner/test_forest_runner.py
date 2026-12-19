@@ -251,3 +251,13 @@ def test_saved_invalid_binary_rejected_before_cleanup(binary):
     for requested in (None, binary):
         with pytest.raises(ValueError, match="not installed"):
             require_execution_binary(wepp, requested)
+
+
+@pytest.mark.parametrize("alias", [None, "latest", "wepp"])
+def test_missing_alias_binary(tmp_path, monkeypatch, alias):
+    from types import SimpleNamespace
+    from wepp_runner import wepp_runner
+    from wepppy.nodb.wepp_binary_policy import require_execution_binary
+    monkeypatch.setattr(wepp_runner, "wepp_bin_dir", str(tmp_path))
+    with pytest.raises(ValueError, match="unavailable"):
+        require_execution_binary(SimpleNamespace(wepp_bin=alias))

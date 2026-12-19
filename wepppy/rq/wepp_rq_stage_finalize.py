@@ -93,6 +93,15 @@ def _log_complete_rq(
         status_channel = f'{runid}:wepp'
         StatusMessenger.publish(status_channel, f'rq:{job.id} STARTED {func_name}({runid})')
 
+        if auto_commit_inputs:
+            wepp = Wepp.getInstance(wd)
+            _bootstrap_autocommit_with_lock(
+                runid,
+                wepp,
+                commit_stage,
+                actor=_bootstrap_autocommit_actor(job),
+            )
+
         from pathlib import Path
         if (getattr(job, "meta", {}).get("forest")
                 or (Path(wd) / "wepp/output/interchange/H.reporting.json").exists()):
@@ -106,15 +115,6 @@ def _log_complete_rq(
             _LOGGER.info(
                 "Skipping run_wepp_watershed prep timestamp for %s: RedisPrep is unavailable",
                 runid,
-            )
-
-        if auto_commit_inputs:
-            wepp = Wepp.getInstance(wd)
-            _bootstrap_autocommit_with_lock(
-                runid,
-                wepp,
-                commit_stage,
-                actor=_bootstrap_autocommit_actor(job),
             )
 
         ron = Ron.getInstance(wd)

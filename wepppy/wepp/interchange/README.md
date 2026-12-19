@@ -248,3 +248,7 @@ Description updates do not change machine unit labels, convert old files, or
 certify old report caches. Inherited PASS sediment-fraction unit labels are known
 incorrect; the reference documents physical fractions while compatibility work
 on project-unit exports remains separate.
+
+### Explicit migration recovery
+
+Run explicit migration on a disposable copy with complete Fortran text or HBP sources. Allow scratch capacity for another copy of the regular output files and local WQ inputs. Conversion stages the tables and publishes into an absent or empty interchange directory only. Even --force preserves an occupied target. Recover an existing partial directory on a copy and compare the new inventory before any operator-authorized replacement. Activation and reports never request regeneration.
