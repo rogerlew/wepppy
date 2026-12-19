@@ -1,0 +1,52 @@
+<script>
+(async function () {
+  const rows = new Map();
+  for (const cell of document.querySelectorAll('#file-tree [data-directory-count]')) {
+    rows.set(cell.dataset.directoryCount, cell);
+  }
+  if (!rows.size || !window.TextDecoderStream) {
+    return;
+  }
+
+  const controller = new AbortController();
+  const stop = () => controller.abort();
+  window.addEventListener('pagehide', stop, { once: true });
+  try {
+    const url = new URL(window.location.href);
+    url.searchParams.set('_browse_counts', '1');
+    const response = await fetch(url, {
+      mode: 'same-origin', redirect: 'error', cache: 'no-store', signal: controller.signal
+    });
+    if (!response.ok || response.headers.get('Content-Type')?.split(';')[0] !== 'application/x-ndjson') {
+      throw new Error('Unexpected directory count response');
+    }
+
+    const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+    let pending = '';
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) {
+        break;
+      }
+      const lines = (pending + value).split('\n');
+      pending = lines.pop();
+      for (const line of lines) {
+        const { name, count } = JSON.parse(line);
+        const cell = rows.get(name);
+        if (cell && Number.isSafeInteger(count) && count >= 0) {
+          cell.textContent = String(count).padStart(8) + (count === 1 ? ' item ' : ' items');
+          cell.removeAttribute('title');
+          rows.delete(name);
+        }
+      }
+    }
+  } catch (error) {
+    if (!controller.signal.aborted) {
+      console.warn('Some folder counts are unavailable.');
+      stop();
+    }
+  } finally {
+    window.removeEventListener('pagehide', stop);
+  }
+})();
+</script>

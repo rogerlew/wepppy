@@ -165,3 +165,43 @@ failure/recovery, retaining original Parquet and correlated service diagnostics.
 Retained CSVs could silently become stale and imply automatic generation; missing
 ones would then be mistaken for failed outputs. The exact approved exception and
 retained evidence are in the integration contract's temporary retention section.
+
+## Deferred directory counts
+
+Status (2026-12-19): implemented and verified locally. Deployment pending.
+
+HTML listings MUST deliver usable links, file sizes, ordering, filtering, page
+totals and navigation without waiting for child scans. Optional directory
+counts start as a neutral placeholder. Where directory rows exist, the page
+issues one optional same-origin GET with `_browse_counts=1` on the same listing URL.
+This read-only response uses `application/x-ndjson` with private, no-store
+caching. Emit newline-terminated records such as `{"name":"a%20b","count":3}`
+as individual counts complete. Names are the same percent-encoded single
+segments used in links. Values are nonnegative direct item counts. Omit
+unavailable or forbidden counts. Only complete, valid records update matching
+rows, as text. A failed, truncated or malformed response leaves outstanding
+counts unavailable, distinct from verified zero. Stale rows, absent JavaScript
+or a failed fetch cannot impair navigation.
+
+Limit these optional scans to three running per Browse worker across requests,
+including scans still completing after disconnection. Stop scheduling work
+when a client leaves. Keep capacity available for primary listings. Skip the
+request on pages without directory rows. A count request that encounters a
+file must not start a file preview or download in place of a count stream.
+The Files API retains its synchronous-to-the-caller metadata contract.
+
+The server reauthorizes and selects the visible page using the same rules.
+Never take child paths from the client. Count only authorized immediate
+entries, respecting hidden names, sensitive data, mixed roots, containment
+and symlink controls. Preserve normal access and directory errors. Other
+query values retain ordinary behavior. Files API consumers retain their
+current representation. Directory scans run off the event loop. Slow scan
+diagnostics identify the run, relative directory, phase and duration without
+logging credentials, query strings or absolute host paths.
+
+Rationale: a single large child on shared storage delayed the entire parent
+and a synchronous scan delayed other requests. One bounded follow-up avoids
+request fan-out and keeps optional counts independent of page load.
+Streaming lets a fast folder update before a slow sibling. In the local
+100-folder experiment a single buffered response withheld every result
+for two seconds. Per-folder requests would repeat batch reconciliation.
