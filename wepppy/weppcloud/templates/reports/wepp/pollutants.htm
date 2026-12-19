@@ -3,9 +3,9 @@
 {# Read the project's saved preferences without writing them on page load. #}
 {% block report_unitizer_bootstrap %}{% endblock %}
 {% block head_extras %}
+{{ super() }}
 <script src="{{ static_url('js/d3.js') }}" defer></script>
 <script src="{{ static_url('js/pollutant-report.js') }}" defer></script>
-{{ super() }}
 {% endblock %}
 {% block report_content %}
 <header class="wc-stack">

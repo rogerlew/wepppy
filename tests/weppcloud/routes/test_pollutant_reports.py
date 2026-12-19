@@ -89,7 +89,7 @@ def test_report_renders_snapshot_labels_and_period(data, tmp_path, monkeypatch):
     app = Flask(__name__)
     app.register_blueprint(wepp_bp.wepp_bp)
     app.jinja_loader = ChoiceLoader([
-        DictLoader({"reports/_base_report.htm": "{% block head_extras %}{% endblock %}"
+        DictLoader({"reports/_base_report.htm": '{% block head_extras %}<script src="/static/js/controllers-gl.js" defer></script>{% endblock %}'
                     "{% block report_content %}{% endblock %}"}),
         FileSystemLoader(Path(wepp_bp.__file__).parents[2] / "templates"),
     ])
@@ -104,6 +104,7 @@ def test_report_renders_snapshot_labels_and_period(data, tmp_path, monkeypatch):
     data["constituents"][1]["example"] = "TP"
     with app.test_client() as client:
         html = client.get(BASE.replace("/query/", "/report/")).get_data(as_text=True)
+    assert html.index("controllers-gl.js") < html.index("pollutant-report.js")
     assert "&lt;P&gt;" in html and "<P>" not in html
     assert "Do not add" in html and "2000–2001" in html
     from bs4 import BeautifulSoup
