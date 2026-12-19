@@ -177,6 +177,8 @@ for origin configuration, compatibility and rollout checks.
 
 ### Catalog Activation
 
+During a Forest run, query its published tables under `wepp/output/interchange/`. The catalog excludes the native writer’s temporary `.interchange-*` directories, including those below Omni children.
+
 Before querying, a run must be **activated** to generate the `catalog.json` file:
 
 1. **Trigger**: POST to `/runs/{runid}/{config}/activate`

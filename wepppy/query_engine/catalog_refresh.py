@@ -33,7 +33,7 @@ __all__ = ['RootConfig', 'CatalogScope', 'CatalogRefreshConflict', 'CatalogRevis
            'invalidate_catalog_incarnation', 'record_catalog_refresh', 'request_catalog_refresh',
            'pending_catalog_requests', 'refresh_catalog', 'ensure_catalog_fresh',
            'catalog_refresh_status', 'catalog_snapshot', 'publish_catalog', 'atomic_json',
-           'is_refresh_path', 'set_catalog_refresh_state', 'catalog_guard_identity', 'catalog_refresh_enabled', 'is_catalog_readonly']
+           'is_refresh_path', 'is_private_catalog_path', 'set_catalog_refresh_state', 'catalog_guard_identity', 'catalog_refresh_enabled', 'is_catalog_readonly']
 
 
 class CatalogRefreshConflict(RuntimeError):
@@ -539,6 +539,11 @@ def is_refresh_path(path: str | Path) -> bool:
     return any(parts[i:i + 2] == ('_query_engine', 'refresh') for i in range(len(parts) - 1))
 
 
+def is_private_catalog_path(path: str | Path) -> bool:
+    """Exclude catalog maintenance and uncommitted native writer products."""
+    return "/wepp/output/.interchange-" in f"/{path}" or is_refresh_path(path)
+
+
 def invalidate_catalog_incarnation(wd: str | Path, *, recursive: bool = True) -> str:
     """Rotate lifecycle identity; retained old receipts are historical evidence."""
     base = Path(wd).resolve()
@@ -621,7 +626,7 @@ def publish_catalog(wd: str | Path, catalog: dict[str, Any], *,
             if access is not None:
                 access.checkpoint()
         catalog = dict(catalog)
-        catalog['files'] = [e for e in catalog.get('files', []) if not is_refresh_path(e['path'])]
+        catalog['files'] = [e for e in catalog.get('files', []) if not is_private_catalog_path(e['path'])]
         atomic_json(base / '_query_engine/catalog.json', catalog)
         acknowledged = sorted(acknowledged)
         status = {'protocol': PROTOCOL, 'incarnation': scope.incarnation,
@@ -643,10 +648,10 @@ def _asset_path(base: Path, asset_path: str | None) -> str | None:
     normalized = Path(*_normalize_relative_parts(raw)).as_posix()
     if normalized in {'landuse.parquet', 'soils.parquet', 'watershed.parquet'}:
         raise ValueError('Retired root dataset aliases are not catalog keys')
-    if is_refresh_path(normalized):
-        raise ValueError('Refresh metadata is not a query dataset')
-    if is_refresh_path((base / normalized).resolve()):
-        raise ValueError('Refresh metadata is not a query dataset')
+    if is_private_catalog_path(normalized):
+        raise ValueError('Private staging or refresh metadata is not a query dataset')
+    if is_private_catalog_path((base / normalized).resolve()):
+        raise ValueError('Private staging or refresh metadata is not a query dataset')
     if not _is_allowed_target(base, (base / normalized).resolve()):
         raise ValueError('Catalog asset escapes its authorized project scope')
     return normalized
@@ -745,6 +750,8 @@ def _load_catalog(base: Path, *, rebuild_malformed: bool = False) -> dict[str, A
                     (entry.get('fs_path') is not None and not isinstance(entry['fs_path'], str)) or
                     (entry.get('schema') is not None and not isinstance(entry['schema'], dict))):
                 raise ValueError('Invalid query catalog entry structure')
+        catalog['files'] = [entry for entry in catalog['files']
+                            if not is_private_catalog_path(entry['path'])]
         return catalog
     except FileNotFoundError:
         return None
@@ -825,7 +832,7 @@ def _updated_catalog(base: Path, catalog: dict[str, Any] | None,
                 entry['schema'] = _read_parquet_schema(selected)
     else:
         by_path = {entry['path']: entry for entry in catalog.get('files', [])
-                   if not is_refresh_path(entry['path'])}
+                   if not is_private_catalog_path(entry['path'])}
         for asset in sorted({p for p in paths if p is not None}):
             normalized = _asset_path(base, asset)
             assert normalized is not None
@@ -872,8 +879,8 @@ def _updated_catalog(base: Path, catalog: dict[str, Any] | None,
                 for child_entry in _build_catalog_subset(base, target):
                     by_path[child_entry['path']] = child_entry
             elif target.exists():
-                if is_refresh_path(target.resolve()):
-                    raise ValueError('Refresh metadata is not a query dataset')
+                if is_private_catalog_path(target.resolve()):
+                    raise ValueError('Private staging or refresh metadata is not a query dataset')
                 if old_entry and target.suffix.lower() != '.parquet' and _matches_stat(old_entry, target.stat()):
                     entry = dict(old_entry)
                 else:
@@ -902,14 +909,14 @@ def _required_inventory(base: Path, paths: Iterable[str | None], *, files_only: 
     stack = [base if p is None else base / p for p in paths]
     while stack:
         path = stack.pop()
-        if is_refresh_path(path.relative_to(base) if path.is_relative_to(base) else path):
+        if is_private_catalog_path(path.relative_to(base) if path.is_relative_to(base) else path):
             continue
         try:
             resolved = path.resolve(strict=True)
         except FileNotFoundError:
             # Deleted assets are legitimate invalidations, not failed metadata.
             continue
-        if not _is_allowed_target(base, resolved) or is_refresh_path(resolved):
+        if not _is_allowed_target(base, resolved) or is_private_catalog_path(resolved):
             continue
         if path.is_dir():
             if files_only:
@@ -950,8 +957,8 @@ def _verify_required(base: Path, catalog: dict[str, Any], paths: Iterable[str | 
         if not _is_allowed_target(base, selected.resolve()):
             raise ValueError('Catalog dependency escapes project scope')
         stat = selected.stat()
-        if is_refresh_path(selected.resolve()):
-            raise ValueError('Refresh metadata is not a query dataset')
+        if is_private_catalog_path(selected.resolve()):
+            raise ValueError('Private staging or refresh metadata is not a query dataset')
         if not _matches_stat(entry, stat):
             raise CatalogSourceConflict('Catalog source changed during collection')
         if entry.get('extension') == '.parquet':

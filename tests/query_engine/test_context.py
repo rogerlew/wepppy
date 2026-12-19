@@ -236,3 +236,23 @@ def test_readonly_reader_does_not_repair_malformed_catalog(tmp_path: Path) -> No
 
     assert catalog_path.read_text() == "{"
     assert not (tmp_path / "_query_engine/refresh").exists()
+
+
+def test_native_writer_scratch_excluded_from_saved_and_fresh_catalog(tmp_path):
+    from wepppy.query_engine.catalog import DatasetCatalog
+    from wepppy.query_engine.catalog_refresh import publish_catalog
+
+    _write_catalog(tmp_path)
+    path = tmp_path / "_query_engine/catalog.json"
+    payload = json.loads(path.read_text())
+    source = "_pups/omni/contrasts/1/wepp/output"
+    table = {"path": f"{source}/interchange/chan.out.parquet", "extension": ".parquet",
+             "size_bytes": 123, "modified": "2026-12-19T00:00:00Z"}
+    scratch = dict(table, path=f"{source}/.interchange-test/interchange/chan.out.parquet",
+                   size_bytes=0, schema_error="truncated trailer")
+    payload["files"] = [scratch, table]
+    path.write_text(json.dumps(payload))
+    for catalog in (DatasetCatalog.load(path), resolve_run_context(str(tmp_path)).catalog):
+        assert [entry.path for entry in catalog.entries()] == [table["path"]]
+    publish_catalog(tmp_path, payload)
+    assert json.loads(path.read_text())["files"] == [table]

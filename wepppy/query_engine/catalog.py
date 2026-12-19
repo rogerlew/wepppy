@@ -56,9 +56,12 @@ class DatasetCatalog:
         Returns:
             Instantiated DatasetCatalog pointing at the same root directory.
         """
+        from .catalog_refresh import is_private_catalog_path
+
         data = json.loads(catalog_path.read_text(encoding="utf-8"))
         root = Path(data["root"])
-        entries = [CatalogEntry(**item) for item in data.get("files", [])]
+        entries = [CatalogEntry(**item) for item in data.get("files", [])
+                   if not is_private_catalog_path(item["path"])]
         return cls(root, entries)
 
     def get(self, rel_path: str) -> CatalogEntry | None:
