@@ -41,13 +41,16 @@ A modeler should be able to choose a qualified Rust executable, reopen the proje
 - [x] 2026-12-18 05:35 UTC — Compared a scheduled storm pair through the binary pass and outlet. Added the R12 routing objective to Forest qualification.
 - [x] 2026-12-18 05:37 UTC — Recorded operator approval of R12 as a Forest release prerequisite. Planning decisions cover R1–R12.
 - [x] 2026-12-19 UTC — Verified Forest #20, the public 261219 pair and R12 interval qualification. Recheck application behavior separately.
-- [ ] 1. Reconcile the released R6 and R7 interfaces, specify subset arguments and progress details, verify the R8 exclusion and incorporate the R9–R12 acceptance cases. Complete the reviewed contract checkpoint.
+- [x] 2026-12-19 UTC — Reviewed contract 2c626fe0b. Reconcile the released R6 and R7 interfaces, specify subset arguments and progress details, verify the R8 exclusion and incorporate the R9–R12 acceptance cases. Complete the reviewed contract checkpoint.
+- [x] 2026-12-19 UTC — Staged 7bfbec682, implemented d9918ef42 and eaff2b14c, applied review changes at 292feb043 and e8518bf5b. [Queue and numerical evidence](../../artifacts/20261219_qualification.md).
 - [ ] 2. Validate released native outputs and their WEPPpy consumers.
 - [ ] 3. Implement and test preparation and execution on an isolated candidate.
 - [ ] 4. Wire NoDb, job finalization, reports and compatible selection.
 - [ ] 5. Qualify the real workflow and close independent reviews.
 
 ## Surprises & Discoveries
+
+December 19 update. Forest 1.2.1 and the #854 reader resolve the historical scanner and routing prerequisites. The legacy visualizer consumes spatial plot data absent in the release. The first loss-grid failure withheld completion. Both approved no-grid replays then finished.
 
 Forest 1.2.0 emits native Parquet and a binary hillslope pass (HBP) for each routing input. The shipped wepppyo3 Python extension rejects hourly HBP 2.2. A scratch build from main decodes it for daily reporting. Both fail to read native Parquet metadata for water balance and TotalWatSed3, the daily combined water and sediment report. These findings describe the baseline. The selected Rust workflow removes the dependency on this extension for model interchange. A successful startup preflight proves import, API and artifact identity only.
 
@@ -90,6 +93,8 @@ The [decoded HBP 2.2 event](../../artifacts/readiness.md#what-the-watershed-rece
 The [timed rain control](../../artifacts/readiness.md#timed-storm-control) shifted the largest ten-minute mean at both inlet and outlet by 600 seconds. Ordinary CLIGEN needs separate qualification. The five-minute reporting calculation does not retain continuous routing storage.
 
 ## Decision Log
+
+2026-12-19 UTC — The operator excluded soil-loss raster support for Rust. Withhold selection and WQ retirement pending end-to-end acceptance. Keep the original decisions below for context.
 
 On 2026-12-18 00:43 UTC the operator limited this turn to the scaffold and readiness. On 2026-12-18 00:47 UTC Codex selected the tagged 1.2.0 connected storm as a reproducible initial control. The older sibling tree and the development extension have local edits. Release selection was pending at that point.
 
@@ -150,6 +155,8 @@ On 2026-12-18 at 05:28 UTC the operator accepted loss of earlier diagnostics und
 On 2026-12-18 at 05:37 UTC the operator approved [resolved hillslope runoff through watershed routing](../../artifacts/20261217_contract_decision.md#r12--route-resolved-hillslope-runoff) as a Forest prerequisite for the integration release. Forest owns the physical solution. The grid and pass design remain open.
 
 ## Outcomes & Retrospective
+
+2026-12-19 UTC — Four full no-prep and two watershed-only trees finished on synthetic project inputs. All 102 compared native files matched standalone execution. The [independent reviews](../../artifacts/20261219_implementation_reviews.md) and qualification gaps keep milestones 2–5 open. The following account describes the earlier planning probe.
 
 The CLI connected a fresh pass to a watershed and wrote 20 tables. The development build passed 23 selected Rust tests and seven native Python writer tests. The original outputs exposed a separate reader failure. Review added negative controls for unsupported modes, failure recovery and missing catalog fields. The WQ and multiple-failure probes identify required Forest changes. The copied deck control establishes a baseline for testing input selection and report consistency. Legacy phosphorus implementation is outside this package. WQ output selection and the default six fluxes are settled. Native mapping, detail semantics and performance qualification remain open. The inventory rehearsal isolated the exact six WQ replacements. Binary removal and Palouse integration remain implementation work. The release must expose work completed within a hill and during consolidation. Stall thresholds and automatic recovery remain undecided. The RQ split is established in source. Concurrent execution, retry isolation and equivalent outputs remain to be proven. Channel subsets are in scope. End-to-end DSS readback and destination isolation remain unverified. The single-OFE reference is available for native qualification. Forest metadata completion and shared catalog reader repair remain unverified. Text-only runs will require explicit migration for affected reports. Their prevalence remains unmeasured. R11 is agreed and needs verification on both engines. R12 has ordinary and scheduled baselines. The ordinary CLIGEN timing change remains unqualified and blocks the integration release. No production behavior changed. This scaffold cannot count as implemented or wired. Start with the Forest prerequisite after the merge when implementation is authorized.
 
@@ -376,3 +383,5 @@ Revision 2026-12-18 05:35 UTC — Added Forest hydrograph delivery to R12 and re
 Revision 2026-12-18 05:37 UTC — Recorded R12 approval and required Forest timing evidence before integration.
 
 Revision 2026-12-19 UTC — Execute the operator's 1.2.1 brief. Use the [checkpoint](../../artifacts/20261217_contract_decision.md#december-19-implementation-checkpoint) and [released interface](../../../../schemas/forest-native-contract.md) in place of the historical Forest prerequisite, inputs.wq proposal and 1.2.0 command examples. Retain earlier measurements.
+
+Revision 2026-12-19 03:38 UTC — Recorded the staging, review mitigations, raster decision, reproducible queue probes and remaining application gates.

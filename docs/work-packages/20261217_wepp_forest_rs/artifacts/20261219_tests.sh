@@ -1,0 +1,4 @@
+#!/bin/bash
+set -e
+: "${COMPOSE_PROJECT_NAME:?Select the disposable test stack}"
+wctl --project-dir "$PWD" --compose-file docker/docker-compose.test.yml run-pytest --profile python -- tests/wepp_runner tests/nodb/test_{wepp_binary_policy,wepp_prep_service,wepp_run_service,wepp_has_run_interchange,project_config_registry_serializer}.py tests/rq/test_{watershed_timeout,wepp_rq_pipeline,wepp_rq_stage_post}.py tests/weppcloud/bootstrap/test_pre_receive.py tests/query_engine/test_activate.py tests/wepp/interchange tests/wepp/reports/test_{agriculture_chemistry,hillslope_watbal}.py tests/weppcloud/routes/test_{usersum_bp,gl_dashboard_water_quality,pure_controls_render}.py tests/microservices/test_rq_engine_{wepp,bootstrap}_routes.py tests/weppcloud/routes/test_wepp_bp.py tests/nodb/test_palouse_project.py tests/tools/test_migrations_runner.py tests/rq/test_deferred_surface_contract.py tests/weppcloud/routes/test_interchange_bp.py -q --maxfail=4 -rs

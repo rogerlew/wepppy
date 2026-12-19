@@ -1,10 +1,12 @@
 # Tracker for WEPP-Forest Rust support
 
-**2026-12-18 05:37 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
+**2026-12-19 03:38 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
 
 ## Status
 
-Implementation started from 880119341 with planning merge 7a977c0ba. Forest 1.2.1 verified. Contract review pending.
+Implementation started from 880119341 with planning merge 7a977c0ba. Forest 1.2.1 verified. [Reviewed checkpoint](artifacts/20261219_checkpoint_reviews.md) committed at 2c626fe0b1f7f1fbd58f03f081aa3559b36b4e7d before implementation.
+
+[Candidate qualification](artifacts/20261219_qualification.md) and [implementation reviews](artifacts/20261219_implementation_reviews.md). Keep selection closed. No beta removal.
 
 ## Task board
 
@@ -12,13 +14,15 @@ Implementation started from 880119341 with planning merge 7a977c0ba. Forest 1.2.
 | --- | --- | --- |
 | 0. Establish baseline | WEPPpy | Done. Released Linux pair, example output, installed extension, pinned package and isolated source build compared. |
 | Forest prerequisite | Forest | Public 261219 verified, including timing at 600 s. |
-| 1. Decide scope and contracts | Operator and WEPPpy | R1–R12 decisions recorded. Verify the qualified timing contract. Specify R7 progress and channel subset arguments. Reconcile the enhanced release with the mode matrix and R9–R12 criteria. Record reviewed ancestor revision. |
-| 2. Qualify native outputs | Forest, wepppyo3 and WEPPpy | Verify the released batch, both TotalWatSed3 interfaces, water balance and catalog schemas. Preserve Fortran interchange regression coverage. |
-| 3. Prepare and run | Runner and NoDb | Pending. Replace six WQ beta pairs and update both Palouse presets under R1. Resolve both libgfortran checks and verify metadata dispatch, serialized inputs, connected passes, fresh outputs and legacy regressions. |
-| 4. Wire reports and jobs | WEPPpy | Pending. Verify independent routing and aggregation, direct output consumption, reruns, catalog discovery without regeneration, explicit migration and real page. |
-| 5. Accept | Independent reviewers and operator | Pending [correctness](artifacts/20261217_correctness_review.md), [security](artifacts/20261217_security_review.md), regression and environment evidence. |
+| 1. Decide scope and contracts | Operator and WEPPpy | Done. R1–R12 reconciled against the published CLI and metadata. ADR-0183 and the reviewed checkpoint precede code. |
+| 2. Qualify native outputs | Forest, wepppyo3 and WEPPpy | Partial. Hourly, leap, daily, MOFE, both chemistry presets, consumer scans and direct numerical comparisons recorded. |
+| 3. Prepare and run | Runner and NoDb | Partial. Bundle 7bfbec682 and implementation d9918ef42. Controls, runner, provenance and queue validation exercised. Real preparation and selection open. |
+| 4. Wire reports and jobs | WEPPpy | Partial. eaff2b14c, 292feb043 and e8518bf5b. No-prep trees, catalog reads, chemistry, completion, migration and regression checks. Exports, concurrent recovery and browser acceptance open. |
+| 5. Accept | Independent reviewers and operator | Hold. Two independent implementation reviews. Base Disturbed publication drift stops broad gate. See the qualification record. |
 
 ## Decisions and risks
+
+- **2026-12-19 UTC** — Operator excluded native soil-loss rasters. Leave Fortran grid jobs intact. Four full no-prep and two watershed-only test trees finished. Keep the package open for application qualification.
 
 - **2026-12-18 05:37 UTC** — Operator approved [resolved hillslope runoff in watershed routing](artifacts/20261217_contract_decision.md#r12--route-resolved-hillslope-runoff). Forest must qualify this before the integration release. Routing resolution remains open.
 - **2026-12-18 05:28 UTC** — Operator approved [R11 retry behavior](artifacts/20261217_contract_decision.md#r11--shared-run-and-failure-behavior). Normal reruns can replace earlier diagnostics. Deterministic failures should reproduce. Transient failures can clear without keeping a snapshot.
@@ -107,4 +111,4 @@ Implementation started from 880119341 with planning merge 7a977c0ba. Forest 1.2.
 
 ## Handoff
 
-Continue planning until implementation is requested. Confirm which merge landed and record the remote Forest `main` SHA. Follow the [release handoff](artifacts/forest-release-plan.md) before WEPPpy work. Preserve the pending worktree, live binaries and both Palouse defaults. Use the merged source and the delivered bundle to settle the remaining interface details. No project data was changed.
+Resume at [qualification](artifacts/20261219_qualification.md). Use the queue probe to reproduce the last successful trees. Exercise a fully delineated disposable project from Builder and existing project submissions through prepared workers, export and recovery. Keep the candidate out of discovery, retain all six WQ pairs and verify both parent and child Palouse workflows before moving the presets. Production changes remain separate.

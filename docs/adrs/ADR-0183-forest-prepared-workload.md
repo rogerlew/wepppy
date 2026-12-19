@@ -1,6 +1,6 @@
 # ADR-0183: Forest prepared watershed controls and reporting parameters
 
-Status: Accepted  
+Status: Accepted
 Date: 2026-12-18
 
 ## Context

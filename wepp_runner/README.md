@@ -79,3 +79,7 @@ The previous Palouse Agriculture preset selected the matched `wepp_261204_wqbeta
 ### Palouse Agriculture beta 4
 
 The previous Palouse preset selected the matched `wepp_261202_wqbeta4` pair. Its hillslope files carry the Gregorian calendar identifier. The watershed checks the physical date, and the paired wepppyo3 converter writes one PASS row per physical day. Rebuild the parent, children and their reports together after upgrading from beta 3. [Timing review](../docs/work-packages/20261202_palouse_agriculture/artifacts/20261202_timing_review.md)
+
+### Forest 1.2.1 candidate
+
+The Linux pair under bin/candidates is restricted to isolated qualification. Keep using installed WEPP Exec choices. Native results include no soil-loss raster. See the [qualification record](../docs/work-packages/20261217_wepp_forest_rs/artifacts/20261219_qualification.md) for reproduction, exclusions and recovery limits.
