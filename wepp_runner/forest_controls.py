@@ -83,16 +83,23 @@ def make_control(*, years: int, options: dict, hill: int | None = None,
     return stem, control
 
 
-def input_identity(runs: Path, name: str, identities: dict) -> Path:
-    """Record both target and content. Allow links only within the admitted input tree."""
+def input_target(runs: Path, name: str) -> Path:
+    """Allow links only within the admitted input tree."""
     if not isinstance(name, str) or not name or Path(name).is_absolute() or ".." in Path(name).parts:
         raise ValueError(f"Unsafe Forest input path {name!r}")
     path = runs / name
     target = path.resolve(strict=True)
     if not target.is_relative_to(runs) or not target.is_file():
         raise ValueError(f"Forest input outside runs: {name}")
-    identities[name] = [str(target.relative_to(runs)), digest(target)]
-    return path
+    return target
+
+
+def input_identity(runs: Path, name: str, identities: dict) -> Path:
+    """Record each shared input once per inspection."""
+    if not isinstance(name, str) or name not in identities:
+        target = input_target(runs, name)
+        identities[name] = [str(target.relative_to(runs)), digest(target)]
+    return runs / name
 
 
 def inspect_controls(runs: Path, ids: tuple[int, ...], *, watershed=False, owned_csv=None) -> dict:

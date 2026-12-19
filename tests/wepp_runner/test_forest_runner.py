@@ -152,9 +152,20 @@ def test_changed_input_and_escape(tmp_path):
         inspect_controls(runs, (1,))
 
 
-def test_roles_and_sidecar_trust(tmp_path):
+def test_roles_and_sidecar_trust(tmp_path, monkeypatch):
+    from wepp_runner import forest_release
+
     assert RELEASE in get_linux_wepp_bin_opts()
+    files = []
+    digest = forest_release.digest
+
+    def capture(path):
+        files.append(path)
+        return digest(path)
+
+    monkeypatch.setattr(forest_release, "digest", capture)
     verify_pair(PAIR)
+    assert files.count(PAIR / RELEASE) == files.count(PAIR / (RELEASE + "_hill")) == 1
     copy = tmp_path / RELEASE
     copy.mkdir()
     for item in PAIR.glob(RELEASE + "*"):
@@ -199,7 +210,17 @@ def test_quiet_process_cancellation(tmp_path):
                  deadline=time.monotonic() + 10, cancelled=lambda: next(checks))
 
 
-def test_attempt_all(tmp_path):
+def test_attempt_all(tmp_path, monkeypatch):
+    from wepp_runner import forest_controls
+
+    files = []
+    digest = forest_controls.digest
+
+    def capture(path):
+        files.append(path)
+        return digest(path)
+
+    monkeypatch.setattr(forest_controls, "digest", capture)
     runs = project(tmp_path)
     for hill in (2, 3, 4):
         for suffix in ("cli", "sol", "slp", "man"):
@@ -208,8 +229,11 @@ def test_attempt_all(tmp_path):
     for hill in (1, 3):
         (runs / f"p{hill}.sol").write_text("unreadable soil")
     model = runner(runs)
+    admitted = inspect_controls(runs, (1, 2, 3, 4))
+    assert files.count(runs / "pmetpara.txt") == 1
     with pytest.raises(RuntimeError, match="Forest hillslopes failed") as error:
-        model.hillslopes([4, 2, 1, 3], admitted=inspect_controls(runs, (1, 2, 3, 4)))
+        model.hillslopes([4, 2, 1, 3], admitted=admitted)
+    assert files.count(runs / "pmetpara.txt") == 2
     assert "p1.run.toml" in str(error.value)
     assert "p3.run.toml" in str(error.value)
     assert "selected=4 attempted=4 succeeded=2 failed=2 unattempted=0 published=false" in str(error.value)
@@ -332,6 +356,7 @@ def test_generation_requires_verified_join(tmp_path, monkeypatch):
         patch.setattr(forest, "digest", only_receipt)
         assert Wepp.has_run.fget(wepp)
         forest.check_skipped_stage(wepp, routed=True)
+        forest.load_generation(tmp_path, wepp=wepp, completed=True)
 
     # Detect same-size edits even after restoring mtime, and accept a byte-identical restore.
     for path in (output / "H1.hbp", receipt.parent / "ebe_pw0.parquet", summary):
@@ -347,6 +372,7 @@ def test_generation_requires_verified_join(tmp_path, monkeypatch):
     state = forest._state(tmp_path)
     data = forest._read(state)
     del data["record"]["identities"], data["routed_identities"], data["summary_identity"]
+    del data["input_identities"], data["watershed_identities"]
     forest._write(state, data)
     assert Wepp.has_run.fget(wepp)
     hill = output / "H1.hbp"

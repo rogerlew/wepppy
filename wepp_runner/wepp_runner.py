@@ -575,6 +575,12 @@ def _assert_binary_runtime_provenance(binary_path):
     if not forest and binary_path in _PROVENANCE_OK_BINARY_PATHS:
         return
 
+    _check_elf_runtime(binary_path, forest=forest)
+
+
+def _check_elf_runtime(binary_path, *, forest):
+    """Inspect library resolution after authenticating the selected executable."""
+
     if not _exists(binary_path):
         raise FileNotFoundError(f"WEPP binary does not exist: {binary_path}")
     if not os.access(binary_path, os.X_OK):

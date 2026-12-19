@@ -12,7 +12,7 @@ import time
 import uuid
 
 from wepp_runner import wepp_runner
-from wepp_runner.forest_controls import CHANNEL, OPTIONAL, input_identity, inspect_controls, make_control, write_control
+from wepp_runner.forest_controls import CHANNEL, OPTIONAL, input_identity, input_target, inspect_controls, make_control, write_control
 from wepp_runner.forest_release import RELEASE, digest
 from wepp_runner.wepp_rs_runner import WATERSHED_TABLES, ForestRunner, Generation, file_identity, retained_report
 
@@ -294,15 +294,20 @@ def _read(state):
     return data
 
 
-def _check_inputs(state, inputs):
-    current = {}
+def _check_inputs(state, inputs, previous=None):
     runs = state.parent / "runs"
     if runs.is_symlink() or not inputs:
         raise ValueError("Missing Forest admission")
-    for name in inputs:
-        input_identity(runs.resolve(strict=True), name, current)
-    if current != inputs:
-        raise ValueError("Forest inputs changed during execution")
+    runs = runs.resolve(strict=True)
+    current = {}
+    for name, (relative, expected) in inputs.items():
+        target = input_target(runs, name)
+        if str(target.relative_to(runs)) != relative:
+            raise ValueError("Forest inputs changed during execution")
+        current[name] = file_identity(target)
+        if (previous is None or previous.get(name) != current[name]) and digest(target) != expected:
+            raise ValueError("Forest inputs changed during execution")
+    return current
 
 
 def check_skipped_stage(wepp, *, routed=False):
@@ -327,9 +332,9 @@ def load_generation(wd, *, wepp=None, routed=False, completed=False):
         _check_job(wepp, generation.ids, attempt=data["attempt"])
         if data["mapping"] != _mapping(wepp, generation.ids):
             raise ValueError("Forest project mapping changed")
-        _check_inputs(state, data["inputs"])
+        _check_inputs(state, data["inputs"], data.get("input_identities"))
         if routed or completed:
-            _check_inputs(state, data["watershed_inputs"])
+            _check_inputs(state, data["watershed_inputs"], data.get("watershed_identities"))
     if routed or completed:
         if set(data["routed"]) != WATERSHED_TABLES:
             raise ValueError("Incomplete Forest watershed publication")
@@ -454,9 +459,9 @@ def run_hills(wepp, workers):
     attempt = _check_job(wepp, ids, inputs=admitted["files"], role="hills")
     _retire_hills(wepp, runner, admitted)
     result = runner.hillslopes(ids, admitted=admitted)
-    _check_inputs(state, admitted["files"])
+    input_ids = _check_inputs(state, admitted["files"])
     _write(state, dict(record=asdict(result), release=RELEASE, hillslope_threads=runner.threads,
-                       inputs=admitted["files"],
+                       inputs=admitted["files"], input_identities=input_ids,
                        diagnostics={name: digest(runner.runs / name) for name in admitted["diagnostics"]},
                        mapping=mapping, attempt=attempt or uuid.uuid4().hex))
 
@@ -492,11 +497,12 @@ def run_watershed(wepp):
             (runner.output / "interchange" / name).unlink()
     identities = {}
     routed = runner.watershed(generation, admitted=admitted, identities=identities)
-    _check_inputs(state, admitted["files"])
+    input_ids = _check_inputs(state, admitted["files"])
     if _read(state)["attempt"] != data["attempt"]:
         raise ValueError("Superseded Forest run")
     data.pop("completed", None)
-    data.update(routed=routed, routed_identities=identities, watershed_inputs=admitted["files"])
+    data.update(routed=routed, routed_identities=identities,
+                watershed_inputs=admitted["files"], watershed_identities=input_ids)
     _write(state, data)
     return True, time.monotonic() - start
 

@@ -40,12 +40,12 @@ def verify_files(directory: Path) -> dict:
 
 
 def verify_pair(directory: Path) -> tuple[Path, Path]:
-    from .wepp_runner import _assert_binary_runtime_provenance
+    from .wepp_runner import _check_elf_runtime
 
     features = verify_files(directory)
     roles = (directory / RELEASE, directory / (RELEASE + "_hill"))
     for binary in roles:
-        _assert_binary_runtime_provenance(str(binary))
+        _check_elf_runtime(str(binary.absolute()), forest=True)
     for binary in roles:
         proc = subprocess.run([binary, "capabilities", "--json"], capture_output=True,
                               check=True, timeout=10, env={})
