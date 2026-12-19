@@ -2531,3 +2531,13 @@ def test_group_jwt_configuration_error_keeps_recovery_message(load_secure_browse
     assert 'operator' in response.text
     assert 'private-jwt-configuration-detail' not in response.text
     assert response.json()['request_id']
+
+
+def test_count_stream_reauthorizes_private_run(tmp_path, load_secure_browse):
+    _touch(tmp_path / "folder" / "private.txt", "private")
+    browse = load_secure_browse({"run-private": tmp_path}, SITE_PREFIX="/weppcloud")
+    url = "/weppcloud/runs/run-private/cfg/browse/?_browse_counts=1"
+    with TestClient(browse.create_app()) as client:
+        response = client.get(url, follow_redirects=False)
+        assert response.status_code == 302
+        assert "folder" not in response.text

@@ -4,12 +4,27 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import math
 import os
 from os.path import basename
+from time import monotonic
 from urllib.parse import quote, urlencode
 
 from markupsafe import Markup
+
+from .counts import count_response
+
+_logger = logging.getLogger(__name__)
+
+
+def _log_slow_scan(runid, wd, path, phase, started):
+    elapsed = monotonic() - started
+    if elapsed > 5:
+        _logger.warning(
+            "Slow Browse run=%r directory=%r phase=%s elapsed=%.3fs",
+            runid, os.path.relpath(path, wd), phase, elapsed,
+        )
 
 
 def _normalize_nodir_request(env, subpath: str, *, filter_pattern_default: str) -> tuple[str, str]:
@@ -88,18 +103,23 @@ async def _browse_nodir_directory(
 ):
     if not env._validate_filter_pattern(nodir_filter):
         env.abort(400, f"Invalid filter pattern: {nodir_filter}")
+    page = request.args.get('page', 1, type=int)
+
+    def read_page():
+        return env._nodir_entries_to_page(
+            env.nodir_listdir(nodir_target),
+            filter_pattern=nodir_filter,
+            page=page,
+            page_size=env.MAX_FILE_LIMIT,
+        )
+
+    started = monotonic()
     try:
-        nodir_entries = env.nodir_listdir(nodir_target)
+        page_entries, total_items = await asyncio.to_thread(read_page)
     except env.NoDirError as err:
         env._raise_nodir_http_exception(err)
-    page = request.args.get('page', 1, type=int)
-    page_entries, total_items = env._nodir_entries_to_page(
-        nodir_entries,
-        filter_pattern=nodir_filter,
-        page=page,
-        page_size=env.MAX_FILE_LIMIT,
-    )
     virtual_path = os.path.abspath(os.path.join(wd, nodir_rel_path))
+    _log_slow_scan(runid, wd, virtual_path, "nodir", started)
     return await env.browse_response(
         virtual_path,
         runid,
@@ -239,6 +259,9 @@ async def _handle_nodir_tree(
             is_admin=is_admin,
         )
 
+    if request.args.get("_browse_counts") == "1":
+        env.abort(400, "Directory counts require a directory.")
+
     # Prefer the standard file renderer for materialized files under NoDir roots.
     # This keeps markdown, table previews, and typed renderers consistent with
     # non-NoDir browse paths.
@@ -304,6 +327,8 @@ async def _handle_regular_tree(
     env._assert_within_root(wd, full_path)
     env._assert_target_within_allowed_roots(wd, full_path, allow_recorder=allow_recorder)
     if os.path.isfile(full_path):
+        if request.args.get("_browse_counts") == "1":
+            env.abort(400, "Directory counts require a directory.")
         return await env.browse_response(full_path, runid, wd, request, config)
 
     dir_path, filter_pattern = _resolve_regular_directory_path(
@@ -549,36 +574,20 @@ async def _render_directory_response(
     parquet_filters_enabled: bool,
     parquet_filter_payload: str | None,
 ):
-    breadcrumbs = _build_breadcrumbs_html(
-        env,
-        runid=runid,
-        wd=wd,
-        path=path,
-        filter_pattern=filter_pattern,
-        base_browse_url=base_browse_url,
-        query_suffix=query_suffix,
-    )
     page = request.args.get('page', 1, type=int)
-    listing_html, total_items, using_manifest = await env.html_dir_list(
-        path,
-        runid,
-        wd,
-        # URL.path reparses decoded '?'/'#' as URL syntax; ASGI retains the
-        # complete decoded filesystem path for exactly-once segment encoding.
-        request.scope['path'],
-        diff_wd,
-        base_query,
-        page=page,
-        page_size=env.MAX_FILE_LIMIT,
-        filter_pattern=filter_pattern,
-        sort_by=sort_by,
-        sort_order=sort_order,
-        hide_mixed_nodir=hide_mixed_nodir,
-        page_entries_override=page_entries_override,
-        total_items_override=total_items_override,
-        using_manifest_override=using_manifest_override,
-        excluded_names=excluded_names,
-    )
+    if page_entries_override is None:
+        started = monotonic()
+        entries, total_items, using_manifest = await env.get_page_entries(
+            wd, path, page=page, page_size=env.MAX_FILE_LIMIT,
+            filter_pattern=filter_pattern, sort_by=sort_by, sort_order=sort_order,
+            hide_mixed_nodir=hide_mixed_nodir, excluded_names=excluded_names,
+            include_counts=False,
+        )
+        _log_slow_scan(runid, wd, path, "listing", started)
+    else:
+        entries = page_entries_override
+        total_items = total_items_override if total_items_override is not None else len(entries)
+        using_manifest = bool(using_manifest_override)
 
     redirect_response, total_pages = _normalize_page_or_redirect(
         env,
@@ -589,6 +598,25 @@ async def _render_directory_response(
     if redirect_response is not None:
         return redirect_response
 
+    if request.args.get("_browse_counts") == "1":
+        return count_response(
+            wd=wd, directory=path, entries=entries, runid=runid, request=request,
+        )
+
+    breadcrumbs = _build_breadcrumbs_html(
+        env,
+        runid=runid,
+        wd=wd,
+        path=path,
+        filter_pattern=filter_pattern,
+        base_browse_url=base_browse_url,
+        query_suffix=query_suffix,
+    )
+    # ASGI retains decoded '?' and '#' in filesystem names.
+    listing_html = await asyncio.to_thread(
+        env.html_dir_list, path, wd, request.scope['path'], diff_wd, base_query, entries,
+        filter_pattern=filter_pattern, sort_by=sort_by, sort_order=sort_order,
+    )
     pages = _pages_to_show(total_pages=total_pages, page=page)
     pagination_html = _build_pagination_html(env, request=request, page=page, pages_to_show=pages)
     showing_text = _build_showing_text(env, total_items=total_items, page=page, using_manifest=using_manifest)

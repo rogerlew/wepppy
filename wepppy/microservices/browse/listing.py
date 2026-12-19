@@ -558,7 +558,7 @@ def _scan_directory_snapshot(
     return entries, len(entries)
 
 
-async def _format_page_entries(entries: list[dict], directory: str) -> list[tuple]:
+async def _format_page_entries(entries: list[dict], directory: str, *, include_counts: bool = True) -> list[tuple]:
     if not entries:
         return []
 
@@ -579,7 +579,8 @@ async def _format_page_entries(entries: list[dict], directory: str) -> list[tupl
 
         if is_dir:
             hr_value = ""
-            dir_indices.append((index, _join(directory, name)))
+            if include_counts:
+                dir_indices.append((index, _join(directory, name)))
         else:
             hr_value = _format_human_size(entry["size_bytes"])
 
@@ -714,9 +715,11 @@ async def get_page_entries(
     sort_order: str = "asc",
     hide_mixed_nodir: bool = False,
     excluded_names: frozenset[str] = frozenset(),
+    *,
+    include_counts: bool = True,
 ):
     """List directory contents with pagination and optional filtering."""
-    skip_manifest = MANIFEST_CACHE_UNSTABLE
+    skip_manifest = MANIFEST_CACHE_UNSTABLE or not include_counts
     if hide_mixed_nodir:
         skip_manifest = skip_manifest or bool(_mixed_nodir_roots(str(wd)))
     if excluded_names:
@@ -753,9 +756,11 @@ async def get_page_entries(
         hide_mixed_nodir,
         excluded_names,
     )
-    page_entries = await _format_page_entries(entries[start_index:end_index], directory)
+    page_entries = await _format_page_entries(
+        entries[start_index:end_index], directory, include_counts=include_counts,
+    )
     elapsed = loop.time() - start_time
-    if elapsed > 5:
+    if include_counts and elapsed > 5:
         _logger.warning(
             "browse.get_page_entries() completed after %.1f seconds; large directories may impact responsiveness.",
             elapsed,
@@ -774,44 +779,13 @@ def _url_segment(name: str) -> str:
     return quote(name, safe="")
 
 
-async def html_dir_list(
-    _dir,
-    runid,
-    wd,
-    request_path,
-    diff_wd,
-    base_query,
-    page=1,
-    page_size=MAX_FILE_LIMIT,
-    filter_pattern="",
-    sort_by: str = "name",
-    sort_order: str = "asc",
-    hide_mixed_nodir: bool = False,
-    page_entries_override: list[tuple] | None = None,
-    total_items_override: int | None = None,
-    using_manifest_override: bool | None = None,
-    excluded_names: frozenset[str] = frozenset(),
+def html_dir_list(
+    _dir, wd, request_path, diff_wd, base_query, page_entries,
+    *, filter_pattern="", sort_by="name", sort_order="asc",
 ):
+    """Render only the selected rows. Child counts arrive separately."""
     _padding = " "
     s = []
-
-    base_query = base_query or {}
-    if page_entries_override is not None:
-        page_entries = page_entries_override
-        total_items = total_items_override if total_items_override is not None else len(page_entries_override)
-        using_manifest = bool(using_manifest_override)
-    else:
-        page_entries, total_items, using_manifest = await get_page_entries(
-            wd,
-            _dir,
-            page,
-            page_size,
-            filter_pattern,
-            sort_by,
-            sort_order,
-            hide_mixed_nodir=hide_mixed_nodir,
-            excluded_names=excluded_names,
-        )
 
     # The request adapter exposes a decoded path; encode it once before URL assembly.
     request_path = quote(request_path, safe="/")
@@ -876,18 +850,19 @@ async def html_dir_list(
 
         if is_dir:
             file_link = entry_url
-            item_count = entry[3]
+            item_count = Markup(
+                '<span data-directory-count="{}" title="Item count unavailable">       —      </span>'
+            ).format(_url_segment(_file))
             sym_target = entry[5]
-            item_pad = get_pad(8 - len(item_count.split()[0]))
             end_pad = " " * 32
             dir_href = f"{file_link}/"
             if query_suffix:
                 dir_href = f"{dir_href}{query_suffix}"
             row_html = (
                 _padding
-                + Markup('{} <a href="{}"><b>{}{}</b></a>{} {}{}{}{}  \n').format(
+                + Markup('{} <a href="{}"><b>{}{}</b></a>{} {}{}{}  \n').format(
                     _tree_char, dir_href, _file, ts_pad, last_modified_time,
-                    item_pad, item_count, end_pad, sym_target,
+                    item_count, end_pad, sym_target,
                 )
             )
         else:
@@ -980,4 +955,4 @@ async def html_dir_list(
             row_html = Markup('<span class="odd-row">{}</span>').format(row_html)
         s.append(row_html)
 
-    return Markup("").join(s), total_items, using_manifest
+    return Markup("").join(s)
