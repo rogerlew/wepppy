@@ -3,7 +3,6 @@ from __future__ import annotations
 import json
 import time
 from pathlib import Path
-from types import SimpleNamespace
 
 import pyarrow as pa
 import pyarrow.parquet as pq
@@ -194,99 +193,27 @@ def test_activate_query_engine_reuses_existing_catalog(tmp_path: Path) -> None:
     assert catalog_path.stat().st_mtime > initial_mtime
 
 
-def test_activate_query_engine_run_interchange_propagates_pass_family(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    output_dir = tmp_path / "wepp" / "output"
-    output_dir.mkdir(parents=True, exist_ok=True)
+@pytest.mark.parametrize("manifest", [None, b"broken", b'{"major":99,"minor":0}', b'{"major":1,"minor":2}'])
+@pytest.mark.parametrize("text_only", [True, False])
+def test_activation_preserves_wepp_artifacts(tmp_path, manifest, text_only, monkeypatch):
+    output = tmp_path / "wepp/output"
+    output.mkdir(parents=True)
+    (output / "loss_pw0.txt").write_bytes(b"old output")
+    tables = output / "interchange"
+    if not text_only:
+        _write_parquet(tables / "H.wat.parquet", pa.table({"Q": [0.0]}))
+        if manifest:
+            (tables / "interchange_version.json").write_bytes(manifest)
+    def inventory():
+        return {p: p.read_bytes() if p.is_file() else None for p in output.rglob("*")}
 
-    calls: list[tuple[str, str]] = []
-
-    monkeypatch.setattr(
-        "wepppy.nodb.core.climate.Climate.getInstance",
-        lambda _wd: SimpleNamespace(calendar_start_year=2007, is_single_storm=False),
-    )
-    monkeypatch.setattr(
-        "wepppy.nodb.core.wepp.Wepp.getInstance",
-        lambda _wd: SimpleNamespace(pass_family="hbp"),
-    )
-    monkeypatch.setattr(
-        "wepppy.wepp.interchange.run_wepp_hillslope_interchange",
-        lambda _path, **kwargs: calls.append(("hill", kwargs["pass_family"])),
-    )
-    monkeypatch.setattr(
-        "wepppy.wepp.interchange.run_wepp_watershed_interchange",
-        lambda _path, **kwargs: calls.append(("watershed", kwargs["pass_family"])),
-    )
-    monkeypatch.setattr(
-        "wepppy.wepp.interchange.generate_interchange_documentation",
-        lambda _path: None,
-    )
-    monkeypatch.setattr(
-        "wepppy.wepp.interchange.needs_major_refresh",
-        lambda _path: True,
-    )
-    monkeypatch.setattr(
-        "wepppy.wepp.interchange.remove_incompatible_interchange",
-        lambda _path: None,
-    )
-
-    activate_query_engine(tmp_path, run_interchange=True, force_refresh=True)
-
-    assert calls == [("hill", "hbp"), ("watershed", "hbp")]
-
-
-def test_activate_query_engine_run_interchange_does_not_suppress_failures(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    output_dir = tmp_path / "wepp" / "output"
-    output_dir.mkdir(parents=True, exist_ok=True)
-
-    monkeypatch.setattr(
-        "wepppy.nodb.core.climate.Climate.getInstance",
-        lambda _wd: SimpleNamespace(calendar_start_year=2007, is_single_storm=False),
-    )
-    monkeypatch.setattr(
-        "wepppy.nodb.core.wepp.Wepp.getInstance",
-        lambda _wd: SimpleNamespace(pass_family="legacy_ascii"),
-    )
-    monkeypatch.setattr(
-        "wepppy.wepp.interchange.run_wepp_hillslope_interchange",
-        lambda *_args, **_kwargs: (_ for _ in ()).throw(RuntimeError("deterministic failure")),
-    )
-    monkeypatch.setattr(
-        "wepppy.wepp.interchange.needs_major_refresh",
-        lambda _path: True,
-    )
-    monkeypatch.setattr(
-        "wepppy.wepp.interchange.remove_incompatible_interchange",
-        lambda _path: None,
-    )
-
-    with pytest.raises(RuntimeError, match="deterministic failure"):
-        activate_query_engine(tmp_path, run_interchange=True, force_refresh=True)
-
-
-def test_activate_query_engine_rejects_unsupported_pass_family(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    output_dir = tmp_path / "wepp" / "output"
-    output_dir.mkdir(parents=True, exist_ok=True)
-
-    monkeypatch.setattr(
-        "wepppy.nodb.core.climate.Climate.getInstance",
-        lambda _wd: SimpleNamespace(calendar_start_year=2007, is_single_storm=False),
-    )
-    monkeypatch.setattr(
-        "wepppy.nodb.core.wepp.Wepp.getInstance",
-        lambda _wd: SimpleNamespace(pass_family="auto"),
-    )
-
-    with pytest.raises(ValueError, match="pass_family must be 'legacy_ascii' or 'hbp'"):
-        activate_query_engine(tmp_path, run_interchange=True, force_refresh=True)
+    before = inventory()
+    for stage in ("hillslope", "watershed"):
+        monkeypatch.setattr(f"wepppy.wepp.interchange.run_wepp_{stage}_interchange",
+                            lambda *a, **k: pytest.fail("activation invoked a converter"))
+    for force in (False, True):
+        activate_query_engine(tmp_path, run_interchange=True, force_refresh=force)
+        assert inventory() == before
 
 
 @pytest.mark.parametrize(

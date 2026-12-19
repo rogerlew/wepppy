@@ -19,7 +19,6 @@ from wepppy.observability.safe_logging import current_profile
 from wepppy.observability.secret_profiles import WORKER
 
 import os
-import shutil
 from pathlib import Path
 from typing import Optional
 
@@ -59,7 +58,7 @@ def migrate_run_interchange(run_dir: str, force: bool = False) -> None:
     
     if interchange_dir.exists() and version_file.exists() and not force:
         print(f"✓ Interchange already exists: {interchange_dir}")
-        print(f"  (Use --force to regenerate)")
+        print(f"  (Existing results are preserved, including with --force)")
         return
     
     print(f"🔍 Migrating run: {run_dir}")
@@ -86,7 +85,7 @@ def migrate_run_interchange(run_dir: str, force: bool = False) -> None:
         start_year: Optional[int] = climate.calendar_start_year
         baseflow_opts = wepp.baseflow_opts
         is_single_storm = climate.is_single_storm
-        delete_after_interchange = wepp.delete_after_interchange
+        delete_after_interchange = False
     except Exception as e:
         print(safe_text(f"❌ Failed to load run configuration: {e}", source_profile=current_profile(WORKER)))
         return
@@ -125,14 +124,13 @@ def migrate_run_interchange(run_dir: str, force: bool = False) -> None:
         print(f"⚠️  Missing watershed outputs: {', '.join(missing)}")
         print(f"   Will only generate hillslope interchange")
     
-    # Backup existing interchange if forcing regeneration
-    if force and interchange_dir.exists():
-        backup_dir = interchange_dir.with_suffix('.bak')
-        if backup_dir.exists():
-            shutil.rmtree(backup_dir)
-        shutil.move(str(interchange_dir), str(backup_dir))
-        print(f"📦 Backed up existing interchange to: {backup_dir}")
-    
+    from wepppy.wepp.interchange.versioning import require_migration_target
+    try:
+        require_migration_target(interchange_dir)
+    except ValueError as exc:
+        print(str(exc))
+        return
+
     # Run hillslope interchange
     # Single storm runs don't produce .loss.dat, .soil.dat, or .wat.dat files
     try:

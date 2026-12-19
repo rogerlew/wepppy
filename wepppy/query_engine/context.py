@@ -108,7 +108,7 @@ def resolve_run_context(
             - explicit relative paths (e.g., ``_pups/omni/scenarios/mulch_30_sbs_map`` or
               ``rhessys/scenarios/S1``)
         auto_activate: When True, trigger `activate_query_engine` if needed.
-        run_interchange: When auto-activating, whether to generate interchange outputs.
+        run_interchange: Compatibility argument. Auto-activation only discovers existing files.
         force_refresh: When auto-activating, force a catalog rebuild.
 
     Returns:

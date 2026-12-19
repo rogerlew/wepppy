@@ -95,6 +95,8 @@ def run_interchange_migration(runid: str, wepp_output_subpath: Optional[str] = N
             )
             return False
 
+        from wepppy.wepp.interchange.versioning import require_migration_target
+        require_migration_target(wepp_output_dir / "interchange")
         climate = Climate.getInstance(wd)
         wepp = Wepp.getInstance(wd)
         is_single_storm = climate.is_single_storm

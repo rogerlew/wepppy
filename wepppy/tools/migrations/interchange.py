@@ -6,7 +6,6 @@ from wepppy.observability.safe_traceback import safe_text
 from wepppy.observability.safe_logging import current_profile
 from wepppy.observability.secret_profiles import WORKER
 
-import shutil
 from pathlib import Path
 from typing import Tuple
 
@@ -28,11 +27,11 @@ def migrate_interchange(wd: str, *, force: bool = False, dry_run: bool = False) 
     """
     Generate WEPP interchange Parquet files.
 
-    Idempotent: regenerates if missing or force=True.
+    Idempotent: regenerates only into an empty target.
 
     Args:
         wd: Working directory path
-        force: If True, regenerate even if interchange exists
+        force: If True, recheck eligibility without displacing existing results
         dry_run: If True, report but don't modify
 
     Returns:
@@ -93,7 +92,7 @@ def migrate_interchange(wd: str, *, force: bool = False, dry_run: bool = False) 
         start_year = climate.calendar_start_year
         baseflow_opts = wepp.baseflow_opts
         is_single_storm = climate.is_single_storm
-        delete_after_interchange = wepp.delete_after_interchange
+        delete_after_interchange = False
         pass_family = _normalize_pass_family(getattr(wepp, "pass_family", PASS_FAMILY_LEGACY_ASCII))
     except Exception as exc:
         return False, safe_text(f"Failed to load run configuration: {exc}", source_profile=current_profile(WORKER))
@@ -110,12 +109,12 @@ def migrate_interchange(wd: str, *, force: bool = False, dry_run: bool = False) 
         for f in required_files
     )
 
-    # Backup existing interchange if forcing
-    if force and interchange_dir.exists():
-        backup_dir = interchange_dir.with_suffix(".bak")
-        if backup_dir.exists():
-            shutil.rmtree(backup_dir)
-        shutil.move(str(interchange_dir), str(backup_dir))
+    from wepppy.wepp.interchange.versioning import require_migration_target
+    try:
+        require_migration_target(interchange_dir)
+    except ValueError as exc:
+        return False, str(exc)
+
 
     generated = []
 

@@ -69,3 +69,18 @@ def test_annual_chemistry_preserves_independent_valid_measures(tmp_path):
         assert "vertical_n" not in result[year]
         assert "vertical_p" not in result[year]
         assert result[year]["runoff_p"] == 365
+
+
+def test_native_fluxes_do_not_double_count_detail_or_fill_unrequested_values(tmp_path):
+    path = tmp_path / "H.wq.daily.parquet"
+    rows = []
+    for index in range(366):
+        for level in ("hillslope", "ofe", "soil_layer"):
+            rows.append(dict(date=date(2020, 1, 1) + timedelta(days=index), wepp_id=2, level=level,
+                             area_ha=3.0, sediment_p=1.0, runoff_n=0.0, runoff_p=1.0 if index else None))
+    table = pa.Table.from_pylist(rows).replace_schema_metadata(
+        {"wq_schema": "wepp-forest-wq-daily-v2", "schema_version": "2"})
+    pq.write_table(table, path)
+    assert chemistry_series(path, {2}) == {2: {2020: {"area_ha": 3.0, "sediment_p": 366.0, "runoff_n": 0.0}}}
+    pq.write_table(table.slice(1), path)
+    assert chemistry_series(path, {2}) == {}

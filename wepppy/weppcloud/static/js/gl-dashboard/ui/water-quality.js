@@ -49,7 +49,7 @@ export function createWaterQuality({ ctx, getState, subscribe, query, applyLayer
   toggle.name = 'subcatchment-overlay';
   toggle.id = 'gl-wq-map';
   const paths = ctx.waterQualityTargets;
-  const data = createWaterQualityData(query, ctx.flowDuration?.queryScenarioPath);
+  const data = createWaterQualityData(query, ctx.flowDuration?.queryScenarioPath, ctx.nativeWq);
   const map = viewControls(element('div'), 'wepp-wq-map-stat', refreshMap);
   map.root.id = 'gl-wq-map-options';
   map.root.hidden = true;

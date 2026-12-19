@@ -91,7 +91,28 @@ export function summarizeYears(annual, years, statistic) {
   return results;
 }
 
-export function createWaterQualityData(query, queryScenarioPath) {
+function nativeAnnualPayload(year, measure) {
+  const all = year === 'all';
+  if (!measures.includes(measure) || (!all && (!Number.isInteger(year) || year < 1 || year > 9999))) {
+    throw new WaterQualityReadError('Invalid chemistry selection.');
+  }
+  const filters = [{ column: 'level', op: '=', value: 'hillslope' }];
+  if (!all) {
+    const y = String(year).padStart(4, '0');
+    filters.push({ column: 'date', op: 'BETWEEN', value: [y + '-01-01', y + '-12-31'] });
+  }
+  const days = all
+    ? '(CASE WHEN year(date) % 4 = 0 AND (year(date) % 100 != 0 OR year(date) % 400 = 0) THEN 366 ELSE 365 END)'
+    : daysIn(year);
+  const key = measure.key;
+  const sql = 'CASE WHEN count(*) = ' + days + ' AND count(DISTINCT date) = count(*) AND count(' +
+    key + ') = count(*) AND count(area_ha) = count(*) AND min(area_ha) > 0 AND min(area_ha) = max(area_ha)' +
+    ' THEN sum(' + key + ') END';
+  return { datasets: [dataset], columns: all ? ['wepp_id', 'year(date) AS yr'] : ['wepp_id'],
+    group_by: all ? ['wepp_id', 'year(date)'] : ['wepp_id'], filters, aggregations: [{ sql, alias: 'flux' }] };
+}
+
+export function createWaterQualityData(query, queryScenarioPath, native = {}) {
   const cache = new Map();
   function once(key, load) {
     if (!cache.has(key)) cache.set(key, load().catch(error => { cache.delete(key); throw error; }));
@@ -114,7 +135,8 @@ export function createWaterQualityData(query, queryScenarioPath) {
   function years(path) {
     return once(JSON.stringify(['years', path]), async () => {
       const rows = await records(path, { datasets: [dataset], columns: ['year(date) AS yr'],
-        group_by: ['year(date)'], filters: [{ column: 'soil_layer', op: '=', value: 1 }],
+        group_by: ['year(date)'], filters: Object.hasOwn(native, path)
+          ? [{ column: 'level', op: '=', value: 'hillslope' }] : [{ column: 'soil_layer', op: '=', value: 1 }],
         aggregations: [{ sql: 'count(DISTINCT date)', alias: 'days' }] });
       return rows.filter(r => r.days === daysIn(r.yr)).map(r => r.yr).sort((a, b) => a - b);
     });
@@ -135,6 +157,13 @@ export function createWaterQualityData(query, queryScenarioPath) {
       return result;
     });
   }
+  async function annualRows(path, year, measure) {
+    if (Object.hasOwn(native, path)) {
+      if (!native[path].includes(measure.key)) return [];
+      return records(path, nativeAnnualPayload(year, measure));
+    }
+    return records(path, annualPayload(await shape(path), year, measure));
+  }
   function values(path, year, measure) {
     return once(JSON.stringify(['values', path, year, measure.key]), async () => {
       const period = cache.get(JSON.stringify(['annual', path, measure.key]));
@@ -145,13 +174,13 @@ export function createWaterQualityData(query, queryScenarioPath) {
         }
         return values;
       }
-      const rows = await records(path, annualPayload(await shape(path), year, measure));
+      const rows = await annualRows(path, year, measure);
       return new Map(rows.filter(row => Number.isFinite(row.flux)).map(row => [row.wepp_id, row.flux]));
     });
   }
   async function periodValues(path, years, measure, statistic) {
     const annual = await once(JSON.stringify(['annual', path, measure.key]), async () => {
-      const rows = await records(path, annualPayload(await shape(path), 'all', measure));
+      const rows = await annualRows(path, 'all', measure);
       const byHill = new Map();
       for (const row of rows) {
         if (!byHill.has(row.wepp_id)) byHill.set(row.wepp_id, new Map());

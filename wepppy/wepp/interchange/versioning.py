@@ -40,7 +40,7 @@ class Version:
         try:
             major = int(payload["major"])
             minor = int(payload["minor"])
-        except (KeyError, ValueError) as exc:
+        except (KeyError, TypeError, ValueError, OverflowError) as exc:
             raise ValueError(f"Invalid version payload: {payload}") from exc
         return cls(major=major, minor=minor)
 
@@ -112,6 +112,26 @@ def needs_major_refresh(interchange_dir: Path, *, version: Version = INTERCHANGE
         LOGGER.debug("No interchange manifest present at %s; forcing rebuild", interchange_dir)
         return True
     return stored.major != version.major
+
+
+def require_migration_target(interchange_dir: Path) -> None:
+    """Migration must not displace existing results, even on a forced retry."""
+    if (interchange_dir.parent.is_symlink() or interchange_dir.is_symlink()
+            or (interchange_dir.exists() and any(interchange_dir.iterdir()))):
+        raise ValueError("Preserving existing interchange. Migrate verified Fortran sources in a fresh directory.")
+
+
+def require_conversion_target(interchange_dir: Path) -> None:
+    """Permit fresh Fortran output or compatible additions, never native replacement."""
+    if interchange_dir.is_symlink():
+        raise ValueError("Interchange conversion requires a real directory")
+    if not interchange_dir.exists() or not any(interchange_dir.iterdir()):
+        return
+    native = ("H.reporting.json", "H.peak.parquet", "H.wat.annual.parquet")
+    if (any((interchange_dir / name).exists() for name in native)
+            or manifest_path(interchange_dir).is_symlink() or needs_major_refresh(interchange_dir)):
+        raise ValueError("Preserving native or incompatible interchange. Restore verified results "
+                         "or explicitly migrate complete Fortran sources in a fresh directory.")
 
 
 def remove_incompatible_interchange(interchange_dir: Path, *, version: Version = INTERCHANGE_VERSION) -> bool:

@@ -7,6 +7,7 @@ import importlib.util
 import sys
 
 import pyarrow as pa
+import pytest
 
 
 def _load_versioning_module():
@@ -93,3 +94,33 @@ def test_remove_incompatible_interchange(tmp_path: Path) -> None:
     removed = remove_incompatible_interchange(target_dir)
     assert removed
     assert not target_dir.exists()
+
+
+@pytest.mark.parametrize("manifest", [None, "bad", '{"major":99,"minor":0}', '{"major":null,"minor":0}'])
+def test_conversion_rejects_uncertain_results_without_removal(tmp_path, manifest):
+    _versioning.require_conversion_target(tmp_path)
+    source = tmp_path / "H.wat.parquet"
+    source.write_bytes(b"only surviving output")
+    if manifest:
+        _versioning.manifest_path(tmp_path).write_text(manifest)
+    with pytest.raises(ValueError, match="Preserving"):
+        _versioning.require_conversion_target(tmp_path)
+    write_version_manifest(tmp_path)
+    (tmp_path / "H.reporting.json").write_text("{}")
+    with pytest.raises(ValueError, match="Preserving"):
+        _versioning.require_conversion_target(tmp_path)
+    assert source.read_bytes() == b"only surviving output"
+
+
+def test_migration_refuses_occupied_or_linked_directory(tmp_path):
+    target = tmp_path / "interchange"
+    _versioning.require_migration_target(target)
+    target.mkdir()
+    saved = target / "unrelated.parquet"
+    saved.write_bytes(b"preserve")
+    link = tmp_path / "link"
+    link.symlink_to(target)
+    for path in (target, link):
+        with pytest.raises(ValueError, match="Preserving"):
+            _versioning.require_migration_target(path)
+    assert saved.read_bytes() == b"preserve"

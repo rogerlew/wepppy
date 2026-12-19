@@ -4,6 +4,7 @@ from math import isfinite
 from pathlib import Path
 
 import duckdb
+import pyarrow.parquet as pq
 
 
 # Keep the field definitions aligned with ADR-0163 and GL Dashboard.
@@ -71,13 +72,40 @@ def _summary_query() -> str:
     """
 
 
+def _native_summary(columns: list[str]) -> str:
+    # Native means already include OFE area weighting. Details repeat contributions.
+    sums = [
+        f"CASE WHEN count({key}) = count(*) THEN sum({key}) END" if key in columns else "NULL"
+        for key in _MEASURES
+    ]
+    return f"""
+        SELECT wepp_id, year(date) AS yr, min(area_ha), {', '.join(sums)}
+        FROM read_parquet(?)
+        WHERE wepp_id = ANY(?) AND level = 'hillslope'
+        GROUP BY wepp_id, yr
+        HAVING count(*) = dayofyear(make_date(yr, 12, 31))
+           AND count(DISTINCT date) = count(*) AND count(area_ha) = count(*)
+           AND min(area_ha) = max(area_ha) AND min(area_ha) > 0 AND isfinite(min(area_ha))
+    """
+
+
 def chemistry_series(path: Path, hills: set[int]) -> dict[int, dict[int, dict[str, float]]]:
     """Return complete fluxes (kg/ha) and modeled area (ha) per hillslope and year."""
     if not hills or not path.is_file():
         return {}
     result: dict[int, dict[int, dict[str, float]]] = {}
+    schema = pq.read_schema(path)
+    metadata = schema.metadata or {}
+    if "level" in schema.names or b"wq_schema" in metadata:
+        if (metadata.get(b"wq_schema") != b"wepp-forest-wq-daily-v2"
+                or metadata.get(b"schema_version") != b"2"
+                or not {"level", "date", "area_ha", "wepp_id"}.issubset(schema.names)):
+            return {}
+        query = _native_summary(schema.names)
+    else:
+        query = _summary_query()
     with duckdb.connect(config={"threads": 4}) as con:
-        rows = con.execute(_summary_query(), [str(path), sorted(hills)]).fetchall()
+        rows = con.execute(query, [str(path), sorted(hills)]).fetchall()
     for hill, year, area, *fluxes in rows:
         record = {"area_ha": area}
         record.update((name, value) for name, value in zip(_MEASURES, fluxes) if value is not None and isfinite(value))
