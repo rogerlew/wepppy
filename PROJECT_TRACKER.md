@@ -8,7 +8,7 @@ Active mitigation — [NOAA Atlas 14 worker TLS recovery](docs/work-packages/202
 
 Verified locally — [Blackwood Armored Bare selection](docs/work-packages/20261217_blackwood_outcrop/package.md).
 
-Qualification open — [WEPP-Forest Rust support in WEPP NoDb](docs/work-packages/20261217_wepp_forest_rs/package.md). [Candidate replays](docs/work-packages/20261217_wepp_forest_rs/artifacts/20261219_qualification.md) passed on synthetic inputs. Selection and beta retirement remain on hold.
+Qualification open — [WEPP-Forest Rust support in WEPP NoDb](docs/work-packages/20261217_wepp_forest_rs/package.md). [Candidate replays](docs/work-packages/20261217_wepp_forest_rs/artifacts/20261219_qualification.md) passed on synthetic inputs. [Forest deployment](docs/work-packages/20261217_wepp_forest_rs/artifacts/20261219_forest_development.md) includes WEPP Exec, Builder, both Palouse presets and retirement of the six WQ beta pairs.
 
 Verified locally — [Peridot synchronization](docs/work-packages/20261217_peridot_sync/package.md).
 

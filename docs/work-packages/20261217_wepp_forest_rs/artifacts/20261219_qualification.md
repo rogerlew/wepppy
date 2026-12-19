@@ -1,5 +1,7 @@
 # WEPP-Forest 1.2.1 application qualification, December 19 UTC
 
+**Historical candidate results.** See the [subsequent Forest deployment](20261219_forest_development.md) for the installed pair, current controls and live checks.
+
 **Hold selection and publication.** The task checkout contains a candidate and running integration code. The existing WEPP Exec and Builder inventory excludes it. Both Palouse defaults and all 24 beta files remain unchanged. No live deployment or remote ref changed. The operator excluded native soil-loss rasters on December 19. Native queues omit that job, and the loss resource returns 404 even when an old raster remains.
 
 ## Provenance

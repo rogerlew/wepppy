@@ -1,12 +1,12 @@
 # Tracker for WEPP-Forest Rust support
 
-**2026-12-19 03:38 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
+**2026-12-19 04:07 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
 
 ## Status
 
 Implementation started from 880119341 with planning merge 7a977c0ba. Forest 1.2.1 verified. [Reviewed checkpoint](artifacts/20261219_checkpoint_reviews.md) committed at 2c626fe0b1f7f1fbd58f03f081aa3559b36b4e7d before implementation.
 
-[Candidate qualification](artifacts/20261219_qualification.md) and [implementation reviews](artifacts/20261219_implementation_reviews.md). Keep selection closed. No beta removal.
+[Candidate qualification](artifacts/20261219_qualification.md) and [implementation reviews](artifacts/20261219_implementation_reviews.md). [Forest development deployment and checks](artifacts/20261219_forest_development.md). The normal WEPP Exec list and Builder include the installed pair. Both Palouse presets use Rust and the six beta pairs have been retired.
 
 ## Task board
 
@@ -16,9 +16,9 @@ Implementation started from 880119341 with planning merge 7a977c0ba. Forest 1.2.
 | Forest prerequisite | Forest | Public 261219 verified, including timing at 600 s. |
 | 1. Decide scope and contracts | Operator and WEPPpy | Done. R1–R12 reconciled against the published CLI and metadata. ADR-0183 and the reviewed checkpoint precede code. |
 | 2. Qualify native outputs | Forest, wepppyo3 and WEPPpy | Partial. Hourly, leap, daily, MOFE, both chemistry presets, consumer scans and direct numerical comparisons recorded. |
-| 3. Prepare and run | Runner and NoDb | Partial. Bundle 7bfbec682 and implementation d9918ef42. Controls, runner, provenance and queue validation exercised. Real preparation and selection open. |
-| 4. Wire reports and jobs | WEPPpy | Partial. eaff2b14c, 292feb043 and e8518bf5b. No-prep trees, catalog reads, chemistry, completion, migration and regression checks. Exports, concurrent recovery and browser acceptance open. |
-| 5. Accept | Independent reviewers and operator | Hold. Two independent implementation reviews. Base Disturbed publication drift stops broad gate. See the qualification record. |
+| 3. Prepare and run | Runner and NoDb | Partial. Bundle 7bfbec682 and implementation d9918ef42. Controls, runner, provenance and queue validation exercised. Verified selection, real preparation and reload on Forest. |
+| 4. Wire reports and jobs | WEPPpy | Partial. eaff2b14c, 292feb043 and e8518bf5b. No-prep trees, catalog reads, chemistry, completion, migration and regression checks. Browser reports, native downloads and GeoPackage verified. Additional export and recovery cases remain. |
+| 5. Accept | Independent reviewers and operator | In progress. Correctness and security reviews repeated for the installed pair. Base Disturbed publication drift stops broad gate. See the qualification record. |
 
 ## Decisions and risks
 
@@ -111,4 +111,4 @@ Implementation started from 880119341 with planning merge 7a977c0ba. Forest 1.2.
 
 ## Handoff
 
-Resume at [qualification](artifacts/20261219_qualification.md). Use the queue probe to reproduce the last successful trees. Exercise a fully delineated disposable project from Builder and existing project submissions through prepared workers, export and recovery. Keep the candidate out of discovery, retain all six WQ pairs and verify both parent and child Palouse workflows before moving the presets. Production changes remain separate.
+Start with the [Forest development evidence](artifacts/20261219_forest_development.md). Preserve the working selection and historical saved IDs. Continue the remaining parent and child, specialized export, mixed chemistry and interruption tests. The full-suite Disturbed failure is recorded separately.

@@ -1,6 +1,6 @@
 # `wepp_runner` a Python wrapper for running WEPP simulations.
 
-**Conformance pending.** The [Forest 1.2.1 contract](../docs/schemas/forest-native-contract.md#installation-and-choices) takes precedence for its scope. For Rust, the approved public release and paired runtime checks replace Fortran build and library requirements. Keep discovery closed through qualification.
+**Forest development integration.** The [Forest 1.2.1 contract](../docs/schemas/forest-native-contract.md#installation-and-choices) takes precedence for its scope. For Rust, the approved public release and paired runtime checks replace Fortran build and library requirements. On Forest, choose `wepp_forest_rs_261219` in WEPP Exec or Config Builder. Both Palouse Agriculture presets use this pair. Saved WQ beta choices remain visible for correction.
 
 
 ============================================================================
@@ -70,7 +70,7 @@ Implementation note:
 
 ### WEPP-WQ beta 6
 
-Both Palouse Agriculture presets select the beta 6 hillslope and watershed pair. The water-quality inputs use schema 1 TOML. The dated alias `wepp_261210` uses the same executable bytes with chemistry disabled in the sidecars. The HBP 2.1 reader is pinned to the digest in each released sidecar. Rebuild hillslopes, watershed and interchange together when upgrading an existing project. [Input format and migration](../docs/schemas/wepp-wq-contract.md#native-input-format)
+Before the Rust integration both Palouse Agriculture presets used the beta 6 pair. The water-quality inputs use schema 1 TOML. The dated alias `wepp_261210` uses the same executable bytes with chemistry disabled in the sidecars. The HBP 2.1 reader is pinned to the digest in each released sidecar. Rebuild hillslopes, watershed and interchange together when upgrading an existing project. [Input format and migration](../docs/schemas/wepp-wq-contract.md#native-input-format)
 
 ### WEPP-WQ beta 5
 
@@ -80,6 +80,6 @@ The previous Palouse Agriculture preset selected the matched `wepp_261204_wqbeta
 
 The previous Palouse preset selected the matched `wepp_261202_wqbeta4` pair. Its hillslope files carry the Gregorian calendar identifier. The watershed checks the physical date, and the paired wepppyo3 converter writes one PASS row per physical day. Rebuild the parent, children and their reports together after upgrading from beta 3. [Timing review](../docs/work-packages/20261202_palouse_agriculture/artifacts/20261202_timing_review.md)
 
-### Forest 1.2.1 candidate
+### Forest 1.2.1
 
-The Linux pair under bin/candidates is restricted to isolated qualification. Keep using installed WEPP Exec choices. Native results include no soil-loss raster. See the [qualification record](../docs/work-packages/20261217_wepp_forest_rs/artifacts/20261219_qualification.md) for reproduction, exclusions and recovery limits.
+Select `wepp_forest_rs_261219` in WEPP Exec and run hillslopes and the watershed together after switching. Use a continuous climate and a 600-second routing step. The runner verifies both roles, metadata and operator notes in `bin`. Distribution notices are in `bin/notices/wepp_forest_rs_261219`. NoDb writes `p<ID>.run.toml` and `pw0.run.toml`. Forest publishes HBP and native Parquet. Soil-loss rasters are unavailable. See the [Forest deployment checks](../docs/work-packages/20261217_wepp_forest_rs/artifacts/20261219_forest_development.md).

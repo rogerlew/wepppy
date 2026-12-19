@@ -4,7 +4,7 @@ WEPP-WQ is the water-quality version of the Water Erosion Prediction Project. It
 
 ## Palouse Agriculture
 
-In a **Palouse Agriculture** project, the crop treatment you select in **Landuse** supplies the fertilizer schedule. Run the project, then use **Omni Scenarios → Agriculture** to compare treatments. New Palouse Agriculture projects select beta 6 and prepare schema 1 TOML inputs for you. For existing projects select beta 6, then rerun the parent and its Agriculture scenarios. The Palouse guide walks you through a wheat–legume comparison and shows how to read the cost and nutrient results. [Compare rotations, tillage, and nitrogen rates in Palouse Agriculture](../../../../nodb/mods/palouse_ag/ENDUSER.md)
+In a **Palouse Agriculture** project, the crop treatment you select in **Landuse** supplies the fertilizer schedule. Run the project, then use **Omni Scenarios → Agriculture** to compare treatments. Both Palouse Agriculture presets use **wepp_forest_rs_261219** and prepare schema 1 TOML inputs. For an existing project with a retired beta selection, choose **wepp_forest_rs_261219** under **WEPP Advanced Options → WEPP Exec**. Rerun the hillslopes and watershed together before comparing scenarios. The Palouse guide walks you through a wheat–legume comparison and shows how to read the cost and nutrient results. [Compare rotations, tillage, and nitrogen rates in Palouse Agriculture](../../../../nodb/mods/palouse_ag/ENDUSER.md)
 
 ## View results on the map
 
@@ -23,7 +23,7 @@ Use the manual **WEPP-WQ** editor when you have chemical management and soil che
 2. Choose **New hillslope input**. Enter the **WEPP hillslope ID** and paste the control text that lists the files for that hillslope. WEPP and TOPAZ use different hillslope numbers. [Find the WEPP hillslope ID](wepp-model.md#topaz-ids-and-wepp-ids)
 3. Place the referenced files where the model can read them. When preparing the run, WEPPcloud writes the control file to `wepp/runs/p<ID>.wq` in the selected project or scenario. Relative paths start in that file’s directory. Put `cropReferenceNumbers.dat` there as well so the model can match crop names to the crop database.
 4. Choose **Save hillslope input**. Its ID appears under **Saved hillslope inputs**, where you can select it to make changes. **Remove saved input** removes the selection for that hillslope. Turning off the module keeps the saved settings.
-5. In **WEPP Advanced Options → WEPP Exec**, select the water-quality executable **wepp_261210_wqbeta6** and choose **Run WEPP**. The model checks the listed files and soil layers when the run starts. Hillslopes without a saved input still produce ordinary WEPP results.
+5. In **WEPP Advanced Options → WEPP Exec**, select the water-quality executable **wepp_forest_rs_261219** and choose **Run WEPP**. The model checks the listed files and soil layers when the run starts. Hillslopes without a saved input still produce ordinary WEPP results.
 
 ## What goes in a hillslope input?
 
@@ -67,11 +67,9 @@ rtof = 0.5
 
 ## Results and supported inputs
 
-For daily values, open `wepp/runs/p<ID>.wq.dailyChemicals.txt` in the run browser. Replace `<ID>` with the WEPP hillslope number. Each record identifies the hillslope segment and active soil layer.
+For daily results, open `wepp/output/interchange/H.wq.daily.parquet` in the run browser. Forest writes this file directly. Use hillslope rows for whole-hillslope totals. Keep OFE and layer records separate when a custom input requests them. Read units from the column metadata and treat missing measurements as unavailable.
 
-For analysis across hillslopes, open `wepp/output/interchange/H.wq.daily.parquet` after the run has converted its daily outputs. When comparing scenarios, match `wepp_id`, `date`, `ofe_id`, and `soil_layer` so that both values describe the same place and day. Read units from the column metadata. Quantities reported only at the surface have empty cells on deeper rows.
-
-This beta supports scheduled fertilizer and pesticide applications in continuous hillslope runs. Use the same number of active soil layers in every segment throughout the run. Automatic fertilizer applications, single-storm chemistry, and channel water-quality routing are outside the supported workflow. Check modeled nutrient losses against local observations before using them for a field decision. [Detailed input-file requirements](https://github.com/rogerlew/wepppy/blob/master/docs/schemas/wepp-wq-contract.md)
+WEPPcloud requests daily nitrogen and phosphorus in runoff, sediment and vertical transport. Forest also writes a diagnostic CSV next to the staged hillslope input. The model supports continuous hillslope chemistry. Single-storm chemistry and channel water-quality routing are outside this workflow.
 
 ## Model studies
 

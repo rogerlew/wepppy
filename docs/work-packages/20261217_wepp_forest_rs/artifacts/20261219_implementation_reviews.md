@@ -30,3 +30,9 @@ At 03:36 UTC both reviewers confirmed the six repeat trees and continued the hol
 Subsequent changes check executable files and modes for both roles including aliases, use the effective submission ID, perform Bootstrap autocommit before marking completion, stage a sibling runs directory, check hill input groups and required products and refresh the real catalog after publication. Distinguish the retained inventory from repeat job IDs. These changes require live service qualification before release. Linked or external chemistry sources, interrupted catalog refresh, alias replacement races and late notification failure remain unqualified.
 
 The last changes landed in e8518bf5b. The [post-review regression and live migration checks](20261219_qualification.md#verification-after-the-last-review) passed. The hold remains in effect.
+
+## Forest development follow-up
+
+The operator requested development availability, deployment and live testing. Independent correctness and security reviews examined the working inventory and the live evidence. At 635ec968a the reviewers confirmed the proposed-executable checks, pre-cleanup validation, submission binding, effective options, Bootstrap correction, and native Palouse management and calendar reads. AgFields checks apply to the incompatible execution and routing paths.
+
+Both identified stale event and rank tables after a changed watershed rerun. Security also found an interrupted retirement could lose native markers before the legacy success signal. Both reviewers confirmed the fixes in eeb6f9f05. The interruption regression, real Bootstrap rerun, preserved summary and changed routing comparison are in the [Forest deployment record](20261219_forest_development.md).

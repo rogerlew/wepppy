@@ -5,4 +5,4 @@ Use examples/run-files channel inputs and tests/fixtures/channel-runon/channel.m
 and channel.sol as pw0.man and pw0.sol. The shared hillslope smoke fixture
 matches examples/delicate-game. The test applies the first-day storm and
 calendar edits from tests/parquet.rs. See the corresponding license and
-notices in wepp_runner/bin/candidates/wepp_forest_rs_261219.
+notices in wepp_runner/bin/notices/wepp_forest_rs_261219.

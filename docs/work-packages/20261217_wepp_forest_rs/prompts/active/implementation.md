@@ -44,11 +44,13 @@ A modeler should be able to choose a qualified Rust executable, reopen the proje
 - [x] 2026-12-19 UTC — Reviewed contract 2c626fe0b. Reconcile the released R6 and R7 interfaces, specify subset arguments and progress details, verify the R8 exclusion and incorporate the R9–R12 acceptance cases. Complete the reviewed contract checkpoint.
 - [x] 2026-12-19 UTC — Staged 7bfbec682, implemented d9918ef42 and eaff2b14c, applied review changes at 292feb043 and e8518bf5b. [Queue and numerical evidence](../../artifacts/20261219_qualification.md).
 - [ ] 2. Validate released native outputs and their WEPPpy consumers.
-- [ ] 3. Implement and test preparation and execution on an isolated candidate.
-- [ ] 4. Wire NoDb, job finalization, reports and compatible selection.
+- [x] 3. Implemented and tested preparation and execution in the test stack and on Forest.
+- [x] 4. Wired NoDb, job finalization, native reports and compatible selection. See [Forest tests](../../artifacts/20261219_forest_development.md) for remaining combinations.
 - [ ] 5. Qualify the real workflow and close independent reviews.
 
 ## Surprises & Discoveries
+
+The December 19 browser test found a positional return-period JSON cache that prevented a no-prep rerun. Native runs now ignore that cache, retain its bytes and rebuild event and rank tables on rerouting. An incomplete retirement cannot expose the earlier loss as successful.
 
 December 19 update. Forest 1.2.1 and the #854 reader resolve the historical scanner and routing prerequisites. The legacy visualizer consumes spatial plot data absent in the release. The first loss-grid failure withheld completion. Both approved no-grid replays then finished.
 
@@ -94,7 +96,7 @@ The [timed rain control](../../artifacts/readiness.md#timed-storm-control) shift
 
 ## Decision Log
 
-2026-12-19 UTC — The operator excluded soil-loss raster support for Rust. Withhold selection and WQ retirement pending end-to-end acceptance. Keep the original decisions below for context.
+2026-12-19 UTC — The operator excluded soil-loss raster support for Rust. The operator subsequently directed normal WEPP Exec availability, Forest deployment and testing. The preset switch and six beta retirements followed successful Palouse runs. Keep the original decisions below for context.
 
 On 2026-12-18 00:43 UTC the operator limited this turn to the scaffold and readiness. On 2026-12-18 00:47 UTC Codex selected the tagged 1.2.0 connected storm as a reproducible initial control. The older sibling tree and the development extension have local edits. Release selection was pending at that point.
 
@@ -155,6 +157,8 @@ On 2026-12-18 at 05:28 UTC the operator accepted loss of earlier diagnostics und
 On 2026-12-18 at 05:37 UTC the operator approved [resolved hillslope runoff through watershed routing](../../artifacts/20261217_contract_decision.md#r12--route-resolved-hillslope-runoff) as a Forest prerequisite for the integration release. Forest owns the physical solution. The grid and pass design remain open.
 
 ## Outcomes & Retrospective
+
+December 19 update. [Development deployment](../../artifacts/20261219_forest_development.md) supersedes the initial candidate restrictions. Both installed Palouse workflows, signed-in Builder and WEPP Exec, six-year application replay and normal routing were exercised.
 
 2026-12-19 UTC — Four full no-prep and two watershed-only trees finished on synthetic project inputs. All 102 compared native files matched standalone execution. The [independent reviews](../../artifacts/20261219_implementation_reviews.md) and qualification gaps keep milestones 2–5 open. The following account describes the earlier planning probe.
 

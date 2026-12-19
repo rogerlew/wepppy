@@ -1,6 +1,6 @@
 # WEPP Exec version selection
 
-**Conformance pending.** The [Forest 1.2.1 contract](../../schemas/forest-native-contract.md#installation-and-choices) takes precedence for its scope. For Rust, the approved public release and paired runtime checks replace Fortran build and library requirements. Keep discovery closed through qualification.
+**Forest development integration.** The [Forest 1.2.1 contract](../../schemas/forest-native-contract.md#installation-and-choices) takes precedence for its scope. For Rust, the approved public release and paired runtime checks replace Fortran build and library requirements. On Forest, choose `wepp_forest_rs_261219` in WEPP Exec or Config Builder. Both Palouse Agriculture presets use this pair. Saved WQ beta choices remain visible for correction.
 
 
 This contract applies to **WEPP Advanced Options > WEPP Exec** on the run page.
