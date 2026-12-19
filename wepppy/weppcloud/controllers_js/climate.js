@@ -311,6 +311,7 @@ var Climate = (function () {
         climate.datasetRadios = dom.qsa("input[name=\"climate_dataset_choice\"]", formElement);
         climate.stationModeRadios = dom.qsa("input[name=\"climatestation_mode\"]", formElement);
         climate.spatialModeRadios = dom.qsa("input[name=\"climate_spatialmode\"]", formElement);
+        var spatialAvailability = dom.qs("#climate_spatialmode_availability", formElement);
         climate.spatialModeHelpEl = dom.qs("#climate_spatialmode_help", formElement) || document.getElementById("climate_spatialmode_help");
         climate.precipModeRadios = dom.qsa("input[name=\"precip_scaling_mode\"]", formElement);
         climate.buildModeRadios = dom.qsa("input[name=\"climate_build_mode\"]", formElement);
@@ -672,16 +673,18 @@ var Climate = (function () {
                 : allowed[0];
             var currentValue = parseInteger(getRadioValue(climate.spatialModeRadios), defaultMode);
             var nextValue = currentValue;
+            var disabledModes = ensureArray(dataset && dataset.disabled_spatial_modes);
+            var unavailable = [];
 
             climate.spatialModeRadios.forEach(function (radio) {
                 if (!radio) {
                     return;
                 }
                 var value = parseInteger(radio.value, null);
+                var label = radio.closest("label");
+                var text = label && label.querySelector(".wc-choice__label");
                 if (value === 2) {
                     var prism = dataset && dataset.catalog_id === "observed_prism_800m";
-                    var label = radio.closest("label");
-                    var text = label && label.querySelector(".wc-choice__label");
                     var title = prism ? "Multiple climates (nearest PRISM cell)" : "Multiple climates (Interpolated)";
                     if (text) {
                         text.textContent = title;
@@ -691,13 +694,27 @@ var Climate = (function () {
                         ? "Use the nearest native PRISM cell for each hillslope. Hillslopes in the same cell share daily weather; no spatial smoothing is applied."
                         : "Interpolate observed DAYMET/GRIDMET grids for each hillslope (where the selected dataset is available, slower).");
                 }
-                var enabled = value !== null && allowed.indexOf(value) !== -1;
-                toggleChoiceDisabled(radio, !enabled);
-                if (!enabled && value === currentValue) {
+                var disabled = allowed.indexOf(value) === -1 || disabledModes.includes(value)
+                    || Boolean(dataset && dataset.current_selection_disabled);
+                toggleChoiceDisabled(radio, disabled || window.readonly === true);
+                if (disabled && text) {
+                    unavailable.push("“" + text.textContent.trim() + "”");
+                }
+                // Keep a saved, disabled selection on load, but reset incompatible choices on a switch.
+                if (disabled && value === currentValue && !(opts.initial && radio.defaultChecked)) {
                     nextValue = defaultMode;
                 }
             });
 
+            if (spatialAvailability) {
+                var datasetName = (dataset && dataset.label) || "this dataset";
+                spatialAvailability.textContent = unavailable.length
+                    ? new Intl.ListFormat("en").format(unavailable)
+                        + (unavailable.length === 1 ? " is" : " are")
+                        + " unavailable with " + datasetName + " in this project."
+                    : "";
+                spatialAvailability.hidden = unavailable.length === 0;
+            }
             climate.updateSpatialModeHelp(nextValue);
             if (Number.isNaN(currentValue) || nextValue !== currentValue) {
                 climate.setSpatialMode(nextValue, { silent: true });
@@ -1423,7 +1440,7 @@ var Climate = (function () {
             }
         }
         if (initialDatasetId) {
-            climate.applyDataset(initialDatasetId, { skipPersist: true, skipStationRefresh: true });
+            climate.applyDataset(initialDatasetId, { initial: true, skipPersist: true, skipStationRefresh: true });
         }
 
         var initialPrecip = dom.qs("input[name=\"precip_scaling_mode\"]:checked", formElement);

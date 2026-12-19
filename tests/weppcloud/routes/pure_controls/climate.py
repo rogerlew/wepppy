@@ -173,6 +173,10 @@ def test_climate_template_keeps_spatial_options_for_dataset_switching(
         assert interpolated is None
         return
     assert interpolated is not None
+    assert 'aria-describedby="climate_spatialmode_availability climate_spatialmode_help"' in rendered
+    assert rendered.index('id="climate_spatialmode2"') < rendered.index(
+        'id="climate_spatialmode_availability"'
+    ) < rendered.index('id="climate_spatialmode_help"')
     assert "disabled" in interpolated.group(0)
     assert "checked" not in interpolated.group(0)
 

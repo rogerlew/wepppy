@@ -118,16 +118,18 @@ describe("Climate controller", () => {
 
                 <label class="wc-choice">
                     <input type="radio" name="climate_spatialmode" value="0" data-climate-action="spatial-mode" checked>
-                    <span>Single</span>
+                    <span class="wc-choice__label">Single climate</span>
                 </label>
+                <label class="wc-choice">
+                    <input type="radio" name="climate_spatialmode" value="1" data-climate-action="spatial-mode">
+                    <span class="wc-choice__label">Multiple climates</span>
+                </label>
+
                 <label class="wc-choice">
                     <input type="radio" name="climate_spatialmode" value="2" data-climate-action="spatial-mode" disabled>
                     <span class="wc-choice__label">Multiple climates (Interpolated)</span>
                 </label>
-                <label class="wc-choice">
-                    <input type="radio" name="climate_spatialmode" value="1" data-climate-action="spatial-mode">
-                    <span>Multiple</span>
-                </label>
+                <div id="climate_spatialmode_availability" hidden></div>
 
                 <label class="wc-choice">
                     <input type="radio" name="climate_build_mode" value="0" data-climate-action="build-mode" checked>
@@ -292,6 +294,48 @@ describe("Climate controller", () => {
         expect(document.getElementById("climate_dataset_message").textContent).toContain("Dataset B description");
     });
 
+    test("spatial hint lists only unavailable choices and uses the current radio labels", () => {
+        const hint = document.getElementById("climate_spatialmode_availability");
+        expect(hint.hidden).toBe(false);
+        expect(hint.textContent).toBe("“Multiple climates (Interpolated)” is unavailable with Dataset A in this project.");
+        climate.updateSpatialModes({
+            catalog_id: "observed_prism_800m", label: "PRISM <test>", spatial_modes: [0, 1, 2],
+            disabled_spatial_modes: [1, 2]
+        });
+        expect(hint.textContent).toBe("“Multiple climates” and “Multiple climates (nearest PRISM cell)” are unavailable with PRISM <test> in this project.");
+        expect(hint.querySelector("test")).toBeNull();
+    });
+
+    test("read-only state alone does not imply a dataset restriction", () => {
+        const hint = document.getElementById("climate_spatialmode_availability");
+        const dataset = { label: "Observed GRIDMET", spatial_modes: [0, 1, 2] };
+        window.readonly = true;
+        try {
+            climate.updateSpatialModes(dataset);
+            expect(hint.hidden).toBe(true);
+            expect(climate.spatialModeRadios.every(radio => radio.disabled)).toBe(true);
+        } finally {
+            delete window.readonly;
+        }
+        climate.updateSpatialModes({ ...dataset, current_selection_disabled: true });
+        expect(climate.spatialModeRadios.every(radio => radio.disabled)).toBe(true);
+        expect(hint.hidden).toBe(false);
+        expect(hint.textContent).toContain("Observed GRIDMET");
+    });
+
+    test("a saved unavailable mode stays checked and disabled on load", () => {
+        const saved = document.querySelector('input[name="climate_spatialmode"][value="2"]');
+        saved.defaultChecked = true;
+        saved.checked = true;
+        climate.updateSpatialModes({
+            label: "Vanilla CLIGEN", spatial_modes: [0, 1, 2], disabled_spatial_modes: [2]
+        }, { initial: true });
+        expect(saved.disabled).toBe(true);
+        expect(saved.checked).toBe(true);
+        expect(document.getElementById("climate_spatialmode_availability").textContent).toContain("Vanilla CLIGEN");
+        expect(postJsonMock).not.toHaveBeenCalled();
+    });
+
     test.each([
         ["observed_daymet", 9, "Interpolated"],
         ["observed_gridmet", 11, "Interpolated"],
@@ -307,7 +351,10 @@ describe("Climate controller", () => {
         };
         const interpolated = document.querySelector('input[name="climate_spatialmode"][value="2"]');
         expect(interpolated.disabled).toBe(true);
+        const hint = document.getElementById("climate_spatialmode_availability");
         climate.handleDatasetChange(catalogId);
+        expect(hint.hidden).toBe(true);
+        expect(hint.textContent).toBe("");
         expect(interpolated.disabled).toBe(false);
         expect(interpolated.closest("label").textContent).toContain(expectedLabel);
         interpolated.checked = true;
@@ -321,6 +368,8 @@ describe("Climate controller", () => {
         );
         expect(interpolated.checked).toBe(true);
         climate.handleDatasetChange("dataset_a");
+        expect(hint.hidden).toBe(false);
+        expect(hint.textContent).toContain("Multiple climates (Interpolated)");
         expect(interpolated.disabled).toBe(true);
         expect(interpolated.checked).toBe(false);
         expect(interpolated.closest("label").textContent).toContain("Interpolated");

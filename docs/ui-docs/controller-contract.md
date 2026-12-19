@@ -70,7 +70,7 @@ Traceback content follows the [safe traceback contract](../schemas/safe-tracebac
   Omit it when all displayed choices are available. Read-only state alone
   does not imply a dataset restriction. Keep the selected mode help separate.
   A fixed list would incorrectly rule out ordinary Multiple climates for some
-  Vanilla CLIGEN projects. Implementation conformance is pending.
+  Vanilla CLIGEN projects.
 - A Builder Land-cover dataset selection is the project default, not a
   singleton allowlist. The landuse control MUST receive the complete selected-
   locale envelope from the server and MUST NOT narrow it to the default.
