@@ -259,9 +259,7 @@ def _runner(wepp, workers):
         deadline = time.monotonic() + job.timeout - elapsed
     return ForestRunner(wepp_runner.wepp_bin_dir, wepp.runs_dir,
                         threads=min(16, max(1, workers)), deadline=deadline,
-                        cancelled=lambda: bool(job and job.is_canceled),
-                        progress=lambda event: wepp.logger.info("Forest %s", event),
-                        log=lambda data: wepp.logger.info("Forest stderr %s", data.decode(errors="replace")))
+                        cancelled=lambda: bool(job and job.is_canceled))
 
 
 def _state(wd):

@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from calendar import isleap
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from hashlib import sha256
 import json
 import os
@@ -18,9 +18,8 @@ from .forest_controls import inspect_controls
 from .forest_release import digest, verify_pair
 
 
-# JSON escaping may expand each of the 4096 diagnostic bytes to six ASCII bytes.
-# Reserve a further 4096 bytes for the fixed protocol fields and generated filenames.
-MAX_PROGRESS_BYTES = 4096 * 7
+# Keep the final batch diagnosis without accumulating an error per failed hill.
+STDERR_LIMIT = 64 * 1024  # bytes per process
 SOURCES = {"H." + name + ".parquet" for name in ("wat", "soil", "element", "pass", "wat.annual")}
 HILL_TABLES = SOURCES | {"H.peak.parquet", "H.loss.parquet", "H.ebe.parquet"}
 WATERSHED_TABLES = {name + ".parquet" for name in (
@@ -31,166 +30,45 @@ WATERSHED_TABLES = {name + ".parquet" for name in (
 )}
 
 
-@dataclass
-class Aggregate:
-    verified: set = field(default_factory=set)
-    finalized: bool = False
-
-    def accept(self, record):
-        event = record["event"]
-        table = record["table"]
-        if event == "finalize":
-            if self.finalized or table != "totalwatsed3.parquet":
-                raise ValueError("Invalid Forest aggregation finalization")
-            self.finalized = True
-            return True
-        counter = {"fingerprint": "bytes", "aggregate": "rows", "verify": "bytes"}[event]
-        if type(record[counter]) is not int or record[counter] < 0:
-            raise ValueError("Invalid Forest aggregation progress")
-        if event == "verify":
-            if not self.finalized or table not in SOURCES:
-                raise ValueError("Invalid Forest aggregation verification")
-            self.verified.add(table)
-        return True
-
-    def finish(self, code):
-        if code or not self.finalized or self.verified != SOURCES:
-            raise RuntimeError("Incomplete Forest aggregation")
-
-
-@dataclass
-class Batch:
-    ids: tuple[int, ...]
-    threads: int
-    terminals: dict = field(default_factory=dict)
-    failures: dict = field(default_factory=dict)
-    maxima: dict = field(default_factory=dict)
-    summary: dict | None = None
-    started: bool = False
-
-    def accept(self, record: dict) -> bool:
-        """Keep attempt outcomes separate from progress and repeated diagnostics."""
-        if self.summary is not None or type(record.get("v")) is not int or record["v"] != 1:
-            raise ValueError("Invalid Forest progress framing")
-        event = record["event"]
-        if event == "batch":
-            if (self.started or type(record["selected"]) is not int or record["selected"] != len(self.ids)
-                    or type(record["threads"]) is not int or record["threads"] != self.threads):
-                raise ValueError("Unexpected Forest selection")
-            self.started = True
-            return True
-        if not self.started:
-            raise ValueError("Missing Forest batch header")
-        if event == "summary":
-            self.summary = record
-            return True
-        if event in ("terminal", "failure", "start"):
-            index = record["index"]
-            if type(index) is not int or not 0 <= index < len(self.ids):
-                raise ValueError("Invalid Forest control index")
-            hill = self.ids[index]
-            if record["id"] is not None and (type(record["id"]) is not int or record["id"] != hill):
-                raise ValueError("Incorrect Forest hill ID")
-            if event == "start":
-                return True
-            if record["control"] != f"p{hill}.run.toml":
-                raise ValueError("Incorrect Forest control")
-            if event == "failure":
-                original = self.terminals.get(index)
-                if (index in self.failures or not original or original["status"] != "failed"
-                        or any(original[k] != record[k] for k in ("control", "stage", "cause", "id"))):
-                    raise ValueError("Inconsistent Forest failure")
-                self.failures[index] = record
-                return False
-            if index in self.terminals or record["status"] not in ("succeeded", "failed", "unattempted"):
-                raise ValueError("Invalid or duplicate Forest terminal")
-            if record["status"] == "succeeded" and (record["id"] is None or record["cause"] is not None):
-                raise ValueError("Ambiguous Forest terminal")
-            self.terminals[index] = record
-            return True
-        if event == "waiting":
-            return False
-        counters = {"simulation": "days", "pass": "bytes", "consolidate": "rows",
-                    "fingerprint": "bytes", "aggregate": "rows", "publish": "entries"}
-        if event == "validation":
-            metric, = (key for key in ("read", "checked", "validated") if key in record)
-        elif event == "finalize":
-            metric = "table"
-        elif event in counters:
-            metric = counters[event]
-        else:
-            raise ValueError(f"Unknown Forest event {event}")
-        key = (event, record.get("id"), record.get("table"), metric)
-        value = 1 if event == "finalize" else record[metric]
-        if type(value) is not int or value < 0:
-            raise ValueError("Invalid Forest counter")
-        if value <= self.maxima.get(key, -1):
-            return False
-        self.maxima[key] = value
-        return True
-
-    def finish(self, code):
-        n = len(self.ids)
-        counts = {key: sum(t["status"] == key for t in self.terminals.values())
-                  for key in ("succeeded", "failed", "unattempted")}
-        counts.update(selected=n, attempted=n - counts["unattempted"])
-        s = self.summary
-        if (not s or len(self.terminals) != n or len(self.failures) != counts["failed"]
-                or any(type(s.get(k)) is not int or s[k] != v for k, v in counts.items())):
-            unknown = [hill for i, hill in enumerate(self.ids) if i not in self.terminals]
-            raise RuntimeError(f"Incomplete Forest accounting, unknown hills {unknown}, outcomes {self.terminals}")
-        if code or counts["succeeded"] != n or s.get("published") is not True or s["error"] is not None:
-            errors = [t for t in self.terminals.values() if t["status"] != "succeeded"]
-            raise RuntimeError(f"Forest failed ({code}), {errors}, summary {s}")
-
-
-def _execute(argv, runs, *, deadline, cancelled, progress, log, batch=None):
-    """Drain both streams until EOF, including after a cooperative cancellation."""
+def _execute(argv, runs, *, deadline, cancelled):
+    """Supervise a quiet CLI. Only a failing command exposes stderr diagnostics."""
     def expired():
         return time.monotonic() >= deadline or cancelled()
 
     if expired():
         raise TimeoutError("Forest cancelled before dispatch")
-    # RQ supplies an absolute monotonic deadline. Poll for cancellation even on silent stages.
     with selectors.DefaultSelector() as streams, subprocess.Popen(
         argv, cwd=runs, env={}, stdin=subprocess.DEVNULL,
-        stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
     ) as process:
-        streams.register(process.stdout, selectors.EVENT_READ)
         streams.register(process.stderr, selectors.EVENT_READ)
-        pending = b""
+        tail = bytearray()
+        truncated = False
         stop = None
         try:
             while streams.get_map() or process.poll() is None:
                 if stop is None and expired():
                     stop = time.monotonic()
                     process.terminate()
-                elif stop is not None and time.monotonic() - stop >= 5:  # seconds to flush terminal records
+                elif stop is not None and time.monotonic() - stop >= 5:  # cooperative shutdown grace in seconds
                     process.kill()
                 for key, _ in streams.select(timeout=0.25):
-                    data = os.read(key.fd, 65536)
+                    data = os.read(key.fd, STDERR_LIMIT)
                     if not data:
                         streams.unregister(key.fileobj)
-                    elif key.fileobj is process.stderr:
-                        log(data)
                     else:
-                        *lines, pending = (pending + data).split(b"\n")
-                        if len(pending) > MAX_PROGRESS_BYTES or any(len(s) > MAX_PROGRESS_BYTES for s in lines):
-                            raise ValueError("Oversize Forest progress record")
-                        for line in lines:
-                            record = json.loads(line)
-                            if not isinstance(record, dict) or type(record.get("v")) is not int or record["v"] != 1:
-                                raise ValueError("Invalid Forest progress")
-                            if batch is None or batch.accept(record):
-                                progress(record)
-            if pending:
-                raise ValueError("Incomplete Forest progress record")
+                        tail.extend(data)
+                        if len(tail) > STDERR_LIMIT:
+                            del tail[:-STDERR_LIMIT]
+                            truncated = True
             if stop is not None:
-                raise TimeoutError(f"Forest cancellation or deadline, outcomes {getattr(batch, 'terminals', None)}")
-            if batch is not None:
-                batch.finish(process.returncode)
-            elif process.returncode:
-                raise subprocess.CalledProcessError(process.returncode, argv)
+                raise TimeoutError(f"Forest {argv[1]} cancelled or deadline exceeded")
+            if process.returncode:
+                detail = tail.decode(errors="replace").strip()
+                if truncated:
+                    detail = "[stderr truncated] " + detail
+                message = f"Forest {argv[1]} failed (exit {process.returncode})"
+                raise RuntimeError(f"{message}: {detail}" if detail else message)
         finally:
             if process.poll() is None:
                 process.kill()
@@ -306,14 +184,18 @@ def retained_report(path: Path) -> bool:
 class ForestRunner:
     """Use the released pair directly for an isolated, fresh working set."""
 
-    def __init__(self, directory, runs, *, threads, deadline, cancelled, progress, log):
+    def __init__(self, directory, runs, *, threads, deadline, cancelled):
         if type(threads) is not int or not 1 <= threads <= 16:
             raise ValueError("Forest accepts 1 through 16 threads")
         self.directory = Path(directory).resolve(strict=True)
         self.runs = Path(runs).absolute()
         self.output = self.runs.parent / "output"
         self.threads = threads
-        self.callbacks = dict(deadline=deadline, cancelled=cancelled, progress=progress, log=log)
+        self.deadline = deadline
+        self.cancelled = cancelled
+
+    def _run(self, argv):
+        _execute(argv, self.runs, deadline=self.deadline, cancelled=self.cancelled)
 
     def hillslopes(self, selection, *, admitted: dict):
         ids = tuple(sorted(selection))
@@ -325,8 +207,8 @@ class ForestRunner:
         if self.output.exists() and any(not retained_report(p) for p in self.output.iterdir()):
             raise ValueError("Forest requires a fresh output directory")
         argv = [binary, "hillslopes", "../output", *(f"p{i}.run.toml" for i in ids),
-                "--threads", str(self.threads), "--progress-json"]
-        _execute(argv, self.runs, batch=Batch(ids, self.threads), **self.callbacks)
+                "--threads", str(self.threads)]
+        self._run(argv)
         for name in admitted["diagnostics"]:
             path = self.runs / name
             if path.is_symlink() or not path.stat().st_size:
@@ -341,7 +223,7 @@ class ForestRunner:
         if any(os.path.lexists(self.output / "interchange" / name) for name in WATERSHED_TABLES):
             raise ValueError("Previous Forest watershed files require explicit retirement")
         argv = [binary, "watershed", "pw0.run.toml", "../output", "--threads", str(self.threads)]
-        _execute(argv, self.runs, **self.callbacks)
+        self._run(argv)
         generation.verify(self.output)
         return self.watershed_hashes(self.output)
 
@@ -365,7 +247,7 @@ class ForestRunner:
             path = self.output / "interchange/totalwatsed3.parquet"
             if os.path.lexists(path):
                 raise ValueError("Previous Forest summary requires explicit retirement")
-            _execute([*argv, "--progress-json"], self.runs, batch=Aggregate(), **self.callbacks)
+            self._run(argv)
         else:
             ids = tuple(sorted(set(selection)))
             if not ids or any(type(i) is not int for i in ids) or not set(ids).issubset(generation.ids):
@@ -376,7 +258,7 @@ class ForestRunner:
             with tempfile.NamedTemporaryFile(dir=path.parent, suffix=".toml", mode="w") as control:
                 control.write('schema = "wepp-forest-totalwatsed3-subset-v1"\nwepp_ids = ' + json.dumps(ids))
                 control.flush()
-                _execute([*argv, control.name, path], self.runs, **self.callbacks)
+                self._run([*argv, control.name, path])
         generation.verify(self.output)
         self.verify_summary(generation, path, ids)
         return path

@@ -3,6 +3,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import json
 import shutil
+import subprocess
+import sys
 import time
 
 import pyarrow.parquet as pq
@@ -10,7 +12,7 @@ import pytest
 
 from wepp_runner.forest_controls import inspect_controls, make_control, write_control
 from wepp_runner.forest_release import RELEASE, verify_pair
-from wepp_runner.wepp_rs_runner import Batch, ForestRunner
+from wepp_runner.wepp_rs_runner import STDERR_LIMIT, ForestRunner, _execute
 from wepp_runner.wepp_runner import get_linux_wepp_bin_opts
 
 pytestmark = pytest.mark.integration
@@ -51,19 +53,29 @@ def project(tmp_path, *, leap=False, hourly=True):
     return runs
 
 
-def runner(runs, events):
+def runner(runs):
     return ForestRunner(PAIR, runs, threads=2, deadline=time.monotonic()+120,
-                        cancelled=lambda: False, progress=events.append, log=lambda b: None)
+                        cancelled=lambda: False)
 
 
 @pytest.mark.parametrize("leap,hourly", [(False, True), (True, True), (False, False)])
-def test_connected_pair(tmp_path, leap, hourly):
+def test_connected_pair(tmp_path, leap, hourly, monkeypatch):
+    launched = []
+    popen = subprocess.Popen
+
+    def check_command(argv, *args, **kwargs):
+        if isinstance(argv, list) and len(argv) > 1 and argv[1] in ("hillslopes", "watershed", "totalwatsed3"):
+            assert "--progress-json" not in argv
+            assert kwargs["stdout"] == subprocess.DEVNULL
+            launched.append(argv[1])
+        return popen(argv, *args, **kwargs)
+
+    monkeypatch.setattr(subprocess, "Popen", check_command)
     runs = project(tmp_path, leap=leap, hourly=hourly)
-    events = []
-    model = runner(runs, events)
+    model = runner(runs)
     controls = inspect_controls(runs, (1,))
     result = model.hillslopes([1], admitted=controls)
-    assert events[-1]["published"]
+    assert result.ids == (1,)
     with ThreadPoolExecutor(2) as pool:
         routing = pool.submit(model.watershed, result, admitted=inspect_controls(runs, (1,), watershed=True))
         full = model.totalwatsed3(result)
@@ -75,6 +87,7 @@ def test_connected_pair(tmp_path, leap, hourly):
     export = runs.parent / "export"
     export.mkdir()
     subset = model.totalwatsed3(result, selection=[1, 1], destination=export / "one.parquet")
+    assert sorted(launched) == ["hillslopes", "totalwatsed3", "totalwatsed3", "watershed"]
     assert saved == full.read_bytes() == subset.read_bytes()
     wat = pq.read_table(full.parent / "H.wat.parquet")
     peak = pq.read_table(full.parent / "H.peak.parquet")
@@ -102,7 +115,7 @@ def test_changed_input_and_escape(tmp_path):
     soil = runs / "p1.sol"
     soil.write_bytes(b"replacement")
     with pytest.raises(ValueError, match="changed since"):
-        runner(runs, []).hillslopes([1], admitted=admitted)
+        runner(runs).hillslopes([1], admitted=admitted)
     soil.unlink()
     soil.symlink_to(__file__)
     with pytest.raises(ValueError, match="outside"):
@@ -124,15 +137,36 @@ def test_roles_and_sidecar_trust(tmp_path):
         verify_pair(copy)
 
 
-def test_progress_protocol():
-    batch = Batch((1, 2), 2)
-    with pytest.raises(ValueError):
-        batch.accept(dict(v=True, event="batch"))
-    batch.accept(dict(v=1, event="batch", selected=2, threads=2))
-    assert batch.accept(dict(v=1, event="simulation", id=1, days=64))
-    assert not batch.accept(dict(v=1, event="simulation", id=1, days=32))
-    with pytest.raises(RuntimeError, match="unknown hills"):
-        batch.finish(0)
+def test_zero_exit_without_publication_is_rejected(tmp_path, monkeypatch):
+    runs = project(tmp_path)
+    model = runner(runs)
+    monkeypatch.setattr(model, "_run", lambda argv: None)
+    with pytest.raises(ValueError, match="receipt"):
+        model.hillslopes([1], admitted=inspect_controls(runs, (1,)))
+
+
+def test_silent_process_failure_and_bounded_diagnostics(tmp_path, capfd):
+    def run(script):
+        _execute([sys.executable, "-c", script], tmp_path,
+                 deadline=time.monotonic() + 10, cancelled=lambda: False)
+
+    run("import sys; print('unexpected stdout'); print('routine diagnostic', file=sys.stderr)")
+    assert capfd.readouterr() == ("", "")
+    with pytest.raises(RuntimeError, match="exit 7"):
+        run("raise SystemExit(7)")
+    with pytest.raises(RuntimeError, match="exit 1") as error:
+        run(f"import sys; sys.stderr.write('x' * {STDERR_LIMIT * 4}); raise SystemExit('final cause')")
+    assert "stderr truncated" in str(error.value)
+    assert str(error.value).endswith("final cause")
+    assert str(error.value).count("x") <= STDERR_LIMIT
+    assert capfd.readouterr() == ("", "")
+
+
+def test_quiet_process_cancellation(tmp_path):
+    checks = iter([False, True])
+    with pytest.raises(TimeoutError, match="cancelled"):
+        _execute([sys.executable, "-c", "import time; time.sleep(30)"], tmp_path,
+                 deadline=time.monotonic() + 10, cancelled=lambda: next(checks))
 
 
 def test_attempt_all(tmp_path):
@@ -143,12 +177,12 @@ def test_attempt_all(tmp_path):
         write_control(runs, *make_control(years=1, options={"pmetpara": "pmetpara.txt"}, hill=hill, hourly=True))
     for hill in (1, 3):
         (runs / f"p{hill}.sol").write_text("unreadable soil")
-    events = []
-    model = runner(runs, events)
-    with pytest.raises(RuntimeError, match="Forest failed"):
+    model = runner(runs)
+    with pytest.raises(RuntimeError, match="Forest hillslopes failed") as error:
         model.hillslopes([4, 2, 1, 3], admitted=inspect_controls(runs, (1, 2, 3, 4)))
-    assert {r["id"]: r["status"] for r in events if r["event"] == "terminal"} == {
-        1: "failed", 2: "succeeded", 3: "failed", 4: "succeeded"}
+    assert "p1.run.toml" in str(error.value)
+    assert "p3.run.toml" in str(error.value)
+    assert "selected=4 attempted=4 succeeded=2 failed=2 unattempted=0 published=false" in str(error.value)
     assert not (model.output / "interchange").exists()
 
 
@@ -231,18 +265,10 @@ def test_generation_requires_verified_join(tmp_path, monkeypatch):
     assert not Wepp.has_run.fget(wepp)
 
 
-def test_unattempted_and_cancelled(tmp_path):
-    batch = Batch((1,), 1)
-    batch.accept(dict(v=1, event="batch", selected=1, threads=1))
-    batch.accept(dict(v=1, event="terminal", id=None, control="p1.run.toml",
-                      index=0, status="unattempted"))
-    batch.accept(dict(v=1, event="summary", selected=1, attempted=0, succeeded=0,
-                      failed=0, unattempted=1, published=False, error="interrupted"))
-    with pytest.raises(RuntimeError, match="unattempted"):
-        batch.finish(1)
+def test_cancelled_before_dispatch(tmp_path):
     runs = project(tmp_path)
-    model = runner(runs, [])
-    model.callbacks["cancelled"] = lambda: True
+    model = runner(runs)
+    model.cancelled = lambda: True
     with pytest.raises(TimeoutError, match="cancelled"):
         model.hillslopes([1], admitted=inspect_controls(runs, (1,)))
     assert not model.output.exists()
