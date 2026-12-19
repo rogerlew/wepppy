@@ -315,6 +315,12 @@ If the outlet is still absent, the query returns HTTP 200 with JSON `null`
 returns an empty fragment. This accounts for delayed visibility after a save
 and for runs where the user has yet to select an outlet.
 
+The saved Deck.gl outlet pin uses hot pink (`#FF69B4`) to stand out against
+blue channels. Keep its tip anchored at the same position and its 360 m
+height subject to a 32 CSS pixel minimum so it stays visible when zoomed out.
+This applies on placement, reload and overlay rebuild. Implementation
+conformance is pending.
+
 ## Declarative DEM v1 (conformance pending)
 
 See the [bounded DEM contract](../schemas/declarative-dem-v1-contract.md).
