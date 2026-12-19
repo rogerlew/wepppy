@@ -136,3 +136,5 @@ Revision 2026-12-19 05:59 UTC. Initial plan scoped from the landed integration a
 Revision 2026-12-19 06:07 UTC. Operator directed implementation and live testing. Incorporated the four reviews in the [checkpoint](../../artifacts/20261219_contract_decision.md#independent-review-dispositions). Preserve mandatory agriculture reruns when testing reuse.
 
 Revision 2026-12-19 UTC. Added M6 at the operator’s request after upstream publication of 1.2.2.
+
+Revision 2026-12-19 UTC, M4 archive follow-up. The operator requested repair of the November archive regression. Use canonical ZIP link entries verified against the exact source/destination relationships emitted by Omni. Include ordinary Fortran contrast deck links. Restore the parent payload and recreate the links last. Compare hashes, reports and unchanged dispatch on a completed disposable project. Forest receipts contain local inode identities, so preserve their meaning only for verified archived files when translating identities on restore. Keep unrelated and stale receipts ineligible. Check the private archive, retention and old ZIP paths alongside the new round trip.
