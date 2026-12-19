@@ -15,3 +15,7 @@ The original linked-project failure and separate baseline-only restore are recor
 On the final f077af224 code, repeated the complete workflow on the independently completed wrs-omni248c522d0e. Archive 12a62902-e38e-491f-a7ce-c2953087ccfa and restore a817293c-c6d3-4c07-9857-4691a8beaa42 preserved the 173 checked digests, 13 link targets and 11 report rows. Coordinator cddb1622-f0c1-4c56-a29d-c9a589eeb16e enqueued zero leaves. The final ZIP contained 402 members, four identity comments and 8,336,945 bytes.
 
 A second ZIP retained the entry comments but replaced one value in the contrast outlet Parquet and recalculated the ZIP member CRC using the ordinary ZIP writer. Restore 372b3cb3-b8e5-48e4-b4e6-25ce75dcd234 completed and the contrast reported needs_run. Restoring the unmodified ZIP with job 86a03102-ed40-4255-9095-d0f9434f5661 recovered up_to_date.
+
+## Fortran 261010
+
+On wrs-omniabe541f03a the completed 73-hill, 100-year project also shared generated legacy contrast deck files. For example, the child’s wepp/runs/p66.sol targeted ../../../../../../wepp/runs/p66.sol. Archive 913bb066-5472-45c9-a223-db5e2f493125 wrote 3,181 members and 791,543,107 bytes. Restore 44be5463-8f0f-48f4-8e39-a67f3571c48f reproduced all 1,867 checked file digests, all 464 symlink texts and the 11 original comparison rows. The restored contrast was current. Unchanged coordinator f5e885cf-d893-4fa7-8198-7f22709d966f completed with zero children. The Fortran case exercised the link and restore implementation before the final refinement to Forest identity comments.
