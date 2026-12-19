@@ -43,12 +43,15 @@ A modeler should be able to choose a qualified Rust executable, reopen the proje
 - [x] 2026-12-19 UTC — Verified Forest #20, the public 261219 pair and R12 interval qualification. Recheck application behavior separately.
 - [x] 2026-12-19 UTC — Reviewed contract 2c626fe0b. Reconcile the released R6 and R7 interfaces, specify subset arguments and progress details, verify the R8 exclusion and incorporate the R9–R12 acceptance cases. Complete the reviewed contract checkpoint.
 - [x] 2026-12-19 UTC — Staged 7bfbec682, implemented d9918ef42 and eaff2b14c, applied review changes at 292feb043 and e8518bf5b. [Queue and numerical evidence](../../artifacts/20261219_qualification.md).
+- [x] 2026-12-19 UTC — Deployed a6cb194c7 and verified the [regular and manual WEPP-WQ workflows](../../artifacts/20261219_regular_projects.md) in Forest browsers and workers.
 - [ ] 2. Validate released native outputs and their WEPPpy consumers.
 - [x] 3. Implemented and tested preparation and execution in the test stack and on Forest.
 - [x] 4. Wired NoDb, job finalization, native reports and compatible selection. See [Forest tests](../../artifacts/20261219_forest_development.md) for remaining combinations.
 - [ ] 5. Qualify the real workflow and close independent reviews.
 
 ## Surprises & Discoveries
+
+Manual input files staged as documented in wepp/runs were vulnerable to removal during full preparation. Preserve declared files in place and check the submitted controls, bindings and hashes at launch.
 
 The December 19 browser test found a positional return-period JSON cache that prevented a no-prep rerun. Native runs now ignore that cache, retain its bytes and rebuild event and rank tables on rerouting. An incomplete retirement cannot expose the earlier loss as successful.
 
@@ -95,6 +98,8 @@ The [decoded HBP 2.2 event](../../artifacts/readiness.md#what-the-watershed-rece
 The [timed rain control](../../artifacts/readiness.md#timed-storm-control) shifted the largest ten-minute mean at both inlet and outlet by 600 seconds. Ordinary CLIGEN needs separate qualification. The five-minute reporting calculation does not retain continuous routing storage.
 
 ## Decision Log
+
+2026-12-19 UTC — The operator explicitly requested ordinary project and WEPP-WQ access. Use the existing WEPP Exec list and manual module. Keep the ordinary default and the existing module permissions.
 
 2026-12-19 UTC — The operator excluded soil-loss raster support for Rust. The operator subsequently directed normal WEPP Exec availability, Forest deployment and testing. The preset switch and six beta retirements followed successful Palouse runs. Keep the original decisions below for context.
 
@@ -157,6 +162,8 @@ On 2026-12-18 at 05:28 UTC the operator accepted loss of earlier diagnostics und
 On 2026-12-18 at 05:37 UTC the operator approved [resolved hillslope runoff through watershed routing](../../artifacts/20261217_contract_decision.md#r12--route-resolved-hillslope-runoff) as a Forest prerequisite for the integration release. Forest owns the physical solution. The grid and pass design remain open.
 
 ## Outcomes & Retrospective
+
+The regular and manual 0-wbt project replays matched 27 and 29 native files respectively. The latter returned daily nutrient measures only for the selected hillslope.
 
 December 19 update. [Development deployment](../../artifacts/20261219_forest_development.md) supersedes the initial candidate restrictions. Both installed Palouse workflows, signed-in Builder and WEPP Exec, six-year application replay and normal routing were exercised.
 

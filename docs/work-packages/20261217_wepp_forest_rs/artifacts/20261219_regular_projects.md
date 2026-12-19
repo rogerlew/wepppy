@@ -1,0 +1,28 @@
+# Ordinary projects and manual WEPP-WQ on Forest
+
+The operator requested normal project access, deployment and testing. Contract clarification 1624784cc and implementation a6cb194c7616368f3cfb852b8bd6d999247cb947 follow the [initial Forest deployment](20261219_forest_development.md). Both project types use the existing **WEPP → WEPP Advanced Options → WEPP Exec** field. The panel now comes first, with the installed Rust choice first for projects with an existing selection. Preserve the saved version and the fallback order for an unset version. Manual chemistry continues to use the existing WEPP-WQ group and acknowledgment.
+
+## Implementation and review
+
+The form reuses the existing collapsible card, select and status patterns. The manual editor reflects changes in the current form and reads the compatible choices from the project inventory. Initial activation once saved the module without showing the editor before the test timeout. Reload and a subsequent disable and enable cycle both showed the editor. A rendered browser inspection verified the visible controls.
+
+Full preparation previously removed all staged files in wepp/runs. The manual path now preserves only declared chemistry dependencies and the crop reference file in place. The queue stores a digest of the saved controls and file identities. Standalone no-prep runs still read authored inputs.
+
+Both independent reviewers identified missing filename reservations. Preparation now rejects conflicts with tcr.txt, cancov.txt, simfire.txt and firedate.txt. The security reviewer found that a non-WQ choice could erase staged inputs before failing. Check the effective selection before enqueue, in the worker and at cleanup. The correctness reviewer found that checking only the source controls could miss a different staged selection. Compare the prepared hillslope bindings and materialized manifest hashes with the submitted manual controls before execution. Regression tests cover each finding.
+
+On the isolated wctl stack the focused Python gate passed 644 tests covering cleanup, templates, runner, selection policy, RQ engine, project and run-page routes. Another 58 passed for Palouse, preparation, execution and queue pipelines. Frontend lint, 1,145 Jest tests, nine Node tests, the changed exception check and documentation checks passed. Only existing exception line references moved.
+
+## Replay on Forest
+
+Use the host record at `/home/workdir/forest-deploy-20261219-rs121/regular`. The development checkout fast-forwarded from a11e0f5a4. The deployment rebuilt controllers-gl.js and restarted the web app, RQ engine and three worker services after checking for idle workers. All 11 workers returned. The six HTTP checks passed after startup. The initial RQ health check briefly returned 502.
+
+Create two disposable 0-wbt projects with fixture.py and restore.py. Both use the same physical source data as the Palouse replay, with six years of user climate, three hillslopes and one channel. Use ordinary 0-wbt configuration, no preset management module, and import hangman-2008-2013.cli with Climate.set_user_defined_cli before submission. Use new run IDs when repeating.
+
+- In ordinary, run node form.mjs, bash poll.sh run-wepp and node results.mjs. The browser opened the two menus by clicking their summaries, selected the enabled option, submitted the form and checked the persisted value after reload. In wrs-6459aab91efd parent 4c204b34-9327-4b7e-a223-223200dbd190 and all 16 children finished. Direct replay matched all 27 native files. Archive extraction matched 62 files. The annual water table contained 21 rows and TotalWatSed3 contained 2,192.
+- For wrs-adfa9d079082, enable WEPP-WQ through Mods and save the p2.wq text from the earlier form replay without its outputs table. Stage crop, cropReferenceNumbers.dat, fert, pest, palouse.air, p2.chm and p2.chmmgt from that replay in wepp/runs. Record their SHA-256 values in manual.sha. Run node negative.mjs unsupported and bash manual.sh. Selecting wepp_261210 or withholding p2.chm returned 400 with specific correction guidance. The selected Rust version and staged file hashes survived. The status changed immediately when switching between the two executables.
+- The browser harness needed a corrected nested card locator, reuse of the saved read-only ID and a retry after a network change at login. The rerun used rerun.sh after restoring p2.chm. Parents b68d6d59-01c8-4091-a23d-2433540253c4 and bc389b93-fef8-4462-9a1f-72a13afe2b57 each finished all 16 children. The seven input digests stayed unchanged. The compare.py replay matched all 29 native files on each attempt. Extraction matched 75 project files each time.
+- Run verify_manual.py in the replay directory. The saved input remained free of generated output settings. Only p2.run.toml referenced a chemistry manifest. Its staged outputs requested the six nitrogen and phosphorus measures at hillslope level. H.wq.daily.parquet contained 2,192 daily hillslope rows, all for WEPP ID 2. SHA-256 129dc457bb90ffabb0ceb4311081bd548b4f39caf9bba99685abf4390c5b287d matched on both attempts and the earlier management-driven project.
+
+Both current results pages, run summaries, loss summaries, yearly and average annual water balances, return periods and annual Parquet downloads returned HTTP 200. The excluded soil-loss raster returned 404 in each project.
+
+The ordinary project and manual project are development fixtures. Their shared physical source keeps comparisons reproducible. The tests cover the continuous three-hillslope configuration and the signed-in editor with its existing access policy. The earlier exclusions, rollback and remaining coverage in the [deployment record](20261219_forest_development.md) apply.

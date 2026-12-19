@@ -1,12 +1,14 @@
 # Tracker for WEPP-Forest Rust support
 
-**2026-12-19 04:07 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
+**2026-12-19 04:26 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
 
 ## Status
 
 Implementation started from 880119341 with planning merge 7a977c0ba. Forest 1.2.1 verified. [Reviewed checkpoint](artifacts/20261219_checkpoint_reviews.md) committed at 2c626fe0b1f7f1fbd58f03f081aa3559b36b4e7d before implementation.
 
 [Candidate qualification](artifacts/20261219_qualification.md) and [implementation reviews](artifacts/20261219_implementation_reviews.md). [Forest development deployment and checks](artifacts/20261219_forest_development.md). The normal WEPP Exec list and Builder include the installed pair. Both Palouse presets use Rust and the six beta pairs have been retired.
+
+[Ordinary projects and manual WEPP-WQ](artifacts/20261219_regular_projects.md) are live on Forest at a6cb194c7. Both ran through the visible project controls. Staged manual chemistry now survives full preparation.
 
 ## Task board
 
