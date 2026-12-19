@@ -1337,3 +1337,103 @@ def test_armored_bare_selection_and_outputs_survive_archive_restore(archive_rq_e
             (root / name).unlink()
     project.restore_archive_rq("demo", archive.name)
     assert {name: (root / name).read_bytes() for name in expected} == expected
+
+
+def test_archive_round_trip_preserves_omni_shared_inputs(archive_rq_environment):
+    project, root, _, _ = archive_rq_environment
+    run = root / "demo"
+    (run / "climate").mkdir(parents=True)
+    (run / "climate/p1.cli").write_bytes(b"shared weather")
+    (run / "wepp/runs").mkdir(parents=True)
+    (run / "wepp/runs/p1.run").write_text("shared deck")
+    (run / "watershed.nodb").write_text("shared watershed")
+    aliases = {
+        "_pups/omni/scenarios/undisturbed/climate": "climate",
+        "_pups/omni/contrasts/1/watershed.nodb": "watershed.nodb",
+        "_pups/omni/contrasts/1/wepp/runs/p1.run": "wepp/runs/p1.run",
+    }
+    for alias, target in aliases.items():
+        path = run / alias
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.symlink_to(os.path.relpath(run / target, path.parent))
+    project.archive_rq("demo")
+    archive, = (run / "archives").glob("*.zip")
+    with zipfile.ZipFile(archive) as zf:
+        assert "_pups/omni/scenarios/undisturbed/climate/p1.cli" not in zf.namelist()
+        for alias in aliases:
+            assert stat.S_ISLNK(zf.getinfo(alias).external_attr >> 16)
+            assert zf.read(alias) == os.fsencode(os.readlink(run / alias))
+    (run / "climate/p1.cli").unlink()
+    project.restore_archive_rq("demo", archive.name)
+    for alias, target in aliases.items():
+        assert (run / alias).is_symlink()
+        assert (run / alias).samefile(run / target)
+    assert (run / "climate/p1.cli").read_bytes() == b"shared weather"
+
+
+def test_restore_local_omni_directory_over_live_link(archive_rq_environment):
+    project, root, _, _ = archive_rq_environment
+    run = root / "demo"
+    alias = run / "_pups/omni/scenarios/treatment/climate"
+    alias.mkdir(parents=True)
+    (run / "climate").mkdir()
+    (run / "climate/p1.cli").write_text("parent")
+    (alias / "p1.cli").write_text("child")
+    project.archive_rq("demo")
+    archive, = (run / "archives").glob("*.zip")
+    shutil.rmtree(alias)
+    alias.symlink_to("../../../../climate")
+    project.restore_archive_rq("demo", archive.name)
+    assert not alias.is_symlink()
+    assert (alias / "p1.cli").read_text() == "child"
+    assert (run / "climate/p1.cli").read_text() == "parent"
+
+
+@pytest.mark.parametrize("defect", ["wrong target", "missing target", "nested payload", "file target"])
+def test_invalid_omni_link_inventory_preserves_live_project(archive_rq_environment, defect):
+    project, root, _, _ = archive_rq_environment
+    run = root / "demo"
+    (run / "archives").mkdir(parents=True)
+    (run / "keep.txt").write_text("original")
+    archive = run / "archives/incoming.zip"
+    alias = "_pups/omni/contrasts/1/climate"
+    with zipfile.ZipFile(archive, "w") as zf:
+        if defect != "missing target":
+            zf.writestr("climate" if defect == "file target" else "climate/", b"")
+        member = zipfile.ZipInfo(alias)
+        member.create_system = 3
+        member.external_attr = (stat.S_IFLNK | 0o777) << 16
+        zf.writestr(member, "../../../../soils" if defect == "wrong target" else "../../../../climate")
+        if defect == "nested payload":
+            zf.writestr(alias + "/p1.cli", b"extra")
+    with pytest.raises(ValueError, match="Omni"):
+        project.restore_archive_rq("demo", archive.name)
+    assert (run / "keep.txt").read_text() == "original"
+
+
+@pytest.mark.parametrize("replace_generation", [False, True])
+def test_repacked_generation_must_match_archived_receipt(archive_rq_environment, replace_generation):
+    from wepp_runner.wepp_rs_runner import file_identity
+
+    project, root, _, _ = archive_rq_environment
+    run = root / "demo"
+    source = run / "wepp/forest-generation.json"
+    child = run / "_pups/omni/scenarios/burn/wepp/forest-generation.json"
+    for path in (source, child):
+        path.parent.mkdir(parents=True)
+        path.write_text('{"attempt": "archived"}')
+    receipt = child.with_name("forest-scenario.json")
+    saved = {"source": file_identity(source), "baseline": file_identity(source), "child": file_identity(child)}
+    receipt.write_text(json.dumps(saved))
+    project.archive_rq("demo")
+    archive, = (run / "archives").glob("*.zip")
+    rebuilt = archive.with_name("repacked.zip")
+    with zipfile.ZipFile(archive) as original, zipfile.ZipFile(rebuilt, "w") as output:
+        for member in original.infolist():
+            payload = original.read(member)
+            if replace_generation and member.filename == "wepp/forest-generation.json":
+                payload = b'{"attempt": "replaced"}'
+            output.writestr(member, payload)
+    project.restore_archive_rq("demo", rebuilt.name)
+    current = {"source": file_identity(source), "baseline": file_identity(source), "child": file_identity(child)}
+    assert json.loads(receipt.read_text()) == (saved if replace_generation else current)

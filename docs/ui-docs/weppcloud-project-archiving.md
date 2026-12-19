@@ -87,3 +87,9 @@ normal directory defaults. Their historical modes cannot be reconstructed from
 filenames. This limitation does not mean their file bytes were omitted. The
 [artifact observability standard](../standards/artifact-observability-standard.md#project-archive-directory-metadata)
 defines the new and legacy behavior precisely.
+
+## Restoring Omni scenarios and contrasts
+
+Create the archive from the parent project and restore it there. The ZIP stores shared climate, watershed and other Omni inputs once. Restore recreates the relative links that let scenarios and contrasts read those inputs. It also restores shared Fortran contrast deck files. The normal freshness check can reuse a completed Forest contrast when its archived sources, selection and loss still match. An incomplete or stale comparison still needs a rerun. Protected declarative projects preserve their exact recorded bytes.
+
+Older ZIPs that omitted the shared input links contain no record of which links existed. Restore cannot reconstruct those links from such a ZIP.

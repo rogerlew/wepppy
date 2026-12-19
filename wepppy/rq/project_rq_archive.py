@@ -19,6 +19,9 @@ import os
 import shutil
 import stat
 import zipfile
+
+from . import _archive_omni_links as omni_links
+from ._archive_forest_receipts import archive_identity, rebind_restored_forest
 from contextlib import ExitStack
 from dataclasses import dataclass
 from datetime import datetime
@@ -135,9 +138,7 @@ def _calculate_run_payload_bytes(wd: Path) -> tuple[int, int]:
     total_bytes = 0
     file_count = 0
 
-    for root, dirs, files in os.walk(wd):
-        if any((Path(root) / name).is_symlink() for name in (*dirs, *files)):
-            raise ValueError("Project archives cannot include symbolic links")
+    for root, dirs, files, links in omni_links.walk_inputs(wd):
         rel_root = os.path.relpath(root, wd)
         if rel_root == ".":
             rel_root = ""
@@ -152,6 +153,8 @@ def _calculate_run_payload_bytes(wd: Path) -> tuple[int, int]:
             if not _is_archive_excluded_relpath(os.path.relpath(os.path.join(root, d), wd))
         ]
 
+        file_count += len(links)
+        total_bytes += sum(len(os.fsencode(target)) for target in links.values())
         for filename in files:
             abs_path = Path(root) / filename
             rel_path = os.path.relpath(abs_path, wd)
@@ -167,9 +170,7 @@ def _calculate_run_payload_bytes(wd: Path) -> tuple[int, int]:
 
 
 def _contains_vector_upload_attempts(wd: Path) -> bool:
-    for root, dirs, files in os.walk(wd):
-        if any((Path(root) / name).is_symlink() for name in (*dirs, *files)):
-            raise ValueError("Project archives cannot include symbolic links")
+    for root, dirs, files, _links in omni_links.walk_inputs(wd):
         relative = os.path.relpath(root, wd)
         if _is_archive_excluded_relpath(relative):
             dirs[:] = []
@@ -261,15 +262,12 @@ def _collect_restore_members(
         if not arcname:
             continue
 
-        # Normalize name to avoid traversal attempts.
-        target_path = (wd / arcname).resolve()
-        if wd not in target_path.parents and target_path != wd:
+        # The live project is about to be replaced. Resolving its Omni links
+        # here would redirect an incoming child-local member to the parent.
+        relative_target = Path(arcname)
+        if relative_target.is_absolute() or ".." in relative_target.parts:
             raise ValueError(f"Unsafe archive member path: {arcname}")
-
-        try:
-            relative_target = target_path.relative_to(wd)
-        except ValueError as exc:
-            raise ValueError(f"Unsafe archive member path: {arcname}") from exc
+        target_path = wd / relative_target
 
         # Skip archive outputs and ephemeral NoDir cache paths.
         if _is_archive_excluded_relpath(relative_target.as_posix()):
@@ -506,11 +504,9 @@ def archive_rq(
                 zf = archive_streams.enter_context(runtime.zip_file_cls(
                     archive_target, mode="w", compression=zipfile.ZIP_DEFLATED, compresslevel=6,
                 ))
-                for root, dirs, files in os.walk(wd):
+                for root, dirs, files, links in omni_links.walk_inputs(wd_path):
                     if retention_lease is not None:
                         retention_lease.assert_owned()
-                    if any(os.path.islink(os.path.join(root, name)) for name in (*dirs, *files)):
-                        raise ValueError("Project archives cannot include symbolic links")
                     rel_root = os.path.relpath(root, wd)
                     if rel_root == ".":
                         rel_root = ""
@@ -531,6 +527,12 @@ def archive_rq(
                         _assert_archive_member_visibility(rel_root, contains_sensitive=contains_sensitive)
                         zf.write(root, rel_root + "/")
 
+                    for alias, text in links.items():
+                        if retention_lease is not None:
+                            retention_lease.assert_owned()
+                        _assert_archive_member_visibility(alias.as_posix(), contains_sensitive=contains_sensitive)
+                        omni_links.write_link(zf, alias, text)
+
                     for filename in files:
                         if retention_lease is not None:
                             retention_lease.assert_owned()
@@ -541,7 +543,16 @@ def archive_rq(
 
                         runtime.publish_status(status_channel, f"Adding {arcname}")
                         _assert_archive_member_visibility(arcname, contains_sensitive=contains_sensitive)
+                        identity = archive_identity(wd_path, arcname)
                         zf.write(abs_path, arcname)
+                        if identity:
+                            if archive_identity(wd_path, arcname) != identity:
+                                raise ValueError(f"Forest result changed during archive: {arcname}")
+                            member = zf.getinfo(arcname)
+                            # A repacked ZIP may retain a member comment after replacing its bytes.
+                            member.comment = member.CRC.to_bytes(4, "big") + identity
+
+                omni_links.validated_links(zf)
 
                 if comment_bytes:
                     zf.comment = comment_bytes
@@ -742,6 +753,7 @@ def restore_archive_rq(runid: str, archive_name: str, *, runtime: ArchiveRuntime
                 )
 
             restore_members, restore_bytes, restore_file_count = _collect_restore_members(zf, wd)
+            shared_links = omni_links.validated_links(zf)
             incoming_sensitive = any(
                 "vector_upload_attempts" in relative.parts
                 for _member, _target, relative in restore_members
@@ -847,6 +859,8 @@ def restore_archive_rq(runid: str, archive_name: str, *, runtime: ArchiveRuntime
                             lease.assert_owned()
                         if preserve_declarative and relative_target.parts[0] in {"provenance", "READONLY"}:
                             continue
+                        if relative_target in shared_links:
+                            continue
                         if member.is_dir():
                             target_path.mkdir(parents=True, exist_ok=True)
                             runtime.publish_status(status_channel, f"Restored directory {relative_target}")
@@ -881,6 +895,20 @@ def restore_archive_rq(runid: str, archive_name: str, *, runtime: ArchiveRuntime
                                 pass
 
                         runtime.publish_status(status_channel, f"Restored file {relative_target}")
+
+                    for alias, text in shared_links.items():
+                        for lease in retention_leases:
+                            lease.assert_owned()
+                        destination = wd / alias
+                        destination.parent.mkdir(parents=True, exist_ok=True)
+                        destination.symlink_to(text)
+                    if not preserve_declarative:
+                        rebind_restored_forest(wd, {
+                            relative.as_posix(): member.comment[4:]
+                            for member, _, relative in restore_members
+                            if member.comment.startswith(member.CRC.to_bytes(4, "big")) and not member.is_dir()
+                            and relative not in shared_links
+                        })
 
                 finally:
                     # The pre-destructive fence survives failures and SIGKILL.
