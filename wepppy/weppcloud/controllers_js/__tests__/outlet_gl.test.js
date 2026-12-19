@@ -216,7 +216,9 @@ describe("Outlet GL controller", () => {
         expect(mapping.height).toBe(320);
         expect(mapping.anchorX).toBe(99);
         expect(mapping.anchorY).toBe(320);
-        expect(mapping.mask).toBe(false);
+        expect(mapping.mask).toBe(true);
+        expect(outletLayer.props.getColor).toEqual([255, 105, 180, 255]);
+        expect(outletLayer.props.sizeMinPixels).toBe(32);
         expect(outletLayer.props.sizeUnits).toBe("meters");
         expect(outletLayer.props.getSize()).toBe(360);
         expect(outletLayer.props.sizeScale).toBe(1);
