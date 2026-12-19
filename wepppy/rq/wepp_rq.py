@@ -804,8 +804,8 @@ def run_wepp_rq(runid: str) -> Job:
         wd = get_wd(runid)
         clear_nodb_file_cache(runid, pup_relpath="wepp.nodb")
         wepp = Wepp.getInstance(wd)
-        from wepppy.nodb.wepp_binary_policy import require_execution_binary
-        require_execution_binary(wepp)
+        from wepppy.nodb.wepp_binary_policy import verify_submission
+        verify_submission(wepp, job)
 
         recovered_roots = _recover_mixed_nodir_roots(wd)
         if recovered_roots:
@@ -822,6 +822,8 @@ def run_wepp_rq(runid: str) -> Job:
         # send feedback to user
         wepp.logger.info("Running Wepp\n")
 
+        if getattr(job, "meta", {}).get("forest"):
+            verify_submission(wepp, job)
         wepp.clean()
 
         # quick prep operations that require locking
@@ -878,8 +880,8 @@ def run_wepp_noprep_rq(runid: str) -> Job:
         wd = get_wd(runid)
         clear_nodb_file_cache(runid, pup_relpath="wepp.nodb")
         wepp = Wepp.getInstance(wd)
-        from wepppy.nodb.wepp_binary_policy import require_execution_binary
-        require_execution_binary(wepp)
+        from wepppy.nodb.wepp_binary_policy import verify_submission
+        verify_submission(wepp, job, prepared=True)
 
         recovered_roots = _recover_mixed_nodir_roots(wd, roots=("watershed",))
         if recovered_roots:
@@ -960,8 +962,8 @@ def run_wepp_watershed_rq(runid: str) -> Job:
         wd = get_wd(runid)
         clear_nodb_file_cache(runid, pup_relpath="wepp.nodb")
         wepp = Wepp.getInstance(wd)
-        from wepppy.nodb.wepp_binary_policy import require_execution_binary
-        require_execution_binary(wepp)
+        from wepppy.nodb.wepp_binary_policy import verify_submission
+        verify_submission(wepp, job, watershed_only=True)
 
         recovered_roots = _recover_mixed_nodir_roots(wd, roots=("watershed",))
         if recovered_roots:
@@ -1052,6 +1054,8 @@ def prep_wepp_watershed_rq(runid: str) -> Job:
         wd = get_wd(runid)
         clear_nodb_file_cache(runid, pup_relpath="wepp.nodb")
         wepp = Wepp.getInstance(wd)
+        from wepppy.nodb.wepp_binary_policy import verify_submission
+        verify_submission(wepp, job)
 
         recovered_roots = _recover_mixed_nodir_roots(wd)
         if recovered_roots:
@@ -1116,8 +1120,8 @@ def run_wepp_watershed_noprep_rq(runid: str) -> Job:
 
         wd = get_wd(runid)
         wepp = Wepp.getInstance(wd)
-        from wepppy.nodb.wepp_binary_policy import require_execution_binary
-        require_execution_binary(wepp)
+        from wepppy.nodb.wepp_binary_policy import verify_submission
+        verify_submission(wepp, job, prepared=True, watershed_only=True)
 
         _wait_for_wepp_unlock(wepp, runid=runid)
 

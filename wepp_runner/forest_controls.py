@@ -95,7 +95,7 @@ def input_identity(runs: Path, name: str, identities: dict) -> Path:
     return path
 
 
-def inspect_controls(runs: Path, ids: tuple[int, ...], *, watershed=False) -> dict:
+def inspect_controls(runs: Path, ids: tuple[int, ...], *, watershed=False, owned_csv=None) -> dict:
     """Bind the reviewed v1 input locations, including nested chemistry files."""
     if runs.is_symlink() or runs.parent.is_symlink() or runs.name != "runs":
         raise ValueError("Expected a real project runs directory")
@@ -162,7 +162,10 @@ def inspect_controls(runs: Path, ids: tuple[int, ...], *, watershed=False) -> di
             names.extend(wq[k] for k in ("layers", "carbon", "surface") if k in wq)
             for name in names:
                 if (not name.endswith(".csv") or Path(name).name != name or name in diagnostics
-                        or os.path.lexists(runs / name)):
+                        or (os.path.lexists(runs / name) and
+                            (not owned_csv or digest(runs / name) != owned_csv.get(name)))):
                     raise ValueError("Unsafe or occupied WQ diagnostic destination")
                 diagnostics.add(name)
+    if diagnostics.intersection(target for target, _ in identities.values()):
+        raise ValueError("Forest diagnostic aliases an input")
     return dict(files=identities, controls=controls, diagnostics=sorted(diagnostics))

@@ -35,12 +35,17 @@ def _write_case(project, treatment_id):
     return runs, treatment
 
 
-def test_cost_and_attribution_follow_native_product_schedule(tmp_path):
+@pytest.mark.parametrize("forest", [False, True])
+def test_cost_and_attribution_follow_native_product_schedule(tmp_path, forest):
     signatures = []
     results = []
     for key in ("221", "222"):
         wd = tmp_path / key
-        _, treatment = _write_case(wd, key)
+        runs, treatment = _write_case(wd, key)
+        if forest:
+            from wepp_runner.forest_controls import make_control, write_control
+            (runs / "p1.run").unlink()
+            write_control(runs, *make_control(years=2, hill=1, options={}, chemistry=True))
         annual, phase, identity = fertilizer_series(wd, 1, treatment, YEARS)
         results.append(annual[2008])
         assert annual[2009] == 0

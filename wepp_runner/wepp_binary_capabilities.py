@@ -84,12 +84,13 @@ def _read_release_capabilities(watershed_path: str, hillslope_path: str):
             raise ValueError(f'WEPP declared capabilities require release/source identity: {sidecar}')
         declarations.append(selected)
     if any(formats):
-        from .forest_release import RELEASE, verify_pair
+        from .forest_release import RELEASE, installed
         directory = Path(watershed_path).parent
         if not all(formats) or (Path(watershed_path), Path(hillslope_path)) != (
                 directory / RELEASE, directory / (RELEASE + "_hill")):
             raise ValueError("Expected matching published WEPP TOML roles")
-        verify_pair(directory)
+        if not installed(directory):
+            raise ValueError("Unverified Forest executable pair")
     if capacities[0] != capacities[1]:
         raise ValueError("WEPP watershed and hillslope soil input capacities disagree.")
     if declarations[0] != declarations[1]:

@@ -39,7 +39,7 @@ def validate_project_wepp_binary_selection(wepp, requested, *, backend=None):
         raise ValueError('WEPP executable is not installed or does not support this project: ' + repr(requested))
 
 
-def require_execution_binary(wepp, requested=None):
+def require_execution_binary(wepp, requested=None, *, payload=None):
     """Check the live inventory for execution, including unchanged saved selections."""
     from wepp_runner.wepp_runner import get_linux_wepp_bin_opts
     if isinstance(requested, (list, tuple, set)):
@@ -59,7 +59,31 @@ def require_execution_binary(wepp, requested=None):
         raise ValueError("WEPP executable does not support this project: " + repr(effective))
     from wepppy.nodb.core import forest
     if effective == forest.RELEASE:
-        if not forest.selected(wepp):
-            raise ValueError("Native WEPP-Forest is unavailable pending application qualification")
-        forest.require_installed(wepp)
+        from pathlib import Path
+        from wepp_runner.forest_release import verify_pair
+        forest.require_compatible(wepp, payload)
+        verify_pair(Path(paths[0]).parent)
     return effective
+
+
+def submission_metadata(wepp, payload, *, prepared, watershed_only):
+    from wepppy.nodb.core import forest
+    effective = require_execution_binary(wepp, payload.get("wepp_bin"), payload=payload)
+    meta = {"wepp_binary": effective}
+    if effective == forest.RELEASE:
+        meta["forest"] = forest.admission(wepp, prepared=prepared, watershed_only=watershed_only,
+                                           requested=effective, payload=payload)
+    return meta
+
+
+def verify_submission(wepp, job, *, prepared=False, watershed_only=False):
+    """Validate the submitted engine and project before worker-side mutation."""
+    from wepppy.nodb.core import forest
+    effective = require_execution_binary(wepp)
+    meta = getattr(job, "meta", {})
+    if "wepp_binary" in meta and meta["wepp_binary"] != effective:
+        raise ValueError("WEPP executable changed after submission")
+    if "forest" in meta:
+        current = forest.admission(wepp, prepared=prepared, watershed_only=watershed_only)
+        if current != meta["forest"]:
+            raise ValueError("Forest checkout changed after submission")

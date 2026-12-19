@@ -9,7 +9,6 @@ import redis
 import rq
 from rq.job import Job
 
-from wepp_runner import wepp_binary_capabilities as caps
 from wepppy.config.redis_settings import RedisDB, redis_connection_kwargs
 from wepppy.nodb.core import Climate, Landuse, Ron, Watershed, Wepp, forest
 from wepppy.nodb.project_config_snapshot import materialize_preset_snapshot, resolve_preset_snapshot
@@ -122,9 +121,6 @@ def main(watershed_only=False):
     if not watershed_only:
         presets += ["palouse-agriculture", "palouse-agriculture-mofe"]
     roots = [new_project(preset) for preset in presets]
-    # Test inventory is private to this interpreter and its forked workers.
-    forest.wepp_runner.wepp_bin_dir = str(test["PAIR"])
-    caps.get_linux_wepp_bin_opts = forest.wepp_runner.get_linux_wepp_bin_opts = lambda: [forest.RELEASE]
     for index, root in enumerate(roots):
         print("PROJECT", root, flush=True)
         palouse = bool(presets[index])

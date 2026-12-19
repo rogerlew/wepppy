@@ -225,9 +225,12 @@ def run_ag_fields_wepp_rq(
 
     try:
         wd = get_wd(runid)
-        prep = _invalidate_ag_fields_preflight(wd)
         clear_nodb_file_cache(runid, pup_relpath="ag_fields.nodb")
         ag_fields = AgFields.getInstance(wd)
+        from wepp_runner.forest_release import RELEASE
+        if (wepp_bin or getattr(ag_fields, "wepp_bin", None)) == RELEASE:
+            raise ValueError("AgFields requires a positional WEPP executable")
+        prep = _invalidate_ag_fields_preflight(wd)
         if wepp_bin is not None:
             ag_fields.wepp_bin = wepp_bin
         result: Dict[str, Any] = dict(

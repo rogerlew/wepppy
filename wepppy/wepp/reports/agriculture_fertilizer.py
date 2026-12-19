@@ -9,7 +9,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from wepppy.wepp.wq_manifest import ordered_ofes, parse_wq_manifest
-from wepppy.wepp.interchange.hill_chemistry import _source
+from wepppy.wepp.interchange.hill_chemistry import _source, chemistry_driver
 from wepppy.wepp.management.managements import WEPPPY_MAN_DIR, SectionType
 from wepppy.wepp.management.pmetpara import _read_prepared_management
 from wepppy.wepp.management.utils.rotation_stack import ManagementRotationSynth
@@ -163,11 +163,10 @@ def _event_identity(key, analyses):
     return f"{day.isoformat()} {product} {product_definition} {placement.hex()}\n".encode()
 
 
-def _executed_calendar(runs, hill_id, driver):
+def _executed_calendar(runs, hill_id, climate_record):
     """Read the run duration and actual local or parent-owned CLIGEN start."""
     leaf = f"p{hill_id}.cli"
     wd = runs.parents[1]
-    climate_record = driver[-5]
     if climate_record == leaf:
         _local_file(runs, leaf)
     elif (wd.parts[-4:-1] == ("_pups", "omni", "scenarios")
@@ -185,11 +184,10 @@ def _executed_calendar(runs, hill_id, driver):
 
 def _crop_phases(runs, hill_id, treatment, years, events, analyses, phase_identities, annual_identities):
     name = f"p{hill_id}.man"
-    lines = _local_file(runs, f"p{hill_id}.run").read_text().splitlines()
-    driver = [record for line in lines if (record := line.partition("#")[0].strip())]
-    if len(driver) < 7 or driver[-7] != name:
+    management_record, climate, _ = chemistry_driver(runs / f"p{hill_id}.wq")
+    if management_record != name:
         raise ValueError("Unverified physical management or simulation duration.")
-    start, duration = _executed_calendar(runs, hill_id, driver)
+    start, duration = _executed_calendar(runs, hill_id, climate)
     end = start + duration - 1
     supported = set(years)
     management = _local_file(runs, name)

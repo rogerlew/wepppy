@@ -1,4 +1,4 @@
-"""NoDb adapter for the staged Forest pair. Discovery remains closed pending qualification."""
+"""NoDb adapter for the installed Forest pair."""
 from __future__ import annotations
 
 from dataclasses import asdict
@@ -11,7 +11,7 @@ import uuid
 
 from wepp_runner import wepp_runner
 from wepp_runner.forest_controls import OPTIONAL, input_identity, inspect_controls, make_control, write_control
-from wepp_runner.forest_release import RELEASE, digest, verify_pair
+from wepp_runner.forest_release import RELEASE, digest
 from wepp_runner.wepp_rs_runner import ForestRunner, Generation
 
 
@@ -20,13 +20,40 @@ def selected(wepp):
 
 
 def require_installed(wepp):
-    if not selected(wepp) or RELEASE not in wepp_runner.get_linux_wepp_bin_opts():
+    if not selected(wepp):
+        raise ValueError("Forest executable selection changed")
+    require_compatible(wepp)
+
+
+def require_compatible(wepp, payload=None):
+    from wepppy.nodb.single_input_policy import single_input_uploads_enabled
+
+    def option(name, default=None):
+        value = (payload or {}).get(name, default)
+        if isinstance(value, (list, tuple, set)):
+            return next((v for v in value if v not in ("", None)), default)
+        return value
+
+    if RELEASE not in wepp_runner.get_linux_wepp_bin_opts():
         raise ValueError("WEPP-Forest 1.2.1 is unavailable. Choose an installed WEPP Exec release.")
-    if any(mod in getattr(wepp, "mods", ()) for mod in ("swat", "ag_fields", "agfields")):
-        raise ValueError("Forest does not support SWAT recall or weighted AgFields routing")
-    if not getattr(wepp, "run_wepp_watershed", True):
+    if set(getattr(wepp, "mods", ()) or ()) & {"swat", "roads"} or single_input_uploads_enabled(wepp):
+        raise ValueError("Forest does not support SWAT recall, Roads or single-input uploads")
+    climate = getattr(wepp, "climate_instance", None)
+    if getattr(climate, "is_single_storm", False):
+        raise ValueError("Forest requires continuous climate")
+    if getattr(climate, "cli_fn", None) and Path(climate.cli_path).is_file() and climate.is_breakpoint:
+        raise ValueError("Forest requires non-breakpoint climate")
+    step = option("dtchr_override") or getattr(wepp, "dtchr_override", None)
+    if step is not None and float(step) != 600:
+        raise ValueError("Forest requires a 600 second channel timestep")
+    phosphorus = getattr(wepp, "phosphorus_opts", None)
+    for key in ("surf_runoff", "lateral_flow", "baseflow", "sediment"):
+        value = option(key, option("phosphorus_opts_" + key, getattr(phosphorus, key, None)))
+        if value not in (None, ""):
+            raise ValueError("Forest does not support simple phosphorus inputs")
+    if not option("checkbox_wepp_watershed", getattr(wepp, "run_wepp_watershed", True)):
         raise ValueError("Native hillslope-only completion is unavailable")
-    verify_pair(Path(wepp_runner.wepp_bin_dir))
+
 
 
 def hill_ids(wepp):
@@ -73,9 +100,14 @@ def _fingerprint(value):
     return sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
-def admission(wepp, *, prepared, watershed_only):
+def admission(wepp, *, prepared, watershed_only, requested=None, payload=None):
     """Keep bounded identifiers on the queue. Leave physical file content in the checkout."""
-    require_installed(wepp)
+    if requested is None:
+        require_installed(wepp)
+    elif requested == RELEASE:
+        require_compatible(wepp, payload)
+    else:
+        raise ValueError("Expected the Forest pair")
     ids = hill_ids(wepp)
     result = dict(release=RELEASE, mapping=_fingerprint([ids, _mapping(wepp, ids)]))
     if watershed_only:
@@ -85,9 +117,8 @@ def admission(wepp, *, prepared, watershed_only):
     if prepared:
         runs = Path(wepp.runs_dir)
         if not watershed_only:
-            result["hills"] = _fingerprint(inspect_controls(runs, ids)["files"])
-        if wepp.run_wepp_watershed:
-            result["watershed"] = _fingerprint(inspect_controls(runs, ids, watershed=True)["files"])
+            result["hills"] = _fingerprint(_hill_controls(wepp, runs, ids)["files"])
+        result["watershed"] = _fingerprint(inspect_controls(runs, ids, watershed=True)["files"])
     return result
 
 
@@ -209,6 +240,8 @@ def complete(wepp):
     path = state.parent / "output/interchange/totalwatsed3.parquet"
     ForestRunner.verify_summary(generation, path, generation.ids)
     data["completed"] = digest(path)
+    output = state.parent / "output"
+    data["reports"] = {name: digest(output / name) for name in REPORTS if (output / name).exists()}
     if _read(state)["attempt"] != data["attempt"]:
         raise ValueError("Superseded Forest run")
     _write(state, data)
@@ -222,18 +255,62 @@ def has_run(output):
     return True
 
 
+REPORTS = ("interchange/README.md", "interchange/return_period_events.parquet",
+           "interchange/return_period_event_ranks.parquet", "return_periods__gringorten=True.json")
+
+
+def _hill_controls(wepp, runs, ids):
+    state = _state(wepp.wd)
+    prior = None
+    if (state.parent / "output/interchange/H.reporting.json").is_file():
+        prior = _read(state)
+    controls = inspect_controls(runs, ids, owned_csv=prior and prior.get("diagnostics"))
+    return controls
+
+
+def _retire_hills(wepp, runner, admitted):
+    """Replace only a complete, unchanged set of owned products after admission."""
+    output = runner.output
+    if not output.exists() or not any(output.iterdir()):
+        return
+    state = _state(wepp.wd)
+    data = _read(state)
+    generation = load_generation(wepp.wd, completed=True)
+    files = dict(generation.hashes)
+    files["interchange/H.reporting.json"] = generation.receipt
+    files["interchange/totalwatsed3.parquet"] = data["completed"]
+    files.update(("interchange/" + name, sha) for name, sha in data["routed"].items())
+    files.update((name, data["reports"][name]) for name in REPORTS if name in data.get("reports", {}))
+    expected = {output / name: sha for name, sha in files.items()}
+    tables = output / "interchange"
+    if set(output.iterdir()) | set(tables.iterdir()) != set(expected) | {tables}:
+        raise ValueError("Unexpected files in previous Forest publication")
+    for name in admitted["diagnostics"]:
+        path = runner.runs / name
+        if path.exists():
+            expected[path] = data["diagnostics"][name]
+    if _read(state) != data or any(digest(path) != sha for path, sha in expected.items()):
+        raise ValueError("Previous Forest publication changed")
+    state.unlink()
+    for path in expected:
+        path.unlink()
+    tables.rmdir()
+
+
 def run_hills(wepp, workers):
     runner = _runner(wepp, workers)
     ids = hill_ids(wepp)
-    admitted = inspect_controls(runner.runs, ids)
+    admitted = _hill_controls(wepp, runner.runs, ids)
     mapping = _mapping(wepp, ids)
     state = _state(wepp.wd)
     if state.parent != runner.runs.parent:
         raise ValueError("Conflicting Forest project roots")
     attempt = _check_job(wepp, ids, inputs=admitted["files"], role="hills")
+    _retire_hills(wepp, runner, admitted)
     result = runner.hillslopes(ids, admitted=admitted)
     _check_inputs(state, admitted["files"])
     _write(state, dict(record=asdict(result), release=RELEASE, inputs=admitted["files"],
+                       diagnostics={name: digest(runner.runs / name) for name in admitted["diagnostics"]},
                        mapping=mapping, attempt=attempt or uuid.uuid4().hex))
 
 
@@ -246,7 +323,13 @@ def run_watershed(wepp):
     admitted = inspect_controls(runner.runs, generation.ids, watershed=True)
     _check_job(wepp, generation.ids, inputs=admitted["files"], role="watershed")
     if data.get("routed"):
-        raise ValueError("Previous watershed results require explicit retirement")
+        if data["routed"] != runner.watershed_hashes(runner.output) or _read(state) != data:
+            raise ValueError("Previous watershed products changed")
+        data.pop("completed", None)
+        previous = data.pop("routed")
+        _write(state, data)
+        for name in previous:
+            (runner.output / "interchange" / name).unlink()
     routed = runner.watershed(generation, admitted=admitted)
     _check_inputs(state, admitted["files"])
     if _read(state)["attempt"] != data["attempt"]:

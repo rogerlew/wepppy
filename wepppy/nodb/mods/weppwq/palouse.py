@@ -79,13 +79,13 @@ def prepare_inputs(wepp, landuse, watershed, translator, runs: Path, soil_prefix
     if landuse.source_mapping != "palouse-agriculture" or landuse.custom_mapping_relpath:
         raise ValueError("Management-owned WEPP-WQ requires Palouse Agriculture assignments.")
     from wepppy.nodb.core import forest
-    if forest.selected(wepp):
-        forest.require_installed(wepp)
-    elif wepp.wepp_bin != "wepp_261210_wqbeta6":
+    from wepp_runner.wepp_runner import hillslope_supports_wq
+    if not forest.selected(wepp) or not hillslope_supports_wq(wepp.wepp_bin):
         raise ValueError(
-            "Select wepp_261210_wqbeta6 in WEPP Advanced Options "
+            f"Select {forest.RELEASE} in WEPP Exec "
             "and rerun the parent and its Agriculture scenarios."
         )
+    forest.require_installed(wepp)
     interchange = require_wepppyo3_interchange("Palouse Gregorian HBP export", "hbp_physical_day_calendar")
     if interchange.hbp_physical_day_calendar() != "wepp-gregorian-v1":
         raise ValueError("Palouse Agriculture requires Gregorian HBP support in wepppyo3.")
@@ -180,9 +180,8 @@ def prepare_inputs(wepp, landuse, watershed, translator, runs: Path, soil_prefix
                 ])
             dest = runs / f"{stem}.wq"
             text = "\n".join(records) + "\n"
-            if forest.selected(wepp):
-                from . import WeppWq
-                text = WeppWq.forest_manifest(text)
+            from . import WeppWq
+            text = WeppWq.forest_manifest(text)
             _replace(dest, text)
             controls[hill_id] = str(dest)
 
@@ -192,8 +191,6 @@ def prepare_inputs(wepp, landuse, watershed, translator, runs: Path, soil_prefix
 
     # Reconcile old managed hillslopes, retired delineation IDs and inherited output links.
     suffixes = ("wq", "chm", "chmmgt")
-    if not forest.selected(wepp):
-        suffixes += ("wq.dailyChemicals.txt", "wq.chemgraph.txt")
     for suffix in suffixes:
         for path in runs.glob(f"p[0-9]*.{suffix}"):
             ident = path.name[1:-(len(suffix) + 1)]

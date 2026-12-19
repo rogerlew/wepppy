@@ -1,4 +1,4 @@
-"""Run the staged pair in temporary project layouts without enabling discovery."""
+"""Run the installed pair in temporary project layouts."""
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import json
@@ -15,7 +15,7 @@ from wepp_runner.wepp_runner import get_linux_wepp_bin_opts
 
 pytestmark = pytest.mark.integration
 ROOT = Path(__file__).resolve().parents[2]
-PAIR = ROOT / "wepp_runner/bin/candidates" / RELEASE
+PAIR = ROOT / "wepp_runner/bin"
 FIXTURES = Path(__file__).parent / "fixtures"
 
 
@@ -110,10 +110,12 @@ def test_changed_input_and_escape(tmp_path):
 
 
 def test_roles_and_sidecar_trust(tmp_path):
-    assert RELEASE not in get_linux_wepp_bin_opts()
+    assert RELEASE in get_linux_wepp_bin_opts()
     verify_pair(PAIR)
     copy = tmp_path / RELEASE
-    shutil.copytree(PAIR, copy)
+    copy.mkdir()
+    for item in PAIR.glob(RELEASE + "*"):
+        shutil.copy(item, copy)
     path = copy / (RELEASE + "_hill.json")
     doc = json.loads(path.read_bytes())
     doc["features"]["run_file_version"] = True
@@ -161,10 +163,6 @@ def test_generation_requires_verified_join(tmp_path, monkeypatch):
     wepp = SimpleNamespace(wepp_bin=RELEASE, runs_dir=str(runs), output_dir=str(output),
                            wd=str(tmp_path), islocked=lambda: False, logger=logging.getLogger(__name__),
                            watershed_instance=SimpleNamespace(translator_factory=lambda: translator))
-    with pytest.raises(ValueError, match="unavailable"):
-        forest.run_hills(wepp, 2)
-    monkeypatch.setattr(forest.wepp_runner, "get_linux_wepp_bin_opts", lambda: [RELEASE])
-    monkeypatch.setattr(forest.wepp_runner, "wepp_bin_dir", str(PAIR))
     forest.run_hills(wepp, 2)
     generation = forest.load_generation(tmp_path, wepp=wepp)
     from dataclasses import replace
@@ -187,6 +185,23 @@ def test_generation_requires_verified_join(tmp_path, monkeypatch):
     assert not Wepp.has_run.fget(wepp)
     forest.aggregate(wepp)
     assert not Wepp.has_run.fget(wepp)
+    forest.complete(wepp)
+    assert Wepp.has_run.fget(wepp)
+    summary = receipt.parent / "totalwatsed3.parquet"
+    original = summary.read_bytes()
+    forest.run_watershed(wepp)
+    assert not Wepp.has_run.fget(wepp)
+    assert summary.read_bytes() == original
+    forest.complete(wepp)
+    other = output / "unrelated"
+    other.write_text("preserve")
+    with pytest.raises(ValueError, match="Unexpected"):
+        forest.run_hills(wepp, 1)
+    assert other.read_text() == "preserve"
+    other.unlink()
+    forest.run_hills(wepp, 1)
+    forest.run_watershed(wepp)
+    forest.aggregate(wepp)
     forest.complete(wepp)
     assert Wepp.has_run.fget(wepp)
     (runs / "phosphorus.txt").touch()
@@ -213,7 +228,8 @@ def test_unattempted_and_cancelled(tmp_path):
 
 
 @pytest.mark.parametrize("requested", [None, RELEASE, f"candidates/{RELEASE}/{RELEASE}"])
-def test_unqualified_effective_selection(requested):
+def test_unavailable_effective_selection(requested, tmp_path, monkeypatch):
+    monkeypatch.setattr("wepp_runner.wepp_runner.wepp_bin_dir", str(tmp_path))
     from types import SimpleNamespace
     from wepppy.nodb.wepp_binary_policy import validate_project_wepp_binary_selection
     with pytest.raises(ValueError, match="not installed"):
@@ -227,8 +243,6 @@ def test_no_prep_admission_pins_checkout_and_mapping(tmp_path, monkeypatch):
     translator = SimpleNamespace(iter_wepp_sub_ids=lambda: [1], top=lambda wepp: 11)
     wepp = SimpleNamespace(wepp_bin=RELEASE, runs_dir=str(runs), wd=str(tmp_path), run_wepp_watershed=True,
                            watershed_instance=SimpleNamespace(translator_factory=lambda: translator))
-    monkeypatch.setattr(forest.wepp_runner, "get_linux_wepp_bin_opts", lambda: [RELEASE])
-    monkeypatch.setattr(forest.wepp_runner, "wepp_bin_dir", str(PAIR))
     kwargs = dict(prepared=True, watershed_only=False)
     original = forest.admission(wepp, **kwargs)
     parent = SimpleNamespace(meta={"forest": original}, id="attempt")
@@ -261,3 +275,31 @@ def test_missing_alias_binary(tmp_path, monkeypatch, alias):
     monkeypatch.setattr(wepp_runner, "wepp_bin_dir", str(tmp_path))
     with pytest.raises(ValueError, match="unavailable"):
         require_execution_binary(SimpleNamespace(wepp_bin=alias))
+
+def test_proposed_forest_admission_and_engine_change(tmp_path):
+    from types import SimpleNamespace
+    from wepppy.nodb.wepp_binary_policy import submission_metadata, verify_submission
+    runs = project(tmp_path)
+    translator = SimpleNamespace(iter_wepp_sub_ids=lambda: [1], top=lambda wepp: 11)
+    w = SimpleNamespace(wepp_bin="wepp_261210", runs_dir=str(runs), wd=str(tmp_path),
+                        run_wepp_watershed=False, watershed_instance=SimpleNamespace(translator_factory=lambda: translator))
+    payload = {"wepp_bin": RELEASE, "checkbox_wepp_watershed": True}
+
+    def admit(**changes):
+        return submission_metadata(w, dict(payload, **changes), prepared=True, watershed_only=False)
+
+    with pytest.raises(ValueError, match="hillslope-only"):
+        admit(checkbox_wepp_watershed=False)
+    with pytest.raises(ValueError, match="phosphorus"):
+        admit(phosphorus_opts_sediment=1)
+    with pytest.raises(ValueError, match="600"):
+        admit(dtchr_override=60)
+    job = SimpleNamespace(meta=admit())
+    with pytest.raises(ValueError, match="changed after submission"):
+        verify_submission(w, job, prepared=True)
+    w.wepp_bin = RELEASE
+    w.run_wepp_watershed = True
+    verify_submission(w, job, prepared=True)
+    w.climate_instance = SimpleNamespace(is_single_storm=True)
+    with pytest.raises(ValueError, match="continuous"):
+        verify_submission(w, job, prepared=True)

@@ -96,18 +96,17 @@ _template_dir = _join(_thisdir, "templates")
 wepp_bin_dir = os.path.abspath(_join(_thisdir, "bin"))
 
 def _compute_linux_wepp_bin_opts():
-    from .forest_release import RELEASE
-    # R1 keeps discovery closed until application and Palouse qualification.
+    from pathlib import Path
+    from .forest_release import RELEASE, installed
     opts = [path for path in glob(_join(wepp_bin_dir, "wepp_*")) if _split(path)[1] != RELEASE]
     opts = [_split(p)[1] for p in opts]
     opts = [p for p in opts if '.' not in p]
     opts = [p for p in opts if not p.endswith('_hill')]
+    if installed(Path(wepp_bin_dir)):
+        opts.append(RELEASE)
     opts.append('latest')
     opts.sort()
     return opts
-
-# this is a list of available linux wepp binaries that can be specified for wepp_bin argument
-linux_wepp_bin_opts = _compute_linux_wepp_bin_opts()
 
 _HILLSLOPE_INPUT_WAIT_S_DEFAULT = 30.0
 _HILLSLOPE_INPUT_WAIT_POLL_S_DEFAULT = 0.25
@@ -146,10 +145,12 @@ def get_linux_wepp_bin_opts():
 
 def get_linux_wepp_bin_role_paths(wepp_bin):
     """Return the runner-selected watershed and hillslope paths for a binary ID."""
-    from .forest_release import RELEASE, verify_pair
+    from .forest_release import RELEASE, installed
     if wepp_bin == RELEASE:
         from pathlib import Path
-        return tuple(str(role) for role in verify_pair(Path(wepp_bin_dir)))
+        if not installed(Path(wepp_bin_dir)):
+            raise ValueError("Forest executable pair is unavailable")
+        return _join(wepp_bin_dir, RELEASE), _join(wepp_bin_dir, RELEASE + "_hill")
     return (
         _select_wepp_binary_path(wepp_bin, prefer_hill=False),
         _select_wepp_binary_path(wepp_bin, prefer_hill=True),
@@ -686,7 +687,14 @@ def _binary_supports_wq(binary):
             and features.get("wq_soil_chemistry_schema_version") == 1)
 
 
+linux_wepp_bin_opts = _compute_linux_wepp_bin_opts()
+
+
 def hillslope_supports_wq(wepp_bin):
+    from .forest_release import RELEASE
+    if wepp_bin == RELEASE:
+        # Both pinned sidecars declare wepp-forest-wq-daily-v2.
+        return RELEASE in get_linux_wepp_bin_opts()
     return _binary_supports_wq(_select_wepp_binary_path(wepp_bin, prefer_hill=True))
 
 

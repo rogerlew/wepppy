@@ -1,6 +1,7 @@
 """Trust anchors for the public Linux bundle. Never infer the engine from its name."""
 from __future__ import annotations
 
+from functools import lru_cache
 import hashlib
 import json
 import os
@@ -51,3 +52,24 @@ def verify_pair(directory: Path) -> tuple[Path, Path]:
         if json.dumps(json.loads(proc.stdout), sort_keys=True) != json.dumps(features, sort_keys=True):
             raise ValueError(f"Forest runtime capabilities disagree for {binary.name}")
     return roles
+
+
+def installed(directory: Path) -> bool:
+    """Cache discovery only while the installed roles and metadata are unchanged."""
+    import logging
+    try:
+        names = [*SIDECARS, *(name + ".json" for name in SIDECARS), RELEASE + "_release_notes.md"]
+        stats = [(directory / name).lstat() for name in names]
+        identity = tuple((s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns) for s in stats)
+        return _verified_inventory(directory, identity)
+    except FileNotFoundError:
+        return False
+    except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
+        logging.getLogger(__name__).warning("Unavailable Forest pair %s", exc)
+        return False
+
+
+@lru_cache(maxsize=1)
+def _verified_inventory(directory: Path, identity: tuple) -> bool:
+    verify_pair(directory)
+    return True
