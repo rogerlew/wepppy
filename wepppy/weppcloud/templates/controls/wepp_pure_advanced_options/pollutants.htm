@@ -12,6 +12,7 @@
   <p class="wc-text-muted">WEPP tracks each constituent independently as a tracer in water and sediment. It does not simulate biogeochemical reactions. Calibrate the examples with local measurements. Lateral flow includes tile drainage. Zero excludes a pathway.
     <span data-pollutant-phosphate hidden>Phosphate is part of total phosphorus. These examples use different sources. Do not add their loads.</span>
     <span data-pollutant-soil hidden>These trace element examples use burned soil as a proxy for sediment and exclude dissolved transport.</span></p>
+  <p class="wc-text-muted">{{ usersum_doc_link('weppcloud', 'wepp-pollutants.md', 'Choose concentrations and interpret results') }}</p>
   <div class="wc-card">
     <div class="wc-card__body wc-stack">
       <div data-pollutant-list='{{ editor.panel | tojson }}' data-readonly="{{ 'true' if is_omni_child | default(false) else 'false' }}" class="wc-stack"></div>

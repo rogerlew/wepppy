@@ -425,6 +425,10 @@ Anisotropy fields are editable only for MOFE with hourly water balance and deep 
 - Large `initial_sat` shifts can dominate first-event calibration and mask other parameter effects.
 - Anisotropy values above 10 can cause numerical instabilities. Accepted values are not a guarantee of stable or physically appropriate results.
 
+## Pollutants
+
+On supported WEPP Exec versions, **Pollutants** replaces the legacy Phosphorus card. Turn on hourly seepage under WEPP UI, add constituents and check **Run pollutants** to estimate hillslope delivery in water and on sediment. The list stays editable while off. [Set concentrations and interpret the results](wepp-pollutants.md).
+
 ## 11) Phosphorus
 
 ### What this section does

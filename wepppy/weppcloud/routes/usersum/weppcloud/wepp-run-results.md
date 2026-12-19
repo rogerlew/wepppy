@@ -1,5 +1,7 @@
 # WEPP Run Results
 
+For a completed pollutants run, open **Pollutant Report** to inspect daily outlet delivery and concentration or compare annual averages and period totals. [Map annual hillslope and channel values and find the output files](wepp-pollutants.md).
+
 For water analysis, start with [Understanding water balance and runoff](water-balance-and-runoff.md)
 and the [Water and PASS variables](water-pass-variables.md) reference. These explain
 ET, deep percolation, OFE area weighting, physical runoff versus PASS delivery,

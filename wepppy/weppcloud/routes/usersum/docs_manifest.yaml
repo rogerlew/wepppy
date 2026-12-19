@@ -81,6 +81,15 @@ docs:
     audience_tags: [user]
     status: active
     nav_key: usersum.weppcloud.accessibility_statement
+  - doc_id: usersum.weppcloud.wepp_pollutants
+    source: local
+    rel_path: wepppy/weppcloud/routes/usersum/weppcloud/wepp-pollutants.md
+    title: Track pollutants from hillslopes to the outlet
+    min_role: user
+    category: weppcloud
+    audience_tags: [user]
+    status: active
+    nav_key: usersum.weppcloud.wepp_pollutants
   - doc_id: usersum.weppcloud.wepp_wq
     source: local
     rel_path: wepppy/weppcloud/routes/usersum/weppcloud/wepp-wq.md

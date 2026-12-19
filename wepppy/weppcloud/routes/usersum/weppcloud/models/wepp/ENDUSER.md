@@ -45,6 +45,7 @@ On the run page, the main control is titled `WEPP` or `WEPP-SWAT+`. The top-leve
 | `Bedrock` | `Hydraulic conductivity for restrictive layer (kslast)` | Use when shallow restrictive layers or perched-water assumptions are important |
 | `Clip Hillslopes` | `Clip hillslopes`, `Per-OFE hillslope clip length` | Caps each OFE independently and preserves complete representative hillslope area; a multi-OFE hillslope may remain longer than the selected value in total |
 | `Soil Options` | `Clip Soils Maximum Depth`, `Soils Maximum Depth`, `Clip Soils Minimum Depth`, `Soils Minimum Depth`, `Estimate wc and fc using Rosetta when soils have bd override`, `Initial soil saturation` | Use when the default soil-depth or starting-wetness assumptions are not defensible |
+| `Pollutants` | `Run pollutants`, `Add constituent` and concentrations for water and sediment | [Track hillslope-derived loads](../../wepp-pollutants.md) on supported hourly runs |
 | `Phosphorus` | `Surface runoff concentration`, `Subsurface lateral flow concentration`, `Baseflow concentration`, `Sediment concentration` | Optional pollutant-sidecar settings for runs that need phosphorus output assumptions |
 | `Export Configuration` | `Prep details`, `Geopackage export (.gpkg)`, `Legacy ArcMap export (.shp)` | Choose which deliverables should be generated automatically when a run completes |
 | `Interchange` | `Delete raw WEPP outputs after successful interchange conversion` | Storage-management choice; keeps interchange products while discarding raw text outputs |
