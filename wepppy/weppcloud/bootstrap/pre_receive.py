@@ -6,6 +6,8 @@ from wepppy.observability.secret_profiles import SHAPE
 
 import json
 import os
+import re
+import tomllib
 import sys
 import subprocess
 import tempfile
@@ -139,9 +141,38 @@ def _ensure_run_files_unchanged(new_sha: str, baseline_sha: str) -> None:
         ["diff", "--no-renames", "--name-only", "-z", baseline_sha, new_sha],
         text=False,
     )
+    panels = []
     for path in changes.split(b"\x00"):
         if path.endswith((b".run", b".run.toml")):
             raise RuntimeError(f".run files are read-only (including .run.toml): {os.fsdecode(path)!r}")
+
+        if path.startswith(b"wepp/runs/") and path.endswith(b".pollutants.toml"):
+            panels.append(os.fsdecode(path))
+    # The tree comparison also covers merges and transfers from existing refs.
+    for name in panels:
+        _validate_pollutant_edit(baseline_sha, new_sha, name)
+
+
+def _validate_pollutant_edit(baseline: str, commit: str, path: str) -> None:
+    from wepp_runner.pollutants import parse_panel
+
+    match = re.fullmatch(r"(wepp/runs/p[1-9][0-9]*)\.pollutants\.toml", path)
+    if (not match or _tree_entry_mode(baseline, path) != "100644"
+            or _tree_entry_mode(commit, path) != "100644"):
+        raise RuntimeError(f"Only existing regular pollutant inputs may be edited: {path}")
+    control = match[1] + ".run.toml"
+    if _tree_entry_mode(baseline, control) != "100644":
+        raise RuntimeError(f"Missing protected hillslope control for {path}")
+    inputs = tomllib.loads(_load_blob(baseline, control).decode("utf-8")).get("inputs")
+    if not isinstance(inputs, dict) or inputs.get("pollutants") != Path(path).name:
+        raise RuntimeError(f"Unreferenced pollutant file: {path}")
+    try:
+        before = parse_panel(_load_blob(baseline, path))
+        after = parse_panel(_validated_bytes(commit, path))
+    except ValueError as exc:
+        raise RuntimeError(f"Invalid pollutant input {path}: {exc}") from exc
+    if [(r["id"], r["name"]) for r in before] != [(r["id"], r["name"]) for r in after]:
+        raise RuntimeError(f"Only concentrations may change in {path}")
 
 
 def _reject_pickle_path(path: str) -> None:
@@ -193,6 +224,14 @@ def _validate_blob(commit: str, path: str) -> Tuple[str, bytes] | None:
     if mode == "160000":
         raise RuntimeError(f"Submodules are not allowed: {path}")
 
+    data = _validated_bytes(commit, path)
+    suffix = Path(path).suffix.lower()
+    if suffix in PARSER_EXTS:
+        return path, data
+    return None
+
+
+def _validated_bytes(commit: str, path: str) -> bytes:
     size_raw = _git_output(["cat-file", "-s", f"{commit}:{path}"])
     size = int(size_raw.strip())
     if size > MAX_FILE_BYTES:
@@ -201,11 +240,7 @@ def _validate_blob(commit: str, path: str) -> Tuple[str, bytes] | None:
     data = _load_blob(commit, path)
     if b"\x00" in data:
         raise RuntimeError(f"{path} appears to be binary")
-
-    suffix = Path(path).suffix.lower()
-    if suffix in PARSER_EXTS:
-        return path, data
-    return None
+    return data
 
 
 def _parse_file(entry: Tuple[str, bytes]) -> None:
@@ -295,6 +330,8 @@ def main() -> int:
                     continue
                 if not path:
                     continue
+                if path.startswith("wepp/runs/") and path.endswith(".pollutants.toml"):
+                    continue  # Validated against the trusted main tree above.
                 entry = _validate_blob(commit, path)
                 if entry is not None:
                     parser_entries.append(entry)

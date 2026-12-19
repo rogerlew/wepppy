@@ -1,7 +1,9 @@
 """Forest TOML v1 project layout and workload checks shared by launch and RQ."""
 from __future__ import annotations
 
+from hashlib import sha256
 import os
+import stat
 from pathlib import Path
 import tempfile
 import tomllib
@@ -9,6 +11,7 @@ import tomllib
 import toml
 
 from .forest_release import SCHEMAS, digest
+from .pollutants import parse_panel
 
 MAX_WATERSHED_BYTES = 8 * 1024 * 1024  # ADR-0183, including CRLF at 50,000 hills
 PHYSICAL = {"management": "man", "slope": "slp", "soil": "sol", "climate": "cli"}
@@ -56,7 +59,7 @@ def write_control(runs: Path, stem: str, control: dict) -> None:
 
 def make_control(*, years: int, options: dict, hill: int | None = None,
                  ids=(), hourly: bool = False, chemistry: bool = False,
-                 inline: bool = False) -> tuple[str, dict]:
+                 inline: bool = False, pollutants: bool = False) -> tuple[str, dict]:
     """Render effective settings without scanning stale project inputs."""
     if type(years) is not int or years <= 0 or (hill is not None and (type(hill) is not int or hill <= 0)):
         raise ValueError("Invalid Forest years or hillslope ID")
@@ -67,6 +70,10 @@ def make_control(*, years: int, options: dict, hill: int | None = None,
     outputs = {"format": "parquet"}
     control = dict(schema=SCHEMAS[role], run_name=stem, unit_system="metric",
                    years=years, inputs=inputs, outputs=outputs)
+    if pollutants:
+        if hill is None or not hourly:
+            raise ValueError("Pollutants require hourly hillslope inputs")
+        inputs["pollutants"] = stem + ".pollutants.toml"
     if hill is not None:
         control.update(hillslope_id=hill, water_balance="hourly" if hourly else "daily")
         outputs.update({"pass": f"H{hill}.hbp", "totalwatsed3": inline})
@@ -102,6 +109,23 @@ def input_identity(runs: Path, name: str, identities: dict) -> Path:
     return runs / name
 
 
+def _hill_panel(runs: Path, stem: str, control: dict):
+    name = stem + ".pollutants.toml"
+    if control["inputs"]["pollutants"] != name or control["water_balance"] != "hourly":
+        raise ValueError(f"Expected hourly hillslope with pollutant input {name}")
+    try:
+        # Inspect the opened file to prevent a link swap or blocking on a FIFO.
+        flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
+        with os.fdopen(os.open(runs / name, flags), "rb") as stream:
+            info = os.fstat(stream.fileno())
+            if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+                raise ValueError("Expected a regular pollutant file without links")
+            raw = stream.read()
+        return parse_panel(raw), [name, sha256(raw).hexdigest()]
+    except (OSError, ValueError) as exc:
+        raise ValueError(f"Expected a regular pollutant file at {name}: {exc}") from exc
+
+
 def inspect_controls(runs: Path, ids: tuple[int, ...], *, watershed=False, owned_csv=None) -> dict:
     """Bind the reviewed v1 input locations, including nested chemistry files."""
     if runs.is_symlink() or runs.parent.is_symlink() or runs.name != "runs":
@@ -113,6 +137,9 @@ def inspect_controls(runs: Path, ids: tuple[int, ...], *, watershed=False, owned
     identities = {}
     diagnostics = set()
     controls = {}
+    panels = {}
+    panel_files = {}
+    first_names = None
     for i in ((None,) if watershed else ids):
         stem = "pw0" if i is None else f"p{i}"
         if watershed:
@@ -146,6 +173,16 @@ def inspect_controls(runs: Path, ids: tuple[int, ...], *, watershed=False, owned
         elif (c["schema"] != SCHEMAS["hillslope"] or c["hillslope_id"] != i
               or type(c["hillslope_id"]) is not int or outputs.get("pass") != f"H{i}.hbp"):
             raise ValueError("Forest hill identity mismatch")
+        if not watershed and "pollutants" in inputs:
+            allowed.add("pollutants")
+            panel, identity = _hill_panel(runs, stem, c)
+            name = identity[0]
+            names = [(r["id"], r["name"]) for r in panel]
+            if first_names is not None and names != first_names:
+                raise ValueError(f"Pollutant IDs or names differ in {name}")
+            first_names = names
+            panels[i] = panel
+            panel_files[name] = identity
         required = set(PHYSICAL) | (set(CHANNEL) if watershed else set())
         reports = {"format"} if watershed else {"pass", "format", "totalwatsed3"}
         if set(inputs) - allowed or not required.issubset(inputs) or set(outputs) != reports:
@@ -175,4 +212,12 @@ def inspect_controls(runs: Path, ids: tuple[int, ...], *, watershed=False, owned
                 diagnostics.add(name)
     if diagnostics.intersection(target for target, _ in identities.values()):
         raise ValueError("Forest diagnostic aliases an input")
-    return dict(files=identities, controls=controls, diagnostics=sorted(diagnostics))
+    result = dict(files=identities, controls=controls, diagnostics=sorted(diagnostics))
+    if panels:
+        if len(panels) != len(ids):
+            raise ValueError("All Forest hills must have the same pollutant selection")
+        if any(target in panel_files for target, _ in identities.values()):
+            raise ValueError("Forest input aliases a pollutant file")
+        identities.update(panel_files)
+        result["pollutants"] = panels
+    return result

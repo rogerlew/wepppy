@@ -364,3 +364,95 @@ def test_merge_from_existing_remote_branch_admission(tmp_path, suffix, mode, mon
     assert expected in result.stderr
     assert _run_git(remote, ["rev-parse", "main"]) == baseline
     assert not (remote / "bootstrap" / "push-log.ndjson").exists()
+
+
+def _tracer_repo(tmp_path):
+    from types import SimpleNamespace
+    from wepp_runner.forest_release import RELEASE
+    from wepppy.nodb.core import pollutant_deck
+
+    repo = _init_repo(tmp_path)
+    runs = repo / "wepp/runs"
+    runs.mkdir(parents=True)
+    (repo / ".gitignore").write_text("wepp/pollutant-preparation.json\n")
+    row = dict(id="TP", name="Total P", surface_mg_l=0.003, lateral_mg_l=0.004,
+               baseflow_mg_l=0.005, sediment_mg_kg=1000)
+    wepp = SimpleNamespace(wepp_bin=RELEASE, wd=str(repo), runs_dir=str(runs),
+                           run_wepp_ui=True, bootstrap_enabled=True,
+                           pollutants={"enabled": True, "constituents": [row]})
+    assert pollutant_deck.prepare(wepp, [1, 2], hourly=True)
+    for i in (1, 2):
+        (runs / f"p{i}.run.toml").write_text(f'[inputs]\npollutants = "p{i}.pollutants.toml"\n')
+    _commit_all(repo, "Generated")
+    return wepp, runs / "p2.pollutants.toml"
+
+
+def test_spatial_replacement_rechecks_main_dirty_paths_and_target(tmp_path):
+    from wepppy.nodb.core import pollutant_bootstrap as guard
+
+    wepp, path = _tracer_repo(tmp_path)
+    base = _run_git(tmp_path, ["rev-parse", "HEAD"])
+    assert guard.guard(wepp, {}) is None
+    path.write_text(path.read_text().replace("0.003", "0.006"))
+    with pytest.raises(ValueError, match="uncommitted"):
+        guard.guard(wepp, {})
+    _run_git(tmp_path, ["add", "."])
+    with pytest.raises(ValueError, match="uncommitted"):
+        guard.verify(wepp, None)
+    _commit_all(tmp_path, "Spatial")
+    with pytest.raises(guard.ReplacementRequired) as err:
+        guard.guard(wepp, {})
+    fingerprint = err.value.fingerprint
+    payload = dict(pollutants=dict(wepp.pollutants, replace_spatial=fingerprint))
+    assert guard.guard(wepp, payload) == fingerprint
+    guard.verify(wepp, fingerprint)
+    payload["pollutants"]["enabled"] = False
+    with pytest.raises(ValueError, match="changed"):
+        guard.guard(wepp, payload)
+    with pytest.raises(guard.ReplacementRequired) as legacy:
+        guard.guard(wepp, {"wepp_bin": "legacy"})
+    token = legacy.value.fingerprint
+    assert guard.guard(wepp, {"wepp_bin": "legacy", "replace_pollutant_spatial": token}) == token
+    _run_git(tmp_path, ["checkout", "--detach", base])
+    with pytest.raises(ValueError, match="changed"):
+        guard.verify(wepp, fingerprint)
+    with pytest.raises(guard.ReplacementRequired):
+        guard.guard(wepp, {})  # The selected commit is clean but main still has spatial edits.
+    assert _run_git(tmp_path, ["rev-parse", "HEAD"]) == base
+    path.write_text(path.read_text().replace("0.003", "0.007"))
+    _commit_all(tmp_path, "Detached edits")
+    _run_git(tmp_path, ["branch", "-f", "main", base])
+    with pytest.raises(guard.ReplacementRequired):
+        guard.guard(wepp, {})  # The detached commit differs although main matches.
+
+
+def test_spatial_push_changes_only_coefficients(tmp_path, monkeypatch):
+    import shlex
+
+    source = tmp_path / "source"
+    source.mkdir()
+    _, path = _tracer_repo(source)
+    remote = tmp_path / "remote.git"
+    _run_git(source, ["clone", "--bare", str(source), str(remote)])
+    hook = remote / "hooks" / "pre-receive"
+    hook.write_text("#!/bin/sh\nexec " + shlex.quote(sys.executable)
+                    + " -m wepppy.weppcloud.bootstrap.pre_receive\n")
+    hook.chmod(0o755)
+    monkeypatch.setenv("PYTHONPATH", str(Path(pre_receive.__file__).resolve().parents[3]))
+    monkeypatch.setenv("HTTP_X_AUTH_USER", "pollutant-test")
+    path.write_text(path.read_text().replace("0.003", "0.006"))
+    accepted = _commit_all(source, "Coefficient")
+    _run_git(source, ["push", str(remote), "main"])
+    log = remote / "bootstrap/push-log.ndjson"
+    saved = log.read_bytes()
+    for old, new, message in (("Total P", "Other P", "Only concentrations"),
+                              ("0.006", "-1.0", "Invalid pollutant"),
+                              ("TP", "NEW_ID", "Only concentrations")):
+        path.write_text(path.read_text().replace(old, new))
+        _commit_all(source, "Invalid edit")
+        result = subprocess.run(["git", "push", str(remote), "main"], cwd=source,
+                                text=True, capture_output=True, check=False)
+        assert result.returncode != 0 and message in result.stderr, result.stderr
+        assert _run_git(remote, ["rev-parse", "main"]) == accepted
+        assert log.read_bytes() == saved
+        _run_git(source, ["reset", "--hard", accepted])

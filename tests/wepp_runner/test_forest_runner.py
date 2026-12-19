@@ -565,3 +565,134 @@ def test_omni_routes_external_pass_once(tmp_path, monkeypatch):
     tables = model.output / "interchange"
     assert pq.read_table(tables / "loss_pw0.out.parquet").num_rows
     assert not list(tables.glob("*totalwatsed*"))
+
+
+def tracer(**changes):
+    return dict({"id": "TP", "name": 'Total "phosphorus" <P>', "surface_mg_l": 0.003,
+                 "lateral_mg_l": 0.004, "baseflow_mg_l": 0.005, "sediment_mg_kg": 1000.0}, **changes)
+
+
+def write_panel(runs, hill, rows):
+    from wepp_runner.pollutants import panel_text
+
+    write_control(runs, *make_control(years=1, hill=hill, options={"pmetpara": "pmetpara.txt"},
+                                      hourly=True, pollutants=True))
+    (runs / f"p{hill}.pollutants.toml").write_text(panel_text(rows))
+
+
+@pytest.mark.parametrize("rows", [
+    [], [tracer(), tracer()], [tracer(name=" ")], [tracer(id="")], [tracer(extra=1)],
+    [tracer(surface_mg_l=True)], [tracer(lateral_mg_l=-1)], [tracer(baseflow_mg_l=float("nan"))],
+    [tracer(sediment_mg_kg=float("inf"))], [tracer(surface_mg_l=10**1000)],
+])
+def test_invalid_pollutant_panel(rows):
+    from wepp_runner.pollutants import validate_panel
+
+    with pytest.raises(ValueError):
+        validate_panel(rows)
+
+
+def test_input_panel_scope_and_identity(tmp_path):
+    from wepp_runner.pollutants import parse_panel
+
+    runs = project(tmp_path)
+    with pytest.raises(ValueError, match="hourly"):
+        make_control(years=1, options={}, hill=1, pollutants=True)
+    with pytest.raises(ValueError, match="hourly"):
+        make_control(years=1, options={}, ids=[1], hourly=True, pollutants=True)
+    write_panel(runs, 1, [tracer()])
+    source = runs / "p1.pollutants.toml"
+    actual = inspect_controls(runs, (1,))
+    assert actual["pollutants"] == {1: [tracer()]}
+    assert source.name in actual["files"]
+    with pytest.raises(ValueError, match="Expected"):
+        parse_panel(b"unexpected = true\n" + source.read_bytes())
+    source.write_text(source.read_text().replace("0.003", "0.008"))
+    with pytest.raises(ValueError, match="changed since admission"):
+        runner(runs).hillslopes([1], admitted=actual)
+    alias = runs / "alias"
+    source.rename(alias)
+    source.symlink_to(alias)
+    with pytest.raises(ValueError, match="regular pollutant"):
+        inspect_controls(runs, (1,))
+    source.unlink()
+    source.hardlink_to(alias)
+    with pytest.raises(ValueError, match="regular pollutant"):
+        inspect_controls(runs, (1,))
+    source.unlink()
+    with pytest.raises(ValueError, match="p1.pollutants.toml"):
+        inspect_controls(runs, (1,))
+    alias.rename(source)
+    soil = runs / "p1.sol"
+    soil.unlink()
+    soil.symlink_to(source)
+    with pytest.raises(ValueError, match="aliases"):
+        inspect_controls(runs, (1,))
+
+
+def test_spatial_pollutants_and_contrast(tmp_path):
+    from wepp_runner.forest_controls import read_watershed
+    from wepp_runner.wepp_rs_runner import watershed_tables
+
+    runs = project(tmp_path / "source", leap=True)
+    for suffix in ("cli", "sol", "slp", "man"):
+        shutil.copy(runs / f"p1.{suffix}", runs / f"p2.{suffix}")
+    ids = (1, 2)
+    other = tracer(id="Cd", name="Cadmium", surface_mg_l=0)
+    write_panel(runs, 1, [tracer(), other])
+    write_control(runs, *make_control(years=1, hill=2, options={}, hourly=True))
+    with pytest.raises(ValueError, match="same pollutant"):
+        inspect_controls(runs, ids)
+    write_panel(runs, 2, [tracer(name="Other"), other])
+    with pytest.raises(ValueError, match="names differ"):
+        inspect_controls(runs, ids)
+    write_panel(runs, 2, [other, tracer(surface_mg_l=0.006)])
+    write_control(runs, *make_control(years=1, ids=ids, options={"pmetpara": "pmetpara.txt"}))
+    (runs / "pw0.str").write_text("99.1\n2 2 0 1 0 0 0 0 0 0\n")
+    (runs / "chan.inp").write_text("1 600\n0\n1\n3\n")
+    model = runner(runs)
+    generation = model.hillslopes(ids, admitted=inspect_controls(runs, ids))
+    assert generation.pollutants == {"years": [2000], "ids": ["Cd", "TP"]}
+    assert "interchange/pollutant.hill.parquet" in generation.hashes
+    assert (model.output / "H1.hbp").read_bytes()[:12] == b"WFPHBP01\x02\x00\x03\x00"
+    hashes = model.watershed(generation, admitted=inspect_controls(runs, ids, watershed=True))
+    assert set(hashes) == watershed_tables(generation.pollutants)
+    tables = model.output / "interchange"
+    hill = tables / "pollutant.hill.parquet"
+    rows = pq.read_table(hill).to_pylist()
+    loads = {r["wepp_id"]: r["surface_kg"] for r in rows if r["constituent_id"] == "TP"}
+    assert loads[2] == 2 * loads[1] > 0
+    contrast = project(tmp_path / "contrast", leap=True)
+    for name in ("pw0.str", "chan.inp"):
+        shutil.copy(runs / name, contrast / name)
+    doc = read_watershed(runs)
+    for block in doc["inputs"]["hillslopes_block"]:
+        block["pass_file"] = os.path.relpath(runs / block["pass_file"], contrast)
+    write_control(contrast, "pw0", doc)
+    published = runner(contrast).contrast(pollutants=generation.pollutants)
+    assert set(published) == {"pollutant.channel.parquet", "pollutant.outlet.parquet"}
+    for name, value in published.items():
+        assert value == hashes[name]
+    outlet = tables / "pollutant.outlet.parquet"
+    days = pq.read_table(outlet)
+    assert len(days) == 732
+    pq.write_table(days.drop(["dissolved_mg_l"]), outlet)
+    with pytest.raises(ValueError, match="schema"):
+        model.watershed_hashes(model.output, pollutants=generation.pollutants)
+    altered = days.to_pylist()
+    altered[0]["wepp_id"] = 99
+    pq.write_table(type(days).from_pylist(altered, schema=days.schema), outlet)
+    with pytest.raises(ValueError, match="Unknown wepp_id"):
+        model.watershed_hashes(model.output, pollutants=generation.pollutants)
+    pq.write_table(days.take([0, 0, *range(2, len(days))]), outlet)
+    with pytest.raises(ValueError, match="Duplicate"):
+        model.watershed_hashes(model.output, pollutants=generation.pollutants)
+    pq.write_table(days.slice(1), outlet)
+    with pytest.raises(ValueError, match="row count"):
+        model.watershed_hashes(model.output, pollutants=generation.pollutants)
+    outlet.unlink()
+    with pytest.raises(ValueError, match="missing"):
+        model.watershed_hashes(model.output, pollutants=generation.pollutants)
+    hill.write_bytes(b"changed")
+    with pytest.raises(ValueError, match="Changed Forest source"):
+        generation.verify(model.output)

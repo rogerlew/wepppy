@@ -14,6 +14,7 @@ import time
 
 import pyarrow.parquet as pq
 
+from . import pollutant_tables as tracers
 from .forest_controls import inspect_controls
 from .forest_release import RELEASE, digest, installed, verify_pair
 
@@ -28,6 +29,19 @@ WATERSHED_TABLES = {name + ".parquet" for name in (
     "loss_pw0.all_years.hill", "loss_pw0.all_years.out",
     "loss_pw0.all_years.chn", "loss_pw0.all_years.class_data",
 )}
+
+
+def watershed_tables(pollutants):
+    """The optional routed products belong to the admitted hill generation."""
+    return WATERSHED_TABLES | tracers.ROUTED if pollutants else WATERSHED_TABLES
+
+
+def _check_tracer_files(tables, *, hill, routed):
+    expected = {tracers.HILL} if hill else set()
+    if routed:
+        expected.update(tracers.ROUTED)
+    if {p.name for p in tables.glob("pollutant.*.parquet")} != expected:
+        raise ValueError("Unexpected or missing Forest pollutant products")
 
 
 def _execute(argv, runs, *, deadline, cancelled):
@@ -89,8 +103,8 @@ class Generation:
     receipt: str
     hashes: dict[str, str]
     generation: str
-
     identities: dict[str, list[int]] = field(default_factory=dict)
+    pollutants: dict = field(default_factory=dict)
 
     def check_inventory(self, output: Path):
         tables = output / "interchange"
@@ -101,10 +115,16 @@ class Generation:
         expected_names.update("interchange/" + name for name in HILL_TABLES)
         if (tables / "H.wq.daily.parquet").exists():
             expected_names.add("interchange/H.wq.daily.parquet")
+        if self.pollutants:
+            expected_names.add("interchange/" + tracers.HILL)
+        # Routing may run alongside a hill consumer. Check routed files only
+        # at their own publication boundary, or reject them entirely when off.
+        published = {p.name for p in tables.glob("*.parquet")
+                     if p.name.startswith(("H.", "pollutant."))
+                     and not (self.pollutants and p.name in tracers.ROUTED)}
         if (not self.ids or any(type(i) is not int or i <= 0 for i in self.ids)
                 or self.ids != tuple(sorted(set(self.ids))) or set(self.hashes) != expected_names
-                or {p.name for p in tables.glob("H.*.parquet")} !=
-                {Path(name).name for name in expected_names if name.endswith(".parquet")}):
+                or published != {Path(name).name for name in expected_names if name.endswith(".parquet")}):
             raise ValueError("Incorrect Forest generation inventory")
 
     def verify(self, output: Path):
@@ -117,7 +137,7 @@ class Generation:
             raise ValueError("Forest receipt changed")
 
 
-def _published(output: Path, ids, controls):
+def _published(output: Path, ids, controls, panels=None):
     tables = output / "interchange"
     receipt = tables / "H.reporting.json"
     if output.is_symlink() or tables.is_symlink() or receipt.is_symlink() or not receipt.is_file():
@@ -137,6 +157,9 @@ def _published(output: Path, ids, controls):
     if set(g["sha256"]) != SOURCES:
         raise ValueError("Incomplete Forest receipt")
     expected = HILL_TABLES.copy()
+    _check_tracer_files(tables, hill=bool(panels), routed=False)
+    if panels:
+        expected.add(tracers.HILL)
     if any("water_quality" in c for c in controls.values()):
         expected.add("H.wq.daily.parquet")
     hashes = {"interchange/interchange_version.json": sha256(version_bytes).hexdigest()}
@@ -147,6 +170,8 @@ def _published(output: Path, ids, controls):
         hashes[key] = digest(path)
         if name in SOURCES and hashes[key] != g["sha256"][name]:
             raise ValueError(f"Forest receipt mismatch for {name}")
+        if name == tracers.HILL:
+            continue  # Full schema and calendar checks below.
         meta = pq.ParquetFile(path)
         if meta.schema_arrow.metadata.get(b"field_definitions_version") != b"1":
             raise ValueError("Missing Forest schema")
@@ -157,11 +182,17 @@ def _published(output: Path, ids, controls):
         path = output / f"H{i}.hbp"
         identities[path.name] = file_identity(path)
         minor = 2 if controls[f"p{i}"]["water_balance"] == "hourly" else 0
+        if panels:
+            minor = 3
         with path.open("rb") as stream:
             if stream.read(12) != b"WFPHBP01\x02\x00" + bytes((minor, 0)):
                 raise ValueError("Unexpected Forest pass layout")
         hashes[path.name] = digest(path)
-    generation = Generation(ids, sha256(raw).hexdigest(), hashes, data["digest"], identities)
+    pollutants = {}
+    if panels:
+        first = ids[0]
+        pollutants = tracers.check_hills(tables, ids, panels[first], controls[f"p{first}"]["years"])
+    generation = Generation(ids, sha256(raw).hexdigest(), hashes, data["digest"], identities, pollutants)
     if any(output.glob(".interchange-*")):
         raise ValueError("Staging residue after Forest hillslopes")
     generation.check_inventory(output)
@@ -207,9 +238,9 @@ class ForestRunner:
             path = self.runs / name
             if path.is_symlink() or not path.stat().st_size:
                 raise ValueError("Missing Forest diagnostic")
-        return _published(self.output, ids, admitted["controls"])
+        return _published(self.output, ids, admitted["controls"], admitted.get("pollutants"))
 
-    def contrast(self):
+    def contrast(self, *, pollutants=None):
         """Route a fresh Omni workspace with authorized passes from other runs."""
         # Reuse the installed pair check while the release files are unchanged.
         if not installed(self.directory):
@@ -219,33 +250,44 @@ class ForestRunner:
             raise ValueError("Expected fresh Forest contrast output")
         self._run([binary, "watershed", "pw0.run.toml", "../output", "--threads", str(self.threads)])
         tables = self.output / "interchange"
-        for name in WATERSHED_TABLES | {"interchange_version.json"}:
+        _check_tracer_files(tables, hill=False, routed=bool(pollutants))
+        for name in watershed_tables(pollutants) | {"interchange_version.json"}:
             path = tables / name
             file_identity(path)
-            if name.endswith(".parquet"):
+            if name in WATERSHED_TABLES:
                 pq.ParquetFile(path)
+        if pollutants:
+            tracers.check_routed(tables, pollutants)
+            return {name: digest(tables / name) for name in tracers.ROUTED}
+        return {}
 
     def watershed(self, generation, *, admitted: dict, identities=None):
         binary, _ = verify_pair(self.directory)
         if inspect_controls(self.runs, generation.ids, watershed=True) != admitted:
             raise ValueError("Forest watershed input changed since admission")
         generation.verify(self.output)
+        _check_tracer_files(self.output / "interchange", hill=bool(generation.pollutants), routed=False)
         if any(os.path.lexists(self.output / "interchange" / name) for name in WATERSHED_TABLES):
             raise ValueError("Previous Forest watershed files require explicit retirement")
         argv = [binary, "watershed", "pw0.run.toml", "../output", "--threads", str(self.threads)]
         self._run(argv)
         generation.verify(self.output)
-        return self.watershed_hashes(self.output, identities=identities)
+        return self.watershed_hashes(self.output, identities=identities, pollutants=generation.pollutants)
 
     @staticmethod
-    def watershed_hashes(output, *, identities=None):
+    def watershed_hashes(output, *, identities=None, pollutants=None):
+        tables = output / "interchange"
+        _check_tracer_files(tables, hill=bool(pollutants), routed=bool(pollutants))
         hashes = {}
-        for name in WATERSHED_TABLES:
+        for name in watershed_tables(pollutants):
             path = output / "interchange" / name
             if identities is not None:
                 identities[name] = file_identity(path)
             hashes[name] = digest(path)
-            pq.ParquetFile(path)
+            if name in WATERSHED_TABLES:
+                pq.ParquetFile(path)
+        if pollutants:
+            tracers.check_routed(tables, pollutants)
         return hashes
 
     def totalwatsed3(self, generation, *, selection=None, destination=None):
