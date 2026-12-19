@@ -2769,6 +2769,9 @@ def test_armored_soils_worker_checks_current_state_under_both_locks(monkeypatch,
     from wepppy.nodb import armored_bare
 
     _, _, roots = _stub_rq_context(monkeypatch, tmp_path)
+    events = []
+    _record_cache_clears(monkeypatch, events)
+    _record_prep_timestamps(monkeypatch, events)
     built = []
     soils = SimpleNamespace(
         mode=0, landuse_instance=None, armored_bare_enabled=True, build=lambda **kw: built.append(kw),
@@ -2778,6 +2781,11 @@ def test_armored_soils_worker_checks_current_state_under_both_locks(monkeypatch,
     admitted = {"enabled": True}
     project_rq.build_soils_rq("demo", admitted_soil_mode=0, armored_bare_admission=admitted)
     assert roots == ["landuse", "soils", "landuse", "soils"]
+    assert events == [
+        ("clear", "demo", "soils.nodb"),
+        ("clear", "demo", "landuse.nodb"),
+        ("timestamp", project_rq.TaskEnum.build_soils),
+    ]
     soils.armored_bare_enabled = False
     with pytest.raises(ValueError, match="inputs changed"):
         project_rq.build_soils_rq("demo", admitted_soil_mode=0, armored_bare_admission=admitted)

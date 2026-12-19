@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-19",
+  "scope": "Fixed-profile Roads simulations",
+  "profiles": 516,
+  "identical_summary_records": 516,
+  "artifact_comparison": {
+    "input_sha256": {
+      "compared": 2580,
+      "identical": 2208,
+      "changed_.sol": 372
+    },
+    "output_sha256": {
+      "compared": 3612,
+      "identical": 3612
+    },
+    "template_sha256": {
+      "compared": 1032,
+      "identical": 1032
+    }
+  },
+  "analysis_command": "python -m tests.roads.roads_analysis <matrix-root>",
+  "reference": "tests/roads/analysis_provenance_current.json",
+  "limitations": "372 prepared soil files differ in digest. Original soil files were unavailable for byte-level comparison. Historical full-project routing totals retain their stale notice."
+}
