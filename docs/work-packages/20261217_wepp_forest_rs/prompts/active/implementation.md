@@ -44,12 +44,15 @@ A modeler should be able to choose a qualified Rust executable, reopen the proje
 - [x] 2026-12-19 UTC — Reviewed contract 2c626fe0b. Reconcile the released R6 and R7 interfaces, specify subset arguments and progress details, verify the R8 exclusion and incorporate the R9–R12 acceptance cases. Complete the reviewed contract checkpoint.
 - [x] 2026-12-19 UTC — Staged 7bfbec682, implemented d9918ef42 and eaff2b14c, applied review changes at 292feb043 and e8518bf5b. [Queue and numerical evidence](../../artifacts/20261219_qualification.md).
 - [x] 2026-12-19 UTC — Deployed a6cb194c7 and verified the [regular and manual WEPP-WQ workflows](../../artifacts/20261219_regular_projects.md) in Forest browsers and workers.
+- [x] 2026-12-19 04:37 UTC — Implemented quiet execution in f1220550f with deployment held.
 - [ ] 2. Validate released native outputs and their WEPPpy consumers.
 - [x] 3. Implemented and tested preparation and execution in the test stack and on Forest.
 - [x] 4. Wired NoDb, job finalization, native reports and compatible selection. See [Forest tests](../../artifacts/20261219_forest_development.md) for remaining combinations.
 - [ ] 5. Qualify the real workflow and close independent reviews.
 
 ## Surprises & Discoveries
+
+Without progress enabled the published CLI already exits 1 on hill failure. An invalid soil on each of two hills produced both control names and failure counts on stderr with zero bytes on stdout. No Rust revision was needed.
 
 Manual input files staged as documented in wepp/runs were vulnerable to removal during full preparation. Preserve declared files in place and check the submitted controls, bindings and hashes at launch.
 
@@ -98,6 +101,8 @@ The [decoded HBP 2.2 event](../../artifacts/readiness.md#what-the-watershed-rece
 The [timed rain control](../../artifacts/readiness.md#timed-storm-control) shifted the largest ten-minute mean at both inlet and outlet by 600 seconds. Ordinary CLIGEN needs separate qualification. The five-minute reporting calculation does not retain continuous routing storage.
 
 ## Decision Log
+
+2026-12-19 04:37 UTC — Operator requested no internal progress collection and held deployment. Omit the optional progress flag, discard stdout and retain only the last 64 KiB of stderr for failure diagnostics. Reject unsuccessful process exits and independently verify publication. Per-hill success events and individual unattempted IDs are no longer collected. Historical progress-enabled probes remain tied to their original commits.
 
 2026-12-19 UTC — The operator explicitly requested ordinary project and WEPP-WQ access. Use the existing WEPP Exec list and manual module. Keep the ordinary default and the existing module permissions.
 
@@ -162,6 +167,8 @@ On 2026-12-18 at 05:28 UTC the operator accepted loss of earlier diagnostics und
 On 2026-12-18 at 05:37 UTC the operator approved [resolved hillslope runoff through watershed routing](../../artifacts/20261217_contract_decision.md#r12--route-resolved-hillslope-runoff) as a Forest prerequisite for the integration release. Forest owns the physical solution. The grid and pass design remain open.
 
 ## Outcomes & Retrospective
+
+Local quiet execution passed 111 tests in the isolated stack. Run pytest on tests/wepp_runner/test_forest_runner.py, tests/nodb/test_{wepp_clean,wepp_run_service,wepp_prep_service,palouse_project}.py and tests/rq/test_wepp_rq_pipeline.py. Tests cover the real paired CLI, multiple failures, cancellation, silent nonzero exit, diagnostic truncation and missing publication after exit zero. A scratch replay of the six-year form-wepp deck from the [Forest record](../../artifacts/20261219_forest_development.md) removed the previous p2.wq.csv from the copy and used fresh output. The updated runner and a separate direct CLI run without progress each matched all 29 prior files byte for byte. Hillslopes, watershed and standalone aggregation produced zero stdout bytes each.
 
 The regular and manual 0-wbt project replays matched 27 and 29 native files respectively. The latter returned daily nutrient measures only for the selected hillslope.
 
