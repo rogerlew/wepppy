@@ -1,5 +1,8 @@
 # WEPP and CLIGEN Binary Lifecycle
 
+**Forest development integration.** The [Forest 1.2.1 contract](schemas/forest-native-contract.md#installation-and-choices) takes precedence for its scope. For Rust, the approved public release and paired runtime checks replace Fortran build and library requirements. WEPP Exec and Config Builder offer wepp_forest_rs_261219 after both roles pass verification. Both Palouse Agriculture presets use it. The six WQ beta pairs are retired. The legacy aliases and non-WQ defaults are unchanged.
+
+
 ## Scope
 
 Release-sidecar MOFE and uploaded-input compatibility declarations follow
@@ -128,7 +131,7 @@ a separately governed and verified signature over the sidecar.
 
 ## Vendored WEPP Release Log
 
-On December 10, 2026 both Palouse Agriculture presets adopted `wepp_261210_wqbeta6` and the seven presets previously using `wepp_261207` adopted `wepp_261210`. Each dated alias is byte-identical to its beta 6 counterpart with WQ disabled by its own sidecar. The paired reader comes from wepppyo3 commit `f0677d5a8e283337f14ddcee7d7e2129559afe1b`. [Binary metadata](../wepp_runner/bin/wepp_261210_wqbeta6.json) · [Integration evidence](work-packages/20261210_palouse_beta6_integration/tracker.md)
+On December 10, 2026 both Palouse Agriculture presets adopted `wepp_261210_wqbeta6` and the seven presets previously using `wepp_261207` adopted `wepp_261210`. Each dated alias is byte-identical to its beta 6 counterpart with WQ disabled by its own sidecar. The paired reader comes from wepppyo3 commit `f0677d5a8e283337f14ddcee7d7e2129559afe1b`. [Binary metadata](https://github.com/rogerlew/wepppy/blob/8801193413fe034ec9ee430e3aa456751b39b06b/wepp_runner/bin/wepp_261210_wqbeta6.json) · [Integration evidence](work-packages/20261210_palouse_beta6_integration/tracker.md)
 
 
 WEPP 261010 pairs the model with the existing component-v3 native reader.

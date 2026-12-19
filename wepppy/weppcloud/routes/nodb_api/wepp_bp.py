@@ -1730,6 +1730,9 @@ def report_ron_sub_summary(runid, config, topaz_id):
 def resources_wepp_loss(runid, config):
     try:
         wd = get_wd(runid)
+        tables = Path(wd) / "wepp/output/interchange"
+        if any((tables / name).exists() for name in ("H.reporting.json", "H.peak.parquet", "H.wat.annual.parquet")):
+            return error_factory("Soil-loss rasters are unavailable for native WEPP-Forest results.", status_code=404)
         ron = Ron.getInstance(wd)
         loss_grid_wgs = _join(ron.plot_dir, 'loss.WGS.tif')
 

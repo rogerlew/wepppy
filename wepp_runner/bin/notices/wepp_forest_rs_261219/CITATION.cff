@@ -1,0 +1,85 @@
+cff-version: 1.2.0
+message: "Cite WEPP-Forest and identify the exact commit or archived release used. For water quality, also cite McGehee, Flanagan and Engel (2023)."
+type: software
+title: "WEPP-Forest (wepp-forest-rs)"
+authors:
+  - family-names: Lew
+    given-names: Roger
+    affiliation: University of Idaho
+    email: rogerlew@uidaho.edu
+repository-code: "https://github.com/wepp-in-the-woods/wepp-forest-rs"
+license: AGPL-3.0-only
+abstract: >-
+  Continuous hillslope and watershed simulation of runoff, erosion,
+  sediment delivery and channel routing, with optional hillslope
+  nutrient and pesticide transport.
+keywords:
+  - WEPP
+  - hydrology
+  - soil erosion
+  - sediment transport
+  - water quality
+references:
+  - type: software
+    title: "WEPP-Forest (Fortran)"
+    authors:
+      - family-names: Srivastava
+        given-names: Anurag
+      - family-names: Lew
+        given-names: Roger
+        affiliation: University of Idaho
+    repository-code: "https://github.com/wepp-in-the-woods/wepp-forest"
+    commit: 48e50aa5b3c6bd3d17d820ca565e981163bf1a7a
+  - type: software
+    title: "Water Erosion Prediction Project Water Quality (WEPP-WQ)"
+    authors:
+      - family-names: McGehee
+        given-names: Ryan P.
+    repository-code: "https://github.com/ryanpmcg/WEPP-WQ"
+    commit: d9f50977140e1f66618529a193024da3014ca085
+  - type: article
+    title: "A WEPP-Water Quality model for simulating nonpoint source pollutants in nonuniform agricultural hillslopes: Model development and sensitivity"
+    authors:
+      - family-names: McGehee
+        given-names: Ryan P.
+      - family-names: Flanagan
+        given-names: D. C.
+      - family-names: Engel
+        given-names: B. A.
+    journal: International Soil and Water Conservation Research
+    year: 2023
+    volume: 11
+    issue: 3
+    start: 455
+    end: 469
+    doi: 10.1016/j.iswcr.2023.02.002
+  - type: article
+    title: "Modifying WEPP to improve streamflow simulation in a Pacific Northwest watershed"
+    authors:
+      - family-names: Srivastava
+        given-names: Anurag
+      - family-names: Dobre
+        given-names: Mariana
+      - family-names: Wu
+        given-names: Joan Q.
+      - family-names: Elliot
+        given-names: William J.
+      - family-names: Bruner
+        given-names: E. A.
+      - family-names: Dun
+        given-names: S.
+      - family-names: Brooks
+        given-names: Erin S.
+      - family-names: Miller
+        given-names: I. S.
+    journal: Transactions of the ASABE
+    year: 2013
+    volume: 56
+    issue: 2
+    start: 603
+    end: 611
+    url: "https://www.fs.usda.gov/rm/pubs_other/rmrs_2013_srivastava_a001.pdf"
+
+version: "1.2.1"
+date-released: 2026-12-19
+commit: 5caef8c1a6fa13eed8de04fd29de578a890eb79a

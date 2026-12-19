@@ -58,6 +58,10 @@ class HillslopeWatbalReport(ReportBase):
             raise FileNotFoundError(self.wd)
         self._output_scope = normalize_output_scope(output_scope)
 
+        self._forest = None
+        if self._output_scope == "baseline" and (self.wd / "wepp/output/interchange/H.reporting.json").exists():
+            from wepppy.nodb.core.forest import load_generation
+            self._forest = load_generation(self.wd)
         dataframe = self._load_or_build()
 
         if dataframe.empty:
@@ -206,17 +210,22 @@ class HillslopeWatbalReport(ReportBase):
         before_source = initial_source if initial_source is not None else _observe_file(self.wd, source_path)
         if before_source["sha256"] is None:
             raise FileNotFoundError(source_path)
-        native = require_wepppyo3_interchange(
+        forest = getattr(self, "_forest", None)
+        native = None if forest else require_wepppyo3_interchange(
             "hillslope water balance", "hillslope_watbal_wepp_ids", "hillslope_watbal_to_parquet"
         )
         cache_path = ReportCacheManager(self.wd).root / f"{self._resolve_cache_key()}.parquet"
         with _CacheBuild(cache_path, self._resolve_cache_key(), native_source=source_path) as attempt:
             attempt.observations = {"source_before": before_source}
-            ids = native.hillslope_watbal_wepp_ids(str(source_path))
+            ids = list(forest.ids) if forest else native.hillslope_watbal_wepp_ids(str(source_path))
             before = self._dependencies(ids, before_source)
             attempt.observations = {"before": before, "selected_source": str(source_path.resolve())}
             mapping = dict(before["mapping"])
-            table = self._write_native_summary(native, source_path, mapping, attempt)
+            if forest:
+                table = self._compact_summary(source_path, mapping)
+                forest.verify(source_path.parent.parent)
+            else:
+                table = self._write_native_summary(native, source_path, mapping, attempt)
             after = self._dependencies(ids, _observe_file(self.wd, source_path))
             attempt.observations["after"] = after
             if before != after:
@@ -305,6 +314,21 @@ class HillslopeWatbalReport(ReportBase):
 
         return topaz_lookup
 
+    def _compact_summary(self, source, mapping):
+        table = pq.read_table(source)
+        if (table.schema.metadata or {}).get(b"hillslope_watbal_aggregation") != b"mofe-water-v2":
+            raise ValueError("Unsupported Forest annual water aggregation")
+        data = table.select(["wepp_id", "water_year", "Area", "P", "Dp", "Q", "latqcc", "ET"]).to_pandas()
+        if (set(data.wepp_id) != set(mapping) or len(set(mapping.values())) != len(mapping)
+                or data.duplicated(["wepp_id", "water_year"]).any()
+                or data.isna().any().any() or (data.Area <= 0).any()
+                or (data.groupby("wepp_id").Area.nunique() != 1).any()
+                or len(data) != len(mapping) * data.water_year.nunique()):
+            raise ValueError("Invalid Forest annual water coverage or mapping")
+        data["wepp_id"] = data.wepp_id.map(mapping)
+        data.columns = ["TopazID", "WaterYear", "Area_m2", *self._MEASURE_MAP]
+        return pa.Table.from_pandas(data, preserve_index=False)
+
     def _write_native_summary(self, native, source_path: Path, mapping: dict[int, int],
                               attempt: _CacheBuild) -> pa.Table:
         """Keep full H.wat aggregation native; annotate only the compact result."""
@@ -371,9 +395,13 @@ class HillslopeWatbalReport(ReportBase):
             if has_accounting(self.wd):
                 return accounting_source(self.wd)
         rel_path = scoped_dataset_path(self._SOURCE_REL_PATH, self._output_scope)
+        if getattr(self, "_forest", None):
+            return (self.wd / rel_path).with_name("H.wat.annual.parquet")
         return self.wd / rel_path
 
     def _resolve_cache_key(self) -> str:
+        if getattr(self, "_forest", None):
+            return f"{self._CACHE_KEY}_forest_{self._forest.receipt}"
         if self._output_scope == "baseline":
             return self._CACHE_KEY
         return f"{self._CACHE_KEY}_{self._output_scope}"

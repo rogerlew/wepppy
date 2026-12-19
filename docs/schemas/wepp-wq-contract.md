@@ -1,16 +1,21 @@
 # WEPP-WQ hillslope inputs
 
+**Conformance pending.** The [Forest 1.2.1 contract](forest-native-contract.md#reporting) takes precedence for its scope. Apply the native schema, generation and coverage rules to Rust. Historical layouts remain specific to their original producers.
+
+
 WEPP-WQ is a selectable internal beta using the standalone WEPP-WQ group and current Internal acknowledgment. WQ-capable binaries remain available through the ordinary executable selector. A release declares its executable support with the boolean feature `wq_supported`. Missing declarations mean false.
 
 ## Continuous hillslope time limit
 
-Projects with the WEPP-WQ module enabled allow 1,800 seconds per continuous hillslope attempt for both single- and multi-OFE simulations. The run-scoped module selects the limit, including for management-driven projects. Selecting a WQ-capable executable alone uses the ordinary 120-second single-OFE or 300-second multi-OFE limit. See [ADR-0168](../adrs/ADR-0168-wepp-wq-hillslope-timeout.md).
+Fortran projects with the WEPP-WQ module enabled allow 1,800 seconds per continuous hillslope attempt for both single- and multi-OFE simulations. The run-scoped module selects the limit, including for management-driven projects. Selecting a WQ-capable executable alone uses the ordinary 120-second single-OFE or 300-second multi-OFE limit. See [ADR-0168](../adrs/ADR-0168-wepp-wq-hillslope-timeout.md).
 
 ## Existing manual beta projects
 
 The run-scoped WeppWq NoDb controller owns a mapping of positive WEPP hillslope IDs to WQ control-file text. In the WEPP controller a dedicated WEPP-WQ section lets a beta operator enter the WEPP hillslope ID and prepared WQ control text and save or remove the input. Identify the current run or scenario, show saved IDs, provide feedback, and explain that referenced chemistry inputs must already be staged. Saving settings does not launch a simulation. Link to end-user instructions and describe current binary availability.
 
 Preparing a selected continuous hillslope atomically materializes its saved text as p<ID>.wq under that scenario's runs directory. Only enabled mod state and a saved entry select a manifest. Disabling the mod preserves settings for reuse and ignores leftover files. Legacy runs have no settings. A watershed contrast consumes its selected hillslope passes without generating or selecting chemistry inputs. Single-storm chemistry remains unsupported. Standard WEPP execution and the public binary selector retain their existing access policies.
+
+For a full Forest preparation with the manual editor enabled, retain the declared chemistry files and cropReferenceNumbers.dat in wepp/runs across cleanup. Bind the submitted controls and file contents to the queued run. Validate the current hillslope IDs and relative paths before cleanup. Reject missing files, links, escapes and collisions with generated WEPP inputs or products. Keep no-prep reads, management preparation and other executables on their existing paths.
 
 Verification covers mod visibility, save/remove and persisted state, generated file contents and invocation selection, disabling, scenario-local materialization, and a rendered controller with human-factors review.
 
@@ -33,7 +38,7 @@ The existing manual beta workflow above remains available for projects that supp
 
 ## Native input format
 
-WEPPpy supports schema 1 TOML for both .wq and .chm. Both Palouse Agriculture presets select wepp_261210_wqbeta6. The dated wepp_261210 alias runs hydrology with chemistry disabled. The runner requires sidecar support for both schema versions before enabling WQ. Regenerate archived positional inputs or replace them before running chemistry.
+WEPPpy supports schema 1 TOML for both .wq and .chm. Both Palouse Agriculture presets select `wepp_forest_rs_261219` and publish native WQ daily v2. The dated wepp_261210 alias runs hydrology with chemistry disabled. The Fortran runner requires sidecar support for both schema versions before enabling WQ. For Rust require both verified roles to declare wq_supported=true and wq_daily_schema=wepp-forest-wq-daily-v2. Forest validates schema 1 .wq and .chm inputs selected by the run file. Do not scan for inputs or apply per-hill timeouts. Regenerate archived positional inputs or replace them before running chemistry.
 
 The manifest declares [files], [denitrification] and one [[ofe]] table per segment with its ID, management file, soil chemistry file and buried_residue_fractions. Each fraction array runs from the surface downward and sums to one within 0.000001. Paths are relative to the manifest. Each .chm declares [parameters] with rtn and rtof, optional cmn and optional [initial] pools. Omitted pools use native initialization. The native reader validates the complete input pair at execution. [Examples and migration](../../wepppy/weppcloud/routes/usersum/weppcloud/wepp-wq.md#example-control-text)
 

@@ -53,7 +53,16 @@ def watershed_timeout_options(
     if climate.is_single_storm:
         return {"timeout": base_timeout}
     if prepared_inputs:
-        years, hillslopes = _prepared_workload(wepp.runs_dir)
+        from wepp_runner.forest_release import RELEASE
+        if getattr(wepp, "wepp_bin", None) == RELEASE:
+            from wepp_runner.forest_controls import read_watershed
+            control = read_watershed(Path(wepp.runs_dir))
+            years = control["years"]
+            hillslopes = len(control["inputs"]["hillslopes_block"])
+        else:
+            if (Path(wepp.runs_dir) / "pw0.run.toml").exists():
+                raise ValueError("Forest TOML conflicts with the selected positional executable")
+            years, hillslopes = _prepared_workload(wepp.runs_dir)
         source = "prepared_run_file"
     else:
         years = _positive_integer(climate.input_years, "simulation years")

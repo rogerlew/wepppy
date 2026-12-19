@@ -45,6 +45,9 @@ class WeppPrepService:
     ) -> None:
         from wepppy.nodb.core import wepp as wepp_module
 
+        from wepppy.nodb.core import forest
+        if forest.selected(wepp):
+            forest.require_installed(wepp)
         func_name = inspect.currentframe().f_code.co_name  # type: ignore[union-attr]
         wepp.logger.info(
             f"{wepp.class_name}.{func_name}(frost={frost}, baseflow={baseflow}, "
@@ -98,14 +101,15 @@ class WeppPrepService:
         if cli_relpath == "":
             wepp._prep_climates(translator)
 
-        wepp._make_hillslope_runs(
-            translator,
-            reveg=reveg,
-            man_relpath=man_relpath,
-            cli_relpath=cli_relpath,
-            slp_relpath=slp_relpath,
-            sol_relpath=sol_relpath,
-        )
+        if not forest.selected(wepp):
+            wepp._make_hillslope_runs(
+                translator,
+                reveg=reveg,
+                man_relpath=man_relpath,
+                cli_relpath=cli_relpath,
+                slp_relpath=slp_relpath,
+                sol_relpath=sol_relpath,
+            )
 
         if (frost is None and wepp.run_frost) or frost:
             wepp._prep_frost()
@@ -142,6 +146,9 @@ class WeppPrepService:
             from wepppy.nodb.mods.rap.revegetation_inputs import publish_revegetation_input
             for name in ('cancov.txt', 'simfire.txt', 'firedate.txt'):
                 publish_revegetation_input(wepp.runs_dir, name, None)
+
+        if forest.selected(wepp):
+            forest.prepare(wepp, frost=frost, baseflow=baseflow, pmet=pmet, snow=snow, wepp_ui=wepp_ui)
 
     def prep_managements(self, wepp: "Wepp", translator: Any) -> None:
         from wepppy.nodb.core import wepp as wepp_module
@@ -779,6 +786,9 @@ class WeppPrepService:
         channel_manning_roughness_coefficient_bare: Optional[float] = None,
         channel_manning_roughness_coefficient_veg: Optional[float] = None,
     ) -> None:
+        from wepppy.nodb.core import forest
+        if forest.selected(wepp):
+            forest.require_installed(wepp)
         wepp.logger.info("Prepping Watershed... ")
 
         watershed = wepp.watershed_instance
@@ -820,6 +830,9 @@ class WeppPrepService:
             wepp._prep_tcr()
 
         wepp._prep_watershed_managements(translator)
-        wepp._make_watershed_run(translator)
+        if forest.selected(wepp):
+            forest.prepare(wepp, watershed=True)
+        else:
+            wepp._make_watershed_run(translator)
 
         wepp.trigger(TriggerEvents.WEPP_PREP_WATERSHED_COMPLETE)

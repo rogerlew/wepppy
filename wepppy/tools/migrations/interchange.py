@@ -6,7 +6,6 @@ from wepppy.observability.safe_traceback import safe_text
 from wepppy.observability.safe_logging import current_profile
 from wepppy.observability.secret_profiles import WORKER
 
-import shutil
 from pathlib import Path
 from typing import Tuple
 
@@ -28,11 +27,11 @@ def migrate_interchange(wd: str, *, force: bool = False, dry_run: bool = False) 
     """
     Generate WEPP interchange Parquet files.
 
-    Idempotent: regenerates if missing or force=True.
+    Idempotent: regenerates only into an empty target.
 
     Args:
         wd: Working directory path
-        force: If True, regenerate even if interchange exists
+        force: If True, recheck eligibility without displacing existing results
         dry_run: If True, report but don't modify
 
     Returns:
@@ -93,7 +92,7 @@ def migrate_interchange(wd: str, *, force: bool = False, dry_run: bool = False) 
         start_year = climate.calendar_start_year
         baseflow_opts = wepp.baseflow_opts
         is_single_storm = climate.is_single_storm
-        delete_after_interchange = wepp.delete_after_interchange
+        delete_after_interchange = False
         pass_family = _normalize_pass_family(getattr(wepp, "pass_family", PASS_FAMILY_LEGACY_ASCII))
     except Exception as exc:
         return False, safe_text(f"Failed to load run configuration: {exc}", source_profile=current_profile(WORKER))
@@ -110,62 +109,66 @@ def migrate_interchange(wd: str, *, force: bool = False, dry_run: bool = False) 
         for f in required_files
     )
 
-    # Backup existing interchange if forcing
-    if force and interchange_dir.exists():
-        backup_dir = interchange_dir.with_suffix(".bak")
-        if backup_dir.exists():
-            shutil.rmtree(backup_dir)
-        shutil.move(str(interchange_dir), str(backup_dir))
-
-    generated = []
-
-    # Run hillslope interchange
-    # Single storm runs don't produce .loss.dat, .soil.dat, or .wat.dat files
+    from wepppy.wepp.interchange.versioning import migration_workspace, publish_migration
+    if not has_watershed and any((wepp_output_dir / (name + suffix)).exists()
+                                  for name in required_files for suffix in ("", ".gz")):
+        return False, "Incomplete watershed sources. Restore the complete source set before migration."
     try:
-        run_wepp_hillslope_interchange(
-            wepp_output_dir,
-            pass_family=pass_family,
-            start_year=start_year,
-            run_loss_interchange=not is_single_storm,
-            run_soil_interchange=not is_single_storm,
-            run_wat_interchange=not is_single_storm,
-            delete_after_interchange=delete_after_interchange,
-        )
-        generated.append("hillslope")
-    except Exception as exc:
-        return False, safe_text(f"Hillslope interchange failed: {exc}", source_profile=current_profile(WORKER))
+        with migration_workspace(wepp_output_dir) as stage:
+            interchange_dir = stage / "interchange"
+            generated = []
 
-    # Run watershed interchange if outputs exist
-    if has_watershed:
-        try:
-            # Single storm runs don't have soil/chnwb outputs
-            run_wepp_watershed_interchange(
-                wepp_output_dir,
-                pass_family=pass_family,
-                start_year=start_year,
-                run_soil_interchange=not is_single_storm,
-                run_chnwb_interchange=not is_single_storm,
-                delete_after_interchange=delete_after_interchange,
-            )
-            generated.append("watershed")
-        except Exception as exc:
-            return False, safe_text(f"Watershed interchange failed: {exc}", source_profile=current_profile(WORKER))
+            # Run hillslope interchange
+            # Single storm runs don't produce .loss.dat, .soil.dat, or .wat.dat files
+            try:
+                run_wepp_hillslope_interchange(
+                    stage,
+                    pass_family=pass_family,
+                    start_year=start_year,
+                    run_loss_interchange=not is_single_storm,
+                    run_soil_interchange=not is_single_storm,
+                    run_wat_interchange=not is_single_storm,
+                    delete_after_interchange=delete_after_interchange,
+                )
+                generated.append("hillslope")
+            except Exception as exc:
+                return False, safe_text(f"Hillslope interchange failed: {exc}", source_profile=current_profile(WORKER))
 
-    # Generate totalwatsed3
-    if not is_single_storm:
-        try:
-            run_totalwatsed3(interchange_dir, baseflow_opts=baseflow_opts)
-            generated.append("totalwatsed3")
-        except Exception as exc:
-            return False, safe_text(f"totalwatsed3 interchange failed: {exc}", source_profile=current_profile(WORKER))
+            # Run watershed interchange if outputs exist
+            if has_watershed:
+                try:
+                    # Single storm runs don't have soil/chnwb outputs
+                    run_wepp_watershed_interchange(
+                        stage,
+                        pass_family=pass_family,
+                        start_year=start_year,
+                        run_soil_interchange=not is_single_storm,
+                        run_chnwb_interchange=not is_single_storm,
+                        delete_after_interchange=delete_after_interchange,
+                    )
+                    generated.append("watershed")
+                except Exception as exc:
+                    return False, safe_text(f"Watershed interchange failed: {exc}", source_profile=current_profile(WORKER))
 
-    # Generate documentation
-    try:
-        generate_interchange_documentation(interchange_dir)
-        generated.append("docs")
-    except Exception as exc:
-        return False, safe_text(f"Interchange documentation failed: {exc}", source_profile=current_profile(WORKER))
+            # Generate totalwatsed3
+            if not is_single_storm:
+                try:
+                    run_totalwatsed3(interchange_dir, baseflow_opts=baseflow_opts)
+                    generated.append("totalwatsed3")
+                except Exception as exc:
+                    return False, safe_text(f"totalwatsed3 interchange failed: {exc}", source_profile=current_profile(WORKER))
 
+            # Generate documentation
+            try:
+                generate_interchange_documentation(interchange_dir)
+                generated.append("docs")
+            except Exception as exc:
+                return False, safe_text(f"Interchange documentation failed: {exc}", source_profile=current_profile(WORKER))
+
+            publish_migration(stage, wepp_output_dir, storm=is_single_storm, watershed=has_watershed,
+                              pass_family=pass_family)
+    except (OSError, ValueError) as exc:
+        return False, safe_text(str(exc), source_profile=current_profile(WORKER))
     return True, f"Generated interchange: {', '.join(generated)}"
 
 

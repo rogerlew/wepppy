@@ -18,7 +18,7 @@ from .watershed_ebe_interchange import run_wepp_watershed_ebe_interchange
 from .watershed_loss_interchange import run_wepp_watershed_loss_interchange
 from .watershed_pass_interchange import run_wepp_watershed_pass_interchange
 from .watershed_soil_interchange import run_wepp_watershed_soil_interchange
-from .versioning import remove_incompatible_interchange, write_version_manifest
+from .versioning import require_conversion_target, write_version_manifest
 
 from wepppy.query_engine import request_catalog_refresh
 
@@ -116,7 +116,7 @@ def run_wepp_watershed_interchange(
     require_wepppyo3_interchange("watershed aggregate preflight", *required_symbols)
 
     interchange_dir = base / "interchange"
-    remove_incompatible_interchange(interchange_dir)
+    require_conversion_target(interchange_dir)
 
     start_year_kwargs = {"start_year": start_year} if start_year is not None else {}
 

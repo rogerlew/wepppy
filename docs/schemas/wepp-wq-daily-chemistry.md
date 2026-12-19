@@ -1,5 +1,8 @@
 # Daily hillslope chemistry
 
+**Conformance pending.** The [Forest 1.2.1 contract](forest-native-contract.md#reporting) takes precedence for its scope. Apply the native schema, generation and coverage rules to Rust. Historical layouts remain specific to their original producers.
+
+
 The beta 4 continuous writer prints one row per physical date, OFE and active soil layer. Parent and Agriculture child directories each own their query catalog entry `wepp/output/interchange/H.wq.daily.parquet`. The key consists of integer `wepp_id`, Arrow date32 `date`, integer `ofe_id` and integer `soil_layer`. Other scalar fields use the native header in lowercase with underscores. Each pesticide field has a one-based native slot suffix. The writer repeats anonymous labels, so slot numbers alone cannot identify compounds across runs.
 
 Float64 values preserve each printed decimal to the nearest binary64 value. No unit conversion is applied. The native units line supplies Arrow field metadata (`units`). Length and width are meters, depth and flow are millimeters, bulk density and sediment concentration are kg/m³, sediment yield is kg per OFE, temperature is °C, carbon is percent, porosity and stresses are fractions, and nutrient, pesticide and residue masses are kg/ha. Multiply a surface flux by its OFE area in hectares to obtain kg. Count a surface flux once per OFE and date. Enrichment ratio is dimensionless.

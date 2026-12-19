@@ -96,16 +96,17 @@ _template_dir = _join(_thisdir, "templates")
 wepp_bin_dir = os.path.abspath(_join(_thisdir, "bin"))
 
 def _compute_linux_wepp_bin_opts():
-    opts = glob(_join(wepp_bin_dir, "wepp_*"))
+    from pathlib import Path
+    from .forest_release import RELEASE, installed
+    opts = [path for path in glob(_join(wepp_bin_dir, "wepp_*")) if _split(path)[1] != RELEASE]
     opts = [_split(p)[1] for p in opts]
     opts = [p for p in opts if '.' not in p]
     opts = [p for p in opts if not p.endswith('_hill')]
+    if installed(Path(wepp_bin_dir)):
+        opts.append(RELEASE)
     opts.append('latest')
     opts.sort()
     return opts
-
-# this is a list of available linux wepp binaries that can be specified for wepp_bin argument
-linux_wepp_bin_opts = _compute_linux_wepp_bin_opts()
 
 _HILLSLOPE_INPUT_WAIT_S_DEFAULT = 30.0
 _HILLSLOPE_INPUT_WAIT_POLL_S_DEFAULT = 0.25
@@ -144,6 +145,12 @@ def get_linux_wepp_bin_opts():
 
 def get_linux_wepp_bin_role_paths(wepp_bin):
     """Return the runner-selected watershed and hillslope paths for a binary ID."""
+    from .forest_release import RELEASE, installed
+    if wepp_bin == RELEASE:
+        from pathlib import Path
+        if not installed(Path(wepp_bin_dir)):
+            raise ValueError("Forest executable pair is unavailable")
+        return _join(wepp_bin_dir, RELEASE), _join(wepp_bin_dir, RELEASE + "_hill")
     return (
         _select_wepp_binary_path(wepp_bin, prefer_hill=False),
         _select_wepp_binary_path(wepp_bin, prefer_hill=True),
@@ -157,6 +164,10 @@ def infer_pass_family_for_wepp_bin(wepp_bin=None):
     Sidecar absence remains legacy/no-HBP by default. If only one role declares
     HBP support, treat that as a release packaging contract error.
     """
+    from .forest_release import RELEASE
+    if wepp_bin == RELEASE:
+        get_linux_wepp_bin_role_paths(wepp_bin)
+        return PASS_FAMILY_HBP
     watershed_binary = _resolve_binary_for_role(wepp_bin, prefer_hill=False)
     hillslope_binary = _resolve_binary_for_role(wepp_bin, prefer_hill=True)
 
@@ -552,11 +563,23 @@ def _assert_binary_runtime_provenance(binary_path):
 
     binary_path = os.path.abspath(binary_path)
 
-    if os.getenv(_SKIP_RUNTIME_CHECK_ENV_VAR, "").strip().lower() in {"1", "true", "yes", "on"}:
+    from .forest_release import SIDECARS, verify_files
+    from pathlib import Path
+
+    forest = Path(binary_path).name in SIDECARS
+    if forest:
+        verify_files(Path(binary_path).parent)
+    elif os.getenv(_SKIP_RUNTIME_CHECK_ENV_VAR, "").strip().lower() in {"1", "true", "yes", "on"}:
         return
 
-    if binary_path in _PROVENANCE_OK_BINARY_PATHS:
+    if not forest and binary_path in _PROVENANCE_OK_BINARY_PATHS:
         return
+
+    _check_elf_runtime(binary_path, forest=forest)
+
+
+def _check_elf_runtime(binary_path, *, forest):
+    """Inspect library resolution after authenticating the selected executable."""
 
     if not _exists(binary_path):
         raise FileNotFoundError(f"WEPP binary does not exist: {binary_path}")
@@ -586,6 +609,8 @@ def _assert_binary_runtime_provenance(binary_path):
         readelf_dynamic = _run_text_command(["readelf", "-d", binary_path])
     except FileNotFoundError as exc:
         raise _binary_provenance_error(binary_path, "required tool readelf is not available") from exc
+    if forest and (missing_interpreter or readelf_dynamic.returncode):
+        raise _binary_provenance_error(binary_path, "incomplete Forest ELF metadata")
     if readelf_dynamic.returncode == 0:
         for runtime_path in _extract_rpath_entries(readelf_dynamic.stdout or ""):
             if _BANNED_RUNTIME_PATHS_PATTERN.search(runtime_path):
@@ -612,6 +637,8 @@ def _assert_binary_runtime_provenance(binary_path):
     if missing_interpreter and not is_static_binary:
         raise _binary_provenance_error(binary_path, "missing ELF interpreter entry")
 
+    if forest and (is_static_binary or "not found" in ldd_output):
+        raise _binary_provenance_error(binary_path, "unresolved Forest runtime")
     if not is_static_binary and _BANNED_RUNTIME_PATHS_PATTERN.search(ldd_output):
         raise _binary_provenance_error(binary_path, "ldd output includes blocked Homebrew/Conda runtime paths")
 
@@ -625,7 +652,7 @@ def _assert_binary_runtime_provenance(binary_path):
 
     if not is_static_binary:
         libgfortran_paths = _extract_libgfortran_paths(ldd_output)
-        if not libgfortran_paths:
+        if not forest and not libgfortran_paths:
             raise _binary_provenance_error(binary_path, "ldd did not resolve libgfortran")
         for libgfortran_path in libgfortran_paths:
             if not _runtime_path_is_allowed(libgfortran_path):
@@ -645,6 +672,11 @@ def _resolve_wepp_cmd(wepp_bin, *, prefer_hill):
 
 def _select_wepp_binary_path(wepp_bin, *, prefer_hill):
     if wepp_bin is not None:
+        from .forest_release import SIDECARS
+        if os.path.basename(wepp_bin) in SIDECARS:
+            raise ValueError("Forest TOML roles cannot be launched by the positional runner")
+        if os.path.basename(wepp_bin) != wepp_bin or wepp_bin in ("", ".", ".."):
+            raise ValueError("Expected an installed WEPP executable ID")
         hill_candidate = os.path.abspath(_join(wepp_bin_dir, f"{wepp_bin}_hill"))
         plain_candidate = os.path.abspath(_join(wepp_bin_dir, wepp_bin))
         selected_binary = hill_candidate if prefer_hill and _exists(hill_candidate) else plain_candidate
@@ -661,7 +693,14 @@ def _binary_supports_wq(binary):
             and features.get("wq_soil_chemistry_schema_version") == 1)
 
 
+linux_wepp_bin_opts = _compute_linux_wepp_bin_opts()
+
+
 def hillslope_supports_wq(wepp_bin):
+    from .forest_release import RELEASE
+    if wepp_bin == RELEASE:
+        # Both pinned sidecars declare wepp-forest-wq-daily-v2.
+        return RELEASE in get_linux_wepp_bin_opts()
     return _binary_supports_wq(_select_wepp_binary_path(wepp_bin, prefer_hill=True))
 
 

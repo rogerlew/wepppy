@@ -218,6 +218,12 @@ async def _handle_run_wepp_request(
                 lease.checkpoint()
                 ensure_no_active_wepp_job(runid, prep, redis_conn)
                 lease.checkpoint()
+                from wepppy.nodb.wepp_binary_policy import submission_metadata
+                try:
+                    meta = submission_metadata(wepp, payload, prepared=False,
+                                               watershed_only=job_key == "run_wepp_watershed_rq")
+                except (OSError, KeyError, ValueError) as exc:
+                    return error_response(str(exc), status_code=400, code="unsupported_capability")
                 wepp = _apply_run_payload(wd, payload, job_key=job_key)
                 if isinstance(wepp, JSONResponse):
                     return wepp
@@ -234,14 +240,14 @@ async def _handle_run_wepp_request(
                 if callback:
                     callback.connection = redis_conn
                     callback.store.connection = redis_conn
-                    callback.enqueue(q, job_fn, args=(runid,), timeout=RQ_TIMEOUT)
+                    callback.enqueue(q, job_fn, args=(runid,), timeout=RQ_TIMEOUT, meta=meta)
                     return JSONResponse({'job_id': callback.job_id, 'webhook': {'status': 'accepted'}})
                 else:
                     job = q.enqueue_call(
                         job_fn,
                         (runid,),
                         timeout=RQ_TIMEOUT,
-                        job_id=replacement_job_id,
+                        job_id=replacement_job_id, meta=meta,
                     )
             finally:
                 lock_context.__exit__(None, None, None)

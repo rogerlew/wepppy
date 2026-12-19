@@ -17,7 +17,7 @@ from typing import Optional
 from rq import get_current_job
 
 from wepppy.io_wait import wait_for_path, wait_for_paths
-from wepppy.nodb.core import Climate, ClimateMode, Wepp
+from wepppy.nodb.core import Climate, ClimateMode, Wepp, forest
 from wepppy.nodb.redis_prep import RedisPrep, TaskEnum
 from wepppy.nodb.status_messenger import StatusMessenger
 from wepppy.query_engine import request_catalog_refresh
@@ -97,6 +97,10 @@ def _post_run_cleanup_out_rq(runid: str) -> None:
 
         climate = Climate.getInstance(wd)
         wepp = Wepp.getInstance(wd)
+        if forest.selected(wepp):
+            forest.check_skipped_stage(wepp)
+            StatusMessenger.publish(status_channel, f'rq:{job.id} COMPLETED {func_name}({runid})')
+            return
         if climate.climate_mode == ClimateMode.SingleStormBatch:
             for d in climate.ss_batch_storms:
                 ss_batch_key = d['ss_batch_key']
@@ -143,22 +147,34 @@ def _analyze_return_periods_rq(runid: str) -> None:
         wepp = Wepp.getInstance(wd)
         output_dir = Path(wepp.output_dir)
         interchange_dir = output_dir / "interchange"
-        ebe_path = interchange_dir / "ebe_pw0.parquet"
-        alt_ebe = output_dir / "ebe_pw0.parquet"
-        if not ebe_path.exists() and alt_ebe.exists():
-            ebe_path = alt_ebe
-        tot_path = interchange_dir / "totalwatsed3.parquet"
-        wait_for_paths(
-            [ebe_path, tot_path],
-            timeout_s=60.0,
-            require_stable_size=True,
-            logger=wepp.logger,
-        )
-        # Legacy/forked runs may lack an export root. Ensure return-period TSV
-        # writes can proceed without requiring prior export job execution.
-        Path(wepp.export_dir).mkdir(parents=True, exist_ok=True)
-        wepp.export_return_periods_tsv_summary(meoization=True)
-        wepp.export_return_periods_tsv_summary(meoization=True, extraneous=True)
+        if forest.selected(wepp):
+            generation = forest.load_generation(wd, wepp=wepp, routed=True)
+            forest.ForestRunner.verify_summary(
+                generation, interchange_dir / "totalwatsed3.parquet", generation.ids
+            )
+            export = Path(wepp.export_dir)
+            export.mkdir(parents=True, exist_ok=True)
+            report = wepp.report_return_periods(meoization=False, wait_for_inputs=False)
+            report.export_tsv_summary(export / "return_periods.tsv")
+            report.export_tsv_summary(export / "return_periods_extraneous.tsv", extraneous=True)
+            generate_interchange_documentation(interchange_dir)
+        else:
+            ebe_path = interchange_dir / "ebe_pw0.parquet"
+            alt_ebe = output_dir / "ebe_pw0.parquet"
+            if not ebe_path.exists() and alt_ebe.exists():
+                ebe_path = alt_ebe
+            tot_path = interchange_dir / "totalwatsed3.parquet"
+            wait_for_paths(
+                [ebe_path, tot_path],
+                timeout_s=60.0,
+                require_stable_size=True,
+                logger=wepp.logger,
+            )
+            # Legacy/forked runs may lack an export root. Ensure return-period TSV
+            # writes can proceed without requiring prior export job execution.
+            Path(wepp.export_dir).mkdir(parents=True, exist_ok=True)
+            wepp.export_return_periods_tsv_summary(meoization=True)
+            wepp.export_return_periods_tsv_summary(meoization=True, extraneous=True)
         StatusMessenger.publish(status_channel, f'rq:{job.id} COMPLETED {func_name}({runid})')
     except Exception:
         # Boundary catch: preserve contract behavior while logging unexpected failures.
@@ -178,6 +194,10 @@ def _build_hillslope_interchange_rq(runid: str) -> None:
         StatusMessenger.publish(status_channel, f'rq:{job.id} STARTED {func_name}({runid})')
         climate = Climate.getInstance(wd)
         wepp = Wepp.getInstance(wd)
+        if forest.selected(wepp):
+            forest.check_skipped_stage(wepp)
+            StatusMessenger.publish(status_channel, f'rq:{job.id} COMPLETED {func_name}({runid})')
+            return
         delete_after_interchange = _delete_after_interchange_enabled(
             wepp=wepp,
             climate=climate,
@@ -217,23 +237,29 @@ def _build_totalwatsed3_rq(runid: str) -> None:
         StatusMessenger.publish(status_channel, f'rq:{job.id} STARTED {func_name}({runid})')
         wepp = Wepp.getInstance(wd)
         interchange_dir = Path(wepp.output_dir) / "interchange"
-        wait_for_paths(
-            [interchange_dir / "H.pass.parquet", interchange_dir / "H.wat.parquet"],
-            timeout_s=60.0,
-            require_stable_size=True,
-            logger=wepp.logger,
-        )
-        wepp._build_totalwatsed3()
-        totalwatsed3_path = interchange_dir / "totalwatsed3.parquet"
-        wait_for_path(
-            totalwatsed3_path,
-            timeout_s=60.0,
-            require_stable_size=True,
-            logger=wepp.logger,
-        )
-        # Refresh README after totalwatsed3 is materialized so documentation always
-        # reflects the latest derived dataset set.
-        generate_interchange_documentation(interchange_dir)
+        if forest.selected(wepp):
+            totalwatsed3_path = forest.aggregate(wepp)
+            # With routing enabled the return-period job sees both sets of tables.
+            if not wepp.run_wepp_watershed:
+                generate_interchange_documentation(interchange_dir)
+        else:
+            wait_for_paths(
+                [interchange_dir / "H.pass.parquet", interchange_dir / "H.wat.parquet"],
+                timeout_s=60.0,
+                require_stable_size=True,
+                logger=wepp.logger,
+            )
+            wepp._build_totalwatsed3()
+            totalwatsed3_path = interchange_dir / "totalwatsed3.parquet"
+            wait_for_path(
+                totalwatsed3_path,
+                timeout_s=60.0,
+                require_stable_size=True,
+                logger=wepp.logger,
+            )
+            # Refresh README after totalwatsed3 is materialized so documentation always
+            # reflects the latest derived dataset set.
+            generate_interchange_documentation(interchange_dir)
         request_catalog_refresh(wd, str(totalwatsed3_path))
         StatusMessenger.publish(status_channel, f'rq:{job.id} COMPLETED {func_name}({runid})')
     except Exception:
@@ -252,9 +278,10 @@ def _run_hillslope_watbal_rq(runid: str) -> None:
         func_name = inspect.currentframe().f_code.co_name
         status_channel = f'{runid}:wepp'
         StatusMessenger.publish(status_channel, f'rq:{job.id} STARTED {func_name}({runid})')
-        wat_file = _join(wd, 'wepp/output/interchange/H.wat.parquet')
-        wait_for_path(wat_file, timeout_s=60.0, require_stable_size=True)
         wepp = Wepp.getInstance(wd)
+        if not forest.selected(wepp):
+            wat_file = _join(wd, 'wepp/output/interchange/H.wat.parquet')
+            wait_for_path(wat_file, timeout_s=60.0, require_stable_size=True)
         wepp._run_hillslope_watbal()
         StatusMessenger.publish(status_channel, f'rq:{job.id} COMPLETED {func_name}({runid})')
     except Exception:
@@ -297,6 +324,10 @@ def _post_watershed_interchange_rq(runid: str) -> None:
         StatusMessenger.publish(status_channel, f'rq:{job.id} STARTED {func_name}({runid})')
         climate = Climate.getInstance(wd)
         wepp = Wepp.getInstance(wd)
+        if forest.selected(wepp):
+            forest.check_skipped_stage(wepp, routed=True)
+            StatusMessenger.publish(status_channel, f'rq:{job.id} COMPLETED {func_name}({runid})')
+            return
         delete_after_interchange = _delete_after_interchange_enabled(
             wepp=wepp,
             climate=climate,

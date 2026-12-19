@@ -1,5 +1,8 @@
 # PASS components v3 release compatibility
 
+**Conformance pending.** The [Forest 1.2.1 contract](forest-native-contract.md#inputs-and-execution) takes precedence for its scope. Apply the native TOML, protected checkout, workload and stage admission rules for Rust. Preserve existing leases, locks and response shapes.
+
+
 2026-10-09. Roger authorized general-release integration, including Roads and
 AgFields composition. Mutation and disturbed-parameterization studies precede
 deployment. No production deployment or executable-default change is authorized.

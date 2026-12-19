@@ -1,4 +1,7 @@
 # NoDb Persistence and Concurrency Contract
+
+**Conformance pending.** The [Forest 1.2.1 contract](forest-native-contract.md#inputs-and-execution) takes precedence for its scope. Apply the native TOML, protected checkout, workload and stage admission rules for Rust. Preserve existing leases, locks and response shapes.
+
 > Authoritative contract for `NoDbBase` lock ownership, cache hydration, and atomic `.nodb` persistence behavior.
 > **See also:** `docs/schemas/rq-response-contract.md`, `docs/standards/rq-scoped-nodb-mutation-cache-guard-standard.md`, `docs/infrastructure/ui-rcds-nfs-vs-dev-nfs.md`, `tests/nodb/test_base_boundary_characterization.py`
 

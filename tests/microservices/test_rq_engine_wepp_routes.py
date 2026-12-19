@@ -104,7 +104,7 @@ def _stub_wepp_stack(
 
     class DummyWepp:
         run_group = ""
-        wepp_bin = "wepp_current"
+        wepp_bin = "wepp_260803"
         dss_excluded_channel_orders = [1, 2]
         _run_wepp_ui = True
         _run_wepp_watershed = True
@@ -850,7 +850,7 @@ def test_run_wepp_rejects_binary_outside_stored_graph_before_controller_mutation
     assert "parse_payload" not in capture
 
 
-def test_run_wepp_allows_exact_persisted_binary_omitted_from_v2_authority(
+def test_run_wepp_rejects_persisted_binary_outside_live_choices(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     _stub_auth(monkeypatch)
@@ -868,11 +868,11 @@ def test_run_wepp_allows_exact_persisted_binary_omitted_from_v2_authority(
     with TestClient(rq_engine.app) as client:
         response = client.post(
             "/api/runs/run-1/cfg/run-wepp",
-            json={"wepp_bin": "wepp_current"},
+            json={"wepp_bin": "wepp_260803"},
         )
 
-    assert response.status_code == 200
-    assert "parse_payload" in capture
+    assert response.status_code == 400
+    assert "parse_payload" not in capture
 
 
 def test_run_wepp_rejects_axis_advertised_binary_outside_current_model_tuple(

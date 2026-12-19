@@ -192,6 +192,21 @@ def _enqueue_no_prep_job(
                 )
                 ensure_no_active_wepp_job(runid, prep, redis_conn)
             lease.checkpoint()
+            enqueue_options = {}
+            if enforce_wepp_singleflight:
+                from wepppy.nodb.core import forest
+                from wepppy.nodb.wepp_binary_policy import submission_metadata
+                if job_key == "run_swat_noprep_rq":
+                    if forest.selected(resolved_wepp):
+                        return error_response("SWAT recall requires a compatible positional WEPP run", status_code=400)
+                else:
+                    try:
+                        enqueue_options["meta"] = submission_metadata(
+                            resolved_wepp, payload or {}, prepared=True,
+                            watershed_only=job_key == "run_wepp_watershed_noprep_rq",
+                        )
+                    except (OSError, KeyError, ValueError) as exc:
+                        return error_response(str(exc), status_code=400)
             if payload:
                 # Only controller metadata changes; checked-out prepared inputs stay intact.
                 try:
@@ -222,6 +237,7 @@ def _enqueue_no_prep_job(
                 (runid,),
                 timeout=RQ_TIMEOUT,
                 job_id=replacement_job_id,
+                **enqueue_options,
             )
         finally:
             lock_context.__exit__(None, None, None)

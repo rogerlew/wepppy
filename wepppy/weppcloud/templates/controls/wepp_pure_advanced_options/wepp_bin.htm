@@ -1,6 +1,10 @@
 {% import "controls/_pure_macros.html" as ui %}
 {% from "shared/console_macros.htm" import button_row %}
 {% set binary_options = wepp_bin_options | rejectattr('0', 'equalto', 'latest') | list %}
+{% if wepp.wepp_bin and forest_release is defined and forest_release not in (disabled_wepp_bin_options | default([], true)) %}
+  {% set binary_options = (binary_options | selectattr('0', 'equalto', forest_release) | list)
+                        + (binary_options | rejectattr('0', 'equalto', forest_release) | list) %}
+{% endif %}
 {% if wepp.wepp_bin == 'latest' %}
   {# Hidden disabled option presents the saved value and prevents reselection. #}
   {% set binary_options = [('latest', 'latest')] + binary_options %}

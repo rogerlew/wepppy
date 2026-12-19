@@ -54,7 +54,7 @@ def _install_stubbed_tasks(monkeypatch: pytest.MonkeyPatch, *, calls: list[str])
     )
     monkeypatch.setattr(
         watershed_interchange_module,
-        "remove_incompatible_interchange",
+        "require_conversion_target",
         lambda _path: None,
     )
     monkeypatch.setattr(

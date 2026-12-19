@@ -121,7 +121,7 @@ The following standalone scripts are available for batch processing across multi
 - `migrate_interchange.py`
   - **Purpose:** converts legacy WEPP text output files to Parquet format (interchange), enabling faster queries and modern analytics workflows.
   - **Behavior:** idempotent—skips runs that already have interchange files unless `--force` is specified. Generates hillslope interchange, watershed interchange (if outputs exist), totalwatsed3, and documentation.
-  - **Common flags:** `run_dir` positional, `--force` to regenerate existing interchange.
+  - **Common flags:** `run_dir` positional, `--force` to recheck eligibility while preserving existing interchange.
 
 - `migrate_observed_nodb.py`
   - **Purpose:** migrates legacy `observed.nodb` files from old module path (`wepppy.nodb.observed.Observed`) to the new path (`wepppy.nodb.mods.observed.observed.Observed`).

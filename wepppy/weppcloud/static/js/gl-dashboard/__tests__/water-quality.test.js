@@ -1,7 +1,7 @@
 import { describe, expect, it, jest } from '@jest/globals';
 import { createWaterQuality } from '../ui/water-quality.js';
 import { computeBoxStats, scenarioColor } from '../graphs/graph-loaders.js';
-import { summarizeYears, WQ_KEY } from '../data/water-quality.js';
+import { createWaterQualityData, measures, summarizeYears, WQ_KEY } from '../data/water-quality.js';
 
 function fixture({ failedReads = 0 } = {}) {
   document.body.innerHTML = '<div id="gl-wq-legend"></div>';
@@ -93,4 +93,15 @@ it('uses discrete P90, sample deviation, percent CV and complete common historie
   expect(summarizeYears(annual, selected, 'cv').get(1)).toBeCloseTo(100 * Math.SQRT2);
   expect(summarizeYears(annual, selected, 'cv').has(2)).toBe(false);
   expect(summarizeYears(annual, [2000], 'sd').size).toBe(0);
+});
+
+it('queries native hillslope means once without shape lookups', async () => {
+  const query = jest.fn(async () => ({ records: [{ wepp_id: 1, flux: 0 }], row_count: 1 }));
+  const data = createWaterQualityData(query, '', { '': ['sediment_p'] });
+  expect(await data.values('', 2020, measures[0])).toEqual(new Map());
+  expect(await data.values('', 2020, measures[4])).toEqual(new Map([[1, 0]]));
+  expect(query).toHaveBeenCalledTimes(1);
+  const [payload] = query.mock.calls[0];
+  expect(payload.filters[0]).toEqual({ column: 'level', op: '=', value: 'hillslope' });
+  expect(payload.aggregations[0].sql).toContain('sum(sediment_p)');
 });

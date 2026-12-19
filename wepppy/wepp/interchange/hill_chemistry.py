@@ -22,6 +22,26 @@ def write_chemistry_selection(receipt: Path, ids: list[int] | None) -> None:
         stage.unlink(missing_ok=True)
 
 
+def chemistry_driver(control: Path) -> tuple[str, str, int]:
+    """Read the management, climate and duration from the executed hill control."""
+    native = control.with_suffix(".run.toml")
+    legacy = control.with_suffix(".run")
+    if native.is_symlink() or legacy.is_symlink() or (native.exists() and legacy.exists()):
+        raise ValueError("Ambiguous chemistry run control")
+    if native.exists():
+        import tomllib
+        from wepp_runner.forest_release import SCHEMAS
+        data = tomllib.loads(native.read_text())
+        if (data.get("schema") != SCHEMAS["hillslope"] or data.get("hillslope_id") != int(control.stem[1:])
+                or data.get("water_quality", {}).get("config") != control.name
+                or type(data.get("years")) is not int or data["years"] < 1):
+            raise ValueError("Invalid Forest chemistry control")
+        return data["inputs"]["management"], data["inputs"]["climate"], data["years"]
+    records = [line.partition("#")[0].strip() for line in legacy.read_text().splitlines()]
+    records = [line for line in records if line]
+    return records[-7] if len(records) >= 7 else "", records[-5], int(records[-2])
+
+
 def _source(control: Path) -> tuple[int, str, int, int, list[int]]:
     hill = int(control.stem[1:])
     runs = control.parent
@@ -36,12 +56,8 @@ def _source(control: Path) -> tuple[int, str, int, int, list[int]]:
             if not isinstance(fractions, list) or not fractions:
                 raise ValueError("Expected buried_residue_fractions for every OFE.")
             layers.append(len(fractions))
-        # Both continuous runner templates end in climate, soil, irrigation, years, routing.
-        source = control.with_suffix(".run")
-        records = [line.partition("#")[0].strip() for line in source.read_text().splitlines()]
-        records = [line for line in records if line]
-        years = int(records[-2])
-        source = runs / records[-5]
+        _, climate, years = chemistry_driver(control)
+        source = runs / climate
         # A child may consume its parent's climate via the run deck.
         from wepppy.query_engine.activate import _is_allowed_target
         if source.suffix.lower() != ".cli" or not _is_allowed_target(runs.parents[1].resolve(), source.resolve()):

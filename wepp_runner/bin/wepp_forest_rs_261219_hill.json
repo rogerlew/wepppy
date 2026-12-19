@@ -1,0 +1,45 @@
+{
+  "binary_name": "wepp_forest_rs_261219_hill",
+  "binary_role": "hillslope",
+  "built_utc": "2026-12-19T01:20:59Z",
+  "features": {
+    "hbp_calendar_policy": "wepp-gregorian-v1",
+    "hbp_pass_family": "H*.hbp",
+    "hbp_schema_major": 2,
+    "hbp_schema_minor": 2,
+    "hbp_supported": true,
+    "hillslope_watbal_aggregation": "mofe-water-v2",
+    "hillslope_watbal_file": "H.wat.annual.parquet",
+    "hillslopes_attempt_all": true,
+    "hillslopes_progress": "jsonl-v1",
+    "hillslopes_threads_max": 16,
+    "mofe_supported": true,
+    "parquet_field_definitions": 1,
+    "reporting_generation": "H.reporting.json",
+    "run_file_format": "toml",
+    "run_file_schemas": {
+      "hillslope": "wepp-forest-hillslope-runfile-v1",
+      "watershed": "wepp-forest-watershed-runfile-v1"
+    },
+    "run_file_version": 1,
+    "single_user_defined_inputs_supported": false,
+    "totalwatsed3_inline": true,
+    "totalwatsed3_schema": "wepp-forest-totalwatsed3-v1",
+    "totalwatsed3_standalone": true,
+    "totalwatsed3_subset": "wepp-forest-totalwatsed3-subset-v1",
+    "wq_daily_schema": "wepp-forest-wq-daily-v2",
+    "wq_supported": true
+  },
+  "package_version": "1.2.1",
+  "release_tag": "261219",
+  "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+  "schema": "wepp-binary-release-metadata-v1",
+  "sha256": "fc8bf9b4b3bdd4b60fe52c89c1eeb4f74aae9a545658a862bb60aac8a6908406",
+  "source_branch": "build/1.2.1",
+  "source_commit": "5caef8c1a6fa13eed8de04fd29de578a890eb79a",
+  "source_repo": "wepp-in-the-woods/wepp-forest-rs",
+  "target": "x86_64-unknown-linux-gnu",
+  "validation": {
+    "release_notes": "wepp_forest_rs_261219_release_notes.md"
+  }
+}

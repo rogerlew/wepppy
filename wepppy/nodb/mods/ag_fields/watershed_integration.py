@@ -403,6 +403,9 @@ class AgFieldsWatershedIntegrator:
 
     def _preflight(self) -> None:
         for binary in {self.controller.wepp_bin, self._watershed_wepp_bin()}:
+            from wepp_runner.forest_release import RELEASE
+            if binary == RELEASE:
+                raise AgFieldsWatershedIntegrationError("AgFields does not support weighted Forest HBP routing")
             resolve_pass_family_for_wepp_bin(PASS_FAMILY, wepp_bin=binary)
         from wepppy.wepp.interchange._rust_interchange import require_wepppyo3_interchange
         require_wepppyo3_interchange("AgFields HBP routing", "ag_fields_hbp_header", "combine_weighted_hillslope_pass_files")

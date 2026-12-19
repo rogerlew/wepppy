@@ -1270,11 +1270,23 @@ var Wepp = (function () {
                 });
         };
 
+        wepp.syncWqSupport = function () {
+            var binary = formElement.querySelector("#wepp_bin");
+            var status = formElement.querySelector("[data-wq-binaries]");
+            if (!binary || !status || !status.querySelector("[data-wq-supported]")) {
+                return;
+            }
+            var supported = JSON.parse(status.dataset.wqBinaries).indexOf(binary.value) !== -1;
+            status.querySelector("[data-wq-supported]").hidden = !supported;
+            status.querySelector("[data-wq-unsupported]").hidden = supported;
+        };
+
         function ensureDelegates() {
             if (wepp._delegates && wepp._delegates.length) {
                 return;
             }
 
+            wepp._delegates.push(dom.delegate(formElement, "change", "#wepp_bin", wepp.syncWqSupport));
             wepp._delegates.push(dom.delegate(formElement, "change", "#wq-saved", function (event, select) {
                 var editor = select.closest("[data-wq-editor]");
                 var records = JSON.parse(editor.dataset.controls);

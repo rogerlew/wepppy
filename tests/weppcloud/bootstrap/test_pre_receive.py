@@ -313,7 +313,7 @@ def test_pickle_push_rejected_without_ref_or_log(tmp_path, suffix, prefix, monke
     assert not (remote / "bootstrap" / "push-log.ndjson").exists()
 
 
-@pytest.mark.parametrize("suffix", [".pkl", ".PiCkLe", ".txt"])
+@pytest.mark.parametrize("suffix", [".pkl", ".PiCkLe", ".txt", ".run.toml"])
 @pytest.mark.parametrize("mode", ["main-first", "legacy-first", "fast-forward"])
 def test_merge_from_existing_remote_branch_admission(tmp_path, suffix, mode, monkeypatch):
     import shlex
@@ -360,6 +360,7 @@ def test_merge_from_existing_remote_branch_admission(tmp_path, suffix, mode, mon
         assert _run_git(remote, ["rev-parse", "main"]) == _run_git(source, ["rev-parse", "HEAD"])
         return
     assert result.returncode != 0
-    assert "Pickle files are not allowed" in result.stderr
+    expected = ".run files are read-only" if suffix == ".run.toml" else "Pickle files are not allowed"
+    assert expected in result.stderr
     assert _run_git(remote, ["rev-parse", "main"]) == baseline
     assert not (remote / "bootstrap" / "push-log.ndjson").exists()

@@ -16,6 +16,17 @@
 {% if active_doc and active_doc.min_role %}
   <p class="wc-usersum-doc-role" aria-label="Document role">Role: <code>{{ active_doc.min_role }}</code></p>
 {% endif %}
+{% if active_doc and active_doc.doc_id == "usersum.weppcloud.wepp_forest_change_log" %}
+<aside aria-label="WEPP-Forest Rust releases">
+  <h2>WEPP-Forest 1.2.1 · 261219</h2>
+  <p>The Rust release adds native reports and carries ten-minute hillslope runoff into watershed routing.
+    Choose <code>wepp_forest_rs_261219</code> in WEPP Exec for continuous runs with a 600-second routing step.
+    Rerun hillslopes and the watershed together when switching. Both Palouse Agriculture presets use this version.
+    Soil-loss rasters are unavailable for Rust runs.</p>
+  <p><a href="https://github.com/wepp-in-the-woods/wepp-forest-rs/releases/download/wepp_forest_rs_261219/wepp_forest_rs_261219_release-notes-r1.0.pdf">Approved scientific report (PDF)</a>
+    · <a href="https://github.com/wepp-in-the-woods/wepp-forest-rs/releases/download/wepp_forest_rs_261219/wepp_forest_rs_261219_release_notes.md">Operator notes</a></p>
+</aside>
+{% endif %}
 {% if is_withdrawn_260727 %}
 <aside aria-label="WEPPpy release status">
   <p><strong>Withdrawn from WEPPpy on August 5, 2026.</strong> This release writes HBP files that cannot be merged with legacy flat-file pass inputs, including in AgFields integrated watersheds. If your project uses this release, select a compatible installed binary and regenerate the hillslope pass files before watershed integration.</p>

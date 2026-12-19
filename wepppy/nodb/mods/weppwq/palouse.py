@@ -78,11 +78,14 @@ def _crop_references(runs, selected):
 def prepare_inputs(wepp, landuse, watershed, translator, runs: Path, soil_prefix: str, climate) -> dict:
     if landuse.source_mapping != "palouse-agriculture" or landuse.custom_mapping_relpath:
         raise ValueError("Management-owned WEPP-WQ requires Palouse Agriculture assignments.")
-    if wepp.wepp_bin != "wepp_261210_wqbeta6":
+    from wepppy.nodb.core import forest
+    from wepp_runner.wepp_runner import hillslope_supports_wq
+    if not forest.selected(wepp) or not hillslope_supports_wq(wepp.wepp_bin):
         raise ValueError(
-            "Select wepp_261210_wqbeta6 in WEPP Advanced Options "
+            f"Select {forest.RELEASE} in WEPP Exec "
             "and rerun the parent and its Agriculture scenarios."
         )
+    forest.require_installed(wepp)
     interchange = require_wepppyo3_interchange("Palouse Gregorian HBP export", "hbp_physical_day_calendar")
     if interchange.hbp_physical_day_calendar() != "wepp-gregorian-v1":
         raise ValueError("Palouse Agriculture requires Gregorian HBP support in wepppyo3.")
@@ -176,7 +179,10 @@ def prepare_inputs(wepp, landuse, watershed, translator, runs: Path, soil_prefix
                     f'soil_chemistry = "{chemistry}"', f"buried_residue_fractions = {burial}",
                 ])
             dest = runs / f"{stem}.wq"
-            _replace(dest, "\n".join(records) + "\n")
+            text = "\n".join(records) + "\n"
+            from . import WeppWq
+            text = WeppWq.forest_manifest(text)
+            _replace(dest, text)
             controls[hill_id] = str(dest)
 
         _replace(runs / "palouse-calibration.json", json.dumps({"lookup_sha256": lookup_hash, "hillslopes": receipts}, indent=2) + "\n")
@@ -184,7 +190,8 @@ def prepare_inputs(wepp, landuse, watershed, translator, runs: Path, soil_prefix
         (runs / "palouse-calibration.json").unlink(missing_ok=True)
 
     # Reconcile old managed hillslopes, retired delineation IDs and inherited output links.
-    for suffix in ("wq", "chm", "chmmgt", "wq.dailyChemicals.txt", "wq.chemgraph.txt"):
+    suffixes = ("wq", "chm", "chmmgt")
+    for suffix in suffixes:
         for path in runs.glob(f"p[0-9]*.{suffix}"):
             ident = path.name[1:-(len(suffix) + 1)]
             if ident.isascii() and ident.isdecimal() and (int(ident) not in selected or suffix.startswith("wq.")):

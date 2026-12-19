@@ -1,5 +1,8 @@
 # Bootstrap Git input contract
 
+**Conformance pending.** The [Forest 1.2.1 contract](forest-native-contract.md#inputs-and-execution) takes precedence for its scope. Apply the native TOML, protected checkout, workload and stage admission rules for Rust. Preserve existing leases, locks and response shapes.
+
+
 Status: approved pickle restriction, 2026-11-10 Pacific; implemented and locally validated; deployment pending.
 
 ## Pickle artifact admission

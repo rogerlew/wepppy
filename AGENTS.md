@@ -66,10 +66,10 @@
 - Any change that modifies parameterization defaults, formulas, thresholds, unit conversions, or fallback heuristics must include an ADR per `docs/standards/parameterization-adr-standard.md` before merge (or within one business day for urgent incident fixes).
 
 ## Dependency and Performance Discipline (Required)
+- Validate at ownership boundaries, avoid duplicating upstream guarantees, and require every runtime check to justify its cost against a concrete failure mode.
 - Every Peridot commit requires a [paired WEPPpy release](docs/dev-notes/peridot-release.md). Rebuild all four binaries, update the manifest, and verify the exact source and generated outputs, even for documentation or merge commits.
 - Before recommending or integrating a new external dependency, run the precedent check and evaluation gates in `docs/standards/dependency-evaluation-standard.md`.
-- For geospatial/raster/hydrology/climate/model execution paths, treat `weppcloud-wbt`, `wepppyo3`, `oxidized-rasterstats`, and `peridot` as the performance baseline.
-- Do not propose pure-Python replacements for those paths without benchmark and parity evidence on WEPPpy-representative workloads.
+- For geospatial/raster/hydrology/climate/model execution paths, treat `weppcloud-wbt`, `wepppyo3`, `oxidized-rasterstats`, and `peridot` as the performance baseline. Do not propose pure-Python replacements for those paths without benchmark and parity evidence on WEPPpy-representative workloads.
 - Treat marketing claims and institutional endorsements as hypotheses; route unproven proposals to a scoped evaluation work package before integration.
 - Preserve "Own the Stack": prefer extending owned components over adding external dependencies that duplicate existing capability.
 

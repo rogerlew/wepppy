@@ -35,8 +35,6 @@ GEO_SCHEMA_EXTENSIONS: tuple[str, ...] = (
 )
 
 READONLY_SENTINEL = "READONLY"
-PASS_FAMILY_LEGACY_ASCII = "legacy_ascii"
-PASS_FAMILY_HBP = "hbp"
 
 
 def _raise_if_retired_root_resources(base: Path) -> None:
@@ -144,7 +142,7 @@ def activate_query_engine(
 
     Args:
         wd: Working directory for a WEPPcloud run (parent of `wepp/`, `landuse/`, etc.).
-        run_interchange: When True, generate missing WEPP interchange outputs.
+        run_interchange: Compatibility argument. Activation only discovers existing files.
         force_refresh: When True, rebuild the catalog even if one already exists.
         retry_publication: Allow a finalizer one metadata-only retry after a competing publish.
 
@@ -187,44 +185,6 @@ def activate_query_engine(
     query_engine_dir.mkdir(exist_ok=True)
     cache_dir = query_engine_dir / "cache"
     cache_dir.mkdir(exist_ok=True)
-
-    if run_interchange:
-        start_year = None
-        is_single_storm = False
-        pass_family = PASS_FAMILY_LEGACY_ASCII
-        try:
-            from wepppy.nodb.core.climate import Climate  # local import to avoid heavy deps during import
-
-            climate = Climate.getInstance(str(base))
-            start_year = climate.calendar_start_year
-            is_single_storm = climate.is_single_storm
-        except Exception:  # pragma: no cover - best effort
-            LOGGER.debug(
-                "Unable to infer start_year from climate for %s; proceeding without override",
-                base,
-                exc_info=True,
-            )
-        try:
-            from wepppy.nodb.core.wepp import Wepp  # local import to avoid heavy deps during import
-
-            wepp = Wepp.getInstance(str(base))
-            pass_family = _normalize_pass_family(getattr(wepp, "pass_family", PASS_FAMILY_LEGACY_ASCII))
-        except ValueError:
-            raise
-        except Exception:  # pragma: no cover - best effort
-            LOGGER.debug(
-                "Unable to infer pass_family from wepp for %s; defaulting to legacy_ascii",
-                base,
-                exc_info=True,
-            )
-        checkpoint()
-        _ensure_interchange(
-            base,
-            pass_family=pass_family,
-            start_year=start_year,
-            is_single_storm=is_single_storm,
-        )
-        checkpoint()
 
     snapshot = catalog_snapshot(base)
     while True:
@@ -351,73 +311,6 @@ def _update_catalog_entry(
         # the read path. Rebuild against the winner, including path checks.
         return _update_catalog_entry(base, asset_path, retry_scope=publication_snapshot[0])
     return updated_entry
-
-
-def _ensure_interchange(
-    base: Path,
-    *,
-    pass_family: str,
-    start_year: int | None,
-    is_single_storm: bool = False,
-) -> None:
-    """Generate WEPP interchange outputs when missing.
-
-    Args:
-        base: Working directory path.
-        start_year: Optional start year override for climate-aware runs.
-        is_single_storm: Whether this is a single storm run (affects which outputs exist).
-    """
-    try:
-        start_year = int(start_year)  # type: ignore
-    except (TypeError, ValueError):
-        start_year = None
-
-    from wepppy.wepp.interchange import (
-        generate_interchange_documentation,
-        needs_major_refresh,
-        remove_incompatible_interchange,
-        run_wepp_hillslope_interchange,
-        run_wepp_watershed_interchange,
-    )
-
-    for output_dir in base.rglob("output"):
-        if output_dir.parent.name != "wepp":
-            continue
-
-        interchange_dir = output_dir / "interchange"
-        refresh_required = needs_major_refresh(interchange_dir)
-        if interchange_dir.exists() and not refresh_required:
-            continue
-
-        if refresh_required:
-            LOGGER.info("Refreshing interchange outputs for %s due to version change", output_dir)
-            remove_incompatible_interchange(interchange_dir)
-
-        LOGGER.info("Generating interchange outputs for %s", output_dir)
-        # Single storm runs don't produce .loss.dat, .soil.dat, or .wat.dat hillslope files
-        run_wepp_hillslope_interchange(
-            output_dir,
-            pass_family=pass_family,
-            start_year=start_year,
-            run_loss_interchange=not is_single_storm,
-            run_soil_interchange=not is_single_storm,
-            run_wat_interchange=not is_single_storm,
-        )
-        run_wepp_watershed_interchange(
-            output_dir,
-            pass_family=pass_family,
-            start_year=start_year,
-            run_soil_interchange=not is_single_storm,
-            run_chnwb_interchange=not is_single_storm,
-        )
-        generate_interchange_documentation(interchange_dir)
-
-
-def _normalize_pass_family(value: str) -> str:
-    normalized = str(value).strip().lower()
-    if normalized in {PASS_FAMILY_LEGACY_ASCII, PASS_FAMILY_HBP}:
-        return normalized
-    raise ValueError("pass_family must be 'legacy_ascii' or 'hbp'")
 
 
 def _build_catalog(base: Path) -> list[dict[str, object]]:

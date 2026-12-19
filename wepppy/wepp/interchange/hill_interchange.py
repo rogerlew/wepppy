@@ -10,7 +10,7 @@ from .hill_loss_interchange import run_wepp_hillslope_loss_interchange
 from .hill_pass_interchange import run_wepp_hillslope_pass_interchange
 from .hill_soil_interchange import run_wepp_hillslope_soil_interchange
 from .hill_wat_interchange import run_wepp_hillslope_wat_interchange
-from .versioning import remove_incompatible_interchange, write_version_manifest
+from .versioning import require_conversion_target, write_version_manifest
 
 from wepppy.query_engine import request_catalog_refresh
 
@@ -188,7 +188,7 @@ def run_wepp_hillslope_interchange(
     require_wepppyo3_interchange("hillslope aggregate preflight", *required_symbols)
 
     interchange_dir = base / "interchange"
-    remove_incompatible_interchange(interchange_dir)
+    require_conversion_target(interchange_dir)
 
     expected_hillslopes = _expected_hillslopes(base)
 

@@ -1924,3 +1924,20 @@ def test_persistent_catalog_contention_never_returns_partial_report(wepp_client,
     assert response.get_json()["error"]["code"] == "conflict"
     assert "try again" in response.get_json()["error"]["message"]
     assert b"Traceback" not in response.data and b"private source" not in response.data
+
+
+def test_native_results_do_not_serve_old_soil_loss_raster(wepp_client, monkeypatch):
+    from types import SimpleNamespace
+    client, _, run_dir = wepp_client
+    run_dir = Path(run_dir)
+    (run_dir / "loss.WGS.tif").write_bytes(b"old")
+    monkeypatch.setattr(wepp_module.Ron, "getInstance", lambda wd: SimpleNamespace(plot_dir=wd))
+    url = f"/runs/{RUN_ID}/{CONFIG}/resources/wepp_loss.tif"
+    assert client.get(url).data == b"old"
+    tables = run_dir / "wepp/output/interchange"
+    tables.mkdir(parents=True)
+    (tables / "H.reporting.json").touch()
+    response = client.get(url)
+    assert response.status_code == 404
+    assert "unavailable" in response.get_json()["error"]["message"]
+    assert (run_dir / "loss.WGS.tif").read_bytes() == b"old"

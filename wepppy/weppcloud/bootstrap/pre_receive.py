@@ -133,29 +133,15 @@ def _append_push_log(user: str, updates: list[Tuple[str, str, str]]) -> None:
             handle.write(json.dumps({"sha": sha, "user": user, "ref": ref, "time": timestamp}) + "\n")
 
 
-def _list_run_files(commit: str) -> list[str]:
-    output = _git_output(["ls-tree", "-r", "--name-only", commit])
-    return [line.strip() for line in output.splitlines() if line.strip().endswith(".run")]
-
-
-def _blob_id(commit: str, path: str) -> str | None:
-    output = _git_output(["ls-tree", commit, "--", path])
-    if not output.strip():
-        return None
-    parts = output.strip().split()
-    if len(parts) < 3:
-        return None
-    return parts[2]
-
-
 def _ensure_run_files_unchanged(new_sha: str, baseline_sha: str) -> None:
-    baseline = set(_list_run_files(baseline_sha))
-    current = set(_list_run_files(new_sha))
-    for path in sorted(baseline | current):
-        base_blob = _blob_id(baseline_sha, path)
-        new_blob = _blob_id(new_sha, path)
-        if base_blob != new_blob:
-            raise RuntimeError(f".run files are read-only; change detected in {path}")
+    # Compare full tree entries, including modes. NUL framing also covers quoted paths.
+    changes = _git_output(
+        ["diff", "--no-renames", "--name-only", "-z", baseline_sha, new_sha],
+        text=False,
+    )
+    for path in changes.split(b"\x00"):
+        if path.endswith((b".run", b".run.toml")):
+            raise RuntimeError(f".run files are read-only (including .run.toml): {os.fsdecode(path)!r}")
 
 
 def _reject_pickle_path(path: str) -> None:
@@ -288,6 +274,7 @@ def main() -> int:
             raise RuntimeError(f"Ref deletion not allowed: {ref}")
 
         admission_baseline = baseline_main if old_sha == ZERO_SHA else old_sha
+        _ensure_run_files_unchanged(new_sha, baseline_main)
         _validate_pickle_changes(admission_baseline, new_sha)
         for commit in _list_introduced_commits(old_sha, new_sha):
             if commit != new_sha:
@@ -296,7 +283,8 @@ def main() -> int:
                 continue
             validated_commits.add(commit)
 
-            _ensure_run_files_unchanged(commit, baseline_main)
+            if commit != new_sha:
+                _ensure_run_files_unchanged(commit, baseline_main)
 
             for status, path, path2 in _diff_commit_paths(commit):
                 if status.startswith(("R", "C")):

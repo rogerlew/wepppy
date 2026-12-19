@@ -1,5 +1,8 @@
 # WEPPcloud Query Engine
 
+**Conformance pending.** The [Forest 1.2.1 contract](../../docs/schemas/forest-native-contract.md#shared-reads-and-recovery) takes precedence for its scope. For both engines, discovery and report reads must preserve interchange even when run_interchange=True. Manifest mismatch never authorizes deletion.
+
+
 ## Overview
 
 The WEPPcloud Query Engine is a **DuckDB-powered analytical service** that exposes watershed modeling outputs as queryable datasets. It transforms Parquet files, GeoJSON, and other structured data formats into a unified query interface, enabling users to analyze landuse, soils, climate, and WEPP model results without writing raw SQL or managing database connections.

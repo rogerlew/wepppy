@@ -222,6 +222,8 @@ def gl_dashboard(runid: str, config: str):
     except (OSError, RuntimeError, TypeError, ValueError):
         pass
 
+    native_wq = {}
+    targets = water_quality_targets(ctx, omni_scenarios, output_scope, native=native_wq)
     return render_template(
         "gl_dashboard.htm",
         runid=runid,
@@ -234,7 +236,8 @@ def gl_dashboard(runid: str, config: str):
         map_zoom=map_zoom,
         climate_context=climate_context,
         omni_scenarios=omni_scenarios,
-        water_quality_targets=water_quality_targets(ctx, omni_scenarios, output_scope),
+        water_quality_targets=targets,
+        native_wq=native_wq,
         flow_duration=flow_duration_context(wd, omni_scenarios, output_scope, query_run_is_child=runid.split(";;")[-2:-1] == ["omni"]),
         omni_contrasts=omni_contrasts,
         is_omni_child=is_omni_child,

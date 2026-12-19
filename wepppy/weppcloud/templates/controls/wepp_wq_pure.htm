@@ -1,7 +1,14 @@
 {% import "controls/_pure_macros.html" as ui with context %}
 {% call ui.card("WEPP-WQ", attrs={"data-wq-editor": "", "data-controls": (wq_controls | default({}) | tojson | forceescape)}) %}
   <p>Run or scenario <strong>{{ runid }}{% if pup_relpath %} / {{ pup_relpath }}{% endif %}</strong>. Save inputs for individual hillslopes in a continuous simulation.</p>
-  <p>{% if wq_supported %}The selected executable declares water-quality support.{% else %}The selected executable lacks water-quality support. You can prepare inputs now. Select a WQ-capable executable before running with saved inputs.{% endif %}</p>
+  <p role="status" data-wq-binaries="{{ wq_binaries | default([]) | tojson | forceescape }}">
+    {% if wq_binaries %}
+      <span data-wq-supported {% if not wq_supported %}hidden{% endif %}>The selected executable supports WEPP-WQ.</span>
+      <span data-wq-unsupported {% if wq_supported %}hidden{% endif %}>Choose <strong>{{ wq_binaries | join(" or ") }}</strong> in WEPP Advanced Options → WEPP Exec before running with saved inputs.</span>
+    {% else %}
+      You can save inputs, but no installed executable supports WEPP-WQ for this project.
+    {% endif %}
+  </p>
   {% set wq_access = feature_actions.get("weppwq") if feature_actions is defined else none %}
   {% if wq_access and not wq_access.allowed %}
   <p>Water-quality inputs are read-only. {{ wq_access.reason | replace("_", " ") | capitalize }}. Review your Internal access on your Profile.</p>
@@ -16,7 +23,7 @@
   <input id="wq-hillslope" type="number" min="1" step="1">
   <label for="wq-text">WQ control-file text</label>
   <textarea id="wq-text" rows="10" aria-describedby="wq-help"></textarea>
-  <p id="wq-help">Stage the referenced chemistry files for this run before simulation.
+  <p id="wq-help">Place the referenced files and <code>cropReferenceNumbers.dat</code> in <code>wepp/runs</code> before running WEPP.
     {{ usersum_doc_link('weppcloud', 'wepp-wq.md', 'WEPP-WQ input guide') }}</p>
   <button type="button" class="pure-button disable-readonly" data-wq-action="save">Save hillslope input</button>
   <button type="button" class="pure-button disable-readonly" data-wq-action="remove" disabled>Remove saved input</button>

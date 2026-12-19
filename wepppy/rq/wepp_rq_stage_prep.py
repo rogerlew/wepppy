@@ -175,7 +175,9 @@ def _prep_remaining_rq(runid: str) -> None:
             if disturbed is not None and disturbed.sol_ver == 9005.0:
                 reveg = True
 
-            wepp._make_hillslope_runs(translator, reveg=reveg)
+            from wepppy.nodb.core import forest
+            if not forest.selected(wepp):
+                wepp._make_hillslope_runs(translator, reveg=reveg)
 
             if wepp.run_frost:
                 wepp._prep_frost()
@@ -206,6 +208,9 @@ def _prep_remaining_rq(runid: str) -> None:
 
             if reveg:
                 wepp._prep_revegetation()
+
+            if forest.selected(wepp):
+                forest.prepare(wepp)
 
         _prep_remaining()
         StatusMessenger.publish(status_channel, f'rq:{job.id} COMPLETED {func_name}({runid})')
