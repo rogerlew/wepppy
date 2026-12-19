@@ -1,5 +1,7 @@
 {% extends "reports/_base_report.htm" %}
 {% block report_title %}Pollutant Report{% endblock %}
+{# Read the project's saved preferences without writing them on page load. #}
+{% block report_unitizer_bootstrap %}{% endblock %}
 {% block head_extras %}
 <script src="{{ static_url('js/d3.js') }}" defer></script>
 <script src="{{ static_url('js/pollutant-report.js') }}" defer></script>
@@ -69,8 +71,8 @@
       <thead>
         <tr>
           <th scope="col" rowspan="2">Constituent</th>
-          <th scope="colgroup" colspan="3">Annual average (kg/yr)</th>
-          <th scope="colgroup" colspan="3">Period total (kg)</th>
+          <th scope="colgroup" colspan="3">Annual average (<span id="pollutant-annual-unit">kg/yr</span>)</th>
+          <th scope="colgroup" colspan="3">Period total (<span id="pollutant-mass-unit">kg</span>)</th>
         </tr>
         <tr>
           {% for label in ['In water', 'On sediment', 'Total'] * 2 %}<th scope="col">{{ label }}</th>{% endfor %}
@@ -80,8 +82,10 @@
         {% for row in constituents %}
         <tr>
           <th scope="row">{{ row.name }} ({{ row.id }}){% if row.edited %} · edited{% endif %}</th>
-          {% for divisor in [years|length, 1] %}
-            {% for value in totals[row.id] %}<td>{{ "%.6g"|format(value / divisor) }}</td>{% endfor %}
+          {% for unit, divisor in [('kg/yr', years|length), ('kg', 1)] %}
+            {% for value in totals[row.id] %}
+              <td data-pollutant-unit="{{ unit }}" data-value="{{ value / divisor }}">{{ "%.6g"|format(value / divisor) }}</td>
+            {% endfor %}
           {% endfor %}
         </tr>
         {% endfor %}

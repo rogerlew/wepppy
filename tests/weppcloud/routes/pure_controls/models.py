@@ -396,6 +396,8 @@ def test_wepp_control_renders_core_run_and_lifecycle_contract(mutable_jinja_env:
     assert re.search(r'id="wepp_phosphorus_options"[^>]*hidden', rendered)
     assert not re.search(r'id="wepp_pollutants_options"[^>]*hidden', rendered)
     assert re.search(r'id="checkbox_run_pollutants"[^>]*class="disable-readonly"', rendered)
+    assert "data-pollutant-remove" in rendered and "data-pollutant-delete" not in rendered
+    assert "Select constituent for deletion" not in rendered
     assert "Select constituent" in rendered and "Custom" in rendered and "pollutants.toml" not in rendered
     assert "<example>" not in rendered
     wepp.pollutants = {"enabled": True, "constituents": "hostile"}

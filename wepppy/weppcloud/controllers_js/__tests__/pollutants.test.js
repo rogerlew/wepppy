@@ -22,9 +22,8 @@ async function mount(panel = {enabled: true, constituents: [tp]}, readonly = fal
     <span data-pollutant-soil></span><span data-pollutant-phosphate></span>
     <div data-pollutant-list></div>
     <button type="button" data-pollutant-add>Add</button>
-    <button type="button" data-pollutant-delete>Delete</button>
     <template data-pollutant-template><div class="scenario-item">
-      <input type="checkbox"><label for="choice">Constituent</label>
+      <label for="choice">Constituent</label>
       <select id="choice"><option value=""></option>
       <option value="TP" data-values='["Total phosphorus as P",0.003,0.004,0.005,1000]'>TP</option>
       <option value="custom">Custom</option></select>
@@ -193,8 +192,10 @@ test("custom rows preserve zero, duplicates need correction, buttons return focu
         id: "tp", name: "Custom <example>", example: null,
         surface_mg_l: 0, lateral_mg_l: 0, baseflow_mg_l: 0, sediment_mg_kg: 0
     }]);
-    row.querySelector("input[type=checkbox]").click();
-    query("[data-pollutant-delete]").click();
+    expect(query(".scenario-item input[type=checkbox]")).toBeNull();
+    expect(document.querySelectorAll("[data-pollutant-remove]")).toHaveLength(2);
+    row.querySelector("[data-pollutant-remove]").click();
+    expect(query(".scenario-item select").value).toBe("TP");
     expect(document.activeElement).toBe(add);
     expect(row.isConnected).toBe(false);
     query("[data-pollutant-remove]").click();

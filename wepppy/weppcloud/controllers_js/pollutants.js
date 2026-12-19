@@ -19,7 +19,6 @@
         const enabled = dom.qs("#checkbox_run_pollutants", card);
         const hourly = dom.qs("#checkbox_hourly_seepage");
         const add = dom.qs("[data-pollutant-add]", card);
-        const removeSelected = dom.qs("[data-pollutant-delete]", card);
         const inherited = list.dataset.readonly === "true";
         const initial = JSON.parse(list.dataset.pollutantList);
         let sequence = 0;
@@ -31,7 +30,6 @@
             for (const field of list.querySelectorAll("input[type=number]")) {
                 field.min = enabled.checked ? "0" : "";
             }
-            removeSelected.disabled = inherited || add.disabled || !list.querySelector("input[type=checkbox]:checked");
         }
 
         function append(entry) {
@@ -71,12 +69,6 @@
             return select;
         }
 
-        function remove(rows) {
-            for (const row of rows) { row.remove(); }
-            refresh();
-            add.focus();
-        }
-
         enabled.checked = initial.enabled;
         initial.constituents.forEach(append);
         if (inherited || dom.qs('[data-project-toggle="readonly"]:checked')) {
@@ -97,10 +89,11 @@
             refresh();
         });
         dom.delegate(card, "click", "[data-pollutant-remove]", function () {
-            remove([this.closest(".scenario-item")]);
-        });
-        dom.delegate(card, "click", "[data-pollutant-delete]", function () {
-            remove(Array.from(list.querySelectorAll("input[type=checkbox]:checked"), field => field.closest(".scenario-item")));
+            const row = this.closest(".scenario-item");
+            const next = row.nextElementSibling;
+            row.remove();
+            refresh();
+            (next ? next.querySelector("select") : add).focus();
         });
         list.addEventListener("change", refresh);
         enabled.addEventListener("change", refresh);

@@ -14,9 +14,32 @@
   const iso = d3.utcFormat('%Y-%m-%d');
   const parseDay = d3.utcParse('%Y-%j');
   const fmt = d3.format('.5~g');
+  const delivery = { label: 'kg/day', scale: 1 };
+  const concentration = { label: 'mg/L', scale: 1 };
+  const tableNumber = d3.format('.6~g');
   let rows = [];
   let request;
   let width;
+
+  function applyUnits(client) {
+    const preferences = client.getPreferencePayload();
+    const mass = preferences['sm-weight'];
+    const annual = preferences['sm-weight-annual'];
+    // Each daily delivery is a mass for one day. Unitizer keeps annual rates separate.
+    delivery.label = mass + '/day';
+    delivery.scale = client.convert(1, 'kg', mass);
+    concentration.label = preferences['sm-concentration'];
+    concentration.scale = client.convert(1, 'mg/L', concentration.label);
+    mode.querySelector('[value="delivery"]').textContent = 'Delivery (' + delivery.label + ')';
+    mode.querySelector('[value="concentration"]').textContent = 'Concentration (' + concentration.label + ')';
+    byId('annual-unit').textContent = annual;
+    byId('mass-unit').textContent = mass;
+    for (const cell of document.querySelectorAll('[data-pollutant-unit]')) {
+      const unit = cell.dataset.pollutantUnit;
+      cell.textContent = tableNumber(client.convert(Number(cell.dataset.value), unit, unit === 'kg' ? mass : annual));
+    }
+    render();
+  }
 
   function dates() {
     return [from, through].map(input => d3.utcParse('%Y-%m-%d')(input.value));
@@ -35,7 +58,11 @@
       .attr('role', 'img').attr('aria-label', constituent.selectedOptions[0].text + ' · ' + mode.selectedOptions[0].text);
     const focus = svg.append('g');
     const overview = svg.append('g').attr('transform', 'translate(0,330)');
-    const value = (d, box) => d[Number(box.dataset.series) + 1];
+    const unit = mode.value === 'delivery' ? delivery : concentration;
+    const value = (d, box) => {
+      const raw = d[Number(box.dataset.series) + 1];
+      return raw === null ? null : raw * unit.scale;
+    };
 
     function draw(group, samples, height, main) {
       const domain = [samples[0][0], samples[samples.length - 1][0]];
@@ -69,7 +96,7 @@
             readout.textContent = [iso(d[0]), ...visible.map(box => {
               const v = value(d, box);
               return box.parentElement.textContent.trim() + ' ' + (Number.isFinite(v)
-                ? fmt(v) + (mode.value === 'delivery' ? ' kg/day' : ' mg/L') : '—');
+                ? fmt(v) + ' ' + unit.label : '—');
             })].join(' · ');
           });
       }
@@ -140,4 +167,9 @@
   constituent.addEventListener('change', load);
   new ResizeObserver(() => { if (width !== chart.clientWidth) render(); }).observe(chart);
   load();
+  window.UnitizerClient.ready().then(client => {
+    client.syncPreferencesFromDom(document);
+    document.addEventListener('unitizer:preferences-changed', () => applyUnits(client));
+    applyUnits(client);
+  });
 })();

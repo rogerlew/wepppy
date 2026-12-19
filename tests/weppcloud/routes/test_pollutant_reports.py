@@ -106,8 +106,13 @@ def test_report_renders_snapshot_labels_and_period(data, tmp_path, monkeypatch):
         html = client.get(BASE.replace("/query/", "/report/")).get_data(as_text=True)
     assert "&lt;P&gt;" in html and "<P>" not in html
     assert "Do not add" in html and "2000–2001" in html
-    assert "<td>0.5</td><td>1</td><td>1.5</td>" in html
-    assert "<td>1</td><td>2</td><td>3</td>" in html
+    from bs4 import BeautifulSoup
+
+    report = BeautifulSoup(html, "html.parser")
+    values = report.select("tbody tr:first-child td")
+    assert [cell.get_text() for cell in values] == ["0.5", "1", "1.5", "1", "2", "3"]
+    assert [cell["data-pollutant-unit"] for cell in values] == ["kg/yr"] * 3 + ["kg"] * 3
+    assert [float(cell["data-value"]) for cell in values] == [0.5, 1, 1.5, 1, 2, 3]
 
 
 @pytest.mark.parametrize("project", ["scenarios/one", "contrasts/1"])

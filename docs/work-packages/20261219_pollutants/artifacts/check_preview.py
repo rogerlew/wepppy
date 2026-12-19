@@ -140,9 +140,9 @@ def preview(folder, chromium, screenshot):
             assert [row[k] for k in ("name", "surface_mg_l", "lateral_mg_l",
                                      "baseflow_mg_l", "sediment_mg_kg")] == catalog[row["id"]]
         enabled.uncheck()
+        assert not rows.locator('input[type="checkbox"]').count()
         for row in (rows.first, rows.last):
-            row.locator('input[type="checkbox"]').check()
-        page.click("#delete")
+            row.get_by_role("button", name="Remove").click()
         assert not page.is_visible("#phosphate-note")
         assert rows.count() == len(catalog) - 2 and not errors, errors
         browser.close()

@@ -2,7 +2,6 @@
 const enabled = document.querySelector("#checkbox_run_pollutants");
 const list = document.querySelector("#constituents");
 const add = document.querySelector("#add");
-const removeSelected = document.querySelector("#delete");
 let sequence = 0;
 
 function refresh() {
@@ -10,7 +9,6 @@ function refresh() {
     const choices = Array.from(list.querySelectorAll("select"), select => select.value);
     document.querySelector("#phosphate-note").hidden = !(choices.includes("TP") && choices.includes("PO4_P"));
     document.querySelector("#soil-note").hidden = !list.querySelector("option[data-soil]:checked");
-    removeSelected.disabled = !list.querySelector(":checked[type=checkbox]");
     enabled.setCustomValidity(enabled.checked && !list.children.length ? "Add a constituent." : "");
     for (const row of list.children) {
         const select = row.querySelector("select");
@@ -53,20 +51,14 @@ add.onclick = () => {
         refresh();
     };
     row.querySelector("button").onclick = () => {
+        const next = row.nextElementSibling;
         row.remove();
         refresh();
-        add.focus();
+        (next ? next.querySelector("select") : add).focus();
     };
     list.append(row);
     refresh();
     select.focus();
-};
-removeSelected.onclick = () => {
-    for (const field of list.querySelectorAll("input[type=checkbox]:checked")) {
-        field.closest(".scenario-item").remove();
-    }
-    refresh();
-    add.focus();
 };
 enabled.onchange = refresh;
 list.oninput = refresh;

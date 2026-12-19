@@ -796,8 +796,7 @@ code * {
   transform: translateY(2px);
 }
 
-/* This row has one selector beside the deletion checkbox. */
-#wepp_pollutants_options .scenario-item__inputs { grid-template-columns: auto minmax(0, 1fr); }
+#wepp_pollutants_options .scenario-item__inputs { grid-template-columns: minmax(0, 1fr); }
 #wepp_pollutants_options .wc-field__input-row > input { min-width: 0; flex: 1 1 0; }
 @media (max-width: 768px) {
   /* Match the climate control when Pure stacks form labels. */

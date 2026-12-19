@@ -9,7 +9,7 @@ For example, if runoff carries 0.5 mg/L of nitrate as nitrogen, how much nitroge
 1. Open [WEPP Advanced Options](wepp-advanced-options.md). Under **WEPP Exec**, select a version that offers Pollutants, such as `wepp_forest_rs_261219`. Use a continuous watershed project. Under **WEPP UI**, select **Run hourly seepage**. Changing the water balance can change runoff and sediment too. Keep it consistent across comparisons.
 2. Expand **Pollutants**. **Run pollutants** starts unchecked. You can build or revise the list while it is off.
 3. Choose **Add constituent**. Pick one of 19 examples or **Custom**. For Custom, supply a unique, case-sensitive ID and a descriptive name including the reporting basis, such as `NO3_N_local` and “Nitrate as nitrogen”.
-4. Enter all four concentrations. Use zero to exclude a pathway. A blank is an unfinished value. Choose **Remove** to drop one entry or check several rows and choose **Delete selected constituents**.
+4. Enter all four concentrations. Use zero to exclude a pathway. A blank is an unfinished value. When **Run pollutants** is checked, every constituent in the list runs. Use **Remove** beside a constituent to drop it.
 5. Check **Run pollutants** and run WEPP, including the hillslopes. An accepted full run or **Prep Only** saves your list, even an unfinished list when the checkbox is off. Editing the form alone does not save it. Prep Only creates inputs without producing new results.
 
 Older executables may offer **Phosphorus** instead. WEPPcloud keeps the two sets of inputs separate. Returning to a supported executable after switching away requires checking **Run pollutants** again. A watershed-only run reuses the hillslope passes. Regenerate the hillslopes to apply new concentrations.
@@ -39,8 +39,10 @@ Use **WEPP-WQ** to study how management, fertilizer, soil pools and plant uptake
 
 Open **WEPP Run Reports → Pollutant Report** and choose a constituent. Drag across the small overview below the graph or set **From** and **Through**. Choose **Reset dates** to see the full run again.
 
-- **Delivery** shows daily mass reaching the outlet in kg/day. Total delivery is the sum carried in water and on sediment.
-- **Concentration** shows the dissolved and total daily concentrations in mg/L. Total includes the sediment-bound mass. WEPP divides the daily mass in kg by all outlet discharge in m³ and multiplies by 1,000. A gap on a dry day means concentration is undefined. A daily value cannot resolve a short storm peak.
+- **Delivery** shows daily mass reaching the outlet in kg/day or lb/day. Total delivery is the sum carried in water and on sediment.
+- **Concentration** shows the dissolved and total daily concentrations in mg/L or ppm. Total includes the sediment-bound mass. WEPP divides the daily mass in kg by all outlet discharge in m³ and multiplies by 1,000. A gap on a dry day means concentration is undefined. A daily value cannot resolve a short storm peak.
+
+Use **Change Units** to update the graph, its hover values and the table. Daily delivery and period totals share the mass preference. Annual averages have their own mass per year preference. Model inputs and downloaded Parquet files keep their original units.
 
 The table below the graph includes every constituent. **Period total** sums delivery over the full run. **Annual average** divides that total by the number of modeled calendar years. Changing the graph dates leaves the table unchanged.
 

@@ -9,8 +9,7 @@
   <link rel="stylesheet" href="../../../../wepppy/weppcloud/static/{{ sheet }}">
   {% endfor %}
   <style>
-    /* This row has one selector beside the deletion checkbox. */
-    #wepp_pollutants_options .scenario-item__inputs { grid-template-columns: auto minmax(0, 1fr); }
+    #wepp_pollutants_options .scenario-item__inputs { grid-template-columns: minmax(0, 1fr); }
     #wepp_pollutants_options .wc-field__input-row > input { min-width: 0; flex: 1 1 0; }
     @media (max-width: 768px) {
       /* Match the climate control when Pure stacks form labels. */
@@ -39,7 +38,6 @@
           <div class="omni-scenario-actions">
             <div class="omni-scenario-actions__buttons">
               <button id="add" type="button" class="pure-button pure-button-secondary disable-readonly">Add constituent</button>
-              <button id="delete" type="button" class="pure-button button-error disable-readonly" disabled>Delete selected constituents</button>
             </div>
           </div>
         </div>
@@ -51,9 +49,6 @@
   <div class="scenario-item wc-card wc-card--subtle">
     <div class="wc-card__body scenario-item__body">
       <div class="scenario-item__inputs">
-        <label class="scenario-item__selector">
-          <input type="checkbox" class="disable-readonly" aria-label="Select constituent for deletion">
-        </label>
         <div class="wc-field scenario-item__field">
           <label class="wc-field__label" for="choice">Constituent</label>
           <select class="wc-field__control disable-readonly" id="choice">
