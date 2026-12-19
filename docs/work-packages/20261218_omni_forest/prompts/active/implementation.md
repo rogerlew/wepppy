@@ -4,12 +4,12 @@
 
 A modeler selects Forest on an eligible baseline, runs an alternative treatment in Omni and compares the watershed response when only selected hills receive that treatment. Verify the comparison in the actual project page and downloaded tables. Changing the selected group must not repeat hillslope simulation or alter the baseline or treatment.
 
-This is a living ExecPlan under docs/prompt_templates/codex_exec_plans.md. Keep the four tracking sections and [tracker](../../tracker.md) current. The current scope is planning. On authorization to implement, carry the milestones through verification and review.
+This is a living ExecPlan under docs/prompt_templates/codex_exec_plans.md. Keep the four tracking sections and [tracker](../../tracker.md) current. Implementation authorized December 19 UTC. Carry the milestones through verification and review.
 
 ## Progress
 
 - [x] 2026-12-19 05:59 UTC. Inspected merged WEPPpy PR #855 and the native interfaces. Reproduced a two-source watershed and wrong-ID rejection with the installed 1.2.1 pair.
-- [ ] M1. Agree on the application contract and reproduce the application gaps.
+- [x] 2026-12-19 06:07 UTC. M1. Agree on the application contract and reproduce the application gaps.
 - [ ] M2. Complete a full scenario and a dependent scenario.
 - [ ] M3. Route a contrast from verified existing passes.
 - [ ] M4. Prove freshness, user-visible results and recovery across supported modes.
@@ -25,7 +25,7 @@ The WEPPpy adapter expects a local hillslope generation even for a watershed-onl
 
 2026-12-19 05:59 UTC. Use full native execution for scenarios and the existing watershed command alone for contrasts. One binary hillslope pass (HBP) represents a whole hillslope. A contrast switches the source of that whole pass at each numeric WEPP ID. This retains the complete modeled hydrograph. No mixing of daily summaries, numerical weighting or decoding pass records in WEPPpy is needed.
 
-Treat the separate performance patch as independent. Recheck the eventually selected release and its disk footprint. Avoid imposing application concerns on the ordered writer. Leave the native output policy open for M1.
+Treat the separate performance patch as independent. Recheck the eventually selected release and its disk footprint. Avoid imposing application concerns on the ordered writer. Use the fixed native inventory, optional timing and explicit unsupported choices recorded in the checkpoint.
 
 ## Outcomes & Retrospective
 
@@ -109,3 +109,5 @@ Use existing WEPP Exec selection, Omni locks, NoDb, RQ and the verified paired C
 Keep commands and compact results under artifacts, link them from the tracker and omit credentials and private run data. Record application, binary and review revisions separately.
 
 Revision 2026-12-19 05:59 UTC. Initial plan scoped from the landed integration and mixed-pass experiment.
+
+Revision 2026-12-19 06:07 UTC. Operator directed implementation and live testing. Incorporated the four reviews in the [checkpoint](../../artifacts/20261219_contract_decision.md#independent-review-dispositions). Preserve mandatory agriculture reruns when testing reuse.

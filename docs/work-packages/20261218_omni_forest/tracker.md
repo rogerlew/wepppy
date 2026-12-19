@@ -8,7 +8,7 @@
 
 - [x] Trace current scenario and contrast paths at WEPPpy 234166eb12eebb79f1ebd862be747f43ee59d705 and inspect Forest 1.2.1 plus the separate batch patch.
 - [x] Route two independent sources and compare all routed tables against a fresh joint reference. Exercise outlet timing on and off and wrong-ID rejection.
-- [ ] M1. Confirm output choices, supported modes, child ownership and completion contract. Record compatibility and regression plan before code.
+- [x] M1. Confirm output choices, supported modes, child ownership and completion contract. Record compatibility and regression plan before code.
 - [ ] M2. Prepare, execute, finalize and safely reuse full scenarios in direct and RQ paths.
 - [ ] M3. Route and verify contrast selections without rerunning source hillslopes.
 - [ ] M4. Verify pages, comparison reports, downloads, invalidation, concurrency, recovery and Fortran parity.
