@@ -1,10 +1,10 @@
 # Tracker for WEPP-Forest Rust support
 
-**2026-12-19 04:37 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
+**2026-12-19 04:52 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
 
 ## Status
 
-**Deployment held by operator.** Local commit f1220550f drops progress collection for hillslopes and TotalWatSed3. The [quiet execution contract](../../schemas/forest-native-contract.md#inputs-and-execution) supersedes the earlier JSONL requirement for WEPPpy. Forest remains at f08d09da6 with the earlier event logging.
+**Deployment held by operator.** Local commit 0cb58c401 matches the watershed thread allocation to the hillslope batch, including watershed-only reruns. TotalWatSed3 stays on one CPU. Local commit f1220550f drops progress collection for hillslopes and TotalWatSed3. The [quiet execution contract](../../schemas/forest-native-contract.md#inputs-and-execution) supersedes the earlier JSONL requirement for WEPPpy. Forest remains at f08d09da6 with the earlier event logging.
 
 Implementation started from 880119341 with planning merge 7a977c0ba. Forest 1.2.1 verified. [Reviewed checkpoint](artifacts/20261219_checkpoint_reviews.md) committed at 2c626fe0b1f7f1fbd58f03f081aa3559b36b4e7d before implementation.
 
