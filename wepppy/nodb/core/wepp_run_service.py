@@ -84,6 +84,16 @@ def _remove_stale_hillslope_outputs(
     return removed
 
 
+def hillslope_worker_count(max_workers: Optional[int] = None) -> int:
+    """Resolve the WEPP worker allocation before engine-specific limits."""
+    cpu_count = os.cpu_count() or 1
+    override = os.getenv("WEPPPY_NCPU")
+    if max_workers is None:
+        max_workers = NCPU if override else cpu_count
+    limit = NCPU if override else max(cpu_count, 16)
+    return min(max(1, max_workers), limit)
+
+
 class WeppRunService:
     def run_hillslopes(
         self,
@@ -99,17 +109,7 @@ class WeppRunService:
         func_name = inspect.currentframe().f_code.co_name  # type: ignore[union-attr]
         wepp.logger.info(f"{wepp.class_name}.{func_name}()")
 
-        cpu_count = os.cpu_count() or 1
-        ncpu_override = os.getenv("WEPPPY_NCPU")
-        if max_workers is None:
-            max_workers = NCPU if ncpu_override else cpu_count
-        if max_workers < 1:
-            max_workers = 1
-        if ncpu_override:
-            if max_workers > NCPU:
-                max_workers = NCPU
-        elif max_workers > max(cpu_count, 16):
-            max_workers = max(cpu_count, 16)
+        max_workers = hillslope_worker_count(max_workers)
 
         from wepppy.nodb.core import forest
         if forest.selected(wepp):

@@ -439,16 +439,25 @@ def run_hills(wepp, workers):
     _retire_hills(wepp, runner, admitted)
     result = runner.hillslopes(ids, admitted=admitted)
     _check_inputs(state, admitted["files"])
-    _write(state, dict(record=asdict(result), release=RELEASE, inputs=admitted["files"],
+    _write(state, dict(record=asdict(result), release=RELEASE, hillslope_threads=runner.threads,
+                       inputs=admitted["files"],
                        diagnostics={name: digest(runner.runs / name) for name in admitted["diagnostics"]},
                        mapping=mapping, attempt=attempt or uuid.uuid4().hex))
 
 
 def run_watershed(wepp):
     start = time.monotonic()
-    runner = _runner(wepp, 1)
     state = _state(wepp.wd)
     data = _read(state)
+    if "hillslope_threads" in data:
+        workers = data["hillslope_threads"]
+        if type(workers) is not int or not 1 <= workers <= 16:
+            raise ValueError("Invalid Forest hillslope thread allocation")
+    else:
+        # Older generations predate the saved allocation.
+        from wepppy.nodb.core.wepp_run_service import hillslope_worker_count
+        workers = hillslope_worker_count()
+    runner = _runner(wepp, workers)
     generation = load_generation(wepp.wd, wepp=wepp)
     admitted = inspect_controls(runner.runs, generation.ids, watershed=True)
     _check_job(wepp, generation.ids, inputs=admitted["files"], role="watershed")

@@ -186,6 +186,52 @@ def test_attempt_all(tmp_path):
     assert not (model.output / "interchange").exists()
 
 
+@pytest.mark.parametrize("requested,expected", [(1, 1), (3, 3), (32, 16)])
+def test_watershed_reuses_hillslope_allocation(tmp_path, monkeypatch, requested, expected):
+    from types import SimpleNamespace
+    from wepppy.nodb.core import forest, wepp_run_service
+
+    runs = project(tmp_path)
+    translator = SimpleNamespace(iter_wepp_sub_ids=lambda: [1], top=lambda wepp: 41)
+    wepp = SimpleNamespace(wepp_bin=RELEASE, runs_dir=str(runs), wd=str(tmp_path),
+                           watershed_instance=SimpleNamespace(translator_factory=lambda: translator))
+    commands = []
+    run = ForestRunner._run
+
+    def capture(self, argv):
+        commands.append(argv[1:])
+        return run(self, argv)
+
+    monkeypatch.setattr(ForestRunner, "_run", capture)
+    forest.run_hills(wepp, requested)
+    state = forest._state(tmp_path)
+    data = forest._read(state)
+    assert data["hillslope_threads"] == expected
+    # Routing can run in a different worker and on a later watershed-only job.
+    monkeypatch.setenv("WEPPPY_NCPU", "5")
+    monkeypatch.setattr(wepp_run_service, "NCPU", 5)
+    forest.run_watershed(wepp)
+    forest.aggregate(wepp)
+    forest.run_watershed(wepp)
+    route = ["watershed", "pw0.run.toml", "../output", "--threads", str(expected)]
+    assert commands == [
+        ["hillslopes", "../output", "p1.run.toml", "--threads", str(expected)],
+        route, ["totalwatsed3", "../output"], route,
+    ]
+    data = forest._read(state)
+    assert data.pop("hillslope_threads") == expected
+    if requested == 3:
+        for invalid in (True, 0, 17, "3", None):
+            forest._write(state, dict(data, hillslope_threads=invalid))
+            with pytest.raises(ValueError, match="thread allocation"):
+                forest.run_watershed(wepp)
+        assert len(commands) == 4
+        # Preexisting generations have no recorded thread count.
+        forest._write(state, data)
+        forest.run_watershed(wepp)
+        assert commands[-1] == [*route[:-1], "5"]
+
+
 def test_generation_requires_verified_join(tmp_path, monkeypatch):
     from types import SimpleNamespace
     import logging
