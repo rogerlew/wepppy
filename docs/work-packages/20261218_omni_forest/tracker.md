@@ -1,6 +1,6 @@
 # Omni Forest tracker
 
-**2026-12-19 UTC · implemented · remaining qualification open**
+**2026-12-19 UTC · implemented · completed-project archive restore blocked**
 
 [Brief](package.md) · [Active ExecPlan](prompts/active/implementation.md) · [CLI evidence](artifacts/routing-probe.md)
 
@@ -9,9 +9,9 @@
 - [x] Trace current scenario and contrast paths at WEPPpy 234166eb12eebb79f1ebd862be747f43ee59d705 and inspect Forest 1.2.1 plus the separate batch patch.
 - [x] Route two independent sources and compare all routed tables against a fresh joint reference. Exercise outlet timing on and off and wrong-ID rejection.
 - [x] M1. Confirm output choices, supported modes, child ownership and completion contract. Record compatibility and regression plan before code.
-- [x] M2. Implement native direct, pooled and sequential scenarios. Verify Agriculture on Forest. Dependent burn treatments still need a field case.
+- [x] M2. Implement native direct, pooled and sequential scenarios. Verify Agriculture on Forest. Verified dependent treatments on Disturbed 9002.
 - [x] M3. Route and verify contrast selections without rerunning source hillslopes.
-- [ ] M4. Verify pages, comparison reports, downloads, invalidation, concurrency, recovery and Fortran parity.
+- [ ] M4. Verified pages, ranked CSV and Parquet downloads, invalidation, recovery and a fresh Fortran control. Completed-project ZIP restore remains blocked.
 - [x] M5. Retain worker evidence, run repository checks, resolve independent reviews and document supported limits.
 - [x] M6. Vendor the published 1.2.2 Linux release under the existing names. Recheck the mixed-pass probe, both worker modes, concurrent hillslope execution and release links.
 
@@ -40,4 +40,4 @@ The [checkpoint](artifacts/20261219_contract_decision.md) retains existing contr
 
 ## Handoff
 
-See [qualification](artifacts/20261219_qualification.md), [correctness](artifacts/20261219_correctness_review.md) and [security](artifacts/20261219_security_review.md). All five implementation findings resolved. Complete dependent fire cases, other selections and end-to-end browser qualification in M4 and M5. No upstream changes, publication or deployment.
+See [qualification](artifacts/20261219_qualification.md), [correctness](artifacts/20261219_correctness_review.md) and [security](artifacts/20261219_security_review.md). The field replays above cover treatment dependencies, all four selection modes, browser submissions, downloads and cancellation. A restored baseline can regenerate Omni results. Preserving an already completed project through archive restore requires a supported representation for shared inputs. M4 remains open on that decision.

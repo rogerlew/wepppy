@@ -1,6 +1,6 @@
 # Omni scenarios and contrasts with WEPP-Forest
 
-**Open · implemented 2026-12-19 UTC · broader qualification pending**
+**Open · implemented 2026-12-19 UTC · completed-project archive restore blocked**
 
 [Active ExecPlan](prompts/active/implementation.md) · [Tracker](tracker.md) · [Reproducible routing experiment](artifacts/routing-probe.md)
 

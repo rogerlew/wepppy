@@ -12,13 +12,15 @@ This is a living ExecPlan under docs/prompt_templates/codex_exec_plans.md. Keep 
 - [x] 2026-12-19 06:07 UTC. M1. Agree on the application contract and reproduce the application gaps.
 - [x] 2026-12-19 UTC. M2. Implement direct, pooled and sequential execution. Verified two Agriculture scenarios. Keep a dependent fire case in M4.
 - [x] 2026-12-19 UTC. M3. Verified both baseline and sibling controls with 27 exact routed table comparisons.
-- [ ] M4. Prove freshness, user-visible results and recovery across supported modes.
+- [ ] M4. Verified freshness, browser reports and downloads, daily balance, cancellation, retry and baseline restore. Completed-project archive restore remains blocked.
 - [x] 2026-12-19 UTC. M5. Live worker replay and independent correctness and security review.
 - [x] 2026-12-19 UTC. M6. Vendor Forest 1.2.2 and repeat the mixed-source and worker comparisons.
 - [x] 2026-12-19 UTC. Qualified manual chemistry, 56 OFEs across 18 hills, authenticated browser submissions and downloads, failure after loss and HTTP retry. See [field replay](../../artifacts/20261219_workflow_replay.md).
 - [x] 2026-12-19 UTC. Verified cancellation and pre-scenario archive restore. Completed-project ZIP restore is blocked by the archiver’s rejection of scenario input links. See [recovery](../../artifacts/20261219_recovery.md).
 
 ## Surprises & Discoveries
+
+While five stream-order watersheds were routing, the query catalog indexed a partial native Parquet file. Excluding private native staging from catalog discovery and reads allowed the dependent mulch summary to finish with zero model reruns. See [field evidence](../../artifacts/20261219_fire_selection.md).
 
 The first browser replay admitted a contrast during a queued source change. The post-loss failure probe found an early child receipt and an obsolete downloadable summary. The revised admission, finalization order and summary refresh were checked against each reproduction.
 
@@ -39,6 +41,8 @@ The WEPPpy adapter expects a local hillslope generation even for a watershed-onl
 2026-12-19 UTC. Include the published performance release in this work package. Preserve existing schema and pass compatibility. Use the current trust anchors and verify temporary storage requirements at qualification. Avoid imposing application concerns on the ordered writer. Use the fixed native inventory, optional timing and explicit unsupported choices recorded in the checkpoint.
 
 ## Outcomes & Retrospective
+
+Field tests verified all four selection modes, including all 350 pass selections across five stream-order watersheds. A fresh Fortran scenario and contrast produced the legacy 11-row summary. Chromium downloaded the return-period CSV and its values matched both sources at two ranks.
 
 The multi-OFE reference matched 14 routed tables and all 36 source digests. Browser and worker results, recovery and remaining acceptance limits are recorded in the tracker.
 
