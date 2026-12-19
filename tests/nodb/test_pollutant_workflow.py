@@ -1,5 +1,6 @@
 """Exercise real HBP and Parquet files across the NoDb publication boundary."""
 from pathlib import Path
+import json
 import shutil
 import subprocess
 from types import SimpleNamespace
@@ -53,12 +54,19 @@ def double_second(w):
     path.write_text(panel_text(rows))
 
 
+def catalog_tracers(wd):
+    catalog = json.loads((Path(wd) / "_query_engine/catalog.json").read_bytes())
+    return {entry["path"] for entry in catalog["files"]
+            if entry["path"].startswith("wepp/output/interchange/pollutant.")}
+
+
 def test_reuse_and_publication(tmp_path):
     w = setup_pair(tmp_path)
     forest.prepare(w)
     forest.prepare(w, watershed=True)
     first = finish(w)
     assert first and not first["spatial"]
+    assert catalog_tracers(w.wd) == {str(p.relative_to(w.wd)) for p in first["tables"].values()}
     double_second(w)
     with pytest.raises(ValueError):
         forest.admission(w, prepared=True, watershed_only=True)
@@ -80,6 +88,7 @@ def test_reuse_and_publication(tmp_path):
     forest.prepare(w)
     assert not list(Path(w.runs_dir).glob("*.pollutants.toml"))
     assert finish(w) is None
+    assert catalog_tracers(w.wd) == set()
     assert not list(first["tables"]["hill"].parent.glob("pollutant.*.parquet"))
 
 
@@ -137,6 +146,7 @@ def test_mixed_contrast_inherits_spatial_configuration(tmp_path, monkeypatch):
     ws._contrast_dependency_tree = {"mixed": entry}
     contrast = pollutant_results.current(mixed)
     assert contrast["spatial"]
+    assert catalog_tracers(child) == catalog_tracers(mixed) == catalog_tracers(tmp_path)
 
     def masses(result):
         return pq.read_table(result["tables"]["hill"]).sort_by("wepp_id")["total_kg"].to_pylist()
@@ -226,3 +236,18 @@ def test_selected_history_and_restored_mapping(tmp_path):
     assert pollutant_results.current(clone)
     (clone / "watershed/hillslopes.parquet").write_bytes(b"changed")
     assert pollutant_results.current(clone) is None
+
+
+def test_switch_to_legacy_clears_pollutant_catalog(tmp_path, monkeypatch):
+    from tests.nodb.test_wepp_clean import _make_detached_wepp, _set_climate
+
+    controller = _make_detached_wepp(tmp_path)
+    _set_climate(monkeypatch, mode=None)
+    w = setup_pair(Path(controller.wd))
+    forest.prepare(w)
+    forest.prepare(w, watershed=True)
+    finish(w)
+    assert len(catalog_tracers(w.wd)) == 3
+    controller._wepp_bin = "wepp_261210"
+    controller.clean()
+    assert not catalog_tracers(w.wd)

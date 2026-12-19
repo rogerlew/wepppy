@@ -309,6 +309,8 @@ def contrast_entry(omni, index, name, expected, wd):
 
 
 def publish_contrast(wd, entry):
+    if entry.get("tracers"):
+        forest.refresh_interchange(wd)
     forest._write(Path(wd) / "wepp/forest-contrast.json", entry)
 
 

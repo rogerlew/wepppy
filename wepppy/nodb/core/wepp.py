@@ -2063,11 +2063,14 @@ class Wepp(NoDbBase):
 
     def clean(self) -> None:
         from wepppy.nodb.core import forest
+        had_pollutants = (Path(self.output_dir) / "interchange/pollutant.hill.parquet").is_file()
         if not forest.clean_manual_runs(self):
             _reset_directory_with_fallback(self.runs_dir, logger=self.logger)
         for _dir in (self.output_dir, self.plot_dir,
                      self.stats_dir, self.fp_runs_dir, self.fp_output_dir):
             _reset_directory_with_fallback(_dir, logger=self.logger)
+        if had_pollutants:
+            forest.refresh_interchange(self.wd)
 
         climate = self.climate_instance
         if climate.climate_mode == ClimateMode.SingleStormBatch:

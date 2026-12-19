@@ -382,6 +382,13 @@ def load_generation(wd, *, wepp=None, routed=False, completed=False):
     return generation
 
 
+def refresh_interchange(wd):
+    """One scoped refresh covers the three published files or their removal."""
+    from wepppy.query_engine import request_catalog_refresh
+
+    request_catalog_refresh(wd, "wepp/output/interchange")
+
+
 def complete(wepp):
     state = _state(wepp.wd)
     data = _read(state)
@@ -390,6 +397,8 @@ def complete(wepp):
     data["summary_identity"] = file_identity(path)
     ForestRunner.verify_summary(generation, path, generation.ids)
     _check_panel_job(wepp)
+    if generation.pollutants:
+        refresh_interchange(wepp.wd)
     data["completed"] = digest(path)
     output = state.parent / "output"
     data["reports"] = {name: digest(output / name) for name in REPORTS if (output / name).exists()}
@@ -453,6 +462,8 @@ def _retire_hills(wepp, runner, admitted):
         if path != loss:
             path.unlink()
     tables.rmdir()
+    if generation.pollutants:
+        refresh_interchange(wepp.wd)
 
 
 def _verify_manual_deck(wepp, ids, expected, admitted):
