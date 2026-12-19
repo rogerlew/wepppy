@@ -13,6 +13,7 @@
 - [x] M3. Route and verify contrast selections without rerunning source hillslopes.
 - [ ] M4. Verify pages, comparison reports, downloads, invalidation, concurrency, recovery and Fortran parity.
 - [x] M5. Retain worker evidence, run repository checks, resolve independent reviews and document supported limits.
+- [x] M6. Vendor the published 1.2.2 Linux release under the existing names. Recheck the mixed-pass probe, both worker modes, concurrent hillslope execution and release links.
 
 ## Decisions and open questions
 
@@ -30,6 +31,8 @@ The [checkpoint](artifacts/20261219_contract_decision.md) retains existing contr
 | Incomplete reporting | Compare native loss, events, timing, annual and aggregate results to actual pages, exports and retained controls. Induce failure after loss appears. |
 
 ## Verification notes
+
+**2026-12-19 UTC.** [1.2.2 vendoring and replay](artifacts/20261219_vendoring_122.md) supersedes the binary selection in the original 1.2.1 qualification. Both live worker modes passed. All 27 contrast tables matched direct routing. The broad gate again reached the known Disturbed report drift.
 
 **2026-12-19 06:01 UTC.** Reran the saved probe from a fresh archive and reproduced the four outlet values, 14 matching tables and ID rejection. All six staged documents passed markdown-doc lint. The root guide passed its size check. The installed wctl wrapper changes directory to its own checkout, so use an absolute file path per document or run markdown-doc lint --staged in this worktree.
 

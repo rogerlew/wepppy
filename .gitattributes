@@ -18,3 +18,4 @@ tests/wepp/management/fixtures/ag_fields_rotation_synth/*.man -text whitespace=-
 tests/nodb/mods/fixtures/ag_fields_management_corpus/*.man -text whitespace=-trailing-space
 tests/wepp/fixtures/deductive_futurist_inputs/runs/* -text whitespace=-trailing-space
 wepppy/nodb/mods/palouse_ag/data/dynamicAec_20180307.tif filter=lfs diff=lfs merge=lfs -text
+wepp_runner/bin/notices/wepp_forest_rs_261219/DEPENDENCIES.txt -text whitespace=-trailing-space

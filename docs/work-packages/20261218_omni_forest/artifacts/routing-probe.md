@@ -1,6 +1,6 @@
 # Can Forest route an Omni contrast?
 
-**Yes for whole hillslopes.** On 2026-12-19 UTC the vendored Linux 1.2.1 pair routed H1 from A and H2 from B into an empty directory. Each source was a separate complete hillslope batch. A third batch generated the same selection together. All 14 routed Parquet tables compared equal by PyArrow, including 365 event rows, two hillslope loss rows and 66 outlet timing rows. The two selected passes were byte-identical to the third batch's passes. No copied hillslope tables, reporting receipt, weighted reconstruction or new Rust command was needed at the destination.
+**Yes for whole hillslopes.** On 2026-12-19 UTC the vendored Linux 1.2.1 and 1.2.2 pairs each routed H1 from A and H2 from B into an empty directory. Each source was a separate complete hillslope batch. A third batch generated the same selection together. All 14 routed Parquet tables compared equal by PyArrow, including 365 event rows, two hillslope loss rows and 66 outlet timing rows. The two selected passes were byte-identical to the third batch's passes. No copied hillslope tables, reporting receipt, weighted reconstruction or new Rust command was needed at the destination.
 
 | Hill 1 | Hill 2 | Average annual sediment discharge from outlet (tonne/yr) |
 | --- | --- | ---: |
@@ -9,17 +9,17 @@
 | B | B | 6.278415568 |
 | Joint reference A | Joint reference B | 12.028358166 |
 
-The test halves profile gradients to distinguish sources while keeping IDs, areas and climate fixed. It tests pass selection, not a real treatment response. A wrong H2 in slot 1 failed with HBP-E-014 before publishing. Disabling outlet timing left 13 routed tables. This is a direct CLI probe. No Omni request, NoDb publication, worker or new performance build was exercised.
+The test halves profile gradients to distinguish sources while keeping IDs, areas and climate fixed. It tests pass selection, not a real treatment response. A wrong H2 in slot 1 failed with HBP-E-014 before publishing. Disabling outlet timing left 13 routed tables. This direct CLI probe is independent of the [worker replay](20261219_vendoring_122.md).
 
 ## Reproduce
 
-From WEPPpy at 234166eb12eebb79f1ebd862be747f43ee59d705, use the existing Python environment with PyArrow. Adjust the read-only Forest repository path if necessary. Each run extracts the committed example to new scratch. The script leaves the results there for inspection.
+From the WEPPpy checkout containing the vendored 1.2.2 pair, use the existing Python environment with PyArrow. Adjust the read-only Forest repository path if necessary. Each run extracts the committed example to new scratch. The script leaves the results there for inspection.
 
 ```bash
 set -eu
 scratch=$(mktemp -d)
 echo "$scratch"
-git -C /home/workdir/wepp-forest-rs archive ed4c4779eb63c1e8ded61b7debd0d4f094f7741d \
+git -C /home/workdir/wepp-forest-rs archive a6e5f514ef63502ba711d154a00c0fca5aede3aa \
   examples/run-files examples/delicate-game tests/fixtures/channel-runon | tar -xf - -C "$scratch"
 /workdir/wepppy/.venv/bin/python - "$scratch" <<'PY'
 from hashlib import sha256
@@ -32,7 +32,7 @@ import pyarrow.parquet as pq
 wd = Path(sys.argv[1]) / "examples/run-files"
 router = Path("wepp_runner/bin/wepp_forest_rs_261219").resolve()
 hill = router.with_name(router.name + "_hill")
-digest = "fc8bf9b4b3bdd4b60fe52c89c1eeb4f74aae9a545658a862bb60aac8a6908406"
+digest = "94bda2f8acebe08452c606b0f852c963150622285c75762b3980a4b85704bcf1"
 for exe in (router, hill):
     assert sha256(exe.read_bytes()).hexdigest() == digest
 
@@ -87,6 +87,6 @@ PY
 
 The watershed v1 input accepts explicit pass paths in each hillslopes_block. Forest owns pass decoding, hill ID and calendar consistency and routing. WEPPpy owns which project, mapping, source attempt and output directory the worker can use. The example uses sibling directories under a common scratch root. The application must derive authorized paths independently of user files.
 
-The in-progress perf/hillslope-batch commit 8ca81f88827bdf85f587eb083812b6d4cf163009 changes ordered consolidation and private spill. It does not add an Omni interface. Recheck the released successor on this probe and on concurrent scenario batches with realistic disk and thread usage before adopting it. Keep that release qualification separate.
+The 1.2.2 performance release changes ordered consolidation and private spill. The Omni interface is unchanged. The original 1.2.1 reproduction remains available at WEPPpy 13c9caf0a.
 
-The 1.2.1 output choices in Forest docs/run-files/v1/watershed.md include outlet timing. There is no plot_pw0.txt option. A native plot equivalent would require a separate output decision. Forest docs/run-files/v1/reporting.md binds TotalWatSed3 to one generation. A future combined summary across several generations would need separate scientific design and qualification. Neither capability is necessary to route an ordinary contrast.
+The 1.2.2 output choices in Forest docs/run-files/v1/watershed.md include outlet timing. There is no plot_pw0.txt option. A native plot equivalent would require a separate output decision. Forest docs/run-files/v1/reporting.md binds TotalWatSed3 to one generation. A future combined summary across several generations would need separate scientific design and qualification. Neither capability is necessary to route an ordinary contrast.

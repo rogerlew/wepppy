@@ -1,7 +1,7 @@
 {
   "binary_name": "wepp_forest_rs_261219",
   "binary_role": "watershed",
-  "built_utc": "2026-12-19T01:20:59Z",
+  "built_utc": "2026-12-19T07:07:34Z",
   "features": {
     "hbp_calendar_policy": "wepp-gregorian-v1",
     "hbp_pass_family": "H*.hbp",
@@ -30,13 +30,13 @@
     "wq_daily_schema": "wepp-forest-wq-daily-v2",
     "wq_supported": true
   },
-  "package_version": "1.2.1",
+  "package_version": "1.2.2",
   "release_tag": "261219",
   "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
   "schema": "wepp-binary-release-metadata-v1",
-  "sha256": "fc8bf9b4b3bdd4b60fe52c89c1eeb4f74aae9a545658a862bb60aac8a6908406",
-  "source_branch": "build/1.2.1",
-  "source_commit": "5caef8c1a6fa13eed8de04fd29de578a890eb79a",
+  "sha256": "94bda2f8acebe08452c606b0f852c963150622285c75762b3980a4b85704bcf1",
+  "source_branch": "build/1.2.2",
+  "source_commit": "a6e5f514ef63502ba711d154a00c0fca5aede3aa",
   "source_repo": "wepp-in-the-woods/wepp-forest-rs",
   "target": "x86_64-unknown-linux-gnu",
   "validation": {

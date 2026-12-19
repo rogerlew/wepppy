@@ -14,9 +14,12 @@ This is a living ExecPlan under docs/prompt_templates/codex_exec_plans.md. Keep 
 - [x] 2026-12-19 UTC. M3. Verified both baseline and sibling controls with 27 exact routed table comparisons.
 - [ ] M4. Prove freshness, user-visible results and recovery across supported modes.
 - [x] 2026-12-19 UTC. M5. Live worker replay and independent correctness and security review.
+- [x] 2026-12-19 UTC. M6. Vendor Forest 1.2.2 and repeat the mixed-source and worker comparisons.
 - [ ] Complete the browser, archive and remaining workflow cases in M4 and M5.
 
 ## Surprises & Discoveries
+
+The reissue retains the selector and filenames. The tag, sidecars and executable digest identify 1.2.2. One application return-period table changed only the order of events tied at the same rank and value. All 7,765 records matched after sorting.
 
 The [direct experiment](../../artifacts/routing-probe.md) produced 12.028358166 tonne/yr at the outlet with hill 1 from A and hill 2 from B. All 14 Parquet tables matched routing after a fresh joint batch. Either unmixed source gave a different result. Forest 1.2.1 already accepts an explicit pass path per hill.
 
@@ -28,9 +31,11 @@ The WEPPpy adapter expects a local hillslope generation even for a watershed-onl
 
 2026-12-19 UTC. Compare compact source and file identities, reusing existing release verification. Recheck content only for replaced files. Keep full numerical and source comparisons in tests. See [review dispositions](../../artifacts/20261219_contract_decision.md#independent-review-dispositions).
 
-Treat the separate performance patch as independent. Recheck the eventually selected release and its disk footprint. Avoid imposing application concerns on the ordered writer. Use the fixed native inventory, optional timing and explicit unsupported choices recorded in the checkpoint.
+2026-12-19 UTC. Include the published performance release in this work package. Preserve existing schema and pass compatibility. Use the current trust anchors and verify temporary storage requirements at qualification. Avoid imposing application concerns on the ordered writer. Use the fixed native inventory, optional timing and explicit unsupported choices recorded in the checkpoint.
 
 ## Outcomes & Retrospective
+
+[The 1.2.2 replay](../../artifacts/20261219_vendoring_122.md) matched all 27 routed tables and both concurrent batch outputs. The versioned release links now distinguish revision 1.1 from the prior report.
 
 Forest 1.2.1 completed real pooled and sequential jobs on disposable Palouse projects. Unchanged submissions launched zero leaves. Wrong selections failed before reset and succeeded on retry. The [qualification record](../../artifacts/20261219_qualification.md) separates the worker results, Flask checks, prior suite failure and remaining workflow coverage.
 
@@ -82,6 +87,10 @@ Use isolated services matching production identity, groups, mounts, umask, confi
 
 Update affected user, operator and developer guidance. Obtain dated independent correctness and dedicated security reviews under artifacts using docs/prompt_templates/correctness_review_template.md and security_review_template.md. Cover containment, sidecar and link changes, project access, valid shared inputs, worker deadlines, publication races and recovery. Resolve all medium and high findings and rerun affected checks before closing.
 
+### Milestone 6. Vendor the same-name reissue
+
+Follow the [installation contract](../../../../schemas/forest-native-contract.md#installation-and-choices). Verify the versioned tag, main ancestry, public archive, notes and checksums. Install the Linux pair and matching metadata, refresh digest pins and user-facing release links, then run the direct probe, focused tests and both worker modes. Compare against the retained 1.2.1 evidence. Keep deployment separate.
+
 ## Concrete Steps
 
 Run from the WEPPpy task worktree. Inspect current guidance and installed pair, then run the Bash block in [the probe](../../artifacts/routing-probe.md#reproduce) with its matching version. If adopting a newer pair, keep the original reference intact and retain a separate comparison. Use tools/wctl2/docs/worktree-tests.md for isolated execution.
@@ -114,3 +123,5 @@ Keep commands and compact results under artifacts, link them from the tracker an
 Revision 2026-12-19 05:59 UTC. Initial plan scoped from the landed integration and mixed-pass experiment.
 
 Revision 2026-12-19 06:07 UTC. Operator directed implementation and live testing. Incorporated the four reviews in the [checkpoint](../../artifacts/20261219_contract_decision.md#independent-review-dispositions). Preserve mandatory agriculture reruns when testing reuse.
+
+Revision 2026-12-19 UTC. Added M6 at the operator’s request after upstream publication of 1.2.2.

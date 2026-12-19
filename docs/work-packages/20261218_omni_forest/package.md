@@ -23,7 +23,7 @@ Start with continuous, supported Forest baselines and the existing [Omni eligibi
 
 ## Forest dependency decision
 
-**No Rust change is required for the core routing interface.** The [1.2.1 probe](artifacts/routing-probe.md) mixed passes from two independent batches. All 14 tables matched a jointly generated reference. The current batch performance work can proceed independently. Recheck the exact pair chosen for implementation. Keep one quiet batch per scenario and zero hillslope batches per native contrast.
+**No Rust change is required for the core routing interface.** The [routing probe](artifacts/routing-probe.md) mixed passes from two independent batches. All 14 tables matched a jointly generated reference on 1.2.1 and 1.2.2. The December 19 operator request adds [vendoring the published 1.2.2 pair](artifacts/20261219_vendoring_122.md) to this package. Keep the existing 261219 executable names and saved project choices. Keep one quiet batch per scenario and zero hillslope batches per native contrast.
 
 Two possible extensions have separate costs. The native watershed emits a fixed Parquet set and optional outlet timing. It has no plot_pw0.txt equivalent. Decide how to present native output choices before changing the UI. Exact legacy plot support or selective suppression at the writer would warrant a Forest request if required. A contrast does not currently require a combined hillslope summary. If cross-generation TotalWatSed3 becomes a requirement, specify its groundwater, date and provenance semantics separately. Never blend full-project summaries or fabricate a single-source receipt.
 

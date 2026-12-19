@@ -1,6 +1,6 @@
 # WEPP-WQ hillslope results in GL Dashboard
 
-**Conformance pending.** The [Forest 1.2.1 contract](../../schemas/forest-native-contract.md#reporting) takes precedence for its scope. Apply the native schema, generation and coverage rules to Rust. Historical layouts remain specific to their original producers.
+**Conformance pending.** The [Forest native contract](../../schemas/forest-native-contract.md#reporting) takes precedence for its scope. Apply the native schema, generation and coverage rules to Rust. Historical layouts remain specific to their original producers.
 
 
 Operator approved the six measures, annual aggregation and matched scenario comparison on 2026-12-03. Implemented on the dashboard work-package branch.

@@ -1,6 +1,6 @@
 # WEPP executable capabilities and selection (CBEXEC-01)
 
-**Forest development integration.** The [Forest 1.2.1 contract](forest-native-contract.md#installation-and-choices) takes precedence for its scope. For Rust, the approved public release and paired runtime checks replace Fortran build and library requirements. On Forest, choose `wepp_forest_rs_261219` in WEPP Exec or Config Builder. Both Palouse Agriculture presets use this pair. Saved WQ beta choices remain visible for correction.
+**Forest development integration.** The [Forest native contract](forest-native-contract.md#installation-and-choices) takes precedence for its scope. For Rust, the approved public release and paired runtime checks replace Fortran build and library requirements. On Forest, choose `wepp_forest_rs_261219` in WEPP Exec or Config Builder. Both Palouse Agriculture presets use this pair. Saved WQ beta choices remain visible for correction.
 
 
 Status: original CBEXEC-01 implemented and reviewed; MOFE-EXEC-02 amendment

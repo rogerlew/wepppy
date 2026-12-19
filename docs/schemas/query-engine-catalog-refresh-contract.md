@@ -1,6 +1,6 @@
 # Query-engine catalog refresh contract
 
-**Conformance pending.** The [Forest 1.2.1 contract](forest-native-contract.md#shared-reads-and-recovery) takes precedence for its scope. For both engines, discovery and report reads must preserve interchange even when run_interchange=True. Manifest mismatch never authorizes deletion.
+**Conformance pending.** The [Forest native contract](forest-native-contract.md#shared-reads-and-recovery) takes precedence for its scope. For both engines, discovery and report reads must preserve interchange even when run_interchange=True. Manifest mismatch never authorizes deletion.
 
 
 Status: specified; implementation conformance pending. Contract phase initiated 2026-10-23. This contract governs the asset catalog at `_query_engine/catalog.json`, not the PostgreSQL Runs listing catalog.
