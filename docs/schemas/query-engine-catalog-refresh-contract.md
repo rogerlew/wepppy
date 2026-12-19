@@ -496,4 +496,4 @@ Exclude Forest writer staging directories matching `wepp/output/.interchange-*` 
 
 ## Hillslope pollutants
 
-[POL-01](wepp-pollutants-contract.md), approved 2026-12-19 UTC. Implementation conformance pending. Refresh the three scoped pollutant datasets on complete publication and retire stale entries, including on disable.
+[POL-01](wepp-pollutants-contract.md), approved 2026-12-19 UTC. Implemented and locally validated. Refresh the three scoped pollutant datasets on complete publication and retire stale entries, including on disable.

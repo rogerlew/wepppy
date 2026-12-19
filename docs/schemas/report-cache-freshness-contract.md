@@ -239,4 +239,4 @@ Implementation conformance was validated in WEPPpy `1ecf04735` with paired nativ
 
 ## Hillslope pollutants
 
-[POL-01](wepp-pollutants-contract.md), approved 2026-12-19 UTC. Implementation conformance pending. Bind pollutant data and labels to application publication identity including routed products and selected source inputs.
+[POL-01](wepp-pollutants-contract.md), approved 2026-12-19 UTC. Implemented and locally validated. Bind pollutant data and labels to application publication identity including routed products and selected source inputs.

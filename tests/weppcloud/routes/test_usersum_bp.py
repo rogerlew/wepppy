@@ -1107,3 +1107,26 @@ def test_historical_260727_release_keeps_local_withdrawal_notice(usersum_client)
     raw = usersum_client.get(f"/usersum/raw/{path}")
     assert raw.status_code == 200
     assert "Withdrawn from WEPPpy" not in raw.get_data(as_text=True)
+
+
+def test_pollutants_guide_available_from_control_navigation_and_search(usersum_client):
+    from bs4 import BeautifulSoup
+    from wepppy.weppcloud._jinja_filters import usersum_doc_link
+
+    app = usersum_client.application
+    with app.test_request_context():
+        template = app.jinja_env.get_template("controls/wepp_pure_advanced_options/pollutants.htm")
+        html = template.render(
+            mode="v1", editor={"panel": {"enabled": False, "constituents": []}, "examples": {}},
+            usersum_doc_link=usersum_doc_link,
+        )
+    link = BeautifulSoup(html, "html.parser").find("a", string=re.compile("Choose concentrations"))
+    assert link["href"] == "/usersum/view/weppcloud/wepp-pollutants.md"
+    page = usersum_client.get(link["href"])
+    assert page.status_code == 200
+    assert "pollutant.outlet.parquet" in page.get_data(as_text=True)
+    doc_id = "usersum.weppcloud.wepp_pollutants"
+    assert f"/usersum/doc/{doc_id}" in usersum_client.get("/usersum/").get_data(as_text=True)
+    app.config["USERSUM_SEARCH_DISABLE_POSTGRES"] = "true"
+    search = usersum_client.get("/usersum/api/search?q=pollutants&role=user")
+    assert any(row["doc_id"] == doc_id for row in search.get_json()["results"])

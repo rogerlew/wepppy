@@ -1,5 +1,7 @@
 # Connect the released hillslope pollutant model to WEPPcloud
 
+**Completed locally 19 December 2026 UTC.** See the [validation record](../../artifacts/20261219_validation.md) and [user guide](../../../../../wepppy/weppcloud/routes/usersum/weppcloud/wepp-pollutants.md).
+
 Maintain this plan and [tracker](../../tracker.md) together under [the ExecPlan guide](../../../../prompt_templates/codex_exec_plans.md). All dates are UTC.
 
 ## Purpose / Big Picture
@@ -17,11 +19,11 @@ Let a modeler select example constituents or enter site measurements in WEPP Adv
 - [x] 2026-12-19 19:13 UTC. D3 retains independent tracer examples and clarifies the scope of the model. Verified the original results after adding 17 tracers.
 - [x] 2026-12-19 19:15 UTC. The operator approved D2 and D4. All four product decisions are settled.
 - [x] 2026-12-19 19:22 UTC. Prepare the example parameterization ADR and update [security triage](../../artifacts/20261219_security_review.md).
-- [x] 2026-12-19 19:23 UTC. Approve and promote the [proposed behavior](../../artifacts/20261219_contract_decision.md) through the contract checkpoint. Record the ancestor here.
-- [ ] Wire executable selection and editable, independently enabled lists.
-- [ ] Prepare hillslope files, qualify Bootstrap edits, verify admission, reuse, cleanup and publication.
-- [ ] Implement the outlet report, then the map layers. Exercise actual generated files through both.
-- [ ] Write Usersum documentation last, review correctness and security, and verify the full workflow on a disposable project.
+- [x] 2026-12-19 19:23 UTC. Approve and promote the [proposed behavior](../../artifacts/20261219_contract_decision.md) through the contract checkpoint. Standalone ancestor `5f78e070233368220cd26e14c178b8a491a20f16`.
+- [x] 2026-12-19 19:39 UTC. Wire executable selection and editable, independently enabled lists.
+- [x] 2026-12-19 19:59 UTC. Prepare hillslope files, qualify Bootstrap edits, verify admission, reuse, cleanup and publication.
+- [x] 2026-12-19 19:52 UTC. Implement the outlet report, then the map layers. Exercise actual generated files through both.
+- [x] 2026-12-19 19:59 UTC. Write Usersum documentation last, review correctness and security, and verify the full workflow on a disposable project.
 
 ## Surprises & Discoveries
 
@@ -30,6 +32,8 @@ The verified executables already advertise the model, but `wepp_runner/wepp_bina
 The existing Bootstrap hook protects `.run.toml` and permits a separate text file. It does not interpret pollutant TOML. The runner explicitly expects pass minor 2 for all hourly hills and has fixed table sets. The native solver itself already produced the expected three tables.
 
 One row loses its list shape under ordinary request normalization. A coefficient-only edit can change delivery without changing the hydrologic reporting receipt. The [two-hill replay](../../artifacts/evidence.md#two-hill-replay) demonstrates why both the admission identity and the application publication identity matter.
+
+The EBE table includes selected gauges. Its unique ID count cannot identify the terminal reach. Follow Forest's channel enumeration in `loss_pw0.chn.parquet`. A three-gauge native run verifies the outlet. Historical checkouts use their physical labels when the main preparation record is inapplicable. Byte-equivalent restores retain valid geometry. Retiring routed files invalidates their catalog entries even if the reroute fails.
 
 ## Decision Log
 
@@ -41,9 +45,11 @@ On 2026-12-19 Codex proposed one input file per hill. This keeps generated contr
 
 On 2026-12-19 the package author accepted the planning review findings as proposed requirements and tests. The [action matrix](../../artifacts/20261219_contract_decision.md#request-and-persistence-matrix) distinguishes full preparation, prepared execution and reuse. Do not infer operator approval from reviewer agreement.
 
+On 19 December the operator approved the checkpoint, parallel implementation and local commits. For a confirmed switch to legacy, send the replacement fingerprint separately because the legacy request omits the entire v1 object. Keep that authorization out of saved settings.
+
 ## Outcomes & Retrospective
 
-The exercise serializes the offline list in a temporary directory for the 1.3.0 solver. The browser only shows the control. The exercise has no application connection. Promotion, live UI, persistence, run preparation, reports, maps and the guide remain open. Only end-to-end evidence can close this package.
+The completed implementation uses the shipped 261219 executables. The browser sends typed rows, NoDb records the list and the prepared files drive hillslope delivery. Independent checks covered the report, maps and scope changes. [QA](../../artifacts/20261219_qa_review.md), [correctness](../../artifacts/20261219_correctness_review.md) and [security](../../artifacts/20261219_security_review.md) document the local checks and the remaining environment boundary.
 
 ## Context and Orientation
 
@@ -113,3 +119,5 @@ Revision 2 on 2026-12-19 records the operator’s UI corrections, expanded examp
 Revision 3 on 2026-12-19 records review dispositions and separates offline evidence from production acceptance.
 
 Revision 4 on 2026-12-19 includes global pollutant settings for Omni scenarios and contrasts and records the mixed-source replay.
+
+Revision 5 records local implementation, corrections from independent review and the validation boundary.

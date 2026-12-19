@@ -817,4 +817,4 @@ The [account identity contract](schemas/weppcloud-account-email-verification-con
 
 ## Hillslope pollutants
 
-[POL-01](schemas/wepp-pollutants-contract.md), approved 2026-12-19 UTC. Implementation conformance pending. Keep the prepared checkout authoritative for no-prep. Protect spatial edits before regeneration.
+[POL-01](schemas/wepp-pollutants-contract.md), approved 2026-12-19 UTC. Implemented and locally validated. Keep the prepared checkout authoritative for no-prep. Protect spatial edits before regeneration.

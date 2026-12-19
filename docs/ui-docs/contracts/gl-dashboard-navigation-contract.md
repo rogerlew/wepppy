@@ -36,4 +36,4 @@ project-access contract; this contract owns navigation only.
 
 ## Hillslope pollutants
 
-[POL-01](../../schemas/wepp-pollutants-contract.md), approved 2026-12-19 UTC. Implementation conformance pending. Use existing layer, year, selection and statistic controls for annual hillslope and channel pollutants in the active scope.
+[POL-01](../../schemas/wepp-pollutants-contract.md), approved 2026-12-19 UTC. Implemented and locally validated. Use existing layer, year, selection and statistic controls for annual hillslope and channel pollutants in the active scope.

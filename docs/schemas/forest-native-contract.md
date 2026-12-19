@@ -48,4 +48,4 @@ Project ZIP creation and same-project restore preserve the relative links create
 
 ## Hillslope pollutants
 
-[POL-01](wepp-pollutants-contract.md), approved 2026-12-19 UTC. Implementation conformance pending. Only configured hourly runs use HBP 2.3 and the additional products. Match the optional inventories, trusted identities, retirement and contrast selection to the active panel.
+[POL-01](wepp-pollutants-contract.md), approved 2026-12-19 UTC. Implemented and locally validated. Only configured hourly runs use HBP 2.3 and the additional products. Match the optional inventories, trusted identities, retirement and contrast selection to the active panel.

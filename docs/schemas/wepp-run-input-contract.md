@@ -262,4 +262,6 @@ persistence behavior changes. Implementation conformance pending its checkpoint.
 
 ## Hillslope pollutants
 
-[POL-01](wepp-pollutants-contract.md), approved 2026-12-19 UTC. Implementation conformance pending. Validate the effective nested panel before mutation. Bind admitted settings through worker entry and distinguish preparation from checkout reuse.
+[POL-01](wepp-pollutants-contract.md), approved 2026-12-19 UTC. Implemented and locally validated. Validate the effective nested panel before mutation. Bind admitted settings through worker entry and distinguish preparation from checkout reuse.
+
+Confirm replacement of committed Bootstrap concentrations with `pollutants.replace_spatial` on v1, or the request-only `replace_pollutant_spatial` string on a switch away from v1. Reject confirmations on reuse paths.

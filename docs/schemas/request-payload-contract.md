@@ -259,4 +259,4 @@ The wire fields are flat scalar keys in JSON and form submissions. The keys are 
 
 ## Hillslope pollutants
 
-[POL-01](wepp-pollutants-contract.md), approved 2026-12-19 UTC. Implementation conformance pending. Keep the raw nested WEPP pollutants array intact even with one entry. Preserve all other transport and scalar rules.
+[POL-01](wepp-pollutants-contract.md), approved 2026-12-19 UTC. Implemented and locally validated. Keep the raw nested WEPP pollutants array intact even with one entry. Preserve all other transport and scalar rules.

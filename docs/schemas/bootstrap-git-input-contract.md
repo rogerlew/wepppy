@@ -49,4 +49,4 @@ suites for this bounded change; focused local evidence is not deployment proof.
 
 ## Hillslope pollutants
 
-[POL-01](wepp-pollutants-contract.md), approved 2026-12-19 UTC. Implementation conformance pending. Permit coefficient edits in referenced per-hill pollutant files. Protect generated controls and verify the entire checkout at consumption.
+[POL-01](wepp-pollutants-contract.md), approved 2026-12-19 UTC. Implemented and locally validated. Permit coefficient edits in referenced per-hill pollutant files. Protect generated controls and verify the entire checkout at consumption.

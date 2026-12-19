@@ -1,25 +1,25 @@
 # Pollutants integration tracker
 
-**19 December 2026 UTC · Planning and offline evidence**
-[Brief](package.md) · [Active plan](prompts/active/implementation.md) · [Decision draft](artifacts/20261219_contract_decision.md) · [Evidence](artifacts/evidence.md)
+**19 December 2026 UTC · Locally validated**
+[Brief](package.md) · [Completed plan](prompts/completed/implementation.md) · [Approved decisions](artifacts/20261219_contract_decision.md) · [Evidence](artifacts/evidence.md)
 
 | Task | Status | Acceptance evidence or remaining action |
 | --- | --- | --- |
 | POL-01 · Scope | D1–D4 settled | [Operator decisions](artifacts/20261219_review.md#operator-decisions) and [example provenance](artifacts/constituents.md). The production checkpoint is tracked separately in POL-03. |
 | POL-02 · Control exercise | Tested offline | [Try the list](artifacts/control.html). Add examples, edit while off, enable, try Custom and delete selected rows. [Light](artifacts/control.png) · [Dark](artifacts/control-dark.png). The trial does not save to a project. |
-| POL-03 · Production checkpoint | Pending | Approve the named scope, promote owner contracts, complete two independent reviews and record resolutions and the standalone ancestor here. |
-| POL-04 · Selection and persistence | Pending | Verify both sidecars, expose modes, add the Pure card and prove a legacy to v1 round trip without a stale value blocking launch. |
-| POL-05 · Preparation and Bootstrap | Hook feasibility checked | Test actual prepared inputs, spatial edits, no-prep, changed-checkout rejection and all three publication inventories. |
-| POL-06 · Report | Two-year arithmetic verified | Compare the working graph and table with [reference totals](artifacts/evidence.md#example-table-for-the-proposed-report). Test missing and duplicate dates, wet and dry periods, and leap years. |
-| POL-07 · Maps | Pending | Check statistics, geometry joins, signed change and mass units across two constituents and reaches. |
-| POL-09 · Omni | Scope confirmed, [native replay passed](artifacts/evidence.md#mixed-source-contrast-replay) | Verify global inheritance, mixed-source hill maps, routed totals, stale sources and access in actual scenario and contrast jobs. |
-| POL-08 · Guide and acceptance | Pending | Author Usersum last, including the distinction from WEPP-WQ N and P. Capture live workflow, security, correctness and recovery evidence before closing. |
+| POL-03 · Production checkpoint | Complete | Approved matrix, [independent reviews](artifacts/20261219_review.md#independent-canonical-reviews) and contract ancestor `5f78e070233368220cd26e14c178b8a491a20f16`. |
+| POL-04 · Selection and persistence | Complete | [Compiled browser form and real NoDb saves](artifacts/20261219_qa_review.md#browser-to-project-settings). |
+| POL-05 · Preparation and Bootstrap | Complete | [Worker, Git and publication checks](artifacts/20261219_validation.md). |
+| POL-06 · Report | Complete | [Native outlet totals and graph](artifacts/20261219_qa_review.md#generated-results-in-the-report) and [two-year reference](artifacts/evidence.md#example-table-for-the-proposed-report). |
+| POL-07 · Maps | Complete | [Annual projections and deck.gl checks](artifacts/20261219_qa_review.md#maps-and-omni). |
+| POL-09 · Omni | Complete | Mixed passes and annual rows match a fresh two-hill run in all three Parquets. Verified changed-source and stale-child rejection. |
+| POL-08 · Guide and acceptance | Complete locally | [Usersum guide](../../../wepppy/weppcloud/routes/usersum/weppcloud/wepp-pollutants.md) and [validation record](artifacts/20261219_validation.md). |
 
 ## Review results
 
-Three independent planning reviews on 19 December identified [13 findings and four decisions](artifacts/20261219_review.md). The author accepted all findings and all three reviewers confirmed proposal coverage at 18:43 UTC. [Security triage](artifacts/20261219_security_review.md) is high for the future integration. The [one-row parser probe](artifacts/evidence.md#request-shape) and [two-hill receipt replay](artifacts/evidence.md#two-hill-replay) reproduce two integration hazards. No production code or canonical contract was changed.
+Three independent planning reviews on 19 December identified [13 findings and four decisions](artifacts/20261219_review.md). The author accepted all findings and all three reviewers confirmed proposal coverage at 18:43 UTC. [Security triage](artifacts/20261219_security_review.md) is high for the future integration. The [one-row parser probe](artifacts/evidence.md#request-shape) and [two-hill receipt replay](artifacts/evidence.md#two-hill-replay) reproduce two integration hazards. These findings preceded the contract checkpoint.
 
-D1 was settled after that review. Include Omni scenarios and contrasts under one global project configuration. The expanded scope still needs canonical review.
+D1 was settled after that review. Include Omni scenarios and contrasts under one global project configuration. The checkpoint includes this expanded scope.
 
 D3 is settled. Keep the phosphorus examples unchanged and explain the reduced-order tracer model in the control, report and guide. [Adding phosphate left the original tracer results unchanged](artifacts/evidence.md#independent-tracers).
 
@@ -35,4 +35,4 @@ Use two graph modes and a full-period table independent of chart zoom. Gate lega
 
 ## Review and handoff
 
-The preview has no production security impact. Integration will consume user-controlled input through both browser and Git paths. Review authorization, lease ownership, input validation, query restrictions, output freshness and escaping against real boundaries before release. No production checkpoint, remote integration, binary change or deployment is claimed.
+The [independent correctness](artifacts/20261219_correctness_review.md), [security](artifacts/20261219_security_review.md) and [QA](artifacts/20261219_qa_review.md) reviews cover the runtime changes. See [validation](artifacts/20261219_validation.md) for the tested scope. The next release should repeat a signed-in run and a read-only view against the exact deployed application and worker images. No remote integration or deployment was requested.

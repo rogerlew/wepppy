@@ -1,9 +1,13 @@
 # Hillslope pollutants in WEPPcloud
 
-**Planning and control prototype · 19 December 2026 UTC**
-[Tracker](tracker.md) · [Execution plan](prompts/active/implementation.md) · [Proposed behavior and checks](artifacts/20261219_contract_decision.md) · [Control](artifacts/control.html) · [Light](artifacts/control.png) · [Dark](artifacts/control-dark.png) · [Mobile](artifacts/control-mobile.png)
+**Implemented and locally validated · 19 December 2026 UTC**
+[Tracker](tracker.md) · [Execution plan](prompts/completed/implementation.md) · [Approved behavior and checks](artifacts/20261219_contract_decision.md) · [Rendered control](artifacts/advanced-options.png) · [Report](artifacts/outlet-report.png) · [Offline exercise](artifacts/control.html) · [Light](artifacts/control.png) · [Dark](artifacts/control-dark.png) · [Mobile](artifacts/control-mobile.png)
 
-[Planning review and decisions](artifacts/20261219_review.md) · [Security triage](artifacts/20261219_security_review.md)
+[Planning review and decisions](artifacts/20261219_review.md) · [Security review](artifacts/20261219_security_review.md)
+
+[Acceptance evidence](artifacts/20261219_validation.md) · [Correctness](artifacts/20261219_correctness_review.md) · [Browser QA](artifacts/20261219_qa_review.md) · [User guide](../../../wepppy/weppcloud/routes/usersum/weppcloud/wepp-pollutants.md)
+
+Local implementation closed 19 December 2026 UTC. Remote integration, deployment and verification on the target fleet remain separate.
 
 ## User outcome
 
@@ -11,9 +15,9 @@
 
 A modeler can estimate how much of a constituent exported from hillslopes reaches the watershed outlet, see which hills supplied it and locate reaches storing hillslope sediment. A field team can substitute measured concentrations for individual hills. Existing projects open and run with pollutants off.
 
-The [released solver specification](https://github.com/wepp-in-the-woods/wepp-forest-rs/blob/e4f806c7d790bd99fc71e43e85ade665824242ae/docs/requirements/pollutants.md) defines the science and file formats. WEPPpy owns configuration, preparation, run validation and presentation. The first milestone is a design and an offline control exercise. Live selection, execution and reports must land together before exposing an enable switch.
+The [released solver specification](https://github.com/wepp-in-the-woods/wepp-forest-rs/blob/e4f806c7d790bd99fc71e43e85ade665824242ae/docs/requirements/pollutants.md) defines the science and file formats. WEPPpy owns configuration, preparation, run validation and presentation. The offline control preserves the design exercise. The live control uses the existing Advanced Options template and the verified release declarations.
 
-## Proposed experience
+## Using the feature
 
 1. Use the existing WEPP Exec and WEPP UI controls unchanged. Advanced Options shows **Pollutants** for v1 and **Phosphorus** for a legacy executable with that feature. Keep WEPP-WQ independent.
 2. Use **Add constituent**, choose an example or Custom, edit the four concentrations and remove unwanted rows as in Omni. An accepted full Run or Prep saves the list, including unfinished entries when **Run pollutants** is off. Enable it for a continuous hourly watershed run.
@@ -32,7 +36,7 @@ Use **Pollutants** to estimate hillslope-derived delivery under assumed concentr
 
 Use **WEPP-WQ** to investigate how management, soil pools and plant uptake affect nitrogen and phosphorus losses. [Daily hillslope chemistry](https://github.com/wepp-in-the-woods/wepp-forest-rs/blob/e4f806c7d790bd99fc71e43e85ade665824242ae/docs/run-files/v1/water-quality.md) can represent nitrification, denitrification and exchange between labile and sorbed P. Read nutrient losses in kg N/ha or kg P/ha at a single level in `H.wq.daily.parquet`. Optional OFE and soil-layer rows describe detail already represented in hillslope summaries.
 
-The two models answer different questions. A Pollutants row named TP or NO3_N uses the concentrations entered by the user. It does not read WEPP-WQ losses. Never add overlapping estimates together. To compare the two, first align the hillslope boundary, period, mass basis, area and flow paths. The daily outlet includes routing effects. Carry this distinction into the final Usersum guide.
+The two models answer different questions. A Pollutants row named TP or NO3_N uses the concentrations entered by the user. It does not read WEPP-WQ losses. Never add overlapping estimates together. To compare the two, first align the hillslope boundary, period, mass basis, area and flow paths. The daily outlet includes routing effects.
 
 ## Completion criteria
 
@@ -40,7 +44,7 @@ A prepared two-hill run must support one Bootstrap coefficient edit, retain prot
 
 ## Review scope
 
-The [four operator decisions](artifacts/20261219_review.md#operator-decisions) cover project scope, preserving spatial edits, overlapping phosphorus examples and when drafts persist. The offline prototype has no runtime impact. Production security impact is **high** because public handlers, Git files, worker inputs and query access are in scope. Keep the security review, independent correctness review and QA evidence separate. A parameterization ADR must cover the 19 selectable inputs before production merge.
+The [four operator decisions](artifacts/20261219_review.md#operator-decisions) cover project scope, preserving spatial edits, overlapping phosphorus examples and when drafts persist. The offline prototype has no runtime impact. Production security impact is **high** because public handlers, Git files, worker inputs and query access are in scope. Keep the security review, independent correctness review and QA evidence separate. [ADR-0184](../../adrs/ADR-0184-pollutant-examples.md) covers the 19 editable examples.
 
 ## Boundaries
 

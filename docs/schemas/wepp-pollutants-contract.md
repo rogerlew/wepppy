@@ -1,8 +1,10 @@
 # WEPP hillslope pollutants
 
-POL-01 · Operator approved 2026-12-19 UTC · Implementation conformance pending.
+POL-01 · Operator approved 2026-12-19 UTC · Implemented and locally validated.
 
 This amendment governs the opt-in tracer list across the [Forest adapter](forest-native-contract.md), run page, prepared inputs, Omni and results. Keep routine requests, leases, authentication, execution budgets, queue topology and non-pollutant results unchanged. Preserve the existing boundaries of each owner. No new contrast objective, unsupported executable, daily hillslope or daily channel output is authorized.
+
+See [local acceptance and limitations](../work-packages/20261219_pollutants/artifacts/20261219_validation.md).
 
 ## Tracer interpretation
 
@@ -53,7 +55,7 @@ Resolve the verified executable mode before parsing and preparing inputs. In `fo
 
 Write one editable `wepp/runs/p<ID>.pollutants.toml` per WEPP hillslope, initialized from the project list. The protected `p<ID>.run.toml` points to the relative basename in `inputs.pollutants`. No watershed or channel concentration file. Use the [released schema](https://github.com/wepp-in-the-woods/wepp-forest-rs/blob/e4f806c7d790bd99fc71e43e85ade665824242ae/docs/requirements/pollutants.md#inputs-and-ownership). Keep the same IDs and names across hills. Concentrations may vary. Validate complete coverage and all files before publishing controls. Reject a mixed panel or mixed enabled/disabled batch. Keep WEPP-WQ inputs and outputs separate.
 
-When regeneration would replace committed spatial edits, return HTTP 409 with `error.code` equal to `pollutants_spatial_confirmation_required` and `error.details.replace_spatial` holding the inspected fingerprint. Only a user-confirmed retry of that request may supply `pollutants.replace_spatial`. Reject dirty inputs and stale confirmations without automatic retry.
+When regeneration would replace committed spatial edits, return HTTP 409 with `error.code` equal to `pollutants_spatial_confirmation_required` and `error.details.replace_spatial` holding the inspected fingerprint. Only a user-confirmed retry of that request may supply `pollutants.replace_spatial`. A switch to a legacy executable must omit the entire v1 object. For that switch only, send the same fingerprint as the top-level JSON string `replace_pollutant_spatial`. Neither field persists. Reject dirty inputs and stale confirmations without automatic retry.
 
 D2 protects spatial edits. Normal preparation writes project values. Bootstrap users first prepare with pollutants enabled, then edit and commit the per-hill coefficients. **Run without prep** uses the selected checkout and leaves the project draft unchanged. Show the active source. Bootstrap edits may change coefficients only. Compare the common ID and name set by ID after sorting as in Rust. Detect changes against the generated baseline on both the selected ref and main before switching refs, auto-commit or `Wepp.clean`. Block replacement of uncommitted edits. Require explicit confirmation before a full Run or Prep replaces committed spatial values, including when turning pollutants off. Bind confirmation to the inspected revision and inputs. Cancellation leaves the files and saved settings intact. If the checkout changes, the confirmation no longer applies. Recheck at worker entry before switching refs or cleaning.
 

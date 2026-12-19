@@ -2476,4 +2476,4 @@ The gridded ESDAC soil builder exposes one project-owned fallback profile, indep
 
 ## Hillslope pollutants
 
-[POL-01](wepp-pollutants-contract.md), approved 2026-12-19 UTC. Implementation conformance pending. Persist separate project drafts on accepted full Run and Prep only. Retain inactive legacy fields.
+[POL-01](wepp-pollutants-contract.md), approved 2026-12-19 UTC. Implemented and locally validated. Persist separate project drafts on accepted full Run and Prep only. Retain inactive legacy fields.
