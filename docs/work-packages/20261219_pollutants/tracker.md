@@ -1,6 +1,6 @@
 # Pollutants integration tracker
 
-**19 December 2026 UTC · Locally validated**
+**19 December 2026 UTC · Validated locally and on Forest**
 [Brief](package.md) · [Completed plan](prompts/completed/implementation.md) · [Approved decisions](artifacts/20261219_contract_decision.md) · [Evidence](artifacts/evidence.md)
 
 | Task | Status | Acceptance evidence or remaining action |
@@ -35,4 +35,4 @@ Use two graph modes and a full-period table independent of chart zoom. Gate lega
 
 ## Review and handoff
 
-The [independent correctness](artifacts/20261219_correctness_review.md), [security](artifacts/20261219_security_review.md) and [QA](artifacts/20261219_qa_review.md) reviews cover the runtime changes. See [validation](artifacts/20261219_validation.md) for the tested scope. The next release should repeat a signed-in run and a read-only view against the exact deployed application and worker images. No remote integration or deployment was requested.
+The [independent correctness](artifacts/20261219_correctness_review.md), [security](artifacts/20261219_security_review.md) and [QA](artifacts/20261219_qa_review.md) reviews cover the runtime changes. See [validation](artifacts/20261219_validation.md) for the tested scope. The [Forest development run](artifacts/20261219_forest.md) verified the signed-in editor, published tables, report, dashboard and downloads on the development mount. Repeat with a read-only account and the published application and worker images at release.

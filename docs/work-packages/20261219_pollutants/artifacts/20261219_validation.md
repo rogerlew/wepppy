@@ -72,6 +72,6 @@ Code quality observability reported existing large files for WEPP, the run page 
 
 ## Limits
 
-Authentication, surrounding services and some project construction used isolated fixtures. The tests exercised synchronous catalog publication. A deployment check should exercise a signed-in editor, read-only access, Bootstrap checkout, asynchronous indexing and download through the deployed application, worker and proxy. No deployment, project migration, legacy file conversion or historical backfill was performed.
+Authentication, surrounding services and some project construction used isolated fixtures. The tests exercised synchronous catalog publication. A deployment check should exercise a signed-in editor, read-only access, Bootstrap checkout, asynchronous indexing and download through the deployed application, worker and proxy. The subsequent [Forest deployment check](20261219_forest.md) records the live editor, queue, catalog, report, dashboard and download results separately.
 
 A committed formatting-only change to a prepared pollutant file can prompt for replacement because the guard compares Git blobs. The prompt is conservative. When a historical checkout differs from main, the displayed labels come from the executed files. The local main preparation record cannot establish their example provenance.

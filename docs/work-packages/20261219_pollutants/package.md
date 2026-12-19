@@ -1,13 +1,13 @@
 # Hillslope pollutants in WEPPcloud
 
-**Implemented and locally validated · 19 December 2026 UTC**
+**Validated locally and on Forest · 19 December 2026 UTC**
 [Tracker](tracker.md) · [Execution plan](prompts/completed/implementation.md) · [Approved behavior and checks](artifacts/20261219_contract_decision.md) · [Rendered control](artifacts/advanced-options.png) · [Report](artifacts/outlet-report.png) · [Offline exercise](artifacts/control.html) · [Light](artifacts/control.png) · [Dark](artifacts/control-dark.png) · [Mobile](artifacts/control-mobile.png)
 
 [Planning review and decisions](artifacts/20261219_review.md) · [Security review](artifacts/20261219_security_review.md)
 
 [Acceptance evidence](artifacts/20261219_validation.md) · [Correctness](artifacts/20261219_correctness_review.md) · [Browser QA](artifacts/20261219_qa_review.md) · [User guide](../../../wepppy/weppcloud/routes/usersum/weppcloud/wepp-pollutants.md)
 
-Local implementation closed 19 December 2026 UTC. Remote integration, deployment and verification on the target fleet remain separate.
+The [Forest development run](artifacts/20261219_forest.md) verified the 19 example tracers on a 100-year watershed. Remote integration and production deployment remain separate.
 
 ## User outcome
 
