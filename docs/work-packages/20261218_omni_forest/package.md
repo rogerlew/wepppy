@@ -1,8 +1,10 @@
 # Omni scenarios and contrasts with WEPP-Forest
 
-**Open · implemented 2026-12-19 UTC · completed-project archive restore blocked**
+**Closed 2026-12-19 UTC · implemented and verified locally on Forest**
 
-[Active ExecPlan](prompts/active/implementation.md) · [Tracker](tracker.md) · [Reproducible routing experiment](artifacts/routing-probe.md)
+[Completed ExecPlan](prompts/completed/implementation.md) · [Tracker](tracker.md) · [Reproducible routing experiment](artifacts/routing-probe.md)
+
+The [tracker](tracker.md) records application, worker and browser qualification. The final [archive round trip](artifacts/20261219_completed_archive.md) verified completed Omni comparisons under the existing archive and restore jobs.
 
 ## User outcome
 

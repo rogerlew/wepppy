@@ -1,5 +1,3 @@
-Active 2026-12-19 UTC — [Omni scenarios and contrasts with WEPP-Forest](docs/work-packages/20261218_omni_forest/package.md). Vendored 1.2.2 and exercised pooled and sequential workers on Forest. Wider treatment and UI qualification remains open.
-
 Closed 2026-12-19 UTC — [WEPP-Forest Rust integration](docs/work-packages/20261217_wepp_forest_rs/package.md). WEPP Exec, Builder, regular projects and WEPP-WQ verified on Forest. [Quiet execution, routing threads and publication fixes](docs/work-packages/20261217_wepp_forest_rs/artifacts/20261219_publication_review.md) verified in isolation. Deployment held at f08d09da6.
 
 Verified locally — [WEPPpyo3 Forest reader pin](docs/work-packages/20261218_wepppyo3_forest_pin/package.md).
@@ -1985,6 +1983,8 @@ the remaining-run controller plan has no next controller milestone.
 ---
 
 ## ✅ Done
+
+- 2026-12-19. [Omni scenarios and contrasts with WEPP-Forest](docs/work-packages/20261218_omni_forest/package.md). Verified treatment, selection, browser and worker workflows, including completed-project archive restore.
 
 - 2026-12-13. [Pure render test organization](docs/work-packages/20261213_pure_render_contracts/package.md). All 316 render cases passed. A native climate error stopped the full suite.
 

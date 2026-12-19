@@ -19,3 +19,7 @@ A second ZIP retained the entry comments but replaced one value in the contrast 
 ## Fortran 261010
 
 On wrs-omniabe541f03a the completed 73-hill, 100-year project also shared generated legacy contrast deck files. For example, the child’s wepp/runs/p66.sol targeted ../../../../../../wepp/runs/p66.sol. Archive 913bb066-5472-45c9-a223-db5e2f493125 wrote 3,181 members and 791,543,107 bytes. Restore 44be5463-8f0f-48f4-8e39-a67f3571c48f reproduced all 1,867 checked file digests, all 464 symlink texts and the 11 original comparison rows. The restored contrast was current. Unchanged coordinator f5e885cf-d893-4fa7-8198-7f22709d966f completed with zero children. The Fortran case exercised the link and restore implementation before the final refinement to Forest identity comments.
+
+## Final gates
+
+The isolated archive, vector-retention recovery, receipt and Forest suites passed all 123 tests on f077af224 (receipt f0c72d41ba0049919583bcc7ba3b97bd). Archive coverage includes existing private ZIP and retention recovery tests. The full suite again stopped at the previously recorded Disturbed published-report drift after 453 passes, 29 skips and 99 deselections (receipt c2df363c41f648c69997bcb227531ab9). The changed broad-exception check, RQ dependency graph, documentation lint and onboarding size check passed.

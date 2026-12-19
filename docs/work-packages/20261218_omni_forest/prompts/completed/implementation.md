@@ -4,7 +4,7 @@
 
 A modeler selects Forest on an eligible baseline, runs an alternative treatment in Omni and compares the watershed response when only selected hills receive that treatment. Verify the comparison in the actual project page and downloaded tables. Changing the selected group must not repeat hillslope simulation or alter the baseline or treatment.
 
-This is a living ExecPlan under docs/prompt_templates/codex_exec_plans.md. Keep the four tracking sections and [tracker](../../tracker.md) current. Implementation authorized December 19 UTC. Carry the milestones through verification and review.
+This is the completed ExecPlan under docs/prompt_templates/codex_exec_plans.md. Keep the four tracking sections and [tracker](../../tracker.md) current. Implementation authorized December 19 UTC. Carry the milestones through verification and review.
 
 ## Progress
 
@@ -12,11 +12,11 @@ This is a living ExecPlan under docs/prompt_templates/codex_exec_plans.md. Keep 
 - [x] 2026-12-19 06:07 UTC. M1. Agree on the application contract and reproduce the application gaps.
 - [x] 2026-12-19 UTC. M2. Implement direct, pooled and sequential execution. Verified two Agriculture scenarios. Keep a dependent fire case in M4.
 - [x] 2026-12-19 UTC. M3. Verified both baseline and sibling controls with 27 exact routed table comparisons.
-- [ ] M4. Verified freshness, browser reports and downloads, daily balance, cancellation, retry and baseline restore. Completed-project archive restore remains blocked.
+- [x] M4. Verified freshness, browser reports and downloads, daily balance, cancellation, retry, and baseline and completed-project restore.
 - [x] 2026-12-19 UTC. M5. Live worker replay and independent correctness and security review.
 - [x] 2026-12-19 UTC. M6. Vendor Forest 1.2.2 and repeat the mixed-source and worker comparisons.
 - [x] 2026-12-19 UTC. Qualified manual chemistry, 56 OFEs across 18 hills, authenticated browser submissions and downloads, failure after loss and HTTP retry. See [field replay](../../artifacts/20261219_workflow_replay.md).
-- [x] 2026-12-19 UTC. Verified cancellation and pre-scenario archive restore. Completed-project ZIP restore is blocked by the archiver’s rejection of scenario input links. See [recovery](../../artifacts/20261219_recovery.md).
+- [x] 2026-12-19 UTC. Verified cancellation and pre-scenario archive restore. The first completed-project ZIP attempt exposed the November shared-input regression, repaired in the follow-up below. See [recovery](../../artifacts/20261219_recovery.md).
 
 ## Surprises & Discoveries
 
@@ -32,7 +32,7 @@ The WEPPpy adapter expects a local hillslope generation even for a watershed-onl
 
 ## Decision Log
 
-2026-12-19 UTC. Retain the project archive link policy and the existing Omni shared inputs. A completed-project ZIP requires an agreed representation for restoring those inputs. A baseline archive can be restored and the scenarios regenerated today.
+2026-12-19 UTC, superseded by the operator’s archive follow-up. Retain the project archive link policy and the existing Omni shared inputs. A completed-project ZIP requires an agreed representation for restoring those inputs. A baseline archive can be restored and the scenarios regenerated today.
 
 2026-12-19 05:59 UTC. Use full native execution for scenarios and the existing watershed command alone for contrasts. One binary hillslope pass (HBP) represents a whole hillslope. A contrast switches the source of that whole pass at each numeric WEPP ID. This retains the complete modeled hydrograph. No mixing of daily summaries, numerical weighting or decoding pass records in WEPPpy is needed.
 
@@ -41,6 +41,8 @@ The WEPPpy adapter expects a local hillslope generation even for a watershed-onl
 2026-12-19 UTC. Include the published performance release in this work package. Preserve existing schema and pass compatibility. Use the current trust anchors and verify temporary storage requirements at qualification. Avoid imposing application concerns on the ordered writer. Use the fixed native inventory, optional timing and explicit unsupported choices recorded in the checkpoint.
 
 ## Outcomes & Retrospective
+
+The November archive hardening rejected links created by Omni. Canonical ZIP links and validated restoration now preserve the shared inputs. The final Forest round trip retained all 173 checked file digests, all 13 links and all 11 report rows. Unchanged submission launched zero model jobs. A changed archived loss remained stale. See [completed archive evidence](../../artifacts/20261219_completed_archive.md) and the [archive security review](../../artifacts/20261219_archive_security_review.md).
 
 Field tests verified all four selection modes, including all 350 pass selections across five stream-order watersheds. A fresh Fortran scenario and contrast produced the legacy 11-row summary. Chromium downloaded the return-period CSV and its values matched both sources at two ranks.
 
