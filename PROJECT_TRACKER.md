@@ -1,3 +1,5 @@
+Scoped 2026-12-19 UTC — [Omni scenarios and contrasts with WEPP-Forest](docs/work-packages/20261218_omni_forest/package.md). Mixed-source routing verified on 1.2.1. Application integration pending.
+
 Closed 2026-12-19 UTC — [WEPP-Forest Rust integration](docs/work-packages/20261217_wepp_forest_rs/package.md). WEPP Exec, Builder, regular projects and WEPP-WQ verified on Forest. [Quiet execution, routing threads and publication fixes](docs/work-packages/20261217_wepp_forest_rs/artifacts/20261219_publication_review.md) verified in isolation. Deployment held at f08d09da6.
 
 Verified locally — [WEPPpyo3 Forest reader pin](docs/work-packages/20261218_wepppyo3_forest_pin/package.md).
