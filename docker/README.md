@@ -338,14 +338,16 @@ Pin the production Compose build in `docker/Dockerfile` to the same native commi
 
 The isolated CI image also pins `WEPPPYO3_REF` in `docker/Dockerfile.test` so the baseline exercises the same interchange release as publication. Update both pins together.
 
-[WEPPpyo3 PR #7](https://github.com/wepp-in-the-woods/wepppyo3/pull/7) merged as
-`3a8cd83dad2941ed29f6b175832a7bbd2c74e8be` with Linux CPython 3.12 interchange SHA-256
-`6c12fb0679f34551933e45ef4fcc94258deaad5f2da725f652f6feb7c3e7f023`.
-This release reads Forest Parquet directly and reports HBP 2.2 in the existing daily PASS table.
-It retains daily HBP 2.0, hourly and source-component (SRC3) HBP 2.1, Gregorian dates,
-Palouse tillage conductivity and daily chemistry.
+[WEPPpyo3 PR #8](https://github.com/wepp-in-the-woods/wepppyo3/pull/8) merged as
+`66df10ff2c2b59e293d6425c740d87fc44e34a2a` with Linux CPython 3.12 interchange SHA-256
+`e0f31c94583ab0cbae81f3c3f13e004b8834843716c92310f8fd4a93afc18cc0`.
+The reader accepts Forest Parquet and reports HBP 2.2 and 2.3 through the existing daily PASS table.
+Ordinary Rust interval hillslopes still write 2.2. Only a solver with pollutant support and
+a configured hillslope panel writes 2.3. This reader update leaves the installed solver,
+input selection and pollutant reporting unchanged. Daily 2.0, hourly and source-component
+(SRC3) 2.1, Gregorian dates, Palouse tillage conductivity and daily chemistry remain supported.
 
-Weighted AgFields composition rejects HBP 2.2 because combining those records would lose information.
+Weighted AgFields composition rejects both 2.2 and 2.3 because it cannot preserve interval data.
 Use daily 2.0 or SRC3 2.1 routing inputs. For the hourly Forest build, select
 `WEPP_HBP_PROFILE=sources` when generating those routing inputs.
 
