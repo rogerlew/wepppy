@@ -15,6 +15,8 @@ The run-scoped WeppWq NoDb controller owns a mapping of positive WEPP hillslope 
 
 Preparing a selected continuous hillslope atomically materializes its saved text as p<ID>.wq under that scenario's runs directory. Only enabled mod state and a saved entry select a manifest. Disabling the mod preserves settings for reuse and ignores leftover files. Legacy runs have no settings. A watershed contrast consumes its selected hillslope passes without generating or selecting chemistry inputs. Single-storm chemistry remains unsupported. Standard WEPP execution and the public binary selector retain their existing access policies.
 
+For a full Forest preparation with the manual editor enabled, retain the declared chemistry files and cropReferenceNumbers.dat in wepp/runs across cleanup. Bind the submitted controls and file contents to the queued run. Validate the current hillslope IDs and relative paths before cleanup. Reject missing files, links, escapes and collisions with generated WEPP inputs or products. Keep no-prep reads, management preparation and other executables on their existing paths.
+
 Verification covers mod visibility, save/remove and persisted state, generated file contents and invocation selection, disabling, scenario-local materialization, and a rendered controller with human-factors review.
 
 ## Management-driven Palouse projects
