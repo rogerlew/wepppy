@@ -153,3 +153,32 @@ def test_actual_run_soil_rejected_after_binary_downgrade(pair,tmp_path):
     with pytest.raises(ValueError,match='10-layer limit'):
         _validate_run_soil_capacity(deck,tmp_path,'wepp_new')
     assert soil.read_bytes()==before
+
+
+def test_pollutants_use_both_verified_roles_and_separate_mode(pair):
+    assert capabilities.get_pollutant_mode("wepp_new") == "none"
+    update(pair[0], "phosphorus_txt_supported", True)
+    with pytest.raises(ValueError, match="disagree"):
+        capabilities.get_pollutant_mode("wepp_new")
+    update(pair[1], "phosphorus_txt_supported", True)
+    assert capabilities.get_pollutant_mode("wepp_new") == "legacy"
+    for path in pair:
+        update(path, "pollutants_supported", True)
+        update(path, "pollutants_version", 1)
+        update(path, "pollutants_hbp_schema", "2.3")
+        update(path, "phosphorus_txt_supported", False)
+    with pytest.raises(ValueError, match="pollutant"):
+        capabilities.get_pollutant_mode("wepp_new")
+    assert set(capabilities.get_binary_capabilities("wepp_new")) == set(capabilities.FEATURES)
+
+
+@pytest.mark.parametrize("field,value", [
+    ("pollutants_version", True), ("pollutants_version", 2), ("pollutants_supported", 1),
+    ("pollutants_hbp_schema", 2.3), ("phosphorus_txt_supported", 0), ("hbp_supported", False),
+])
+def test_pollutant_versioned_declarations(field, value):
+    features = {"pollutants_supported": True, "pollutants_version": 1,
+                "pollutants_hbp_schema": "2.3", "phosphorus_txt_supported": False, "hbp_supported": True}
+    assert capabilities._pollutant_mode(features, native=True) == "v1"
+    with pytest.raises(ValueError):
+        capabilities._pollutant_mode(dict(features, **{field: value}), native=True)

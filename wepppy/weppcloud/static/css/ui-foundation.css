@@ -796,6 +796,19 @@ code * {
   transform: translateY(2px);
 }
 
+/* This row has one selector beside the deletion checkbox. */
+#wepp_pollutants_options .scenario-item__inputs { grid-template-columns: auto minmax(0, 1fr); }
+#wepp_pollutants_options .wc-field__input-row > input { min-width: 0; flex: 1 1 0; }
+@media (max-width: 768px) {
+  /* Match the climate control when Pure stacks form labels. */
+  #wepp_pollutants_options .wc-choice { display: flex; }
+  #wepp_pollutants_options [data-pollutant-list] { padding-inline: 0; }
+  #wepp_pollutants_options .wc-card__body { padding-inline: var(--wc-space-sm); }
+  #wepp_pollutants_options .wc-field__unit { flex-basis: auto; width: auto; }
+  #wepp_pollutants_options .scenario-item__body,
+  #wepp_pollutants_options .wc-field__inline-row { grid-template-columns: minmax(0, 1fr); }
+}
+
 .omni-scenario-actions {
   display: flex;
   flex-wrap: wrap;

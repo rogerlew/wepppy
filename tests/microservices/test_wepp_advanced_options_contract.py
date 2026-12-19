@@ -26,7 +26,13 @@ def _collect_advanced_option_form_fields() -> set[str]:
     fields: set[str] = set()
     for template_path in sorted(_ADVANCED_OPTIONS_DIR.glob("*.htm")):
         text = template_path.read_text(encoding="utf-8")
-        fields.update(_FIELD_CALL_PATTERN.findall(text))
+        controls = set(_FIELD_CALL_PATTERN.findall(text))
+        if template_path.name == "pollutants.htm":
+            # The builder owns its controls. Only the nested panel travels to RQ.
+            assert controls == {"checkbox_run_pollutants", "id", "name"}
+            fields.add("pollutants")
+        else:
+            fields.update(controls)
     return fields
 
 

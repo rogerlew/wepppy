@@ -260,6 +260,8 @@ control. Authorization, acknowledgment, and freshness remain server-enforced.
 
 ## WEPP Controller Modernization
 - `wepp.js` now uses the helper namespaces exclusively. Templates advertise `data-wepp-action` and `data-wepp-routine` attributes so the controller wires event listeners without inline handlers, and network calls go through `WCHttp`.
+- The [pollutants contract](../../../docs/schemas/wepp-pollutants-contract.md) defines per-release modes and request ownership. `pollutants.js` reads the server-rendered mode map, restores the saved draft, and switches between the legacy Phosphorus control and Pollutants. Its cloned fields have labels and unique IDs but no form names. Only full Run and Prep send the nested panel. No-prep reads the checkout and watershed-only reuses prepared hillslopes. Child projects show an inherited, read-only list.
+- `wepp.js` waits for hourly updates and validates before resetting status. Only explicit confirmation of the spatial-input conflict retries a request, once, with the supplied fingerprint. Keep the confirmation out of saved settings. Exercise these paths with `controllers_js/__tests__/pollutants.test.js`.
 - File uploads (user cover transforms) move through `FormData` bodies handled by `WCHttp.request`, matching the conventions used elsewhere in the bundle.
 - Jest coverage in `controllers_js/__tests__/wepp.test.js` exercises run submission, advanced option toggles, phosphorus defaults, and summary fetches. Execute it with `wctl run-npm test`.
 

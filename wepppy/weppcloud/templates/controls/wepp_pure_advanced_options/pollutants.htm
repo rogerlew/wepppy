@@ -1,0 +1,65 @@
+{% import "controls/_pure_macros.html" as ui %}
+{% call ui.collapsible_card("Pollutants", expanded=False, card_id="wepp_pollutants_options",
+                            attrs={} if mode == "v1" else {"hidden": "hidden"}) %}
+  {% if editor.invalid %}
+  <p class="wc-text-muted" role="alert">The saved pollutant list could not be loaded. Correct it before preparing new inputs.</p>
+  {% endif %}
+  {% if is_omni_child | default(false) %}
+  <p class="wc-text-muted">Edit the pollutant list in the parent project.</p>
+  {% endif %}
+  {{ ui.checkbox_field("checkbox_run_pollutants", "Run pollutants", checked=editor.panel.enabled,
+                       attrs={"class": "disable-readonly"}) }}
+  <p class="wc-text-muted">WEPP tracks each constituent independently as a tracer in water and sediment. It does not simulate biogeochemical reactions. Calibrate the examples with local measurements. Lateral flow includes tile drainage. Zero excludes a pathway.
+    <span data-pollutant-phosphate hidden>Phosphate is part of total phosphorus. These examples use different sources. Do not add their loads.</span>
+    <span data-pollutant-soil hidden>These trace element examples use burned soil as a proxy for sediment and exclude dissolved transport.</span></p>
+  <div class="wc-card">
+    <div class="wc-card__body wc-stack">
+      <div data-pollutant-list='{{ editor.panel | tojson }}' data-readonly="{{ 'true' if is_omni_child | default(false) else 'false' }}" class="wc-stack"></div>
+      <div class="omni-scenario-actions">
+        <div class="omni-scenario-actions__buttons">
+          <button data-pollutant-add type="button" class="pure-button pure-button-secondary disable-readonly">Add constituent</button>
+          <button data-pollutant-delete type="button" class="pure-button button-error disable-readonly" disabled>Delete selected constituents</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="wc-text-muted">Run without prep uses the checked-out Bootstrap inputs. Watershed-only runs reuse the prepared hillslopes.</p>
+<template data-pollutant-template>
+  <div class="scenario-item wc-card wc-card--subtle">
+    <div class="wc-card__body scenario-item__body">
+      <div class="scenario-item__inputs">
+        <label class="scenario-item__selector">
+          <input type="checkbox" class="disable-readonly" aria-label="Select constituent for deletion">
+        </label>
+        <div class="wc-field scenario-item__field">
+          <label class="wc-field__label" for="choice">Constituent</label>
+          <select class="wc-field__control disable-readonly" id="choice">
+            <option value="">Select constituent</option>
+            {% for key, values in editor.examples.items() %}
+            <option value="{{ key }}" {% if key in editor.soil_examples %}data-soil {% endif %}data-values='{{ values | tojson }}'>{{ values[0] }} ({{ key }})</option>
+            {% endfor %}
+            <option value="custom">Custom</option>
+          </select>
+        </div>
+      </div>
+      <div class="scenario-item__actions">
+        <button type="button" class="pure-button button-error disable-readonly" data-pollutant-remove>Remove</button>
+      </div>
+      <div class="scenario-item__filters" hidden>
+        <div data-custom hidden>
+          {{ ui.text_field("id", "Constituent ID", extra_control_class="disable-readonly") }}
+          {{ ui.text_field("name", "Constituent name", extra_control_class="disable-readonly") }}
+        </div>
+        {% for key, label, unit in [
+          ("surface_mg_l", "Surface runoff concentration", "mg/L"),
+          ("lateral_mg_l", "Subsurface lateral flow concentration", "mg/L"),
+          ("baseflow_mg_l", "Baseflow concentration", "mg/L"),
+          ("sediment_mg_kg", "Sediment concentration", "mg/kg")] %}
+          {{ ui.numeric_field(key, label, unit_label=unit, min=0, extra_control_class="disable-readonly",
+                              attrs={"step":"any", "inputmode":"decimal"}) }}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</template>
+{% endcall %}

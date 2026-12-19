@@ -502,10 +502,43 @@ var Wepp = (function () {
             wepp.channel_critical_shear.appendChild(option);
         };
 
+        var pollutants = dom.qs("[data-pollutant-modes]", formElement)
+            ? window.WeppPollutants(formElement, dom) : null;
+        var pendingHourly;
+
+        function buildPayload(action) {
+            var payload = forms.serializeForm(formElement, { format: "json" }) || {};
+            return pollutants ? pollutants.build(payload, action) : payload;
+        }
+
+        function submitPreparation(url, payload, options) {
+            var request = http.postJsonWithSessionToken(url, payload, options);
+            if (!pollutants) { return request; }
+            return request.catch(function (error) {
+                var issue = error.body && error.body.error;
+                var token = issue && issue.details && issue.details.replace_spatial;
+                if (error.status !== 409 || !token || issue.code !== "pollutants_spatial_confirmation_required") {
+                    throw error;
+                }
+                if (!window.confirm("This preparation replaces committed per-hillslope pollutant edits with the project settings. Continue?")) {
+                    return null;
+                }
+                var confirmed = Object.assign({}, payload);
+                if (payload.pollutants) {
+                    confirmed.pollutants = Object.assign({}, payload.pollutants, { replace_spatial: token });
+                } else {
+                    confirmed.replace_pollutant_spatial = token;
+                }
+                return http.postJsonWithSessionToken(url, confirmed, options);
+            });
+        }
+
         wepp.updatePhosphorus = function () {
+            var version = pollutants && pollutants.legacyVersion();
+            if (pollutants && version === null) { return; }
             http.getJson(url_for_run("query/wepp/phosphorus_opts/"))
                 .then(function (response) {
-                    if (!response) {
+                    if (!response || (pollutants && version !== pollutants.legacyVersion())) {
                         return;
                     }
                     if (response.surf_runoff !== null && wepp.surf_runoff) {
@@ -523,6 +556,7 @@ var Wepp = (function () {
                     wepp.appendStatus("Phosphorus defaults loaded from configuration.");
                 })
                 .catch(function (error) {
+                    if (pollutants && version !== pollutants.legacyVersion()) { return; }
                     wepp.pushResponseStacktrace(wepp, toResponsePayload(http, error));
                 });
         };
@@ -553,7 +587,7 @@ var Wepp = (function () {
             }
             wepp.appendStatus(taskMsg + "...");
 
-            return http.postJson(url_for_run("tasks/set_run_wepp_routine/"), { routine: routine, state: state }, { form: formElement })
+            var request = http.postJson(url_for_run("tasks/set_run_wepp_routine/"), { routine: routine, state: state }, { form: formElement })
                 .then(function (result) {
                     var response = result && result.body ? result.body : null;
                     if (response && (response.error || response.errors)) {
@@ -580,8 +614,11 @@ var Wepp = (function () {
                             hourlyCheckbox.disabled = readonlyToggle ? Boolean(readonlyToggle.checked) : checkboxWasDisabled;
                         }
                         syncAnisotropyControls(false);
+                        pendingHourly = null;
                     }
                 });
+            if (anisotropySection) { pendingHourly = request; }
+            return request;
         };
 
         wepp.handleCoverTransformUpload = function (input) {
@@ -745,6 +782,9 @@ var Wepp = (function () {
         };
 
         wepp.run = function () {
+            if (pollutants && pendingHourly) { return pendingHourly.then(wepp.run); }
+            var payload = buildPayload("prepare");
+            if (!payload) { return; }
             var taskMsg = "Submitting wepp run";
 
             wepp.reset_panel_state(wepp, {
@@ -763,24 +803,27 @@ var Wepp = (function () {
                 connectSwatStatusStream();
             }
 
-            var payload = forms.serializeForm(formElement, { format: "json" }) || {};
-
             if (weppEvents && typeof weppEvents.emit === "function") {
                 weppEvents.emit("wepp:run:started", { payload: payload });
             }
             setActiveWeppRunEvent("run");
 
-            http.postJsonWithSessionToken(
+            submitPreparation(
                 url_for_run("run-wepp", { prefix: "/rq-engine/api" }),
                 payload,
                 { form: formElement }
             )
                 .then(function (result) {
+                    if (result === null) {
+                        wepp.appendStatus("Preparation canceled. Committed pollutant inputs were retained.");
+                        return;
+                    }
                     var response = result && result.body ? result.body : null;
                     if (response && (response.error || response.errors)) {
                         wepp.pushResponseStacktrace(wepp, response);
                         return;
                     }
+                    if (pollutants) { pollutants.saved(payload); }
                     var jobId = response && response.job_id ? String(response.job_id) : "";
                     var message = "";
                     if (jobId) {
@@ -874,6 +917,8 @@ var Wepp = (function () {
         };
 
         wepp.runWatershed = function () {
+            var payload = buildPayload("reuse");
+            if (!payload) { return; }
             var taskMsg = "Submitting WEPP watershed run";
 
             wepp.reset_panel_state(wepp, {
@@ -891,8 +936,6 @@ var Wepp = (function () {
                 ensureSwatStatusStream();
                 connectSwatStatusStream();
             }
-
-            var payload = forms.serializeForm(formElement, { format: "json" }) || {};
 
             if (weppEvents && typeof weppEvents.emit === "function") {
                 weppEvents.emit("wepp:run_watershed:started", { payload: payload });
@@ -946,6 +989,9 @@ var Wepp = (function () {
         };
 
         wepp.prepWatershedOnly = function () {
+            if (pollutants && pendingHourly) { return pendingHourly.then(wepp.prepWatershedOnly); }
+            var payload = buildPayload("prepare");
+            if (!payload) { return; }
             var taskMsg = "Submitting WEPP prep-only run";
 
             wepp.reset_panel_state(wepp, {
@@ -959,24 +1005,27 @@ var Wepp = (function () {
             ensureWeppStatusStream();
             wepp.connect_status_stream(wepp);
 
-            var payload = forms.serializeForm(formElement, { format: "json" }) || {};
-
             if (weppEvents && typeof weppEvents.emit === "function") {
                 weppEvents.emit("wepp:prep_only:started", { payload: payload });
             }
             setActiveWeppRunEvent("prep_only");
 
-            http.postJsonWithSessionToken(
+            submitPreparation(
                 url_for_run("prep-wepp-watershed", { prefix: "/rq-engine/api" }),
                 payload,
                 { form: formElement }
             )
                 .then(function (result) {
+                    if (result === null) {
+                        wepp.appendStatus("Preparation canceled. Committed pollutant inputs were retained.");
+                        return;
+                    }
                     var response = result && result.body ? result.body : null;
                     if (response && (response.error || response.errors)) {
                         wepp.pushResponseStacktrace(wepp, response);
                         return;
                     }
+                    if (pollutants) { pollutants.saved(payload); }
                     var jobId = response && response.job_id ? String(response.job_id) : "";
                     var message = "";
                     if (jobId) {
@@ -1013,6 +1062,8 @@ var Wepp = (function () {
         };
 
         wepp.runNoPrep = function () {
+            var payload = buildPayload("checkout");
+            if (!payload) { return; }
             var taskMsg = "Submitting WEPP no-prep run";
 
             wepp.reset_panel_state(wepp, {
@@ -1030,8 +1081,6 @@ var Wepp = (function () {
                 ensureSwatStatusStream();
                 connectSwatStatusStream();
             }
-
-            var payload = forms.serializeForm(formElement, { format: "json" }) || {};
 
             if (weppEvents && typeof weppEvents.emit === "function") {
                 weppEvents.emit("wepp:run:started", { payload: payload });
@@ -1085,6 +1134,8 @@ var Wepp = (function () {
         };
 
         wepp.runWatershedNoPrep = function () {
+            var payload = buildPayload("checkout");
+            if (!payload) { return; }
             var taskMsg = "Submitting WEPP watershed run (no-prep)";
 
             wepp.reset_panel_state(wepp, {
@@ -1102,8 +1153,6 @@ var Wepp = (function () {
                 ensureSwatStatusStream();
                 connectSwatStatusStream();
             }
-
-            var payload = forms.serializeForm(formElement, { format: "json" }) || {};
 
             if (weppEvents && typeof weppEvents.emit === "function") {
                 weppEvents.emit("wepp:run_watershed:started", { payload: payload });
@@ -1157,6 +1206,8 @@ var Wepp = (function () {
         };
 
         wepp.runSwatNoPrep = function () {
+            var payload = buildPayload("swat");
+            if (!payload) { return; }
             var taskMsg = "Submitting SWAT run (no-prep)";
 
             var cachedResults = wepp.resultsContainer;
@@ -1173,8 +1224,6 @@ var Wepp = (function () {
             ensureSwatStatusStream();
             wepp.connect_status_stream(wepp);
             connectSwatStatusStream();
-
-            var payload = forms.serializeForm(formElement, { format: "json" }) || {};
 
             http.postJsonWithSessionToken(
                 url_for_run("run-swat-noprep", { prefix: "/rq-engine/api" }),
@@ -1214,6 +1263,8 @@ var Wepp = (function () {
         };
 
         wepp.runSwat = function () {
+            var payload = buildPayload("swat");
+            if (!payload) { return; }
             var taskMsg = "Submitting SWAT run";
 
             var cachedResults = wepp.resultsContainer;
@@ -1230,8 +1281,6 @@ var Wepp = (function () {
             ensureSwatStatusStream();
             wepp.connect_status_stream(wepp);
             connectSwatStatusStream();
-
-            var payload = forms.serializeForm(formElement, { format: "json" }) || {};
 
             http.postJsonWithSessionToken(
                 url_for_run("run-swat", { prefix: "/rq-engine/api" }),

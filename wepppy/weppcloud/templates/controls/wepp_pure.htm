@@ -69,7 +69,17 @@
       {% include "controls/wepp_pure_advanced_options/clip_soils_depth.htm" %}
       {% include "controls/wepp_pure_advanced_options/soil_anisotropy.htm" %}
       {% endcall %}
-      {% call ui.collapsible_card("Phosphorus", expanded=False, card_id="wepp_phosphorus_options") %}
+      {% set editor = pollutant_editor | default(none) %}
+      {% set mode = editor.modes.get(wepp.wepp_bin, "unavailable") if editor else "legacy" %}
+      {% if editor %}
+        <p class="wc-text-muted" data-pollutant-modes='{{ editor.modes | tojson }}'
+           {% if mode != "unavailable" %}hidden{% endif %} role="status">Pollutant support could not be verified for the selected WEPP Exec.</p>
+        {% if "v1" in editor.modes.values() %}
+          {% include "controls/wepp_pure_advanced_options/pollutants.htm" %}
+        {% endif %}
+      {% endif %}
+      {% call ui.collapsible_card("Phosphorus", expanded=False, card_id="wepp_phosphorus_options",
+                                  attrs={} if mode == "legacy" else {"hidden": "hidden"}) %}
       {{ advanced_options_doc_hint("Phosphorus", "11) Phosphorus") }}
       {% include "controls/wepp_pure_advanced_options/phosphorus.htm" %}
       {% endcall %}
