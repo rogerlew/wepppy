@@ -395,6 +395,11 @@ This pattern is used across observed DAYMET, observed GRIDMET, PRISM-observed st
 
 ## Spatial Climate Modes
 
+If a choice is grayed out, check the hint below **Spatial mode**. It lists the
+modes unavailable with your selected dataset in this project. For **Multiple
+climates (Interpolated)**, select **Observed GRIDMET** or **Observed DAYMET**
+if your project offers them.
+
 ## Single climate (0)
 
 **What it does**

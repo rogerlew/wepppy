@@ -3810,6 +3810,11 @@ a.wc-maturity-pill:focus-visible {
   font-weight: 600;
 }
 
+/* Keep spatial mode labels beside their radios when Pure stacks form labels. */
+#climate_spatialmode_controls .wc-choice {
+  display: flex;
+}
+
 .wc-choice__body {
   display: flex;
   flex-direction: column;

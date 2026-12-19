@@ -39,7 +39,7 @@ var Outlet = (function () {
             height: OUTLET_PIN_ATLAS_HEIGHT,
             anchorX: OUTLET_PIN_ANCHOR_X,
             anchorY: OUTLET_PIN_ANCHOR_Y,
-            mask: false
+            mask: true
         }
     };
 
@@ -257,11 +257,12 @@ var Outlet = (function () {
             iconMapping: OUTLET_PIN_ICON_MAPPING,
             pickable: false,
             sizeUnits: "meters",
+            sizeMinPixels: 32,
             sizeScale: 1,
             getPosition: function (d) { return d.position; },
             getIcon: function () { return OUTLET_PIN_ICON_KEY; },
             getSize: function () { return OUTLET_PIN_SIZE_METERS; },
-            getColor: function () { return [255, 255, 255, 255]; }
+            getColor: [255, 105, 180, 255]
         });
     }
 

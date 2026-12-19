@@ -64,6 +64,13 @@ Traceback content follows the [safe traceback contract](../schemas/safe-tracebac
 - Landuse, soil, and climate controls MUST render the resolved run authority
   supplied by the server. Their controller payloads MUST submit the same stable
   IDs; frontend catalogs MUST NOT broaden the server graph.
+- When Climate Options shows Spatial mode, explain below its radios which
+  displayed choices are unavailable with the selected dataset in this project.
+  Refresh the hint with the dataset, using the visible mode and dataset names.
+  Omit it when all displayed choices are available. Read-only state alone
+  does not imply a dataset restriction. Keep the selected mode help separate.
+  A fixed list would incorrectly rule out ordinary Multiple climates for some
+  Vanilla CLIGEN projects.
 - A Builder Land-cover dataset selection is the project default, not a
   singleton allowlist. The landuse control MUST receive the complete selected-
   locale envelope from the server and MUST NOT narrow it to the default.
@@ -314,6 +321,11 @@ If the outlet is still absent, the query returns HTTP 200 with JSON `null`
 (the controller displays “Outlet location unavailable.”), and the report
 returns an empty fragment. This accounts for delayed visibility after a save
 and for runs where the user has yet to select an outlet.
+
+The saved Deck.gl outlet pin uses hot pink (`#FF69B4`) to stand out against
+blue channels. Keep its tip anchored at the same position and its 360 m
+height subject to a 32 CSS pixel minimum so it stays visible when zoomed out.
+This applies on placement, reload and overlay rebuild.
 
 ## Declarative DEM v1 (conformance pending)
 

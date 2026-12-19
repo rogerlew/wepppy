@@ -329,13 +329,16 @@
     {% set spatial_mode_options = filtered_spatial_modes.values %}
   {% endif %}
 
-  <section class="wc-stack" id="climate_spatialmode_controls" data-climate-section="spatial_mode">
+  <section class="wc-stack wc-field" id="climate_spatialmode_controls" data-climate-section="spatial_mode">
     {{ ui.radio_group(
          "climate_spatialmode",
          label="Spatial mode",
          layout="horizontal",
-         options=spatial_mode_options
+         options=spatial_mode_options,
+         attrs={"aria-describedby": "climate_spatialmode_availability climate_spatialmode_help"}
        ) }}
+    <div id="climate_spatialmode_availability" class="wc-dataset-hint wc-dataset-hint__text"
+         role="status" hidden></div>
     {% set selected_key = spatial_mode|string %}
     <div id="climate_spatialmode_help" class="wc-text-muted" style="margin-top:0; margin-bottom:1.5rem;">
       <small><strong>{{ spatial_mode_help[selected_key][0] }}:</strong> {{ spatial_mode_help[selected_key][1] }}</small>
