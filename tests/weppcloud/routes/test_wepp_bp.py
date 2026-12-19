@@ -1929,6 +1929,7 @@ def test_persistent_catalog_contention_never_returns_partial_report(wepp_client,
 def test_native_results_do_not_serve_old_soil_loss_raster(wepp_client, monkeypatch):
     from types import SimpleNamespace
     client, _, run_dir = wepp_client
+    run_dir = Path(run_dir)
     (run_dir / "loss.WGS.tif").write_bytes(b"old")
     monkeypatch.setattr(wepp_module.Ron, "getInstance", lambda wd: SimpleNamespace(plot_dir=wd))
     url = f"/runs/{RUN_ID}/{CONFIG}/resources/wepp_loss.tif"

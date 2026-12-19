@@ -504,7 +504,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "_handle_run_wepp_request",
-    "source_lineno": 237,
+    "source_lineno": 242,
     "source_module": "wepppy/microservices/rq_engine/wepp_routes.py"
   },
   {
@@ -514,7 +514,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "_handle_run_wepp_request",
-    "source_lineno": 240,
+    "source_lineno": 245,
     "source_module": "wepppy/microservices/rq_engine/wepp_routes.py"
   },
   {
@@ -810,7 +810,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "run_wepp_watershed_noprep_rq",
-    "source_lineno": 1133,
+    "source_lineno": 1129,
     "source_module": "wepppy/rq/wepp_rq.py"
   },
   {
@@ -820,7 +820,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "run_wepp_watershed_rq",
-    "source_lineno": 985,
+    "source_lineno": 982,
     "source_module": "wepppy/rq/wepp_rq.py"
   },
   {

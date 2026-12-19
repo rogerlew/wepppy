@@ -74,10 +74,13 @@ def test_migrate_interchange_hbp_allows_missing_pass_pw0(
             pass_family="hbp",
         ),
     )
-    monkeypatch.setattr(
-        "wepppy.wepp.interchange.run_wepp_hillslope_interchange",
-        lambda _path, **kwargs: calls.append(("hill", kwargs["pass_family"])),
-    )
+    def write_hill(path, **kwargs):
+        from wepppy.wepp.interchange.versioning import write_version_manifest
+        calls.append(("hill", kwargs["pass_family"]))
+        write_version_manifest(path / "interchange")
+        _write_parquet(path / "interchange/H.pass.parquet")
+
+    monkeypatch.setattr("wepppy.wepp.interchange.run_wepp_hillslope_interchange", write_hill)
     monkeypatch.setattr(
         "wepppy.wepp.interchange.run_wepp_watershed_interchange",
         lambda _path, **kwargs: calls.append(("watershed", kwargs["pass_family"])),
@@ -136,6 +139,9 @@ def test_migrate_interchange_reports_watershed_failures(
     assert applied is False
     assert "Watershed interchange failed" in message
     assert "watershed boom" in message
+    assert not (output_dir / "interchange").exists()
+    assert not list(output_dir.glob(".migration-*"))
+    assert (output_dir / "loss_pw0.txt").read_bytes() == b"x"
 
 
 @pytest.mark.unit

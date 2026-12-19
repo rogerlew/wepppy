@@ -218,6 +218,11 @@ async def _handle_run_wepp_request(
                 lease.checkpoint()
                 ensure_no_active_wepp_job(runid, prep, redis_conn)
                 lease.checkpoint()
+                from wepppy.nodb.wepp_binary_policy import require_execution_binary
+                try:
+                    require_execution_binary(wepp, payload.get("wepp_bin"))
+                except ValueError as exc:
+                    return error_response(str(exc), status_code=400, code="unsupported_capability")
                 wepp = _apply_run_payload(wd, payload, job_key=job_key)
                 if isinstance(wepp, JSONResponse):
                     return wepp

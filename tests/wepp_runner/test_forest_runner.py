@@ -241,3 +241,13 @@ def test_no_prep_admission_pins_checkout_and_mapping(tmp_path, monkeypatch):
     translator.top = lambda wepp: 21
     with pytest.raises(ValueError, match="checkout changed"):
         forest.bind_queue(parent, wepp, **kwargs)
+
+
+@pytest.mark.parametrize("binary", [RELEASE + "_hill", "wepp_unknown", "", "../latest"])
+def test_saved_invalid_binary_rejected_before_cleanup(binary):
+    from types import SimpleNamespace
+    from wepppy.nodb.wepp_binary_policy import require_execution_binary
+    wepp = SimpleNamespace(wepp_bin=binary)
+    for requested in (None, binary):
+        with pytest.raises(ValueError, match="not installed"):
+            require_execution_binary(wepp, requested)

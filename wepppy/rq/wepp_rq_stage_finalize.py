@@ -93,6 +93,12 @@ def _log_complete_rq(
         status_channel = f'{runid}:wepp'
         StatusMessenger.publish(status_channel, f'rq:{job.id} STARTED {func_name}({runid})')
 
+        from pathlib import Path
+        if (getattr(job, "meta", {}).get("forest")
+                or (Path(wd) / "wepp/output/interchange/H.reporting.json").exists()):
+            from wepppy.nodb.core import forest
+            forest.complete(Wepp.getInstance(wd))
+
         try:
             prep = RedisPrep.getInstance(wd)
             prep.timestamp(TaskEnum.run_wepp_watershed)
@@ -110,12 +116,6 @@ def _log_complete_rq(
                 commit_stage,
                 actor=_bootstrap_autocommit_actor(job),
             )
-
-        from pathlib import Path
-        if (getattr(job, "meta", {}).get("forest")
-                or (Path(wd) / "wepp/output/interchange/H.reporting.json").exists()):
-            from wepppy.nodb.core import forest
-            forest.complete(Wepp.getInstance(wd))
 
         ron = Ron.getInstance(wd)
         name = ron.name

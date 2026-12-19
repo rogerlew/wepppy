@@ -146,6 +146,10 @@ def get_linux_wepp_bin_opts():
 
 def get_linux_wepp_bin_role_paths(wepp_bin):
     """Return the runner-selected watershed and hillslope paths for a binary ID."""
+    from .forest_release import RELEASE, verify_pair
+    if wepp_bin == RELEASE:
+        from pathlib import Path
+        return tuple(str(role) for role in verify_pair(Path(wepp_bin_dir)))
     return (
         _select_wepp_binary_path(wepp_bin, prefer_hill=False),
         _select_wepp_binary_path(wepp_bin, prefer_hill=True),
@@ -159,6 +163,10 @@ def infer_pass_family_for_wepp_bin(wepp_bin=None):
     Sidecar absence remains legacy/no-HBP by default. If only one role declares
     HBP support, treat that as a release packaging contract error.
     """
+    from .forest_release import RELEASE
+    if wepp_bin == RELEASE:
+        get_linux_wepp_bin_role_paths(wepp_bin)
+        return PASS_FAMILY_HBP
     watershed_binary = _resolve_binary_for_role(wepp_bin, prefer_hill=False)
     hillslope_binary = _resolve_binary_for_role(wepp_bin, prefer_hill=True)
 

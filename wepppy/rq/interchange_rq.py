@@ -119,27 +119,32 @@ def run_interchange_migration(runid: str, wepp_output_subpath: Optional[str] = N
             )
             return False
 
-        # Single storm runs don't produce .loss.dat, .soil.dat, or .wat.dat hillslope files
-        interchange_dir = run_wepp_hillslope_interchange(
-            wepp_output_dir,
-            pass_family=wepp.pass_family,
-            start_year=start_year,
-            run_loss_interchange=not is_single_storm,
-            run_soil_interchange=not is_single_storm,
-            run_wat_interchange=not is_single_storm,
-        )
-
-        if not missing:
-            run_wepp_watershed_interchange(
-                wepp_output_dir,
+        from wepppy.wepp.interchange.versioning import migration_workspace, publish_migration
+        with migration_workspace(wepp_output_dir) as stage:
+            # Single storm runs don't produce .loss.dat, .soil.dat, or .wat.dat hillslope files
+            interchange_dir = run_wepp_hillslope_interchange(
+                stage,
                 pass_family=wepp.pass_family,
                 start_year=start_year,
+                run_loss_interchange=not is_single_storm,
                 run_soil_interchange=not is_single_storm,
-                run_chnwb_interchange=not is_single_storm,
+                run_wat_interchange=not is_single_storm,
             )
 
-        run_totalwatsed3(interchange_dir, baseflow_opts=wepp.baseflow_opts)
-        generate_interchange_documentation(interchange_dir)
+            if not missing:
+                run_wepp_watershed_interchange(
+                    stage,
+                    pass_family=wepp.pass_family,
+                    start_year=start_year,
+                    run_soil_interchange=not is_single_storm,
+                    run_chnwb_interchange=not is_single_storm,
+                )
+
+            run_totalwatsed3(interchange_dir, baseflow_opts=wepp.baseflow_opts)
+            generate_interchange_documentation(interchange_dir)
+
+            publish_migration(stage, wepp_output_dir)
+        interchange_dir = wepp_output_dir / "interchange"
 
         StatusMessenger.publish(
             status_channel,

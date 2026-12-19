@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from contextlib import contextmanager
+import tempfile
 import json
 import logging
 import shutil
@@ -119,6 +121,37 @@ def require_migration_target(interchange_dir: Path) -> None:
     if (interchange_dir.parent.is_symlink() or interchange_dir.is_symlink()
             or (interchange_dir.exists() and any(interchange_dir.iterdir()))):
         raise ValueError("Preserving existing interchange. Migrate verified Fortran sources in a fresh directory.")
+
+
+@contextmanager
+def migration_workspace(output: Path):
+    """Isolate partial conversions, including legacy writers that remove their sources."""
+    require_migration_target(output / "interchange")
+    with tempfile.TemporaryDirectory(prefix=".migration-", dir=output) as tmp:
+        stage = Path(tmp)
+        for source in output.iterdir():
+            if source.is_symlink():
+                raise ValueError("Linked migration source requires manual verification")
+            if source.is_file():
+                shutil.copy2(source, stage / source.name)
+        yield stage
+
+
+def publish_migration(stage: Path, output: Path):
+    import pyarrow.parquet as pq
+    tables = stage / "interchange"
+    if tables.is_symlink() or read_version_manifest(tables) != INTERCHANGE_VERSION:
+        raise ValueError("Incomplete interchange migration")
+    files = list(tables.glob("*.parquet"))
+    if not files:
+        raise ValueError("Empty interchange migration")
+    for path in files:
+        if path.is_symlink():
+            raise ValueError("Linked interchange product")
+        pq.ParquetFile(path)
+    target = output / "interchange"
+    require_migration_target(target)
+    tables.rename(target)
 
 
 def require_conversion_target(interchange_dir: Path) -> None:

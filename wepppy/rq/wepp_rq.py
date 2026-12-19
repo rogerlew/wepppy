@@ -804,9 +804,8 @@ def run_wepp_rq(runid: str) -> Job:
         wd = get_wd(runid)
         clear_nodb_file_cache(runid, pup_relpath="wepp.nodb")
         wepp = Wepp.getInstance(wd)
-        from wepppy.nodb.core import forest
-        if forest.selected(wepp):
-            forest.require_installed(wepp)
+        from wepppy.nodb.wepp_binary_policy import require_execution_binary
+        require_execution_binary(wepp)
 
         recovered_roots = _recover_mixed_nodir_roots(wd)
         if recovered_roots:
@@ -879,9 +878,8 @@ def run_wepp_noprep_rq(runid: str) -> Job:
         wd = get_wd(runid)
         clear_nodb_file_cache(runid, pup_relpath="wepp.nodb")
         wepp = Wepp.getInstance(wd)
-        from wepppy.nodb.core import forest
-        if forest.selected(wepp):
-            forest.require_installed(wepp)
+        from wepppy.nodb.wepp_binary_policy import require_execution_binary
+        require_execution_binary(wepp)
 
         recovered_roots = _recover_mixed_nodir_roots(wd, roots=("watershed",))
         if recovered_roots:
@@ -962,9 +960,8 @@ def run_wepp_watershed_rq(runid: str) -> Job:
         wd = get_wd(runid)
         clear_nodb_file_cache(runid, pup_relpath="wepp.nodb")
         wepp = Wepp.getInstance(wd)
-        from wepppy.nodb.core import forest
-        if forest.selected(wepp):
-            forest.require_installed(wepp)
+        from wepppy.nodb.wepp_binary_policy import require_execution_binary
+        require_execution_binary(wepp)
 
         recovered_roots = _recover_mixed_nodir_roots(wd, roots=("watershed",))
         if recovered_roots:
@@ -1119,9 +1116,8 @@ def run_wepp_watershed_noprep_rq(runid: str) -> Job:
 
         wd = get_wd(runid)
         wepp = Wepp.getInstance(wd)
-        from wepppy.nodb.core import forest
-        if forest.selected(wepp):
-            forest.require_installed(wepp)
+        from wepppy.nodb.wepp_binary_policy import require_execution_binary
+        require_execution_binary(wepp)
 
         _wait_for_wepp_unlock(wepp, runid=runid)
 

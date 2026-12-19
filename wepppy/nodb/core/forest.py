@@ -22,6 +22,10 @@ def selected(wepp):
 def require_installed(wepp):
     if not selected(wepp) or RELEASE not in wepp_runner.get_linux_wepp_bin_opts():
         raise ValueError("WEPP-Forest 1.2.1 is unavailable. Choose an installed WEPP Exec release.")
+    if any(mod in getattr(wepp, "mods", ()) for mod in ("swat", "ag_fields", "agfields")):
+        raise ValueError("Forest does not support SWAT recall or weighted AgFields routing")
+    if not getattr(wepp, "run_wepp_watershed", True):
+        raise ValueError("Native hillslope-only completion is unavailable")
     verify_pair(Path(wepp_runner.wepp_bin_dir))
 
 
