@@ -486,3 +486,49 @@ def test_proposed_forest_admission_and_engine_change(tmp_path):
     w.climate_instance = SimpleNamespace(is_single_storm=True)
     with pytest.raises(ValueError, match="continuous"):
         verify_submission(w, job, prepared=True)
+
+
+def test_forest_queue_uses_joined_outputs_once(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    from unittest.mock import Mock, call
+    from wepppy.nodb.core import forest
+    from wepppy.rq import wepp_rq_stage_post as stage
+
+    runs = project(tmp_path)
+    output = runs.parent / "output"
+    interchange = output / "interchange"
+    export = tmp_path / "export"
+    translator = SimpleNamespace(iter_wepp_sub_ids=lambda: [1], top=lambda wepp: 41)
+    wepp = SimpleNamespace(
+        wepp_bin=RELEASE, runs_dir=str(runs), output_dir=str(output), wd=str(tmp_path),
+        export_dir=str(export), run_wepp_watershed=True, report_return_periods=Mock(),
+        watershed_instance=SimpleNamespace(translator_factory=lambda: translator),
+    )
+    docs = Mock()
+    monkeypatch.setattr(stage, "get_current_job", lambda: SimpleNamespace(id="test"))
+    monkeypatch.setattr(stage, "get_wd", lambda _: str(tmp_path))
+    monkeypatch.setattr(stage.Wepp, "getInstance", lambda _: wepp)
+    monkeypatch.setattr(stage.StatusMessenger, "publish", Mock())
+    monkeypatch.setattr(stage, "generate_interchange_documentation", docs)
+    monkeypatch.setattr(stage, "request_catalog_refresh", Mock())
+    monkeypatch.setattr(stage, "wait_for_paths", Mock(side_effect=AssertionError))
+    monkeypatch.setattr(stage, "wait_for_path", Mock(side_effect=AssertionError))
+
+    forest.run_hills(wepp, 2)
+    stage._build_totalwatsed3_rq("test")
+    docs.assert_not_called()
+    forest.run_watershed(wepp)
+    ebe = interchange / "ebe_pw0.parquet"
+    original = ebe.read_bytes()
+    ebe.write_bytes(b"changed")
+    with pytest.raises(ValueError, match="watershed publication changed"):
+        stage._analyze_return_periods_rq("test")
+    wepp.report_return_periods.assert_not_called()
+    ebe.write_bytes(original)
+    stage._analyze_return_periods_rq("test")
+    docs.assert_called_once_with(interchange)
+    wepp.report_return_periods.assert_called_once_with(meoization=False, wait_for_inputs=False)
+    assert wepp.report_return_periods.return_value.export_tsv_summary.call_args_list == [
+        call(export / "return_periods.tsv"),
+        call(export / "return_periods_extraneous.tsv", extraneous=True),
+    ]
