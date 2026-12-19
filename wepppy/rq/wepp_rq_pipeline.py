@@ -40,8 +40,9 @@ def _enqueue(
     fork_options: dict[str, Any] = {}
     if meta is not None:
         fork_options["meta"] = dict(meta)
-    if "forest" in parent_job.meta:
-        fork_options.setdefault("meta", {})["forest"] = parent_job.meta["forest"]
+    for binding in ("forest", "pollutant_checkout"):
+        if binding in parent_job.meta:
+            fork_options.setdefault("meta", {})[binding] = parent_job.meta[binding]
     lineage = parent_job.meta.get("fork_failure")
     if isinstance(lineage, dict) and args and args[0] == lineage.get("target_runid"):
         from wepppy.rq.fork_failure import report_fork_failure
@@ -467,6 +468,8 @@ def enqueue_wepp_prep_only_pipeline(
     tasks: Any,
     timeout: int,
 ) -> Job:
+    from wepppy.nodb.core import forest
+    forest.bind_queue(parent_job, wepp, prepared=False, watershed_only=False)
     jobs0_hillslopes_prep: list[Job] = []
 
     if wepp.multi_ofe:

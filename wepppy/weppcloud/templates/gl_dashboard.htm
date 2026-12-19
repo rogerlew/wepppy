@@ -825,6 +825,9 @@
     margin: 0.5rem 0;
   }
   .gl-wq-controls select { max-width: 100%; }
+  .gl-pollutants { min-width: 0; }
+  .gl-pollutants .gl-wq-controls { grid-template-columns: minmax(0, 1fr); }
+  .gl-pollutants select { width: 100%; }
   .gl-scenario-selector {
     margin-top: 0.75rem;
   }
@@ -1013,6 +1016,8 @@
         <div class="gl-legends-panel__content" id="gl-legends-content">
           <div id="reference-overlay-legends" hidden></div>
           <div id="gl-wq-legend"></div>
+          <div id="gl-pollutant-hill-legend"></div>
+          <div id="gl-pollutant-channel-legend"></div>
           <p class="gl-legend-empty" id="gl-legend-empty">No layers visible</p>
         </div>
       </div>
@@ -1082,6 +1087,7 @@
       "climate": climate_context,
       "omniScenarios": omni_scenarios,
       "nativeWq": native_wq|default({}),
+      "pollutantTargets": pollutant_targets|default({}),
       "waterQualityTargets": water_quality_targets|default([]),
       "flowDuration": flow_duration|default(none),
       "omniContrasts": omni_contrasts,

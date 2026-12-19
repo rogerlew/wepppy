@@ -1304,6 +1304,9 @@ def _build_runs0_context(runid, config, playwright_load_all, fork_root=None):
     )
     management_wq = "weppwq" in mods_list and management_owns_wq(ron)
     show_weppwq = "weppwq" in mods_list and not management_wq and _feature_role_enabled("weppwq", playwright_load_all=False)
+    from wepppy.nodb.core.pollutants import editor_context
+
+    pollutant_editor = editor_context(wepp, [key for key, _ in wepp_bin_options if key not in disabled_wepp_bin_options])
     wq_controls = {}
     wq_binaries = []
     if show_weppwq:
@@ -1432,6 +1435,7 @@ def _build_runs0_context(runid, config, playwright_load_all, fork_root=None):
         wepp=wepp,
         wepp_bin_options=wepp_bin_options,
         forest_release=FOREST_RELEASE,
+        pollutant_editor=pollutant_editor,
         rhem=rhem,
         openet_ts=openet_ts,
         disturbed=disturbed,

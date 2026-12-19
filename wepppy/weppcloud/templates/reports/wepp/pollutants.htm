@@ -1,0 +1,96 @@
+{% extends "reports/_base_report.htm" %}
+{% block report_title %}Pollutant Report{% endblock %}
+{# Read the project's saved preferences without writing them on page load. #}
+{% block report_unitizer_bootstrap %}{% endblock %}
+{% block head_extras %}
+{{ super() }}
+<script src="{{ static_url('js/d3.js') }}" defer></script>
+<script src="{{ static_url('js/pollutant-report.js') }}" defer></script>
+{% endblock %}
+{% block report_content %}
+<header class="wc-stack">
+  <h1 class="wc-heading__title">Pollutant Report</h1>
+  <p class="wc-text-muted">WEPP tracks hillslope sources as independent tracers in water and sediment.
+    It does not simulate biogeochemical reactions or add pollutants from channel erosion.
+    {% if spatial %}This run uses hillslope-specific concentrations.{% endif %}
+    {% if examples|reject('none')|list %}Calibrate example concentrations with local measurements.{% endif %}
+    {% if examples.intersection(['NH4_N','PO4_P','Ca','Cl','Mg','K','Na','SO4_S']) %}
+    The Swedish field examples use subsurface drainage for lateral flow and omit baseflow and sediment.
+    {% endif %}
+    {% if 'TP' in examples and 'PO4_P' in examples %}Phosphate is part of total phosphorus. The examples come from different sources. Do not add their loads.{% endif %}
+    {% if examples.intersection(['As','Cd','Cr','Cu','Fe','Mn','Ni','Pb','Zn']) %}Trace element examples use burned soil as a proxy for exported sediment and omit dissolved transport. They cannot establish toxicity.{% endif %}
+  </p>
+</header>
+<section id="pollutant-plot" class="wc-panel wc-stack"
+         data-url="{{ url_for_run('wepp.query_pollutants', runid=runid, config=config) }}"
+         data-generation="{{ generation }}">
+  <h2 class="wc-heading__subtitle">Daily outlet results from hillslope sources</h2>
+  <div class="wc-inline pure-form">
+    <label>Constituent
+      <select id="pollutant-id">
+        {% for row in constituents %}
+        <option value="{{ row.id }}">{{ row.name }} ({{ row.id }}){% if row.edited %} · edited{% endif %}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Measure
+      <select id="pollutant-mode">
+        <option value="delivery">Delivery (kg/day)</option>
+        <option value="concentration">Concentration (mg/L)</option>
+      </select>
+    </label>
+  </div>
+  <div class="wc-inline">
+    {% for label, color, dash in [('Total','text',''), ('In water','link','7 4'), ('On sediment','positive','2 4')] %}
+    <label>
+      <input type="checkbox" checked data-series="{{ loop.index0 }}" data-color="var(--wc-color-{{ color }})" data-dash="{{ dash }}">
+      <svg width="30" height="10" aria-hidden="true"><path d="M0 5H30" stroke-width="3"
+           stroke="var(--wc-color-{{ color }})" stroke-dasharray="{{ dash or 'none' }}"></path></svg>
+      {{ label }}
+    </label>
+    {% endfor %}
+  </div>
+  <p class="wc-text-muted" id="pollutant-concentration" hidden>
+    Total includes sediment-bound mass. Concentration uses all water leaving the outlet. Gaps indicate days without flow.
+  </p>
+  <div id="pollutant-chart" style="min-width: 0"></div>
+  <div id="pollutant-readout" role="status"></div>
+  <p class="wc-text-muted">Drag across the overview or enter dates to change the displayed period.</p>
+  <div class="wc-inline pure-form">
+    <label>From <input id="pollutant-start" type="date"></label>
+    <label>Through <input id="pollutant-end" type="date"></label>
+    <button type="button" class="pure-button pure-button-secondary" id="pollutant-reset">Reset dates</button>
+  </div>
+</section>
+<section class="wc-panel wc-stack">
+  <h2 class="wc-heading__subtitle">Outlet delivery over the full simulation</h2>
+  <p class="wc-text-muted">{{ years|first }}–{{ years|last }} · {{ years|length }} calendar year{% if years|length != 1 %}s{% endif %}, including dry years.
+    Changing the graph dates leaves these totals unchanged.</p>
+  <div class="wc-table-wrapper">
+    <table class="wc-table wc-table--dense">
+      <thead>
+        <tr>
+          <th scope="col" rowspan="2">Constituent</th>
+          <th scope="colgroup" colspan="3">Annual average (<span id="pollutant-annual-unit">kg/yr</span>)</th>
+          <th scope="colgroup" colspan="3">Period total (<span id="pollutant-mass-unit">kg</span>)</th>
+        </tr>
+        <tr>
+          {% for label in ['In water', 'On sediment', 'Total'] * 2 %}<th scope="col">{{ label }}</th>{% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in constituents %}
+        <tr>
+          <th scope="row">{{ row.name }} ({{ row.id }}){% if row.edited %} · edited{% endif %}</th>
+          {% for unit, divisor in [('kg/yr', years|length), ('kg', 1)] %}
+            {% for value in totals[row.id] %}
+              <td data-pollutant-unit="{{ unit }}" data-value="{{ value / divisor }}">{{ "%.6g"|format(value / divisor) }}</td>
+            {% endfor %}
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

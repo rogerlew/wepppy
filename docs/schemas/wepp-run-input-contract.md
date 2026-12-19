@@ -259,3 +259,9 @@ upper/lower overrides, omission/clearing, MOFE/hourly eligibility, finite bounds
 and prepared-artifact requirements. Validate submitted overrides before other
 parser mutations. No other input default, routine toggle, authorization or
 persistence behavior changes. Implementation conformance pending its checkpoint.
+
+## Hillslope pollutants
+
+[POL-01](wepp-pollutants-contract.md), approved 2026-12-19 UTC. Implemented and locally validated. Validate the effective nested panel before mutation. Bind admitted settings through worker entry and distinguish preparation from checkout reuse.
+
+Confirm replacement of committed Bootstrap concentrations with `pollutants.replace_spatial` on v1, or the request-only `replace_pollutant_spatial` string on a switch away from v1. Reject confirmations on reuse paths.

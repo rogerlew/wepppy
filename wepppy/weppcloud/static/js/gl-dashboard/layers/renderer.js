@@ -14,6 +14,7 @@ export function createLayerRenderer({
   layerUtils,
   domRefs,
   waterQuality,
+  pollutants,
   yearSlider,
   deselectAllSubcatchmentOverlays,
   activateWeppYearlyLayer,
@@ -48,7 +49,17 @@ export function createLayerRenderer({
     getState, setValue, layerUtils, legendsContentEl, legendEmptyEl, soilColorForValue, constants, applyLayers,
   });
 
+  if (pollutants) {
+    pollutants.channel.toggle.addEventListener('change', () => {
+      if (!pollutants.channel.toggle.checked) return;
+      setValue('channelsVisible', true);
+      resetChannelGroups('pollutants');
+      applyLayers();
+    });
+  }
+
   function resetChannelGroups(exceptKey) {
+    if (exceptKey !== 'pollutants') pollutants?.deselect('channel');
     CHANNEL_GROUP_KEYS.forEach((key) => {
       if (key === exceptKey) return;
       const overlays = (getState()[key] || []).map((overlay) => ({
@@ -511,7 +522,7 @@ export function createLayerRenderer({
     const state = getState();
     const { rapCumulativeMode, weppStatistic } = state;
     layerListEl.innerHTML = '';
-    const sections = buildLayerSections(state, Boolean(waterQuality));
+    const sections = buildLayerSections(state, Boolean(waterQuality), Boolean(pollutants));
     if (!sections.length) {
       if (layerEmptyEl) {
         layerEmptyEl.hidden = false;
@@ -544,6 +555,19 @@ export function createLayerRenderer({
       summary.className = 'gl-layer-group';
       summary.textContent = section.title;
       details.appendChild(summary);
+
+      if (section.isPollutants) {
+        details.classList.add('gl-pollutants');
+        details.append(pollutants.controls);
+        for (const [view, label] of [[pollutants.hill, 'Hillslopes'], [pollutants.channel, 'Channels']]) {
+          const items = document.createElement('ul');
+          items.className = 'gl-layer-items';
+          appendLayerItem(items, view.toggle, label);
+          details.append(items, view.controls);
+        }
+        layerListEl.appendChild(details);
+        return;
+      }
 
       if (section.isWaterQuality) {
         const items = document.createElement('ul');

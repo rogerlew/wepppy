@@ -676,19 +676,23 @@ export function createLegendsPanel({
 
     const state = getState();
     const activeLayers = layerUtils.getActiveLayersForLegend();
-    const chemistry = document.getElementById('gl-wq-legend');
-    if (chemistry) chemistry.hidden = !state.subcatchmentsVisible || !chemistry.childElementCount;
+    const chemistry = ['gl-wq-legend', 'gl-pollutant-hill-legend', 'gl-pollutant-channel-legend']
+      .map(id => document.getElementById(id)).filter(Boolean);
+    for (const legend of chemistry) {
+      const visible = legend.id === 'gl-pollutant-channel-legend' ? state.channelsVisible : state.subcatchmentsVisible;
+      legend.hidden = !visible || !legend.childElementCount;
+    }
 
     const children = Array.from(contentEl.children);
     for (const child of children) {
-      if (child.id !== 'gl-legend-empty' && child.id !== 'gl-wq-legend' && child.id !== 'reference-overlay-legends') {
+      if (child.id !== 'gl-legend-empty' && !chemistry.includes(child) && child.id !== 'reference-overlay-legends') {
         child.remove();
       }
     }
 
     if (!activeLayers.length) {
       const references = document.getElementById('reference-overlay-legends');
-      if (emptyEl) emptyEl.style.display = (chemistry && !chemistry.hidden) || (references && !references.hidden) ? 'none' : '';
+      if (emptyEl) emptyEl.style.display = chemistry.some(item => !item.hidden) || (references && !references.hidden) ? 'none' : '';
       return;
     }
 

@@ -99,6 +99,7 @@ class Wepp(NoDbBase):
     _FROST_KFACTOR3_DEFAULT: ClassVar[float]
     _BASEFLOW_BFCOEFF_DEFAULT: ClassVar[float]
     phosphorus_opts: Incomplete
+    pollutants: dict[str, Any]
     p_surf_runoff_map: Incomplete
     p_lateral_flow_map: Incomplete
     p_baseflow_map: Incomplete

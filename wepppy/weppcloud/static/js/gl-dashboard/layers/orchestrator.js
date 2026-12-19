@@ -40,6 +40,7 @@ export function createDetectionController({
   monthLabels,
   onBaseScenarioDetected,
   isWaterQualityMapSelected,
+  isPollutantChannelSelected,
 }) {
   async function detectRasterLayers() {
     const result = await detectorModule.detectRasterLayers({
@@ -164,7 +165,7 @@ export function createDetectionController({
         for (const layer of nextLayers) {
           layer.visible = layer.key === prevVisible.key;
         }
-      } else if (getState().channelsVisible && !(hasWeppChannelSelection || hasWeppYearlyChannelSelection)) {
+      } else if (getState().channelsVisible && !(hasWeppChannelSelection || hasWeppYearlyChannelSelection || isPollutantChannelSelected?.())) {
         nextLayers[0].visible = true;
       }
       setState({

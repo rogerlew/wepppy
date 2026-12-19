@@ -236,3 +236,7 @@ Native candidate metadata must prove
 the corrected algorithm before publication. Version-1 envelopes, attempt
 visibility, permissions, atomicity and other report contracts remain unchanged.
 Implementation conformance was validated in WEPPpy `1ecf04735` with paired native release `54d0867`. Production deployment and historical regeneration remain separate actions.
+
+## Hillslope pollutants
+
+[POL-01](wepp-pollutants-contract.md), approved 2026-12-19 UTC. Implemented and locally validated. Bind pollutant data and labels to application publication identity including routed products and selected source inputs.

@@ -377,3 +377,69 @@ def test_malformed_rejection_preserves_real_inputs_and_valid_followup(admission,
         assert valid.status_code == 200, valid.text
         assert Wepp.load_detached(str(state.wd)).kslast == 0.03
         assert len(state.jobs) == 1
+
+
+def _pollutant_payload():
+    from wepp_runner.forest_release import RELEASE
+    return dict(wepp_bin=RELEASE, checkbox_hourly_seepage=True,
+                pollutants=dict(enabled=True, constituents=[
+                    dict(id="N", name="Nitrogen", surface_mg_l=0.5,
+                         lateral_mg_l=0, baseflow_mg_l=0, sediment_mg_kg=0)]))
+
+
+@pytest.mark.parametrize("admission", ["batch"], indirect=True)
+def test_pollutant_singleton_save_and_legacy_switch(admission):
+    a = admission
+    url = f"/api/runs/{a.runid}/cfg/run-wepp"
+    payload = _pollutant_payload()
+    with TestClient(a.app) as client:
+        def saved():
+            return Wepp.load_detached(str(a.wd)).pollutants
+        response = client.post(url, json=payload)
+        assert response.status_code == 200, response.text
+        assert saved()["constituents"][0]["id"] == "N"
+        assert saved()["enabled"] is True
+        before = _snapshot(a)
+        payload["pollutants"]["constituents"][0]["surface_mg_l"] = [1]
+        assert client.post(url, json=payload).status_code == 400
+        assert _snapshot(a) == before
+        assert client.post(url, json={"wepp_bin": "wepp_260803"}).status_code == 200
+        assert not saved()["enabled"] and saved()["constituents"][0]["id"] == "N"
+
+
+@pytest.mark.parametrize("endpoint", ENDPOINTS[3:] + ["run-wepp-watershed"])
+def test_reuse_rejects_panel_override_before_save(admission, endpoint):
+    a = admission
+    before = _snapshot(a)
+    with TestClient(a.app) as client:
+        response = client.post(f"/api/runs/{a.runid}/cfg/{endpoint}", json=_pollutant_payload())
+    assert response.status_code == 400 and not a.jobs
+    assert _snapshot(a) == before
+
+
+def test_confirm_switch_away_from_spatial_inputs(admission):
+    import subprocess
+    a = admission
+    url = f"/api/runs/{a.runid}/cfg/run-wepp"
+    panel = a.wd / "wepp/runs/p1.pollutants.toml"
+    panel.parent.mkdir(parents=True, exist_ok=True)
+    panel.write_text("# spatial edit retained on cancellation\n")
+    for args in (["init", "-b", "main"], ["add", "--force", str(panel)],
+                 ["-c", "user.name=fixture", "-c", "user.email=fixture@example.org", "commit", "-m", "inputs"]):
+        subprocess.run(["git", *args], cwd=a.wd, check=True, capture_output=True)
+    before = _snapshot(a)
+    payload = {"wepp_bin": "wepp_260803"}
+    with TestClient(a.app) as client:
+        response = client.post(url, json=payload)
+        assert response.status_code == 409, response.text
+        error = response.json()["error"]
+        assert error["code"] == "pollutants_spatial_confirmation_required"
+        token = error["details"]["replace_spatial"]
+        assert len(token) == 64
+        for value in ([token], "stale"):
+            response = client.post(url, json=dict(payload, replace_pollutant_spatial=value))
+            assert response.status_code == 400, response.text
+        assert before == _snapshot(a) and not a.jobs
+        response = client.post(url, json=dict(payload, replace_pollutant_spatial=token))
+        assert response.status_code == 200, response.text
+        assert token.encode() not in (a.wd / "wepp.nodb").read_bytes()

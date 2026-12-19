@@ -1,0 +1,21 @@
+{
+  "TP": ["Total phosphorus as P", 0.003, 0.004, 0.005, 1000.0],
+  "NO3_N": ["Nitrate as N", 0.5, 1.2, 0.8, 0.0],
+  "NH4_N": ["Ammonium as N", 0.32, 0.07, 0, 0],
+  "PO4_P": ["Phosphate as P", 0.09, 0.01, 0, 0],
+  "Ca": ["Calcium", 12, 55, 0, 0],
+  "Cl": ["Chloride", 8, 30, 0, 0],
+  "Mg": ["Magnesium", 2, 16, 0, 0],
+  "K": ["Potassium", 7, 11, 0, 0],
+  "Na": ["Sodium", 4, 28, 0, 0],
+  "SO4_S": ["Sulfate as S", 7, 76, 0, 0],
+  "As": ["Arsenic", 0, 0, 0, 1.75],
+  "Cd": ["Cadmium", 0, 0, 0, 0.135],
+  "Cr": ["Chromium", 0, 0, 0, 36.8],
+  "Cu": ["Copper", 0, 0, 0, 24.3],
+  "Fe": ["Iron", 0, 0, 0, 37700],
+  "Mn": ["Manganese", 0, 0, 0, 812.5],
+  "Ni": ["Nickel", 0, 0, 0, 16.8],
+  "Pb": ["Lead", 0, 0, 0, 27.7],
+  "Zn": ["Zinc", 0, 0, 0, 78.15]
+}

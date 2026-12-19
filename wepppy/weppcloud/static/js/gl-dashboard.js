@@ -23,6 +23,8 @@
     : `${ctx.sitePrefix || ''}/static/js/gl-dashboard/`;
   const moduleSuffix = scriptQuery || '';
 
+  let pollutantsModule;
+  let pollutants;
   let waterQualityModule;
   let waterQuality;
   let roadsModule;
@@ -51,6 +53,7 @@
 
   try {
     [
+      pollutantsModule,
       waterQualityModule,
       roadsModule,
       config,
@@ -76,6 +79,7 @@
       rapDataModule,
       openetDataModule,
     ] = await Promise.all([
+      Object.keys(ctx.pollutantTargets || {}).length ? import(`${moduleBase}ui/pollutants.js${moduleSuffix}`) : null,
       ctx.waterQualityTargets?.length ? import(`${moduleBase}ui/water-quality.js${moduleSuffix}`) : null,
       import(`${moduleBase}roads.js${moduleSuffix}`),
       import(`${moduleBase}config.js${moduleSuffix}`),
@@ -604,6 +608,7 @@
   function deselectAllSubcatchmentOverlays(options = {}) {
     const { skipApply = false, skipUpdate = false } = options;
     if (!options.selectWaterQuality) waterQuality?.deselect();
+    if (!options.selectPollutants) pollutants?.deselect('hill');
     const keys = [
       'landuseLayers',
       'soilsLayers',
@@ -756,7 +761,7 @@
       }
       timeseriesGraph && timeseriesGraph.clearHighlight();
     },
-    getTooltip: (info) => waterQuality?.tooltip(info) || roadsController?.tooltip(info) || layerUtils.formatTooltip(info),
+    getTooltip: (info) => pollutants?.tooltip(info) || waterQuality?.tooltip(info) || roadsController?.tooltip(info) || layerUtils.formatTooltip(info),
     onError: (error) => {
       console.error('gl-dashboard render error', error);
     },
@@ -826,7 +831,7 @@
       mapController.applyLayers([basemapController.getBaseLayer()]);
       return;
     }
-    const stack = layerUtils.buildLayerStack(basemapController.getBaseLayer(), waterQuality?.layer(), references?.layers());
+    const stack = layerUtils.buildLayerStack(basemapController.getBaseLayer(), waterQuality?.layer(), references?.layers(), pollutants);
     roadsController?.sync();
     const roadsLayer = roadsController?.layer();
     if (roadsLayer) stack.push(roadsLayer);
@@ -941,6 +946,10 @@
     throw new Error('gl-dashboard: graph controller module failed to load');
   }
 
+  pollutants = pollutantsModule?.createPollutants({
+    ctx, getState, subscribe, applyLayers, deck, viridisColor, rdbuColor,
+    deselectOtherLayers: () => deselectAllSubcatchmentOverlays({ selectPollutants: true }),
+  });
   waterQuality = waterQualityModule?.createWaterQuality({
     computeBoxStats: graphLoadersModule.computeBoxStats, scenarioColor: graphLoadersModule.scenarioColor,
     ctx, getState, subscribe, query: postQueryEngineForScenario, applyLayers, deck, viridisColor, rdbuColor,
@@ -1048,7 +1057,8 @@
     baseLayerDefs: BASE_LAYER_DEFS,
     rapBandLabels: RAP_BAND_LABELS,
     monthLabels: MONTH_LABELS,
-    isWaterQualityMapSelected: () => waterQuality?.isMapSelected(),
+    isWaterQualityMapSelected: () => waterQuality?.isMapSelected() || pollutants?.hill.toggle.checked,
+    isPollutantChannelSelected: () => pollutants?.channel.toggle.checked,
     onBaseScenarioDetected: (label) => setBaseScenarioLabel(label),
   });
 
@@ -1099,6 +1109,7 @@
   }
 
   const layerRenderer = createLayerRenderer({
+    pollutants,
     waterQuality,
     getState,
     setValue,
@@ -1466,6 +1477,7 @@
     catalogRetryEl.hidden = true;
     queryEngine.retryCatalogReadiness();
     waterQuality?.refreshMap();
+    pollutants?.refresh();
     const scenarioPath = getState().currentScenarioPath;
     const graphKey = getState().activeGraphKey;
     try {

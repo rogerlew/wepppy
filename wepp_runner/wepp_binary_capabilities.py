@@ -12,8 +12,68 @@ from .wepp_runner import (
     get_linux_wepp_bin_role_paths,
 )
 
-__all__ = ['read_binary_capabilities', 'get_binary_capabilities', 'get_compatible_wepp_bin_opts', 'binary_selection_revision', 'get_soil_input_capacity', 'read_soil_input_capacity']
+__all__ = ['get_pollutant_mode', 'pollutant_modes', 'read_binary_capabilities', 'get_binary_capabilities', 'get_compatible_wepp_bin_opts', 'binary_selection_revision', 'get_soil_input_capacity', 'read_soil_input_capacity']
 FEATURES = ('mofe_supported', 'single_user_defined_inputs_supported')
+
+
+# Positional releases already supporting the legacy adapter at the POL-01
+# checkpoint. A missing declaration on a new executable conveys no capability.
+_LEGACY_PHOSPHORUS = frozenset("""
+latest wepp_02a7043 wepp_050dd9d wepp_127f751 wepp_201e020 wepp_250915 wepp_251003 wepp_260319 wepp_260324
+wepp_260409 wepp_260414 wepp_260417 wepp_260418 wepp_260419 wepp_260420 wepp_260421 wepp_260421b
+wepp_260425 wepp_260426 wepp_260427 wepp_260428 wepp_260429 wepp_260430 wepp_260514 wepp_260515d_hill_c015
+wepp_260525 wepp_260606 wepp_260714 wepp_260723 wepp_260725 wepp_260726 wepp_260803 wepp_261010
+wepp_261021 wepp_261026 wepp_261029 wepp_261118 wepp_261121 wepp_261207 wepp_261210 wepp_2708301
+wepp_30ae9f7 wepp_31131a7 wepp_347f3bd wepp_4f63445 wepp_548fe07 wepp_57943e5 wepp_57afbc8 wepp_580097
+wepp_64bf5aa wepp_6714fc wepp_6e47b5a wepp_726fbd5 wepp_726fbd5_debug wepp_81fd281 wepp_8c6b313
+wepp_a557997 wepp_aa57a1d wepp_bcf2ac5 wepp_bd16b69 wepp_da205e9 wepp_da7e67f wepp_dbc4b57 wepp_dcc52a6
+wepp_de244d1 wepp_e4cdc93 wepp_eeaed4b wepp_reveg wepp_reveg_0b83dee wepp_reveg_1fcd1e8 wepp_reveg_2e59287
+wepp_reveg_447f8a9 wepp_reveg_4ada0c6 wepp_reveg_5acde3e wepp_reveg_8e0b643 wepp_reveg_a4a7678
+wepp_reveg_d3da1f6 wepp_reveg_d724fbd wepp_reveg_ea925d5
+""".split())
+
+
+def _pollutant_mode(features: dict, *, native: bool) -> str | None:
+    keys = {"pollutants_supported", "pollutants_version", "pollutants_hbp_schema", "phosphorus_txt_supported"}
+    if not keys.intersection(features):
+        return None
+    legacy = features.get("phosphorus_txt_supported", False)
+    if (features.get("pollutants_supported", False) is False and type(legacy) is bool
+            and not {"pollutants_version", "pollutants_hbp_schema"}.intersection(features)):
+        return "legacy" if legacy and not native else "none"
+    if (native and features.get("pollutants_supported") is True
+            and features.get("phosphorus_txt_supported") is False
+            and type(features.get("pollutants_version")) is int and features["pollutants_version"] == 1
+            and features.get("pollutants_hbp_schema") == "2.3" and features.get("hbp_supported") is True):
+        return "v1"
+    raise ValueError("Unsupported WEPP pollutant declaration")
+
+
+def _installed_mode(binary_id: str) -> str:
+    modes = []
+    _read_release_capabilities(*get_linux_wepp_bin_role_paths(binary_id), modes=modes)
+    if modes[0] != modes[1]:
+        raise ValueError("WEPP pollutant declarations disagree")
+    return modes[0] or ("legacy" if binary_id in _LEGACY_PHOSPHORUS else "none")
+
+
+def get_pollutant_mode(binary_id: str) -> str:
+    """Resolve the pollutant adapter separately from the boolean selection API."""
+    if binary_id not in get_linux_wepp_bin_opts():
+        raise ValueError("WEPP executable is unavailable")
+    return _installed_mode(binary_id)
+
+
+def pollutant_modes(choices) -> dict[str, str]:
+    """One broken optional release must not prevent the run page loading."""
+    installed = set(get_linux_wepp_bin_opts())
+    result = {}
+    for name in choices:
+        try:
+            result[name] = _installed_mode(name) if name in installed else "unavailable"
+        except (ValueError, OSError):
+            result[name] = "unavailable"
+    return result
 
 
 def read_binary_capabilities(watershed_path: str, hillslope_path: str) -> dict[str, bool]:
@@ -28,7 +88,7 @@ def read_soil_input_capacity(watershed_path: str, hillslope_path: str) -> int:
     return capacity
 
 
-def _read_release_capabilities(watershed_path: str, hillslope_path: str):
+def _read_release_capabilities(watershed_path: str, hillslope_path: str, *, modes=None):
     """Validate boolean features and integer input capacity in one metadata read."""
     declarations = []
     formats = []
@@ -41,6 +101,8 @@ def _read_release_capabilities(watershed_path: str, hillslope_path: str):
         try:
             raw = sidecar.read_text(encoding='utf-8')
         except FileNotFoundError:
+            if modes is not None:
+                modes.append(None)
             declarations.append(dict.fromkeys(FEATURES))
             formats.append(False)
             releases.append(None)
@@ -70,6 +132,8 @@ def _read_release_capabilities(watershed_path: str, hillslope_path: str):
             if (features.get("run_file_format") != "toml" or type(features.get("run_file_version")) is not int
                     or features["run_file_version"] != 1 or features.get("run_file_schemas") != SCHEMAS):
                 raise ValueError("Unsupported WEPP run file declaration")
+        if modes is not None:
+            modes.append(_pollutant_mode(features, native=native))
         identity = _collect_binary_identity(executable)
         if identity['binary_identity_status'] != 'ok' or payload.get('sha256') != identity['binary_sha256']:
             raise ValueError(f'WEPP release sidecar sha256 does not match executable: {sidecar}')

@@ -1,0 +1,86 @@
+{% import "controls/_pure_macros.html" as ui -%}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WEPP Advanced Options · Pollutants</title>
+  {% for sheet in ['vendor/purecss/pure-min.css', 'vendor/purecss/grids-responsive-min.css', 'css/ui-foundation.css', 'css/themes/all-themes.css'] %}
+  <link rel="stylesheet" href="../../../../wepppy/weppcloud/static/{{ sheet }}">
+  {% endfor %}
+  <style>
+    #wepp_pollutants_options .scenario-item__inputs { grid-template-columns: minmax(0, 1fr); }
+    #wepp_pollutants_options .wc-field__input-row > input { min-width: 0; flex: 1 1 0; }
+    @media (max-width: 768px) {
+      /* Match the climate control when Pure stacks form labels. */
+      #wepp_pollutants_options .wc-choice { display: flex; }
+      #constituents { padding-inline: 0; }
+      #wepp_pollutants_options .wc-card__body { padding-inline: var(--wc-space-sm); }
+      #wepp_pollutants_options .wc-field__unit { flex-basis: auto; width: auto; }
+      #wepp_pollutants_options .scenario-item__body,
+      #wepp_pollutants_options .wc-field__inline-row { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+<main class="wc-container">
+<form class="wc-control__form pure-form" onsubmit="return false">
+  <div class="wc-stack" data-wepp-advanced>
+    {% call ui.collapsible_card("Pollutants", expanded=True, card_id="wepp_pollutants_options") %}
+      {{ ui.checkbox_field("checkbox_run_pollutants", "Run pollutants", checked=False,
+                           attrs={"class": "disable-readonly"}) }}
+      <p class="wc-text-muted">WEPP tracks each constituent independently as a tracer in water and sediment. It does not simulate biogeochemical reactions. Calibrate the examples with local measurements. Lateral flow includes tile drainage. Zero excludes a pathway.
+        <span id="phosphate-note" hidden>Phosphate is part of total phosphorus. These examples use different sources. Do not add their loads.</span>
+        <span id="soil-note" hidden>These trace element examples use burned soil as a proxy for sediment and exclude dissolved transport.</span></p>
+      <div class="wc-card">
+        <div class="wc-card__body wc-stack">
+          <div id="constituents" class="wc-stack"></div>
+          <div class="omni-scenario-actions">
+            <div class="omni-scenario-actions__buttons">
+              <button id="add" type="button" class="pure-button pure-button-secondary disable-readonly">Add constituent</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endcall %}
+  </div>
+</form>
+<template id="constituent">
+  <div class="scenario-item wc-card wc-card--subtle">
+    <div class="wc-card__body scenario-item__body">
+      <div class="scenario-item__inputs">
+        <div class="wc-field scenario-item__field">
+          <label class="wc-field__label" for="choice">Constituent</label>
+          <select class="wc-field__control disable-readonly" id="choice">
+            <option value="">Select constituent</option>
+            {% for key, values in examples.items() %}
+            <option value="{{ key }}" {% if key in soil_ids %}data-soil {% endif %}data-values='{{ values | tojson }}'>{{ values[0] }} ({{ key }})</option>
+            {% endfor %}
+            <option value="custom">Custom</option>
+          </select>
+        </div>
+      </div>
+      <div class="scenario-item__actions">
+        <button type="button" class="pure-button button-error disable-readonly">Remove</button>
+      </div>
+      <div class="scenario-item__filters" hidden>
+        <div data-custom hidden>
+          {{ ui.text_field("id", "Constituent ID", extra_control_class="disable-readonly") }}
+          {{ ui.text_field("name", "Constituent name", extra_control_class="disable-readonly") }}
+        </div>
+        {% for key, label, unit in [
+          ("surface_mg_l", "Surface runoff concentration", "mg/L"),
+          ("lateral_mg_l", "Subsurface lateral flow concentration", "mg/L"),
+          ("baseflow_mg_l", "Baseflow concentration", "mg/L"),
+          ("sediment_mg_kg", "Sediment concentration", "mg/kg")] %}
+          {{ ui.numeric_field(key, label, unit_label=unit, min=0, extra_control_class="disable-readonly",
+                              attrs={"step":"any", "inputmode":"decimal"}) }}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</template>
+</main>
+<script src="control.js"></script>
+</body>
+</html>

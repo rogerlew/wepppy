@@ -493,6 +493,8 @@ async def run_wepp_npprep(runid: str, config: str, request: Request) -> JSONResp
     try:
         payload = await parse_request_payload(request, boolean_fields=WEPP_BOOLEAN_FIELDS,
                                               blank_false_fields={field for field in WEPP_BOOLEAN_FIELDS if not field.startswith("checkbox_") and field != "delete_after_interchange"})
+        if "pollutants" in payload or "replace_pollutant_spatial" in payload:
+            return error_response("Prepared pollutant files control runs without preparation.", status_code=400)
         validate_wepp_payload(payload)
     except WeppRunPayloadValidationError as exc:
         return error_response(str(exc), status_code=400, code=exc.code, details=exc.details)
@@ -580,6 +582,8 @@ async def run_wepp_watershed_noprep(runid: str, config: str, request: Request) -
     try:
         payload = await parse_request_payload(request, boolean_fields=WEPP_BOOLEAN_FIELDS,
                                               blank_false_fields={field for field in WEPP_BOOLEAN_FIELDS if not field.startswith("checkbox_") and field != "delete_after_interchange"})
+        if "pollutants" in payload or "replace_pollutant_spatial" in payload:
+            return error_response("Prepared pollutant files control runs without preparation.", status_code=400)
         validate_wepp_payload(payload)
     except WeppRunPayloadValidationError as exc:
         return error_response(str(exc), status_code=400, code=exc.code, details=exc.details)

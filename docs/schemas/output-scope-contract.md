@@ -285,3 +285,7 @@ may live under `wepp/roads/history/` and are not current output-scope fallbacks.
 Old beta output files require prepare/run recovery, not compatibility admission.
 Baseline reports, ordinary absent Roads projects and existing authorization remain
 unchanged. Current-result reads return the contracted 409 when unavailable.
+
+## Hillslope pollutants
+
+[POL-01](wepp-pollutants-contract.md), approved 2026-12-19 UTC. Implemented and locally validated. Serve only authorized complete pollutant generations in the requested project, scenario or contrast. No fallback across scopes. Use baseline output_scope only and retain existing rejection of invalid or Roads scope for these results. Resolve Omni children separately as authorized run targets. Never accept child names as output_scope.

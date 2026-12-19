@@ -41,8 +41,25 @@ class WeppInputParser:
             requested_binary = next((item for item in requested_binary if item not in (None, "")), None)
         validate_project_wepp_binary_selection(wepp, requested_binary)
         require_wepp_input_policy(wepp, binary=requested_binary)
+        from wepp_runner.forest_release import RELEASE
+        effective = requested_binary or getattr(wepp, "wepp_bin", None)
+        from .pollutants import legacy_phosphorus
+        legacy = legacy_phosphorus(effective)
+        if not legacy:
+            from .forest import reject_legacy_phosphorus
+            reject_legacy_phosphorus(kwds)
+        if "pollutants" in kwds:
+            from .pollutants import resolve
+            if effective != RELEASE:
+                raise ValueError("Choose a pollutant-capable WEPP executable.")
+            panel = resolve(wepp, kwds)
+            panel.pop("replace_spatial", None)
+            wepp.pollutants = panel
+        elif effective != RELEASE and isinstance(getattr(wepp, "pollutants", None), dict):
+            wepp.pollutants = dict(wepp.pollutants, enabled=False)
         wepp.baseflow_opts.parse_inputs(kwds)
-        wepp.phosphorus_opts.parse_inputs(kwds)
+        if legacy:
+            wepp.phosphorus_opts.parse_inputs(kwds)
         if hasattr(wepp, "tcr_opts"):
             wepp.tcr_opts.parse_inputs(kwds)
 

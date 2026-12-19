@@ -2,6 +2,8 @@
 
 WEPP-WQ is the water-quality version of the Water Erosion Prediction Project. It estimates how much nitrogen and phosphorus leaves a hillslope in runoff, travels with eroded sediment, or moves below the soil profile. Use it to compare how a change in management affects those losses over several years. The results describe the modeled hillslope. Estimating concentrations at a stream monitoring station also requires flow, routing, and observations.
 
+For hillslope delivery to the watershed outlet under fixed concentration assumptions, see [Pollutants](wepp-pollutants.md). Pollutants and WEPP-WQ calculate nitrogen and phosphorus independently. Adding their results can double-count a load.
+
 ## Palouse Agriculture
 
 In a **Palouse Agriculture** project, the crop treatment you select in **Landuse** supplies the fertilizer schedule. Run the project, then use **Omni Scenarios → Agriculture** to compare treatments. Both Palouse Agriculture presets use **wepp_forest_rs_261219** and prepare schema 1 TOML inputs. For an existing project with a retired beta selection, choose **wepp_forest_rs_261219** under **WEPP Advanced Options → WEPP Exec**. Rerun the hillslopes and watershed together before comparing scenarios. The Palouse guide walks you through a wheat–legume comparison and shows how to read the cost and nutrient results. [Compare rotations, tillage, and nitrogen rates in Palouse Agriculture](../../../../nodb/mods/palouse_ag/ENDUSER.md)

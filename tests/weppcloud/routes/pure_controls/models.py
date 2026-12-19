@@ -378,6 +378,31 @@ def test_wepp_control_renders_core_run_and_lifecycle_contract(mutable_jinja_env:
     assert 'id="hint_run_wepp"' in rendered
     assert 'id="wepp_status_panel"' in rendered
     assert 'id="wepp_stacktrace_panel"' in rendered
+    assert 'id="wepp_phosphorus_options"' in rendered
+
+    from wepppy.nodb.core.pollutants import editor_context
+    from wepp_runner.forest_release import RELEASE
+    wepp = TemplateValue()
+    wepp.wepp_bin = RELEASE
+    wepp.pollutants = {"enabled": False, "constituents": [{"id": "x", "name": "<example>"}]}
+    editor = editor_context(wepp, [RELEASE, "wepp_261210", "missing"])
+    assert editor["modes"] == {RELEASE: "v1", "wepp_261210": "legacy", "missing": "unavailable"}
+    rendered = template.render(
+        wepp=wepp, soils=TemplateValue(), ron=SimpleNamespace(mods=set()), pollutant_editor=editor,
+        watershed=SimpleNamespace(clip_hillslopes=False, clip_hillslopes_configured=False, clip_hillslope_length=0),
+        wepp_bin_options=[(RELEASE, RELEASE), ("wepp_261210", "WEPP 261210")],
+        swat=False, reveg=False,
+    )
+    assert re.search(r'id="wepp_phosphorus_options"[^>]*hidden', rendered)
+    assert not re.search(r'id="wepp_pollutants_options"[^>]*hidden', rendered)
+    assert re.search(r'id="checkbox_run_pollutants"[^>]*class="disable-readonly"', rendered)
+    assert "data-pollutant-remove" in rendered and "data-pollutant-delete" not in rendered
+    assert "Select constituent for deletion" not in rendered
+    assert "Select constituent" in rendered and "Custom" in rendered and "pollutants.toml" not in rendered
+    assert "<example>" not in rendered
+    wepp.pollutants = {"enabled": True, "constituents": "hostile"}
+    invalid = editor_context(wepp, [RELEASE])
+    assert invalid["invalid"] and invalid["panel"] == {"enabled": False, "constituents": []}
 
 
 @pytest.mark.routes

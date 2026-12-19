@@ -116,8 +116,9 @@ class WeppPrepService:
         else:
             wepp._remove_frost()
 
-        wepp._check_and_set_phosphorus_map()
-        wepp._prep_phosphorus()
+        if not forest.selected(wepp):
+            wepp._check_and_set_phosphorus_map()
+            wepp._prep_phosphorus()
 
         if (baseflow is None and wepp.run_baseflow) or baseflow:
             wepp._check_and_set_baseflow_map()
