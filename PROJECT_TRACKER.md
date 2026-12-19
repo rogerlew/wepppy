@@ -1,4 +1,4 @@
-Active — [Responsive Browse directory counts](docs/work-packages/20261219_browse_async_counts/package.md).
+Verified locally — [Responsive Browse directory counts](docs/work-packages/20261219_browse_async_counts/package.md).
 
 Closed 2026-12-19 UTC — [WEPP-Forest Rust integration](docs/work-packages/20261217_wepp_forest_rs/package.md). WEPP Exec, Builder, regular projects and WEPP-WQ verified on Forest. [Quiet execution, routing threads and publication fixes](docs/work-packages/20261217_wepp_forest_rs/artifacts/20261219_publication_review.md) verified in isolation. Deployment held at f08d09da6.
 

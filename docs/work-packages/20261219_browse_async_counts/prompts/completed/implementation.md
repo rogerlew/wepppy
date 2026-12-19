@@ -10,8 +10,8 @@ such as climate.
 ## Progress
 
 - [x] 2026-12-19 18:37 UTC: identified gating scans and drafted the contract.
-- [ ] Review and commit the contract before implementation.
-- [ ] Separate child counts, offload scans, exercise routes and browser, review.
+- [x] 2026-12-19 18:52 UTC: Review and commit the contract before implementation.
+- [x] 2026-12-19 19:04 UTC: Separate child counts, offload scans, exercise routes and browser, review.
 
 ## Surprises & Discoveries
 
@@ -46,7 +46,7 @@ the change. No data migration or cleanup of production runs is needed.
 
 ## Outcomes & Retrospective
 
-Implementation pending. Initial plan records the observed stall and scope.
+Local implementation and review complete. See the final outcome below.
 
 ## Transport comparison update (2026-12-19 18:42 UTC)
 
@@ -65,3 +65,14 @@ transport experiment. Replace the buffered JSON step above with streaming
 complete records as counts finish. Test three active scans per worker
 across simultaneous requests, cancellation, early browser updates through
 Caddy and the 100-row batch page. Scope is local implementation and review.
+
+## Final outcome and retrospective
+
+2026-12-19 UTC. The completed change uses one streamed response and a
+dedicated count pool. The proxy trial exposed that a successful write
+did not prove the client remained connected. Checking disconnect before
+refill corrected the 100-folder trial. The shared per-process limit leaves
+primary navigation available during a stalled count. Both reviews passed
+after correcting hidden-entry handling and selecting authority by matched
+route. See ../../tracker.md for commands, results and full-suite limitations.
+No production rollout took place.

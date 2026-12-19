@@ -168,7 +168,7 @@ retained evidence are in the integration contract's temporary retention section.
 
 ## Deferred directory counts
 
-Status (2026-12-19): approved direction, implementation and deployment pending.
+Status (2026-12-19): implemented and verified locally. Deployment pending.
 
 HTML listings MUST deliver usable links, file sizes, ordering, filtering, page
 totals and navigation without waiting for child scans. Optional directory

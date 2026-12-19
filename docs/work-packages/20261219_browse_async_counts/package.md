@@ -13,3 +13,11 @@ for the comparison against simpler approaches and review evidence.
 Complexity budget covers one NDJSON representation of the existing GET,
 a worker-local three-thread limit, browser fetch and existing proxy. No new
 service, dependencies, storage, job queue or routing changes.
+
+## Outcome
+
+Local implementation and independent reviews completed 2026-12-19 UTC.
+The [tracker](tracker.md) retains transport measurements, access and
+cancellation corrections, validation limits and links to both reviews.
+The decision is recorded in docs/schemas/browse-filesystem-contract.md
+under Deferred directory counts. Production rollout remains separate.

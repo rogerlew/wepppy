@@ -817,3 +817,262 @@ def test_native_csv_actual_routes(tmp_path, load_run_browse, monkeypatch, native
     else:
         assert response.json()['error']['code'] == 'no_rows_matched_filter'
     assert not list(native_csv_converter.root.glob('slot-[01]'))
+
+
+def _counts(response):
+    assert response.status_code == 200
+    assert response.headers["content-type"] == "application/x-ndjson"
+    assert response.headers["cache-control"] == "private, no-store"
+    assert not response.content or response.content.endswith(b"\n")
+    records = [json.loads(line) for line in response.iter_lines()]
+    return {item["name"]: item["count"] for item in records}
+
+
+def test_browse_defers_counts_and_uses_same_page(tmp_path, load_run_browse, monkeypatch):
+    from urllib.parse import quote
+    from wepppy.microservices.browse import listing
+
+    name = 'a #<日本語>%&"'
+    _write_file(tmp_path / name / 'legacy.pickle')
+    _write_file(tmp_path / name / '.hidden')
+    (tmp_path / 'b').mkdir()
+    _write_file(tmp_path / 'climate' / 'inner' / 'sample.cli')
+    _write_file(tmp_path / 'file.txt')
+    browse = load_run_browse({'output-safe': tmp_path}, SITE_PREFIX='/weppcloud')
+    monkeypatch.setattr(browse, 'MAX_FILE_LIMIT', 2)
+
+    async def unexpected_count(*args, **kwargs):
+        pytest.fail("HTML must not call the eager Files API counter")
+
+    monkeypatch.setattr(listing, "get_total_items", unexpected_count)
+    with TestClient(browse.create_app()) as client:
+        page = client.get(_OUTPUT_BASE)
+        key = quote(name, safe="")
+        assert f'data-directory-count="{key}"' in page.text
+        assert f'href="{_OUTPUT_BASE}{key}/"' in page.text
+        assert _counts(client.get(_OUTPUT_BASE + '?_browse_counts=1')) == {key: 1, 'b': 0}
+        assert _counts(client.get(_OUTPUT_BASE + '?page=2&_browse_counts=1')) == {'climate': 1}
+        assert _counts(client.get(_OUTPUT_BASE + '?order=desc&sort=name&_browse_counts=1')) == {
+            'climate': 1, 'b': 0,
+        }
+        assert _counts(client.get(_OUTPUT_BASE + 'a*?_browse_counts=1')) == {key: 1}
+        assert _counts(client.get(_OUTPUT_BASE + 'climate/?_browse_counts=1')) == {'inner': 1}
+        assert client.get(_OUTPUT_BASE + 'file.txt?_browse_counts=1').status_code == 400
+        assert client.get(_OUTPUT_BASE + 'climate/inner/sample.cli?_browse_counts=1').status_code == 400
+        assert 'text/html' in client.get(_OUTPUT_BASE + '?_browse_counts=no').headers['content-type']
+
+
+def test_browse_counts_protect_private_and_replaced_children(tmp_path, load_run_browse, monkeypatch):
+    root = tmp_path / 'root'
+    _write_file(root / 'roads' / 'vector_upload_attempts' / 'private.upload')
+    _write_file(root / 'roads' / 'public.csv')
+    _write_file(root / '_logs' / 'events')
+    _write_file(root / 'archives' / 'private' / 'archive.zip')
+    _write_file(root / 'outside-link-target' / 'exceptions.log')
+    _write_file(tmp_path / 'other' / 'secret')
+    (root / 'escape').symlink_to(tmp_path / 'other', target_is_directory=True)
+    (root / 'roads' / 'alias').symlink_to(root / 'archives' / 'private')
+    (root / 'swapped').mkdir()
+    browse = load_run_browse({'output-safe': root}, SITE_PREFIX='/weppcloud')
+    original = browse.get_page_entries
+
+    async def swap_after_listing(*args, **kwargs):
+        result = await original(*args, **kwargs)
+        if not (root / 'swapped').is_symlink():
+            (root / 'swapped').rmdir()
+            (root / 'swapped').symlink_to(tmp_path / 'other', target_is_directory=True)
+        return result
+
+    monkeypatch.setattr(browse, 'get_page_entries', swap_after_listing)
+    with TestClient(browse.create_app()) as client:
+        counts = _counts(client.get(_OUTPUT_BASE + '?_browse_counts=1'))
+        assert counts == {'roads': 1, 'archives': 0, 'outside-link-target': 0}
+        assert _counts(client.get(_OUTPUT_BASE + 'roads/*?_browse_counts=1')) == {}
+        assert client.get(_OUTPUT_BASE + 'escape/?_browse_counts=1').status_code == 403
+        assert client.get(_OUTPUT_BASE + '_logs/?_browse_counts=1').status_code == 403
+        assert client.get(_OUTPUT_BASE + 'roads/vector_upload_attempts/?_browse_counts=1').status_code == 403
+
+
+def test_batch_counts_only_current_page(tmp_path, load_browse):
+    for index in range(101):
+        (tmp_path / 'example' / 'runs' / f'r{index:03d}').mkdir(parents=True)
+    browse = load_browse(SITE_PREFIX='/weppcloud', BATCH_RUNNER_ROOT=str(tmp_path))
+    url = '/weppcloud/batch/example/browse/runs/?_browse_counts=1'
+    with TestClient(browse.create_app()) as client:
+        assert len(_counts(client.get(url))) == 100
+        assert _counts(client.get(url + '&page=2')) == {'r100': 0}
+
+
+def test_browse_blocked_nodir_does_not_hold_navigation(tmp_path, load_run_browse, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Event
+
+    _write_file(tmp_path / "climate" / "rain.cli")
+    browse = load_run_browse({"output-safe": tmp_path}, SITE_PREFIX="/weppcloud")
+    entered, release = Event(), Event()
+    original = browse.nodir_listdir
+
+    def pause_climate(target):
+        entered.set()
+        assert release.wait(10)
+        return original(target)
+
+    monkeypatch.setattr(browse, "nodir_listdir", pause_climate)
+    with TestClient(browse.create_app()) as client, ThreadPoolExecutor(2) as pool:
+        climate = pool.submit(client.get, _OUTPUT_BASE + "climate/")
+        try:
+            assert entered.wait(3)
+            root = pool.submit(client.get, _OUTPUT_BASE).result(timeout=3)
+            assert 'data-directory-count="climate"' in root.text
+        finally:
+            release.set()
+        assert "rain.cli" in climate.result().text
+
+
+def test_browse_concurrent_streams_release_queued_work_on_disconnect():
+    import asyncio
+    from threading import Event, Lock
+    from wepppy.microservices.browse.counts import _records
+
+    started = []
+    full, release = Event(), Event()
+    lock = Lock()
+
+    def block(name):
+        with lock:
+            started.append(name)
+            if len(started) == 3:
+                full.set()
+        assert release.wait(10)
+        return 1
+
+    async def check():
+        first = asyncio.create_task(anext(_records(["a", "b", "c", "d"], block)))
+        assert await asyncio.to_thread(full.wait, 3)
+        first.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await first
+        # Disconnecting cannot free a slot still executing blocking I/O.
+        second = asyncio.create_task(anext(_records(["e", "f", "g"], block)))
+        try:
+            await asyncio.sleep(0.05)
+            assert sorted(started) == ["a", "b", "c"]
+            second.cancel()
+            with pytest.raises(asyncio.CancelledError):
+                await second
+            # Give the event loop a turn to cancel wrapped executor futures.
+            await asyncio.sleep(0)
+        finally:
+            release.set()
+        assert [json.loads(row) async for row in _records(["last"], block)] == [{"name": "last", "count": 1}]
+        assert sorted(started) == ["a", "b", "c", "last"]
+
+    try:
+        asyncio.run(check())
+    finally:
+        release.set()
+
+
+def test_browse_counts_emit_ready_rows_before_slow_sibling():
+    import asyncio
+    from threading import Event
+    from wepppy.microservices.browse.counts import _records
+
+    release = Event()
+
+    def count(name):
+        if name == "slow":
+            assert release.wait(10)
+        return 2
+
+    async def check():
+        records = _records(["slow", "fast"], count)
+        try:
+            row = await asyncio.wait_for(anext(records), timeout=3)
+            assert json.loads(row) == {"name": "fast", "count": 2}
+        finally:
+            release.set()
+        assert json.loads(await anext(records)) == {"name": "slow", "count": 2}
+        await records.aclose()
+
+    asyncio.run(check())
+
+
+def test_browse_counts_check_alias_descendants_and_root_role(tmp_path, load_run_browse, monkeypatch):
+    from wepppy.microservices.browse.auth import AuthContext
+
+    _write_file(tmp_path / '_pups' / 'omni' / 'contrasts' / 'vector_upload_attempts' / 'evidence')
+    _write_file(tmp_path / '_logs' / 'events')
+    _write_file(tmp_path / '_logs' / '.hidden')
+    (tmp_path / 'alias').symlink_to(tmp_path / '_pups' / 'omni', target_is_directory=True)
+    browse = load_run_browse({'output-safe': tmp_path}, SITE_PREFIX='/weppcloud')
+    with TestClient(browse.create_app()) as client:
+        url = _OUTPUT_BASE + 'alias/?_browse_counts=1'
+        assert _counts(client.get(url)) == {'contrasts': 0}
+        root = AuthContext(claims={}, token_class='user', roles=frozenset({'root'}))
+        monkeypatch.setattr(browse, 'authorize_run_request', lambda *args, **kwargs: root)
+        assert _counts(client.get(url)) == {'contrasts': 1}
+        assert _counts(client.get(_OUTPUT_BASE + '?_browse_counts=1'))['_logs'] == 1
+
+
+def test_browse_counts_use_route_authority_not_config(tmp_path, load_run_browse, monkeypatch):
+    root = tmp_path / "project"
+    _write_file(root / "archives" / "private" / "file.parquet")
+    (root / "alias.parquet").symlink_to(root / "archives" / "private" / "file.parquet")
+    browse = load_run_browse(
+        {"project": root, "parent;;omni;;child": root}, SITE_PREFIX="/weppcloud",
+        BATCH_RUNNER_ROOT=str(tmp_path),
+    )
+    monkeypatch.setattr(browse, "can_access_batch_sensitive_vector", lambda context, name: True)
+    monkeypatch.setattr(browse, "can_access_run_sensitive_vector", lambda context, runid: runid == "parent")
+    with TestClient(browse.create_app()) as client:
+        url = "/weppcloud/runs/project/batch/browse/"
+        assert _counts(client.get(url + "?_browse_counts=1")) == {"archives": 0}
+        assert "private/" not in client.get(url + "archives/").text
+        assert client.get(url + "alias.parquet").status_code == 403
+        assert client.get(url.replace("/browse/", "/schema/") + "alias.parquet").status_code == 403
+        for url in ("/weppcloud/batch/project/browse/", "/weppcloud/runs/parent;;omni;;child/cfg/browse/"):
+            assert _counts(client.get(url + "?_browse_counts=1")) == {"archives": 1}
+
+
+def test_browse_disconnect_without_send_error_stops_refill():
+    """ASGI may report a disconnect while writes still succeed."""
+    import asyncio
+    from wepppy.microservices.browse.counts import _records
+
+    started = []
+
+    def count(name):
+        started.append(name)
+        return 0
+
+    async def check():
+        left = False
+
+        async def disconnected():
+            return left
+
+        records = _records(["a", "b", "c", "d", "e"], count, disconnected=disconnected)
+        await anext(records)
+        left = True
+        async for _ in records:
+            pass
+
+    asyncio.run(check())
+    assert started and set(started) <= {"a", "b", "c"}
+
+
+def test_browse_slow_diagnostics_use_relative_path(tmp_path, load_run_browse, monkeypatch, caplog):
+    from wepppy.microservices.browse import counts, flow
+
+    _write_file(tmp_path / "dem" / "tiles" / "a.tif")
+    browse = load_run_browse({"output-safe": tmp_path}, SITE_PREFIX="/weppcloud")
+    monkeypatch.setattr(flow, "monotonic", iter([0, 6]).__next__)
+    monkeypatch.setattr(counts, "monotonic", iter([1, 8]).__next__)
+    with TestClient(browse.create_app()) as client:
+        response = client.get(_OUTPUT_BASE + "dem/?_browse_counts=1&unrelated=private-value")
+        assert _counts(response) == {"tiles": 1}
+    assert "run='output-safe' directory='dem' phase=listing elapsed=6.000s" in caplog.text
+    assert "run='output-safe' directory='dem/tiles' phase=count elapsed=7.000s" in caplog.text
+    assert str(tmp_path) not in caplog.text
+    assert "private-value" not in caplog.text

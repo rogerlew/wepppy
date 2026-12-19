@@ -73,7 +73,7 @@ from os.path import exists as _exists
 from os.path import abspath, basename
 
 import gzip
-from functools import lru_cache
+from functools import cache, lru_cache
 from pathlib import Path
 from datetime import datetime
 from http import HTTPStatus
@@ -112,6 +112,7 @@ from wepppy.microservices.browse.auth import (
     BrowseAuthError,
     RUN_ALLOWED_TOKEN_CLASSES,
     USER_SERVICE_TOKEN_CLASSES,
+    _authorization_runid,
     authorize_group_request,
     authorize_run_request,
     handle_auth_error,
@@ -212,10 +213,20 @@ class QueryParamsAdapter:
         return self._query_params[item]
 
 
+def _sensitive_access(request: StarletteRequest, context: AuthContext, runid: str) -> bool:
+    # Run configs are URL values, including the literal "batch". Only a
+    # matched batch route carries the batch_name path parameter.
+    if "batch_name" in request.path_params:
+        return can_access_batch_sensitive_vector(context, runid)
+    return can_access_run_sensitive_vector(context, _authorization_runid(runid))
+
+
 class FlaskRequestAdapter:
     """Wrap Starlette's Request to expose the minimal Flask attributes used here."""
 
-    def __init__(self, request: StarletteRequest):
+    def __init__(self, request: StarletteRequest, *, context: AuthContext, runid: str):
+        self.is_root = context.is_root
+        self.sensitive_access = cache(lambda: _sensitive_access(request, context, runid))
         self._request = request
         self.args = QueryParamsAdapter(request.query_params)
         self.headers = request.headers
@@ -347,7 +358,7 @@ def _nodir_entries_to_page(entries: list, *, filter_pattern: str, page: int, pag
             continue
         mtime_ns = int(entry.mtime_ns) if entry.mtime_ns is not None else 0
         if entry.is_dir:
-            hr_value = "0 items"
+            hr_value = ""
         else:
             hr_value = _format_human_size(int(entry.size_bytes or 0))
         rows.append(
@@ -1264,11 +1275,7 @@ async def _handle_schema_request(
     )
     resolved_relpath = os.path.relpath(os.path.realpath(target_path), wd)
     if is_sensitive_vector_path(resolved_relpath):
-        if config == "batch":
-            sensitive_access = can_access_batch_sensitive_vector(context, runid)
-        else:
-            sensitive_access = can_access_run_sensitive_vector(context, runid)
-        if not sensitive_access:
+        if not _sensitive_access(request, context, runid):
             raise HTTPException(status_code=HTTPStatus.FORBIDDEN, detail="Access denied.")
         raise HTTPException(
             status_code=HTTPStatus.UNSUPPORTED_MEDIA_TYPE,
@@ -1339,28 +1346,18 @@ async def _handle_browse_request(
     wd = os.path.abspath(str(wd_override)) if wd_override is not None else os.path.abspath(get_wd(runid))
     requested_target = os.path.abspath(os.path.join(wd, subpath_value))
     resolved_relpath = os.path.relpath(os.path.realpath(requested_target), wd)
+    flask_request = FlaskRequestAdapter(request, context=context, runid=runid)
     if is_sensitive_vector_path(resolved_relpath):
-        if config == "batch":
-            resolved_access = can_access_batch_sensitive_vector(context, runid)
-        else:
-            resolved_access = can_access_run_sensitive_vector(context, runid)
-        if not resolved_access:
+        if not flask_request.sensitive_access():
             raise HTTPException(status_code=HTTPStatus.FORBIDDEN, detail="Access denied.")
         if is_retained_original(resolved_relpath):
             raise HTTPException(
                 status_code=HTTPStatus.UNSUPPORTED_MEDIA_TYPE,
                 detail="Retained upload originals are download-only.",
             )
-    sensitive_children = sensitive_child_names(subpath_value)
-    if not sensitive_children:
+    excluded_names = sensitive_child_names(subpath_value)
+    if excluded_names and flask_request.sensitive_access():
         excluded_names = frozenset()
-    else:
-        if config == "batch":
-            sensitive_access = can_access_batch_sensitive_vector(context, runid)
-        else:
-            sensitive_access = can_access_run_sensitive_vector(context, runid)
-        excluded_names = frozenset() if sensitive_access else sensitive_children
-    flask_request = FlaskRequestAdapter(request)
     result = await _browse_tree_helper(
         runid,
         subpath_value,

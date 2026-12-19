@@ -25,13 +25,26 @@ remain available. These restrictions prevent server-side pickle execution;
 supported table formats keep their existing behavior. This approved contract
 amendment is implemented and locally validated; deployment pending.
 
+## Opening a directory
+
+You can follow a link as soon as the listing appears. A dash in the size
+column means the folder count is pending or unavailable. Zero means Browse
+checked that folder and found no visible entries. Counts cover one level.
+If the count request fails, existing links still work.
+
+The page requests `_browse_counts=1` once on its current URL when there
+are directory rows. The server repeats authorization and page selection,
+then streams one NDJSON record per available count. The browser matches
+encoded filenames and ignores incomplete records. Files API clients continue
+to receive directory metadata with their JSON response.
+
 ## High-level architecture
 - **Application**: `wepppy/microservices/browse/browse.py`
   - Creates a Starlette app and registers the browse UI plus compatibility download and gdalinfo helper routes.
   - Reuses the existing Jinja templates (directory listings, text viewer, etc.) but renders them outside Flask.
   - Contains shims so templates that call `url_for(...)` or expect `SITE_PREFIX` still work.
 - **Async execution**
-  - Directory listings (`ls -l`, `wc -l`) run via `asyncio.create_subprocess_shell` and `asyncio.gather` instead of blocking subprocess calls.
+  - Regular and runtime-managed directory scans run off the event loop. HTML and streamed results share the same page selection.
   - CSV/TSV previews that use pandas run in `asyncio.to_thread` so the event loop stays responsive.
   - Parquet previews and browse download CSV exports avoid Arrow-to-pandas conversion in `browse`; they use bounded DuckDB/PyArrow table queries and batch CSV writing.
 - **Supporting modules**
@@ -50,6 +63,7 @@ wepppy/microservices/
     dtale.py             # D-Tale loader bridge handlers and URL helpers
     files_api.py         # JSON files endpoint handlers
     listing.py           # Manifest + directory listing internals
+    counts.py            # Authorized child counts and bounded NDJSON streaming
     README.md            # Browse service documentation
   _gdalinfo.py           # gdalinfo JSON route shared with browse
   _service_files/        # systemd / gunicorn configs (browse service runs on 9009)
@@ -139,7 +153,7 @@ The dedicated service preserves the canonical browse authorization and path-boun
 - **Hidden entries**
   - Dot-prefixed entries are always omitted from listings.
 - **Performance**
-  - Async subprocesses mean directory listings are ~4–10× faster for most runs.
+  - The primary scan still reads and sorts the current directory. Child counts are independent of that page load.
   - Parquet previews and CSV conversions avoid pandas DataFrame materialization in `browse`; non-parquet table conversions still run in thread executors.
 - **Template shims**
   - `url_for` supports the common `command_bar.static` and `static` endpoints. Extend the shim before pulling additional Flask templates.
@@ -170,6 +184,15 @@ The dedicated service preserves the canonical browse authorization and path-boun
 - The manifest only refreshes when readonly changes; manual edits to a readonly tree are not detected until a rebuild runs.
 
 ## Operating the service
+
+For slow navigation, check `Slow Browse` warnings for the run, relative
+directory, phase (`listing`, `nodir` or `count`) and elapsed seconds over five.
+The optional count pool uses up to three threads per worker across clients.
+With eight workers this allows up to 24 concurrent optional scans. Leaving a
+page stops new submissions. An already running filesystem call can finish.
+The counter checks the opened directory via Linux `/proc/self/fd`. If it
+cannot verify or read a directory the count stays unavailable.
+
 - Systemd unit: `wepppy/microservices/_service_files/gunicorn-browse.service` (binds to 0.0.0.0:9009 with uvicorn workers).
 - Docker/Caddy wiring: `docker/docker-compose.dev.yml`, `docker/docker-compose.prod.yml`, `docker/docker-compose.prod.wepp1.yml`, `docker/caddy/Caddyfile`, and `docker/caddy/Caddyfile.wepp1` route browse traffic to `browse:9009`; exact archive ZIP traffic can route to `download:9011`.
 - Health check: `GET /health` returns `OK`; Caddy or HAProxy health handling depends on the deployment.

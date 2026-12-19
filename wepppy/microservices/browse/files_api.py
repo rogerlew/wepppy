@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import asyncio
 import fnmatch
+import logging
 import mimetypes
 import os
 import re
@@ -581,6 +583,19 @@ def _nodir_mixed_conflict() -> None:
     )
 
 
+def _sensitive_children(rel_path: str, abs_path: str, wd: str) -> frozenset[str]:
+    sensitive_children = set(sensitive_child_names(rel_path))
+    try:
+        for entry in os.scandir(abs_path):
+            resolved_relpath = os.path.relpath(os.path.realpath(entry.path), wd)
+            if is_sensitive_vector_path(resolved_relpath):
+                sensitive_children.add(entry.name.casefold())
+    except OSError as exc:
+        logging.getLogger(__name__).warning("Files access scan failed directory=%r errno=%s", rel_path, exc.errno)
+        raise
+    return frozenset(sensitive_children)
+
+
 async def _files_list_response(
     *,
     runid: str,
@@ -600,15 +615,7 @@ async def _files_list_response(
     page = (offset // limit) + 1
     page_offset = offset % limit
 
-    sensitive_children = set(sensitive_child_names(rel_path))
-    try:
-        for entry in os.scandir(abs_path):
-            resolved_relpath = os.path.relpath(os.path.realpath(entry.path), wd)
-            if is_sensitive_vector_path(resolved_relpath):
-                sensitive_children.add(entry.name.casefold())
-    except OSError:
-        pass
-    sensitive_children = frozenset(sensitive_children)
+    sensitive_children = await asyncio.to_thread(_sensitive_children, rel_path, abs_path, wd)
     excluded_names = sensitive_children
     if sensitive_children and can_access_run_sensitive_vector(auth_context, runid):
         excluded_names = frozenset()
@@ -728,7 +735,7 @@ async def _files_nodir_list_response(
         )
 
     try:
-        entries = nodir_listdir(target)
+        entries = await asyncio.to_thread(nodir_listdir, target)
     except (FileNotFoundError, NotADirectoryError):
         path_display = _display_rel_path(rel_path) or "."
         _raise_files_error(
@@ -820,7 +827,7 @@ async def _files_nodir_meta_response(
             child_count = len(
                 [
                     item
-                    for item in nodir_listdir(target)
+                    for item in await asyncio.to_thread(nodir_listdir, target)
                     if not item.name.startswith(".")
                 ]
             )
