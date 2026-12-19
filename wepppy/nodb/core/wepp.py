@@ -2051,7 +2051,10 @@ class Wepp(NoDbBase):
             os.remove(fn)
 
     def clean(self) -> None:
-        for _dir in (self.runs_dir, self.output_dir, self.plot_dir,
+        from wepppy.nodb.core import forest
+        if not forest.clean_manual_runs(self):
+            _reset_directory_with_fallback(self.runs_dir, logger=self.logger)
+        for _dir in (self.output_dir, self.plot_dir,
                      self.stats_dir, self.fp_runs_dir, self.fp_output_dir):
             _reset_directory_with_fallback(_dir, logger=self.logger)
 

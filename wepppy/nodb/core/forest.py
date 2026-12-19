@@ -4,13 +4,15 @@ from __future__ import annotations
 from dataclasses import asdict
 from hashlib import sha256
 import json
+import os
+import re
 from pathlib import Path
 import tempfile
 import time
 import uuid
 
 from wepp_runner import wepp_runner
-from wepp_runner.forest_controls import OPTIONAL, input_identity, inspect_controls, make_control, write_control
+from wepp_runner.forest_controls import CHANNEL, OPTIONAL, input_identity, inspect_controls, make_control, write_control
 from wepp_runner.forest_release import RELEASE, digest
 from wepp_runner.wepp_rs_runner import ForestRunner, Generation, retained_report
 
@@ -58,6 +60,102 @@ def require_compatible(wepp, payload=None):
 
 def hill_ids(wepp):
     return tuple(sorted(int(i) for i in wepp.watershed_instance.translator_factory().iter_wepp_sub_ids()))
+
+
+def _manual_controls(wepp):
+    from wepppy.nodb.mods.weppwq import WeppWq, management_owns_wq
+
+    # Wepp.clean also initializes new projects before delineation and mod creation.
+    wd = getattr(wepp, "wd", None)
+    if not wd or not (Path(wd) / WeppWq.filename).is_file():
+        return {}
+    wq = WeppWq.for_run(wd)
+    if wq is not None and management_owns_wq(wq):
+        return None
+    return wq.controls if wq is not None else {}
+
+
+def require_manual_support(wepp, binary):
+    if binary != RELEASE and _manual_controls(wepp) and not wepp_runner.hillslope_supports_wq(binary):
+        raise ValueError(f"Saved WEPP-WQ inputs require a compatible WEPP Exec. Choose {RELEASE}.")
+
+
+def _manual_inputs(wepp, ids=None):
+    """Bind only saved controls and their explicitly named chemistry inputs."""
+    from wepppy.wepp.wq_manifest import ordered_ofes, parse_wq_manifest
+
+    controls = _manual_controls(wepp)
+    if not controls:
+        return controls, {}
+    if ids is None:
+        ids = hill_ids(wepp)
+    unknown = set(controls) - {str(i) for i in ids}
+    if unknown:
+        raise ValueError(f"Unknown WEPP-WQ hillslopes: {sorted(unknown)}")
+    names = {"cropReferenceNumbers.dat"}
+    for text in controls.values():
+        manifest = parse_wq_manifest(text)
+        files = manifest.get("files")
+        required = {"crop_database", "pesticide_database", "fertilizer_database", "atmospheric_deposition"}
+        if not isinstance(files, dict) or set(files) != required:
+            raise ValueError("Supply all four WEPP-WQ database and deposition paths in [files].")
+        paths = list(files.values())
+        for plane in ordered_ofes(manifest):
+            paths.extend([plane.get("management"), plane.get("soil_chemistry")])
+        if any(not isinstance(name, str) or not name.strip() for name in paths):
+            raise ValueError("Supply a relative file path for each WEPP-WQ input.")
+        names.update(paths)
+
+    runs = Path(wepp.runs_dir)
+    if runs.is_symlink() or runs.parent.is_symlink():
+        raise ValueError("Expected a real WEPP-WQ runs directory")
+    runs = runs.resolve()
+    identities = {}
+    reserved = {
+        *OPTIONAL.values(), *CHANNEL.values(), "tc.txt", "tcr.txt", "wepp_ui.txt", "phosphorus.txt",
+        "snow.txt", "cancov.txt", "simfire.txt", "firedate.txt",
+    }
+    for name in sorted(names):
+        relative = Path(name)
+        if (not relative.parts or relative.is_absolute() or any(p.startswith(".") for p in relative.parts)
+                or relative.parts[0] in reserved or re.match(r"^p(?:w0|[0-9]+)\.(?!chm(?:mgt)?$)", relative.parts[0])):
+            raise ValueError(f"Unsafe or reserved WEPP-WQ input: {name}")
+        path = runs / relative
+        if (any(p.is_symlink() for p in _relative_chain(runs, relative))
+                or not path.is_file() or path.stat().st_nlink != 1):
+            raise ValueError(f"Stage a regular, unlinked WEPP-WQ file in wepp/runs: {name}")
+        input_identity(runs, name, identities)
+    return controls, identities
+
+
+def _relative_chain(runs, relative):
+    for part in relative.parts:
+        runs = runs / part
+        yield runs
+
+
+def clean_manual_runs(wepp):
+    """Leave user chemistry in place while clearing the rest of a prepared deck."""
+    if not selected(wepp):
+        require_manual_support(wepp, wepp.wepp_bin)
+        return False
+    _, files = _manual_inputs(wepp)
+    if not files:
+        return False
+    runs = Path(wepp.runs_dir)
+    keep = {runs / name for name in files}
+    parents = {parent for file in keep for parent in file.parents}
+    for root, dirs, names, fd in os.fwalk(runs, topdown=False, follow_symlinks=False):
+        for name in names:
+            if Path(root) / name not in keep:
+                os.unlink(name, dir_fd=fd)
+        for name in dirs:
+            path = Path(root) / name
+            if path.is_symlink():
+                os.unlink(name, dir_fd=fd)
+            elif path not in parents:
+                os.rmdir(name, dir_fd=fd)
+    return True
 
 
 def prepare(wepp, *, watershed=False, frost=None, baseflow=None, pmet=None, snow=None, wepp_ui=None):
@@ -110,6 +208,8 @@ def admission(wepp, *, prepared, watershed_only, requested=None, payload=None):
         raise ValueError("Expected the Forest pair")
     ids = hill_ids(wepp)
     result = dict(release=RELEASE, mapping=_fingerprint([ids, _mapping(wepp, ids)]))
+    if not prepared and not watershed_only:
+        result["manual_wq"] = _fingerprint(_manual_inputs(wepp, ids))
     if watershed_only:
         prior = load_generation(wepp.wd, wepp=wepp)
         result["prior"] = prior.receipt
@@ -304,6 +404,26 @@ def _retire_hills(wepp, runner, admitted):
     tables.rmdir()
 
 
+def _verify_manual_deck(wepp, ids, expected, admitted):
+    from wepppy.nodb.mods.weppwq import WeppWq
+
+    controls, files = _manual_inputs(wepp, ids)
+    if expected != _fingerprint((controls, files)):
+        raise ValueError("Manual WEPP-WQ inputs changed after submission")
+    if controls is None:  # Management supplies the selection and manifests.
+        return
+    for i in ids:
+        name = f"p{i}.wq"
+        text = controls.get(str(i))
+        binding = admitted["controls"][f"p{i}"].get("water_quality")
+        if binding != ({"config": name} if text else None):
+            raise ValueError(f"WEPP-WQ hillslope selection changed for p{i}")
+        if text:
+            staged = sha256(WeppWq.forest_manifest(text).encode()).hexdigest()
+            if admitted["files"].get(name) != [name, staged]:
+                raise ValueError(f"Staged WEPP-WQ manifest changed for p{i}")
+
+
 def run_hills(wepp, workers):
     runner = _runner(wepp, workers)
     ids = hill_ids(wepp)
@@ -312,6 +432,11 @@ def run_hills(wepp, workers):
     state = _state(wepp.wd)
     if state.parent != runner.runs.parent:
         raise ValueError("Conflicting Forest project roots")
+    from rq import get_current_job
+    job = get_current_job()
+    expected = job.meta.get("forest", {}).get("manual_wq") if job else None
+    if expected:
+        _verify_manual_deck(wepp, ids, expected, admitted)
     attempt = _check_job(wepp, ids, inputs=admitted["files"], role="hills")
     _retire_hills(wepp, runner, admitted)
     result = runner.hillslopes(ids, admitted=admitted)

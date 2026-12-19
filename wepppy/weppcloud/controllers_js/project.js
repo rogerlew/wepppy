@@ -838,6 +838,9 @@ var Project = (function () {
         };
 
         var MOD_BOOTSTRAP_MAP = {
+            weppwq: function () {
+                window.Wepp.getInstance().syncWqSupport();
+            },
             rap_ts: function (ctx) {
                 bootstrapControllerSymbol(window.RAP_TS, ctx);
             },

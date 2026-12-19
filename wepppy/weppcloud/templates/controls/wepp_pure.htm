@@ -24,6 +24,10 @@
 
   {% call ui.collapsible_card(title="WEPP Advanced Options", expanded=False, card_id="wepp_advanced_options") %}
     <div class="wc-stack" data-wepp-advanced>
+      {% call ui.collapsible_card("WEPP Exec", expanded=False, card_id="wepp_binary_selection") %}
+      {{ advanced_options_doc_hint("WEPP Exec", "14) WEPP Exec") }}
+      {% include "controls/wepp_pure_advanced_options/wepp_bin.htm" %}
+      {% endcall %}
       {% call ui.collapsible_card("WEPP UI - Hourly Seepage", expanded=False, card_id="wepp_hourly_seepage") %}
       {{ advanced_options_doc_hint("WEPP UI - Hourly Seepage", "1) WEPP UI - Hourly Seepage") }}
       {% include "controls/wepp_pure_advanced_options/wepp_ui.htm" %}
@@ -76,10 +80,6 @@
       {% call ui.collapsible_card("Interchange", expanded=False, card_id="wepp_interchange_options") %}
       {{ advanced_options_doc_hint("Interchange", "13) Interchange") }}
       {% include "controls/wepp_pure_advanced_options/interchange.htm" %}
-      {% endcall %}
-      {% call ui.collapsible_card("WEPP Exec", expanded=False, card_id="wepp_binary_selection") %}
-      {{ advanced_options_doc_hint("WEPP Exec", "14) WEPP Exec") }}
-      {% include "controls/wepp_pure_advanced_options/wepp_bin.htm" %}
       {% endcall %}
       {% if reveg %}
         {% call ui.collapsible_card("Revegetation Scenarios", expanded=False, card_id="wepp_revegetation_options") %}

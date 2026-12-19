@@ -299,3 +299,100 @@ def test_cleanup_retryable_errno_matrix(err_no: int) -> None:
 
 def test_cleanup_retryable_errno_matrix_excludes_non_retryable() -> None:
     assert not wepp_module._is_cleanup_retryable(OSError(errno.EIO, "non-retryable"))
+
+
+@pytest.fixture
+def manual_forest(tmp_path, monkeypatch):
+    from wepppy.nodb.core import forest
+    from wepppy.nodb.mods.weppwq import WeppWq
+
+    wepp = _make_detached_wepp(tmp_path)
+    wepp._wepp_bin = forest.RELEASE
+    _create_dirty_dirs(wepp)
+    _set_climate(monkeypatch, mode=None)
+    runs = Path(wepp.runs_dir)
+    (runs / "chem").mkdir()
+    inputs = ["crop", "cropReferenceNumbers.dat", "fert", "pest", "air", "chem/p2.chm", "p2.chmmgt"]
+    for name in inputs:
+        (runs / name).write_text(name)
+    controls = {"2": """schema_version = 1
+[files]
+crop_database = "crop"
+pesticide_database = "pest"
+fertilizer_database = "fert"
+atmospheric_deposition = "air"
+[[ofe]]
+id = 1
+soil_chemistry = "chem/p2.chm"
+management = "p2.chmmgt"
+"""}
+    Path(wepp.wd, WeppWq.filename).touch()
+    wq = SimpleNamespace(controls=controls, config_get_str=lambda *args: "manual")
+    monkeypatch.setattr(WeppWq, "for_run", lambda wd: wq)
+    monkeypatch.setattr(forest, "hill_ids", lambda model: (1, 2, 3))
+    return wepp, runs, inputs, controls
+
+
+def test_forest_manual_cleanup_preserves_only_declared_files(manual_forest):
+    wepp, runs, inputs, _ = manual_forest
+    for _ in range(2):
+        for name in ("p2.run.toml", "p2.wq.csv", "chem/stale", "p2.wq"):
+            (runs / name).write_text("stale")
+        (runs / "other").symlink_to(runs / "chem")
+        wepp.clean()
+        assert {str(p.relative_to(runs)) for p in runs.rglob("*") if p.is_file()} == set(inputs)
+        assert all((runs / name).read_text() == name for name in inputs)
+        assert not (runs / "other").is_symlink()
+        assert not list(Path(wepp.output_dir).iterdir())
+
+
+@pytest.mark.parametrize("bad", ["missing", "../air", "/tmp/air", "p2.sol", "p2.run.toml", "p2.wq.csv",
+                                 "chan.inp", "link", "hardlink", "dir/p2.chm", "tcr.txt", "cancov.txt", "simfire.txt", "firedate.txt"])
+def test_forest_manual_invalid_staging_does_not_clean(manual_forest, bad):
+    wepp, runs, _, controls = manual_forest
+    (runs / "link").symlink_to("pest")
+    (runs / "dir").symlink_to("chem")
+    (runs / "hardlink").hardlink_to(runs / "old.txt")
+    for name in ("p2.sol", "p2.run.toml", "p2.wq.csv", "chan.inp", "tcr.txt", "cancov.txt", "simfire.txt", "firedate.txt"):
+        (runs / name).touch()
+    controls["2"] = controls["2"].replace('"air"', f'"{bad}"')
+    with pytest.raises(ValueError, match="WEPP-WQ"):
+        wepp.clean()
+    assert (runs / "old.txt").is_file()
+    assert Path(wepp.output_dir, "old.txt").is_file()
+
+
+def test_saved_manual_inputs_block_incompatible_full_run_before_cleanup(manual_forest, monkeypatch):
+    from wepppy.nodb import wepp_binary_policy as policy
+
+    wepp, runs, inputs, _ = manual_forest
+    wepp._wepp_bin = "wepp_261210"
+    monkeypatch.setattr(policy, "require_execution_binary", lambda *a, **k: wepp.wepp_bin)
+    with pytest.raises(ValueError, match="Saved WEPP-WQ"):
+        policy.submission_metadata(wepp, {}, prepared=False, watershed_only=False)
+    with pytest.raises(ValueError, match="Saved WEPP-WQ"):
+        policy.verify_submission(wepp, SimpleNamespace(meta={}))
+    with pytest.raises(ValueError, match="Saved WEPP-WQ"):
+        wepp.clean()
+    assert all((runs / name).read_text() == name for name in inputs)
+
+
+def test_submitted_manual_deck_must_match_staged_controls(manual_forest):
+    from wepppy.nodb.core import forest
+    from wepppy.nodb.mods.weppwq import WeppWq
+
+    wepp, runs, _, controls = manual_forest
+    expected = forest._fingerprint(forest._manual_inputs(wepp, (2,)))
+    (runs / "p2.wq").write_text(WeppWq.forest_manifest(controls["2"]))
+    control = {"water_quality": {"config": "p2.wq"}}
+    admitted = {"controls": {"p2": control}, "files": {"p2.wq": ["p2.wq", forest.digest(runs / "p2.wq")]}}
+    forest._verify_manual_deck(wepp, (2,), expected, admitted)
+    admitted["files"]["p2.wq"][1] = "changed"
+    with pytest.raises(ValueError, match="manifest changed"):
+        forest._verify_manual_deck(wepp, (2,), expected, admitted)
+    control.clear()
+    with pytest.raises(ValueError, match="selection changed"):
+        forest._verify_manual_deck(wepp, (2,), expected, admitted)
+    (runs / "air").write_text("changed")
+    with pytest.raises(ValueError, match="changed after submission"):
+        forest._verify_manual_deck(wepp, (2,), expected, admitted)

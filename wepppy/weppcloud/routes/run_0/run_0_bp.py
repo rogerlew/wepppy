@@ -34,6 +34,7 @@ from werkzeug.exceptions import HTTPException
 
 import wepppy
 from wepppy.nodb.wepp_binary_policy import project_wepp_binary_options
+from wepp_runner.forest_release import RELEASE as FOREST_RELEASE
 from wepp_runner.wepp_runner import get_linux_wepp_bin_opts
 from wepppy.all_your_base import isint
 from wepppy.config.secrets import get_secret
@@ -1304,14 +1305,17 @@ def _build_runs0_context(runid, config, playwright_load_all, fork_root=None):
     management_wq = "weppwq" in mods_list and management_owns_wq(ron)
     show_weppwq = "weppwq" in mods_list and not management_wq and _feature_role_enabled("weppwq", playwright_load_all=False)
     wq_controls = {}
-    wq_supported = False
+    wq_binaries = []
     if show_weppwq:
         from wepppy.nodb.mods.weppwq import WeppWq
         from wepp_runner.wepp_runner import hillslope_supports_wq
         wq_model = WeppWq.tryGetInstance(wd)
         if wq_model is not None:
             wq_controls = wq_model.controls
-        wq_supported = hillslope_supports_wq(wepp.wepp_bin)
+        wq_binaries = [
+            name for name, _ in wepp_bin_options
+            if name not in disabled_wepp_bin_options and name != "latest" and hillslope_supports_wq(name)
+        ]
     show_ag_fields = (
         _feature_role_enabled("ag_fields", playwright_load_all=playwright_load_all)
         and ('ag_fields' in mods_list or playwright_load_all)
@@ -1427,6 +1431,7 @@ def _build_runs0_context(runid, config, playwright_load_all, fork_root=None):
         climate=climate,
         wepp=wepp,
         wepp_bin_options=wepp_bin_options,
+        forest_release=FOREST_RELEASE,
         rhem=rhem,
         openet_ts=openet_ts,
         disturbed=disturbed,
@@ -1493,7 +1498,8 @@ def _build_runs0_context(runid, config, playwright_load_all, fork_root=None):
         show_omni_contrasts=show_omni_contrasts,
         show_observed=show_observed,
         wq_controls=wq_controls,
-        wq_supported=wq_supported,
+        wq_binaries=wq_binaries,
+        wq_supported=wepp.wepp_bin in wq_binaries,
         show_ag_fields=show_ag_fields,
         show_debris_flow=show_debris_flow,
         allow_debris_flow=allow_debris_flow,

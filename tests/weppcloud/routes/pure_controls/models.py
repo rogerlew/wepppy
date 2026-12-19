@@ -388,10 +388,12 @@ def test_wepp_exec_latest_only_renders_as_a_saved_value(
     template = jinja_env.get_template("controls/wepp_pure_advanced_options/wepp_bin.htm")
     rendered = template.render(
         wepp=SimpleNamespace(wepp_bin=saved_version, multi_ofe=False, run_wepp_watershed=True),
-        wepp_bin_options=[("latest", "latest"), ("wepp_dcc52a6", "wepp_dcc52a6")],
+        forest_release="forest",
+        wepp_bin_options=[("latest", "latest"), ("wepp_dcc52a6", "wepp_dcc52a6"), ("forest", "forest")],
     )
 
     assert '<option value="wepp_dcc52a6"' in rendered
+    assert (rendered.index('value="forest"') < rendered.index('value="wepp_dcc52a6"')) == bool(saved_version)
     if saved_version == "latest":
         assert '<option value="latest" selected disabled aria-disabled="true" hidden>' in rendered
         assert 'id="wepp_bin_latest_hint"' in rendered

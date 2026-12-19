@@ -187,6 +187,22 @@ describe("Wepp controller", () => {
         }
     });
 
+    test("uses the current WEPP Exec selection on WQ mount and subsequent changes", () => {
+        const form = document.querySelector("#wepp_form");
+        form.insertAdjacentHTML("beforeend", `<select id="wepp_bin"><option>standard</option>
+            <option selected>forest</option></select>
+            <p data-wq-binaries='["forest"]'><span data-wq-supported hidden></span>
+            <span data-wq-unsupported></span></p>`);
+        const binary = form.querySelector("#wepp_bin");
+        window.Wepp.getInstance().syncWqSupport();
+        expect(form.querySelector("[data-wq-supported]").hidden).toBe(false);
+        expect(form.querySelector("[data-wq-unsupported]").hidden).toBe(true);
+        binary.value = "standard";
+        binary.dispatchEvent(new Event("change", {bubbles: true}));
+        expect(form.querySelector("[data-wq-supported]").hidden).toBe(true);
+        expect(form.querySelector("[data-wq-unsupported]").hidden).toBe(false);
+    });
+
     test("mounts a WQ input editor after a Mods toggle and saves the selected hillslope", async () => {
         const form = document.querySelector("#wepp_form");
         form.insertAdjacentHTML("beforeend", `<div data-wq-editor data-controls='{"7":"previous"}'>

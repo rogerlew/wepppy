@@ -69,6 +69,8 @@ def require_execution_binary(wepp, requested=None, *, payload=None):
 def submission_metadata(wepp, payload, *, prepared, watershed_only):
     from wepppy.nodb.core import forest
     effective = require_execution_binary(wepp, payload.get("wepp_bin"), payload=payload)
+    if not prepared and not watershed_only:
+        forest.require_manual_support(wepp, effective)
     meta = {"wepp_binary": effective}
     if effective == forest.RELEASE:
         meta["forest"] = forest.admission(wepp, prepared=prepared, watershed_only=watershed_only,
@@ -80,6 +82,8 @@ def verify_submission(wepp, job, *, prepared=False, watershed_only=False):
     """Validate the submitted engine and project before worker-side mutation."""
     from wepppy.nodb.core import forest
     effective = require_execution_binary(wepp)
+    if not prepared and not watershed_only:
+        forest.require_manual_support(wepp, effective)
     meta = getattr(job, "meta", {})
     if "wepp_binary" in meta and meta["wepp_binary"] != effective:
         raise ValueError("WEPP executable changed after submission")
