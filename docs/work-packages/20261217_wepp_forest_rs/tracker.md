@@ -1,6 +1,6 @@
 # Tracker for WEPP-Forest Rust support
 
-**2026-12-19 05:19 UTC** · [Package](package.md) · [ExecPlan](prompts/active/implementation.md) · [Readiness](artifacts/readiness.md)
+**Closed 2026-12-19 UTC** · [Package](package.md) · [ExecPlan](prompts/completed/implementation.md) · [Readiness](artifacts/readiness.md)
 
 ## Status
 
@@ -10,7 +10,7 @@ Implementation started from 880119341 with planning merge 7a977c0ba. Forest 1.2.
 
 [Candidate qualification](artifacts/20261219_qualification.md) and [implementation reviews](artifacts/20261219_implementation_reviews.md). [Forest development deployment and checks](artifacts/20261219_forest_development.md). The normal WEPP Exec list and Builder include the installed pair. Both Palouse presets use Rust and the six beta pairs have been retired.
 
-[Ordinary projects and manual WEPP-WQ](artifacts/20261219_regular_projects.md) are live on Forest at a6cb194c7. Both ran through the visible project controls. Staged manual chemistry now survives full preparation.
+[Ordinary projects and manual WEPP-WQ](artifacts/20261219_regular_projects.md) were tested on Forest at a6cb194c7. Both ran through the visible project controls. Staged manual chemistry now survives full preparation.
 
 ## Task board
 
@@ -22,7 +22,7 @@ Implementation started from 880119341 with planning merge 7a977c0ba. Forest 1.2.
 | 2. Qualify native outputs | Forest, wepppyo3 and WEPPpy | Partial. Hourly, leap, daily, MOFE, both chemistry presets, consumer scans and direct numerical comparisons recorded. |
 | 3. Prepare and run | Runner and NoDb | Partial. Bundle 7bfbec682 and implementation d9918ef42. Controls, runner, provenance and queue validation exercised. Verified selection, real preparation and reload on Forest. |
 | 4. Wire reports and jobs | WEPPpy | Partial. eaff2b14c, 292feb043 and e8518bf5b. No-prep trees, catalog reads, chemistry, completion, migration and regression checks. Browser reports, native downloads and GeoPackage verified. Additional export and recovery cases remain. |
-| 5. Accept | Independent reviewers and operator | In progress. Correctness and security reviews repeated for the installed pair. Base Disturbed publication drift stops broad gate. See the qualification record. |
+| 5. Accept | Independent reviewers and operator | Closed at the operator’s request for application integration. Correctness and security reviews repeated for the installed pair. Base Disturbed publication drift stops broad gate. See the qualification record. |
 
 ## Decisions and risks
 
@@ -113,6 +113,6 @@ Implementation started from 880119341 with planning merge 7a977c0ba. Forest 1.2.
 
 **2026-12-18 05:35 UTC** — [Scheduled rain control](artifacts/readiness.md#timed-storm-control) shifted the inlet and outlet maxima by one ten-minute interval. The ordinary CLIGEN example still needs separate work. Remote Forest `main` remained at `6abb51b`.
 
-## Handoff
+## Handoff at closure
 
-Start with the [Forest development evidence](artifacts/20261219_forest_development.md). Preserve the working selection and historical saved IDs. Continue the remaining parent and child, specialized export, mixed chemistry and interruption tests. The full-suite Disturbed failure is recorded separately.
+The operator requested a PR and merge to master while holding deployment. The [closure record](package.md#state-at-closure) separates Forest at f08d09da6 from later verified application changes. Use the [application contract](../../schemas/forest-native-contract.md) for future work. The Rust performance assignment must exercise opaque-fleet on /wc1 and a continuous 1,000-year case. No model performance change is included here.

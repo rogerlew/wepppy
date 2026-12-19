@@ -1,6 +1,6 @@
 # Independent scaffold review and dispositions
 
-**2026-12-18 01:10–01:16 UTC** · Reviewed WEPPpy `b2b0f0ed00063becdfb9beb9ea40ea3cb058f2f0`. Four read-only agents reviewed the [package](../package.md), [plan](../prompts/active/implementation.md) and [readiness findings](readiness.md). Codex checked source references, repeated the native probes and consolidated overlapping findings below. The letters identify the reviewers.
+**2026-12-18 01:10–01:16 UTC** · Reviewed WEPPpy `b2b0f0ed00063becdfb9beb9ea40ea3cb058f2f0`. Four read-only agents reviewed the [package](../package.md), [plan](../prompts/completed/implementation.md) and [readiness findings](readiness.md). Codex checked source references, repeated the native probes and consolidated overlapping findings below. The letters identify the reviewers.
 
 | ID | Independent reviewer | Focus |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ Both revised probes exited 1 as expected. The packaged pin failed to decode HBP 
 
 ## Open implementation gates
 
-Paths refer to the WEPPpy review revision unless explicitly labeled Forest `f672459` or wepppyo3 `fd01cc0`. M1–M5 refer to [Plan of work](../prompts/active/implementation.md#plan-of-work). The tracker assigns owners by milestone.
+Paths refer to the WEPPpy review revision unless explicitly labeled Forest `f672459` or wepppyo3 `fd01cc0`. M1–M5 refer to [Plan of work](../prompts/completed/implementation.md#plan-of-work). The tracker assigns owners by milestone.
 
 | ID | Priority and reviewers | Evidence and accepted gate |
 | --- | --- | --- |

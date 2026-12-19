@@ -1,6 +1,6 @@
 # WEPP-Forest 1.2.1 application contract
 
-Operator decisions R1–R12, December 18 UTC, applied to the December 19 release. Implementation conformance pending. These rules govern native runs and the explicitly shared read and recovery paths. Retain other Fortran contracts.
+Operator decisions R1–R12, December 18 UTC, applied to the December 19 release. These rules govern native runs and the explicitly shared read and recovery paths. Retain other Fortran contracts.
 
 ## Installation and choices
 
@@ -8,7 +8,7 @@ Verify the [public release](https://github.com/wepp-in-the-woods/wepp-forest-rs/
 
 Require toml and integer 1 with wepp-forest-hillslope-runfile-v1 and wepp-forest-watershed-runfile-v1. Two legacy roles without declarations retain positional handling. Reject partial or conflicting declarations. Never retry a different engine. Use the existing selector, authorized choices and locked Wepp.wepp_bin persistence. Invalidate Builder and live schema revisions on either sidecar change. Retain saved graphs and unavailable IDs for correction. A missing optional setting uses the existing project default. Invalid optional state cannot block page load or unrelated reports. Recheck the effective pair and mode under submission leases before mutation or enqueue and at worker entry before cleanup, including unchanged and omitted choices.
 
-Keep discovery closed until qualified. Start with continuous metric hourly rainfed single OFE, non-breakpoint climate, parabolic unimpounded MC4 at 600 s, peak or timestep reporting and no constant channel baseflow. Separately qualify daily balance, multiple OFEs, both Palouse presets, WQ, parent and child, prepared, full and watershed-only no-prep, DSS and WaTAR. Withhold all unverified combinations including storm, flowpath, specialty climates, irrigation, impoundments, uploads, Roads, Omni and batch modes. Reject Rust SWAT recall, weighted AgFields and explicit legacy phosphorus before mutation even with stale text and either cleanup setting. Keep saved phosphorus.txt separate. Do not imply outlet pollutant modeling. Only after both Palouse workflows qualify, switch both presets and retire the six WQ beta pairs and sidecars together. Preserve historical results, aliases, 261207, 261210 and unrelated defaults.
+Offer the verified pair in WEPP Exec and Config Builder for ordinary projects and WEPP-WQ. Both Palouse presets use it. The reference configuration uses continuous metric hourly rainfed single OFE, non-breakpoint climate, parabolic unimpounded MC4 at 600 s, peak or timestep reporting and no constant channel baseflow. Daily balance, multiple OFEs, manual WQ, prepared runs and full and watershed-only no-prep runs have separate coverage. Keep parent and child projects, DSS and WaTAR subject to separate qualification. Withhold all unverified combinations including storm, flowpath, specialty climates, irrigation, impoundments, uploads, Roads, Omni and batch modes. Reject Rust SWAT recall, weighted AgFields and explicit legacy phosphorus before mutation even with stale text and either cleanup setting. Keep saved phosphorus.txt separate. Do not imply outlet pollutant modeling. Keep the six retired WQ beta pairs and their sidecars out of the installed inventory. Preserve historical results, aliases, 261207, 261210 and unrelated defaults.
 
 ## Inputs and execution
 

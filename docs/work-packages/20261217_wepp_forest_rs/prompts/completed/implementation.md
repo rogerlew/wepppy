@@ -1,5 +1,9 @@
 # Run WEPP-Forest Rust through WEPP NoDb
 
+## Outcome on 2026-12-19 UTC
+
+Closed for WEPPpy integration with deployment held. [State at closure](../../package.md#state-at-closure) records the revisions and qualification limits. The operator excluded the soil-loss raster, requested quiet execution and assigned long-history batch performance to Rust. The [publication review](../../artifacts/20261219_publication_review.md) explains why WEPPpy removed the daily pass comparison. The remaining unchecked qualification items are historical follow-ups.
+
 ## Purpose / Big Picture
 
 A modeler should be able to choose a qualified Rust executable, reopen the project, run a continuous hillslope and watershed simulation and inspect the usual water and sediment reports. A successful result should identify the exact executable and inputs that produced it. Preserve ordinary Fortran execution and provide a correction path for retired WQ selections. This living plan follows `docs/prompt_templates/codex_exec_plans.md`. Maintain the four living sections and [tracker](../../tracker.md) together.

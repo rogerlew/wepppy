@@ -1,5 +1,7 @@
 # Security review for WEPP-Forest Rust
 
+**Historical checklist.** See the [checkpoint](20261219_checkpoint_reviews.md), [implementation findings and fixes](20261219_implementation_reviews.md) and [closure scope](../package.md#state-at-closure) for the December 19 outcome.
+
 **High impact, review pending** as of 2026-12-18 00:50 UTC. The planned implementation changes worker subprocesses and project file handling. The independent reviewer must record identity, date, reviewed revisions, scope and evidence against the [security template](../../../prompt_templates/security_review_template.md) and [correctness matrix](20261217_correctness_review.md).
 
 ## Threat model and surface checks

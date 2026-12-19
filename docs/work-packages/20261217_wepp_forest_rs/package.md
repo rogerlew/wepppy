@@ -1,8 +1,22 @@
 # WEPP-Forest Rust support in WEPP NoDb
 
-**Scaffolded 2026-12-18 00:47 UTC.** Implementation in progress against published Forest 1.2.1. [Tracker](tracker.md) · [Active ExecPlan](prompts/active/implementation.md) · [Readiness evidence](artifacts/readiness.md) · [Review dispositions](artifacts/review-disposition.md)
+**Closed 2026-12-19 UTC by operator direction. Deployment held.** [Tracker](tracker.md) · [Completed plan](prompts/completed/implementation.md) · [Application contract](../../schemas/forest-native-contract.md)
 
-## User outcome and scope
+## State at closure
+
+WEPPpy implements Forest 1.2.1 through WEPP Exec, Builder, NoDb, Bootstrap and RQ. Both Palouse presets use the verified pair. Six WQ beta pairs were retired. The paired CLI owns the simulation and produces native passes, Parquet and TotalWatSed3. WEPPpy reads reports and verifies publication without decoding daily pass records.
+
+| Evidence | Scope |
+| --- | --- |
+| [Forest development](artifacts/20261219_forest_development.md) and [regular projects and WEPP-WQ](artifacts/20261219_regular_projects.md) | Selection, reload, preparation, full and watershed-only runs, browser reports, native downloads and direct comparisons. The deployment checkout remains at f08d09da61199510fd394714399fe89d61f6df9d. |
+| [Final local checks](artifacts/20261219_publication_review.md) | Quiet execution in f1220550f, watershed thread reuse in 0cb58c401, pass comparison removal in 606e2ee69, reduced hashing in 4b5be4ae7 and joined exports in eabb68956. 209 tests passed, all 46 children of six isolated queue runs finished and the six-year replay matched all 29 files. TotalWatSed3 remains single-threaded. |
+| [Qualification limits](artifacts/20261219_qualification.md#gates-and-remaining-work) | The broader suite stopped on a Disturbed publication mismatch reproduced on the base revision. The rest of that suite remains unverified. |
+
+The operator requested integration into master with deployment held. The original opaque-fleet job remains failed. The revised publication check accepted all 159 hills read-only. There was no live rerun. The independent native performance assignment covers the ordered writer, the original 100-year deck and a separate 1,000-year history on /wc1. It requires a Rust change and new measurements.
+
+Native soil-loss rasters are excluded. Do not infer support for Omni scenarios or contrasts, weighted AgFields, SWAT recall, legacy phosphorus or storm runs. Separate follow-up work covers parent and child projects, DSS and WaTAR, mixed chemistry detail, additional interruption cases and service-level archive restoration. Keep later work in separate packages.
+
+## Historical scope and planning baseline
 
 The Rust series continues the WEPP-Forest release history. A modeler should be able to select a qualified release from that series on a compatible project, reload it, run hillslopes and route their output through a watershed, then open the usual reports. Preserve saved selections and historical results. Keep projects with retired WQ selections loadable for correction.
 
@@ -49,7 +63,7 @@ Use the existing runner, NoDb services, RQ jobs, native interchange and report r
 
 ## Acceptance and ownership
 
-The implementation target is faithful integration. The scaffold cannot close implementation. After the native release, the [plan](prompts/active/implementation.md) carries WEPPpy through milestones 1–5.
+The implementation target is faithful integration. The scaffold cannot close implementation. After the native release, the [plan](prompts/completed/implementation.md) carries WEPPpy through milestones 1–5.
 
 - Forest maintainers supply verified role binaries, compatible metadata, model fixtures and output definitions. Qualify the revised Forest producer on its own release identity. Preserve the wepppyo3 Fortran path as a regression control.
 - WEPPpy maintainers reconcile the [selection contract](../../schemas/wepp-executable-selection-contract.md), [run input contract](../../schemas/wepp-run-input-contract.md), [binary lifecycle](../../binary-lifecycle.md) and relevant output contracts before implementation. Keep Builder, run page, schema, admission and workers consistent.
@@ -58,4 +72,4 @@ The implementation target is faithful integration. The scaffold cannot close imp
 
 ## Security impact and review gate
 
-**High** for future file handling and worker subprocess changes. Independent [correctness](artifacts/20261217_correctness_review.md) and [security](artifacts/20261217_security_review.md) reviews are required before closure. Both are pending. Close all medium and high findings. This scaffold changes documentation only.
+**High impact.** Worker subprocesses and file handling were reviewed at the [contract checkpoint](artifacts/20261219_checkpoint_reviews.md) and in the [independent implementation reviews](artifacts/20261219_implementation_reviews.md). The latter records corrective commits and retests for the reported findings, including stale routed products and interrupted cleanup. The [final cost review](artifacts/20261219_publication_review.md) covers the later changes and their isolated verification. No separate production qualification or deployment is claimed.

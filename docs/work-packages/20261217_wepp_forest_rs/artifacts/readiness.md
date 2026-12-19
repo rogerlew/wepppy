@@ -173,7 +173,7 @@ git -C "$tmp/reader.git" archive "$src" release/linux/py312/wepppyo3/__init__.py
 )
 ```
 
-Expect 23 selected Rust tests and seven Python tests to pass, followed by 365 pass rows and exit 1 from the catalog and report failures. The debug library has no release approval. A green probe alone would still leave the [semantic and environment checks](../prompts/active/implementation.md#validation-and-acceptance) open.
+Expect 23 selected Rust tests and seven Python tests to pass, followed by 365 pass rows and exit 1 from the catalog and report failures. The debug library has no release approval. A green probe alone would still leave the [semantic and environment checks](../prompts/completed/implementation.md#validation-and-acceptance) open.
 
 ## R7 runner experiment
 

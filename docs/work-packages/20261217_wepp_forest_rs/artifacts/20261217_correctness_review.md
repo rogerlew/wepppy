@@ -1,5 +1,7 @@
 # Correctness and user experience review for WEPP-Forest Rust
 
+**Historical checklist.** See the [checkpoint](20261219_checkpoint_reviews.md), [implementation findings and fixes](20261219_implementation_reviews.md) and [closure scope](../package.md#state-at-closure) for the December 19 outcome.
+
 **Pending** as of 2026-12-18 00:50 UTC. No implementation reviewed. The independent reviewer must record their name, date, base, checkpoint and candidate revisions, affected contracts and direct evidence using the [review template](../../../prompt_templates/correctness_review_template.md). See [readiness](readiness.md) and the separate [security review](20261217_security_review.md).
 
 ## User outcome and valid states

@@ -1,3 +1,5 @@
+Closed 2026-12-19 UTC — [WEPP-Forest Rust integration](docs/work-packages/20261217_wepp_forest_rs/package.md). WEPP Exec, Builder, regular projects and WEPP-WQ verified on Forest. [Quiet execution, routing threads and publication fixes](docs/work-packages/20261217_wepp_forest_rs/artifacts/20261219_publication_review.md) verified in isolation. Deployment held at f08d09da6.
+
 Verified locally — [WEPPpyo3 Forest reader pin](docs/work-packages/20261218_wepppyo3_forest_pin/package.md).
 
 Verified locally — [CLIGEN station ranking and saved selections](docs/work-packages/20261218_cligen_station_ranking/package.md).
@@ -7,8 +9,6 @@ Verified locally — [Reject forks during active project tasks](docs/work-packag
 Active mitigation — [NOAA Atlas 14 worker TLS recovery](docs/work-packages/20261218_noaa_pfds_tls/package.md). Verified fresh report data in four production containers. Retire after the original CA bundle passes.
 
 Verified locally — [Blackwood Armored Bare selection](docs/work-packages/20261217_blackwood_outcrop/package.md).
-
-Qualification open — [WEPP-Forest Rust support in WEPP NoDb](docs/work-packages/20261217_wepp_forest_rs/package.md). [Candidate replays](docs/work-packages/20261217_wepp_forest_rs/artifacts/20261219_qualification.md) passed on synthetic inputs. [Forest deployment](docs/work-packages/20261217_wepp_forest_rs/artifacts/20261219_forest_development.md) includes WEPP Exec, Builder, both Palouse presets and retirement of the six WQ beta pairs.
 
 Verified locally — [Peridot synchronization](docs/work-packages/20261217_peridot_sync/package.md).
 
