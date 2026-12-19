@@ -1,0 +1,81 @@
+WEPP-Forest (wepp-forest-rs)
+Copyright (c) 2026 Roger Lew, University of Idaho
+
+Original work in this project is licensed under the GNU Affero General
+Public License, version 3 only (AGPL-3.0-only). See LICENSE. This notice
+covers the rights the project can grant. Earlier contributions retain
+their copyright, attribution and applicable terms.
+
+Core WEPP
+The Water Erosion Prediction Project was developed by USDA Agricultural
+Research Service and collaborators. US federal employees' contributions
+made as part of their official duties are public domain in the United
+States under 17 U.S.C. §§ 101 and 105(a). No copyright is claimed in
+those contributions.
+
+WEPP-Forest Fortran
+Copyright (c) Anurag Srivastava for his original non-core modifications.
+Copyright (c) Roger Lew, University of Idaho, for his original non-core
+modifications.
+
+Srivastava implemented groundwater storage, baseflow and deep seepage
+and integrated his WEPP-UI work with NSERL 2014.2 changes. He authorized
+distribution of his contributions and their Rust translations under
+GNU AGPL version 3. Lew's Fortran contributions include WEPP-WQ
+integration, watershed pass routing and soil water accounting.
+
+WEPP-WQ Fortran
+Ryan P. McGehee authored the original WEPP-WQ additions to WEPP and SWAT.
+The hillslope chemistry in src/continuous/wq translates and modifies
+routines from WEPP-WQ, released under GNU AGPL version 3. Its authors
+adapted SWAT 2012 chemical processes to WEPP. Source headers credit
+Reza Savabi for earlier routines and Ryan P. McGehee for modifications
+and new routines. Roger Lew adapted the chemistry for WEPP-Forest.
+The Rust translation and subsequent changes began December 12, 2026.
+Upstream source: https://github.com/ryanpmcg/WEPP-WQ
+License text: LICENSE
+
+openWEPP
+Copyright 2026 Roger Lew. The imported and adapted openWEPP components
+in third_party/openwepp retain the Apache License, Version 2.0.
+Preserve third_party/openwepp/LICENSE and third_party/openwepp/NOTICE.
+
+See docs/attribution.md for the source revisions, changes, publications
+and scope of these notices. Data, example inputs, historical patches
+and other third-party materials may have separate terms.
+
+Funding acknowledgment for I-CREWS (https://idahocrews.org/)
+
+This project, "RII Track-1: Idaho Community-engaged Resilience for Energy-Water Systems (I-CREWS)," was funded under National Science Foundation grant No. OIA-2242769. The total amount of federal funds for the project is $20 million, while the total amount of non-federal funds for the project is $4 million.
+
+TotalWatSed3 reporting adapts wepppyo3 wepp_interchange/src/totalwatsed.rs
+and totalwatsed_schema.rs at fd01cc0c642a5c0e2703837d7708961edc458782.
+
+BSD 3-Clause License
+
+Copyright (c) 2023, WEPP in the Woods
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
