@@ -34,7 +34,7 @@ def project_root(wd):
 
 def publication(wd):
     """Use the same invalidation as Run Reports, including for bookmarked URLs."""
-    from .wepp_bp import _first_valid_timestamp, _wepp_results_invalidated
+    from .wepp_bp import _wepp_results_invalidated
 
     data = current(wd)
     if data is None:
@@ -45,9 +45,14 @@ def publication(wd):
     try:
         prep = RedisPrep.tryGetInstance(str(parent))
         if prep is not None:
-            if parent != Path(wd) and _first_valid_timestamp(
-                prep, "timestamps:run_wepp_watershed", "timestamps:run_wepp"
-            ) is None:
+            # Admission clears completion while retaining upstream timestamps.
+            # Only children with no parent history can rely on Omni alone.
+            if parent != Path(wd) and all(
+                prep.redis.hget(prep.run_id, field) is None for field in (
+                    "timestamps:run_wepp_watershed", "timestamps:run_wepp",
+                    "timestamps:build_landuse", "timestamps:build_soils", "timestamps:build_climate",
+                )
+            ):
                 return data
             if _wepp_results_invalidated(prep):
                 return None

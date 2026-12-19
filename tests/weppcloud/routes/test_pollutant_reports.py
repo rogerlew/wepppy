@@ -110,8 +110,9 @@ def test_report_renders_snapshot_labels_and_period(data, tmp_path, monkeypatch):
     assert "<td>1</td><td>2</td><td>3</td>" in html
 
 
-def test_invalidation_applies_to_parent_and_child_without_child_timestamps(data, tmp_path, monkeypatch):
-    child = tmp_path / "_pups/omni/scenarios/one"
+@pytest.mark.parametrize("project", ["scenarios/one", "contrasts/1"])
+def test_invalidation_applies_to_parent_and_child_without_child_timestamps(data, tmp_path, monkeypatch, project):
+    child = tmp_path / "_pups/omni" / project
     child.mkdir(parents=True)
     timestamps = {}
     prep = SimpleNamespace(run_id="project", redis=SimpleNamespace(hget=lambda _, key: timestamps.get(key)))
@@ -123,14 +124,32 @@ def test_invalidation_applies_to_parent_and_child_without_child_timestamps(data,
     monkeypatch.setattr(pollutants.RedisPrep, "tryGetInstance", parent_only)
     monkeypatch.setattr(pollutants, "current", lambda wd: data)
     assert pollutants.publication(child) is data
-    for key in ("build_landuse", "build_soils", "build_climate"):
-        timestamps["timestamps:" + key] = 10
+    builds = ("timestamps:build_landuse", "timestamps:build_soils", "timestamps:build_climate")
+    for key in builds:
+        timestamps[key] = 10
+        assert pollutants.publication(child) is None
+        timestamps.clear()
+    timestamps.update(dict.fromkeys(builds, 10))
     timestamps["timestamps:run_wepp_watershed"] = 20
     for root in (tmp_path, child):
         assert pollutants.publication(root) is data
     timestamps["timestamps:build_landuse"] = 30
     for root in (tmp_path, child):
         assert pollutants.publication(root) is None
+    # WEPP admission clears completion before the replacement run finishes.
+    del timestamps["timestamps:run_wepp_watershed"]
+    for root in (tmp_path, child):
+        assert pollutants.publication(root) is None
+    timestamps["timestamps:run_wepp"] = 40
+    assert pollutants.publication(child) is data
+
+    def failed_history_read(_, field):
+        if field == "timestamps:build_climate":
+            raise pollutants.RedisError("Could not check upstream timestamps")
+        return None
+
+    prep.redis.hget = failed_history_read
+    assert pollutants.publication(child) is None
 
 
 def test_map_scope_includes_only_real_children_with_their_own_urls(data, tmp_path, monkeypatch):
