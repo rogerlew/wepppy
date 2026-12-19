@@ -1202,7 +1202,7 @@ export function createLayerUtils({
       .filter(Boolean);
   }
 
-  function buildLayerStack(baseLayer, chemistryLayer, references = []) {
+  function buildLayerStack(baseLayer, chemistryLayer, references = [], pollutants) {
     const state = getState();
     const rasterLayers = buildRasterLayers(state);
     const landuseDeckLayers = buildLanduseLayers(state);
@@ -1220,6 +1220,8 @@ export function createLayerUtils({
     const d8DirectionLayer = buildD8DirectionLayer(state);
     const labelLayers = buildSubcatchmentLabelsLayer(state);
     const channelLabelLayers = buildChannelLabelsLayer(state);
+    const hills = state.subcatchmentsVisible && pollutants?.layer('hill');
+    const channels = state.channelsVisible && pollutants?.layer('channel');
     return [
       baseLayer,
       ...references,
@@ -1233,10 +1235,12 @@ export function createLayerUtils({
       ...openetDeckLayers,
       ...rapDeckLayers,
       ...(state.subcatchmentsVisible && chemistryLayer ? [chemistryLayer] : []),
+      ...(hills ? [hills] : []),
       ...rasterLayers,
       ...channelDeckLayers,
       ...weppChannelDeckLayers,
       ...weppYearlyChannelDeckLayers,
+      ...(channels ? [channels] : []),
       ...d8DirectionLayer,
       ...labelLayers,
       ...channelLabelLayers,

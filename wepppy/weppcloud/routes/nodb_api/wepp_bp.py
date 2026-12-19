@@ -7,6 +7,7 @@ from datetime import datetime
 from pathlib import Path
 from urllib.parse import quote
 
+import duckdb
 import pandas as pd
 import wepppy
 
@@ -46,6 +47,7 @@ from wepppy.query_engine.payload import QueryRequest
 from wepppy.query_engine import run_query
 import json
 from flask import Response, abort
+from . import pollutants
 from .return_period_scenarios import completed_return_period_scenarios
 
 wepp_bp = Blueprint('wepp', __name__)
@@ -853,6 +855,8 @@ def report_wepp_results(runid, config):
                                run_results_title=run_results_title,
                                fork_query_blocked=fork_query_blocked(runid),
                                wepp_results_stale=wepp_results_stale,
+                               has_pollutants=(_resolve_output_scope() == "baseline"
+                                               and bool(pollutants.active(load_run_context(runid, config)))),
                                totalwatsed3_exists=totalwatsed3_exists,
                                totalwatsed2_exists=totalwatsed2_exists,
                                interchange_readme_exists=interchange_readme_exists,
@@ -1284,6 +1288,67 @@ def report_wepp_avg_annual_watbal(runid, config):
                             output_scope=output_scope,
                             ron=ron,
                             user=current_user)
+
+
+def _read_pollutants(runid, config, *, series):
+    """Serve one authorized generation and withhold it if a rerun races this read."""
+    scope = _resolve_output_scope()
+    if isinstance(scope, Response):
+        return scope
+    if scope != "baseline":
+        return error_factory("Pollutants require baseline outputs.", status_code=400)
+    ctx = load_run_context(runid, config)
+    wd = str(ctx.active_root)
+    data = pollutants.active(ctx)
+    if not data:
+        return error_factory("No completed pollutant results are available.", status_code=404)
+    generation = data["generation"]
+    if series and request.args.get("generation") != generation:
+        return _catalog_conflict_response()
+    try:
+        if series:
+            key, mode = request.args.get("id"), request.args.get("mode")
+            if not any(c["id"] == key for c in data["constituents"]):
+                return error_factory("Select a constituent from this run.", status_code=400)
+            if mode in pollutants.DAILY:
+                rows = pollutants.daily(data, key, mode)
+            else:
+                rows = pollutants.annual(data, key, wd, request.args)
+        else:
+            totals = pollutants.summary(data)
+    except ValueError:
+        return error_factory("Choose a valid pollutant measure, year and statistic.", status_code=400)
+    except (OSError, duckdb.Error):
+        return _catalog_conflict_response()
+    latest = pollutants.active(ctx)
+    if not latest or latest["generation"] != generation:
+        return _catalog_conflict_response()
+    if series:
+        response = jsonify(generation=generation, rows=rows)
+    else:
+        ron = Ron.getInstance(wd)
+        examples = {item.get("example") for item in data["constituents"]}
+        response = make_response(render_template(
+            "reports/wepp/pollutants.htm", runid=runid, config=config, user=current_user,
+            ron=ron, current_ron=RonViewModel(ron), unitizer_nodb=resolve_unitizer_presentation(wd),
+            precisions=precisions, years=data["years"], constituents=data["constituents"],
+            totals=totals, generation=generation, spatial=data["spatial"], examples=examples,
+        ))
+    response.headers["Cache-Control"] = "private, no-store"
+    return response
+
+
+@wepp_bp.route('/runs/<string:runid>/<config>/report/wepp/pollutants/', strict_slashes=False)
+@authorize_and_handle_with_exception_factory
+@requires_cap(gate_reason="Complete verification to view WEPP reports.")
+def report_pollutants(runid, config):
+    return _read_pollutants(runid, config, series=False)
+
+
+@wepp_bp.route('/runs/<string:runid>/<config>/query/wepp/pollutants/', strict_slashes=False)
+@authorize_and_handle_with_exception_factory
+def query_pollutants(runid, config):
+    return _read_pollutants(runid, config, series=True)
 
 
 @wepp_bp.route('/runs/<string:runid>/<config>/plot/wepp/streamflow')

@@ -12,6 +12,7 @@ from flask import current_app, make_response
 from werkzeug.exceptions import HTTPException
 
 from .gl_dashboard_flow_duration import flow_duration_context
+from .nodb_api.pollutants import map_targets
 from .gl_dashboard_water_quality import water_quality_targets
 from ._common import *  # noqa: F401,F403
 from wepppy.nodb.core import Ron, Climate
@@ -237,6 +238,7 @@ def gl_dashboard(runid: str, config: str):
         climate_context=climate_context,
         omni_scenarios=omni_scenarios,
         water_quality_targets=targets,
+        pollutant_targets=map_targets(ctx, omni_scenarios, omni_contrasts, output_scope),
         native_wq=native_wq,
         flow_duration=flow_duration_context(wd, omni_scenarios, output_scope, query_run_is_child=runid.split(";;")[-2:-1] == ["omni"]),
         omni_contrasts=omni_contrasts,

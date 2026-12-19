@@ -101,6 +101,11 @@
                rel="noopener">
               Return Periods Report
             </a>
+            {% if has_pollutants|default(false) %}
+            <a class="wc-link wc-link--file"
+               href="{{ url_for_run('wepp.report_pollutants', runid=runid, config=config) }}"
+               target="_blank" rel="noopener">Pollutant Report</a>
+            {% endif %}
             <a class="wc-link wc-link--file"
                href="{{ url_for_run('wepp.report_wepp_avg_annual_by_landuse', runid=runid, config=config) }}"
                target="_blank"
