@@ -109,10 +109,12 @@ def binding(omni, index, name, *, previous=None):
     }
 
 
-def contrast_completed(wd):
+def contrast_completed(wd, *, expected=None):
     base = Path(wd) / "wepp"
     try:
         saved = json.loads((base / "forest-contrast.json").read_bytes())
+        if expected is not None and saved != expected:
+            return False
         return saved["loss"] == forest.file_identity(base / "output/interchange/loss_pw0.out.parquet")
     except (OSError, ValueError, KeyError, TypeError):
         return False
@@ -127,9 +129,7 @@ def contrast_status(omni, index, name):
         status = omni._load_contrast_run_status(index)
         if status and status.get("status") != "completed":
             return "needs_run"
-        if not (root / "wepp/forest-contrast.json").is_file():
-            return "needs_run"
-        if forest.file_identity(root / "wepp/output/interchange/loss_pw0.out.parquet") != entry.get("loss"):
+        if not contrast_completed(root, expected=entry):
             return "needs_run"
     except (OSError, ValueError):
         return "needs_run"
@@ -220,20 +220,22 @@ def route_contrast(wepp, prepared, options, workers):
     generate_interchange_documentation(str(runner.output / "interchange"))
 
 
-def finish_contrast(omni, index, name, expected, wd):
+def contrast_entry(omni, index, name, expected, wd):
     current = type(omni).getInstance(omni.wd)
     names = current.contrast_names or []
     selection = forest.file_identity(Path(current._contrast_sidecar_path(index)))
     if index > len(names) or names[index - 1] != name or binding(current, index, name) != expected:
         raise ValueError("Omni sources or selection changed during routing")
     base = Path(wd) / "wepp"
-    entry = {
+    return {
         "forest": expected,
         "sidecar_identity": selection,
         "loss": forest.file_identity(base / "output/interchange/loss_pw0.out.parquet"),
     }
-    forest._write(base / "forest-contrast.json", entry)
-    return entry
+
+
+def publish_contrast(wd, entry):
+    forest._write(Path(wd) / "wepp/forest-contrast.json", entry)
 
 
 def scenario_binding(omni, dependency):

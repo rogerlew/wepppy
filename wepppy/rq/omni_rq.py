@@ -986,8 +986,13 @@ def _finalize_omni_contrasts_rq(runid: str) -> None:
         wd = get_wd(runid)
         func_name = inspect.currentframe().f_code.co_name
         status_channel = f'{runid}:omni_contrasts'
-        require_feature_allowed(Ron.getInstance(wd), "omni")
+        ron = Ron.getInstance(wd)
+        require_feature_allowed(ron, "omni")
         StatusMessenger.publish(status_channel, f'rq:{job.id} STARTED {func_name}({runid})')
+
+        if omni_forest.native(ron):
+            clear_nodb_file_cache(runid, pup_relpath="omni.nodb")
+            Omni.getInstance(wd).contrasts_report()
 
         try:
             prep = RedisPrep.getInstance(wd)

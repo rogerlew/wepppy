@@ -32,6 +32,8 @@ The [checkpoint](artifacts/20261219_contract_decision.md) retains existing contr
 
 ## Verification notes
 
+**2026-12-19 UTC.** [Workflow replay](artifacts/20261219_workflow_replay.md) covers multi-OFE routing, manual chemistry, Chromium submissions and downloads, and post-loss failure. [Recovery](artifacts/20261219_recovery.md) covers worker cancellation, HTTP retry and pre-scenario archive restore. The existing archive format rejects shared input links in completed projects. [Fire and selection cases](artifacts/20261219_fire_selection.md) record the Disturbed and Fortran comparisons.
+
 **2026-12-19 UTC.** [1.2.2 vendoring and replay](artifacts/20261219_vendoring_122.md) supersedes the binary selection in the original 1.2.1 qualification. Both live worker modes passed. All 27 contrast tables matched direct routing. The broad gate again reached the known Disturbed report drift.
 
 **2026-12-19 06:01 UTC.** Reran the saved probe from a fresh archive and reproduced the four outlet values, 14 matching tables and ID rejection. All six staged documents passed markdown-doc lint. The root guide passed its size check. The installed wctl wrapper changes directory to its own checkout, so use an absolute file path per document or run markdown-doc lint --staged in this worktree.

@@ -7,6 +7,8 @@ from os.path import join as _join
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Dict, Iterable, List, Optional, Set, Tuple
 
+from uuid import uuid4
+
 import pandas as pd
 
 from . import omni_forest
@@ -512,11 +514,6 @@ class OmniArtifactExportService:
 
         controls = {}
         parquet_entries: List[Tuple[int, str, str, bool]] = []
-        if not omni.contrast_names:
-            return pd.DataFrame(
-                columns=["key", "value", "v", "units", "control_scenario", "contrast_topaz_id", "contrast"]
-            )
-
         for contrast_id, contrast_name in enumerate(omni.contrast_names or [], start=1):
             if not contrast_name:
                 continue
@@ -615,11 +612,25 @@ class OmniArtifactExportService:
             dfs.append(df)
 
         if not dfs:
-            return pd.DataFrame(columns=["key", "value", "v", "units", "contrast"])
+            out_path = Path(omni.omni_dir) / "contrasts.out.parquet"
+            if out_path.is_file() and omni_forest.native(omni):
+                out_path.unlink(missing_ok=True)
+                omni._refresh_catalog(os.path.relpath(out_path, omni.wd))
+            columns = ["key", "value", "v", "units"]
+            if not omni.contrast_names:
+                columns.extend(["control_scenario", "contrast_topaz_id"])
+            return pd.DataFrame(columns=[*columns, "contrast"])
 
         combined = pd.concat(dfs, ignore_index=True)
-        out_path = _join(omni.omni_dir, "contrasts.out.parquet")
-        combined.to_parquet(out_path)
+        out_path = Path(omni.omni_dir) / "contrasts.out.parquet"
+        temporary = out_path.with_name(f".{out_path.name}.{uuid4().hex}")
+        with temporary.open("xb") as stream:
+            try:
+                combined.to_parquet(stream)
+                stream.close()
+                temporary.replace(out_path)
+            finally:
+                temporary.unlink(missing_ok=True)
         omni._refresh_catalog(os.path.relpath(out_path, omni.wd))
         generate_omni_contrasts_documentation(omni.omni_dir)
         return combined

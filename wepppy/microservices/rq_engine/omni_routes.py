@@ -931,6 +931,11 @@ async def _run_omni(
     if is_batch_run and not has_scenarios_payload:
         return JSONResponse({"message": "Set omni inputs for batch processing"})
 
+    if not is_batch_run:
+        conflict = _native_omni_conflict(omni, runid, retry_key="run_omni_rq")
+        if conflict is not None:
+            return conflict
+
     try:
         if palouse_ag:
             definitions = _coerce_omni_scenario_list(payload, raw_json) or []
@@ -1010,27 +1015,44 @@ async def _run_omni(
     )
 
 
-def _native_contrast_conflict(omni, runid, payload):
-    """Under the request lifecycle lock, protect sidecars used by queued leaves."""
+def _reconcile_omni_retry(conn, job_id, runid, functions):
+    from wepppy.rq.job_dependencies import reconcile_deferred_workflow
+
+    names = {f"{func.__module__}.{func.__qualname__}" for func in functions}
+    root_name = f"{functions[0].__module__}.{functions[0].__qualname__}"
+
+    def associated(job):
+        return (job.origin == "batch" and job.args and job.args[0] == runid
+                and (job.meta.get("runid") or runid) == runid and job.func_name in names)
+
+    return reconcile_deferred_workflow(
+        job_id, connection=conn, association=associated,
+        root_association=lambda job: associated(job) and job.func_name == root_name,
+    ).state in {"terminal", "missing", "canceled"}
+
+
+def _native_omni_conflict(omni, runid, contrast_options=None, *, retry_key=None):
+    """Under the request lifecycle lock, protect source scenarios and selections used by queued leaves."""
     from rq.job import Job
     from rq.exceptions import NoSuchJobError
     from wepppy.nodb.mods.omni.omni_forest import native
 
     if not native(omni):
         return None
-    key = "omni_contrast_output_plot_pw0"
-    try:
-        plot = _coerce_optional_bool(payload.get(key, omni.contrast_output_plot_pw0), key)
-    except ValueError as exc:
-        return error_response(str(exc), status_code=400)
-    if plot:
-        return error_response("Forest does not support plot_pw0.txt. Uncheck Plot output.", status_code=400)
-    if (_normalize_contrast_selection_mode(payload.get("omni_contrast_selection_mode")) == "cumulative"
-            and str(payload.get("omni_contrast_objective_parameter")).strip().lower() == "total_phosphorus_kg"):
-        return error_response("Select a water or sediment objective for Forest.", status_code=400)
+    if contrast_options is not None:
+        key = "omni_contrast_output_plot_pw0"
+        try:
+            plot = _coerce_optional_bool(contrast_options.get(key, omni.contrast_output_plot_pw0), key)
+        except ValueError as exc:
+            return error_response(str(exc), status_code=400)
+        if plot:
+            return error_response("Forest does not support plot_pw0.txt. Uncheck Plot output.", status_code=400)
+        if (_normalize_contrast_selection_mode(contrast_options.get("omni_contrast_selection_mode")) == "cumulative"
+                and str(contrast_options.get("omni_contrast_objective_parameter")).strip().lower() == "total_phosphorus_kg"):
+            return error_response("Select a water or sediment objective for Forest.", status_code=400)
     prep = RedisPrep.getInstance(omni.wd)
     with redis.Redis(**redis_connection_kwargs(RedisDB.RQ)) as conn:
-        for key in ("run_omni_contrasts_rq", "delete_omni_contrasts_rq"):
+        for key in ("run_omni_rq", "run_omni_contrasts_rq", "delete_omni_contrasts_rq"):
             job_id = prep.get_rq_job_id(key)
             if not job_id:
                 continue
@@ -1043,9 +1065,18 @@ def _native_contrast_conflict(omni, runid, payload):
                 with conn.pipeline(transaction=False) as pipe:
                     for jid in ids:
                         pipe.hget(Job.key_for(jid), "status")
-                    active = {"queued", "started", "scheduled", "deferred"}
-                    if any((s.decode() if isinstance(s, bytes) else s) in active for s in pipe.execute()):
-                        return error_response("An Omni contrast job is active.", status_code=409, code="job_active")
+                    statuses = {s.decode() if isinstance(s, bytes) else s for s in pipe.execute()}
+                if statuses.isdisjoint({"queued", "started", "scheduled", "deferred"}):
+                    continue
+                if key == retry_key and statuses.isdisjoint({"queued", "started", "scheduled"}):
+                    # Strict dependencies can remain deferred after a failed leaf.
+                    functions = ((run_omni_scenarios_rq, run_omni_scenario_rq,
+                                  _compile_hillslope_summaries_rq, _finalize_omni_scenarios_rq)
+                                 if key == "run_omni_rq" else
+                                 (run_omni_contrasts_rq, run_omni_contrast_rq, _finalize_omni_contrasts_rq))
+                    if _reconcile_omni_retry(conn, job_id, runid, functions):
+                        continue
+                return error_response("An Omni job is active. Wait for it to finish before submitting.", status_code=409, code="job_active")
     return None
 
 
@@ -1061,7 +1092,7 @@ async def _run_omni_contrasts(
     _preflight_omni_roots(wd)
     omni = Omni.getInstance(wd)
 
-    conflict = _native_contrast_conflict(omni, runid, payload)
+    conflict = _native_omni_conflict(omni, runid, payload, retry_key="run_omni_contrasts_rq")
     if conflict is not None:
         return conflict
     webhook_error = reject_unsupported_payload(payload)
@@ -1237,7 +1268,7 @@ async def _dry_run_omni_contrasts(
     _preflight_omni_roots(wd)
     omni = Omni.getInstance(wd)
 
-    conflict = _native_contrast_conflict(omni, runid, payload)
+    conflict = _native_omni_conflict(omni, runid, payload)
     if conflict is not None:
         return conflict
     raw_json = getattr(request, "_json", None)

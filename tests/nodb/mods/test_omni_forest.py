@@ -106,7 +106,9 @@ def test_contrast_reuse_and_publication_cost(tmp_path, monkeypatch):
     loss.parent.mkdir(parents=True)
     loss.touch()
     bound = native.binding(ws, 1, "name")
-    entry = native.finish_contrast(ws, 1, "name", bound, root)
+    entry = native.contrast_entry(ws, 1, "name", bound, root)
+    assert not native.contrast_completed(root)
+    native.publish_contrast(root, entry)
     ws._contrast_dependency_tree = {"name": entry}
     with monkeypatch.context() as mp:
         mp.setattr(module, "_hash_file_sha1", lambda _: pytest.fail("unchanged sidecar reread"))
@@ -114,10 +116,16 @@ def test_contrast_reuse_and_publication_cost(tmp_path, monkeypatch):
         assert native.contrast_status(ws, 1, "name") == "up_to_date"
     ws._write_contrast_sidecar(1, {21: "H1"})
     assert native.contrast_status(ws, 1, "name") == "up_to_date"
+    receipt = root / "wepp/forest-contrast.json"
+    published = receipt.read_bytes()
+    receipt.write_text("{}")
+    assert not native.contrast_completed(root)
+    assert native.contrast_status(ws, 1, "name") == "needs_run"
+    receipt.write_bytes(published)
     ws._contrast_output_tcr_out = not bound["options"]["tcr_out"]
     assert native.contrast_status(ws, 1, "name") == "needs_run"
     ws._contrast_output_tcr_out = bound["options"]["tcr_out"]
     native.forest._write(state, {"attempt": "second"})
     assert native.contrast_status(ws, 1, "name") == "needs_run"
     with pytest.raises(ValueError, match="changed"):
-        native.finish_contrast(ws, 1, "name", bound, root)
+        native.contrast_entry(ws, 1, "name", bound, root)

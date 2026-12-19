@@ -515,6 +515,29 @@ def test_run_omni_contrast_writes_started_completed_and_updates_dependency(
     assert omni.updated_dependency == ("uniform_low,1__to__mulch", {"signature": "abc"})
 
 
+def test_native_contrast_finalization_failure_withholds_receipt(tmp_path, monkeypatch):
+    from wepppy.nodb.mods.omni import omni_forest
+
+    child = tmp_path / "_pups/omni/contrasts/1"
+    loss = child / "wepp/output/interchange/loss_pw0.out.parquet"
+    loss.parent.mkdir(parents=True)
+    loss.touch()
+    _install_omni_module_stub(monkeypatch, run_contrast=lambda *args, **kwargs: str(child))
+    omni = _ContrastOmniStub(tmp_path)
+    monkeypatch.setattr(omni_forest, "native", lambda _: True)
+    monkeypatch.setattr(omni_forest, "binding", lambda *args: {})
+    monkeypatch.setattr(omni_forest, "contrast_entry", lambda *args: {"loss": omni_forest.forest.file_identity(loss)})
+
+    def fail_update(*args):
+        raise ValueError("dependency publication failed")
+
+    monkeypatch.setattr(omni, "_update_contrast_dependency_tree", fail_update)
+    with pytest.raises(ValueError, match="dependency publication failed"):
+        OmniRunOrchestrationService().run_omni_contrast(omni, 1)
+    assert not omni_forest.contrast_completed(child)
+    assert omni.status_calls[-1][2] == "failed"
+
+
 def test_run_omni_contrast_writes_failed_status_and_reraises(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,

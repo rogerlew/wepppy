@@ -280,7 +280,7 @@
     "notes": [],
     "queue_name": "batch",
     "source_function": "_delete_omni_contrasts",
-    "source_lineno": 1384,
+    "source_lineno": 1415,
     "source_module": "wepppy/microservices/rq_engine/omni_routes.py"
   },
   {
@@ -290,7 +290,7 @@
     "notes": [],
     "queue_name": "batch",
     "source_function": "_run_omni",
-    "source_lineno": 985,
+    "source_lineno": 990,
     "source_module": "wepppy/microservices/rq_engine/omni_routes.py"
   },
   {
@@ -300,7 +300,7 @@
     "notes": [],
     "queue_name": "batch",
     "source_function": "_run_omni_contrasts",
-    "source_lineno": 1199,
+    "source_lineno": 1230,
     "source_module": "wepppy/microservices/rq_engine/omni_routes.py"
   },
   {

@@ -187,12 +187,20 @@ class OmniRunOrchestrationService:
                 contrast_key,
                 output_options=output_options,
             )
-            if native:
-                dependency_entry = omni_forest.finish_contrast(omni, contrast_id, contrast_name, expected, omni_wd)
-            else:
+            if not native:
                 dependency_entry = omni._contrast_dependency_entry(contrast_id, contrast_name)
             omni._post_omni_run(omni_wd, contrast_name)
+            if native:
+                dependency_entry = omni_forest.contrast_entry(omni, contrast_id, contrast_name, expected, omni_wd)
             omni._update_contrast_dependency_tree(contrast_name, dependency_entry)
+            omni._write_contrast_run_status(
+                contrast_id,
+                contrast_name,
+                "completed",
+                job_id=rq_job_id,
+            )
+            if native:
+                omni_forest.publish_contrast(omni_wd, dependency_entry)
         except Exception as exc:  # Boundary: status tracking must record any run failure before re-raising.
             omni._write_contrast_run_status(
                 contrast_id,
@@ -202,12 +210,6 @@ class OmniRunOrchestrationService:
                 error=safe_text(str(exc), source_profile=current_profile(WORKER)),
             )
             raise
-        omni._write_contrast_run_status(
-            contrast_id,
-            contrast_name,
-            "completed",
-            job_id=rq_job_id,
-        )
         return omni_wd
 
     @staticmethod

@@ -1305,7 +1305,7 @@ class Omni(OmniStateContrastMixin, NoDbBase):
         try:
             if _exists(_join(omni_wd, "wepp", "forest-generation.json")):
                 refresh_return_period_events(omni_wd, wait_for_inputs=False)
-            elif not _exists(_join(omni_wd, "wepp", "forest-contrast.json")):
+            elif not _exists(_join(omni_wd, "wepp", "runs", "pw0.run.toml")):
                 refresh_return_period_events(omni_wd)
         except Exception:  # Boundary: return-period refresh should not block run finalization.
             ron.logger.warning("omni: failed to refresh return-period assets", exc_info=True)

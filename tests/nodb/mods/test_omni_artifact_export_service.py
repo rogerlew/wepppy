@@ -114,17 +114,30 @@ def test_contrasts_report_computes_control_minus_contrast(
             return pd.DataFrame([{"key": "runoff", "value": 1.0, "units": "m^3/yr"}])
         return pd.DataFrame([{"key": "runoff", "value": 3.0, "units": "m^3/yr"}])
 
-    written: list[str] = []
-    monkeypatch.setattr(pd, "read_parquet", _fake_read_parquet)
-    monkeypatch.setattr(pd.DataFrame, "to_parquet", lambda self, path, *args, **kwargs: written.append(str(path)))
-
+    Path(omni.omni_dir).mkdir(exist_ok=True)
     report = service.contrasts_report(omni)
 
     assert report["contrast_topaz_id"].iloc[0] == "10"
     assert report["control-contrast_v"].iloc[0] == 2.0
-    assert written and written[0].endswith("omni/contrasts.out.parquet")
+    import pyarrow.parquet as pq
+    assert pq.read_table(Path(omni.omni_dir) / "contrasts.out.parquet").num_rows == len(report)
     assert omni.refreshed[-1] == "omni/contrasts.out.parquet"
     assert (tmp_path / "omni" / "README.contrasts.md").exists()
+
+
+def test_empty_native_report_retires_previous_download(tmp_path, monkeypatch):
+    from wepppy.nodb.mods.omni import omni_forest
+
+    omni = _ArtifactOmniStub(tmp_path)
+    omni.contrast_names = ["None,10__to__undisturbed"]
+    omni._contrast_selection_mode = "cumulative"
+    cached = Path(omni.omni_dir) / "contrasts.out.parquet"
+    cached.parent.mkdir()
+    pd.DataFrame({"value": [1.0]}).to_parquet(cached)
+    monkeypatch.setattr(omni_forest, "native", lambda _: True)
+    assert OmniArtifactExportService().contrasts_report(omni).empty
+    assert not cached.exists()
+    assert omni.refreshed == ["omni/contrasts.out.parquet"]
 
 
 def test_compile_hillslope_summaries_generates_derived_columns(

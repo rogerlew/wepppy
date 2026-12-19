@@ -2312,10 +2312,11 @@ def test_native_unsupported_selection_before_mutation(monkeypatch, payload):
 
     monkeypatch.setattr(omni_forest, "native", lambda _: True)
     omni = SimpleNamespace(contrast_output_plot_pw0=False)
-    assert omni_routes._native_contrast_conflict(omni, "run", payload).status_code == 400
+    assert omni_routes._native_omni_conflict(omni, "run", payload).status_code == 400
 
 
-def test_native_conflict_tracks_leaves_after_parent_exits(monkeypatch):
+@pytest.mark.parametrize("job_key", ["run_omni_rq", "run_omni_contrasts_rq"])
+def test_native_conflict_tracks_leaves_after_parent_exits(monkeypatch, job_key):
     from types import SimpleNamespace
     from unittest.mock import MagicMock
     from rq.job import Job
@@ -2323,7 +2324,7 @@ def test_native_conflict_tracks_leaves_after_parent_exits(monkeypatch):
 
     monkeypatch.setattr(omni_forest, "native", lambda _: True)
     omni = SimpleNamespace(wd="/tmp/omni", contrast_output_plot_pw0=True)
-    prep = SimpleNamespace(get_rq_job_id=lambda key: "parent" if key.startswith("run_") else None)
+    prep = SimpleNamespace(get_rq_job_id=lambda key: "parent" if key == job_key else None)
     monkeypatch.setattr(omni_routes.RedisPrep, "getInstance", lambda _: prep)
     root = SimpleNamespace(id="parent", args=("run",), meta={"jobs:contrast:1": "leaf"})
     monkeypatch.setattr(Job, "fetch", lambda *args, **kwargs: root)
@@ -2333,7 +2334,15 @@ def test_native_conflict_tracks_leaves_after_parent_exits(monkeypatch):
     pipe = conn.pipeline.return_value.__enter__.return_value
     payload = {"omni_contrast_output_plot_pw0": "false"}
     pipe.execute.return_value = [b"finished", b"started"]
-    assert omni_routes._native_contrast_conflict(omni, "run", payload).status_code == 409
+    assert omni_routes._native_omni_conflict(omni, "run", payload).status_code == 409
     assert pipe.hget.call_count == 2
+    pipe.execute.return_value = [b"finished", b"failed", b"deferred"]
+    assert omni_routes._native_omni_conflict(omni, "run", payload).status_code == 409
+    reconcile = MagicMock(return_value=True)
+    monkeypatch.setattr(omni_routes, "_reconcile_omni_retry", reconcile)
+    assert omni_routes._native_omni_conflict(omni, "run", payload, retry_key=job_key) is None
+    reconcile.assert_called_once()
+    reconcile.return_value = False
+    assert omni_routes._native_omni_conflict(omni, "run", payload, retry_key=job_key).status_code == 409
     pipe.execute.return_value = [b"finished", b"finished"]
-    assert omni_routes._native_contrast_conflict(omni, "run", payload) is None
+    assert omni_routes._native_omni_conflict(omni, "run", payload) is None

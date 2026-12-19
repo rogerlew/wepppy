@@ -15,9 +15,12 @@ This is a living ExecPlan under docs/prompt_templates/codex_exec_plans.md. Keep 
 - [ ] M4. Prove freshness, user-visible results and recovery across supported modes.
 - [x] 2026-12-19 UTC. M5. Live worker replay and independent correctness and security review.
 - [x] 2026-12-19 UTC. M6. Vendor Forest 1.2.2 and repeat the mixed-source and worker comparisons.
-- [ ] Complete the browser, archive and remaining workflow cases in M4 and M5.
+- [x] 2026-12-19 UTC. Qualified manual chemistry, 56 OFEs across 18 hills, authenticated browser submissions and downloads, failure after loss and HTTP retry. See [field replay](../../artifacts/20261219_workflow_replay.md).
+- [x] 2026-12-19 UTC. Verified cancellation and pre-scenario archive restore. Completed-project ZIP restore is blocked by the archiver’s rejection of scenario input links. See [recovery](../../artifacts/20261219_recovery.md).
 
 ## Surprises & Discoveries
+
+The first browser replay admitted a contrast during a queued source change. The post-loss failure probe found an early child receipt and an obsolete downloadable summary. The revised admission, finalization order and summary refresh were checked against each reproduction.
 
 The reissue retains the selector and filenames. The tag, sidecars and executable digest identify 1.2.2. One application return-period table changed only the order of events tied at the same rank and value. All 7,765 records matched after sorting.
 
@@ -27,6 +30,8 @@ The WEPPpy adapter expects a local hillslope generation even for a watershed-onl
 
 ## Decision Log
 
+2026-12-19 UTC. Retain the project archive link policy and the existing Omni shared inputs. A completed-project ZIP requires an agreed representation for restoring those inputs. A baseline archive can be restored and the scenarios regenerated today.
+
 2026-12-19 05:59 UTC. Use full native execution for scenarios and the existing watershed command alone for contrasts. One binary hillslope pass (HBP) represents a whole hillslope. A contrast switches the source of that whole pass at each numeric WEPP ID. This retains the complete modeled hydrograph. No mixing of daily summaries, numerical weighting or decoding pass records in WEPPpy is needed.
 
 2026-12-19 UTC. Compare compact source and file identities, reusing existing release verification. Recheck content only for replaced files. Keep full numerical and source comparisons in tests. See [review dispositions](../../artifacts/20261219_contract_decision.md#independent-review-dispositions).
@@ -34,6 +39,8 @@ The WEPPpy adapter expects a local hillslope generation even for a watershed-onl
 2026-12-19 UTC. Include the published performance release in this work package. Preserve existing schema and pass compatibility. Use the current trust anchors and verify temporary storage requirements at qualification. Avoid imposing application concerns on the ordered writer. Use the fixed native inventory, optional timing and explicit unsupported choices recorded in the checkpoint.
 
 ## Outcomes & Retrospective
+
+The multi-OFE reference matched 14 routed tables and all 36 source digests. Browser and worker results, recovery and remaining acceptance limits are recorded in the tracker.
 
 [The 1.2.2 replay](../../artifacts/20261219_vendoring_122.md) matched all 27 routed tables and both concurrent batch outputs. The versioned release links now distinguish revision 1.1 from the prior report.
 
