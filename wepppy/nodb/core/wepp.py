@@ -2063,7 +2063,10 @@ class Wepp(NoDbBase):
 
     def clean(self) -> None:
         from wepppy.nodb.core import forest
-        had_pollutants = (Path(self.output_dir) / "interchange/pollutant.hill.parquet").is_file()
+        from wepp_runner.pollutant_tables import HILL, ROUTED
+        tables = Path(self.output_dir) / "interchange"
+        had_pollutants = (any((tables / name).is_file() for name in (HILL, *ROUTED))
+                          or (Path(self.wepp_dir) / "pollutant-preparation.json").is_file())
         if not forest.clean_manual_runs(self):
             _reset_directory_with_fallback(self.runs_dir, logger=self.logger)
         for _dir in (self.output_dir, self.plot_dir,

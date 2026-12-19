@@ -248,6 +248,12 @@ def test_switch_to_legacy_clears_pollutant_catalog(tmp_path, monkeypatch):
     forest.prepare(w, watershed=True)
     finish(w)
     assert len(catalog_tracers(w.wd)) == 3
+    (Path(w.runs_dir) / "chan.inp").write_text("invalid\n")
+    with pytest.raises(RuntimeError, match="CHN-E-002"):
+        forest.run_watershed(w)
+    assert not pollutant_results.current(w.wd)
+    assert catalog_tracers(w.wd) == {"wepp/output/interchange/pollutant.hill.parquet"}
+    (Path(controller.output_dir) / "interchange/pollutant.hill.parquet").unlink()
     controller._wepp_bin = "wepp_261210"
     controller.clean()
     assert not catalog_tracers(w.wd)

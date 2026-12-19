@@ -547,6 +547,9 @@ def run_watershed(wepp):
             (runner.output / name).unlink()
         for name in previous:
             (runner.output / "interchange" / name).unlink()
+        if generation.pollutants:
+            # A failed reroute must not leave the removed products indexed.
+            refresh_interchange(wepp.wd)
     identities = {}
     routed = runner.watershed(generation, admitted=admitted, identities=identities)
     input_ids = _check_inputs(state, admitted["files"])
