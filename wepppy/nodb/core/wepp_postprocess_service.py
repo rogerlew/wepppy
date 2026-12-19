@@ -36,7 +36,9 @@ class WeppPostprocessService:
         cached_report: ReturnPeriods | None = None
         rep_yrs = None
         rep_mos = None
-        if meoization:
+        # Native event tables follow each routed generation. Positional JSON
+        # caches have no generation identity and may belong to a previous route.
+        if meoization and not (Path(output_dir) / "interchange/H.reporting.json").exists():
             req_yrs = None if not exclude_yr_indxs else tuple(sorted({int(x) for x in exclude_yr_indxs}))
             req_mos = None if not exclude_months else tuple(sorted({int(x) for x in exclude_months}))
 

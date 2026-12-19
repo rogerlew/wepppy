@@ -185,12 +185,15 @@ def test_generation_requires_verified_join(tmp_path, monkeypatch):
     assert not Wepp.has_run.fget(wepp)
     forest.aggregate(wepp)
     assert not Wepp.has_run.fget(wepp)
+    events = receipt.parent / "return_period_events.parquet"
+    events.write_bytes(b"previous route")
     forest.complete(wepp)
     assert Wepp.has_run.fget(wepp)
     summary = receipt.parent / "totalwatsed3.parquet"
     original = summary.read_bytes()
     forest.run_watershed(wepp)
     assert not Wepp.has_run.fget(wepp)
+    assert not events.exists()
     assert summary.read_bytes() == original
     forest.complete(wepp)
     other = output / "unrelated"
@@ -199,13 +202,31 @@ def test_generation_requires_verified_join(tmp_path, monkeypatch):
         forest.run_hills(wepp, 1)
     assert other.read_text() == "preserve"
     other.unlink()
+    cached = output / "return_periods.json"
+    cached.write_text("prior report")
     forest.run_hills(wepp, 1)
+    assert cached.read_text() == "prior report"
     forest.run_watershed(wepp)
     forest.aggregate(wepp)
     forest.complete(wepp)
     assert Wepp.has_run.fget(wepp)
     (runs / "phosphorus.txt").touch()
     assert not Wepp.has_phosphorus.fget(wepp)
+    original_unlink = Path.unlink
+
+    def interrupt(path, *args, **kwargs):
+        if path.name == "loss_pw0.out.parquet":
+            assert not Wepp.has_run.fget(wepp)
+            assert receipt.is_file()
+            raise InterruptedError("interrupted retirement")
+        return original_unlink(path, *args, **kwargs)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(Path, "unlink", interrupt)
+        with pytest.raises(InterruptedError):
+            forest.run_hills(wepp, 1)
+    assert not Wepp.has_run.fget(wepp)
+    forest.complete(wepp)
     (receipt.parent / "ebe_pw0.parquet").unlink()
     assert not Wepp.has_run.fget(wepp)
 

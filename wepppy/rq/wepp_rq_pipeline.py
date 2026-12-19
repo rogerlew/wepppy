@@ -881,6 +881,18 @@ def enqueue_watershed_pipeline(
         depends_on=job_post_run_cleanup_out,
     )
     jobs4_post.append(job_post_watershed_interchange)
+    if forest.selected(wepp):
+        jobs4_post.append(
+            _enqueue(
+                q,
+                parent_job,
+                key="jobs:4,func:_analyze_return_periods_rq",
+                func=tasks._analyze_return_periods_rq,
+                args=(runid,),
+                timeout=timeout,
+                depends_on=job_post_watershed_interchange,
+            )
+        )
 
     jobs5_post: list[Job] = []
     if wepp.legacy_arc_export_on_run_completion:
@@ -1008,6 +1020,18 @@ def enqueue_watershed_noprep_pipeline(
         depends_on=job_post_run_cleanup_out,
     )
     jobs4_post.append(job_post_watershed_interchange)
+    if forest.selected(wepp):
+        jobs4_post.append(
+            _enqueue(
+                q,
+                parent_job,
+                key="jobs:4,func:_analyze_return_periods_rq",
+                func=tasks._analyze_return_periods_rq,
+                args=(runid,),
+                timeout=timeout,
+                depends_on=job_post_watershed_interchange,
+            )
+        )
 
     jobs5_post: list[Job] = []
     if wepp.legacy_arc_export_on_run_completion:

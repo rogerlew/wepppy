@@ -12,7 +12,7 @@ import uuid
 from wepp_runner import wepp_runner
 from wepp_runner.forest_controls import OPTIONAL, input_identity, inspect_controls, make_control, write_control
 from wepp_runner.forest_release import RELEASE, digest
-from wepp_runner.wepp_rs_runner import ForestRunner, Generation
+from wepp_runner.wepp_rs_runner import ForestRunner, Generation, retained_report
 
 
 def selected(wepp):
@@ -255,8 +255,8 @@ def has_run(output):
     return True
 
 
-REPORTS = ("interchange/README.md", "interchange/return_period_events.parquet",
-           "interchange/return_period_event_ranks.parquet", "return_periods__gringorten=True.json")
+ROUTING_REPORTS = ("interchange/return_period_events.parquet", "interchange/return_period_event_ranks.parquet")
+REPORTS = ("interchange/README.md", *ROUTING_REPORTS)
 
 
 def _hill_controls(wepp, runs, ids):
@@ -271,7 +271,7 @@ def _hill_controls(wepp, runs, ids):
 def _retire_hills(wepp, runner, admitted):
     """Replace only a complete, unchanged set of owned products after admission."""
     output = runner.output
-    if not output.exists() or not any(output.iterdir()):
+    if not output.exists() or all(retained_report(p) for p in output.iterdir()):
         return
     state = _state(wepp.wd)
     data = _read(state)
@@ -283,7 +283,8 @@ def _retire_hills(wepp, runner, admitted):
     files.update((name, data["reports"][name]) for name in REPORTS if name in data.get("reports", {}))
     expected = {output / name: sha for name, sha in files.items()}
     tables = output / "interchange"
-    if set(output.iterdir()) | set(tables.iterdir()) != set(expected) | {tables}:
+    contents = {p for p in output.iterdir() if not retained_report(p)}
+    if contents | set(tables.iterdir()) != set(expected) | {tables}:
         raise ValueError("Unexpected files in previous Forest publication")
     for name in admitted["diagnostics"]:
         path = runner.runs / name
@@ -291,9 +292,15 @@ def _retire_hills(wepp, runner, admitted):
             expected[path] = data["diagnostics"][name]
     if _read(state) != data or any(digest(path) != sha for path, sha in expected.items()):
         raise ValueError("Previous Forest publication changed")
-    state.unlink()
+    # Invalidate completion before removing anything. Retire the legacy success
+    # signal first so interruption cannot expose a previous run as finished.
+    data.pop("completed")
+    _write(state, data)
+    loss = tables / "loss_pw0.out.parquet"
+    loss.unlink()
     for path in expected:
-        path.unlink()
+        if path != loss:
+            path.unlink()
     tables.rmdir()
 
 
@@ -325,9 +332,14 @@ def run_watershed(wepp):
     if data.get("routed"):
         if data["routed"] != runner.watershed_hashes(runner.output) or _read(state) != data:
             raise ValueError("Previous watershed products changed")
+        reports = [name for name in ROUTING_REPORTS if (runner.output / name).exists()]
+        if any(digest(runner.output / name) != data.get("reports", {}).get(name) for name in reports):
+            raise ValueError("Previous Forest return-period products changed")
         data.pop("completed", None)
         previous = data.pop("routed")
         _write(state, data)
+        for name in reports:
+            (runner.output / name).unlink()
         for name in previous:
             (runner.output / "interchange" / name).unlink()
     routed = runner.watershed(generation, admitted=admitted)

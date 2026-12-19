@@ -842,7 +842,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_watershed_noprep_pipeline",
-    "source_lineno": 936,
+    "source_lineno": 948,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -852,7 +852,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_watershed_noprep_pipeline",
-    "source_lineno": 948,
+    "source_lineno": 960,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -865,7 +865,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_watershed_noprep_pipeline",
-    "source_lineno": 961,
+    "source_lineno": 973,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -878,7 +878,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_watershed_noprep_pipeline",
-    "source_lineno": 974,
+    "source_lineno": 986,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -891,7 +891,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_watershed_noprep_pipeline",
-    "source_lineno": 988,
+    "source_lineno": 1000,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -903,22 +903,19 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_watershed_noprep_pipeline",
-    "source_lineno": 1001,
+    "source_lineno": 1013,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
     "depends_on": [
-      "tasks._post_run_cleanup_out_rq",
-      "tasks._post_prep_details_rq",
-      "tasks._post_make_loss_grid_rq",
       "tasks._post_watershed_interchange_rq"
     ],
-    "enqueue_target": "tasks._post_legacy_arc_export_rq",
-    "job_meta_stage": "jobs:5",
+    "enqueue_target": "tasks._analyze_return_periods_rq",
+    "job_meta_stage": "jobs:4",
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_watershed_noprep_pipeline",
-    "source_lineno": 1015,
+    "source_lineno": 1025,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -927,6 +924,23 @@
       "tasks._post_prep_details_rq",
       "tasks._post_make_loss_grid_rq",
       "tasks._post_watershed_interchange_rq",
+      "tasks._analyze_return_periods_rq"
+    ],
+    "enqueue_target": "tasks._post_legacy_arc_export_rq",
+    "job_meta_stage": "jobs:5",
+    "notes": [],
+    "queue_name": "default",
+    "source_function": "enqueue_watershed_noprep_pipeline",
+    "source_lineno": 1039,
+    "source_module": "wepppy/rq/wepp_rq_pipeline.py"
+  },
+  {
+    "depends_on": [
+      "tasks._post_run_cleanup_out_rq",
+      "tasks._post_prep_details_rq",
+      "tasks._post_make_loss_grid_rq",
+      "tasks._post_watershed_interchange_rq",
+      "tasks._analyze_return_periods_rq",
       "tasks._post_legacy_arc_export_rq"
     ],
     "enqueue_target": "tasks._log_complete_rq",
@@ -934,7 +948,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_watershed_noprep_pipeline",
-    "source_lineno": 1027,
+    "source_lineno": 1051,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1027,17 +1041,14 @@
   },
   {
     "depends_on": [
-      "tasks._post_run_cleanup_out_rq",
-      "tasks._post_prep_details_rq",
-      "tasks._post_make_loss_grid_rq",
       "tasks._post_watershed_interchange_rq"
     ],
-    "enqueue_target": "tasks._post_legacy_arc_export_rq",
-    "job_meta_stage": "jobs:5",
+    "enqueue_target": "tasks._analyze_return_periods_rq",
+    "job_meta_stage": "jobs:4",
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_watershed_pipeline",
-    "source_lineno": 888,
+    "source_lineno": 886,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1046,6 +1057,23 @@
       "tasks._post_prep_details_rq",
       "tasks._post_make_loss_grid_rq",
       "tasks._post_watershed_interchange_rq",
+      "tasks._analyze_return_periods_rq"
+    ],
+    "enqueue_target": "tasks._post_legacy_arc_export_rq",
+    "job_meta_stage": "jobs:5",
+    "notes": [],
+    "queue_name": "default",
+    "source_function": "enqueue_watershed_pipeline",
+    "source_lineno": 900,
+    "source_module": "wepppy/rq/wepp_rq_pipeline.py"
+  },
+  {
+    "depends_on": [
+      "tasks._post_run_cleanup_out_rq",
+      "tasks._post_prep_details_rq",
+      "tasks._post_make_loss_grid_rq",
+      "tasks._post_watershed_interchange_rq",
+      "tasks._analyze_return_periods_rq",
       "tasks._post_legacy_arc_export_rq"
     ],
     "enqueue_target": "tasks._log_complete_rq",
@@ -1053,7 +1081,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_watershed_pipeline",
-    "source_lineno": 900,
+    "source_lineno": 912,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {

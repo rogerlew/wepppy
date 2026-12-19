@@ -296,6 +296,13 @@ def _published(output: Path, ids, controls):
     return generation
 
 
+def retained_report(path: Path) -> bool:
+    """Legacy return-period JSON can coexist with a fresh native publication."""
+    return (path.name == "return_periods.json" or path.match("return_periods__*.json")) and (
+        not path.is_symlink() and path.is_file()
+    )
+
+
 class ForestRunner:
     """Use the released pair directly for an isolated, fresh working set."""
 
@@ -315,7 +322,7 @@ class ForestRunner:
         _, binary = verify_pair(self.directory)
         if inspect_controls(self.runs, ids) != admitted:
             raise ValueError("Forest input changed since admission")
-        if self.output.exists() and any(self.output.iterdir()):
+        if self.output.exists() and any(not retained_report(p) for p in self.output.iterdir()):
             raise ValueError("Forest requires a fresh output directory")
         argv = [binary, "hillslopes", "../output", *(f"p{i}.run.toml" for i in ids),
                 "--threads", str(self.threads), "--progress-json"]
