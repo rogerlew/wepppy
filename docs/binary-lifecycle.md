@@ -1,6 +1,6 @@
 # WEPP and CLIGEN Binary Lifecycle
 
-**Forest development integration.** The [Forest 1.2.1 contract](schemas/forest-native-contract.md#installation-and-choices) takes precedence for its scope. For Rust, the approved public release and paired runtime checks replace Fortran build and library requirements. WEPP Exec and Config Builder offer wepp_forest_rs_261219 after both roles pass verification. Both Palouse Agriculture presets use it. The six WQ beta pairs are retired. The legacy aliases and non-WQ defaults are unchanged.
+**Forest development integration.** The [Forest native contract](schemas/forest-native-contract.md#installation-and-choices) takes precedence for its scope. For Rust, the approved public release and paired runtime checks replace Fortran build and library requirements. WEPP Exec and Config Builder offer wepp_forest_rs_261219 after both roles pass verification. Both Palouse Agriculture presets use it. The six WQ beta pairs are retired. The legacy aliases and non-WQ defaults are unchanged.
 
 
 ## Scope

@@ -31,6 +31,14 @@ ROOTS = (
 )
 
 
+def contrast_controller(project: Path, runid: str) -> OmniStateContrastMixin:
+    controller = OmniStateContrastMixin()
+    controller.wd = str(project)
+    controller.runid = runid
+    controller.omni_dir = str(project / "omni")
+    return controller
+
+
 def evidence(project: Path, relative: str, *, label: str = 'source') -> Path:
     attempt = project / relative / label
     attempt.mkdir(parents=True)
@@ -243,7 +251,7 @@ def test_omni_bulk_cleanup_retry_preserves_owner_evidence_and_repairs_absent_chi
     evidence(child, ROOTS[0], label='child')
     sidecar = project / 'omni/contrasts'
     sidecar.mkdir(parents=True)
-    controller = SimpleNamespace(wd=str(project), runid=f'run-{env.root.name}', _contrast_sidecar_dir=lambda: str(sidecar))
+    controller = contrast_controller(project, f'run-{env.root.name}')
     initialize_ledger(env)
     real_remove = shutil.rmtree
     def removed_then_failed(path, *args, **kwargs):
@@ -251,14 +259,14 @@ def test_omni_bulk_cleanup_retry_preserves_owner_evidence_and_repairs_absent_chi
         if Path(path) == child:
             raise OSError('injected post-removal failure')
     args = ([],) if operation == '_clean_stale_contrast_runs' else ()
-    method = getattr(OmniStateContrastMixin, operation)
+    method = getattr(controller, operation)
     with monkeypatch.context() as patch:
         patch.setattr(shutil, 'rmtree', removed_then_failed)
         with pytest.raises(OSError, match='post-removal'):
-            method(controller, *args)
+            method(*args)
     assert not child.exists()
     assert env.connection.scard(f'{env.prefix}:rebuild-pending') == 1
-    method(controller, *args)
+    method(*args)
     assert (original / 'original.upload').read_bytes() == b'complete-source'
     assert_exact_ledger(env)
 
@@ -372,7 +380,7 @@ def test_omni_cleanup_borrows_live_upload_scope_and_preserves_reservation(ledger
     sidecar.mkdir(parents=True)
     runid = f'borrowed-{env.root.name}'
     key = f'run:{runid}'
-    controller = SimpleNamespace(wd=str(project), runid=runid, _contrast_sidecar_dir=lambda: str(sidecar))
+    controller = contrast_controller(project, runid)
     initialize_ledger(env)
     payload = json.dumps({'type': 'FeatureCollection', 'features': [
         {'type': 'Feature', 'properties': {}, 'geometry': {
@@ -392,7 +400,7 @@ def test_omni_cleanup_borrows_live_upload_scope_and_preserves_reservation(ledger
     try:
         before = env.connection.hgetall(f'{env.prefix}:totals')
         with _omni_workflow_operation(str(project), runid, prepared.lease):
-            OmniStateContrastMixin._clean_stale_contrast_runs(controller, [])
+            controller._clean_stale_contrast_runs([])
         after = env.connection.hgetall(f'{env.prefix}:totals')
         assert after['reserved'] == before['reserved']
         assert after['inflight'] == before['inflight']

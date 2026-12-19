@@ -1,11 +1,12 @@
 from __future__ import annotations
 
 from types import SimpleNamespace
-from pathlib import Path
 
 import pytest
 from flask import Flask
-from jinja2 import DebugUndefined, Environment, FileSystemLoader
+from jinja2 import Environment
+
+from tests.weppcloud.routes.pure_controls.environment import _build_jinja_env
 
 import wepppy.weppcloud.routes.weppcloud_site as site_module
 
@@ -14,11 +15,8 @@ pytestmark = [pytest.mark.routes, pytest.mark.unit]
 
 @pytest.fixture(scope="module")
 def jinja_env() -> Environment:
-    templates = Path(__file__).resolve().parents[3] / "wepppy" / "weppcloud" / "templates"
-    environment = Environment(loader=FileSystemLoader(str(templates)), undefined=DebugUndefined)
-    from wepppy.weppcloud.routes.utilities import TOOLS
-
-    environment.globals.update(public_utilities=TOOLS, csrf_token=lambda: "csrf", controllers_gl_expected_build_id="test")
+    environment = _build_jinja_env()
+    environment.globals.update(csrf_token=lambda: "csrf", controllers_gl_expected_build_id="test")
     return environment
 
 

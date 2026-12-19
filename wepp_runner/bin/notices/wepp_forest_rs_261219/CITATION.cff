@@ -80,6 +80,6 @@ references:
     end: 611
     url: "https://www.fs.usda.gov/rm/pubs_other/rmrs_2013_srivastava_a001.pdf"
 
-version: "1.2.1"
+version: "1.2.2"
 date-released: 2026-12-19
-commit: 5caef8c1a6fa13eed8de04fd29de578a890eb79a
+commit: a6e5f514ef63502ba711d154a00c0fca5aede3aa

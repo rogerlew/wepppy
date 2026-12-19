@@ -1,6 +1,6 @@
 # WEPP Interchange
 
-**Conformance pending.** The [Forest 1.2.1 contract](../../../docs/schemas/forest-native-contract.md#shared-reads-and-recovery) takes precedence for its scope. For both engines, discovery and report reads must preserve interchange even when run_interchange=True. Manifest mismatch never authorizes deletion.
+**Conformance pending.** The [Forest native contract](../../../docs/schemas/forest-native-contract.md#shared-reads-and-recovery) takes precedence for its scope. For both engines, discovery and report reads must preserve interchange even when run_interchange=True. Manifest mismatch never authorizes deletion.
 
 
 WEPP interchange converts WEPP hillslope and watershed text reports into

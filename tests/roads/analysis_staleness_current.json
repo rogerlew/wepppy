@@ -32,13 +32,25 @@
       "recorded": null,
       "current": "6a8e9ed608c2d172cb8cd53ce18b3a3b927c153b4eb75a0a90ed12d57827c72d"
     },
+    "wepp_runner/forest_controls.py": {
+      "recorded": null,
+      "current": "c418ab012317b0573c7b422f220fe51329a5987c3d1f7b52a57321d74b7c3b3d"
+    },
+    "wepp_runner/forest_release.py": {
+      "recorded": null,
+      "current": "4c8540dc9265f5b092a490605c1e0bddb23bc9c60c8392ae59acded9e9baad46"
+    },
     "wepp_runner/wepp_binary_capabilities.py": {
       "recorded": "6be8a7b609e123759cc095cd7cd6f0f351e1641479e5c8b8bb2f54f12a3529db",
-      "current": "75e7fe3344ab8b3aa44a7edce75030273650019c9d3fe7966e87709a599554a3"
+      "current": "23653dbd0592ab941bb9d606300f92281db084a0c5278c20cb2977c3db5f6d9c"
+    },
+    "wepp_runner/wepp_rs_runner.py": {
+      "recorded": null,
+      "current": "3e7edfd53aecee28cb4cb882e1b50e4142d0f8e23050c97ed4049264acca0b08"
     },
     "wepp_runner/wepp_runner.py": {
       "recorded": "d87f0615b6ba9201ce70ae17256924555d391bd7e6c294e8dc0500eb1346d718",
-      "current": "ea582a19ee0655336ef5f33052bd003ea9ccf57e5bcf82eb60eb8ca4c5b24194"
+      "current": "225351caa3ed3ca9dd098c33a1a3b6a8d75f3b52c348a46a1af59da8905585aa"
     },
     "wepppy/nodb/mods/roads/_constants.py": {
       "recorded": null,
@@ -140,9 +152,33 @@
       "recorded": "1a30e24048c08b6667f866e2a4811f6211266f15a431c8eb740ea91c6dca41dd",
       "current": "18f1b7ea4ea187e29e4b8b650d8ba7459160d59f677c9b590b6991281b65936e"
     },
+    "wepppy/wepp/interchange/_rust_interchange.py": {
+      "recorded": "9323a9b0ed15ef8def683b012aa8e4aa9658c8626272ca36de14f0a2b10a2c59",
+      "current": "1593de1a20af9f5621b26106e1247c7bc19bf46ef7e0ef7aa505052315fccd9e"
+    },
     "wepppy/wepp/interchange/ag_fields_interchange.py": {
       "recorded": "7f5a5cd1548e3fd0b6b14211fd55b88b6f4561ba3c8e1139e826d6b04c3bffa4",
       "current": "03112417eada43ab7ea82c65298bacb2650326d0d4eb60475891d9644ebd56f0"
+    },
+    "wepppy/wepp/interchange/hill_chemistry.py": {
+      "recorded": null,
+      "current": "59a98fd936132aaea596f3fe1d31489fc107c7a9438e460a3c8f7a43732c9eff"
+    },
+    "wepppy/wepp/interchange/hill_interchange.py": {
+      "recorded": "90532e628cdb5bfb12c7c103b6ef4cb898a5517467527406addf3a770ec3d8e0",
+      "current": "37e9718a9b2435abfe42593d712d3bb5da76a91a006ff655f2e52264be2d8566"
+    },
+    "wepppy/wepp/interchange/interchange_documentation.py": {
+      "recorded": "59504e01c8024339facc901ea39b7e82e8263a5e596ffcd96cab9a35f01f6cce",
+      "current": "3cd4446dcaaeaebec59287f2d2bb523ddd1e71af31a9375684640d99026f429e"
+    },
+    "wepppy/wepp/interchange/versioning.py": {
+      "recorded": "5c404479e1e9e15e367e61be8a4f7d2254161d8353eaa4dbf9b85be71399e2cd",
+      "current": "b8ec7ea57bed8c1ef11211aa314ff64d28abb1efe8518bcaedc7797a44133896"
+    },
+    "wepppy/wepp/interchange/watershed_interchange.py": {
+      "recorded": "b75810487c116124b543f765376a92229874df4b0764a076fa14e6086d763b12",
+      "current": "e925abe2c0c52513c903845946f7681948bd436664534ee3caa566547f370da2"
     },
     "wepppy/wepp/interchange/watershed_loss.py": {
       "recorded": "899a499a8750a6750f7163e58d31fa6ae1e6ffbab364daf3cb3e8d67d106dfce",
@@ -159,22 +195,6 @@
     "wepppy/wepp/soils/horizon_boundary.py": {
       "recorded": null,
       "current": "2ea8581117f960b80c3180a531c03e66bb8f91132e346d889b32d323ddebf684"
-    },
-    "wepppy/wepp/interchange/_rust_interchange.py": {
-      "recorded": "9323a9b0ed15ef8def683b012aa8e4aa9658c8626272ca36de14f0a2b10a2c59",
-      "current": "1593de1a20af9f5621b26106e1247c7bc19bf46ef7e0ef7aa505052315fccd9e"
-    },
-    "wepppy/wepp/interchange/hill_chemistry.py": {
-      "recorded": null,
-      "current": "dab7ccfcf813c6afae0cc4c91a2e062dc5678d83ad572d56b99e5711c02484fb"
-    },
-    "wepppy/wepp/interchange/hill_interchange.py": {
-      "recorded": "90532e628cdb5bfb12c7c103b6ef4cb898a5517467527406addf3a770ec3d8e0",
-      "current": "261a993e1abf174e6ce4e200dee1b9c50032f16aea256bbcb39c81d2126ba382"
-    },
-    "wepppy/wepp/interchange/interchange_documentation.py": {
-      "recorded": "59504e01c8024339facc901ea39b7e82e8263a5e596ffcd96cab9a35f01f6cce",
-      "current": "3cd4446dcaaeaebec59287f2d2bb523ddd1e71af31a9375684640d99026f429e"
     }
   },
   "rationale": "Native WBT tracing and selected-binary forwarding change full-project coverage, not the isolated profile parameterization. Report numbers and execution source hashes remain historical. Test change enforces explicit stale status and exact reviewed source drift; subsequent unreviewed drift fails. Reviewed 2026-10-29: commit 2fff37a75 adds only query_inputs for saved-form rendering without result admission; no model execution, soil parameterization, or output assembly changes. Historical full-project routing results remain stale. The generated-soil boundary change adds the shared normalizer to execution-source hashing; historical reports remain unchanged and explicitly stale.",
@@ -838,6 +858,88 @@
         }
       },
       "evidence": "docs/work-packages/20261211_hangman_runs/package.md"
+    },
+    {
+      "date": "2026-12-19",
+      "scope": "Forest runner selection, execution, and interchange changes. Replayed all fixed profiles and compared native outputs and segment summaries. Historical full-project routing remains stale.",
+      "changes": {
+        "wepp_runner/forest_controls.py": {
+          "previous_reviewed": null,
+          "current_review": {
+            "recorded": null,
+            "current": "c418ab012317b0573c7b422f220fe51329a5987c3d1f7b52a57321d74b7c3b3d"
+          }
+        },
+        "wepp_runner/forest_release.py": {
+          "previous_reviewed": null,
+          "current_review": {
+            "recorded": null,
+            "current": "4c8540dc9265f5b092a490605c1e0bddb23bc9c60c8392ae59acded9e9baad46"
+          }
+        },
+        "wepp_runner/wepp_binary_capabilities.py": {
+          "previous_reviewed": {
+            "recorded": "6be8a7b609e123759cc095cd7cd6f0f351e1641479e5c8b8bb2f54f12a3529db",
+            "current": "75e7fe3344ab8b3aa44a7edce75030273650019c9d3fe7966e87709a599554a3"
+          },
+          "current_review": {
+            "recorded": "6be8a7b609e123759cc095cd7cd6f0f351e1641479e5c8b8bb2f54f12a3529db",
+            "current": "23653dbd0592ab941bb9d606300f92281db084a0c5278c20cb2977c3db5f6d9c"
+          }
+        },
+        "wepp_runner/wepp_rs_runner.py": {
+          "previous_reviewed": null,
+          "current_review": {
+            "recorded": null,
+            "current": "3e7edfd53aecee28cb4cb882e1b50e4142d0f8e23050c97ed4049264acca0b08"
+          }
+        },
+        "wepp_runner/wepp_runner.py": {
+          "previous_reviewed": {
+            "recorded": "d87f0615b6ba9201ce70ae17256924555d391bd7e6c294e8dc0500eb1346d718",
+            "current": "ea582a19ee0655336ef5f33052bd003ea9ccf57e5bcf82eb60eb8ca4c5b24194"
+          },
+          "current_review": {
+            "recorded": "d87f0615b6ba9201ce70ae17256924555d391bd7e6c294e8dc0500eb1346d718",
+            "current": "225351caa3ed3ca9dd098c33a1a3b6a8d75f3b52c348a46a1af59da8905585aa"
+          }
+        },
+        "wepppy/wepp/interchange/hill_chemistry.py": {
+          "previous_reviewed": {
+            "recorded": null,
+            "current": "dab7ccfcf813c6afae0cc4c91a2e062dc5678d83ad572d56b99e5711c02484fb"
+          },
+          "current_review": {
+            "recorded": null,
+            "current": "59a98fd936132aaea596f3fe1d31489fc107c7a9438e460a3c8f7a43732c9eff"
+          }
+        },
+        "wepppy/wepp/interchange/hill_interchange.py": {
+          "previous_reviewed": {
+            "recorded": "90532e628cdb5bfb12c7c103b6ef4cb898a5517467527406addf3a770ec3d8e0",
+            "current": "261a993e1abf174e6ce4e200dee1b9c50032f16aea256bbcb39c81d2126ba382"
+          },
+          "current_review": {
+            "recorded": "90532e628cdb5bfb12c7c103b6ef4cb898a5517467527406addf3a770ec3d8e0",
+            "current": "37e9718a9b2435abfe42593d712d3bb5da76a91a006ff655f2e52264be2d8566"
+          }
+        },
+        "wepppy/wepp/interchange/versioning.py": {
+          "previous_reviewed": null,
+          "current_review": {
+            "recorded": "5c404479e1e9e15e367e61be8a4f7d2254161d8353eaa4dbf9b85be71399e2cd",
+            "current": "b8ec7ea57bed8c1ef11211aa314ff64d28abb1efe8518bcaedc7797a44133896"
+          }
+        },
+        "wepppy/wepp/interchange/watershed_interchange.py": {
+          "previous_reviewed": null,
+          "current_review": {
+            "recorded": "b75810487c116124b543f765376a92229874df4b0764a076fa14e6086d763b12",
+            "current": "e925abe2c0c52513c903845946f7681948bd436664534ee3caa566547f370da2"
+          }
+        }
+      },
+      "evidence": "docs/work-packages/20261219_suite_recovery/artifacts/roads-parity.json"
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Query-engine catalog refresh contract
 
-**Conformance pending.** The [Forest 1.2.1 contract](forest-native-contract.md#shared-reads-and-recovery) takes precedence for its scope. For both engines, discovery and report reads must preserve interchange even when run_interchange=True. Manifest mismatch never authorizes deletion.
+**Conformance pending.** The [Forest native contract](forest-native-contract.md#shared-reads-and-recovery) takes precedence for its scope. For both engines, discovery and report reads must preserve interchange even when run_interchange=True. Manifest mismatch never authorizes deletion.
 
 
 Status: specified; implementation conformance pending. Contract phase initiated 2026-10-23. This contract governs the asset catalog at `_query_engine/catalog.json`, not the PostgreSQL Runs listing catalog.
@@ -489,3 +489,7 @@ receipt. Apply the same drain and rediscovery procedure before rolling back.
 A completed watershed interchange, TotWatSed stage or return-period report may have pending catalog receipts. Read the run's refresh status and pending receipt count to determine indexing progress. A metadata worker can finish a superseded attempt while its receipts await retry. The error code `catalog_revision_conflict` identifies a competing same-project publication. The scheduler retries from a fresh revision after the admission deadline. Check the Parquet outputs and their catalog entries before considering scientific job replay. Roads and Culvert finalizers require actual catalog publication and permit one immediate metadata-only retry for that conflict.
 
 For a managed fork destination that participates in automatic stall termination, the copy receiver must retain exclusion over its catalog owner until process exit. Lifecycle entry must reject a residual writer before reading or mutating the protected tree. Unrelated owners remain independently available.
+
+### Forest native publication
+
+Exclude Forest writer staging directories matching `wepp/output/.interchange-*` from catalog publication, required inventories and reads of existing catalogs. The native writer can create a Parquet file before its footer exists. Reports must read the published interchange files while another scenario or contrast is routing. Retain the same catalog format and historical public dataset paths. Exercise a historical catalog containing the scanner's truncated-footer diagnostic and verify that reading and republishing preserve the public dataset.

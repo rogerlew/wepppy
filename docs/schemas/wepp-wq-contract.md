@@ -1,6 +1,6 @@
 # WEPP-WQ hillslope inputs
 
-**Conformance pending.** The [Forest 1.2.1 contract](forest-native-contract.md#reporting) takes precedence for its scope. Apply the native schema, generation and coverage rules to Rust. Historical layouts remain specific to their original producers.
+**Conformance pending.** The [Forest native contract](forest-native-contract.md#reporting) takes precedence for its scope. Apply the native schema, generation and coverage rules to Rust. Historical layouts remain specific to their original producers.
 
 
 WEPP-WQ is a selectable internal beta using the standalone WEPP-WQ group and current Internal acknowledgment. WQ-capable binaries remain available through the ordinary executable selector. A release declares its executable support with the boolean feature `wq_supported`. Missing declarations mean false.

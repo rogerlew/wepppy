@@ -15,6 +15,8 @@ The card submits no backend override. Both creation modes validate overrides
 for the two named presets against their existing inherited allowlists.
 Reject unsupported overrides and alternate config selectors before run
 allocation using HTTP 400 with `project_config_validation_failed`.
+Both I-CREWS presets keep the shared Armored Bare defaults off. The two source Disturbed presets opt into that feature under [ADR-0179](../../adrs/ADR-0179-armored-bare-pilot.md).
+
 The two presets share `static/mods/i-crews/idaho-boundary.geojson`, center
 `[45.6, -114.15]` in latitude/longitude order, and zoom `5`. The initial view
 orients users before they select an extent. The config owns the boundary and

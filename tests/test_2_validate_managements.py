@@ -17,6 +17,7 @@ pytestmark = pytest.mark.unit
 EXPECTED_DISTURBED_CLASSES = {
     None,
     "agriculture crops",
+    "armored bare",
     "bare",
     "developed high intensity",
     "developed low intensity",
@@ -78,7 +79,7 @@ class TestGetDisturbedClasses(unittest.TestCase):
     def test_disturbed_classes_snapshot(self):
         classes = get_disturbed_classes()
         self.assertEqual(classes, EXPECTED_DISTURBED_CLASSES)
-        self.assertEqual(len(classes), 56)
+        self.assertEqual(len(classes), 57)
 
 
 class TestLoadMap(unittest.TestCase):

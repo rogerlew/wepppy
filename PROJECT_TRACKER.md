@@ -1984,6 +1984,9 @@ the remaining-run controller plan has no next controller milestone.
 
 ## ✅ Done
 
+- 2026-12-19. [Omni Forest full-suite recovery](docs/work-packages/20261219_suite_recovery/package.md). Default broad suite and opt-in Disturbed matrix passed.
+- 2026-12-19. [Omni scenarios and contrasts with WEPP-Forest](docs/work-packages/20261218_omni_forest/package.md). Verified treatment, selection, browser and worker workflows, including completed-project archive restore.
+
 - 2026-12-13. [Pure render test organization](docs/work-packages/20261213_pure_render_contracts/package.md). All 316 render cases passed. A native climate error stopped the full suite.
 
 - 2026-12-12. [Hangman Creek AgFields runs](docs/work-packages/20261211_hangman_runs/package.md). Email investigation complete. Roger owns Forest release follow-up.

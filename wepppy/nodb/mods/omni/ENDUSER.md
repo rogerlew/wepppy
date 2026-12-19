@@ -47,6 +47,12 @@ Read the annual fertilizer cost per matched agricultural area and the crop-phase
 
 Check the matched years and agricultural area before interpreting runoff, sediment or nutrient changes. An unavailable value means the report lacks usable results on that comparison basis. Zero means the modeled value was zero. The nutrient measures describe hillslope losses in surface runoff, attached to sediment, or below the modeled soil profile.
 
+## Compare treatments with WEPP-Forest
+
+Run the baseline first, then run the scenarios you want to compare. In a contrast, Omni uses the treatment result for each selected hillslope and the control result everywhere else. It routes those results through the baseline channels. Wait for the scenario jobs to finish before submitting a dry run or running contrasts. Changing the selection only requires another contrast run. If you rerun a source, rebuild the comparisons that use it.
+
+Choose a water or sediment objective. A hill with zero surface runoff is excluded from a surface runoff ranking. Use subsurface runoff if that is the process you want to compare. Leave Plot output off. Forest writes its standard Parquet tables and can include outlet timing. A dry run with no qualifying event can have no timing table. For a revegetation project using soil version 9005, choose a compatible Fortran executable.
+
 ## Before You Begin
 
 Use an **undisturbed or burned project as the baseline**, with no treatments

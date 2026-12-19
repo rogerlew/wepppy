@@ -35,6 +35,12 @@ def test_i_crews_presets_prepare_native_channel_artifacts(tmp_path, preset, sour
         "boundary": "static/mods/i-crews/idaho-boundary.geojson",
         "boundary_check": "intersects",
     }
+    # ADR-0179 opts the two Disturbed sources into Armored Bare. I-CREWS
+    # inherits the shared off defaults for both visibility and execution.
+    for section, key in (("disturbed", "show_armored_bare"), ("soils", "armored_bare_enabled")):
+        assert source_config[section][key] is True
+        assert config[section][key] is False
+        source_config[section][key] = False
     assert config == source_config
     assert config["watershed"]["delineation_backend"] == "wbt"
     assert bool(config["wepp"].get("multi_ofe")) is multi_ofe

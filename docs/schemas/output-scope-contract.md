@@ -1,6 +1,6 @@
 # WEPP Output Scope Contract
 
-**Conformance pending.** The [Forest 1.2.1 contract](forest-native-contract.md#reporting) takes precedence for its scope. Apply the native schema, generation and coverage rules to Rust. Historical layouts remain specific to their original producers.
+**Conformance pending.** The [Forest native contract](forest-native-contract.md#reporting) takes precedence for its scope. Apply the native schema, generation and coverage rules to Rust. Historical layouts remain specific to their original producers.
 
 > Authoritative contract for report `output_scope` selection and baseline-vs-roads output isolation.
 > **See also:** `docs/schemas/rq-response-contract.md`, `docs/schemas/weppcloud-browse-parquet-filter-contract.md`, `wepppy/nodb/mods/roads/specification.md`

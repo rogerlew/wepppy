@@ -1,6 +1,6 @@
 # WEPPcloud Query Engine
 
-**Conformance pending.** The [Forest 1.2.1 contract](../../docs/schemas/forest-native-contract.md#shared-reads-and-recovery) takes precedence for its scope. For both engines, discovery and report reads must preserve interchange even when run_interchange=True. Manifest mismatch never authorizes deletion.
+**Conformance pending.** The [Forest native contract](../../docs/schemas/forest-native-contract.md#shared-reads-and-recovery) takes precedence for its scope. For both engines, discovery and report reads must preserve interchange even when run_interchange=True. Manifest mismatch never authorizes deletion.
 
 
 ## Overview
@@ -176,6 +176,8 @@ See the [HTTP operator guide](../../docs/dev-notes/query-engine-http-operations.
 for origin configuration, compatibility and rollout checks.
 
 ### Catalog Activation
+
+During a Forest run, query its published tables under `wepp/output/interchange/`. The catalog excludes the native writer’s temporary `.interchange-*` directories, including those below Omni children.
 
 Before querying, a run must be **activated** to generate the `catalog.json` file:
 

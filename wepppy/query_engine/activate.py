@@ -13,7 +13,7 @@ from wepppy.project_assets import WATERSHED_HILLSLOPES
 from wepppy.runtime_paths.parquet_sidecars import list_existing_retired_root_resources
 from .catalog_refresh import (
     CatalogRevisionConflict, CatalogScope, catalog_metadata_guard, catalog_snapshot,
-    is_refresh_path, publish_catalog,
+    is_private_catalog_path, publish_catalog,
 )
 
 from .access_scope import current_scope, check_source
@@ -264,8 +264,8 @@ def _update_catalog_entry(
             raise ValueError(f"Path '{asset_path}' is outside working directory '{base}'")
         catalog_entry_path = "/".join(normalized_parts)
 
-    if is_refresh_path(catalog_entry_path) or is_refresh_path(resolved_target):
-        raise ValueError("Refresh metadata is not a query dataset")
+    if is_private_catalog_path(catalog_entry_path) or is_private_catalog_path(resolved_target):
+        raise ValueError("Private staging or refresh metadata is not a query dataset")
 
     catalog_path = base / "_query_engine" / "catalog.json"
     if retry_scope is None and not catalog_path.exists():
@@ -335,7 +335,7 @@ def _build_catalog(base: Path) -> list[dict[str, object]]:
     )
     LOGGER.info("wepp interchange: catalog scan via WEPPpyo3")
     return _canonicalize_nodir_parquets(base, [entry for entry in entries
-                                              if not is_refresh_path(entry["path"])])
+                                              if not is_private_catalog_path(entry["path"])])
 
 
 def _build_catalog_subset(base: Path, directory: Path) -> list[dict[str, object]]:
@@ -425,7 +425,7 @@ def _build_entry(
         Catalog entry dictionary or None when unsupported.
     """
     check_source(path)
-    if is_refresh_path(path.relative_to(base) if path.is_relative_to(base) else path) or is_refresh_path(path.resolve()):
+    if is_private_catalog_path(path.relative_to(base) if path.is_relative_to(base) else path) or is_private_catalog_path(path.resolve()):
         return None
     suffix = path.suffix.lower()
     if suffix not in SUPPORTED_EXTENSIONS:
@@ -528,7 +528,7 @@ def _iter_catalog_files(base: Path, *, directory: Path | None = None) -> Iterabl
 
     while stack:
         current = stack.pop()
-        if is_refresh_path(current.relative_to(base) if current.is_relative_to(base) else current):
+        if is_private_catalog_path(current.relative_to(base) if current.is_relative_to(base) else current):
             continue
         try:
             resolved_current = current.resolve()
@@ -539,7 +539,7 @@ def _iter_catalog_files(base: Path, *, directory: Path | None = None) -> Iterabl
             continue
         visited_paths.add(current)
 
-        if is_refresh_path(resolved_current) or not _is_allowed_target(base, resolved_current):
+        if is_private_catalog_path(resolved_current) or not _is_allowed_target(base, resolved_current):
             continue
 
         is_symlink_dir = current.is_symlink()
@@ -552,14 +552,14 @@ def _iter_catalog_files(base: Path, *, directory: Path | None = None) -> Iterabl
             with os.scandir(current) as entries:
                 for entry in entries:
                     entry_path = Path(entry.path)
-                    if is_refresh_path(entry_path.relative_to(base)):
+                    if is_private_catalog_path(entry_path.relative_to(base)):
                         continue
                     try:
                         resolved_entry = entry_path.resolve()
                     except FileNotFoundError:
                         continue
 
-                    if is_refresh_path(resolved_entry):
+                    if is_private_catalog_path(resolved_entry):
                         continue
 
                     if entry.is_dir(follow_symlinks=False):

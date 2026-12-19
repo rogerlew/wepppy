@@ -7,7 +7,11 @@ from os.path import join as _join
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Dict, Iterable, List, Optional, Set, Tuple
 
+from uuid import uuid4
+
 import pandas as pd
+
+from . import omni_forest
 
 from wepppy.nodb.mods.omni.omni_documentation import (
     generate_omni_contrasts_documentation,
@@ -442,6 +446,8 @@ class OmniArtifactExportService:
 
         for scenario_def in omni.scenarios:
             scenario_name = _scenario_name_from_scenario_definition(scenario_def)
+            if not omni_forest.visible_scenario(omni, scenario_name):
+                continue
             legacy_path = _join(
                 omni.wd,
                 OMNI_REL_DIR,
@@ -506,17 +512,16 @@ class OmniArtifactExportService:
                 frame["value"] = frame["v"]
             return frame
 
-        parquet_entries: List[Tuple[int, str, str]] = []
-        if not omni.contrast_names:
-            return pd.DataFrame(
-                columns=["key", "value", "v", "units", "control_scenario", "contrast_topaz_id", "contrast"]
-            )
-
+        controls = {}
+        parquet_entries: List[Tuple[int, str, str, bool]] = []
         for contrast_id, contrast_name in enumerate(omni.contrast_names or [], start=1):
             if not contrast_name:
                 continue
+            native = omni_forest.native_contrast(omni_forest.child_root(omni.wd, "contrasts", str(contrast_id)))
+            if native and omni_forest.contrast_status(omni, contrast_id, contrast_name) != "up_to_date":
+                continue
             output_dir = _join(omni.wd, OMNI_REL_DIR, "contrasts", str(contrast_id), "wepp", "output")
-            parquet_entries.append((contrast_id, contrast_name, _resolve_loss_out_parquet(output_dir)))
+            parquet_entries.append((contrast_id, contrast_name, _resolve_loss_out_parquet(output_dir), native))
 
         dfs = []
         selection_mode = (omni._contrast_selection_mode or "cumulative").strip().lower()
@@ -526,7 +531,7 @@ class OmniArtifactExportService:
             selection_mode = "user_defined_hillslope_groups"
         contrast_labels = getattr(omni, "_contrast_labels", None) or {}
 
-        for contrast_id, contrast_name, path in parquet_entries:
+        for contrast_id, contrast_name, path, native in parquet_entries:
             if not os.path.isfile(path):
                 continue
 
@@ -563,7 +568,14 @@ class OmniArtifactExportService:
             df["_contrast_name"] = str(contrast_name)
             df["contrast_id"] = contrast_id
 
-            if selection_mode == "stream_order":
+            if native:
+                if control_scenario not in controls:
+                    root = omni_forest.source_root(omni, control_scenario)
+                    controls[control_scenario] = _ensure_value_columns(
+                        pd.read_parquet(root / "wepp/output/interchange/loss_pw0.out.parquet")
+                    )
+                ctrl_df = controls[control_scenario]
+            elif selection_mode == "stream_order":
                 ctrl_df = df[["key", "v", "units"]].drop_duplicates(subset=["key"])
             else:
                 if base_control:
@@ -600,11 +612,24 @@ class OmniArtifactExportService:
             dfs.append(df)
 
         if not dfs:
-            return pd.DataFrame(columns=["key", "value", "v", "units", "contrast"])
+            out_path = Path(omni.omni_dir) / "contrasts.out.parquet"
+            if out_path.is_file() and omni_forest.native(omni):
+                out_path.unlink(missing_ok=True)
+                omni._refresh_catalog(os.path.relpath(out_path, omni.wd))
+            columns = ["key", "value", "v", "units"]
+            if not omni.contrast_names:
+                columns.extend(["control_scenario", "contrast_topaz_id"])
+            return pd.DataFrame(columns=[*columns, "contrast"])
 
         combined = pd.concat(dfs, ignore_index=True)
-        out_path = _join(omni.omni_dir, "contrasts.out.parquet")
-        combined.to_parquet(out_path)
+        out_path = Path(omni.omni_dir) / "contrasts.out.parquet"
+        temporary = out_path.with_name(f".{out_path.name}.{uuid4().hex}")
+        try:
+            with temporary.open("xb") as stream:
+                combined.to_parquet(stream)
+            temporary.replace(out_path)
+        finally:
+            temporary.unlink(missing_ok=True)
         omni._refresh_catalog(os.path.relpath(out_path, omni.wd))
         generate_omni_contrasts_documentation(omni.omni_dir)
         return combined
@@ -617,6 +642,8 @@ class OmniArtifactExportService:
         scenario_wds = {str(omni.base_scenario): omni.wd}
         for scenario_def in omni.scenarios:
             scenario_name = _scenario_name_from_scenario_definition(scenario_def)
+            if not omni_forest.visible_scenario(omni, scenario_name):
+                continue
             scenario_wds[scenario_name] = _join(omni.wd, OMNI_REL_DIR, "scenarios", scenario_name)
 
         readonly_rons: List[Ron] = []
@@ -675,6 +702,8 @@ class OmniArtifactExportService:
         scenario_wds = {str(omni.base_scenario): omni.wd}
         for scenario_def in omni.scenarios:
             scenario_name = _scenario_name_from_scenario_definition(scenario_def)
+            if not omni_forest.visible_scenario(omni, scenario_name):
+                continue
             scenario_wds[scenario_name] = _join(omni.wd, OMNI_REL_DIR, "scenarios", scenario_name)
 
         readonly_rons: List[Ron] = []

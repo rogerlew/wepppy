@@ -315,8 +315,10 @@ def test_usersum_view_legacy_wepp_forest_change_log_alias_renders(usersum_client
 
     body = response.get_data(as_text=True)
     assert "WEPP-Forest Change Log" in body
-    assert "wepp_forest_rs_261219_release-notes-r1.0.pdf" in body
-    assert "wepp_forest_rs_261219_release_notes.md" in body
+    assert "WEPP-Forest 1.2.2 · 261219" in body
+    release = "https://github.com/wepp-in-the-woods/wepp-forest-rs/releases/download/wepp_forest_rs_261219-1.2.2"
+    assert f'{release}/wepp_forest_rs_261219_release-notes-r1.1.pdf' in body
+    assert f'{release}/wepp_forest_rs_261219_release_notes.md' in body
     assert "Canonical WEPP build/version history for" in body
     assert "wepppy/weppcloud/routes/usersum/vendor/wepp-forest/change-log.md" in body
     assert (

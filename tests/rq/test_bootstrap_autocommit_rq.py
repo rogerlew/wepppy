@@ -376,7 +376,7 @@ def test_prep_watershed_enqueue_uses_prep_only_pipeline(
         clean=lambda: None,
         _check_and_set_baseflow_map=lambda: None,
         _check_and_set_phosphorus_map=lambda: None,
-        wepp_bin="wepp_bin",
+        wepp_bin="wepp_261010",
         logger=SimpleNamespace(info=lambda *args, **kwargs: None),
     )
     monkeypatch.setattr(wepp_rq.Wepp, "getInstance", lambda _wd: wepp_controller)

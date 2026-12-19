@@ -1,0 +1,24 @@
+{
+  "cases": 96,
+  "native_output_matches": 768,
+  "distinct_prepared_inputs": 486,
+  "soils_matching_except_build_date": 96,
+  "report_sha256": "31cbd80b8996db905a9bdb4b20666132af8a124c93abbbeebb75a98ba770b947",
+  "lookup_deltas": {
+    "wepppy/nodb/mods/disturbed/data/disturbed_land_soil_lookup.csv": {
+      "recorded": "bf4b38fbcb16643345b29e24a1ace6afd8409695cf0b27dbbb707e4707620a67",
+      "current": "5b22c34c0846d35b8f1a4738a84de86594e64aca8b32eb5aa2e2b3f0c13e3f42"
+    },
+    "wepppy/nodb/mods/disturbed/data/extended_land_soil_lookup.csv": {
+      "recorded": "8fe5af66124947e3750109b4507f13a5fd84d108a06d7b3d46efff2d33a3552c",
+      "current": "1ad7895138b389091f7805c7ab0912aeef31d913a28de41429130562358833a8"
+    }
+  },
+  "revision": "238e46e72",
+  "lookup_change": "c36a7ca70",
+  "binary": "wepp_261010",
+  "matrix_pytest_passed": 99,
+  "reference": "tests/disturbed/analysis_results_current.provenance.json",
+  "comparison": "All 768 output hashes match published case hashes. All 486 distinct model inputs match, excluding only the generated Build Date comment from 96 soils. Original soils were checked against their published hashes before comparing. Both CSV headers and all prior parsed rows match the version preceding c36a7ca70. Each table appends four armored bare texture rows.",
+  "replay_directory": ".wctl-test-runs/disturbed-armored-review/disturbed_matrix0"
+}

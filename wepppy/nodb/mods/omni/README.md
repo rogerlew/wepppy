@@ -21,6 +21,12 @@ Omni helps land managers and hydrologists answer critical post-fire planning que
 
 Instead of manually creating separate WEPPcloud projects for each treatment scenario, Omni automates the process: it clones your base project, applies different burn severities or treatments, runs WEPP simulations, and compiles results into side-by-side comparisons.
 
+## WEPP-Forest operation
+
+Run the continuous baseline first. The [native execution contract](../../../../docs/schemas/forest-native-contract.md#omni-scenarios-and-contrasts) describes eligibility. Each changed scenario has its own prepared deck and full native outputs. The scenario receipt in wepp/forest-scenario.json ties the child to its dependency and baseline. Agriculture keeps its usual rerun policy.
+
+For a contrast, inspect the selected TOPAZ IDs in omni/contrasts/contrast_NNNNN.tsv and the translated pass paths in _pups/omni/contrasts/ID/wepp/runs/pw0.run.toml. The worker runs watershed routing alone. A missing local HBP, TotalWatSed3 or hillslope reporting receipt is expected in this directory. Check forest-contrast.json, the matching dependency entry, status and routed loss. After a source changes, rerun affected scenarios, rebuild the selection and rerun the comparison. A baseline restored under new file identities can require a rerun. Create a project ZIP before scenario execution. The archive service rejects the shared input links in completed scenario directories. A missing or failed source requires attention before retry. Preserve the original run and inspect the failed leaf in the job tree.
+
 ## Developer Routing Notes
 
 The contrast-build facade/router now keeps responsibilities split by concern:
