@@ -180,8 +180,10 @@ export function createPollutants({ ctx, getState, subscribe, applyLayers, desele
         !independent && constituent.selectedOptions[0].text, label + ' (' + mapped.unit + ')', period].filter(Boolean).join(' · ');
       item.mapped = mapped;
       renderLegend(item.legend, mapped);
-      item.status.textContent = mapped.topaz.size
-        ? mapped.topaz.size + (kind === 'hill' ? ' hillslopes' : ' channels') + ' with data.'
+      const feature = kind === 'hill' ? 'hillslope' : 'channel';
+      const count = mapped.topaz.size;
+      item.status.textContent = count
+        ? count + ' ' + feature + (count === 1 ? '' : 's') + ' with data.'
         : 'No data for this selection.';
       applyLayers();
     } catch (error) {

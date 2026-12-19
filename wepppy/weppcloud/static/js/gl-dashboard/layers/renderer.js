@@ -557,6 +557,7 @@ export function createLayerRenderer({
       details.appendChild(summary);
 
       if (section.isPollutants) {
+        details.classList.add('gl-pollutants');
         details.append(pollutants.controls);
         for (const [view, label] of [[pollutants.hill, 'Hillslopes'], [pollutants.channel, 'Channels']]) {
           const items = document.createElement('ul');
