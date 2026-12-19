@@ -773,11 +773,7 @@ def test_contrasts_report_reads_contrast_outputs_from_pups(tmp_path, monkeypatch
         })
 
     monkeypatch.setattr(omni_module.pd, "read_parquet", fake_read_parquet)
-    monkeypatch.setattr(
-        omni_module.pd.DataFrame,
-        "to_parquet",
-        lambda self, *args, **kwargs: None
-    )
+    (tmp_path / "omni").mkdir()
 
     df = omni.contrasts_report()
 

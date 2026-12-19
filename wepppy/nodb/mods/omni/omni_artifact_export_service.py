@@ -624,13 +624,12 @@ class OmniArtifactExportService:
         combined = pd.concat(dfs, ignore_index=True)
         out_path = Path(omni.omni_dir) / "contrasts.out.parquet"
         temporary = out_path.with_name(f".{out_path.name}.{uuid4().hex}")
-        with temporary.open("xb") as stream:
-            try:
+        try:
+            with temporary.open("xb") as stream:
                 combined.to_parquet(stream)
-                stream.close()
-                temporary.replace(out_path)
-            finally:
-                temporary.unlink(missing_ok=True)
+            temporary.replace(out_path)
+        finally:
+            temporary.unlink(missing_ok=True)
         omni._refresh_catalog(os.path.relpath(out_path, omni.wd))
         generate_omni_contrasts_documentation(omni.omni_dir)
         return combined

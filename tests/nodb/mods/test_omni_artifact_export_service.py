@@ -106,21 +106,15 @@ def test_contrasts_report_computes_control_minus_contrast(
     control_path = tmp_path / "wepp" / "output" / "interchange" / "loss_pw0.out.parquet"
     contrast_path.parent.mkdir(parents=True, exist_ok=True)
     control_path.parent.mkdir(parents=True, exist_ok=True)
-    contrast_path.write_text("", encoding="ascii")
-    control_path.write_text("", encoding="ascii")
-
-    def _fake_read_parquet(path, *args, **kwargs):
-        if str(path) == str(contrast_path):
-            return pd.DataFrame([{"key": "runoff", "value": 1.0, "units": "m^3/yr"}])
-        return pd.DataFrame([{"key": "runoff", "value": 3.0, "units": "m^3/yr"}])
+    for path, value in [(contrast_path, 1.0), (control_path, 3.0)]:
+        pd.DataFrame([{"key": "runoff", "value": value, "units": "m^3/yr"}]).to_parquet(path)
 
     Path(omni.omni_dir).mkdir(exist_ok=True)
     report = service.contrasts_report(omni)
 
     assert report["contrast_topaz_id"].iloc[0] == "10"
     assert report["control-contrast_v"].iloc[0] == 2.0
-    import pyarrow.parquet as pq
-    assert pq.read_table(Path(omni.omni_dir) / "contrasts.out.parquet").num_rows == len(report)
+    pd.testing.assert_frame_equal(pd.read_parquet(Path(omni.omni_dir) / "contrasts.out.parquet"), report)
     assert omni.refreshed[-1] == "omni/contrasts.out.parquet"
     assert (tmp_path / "omni" / "README.contrasts.md").exists()
 
