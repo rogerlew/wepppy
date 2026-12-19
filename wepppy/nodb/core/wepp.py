@@ -847,6 +847,7 @@ class Wepp(NoDbBase):
             if not _exists(wepp_dir):
                 os.mkdir(wepp_dir)
 
+            self.pollutants = {"enabled": False, "constituents": []}
             self.phosphorus_opts = PhosphorusOpts(
                 surf_runoff=self.config_get_float('phosphorus_opts', 'surf_runoff'),
                 lateral_flow=self.config_get_float('phosphorus_opts', 'lateral_flow'),
@@ -1924,6 +1925,9 @@ class Wepp(NoDbBase):
             os.remove(fn)
 
     def _check_and_set_phosphorus_map(self) -> None:
+        from .pollutants import legacy_phosphorus
+        if not legacy_phosphorus(self.wepp_bin):
+            return
 
         # noinspection PyMethodFirstArgAssignment
         self = self.getInstance(self.wd)
@@ -1970,6 +1974,9 @@ class Wepp(NoDbBase):
             self.phosphorus_opts = phos_opts
 
     def _prep_phosphorus(self) -> None:
+        from .pollutants import legacy_phosphorus
+        if not legacy_phosphorus(self.wepp_bin):
+            return
         phos_opts = self.phosphorus_opts
 
         # create the phosphorus.txt file

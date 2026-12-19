@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import uuid
 
-from wepppy.nodb.core import forest
+from wepppy.nodb.core import forest, pollutant_deck
 
 
 def native(omni):
@@ -44,24 +44,28 @@ def run_scenario(omni, wepp):
         (runs / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(Path(parent.runs_dir) / name, runs / name)
 
-    job = get_current_job()
-    previous = job.meta.get("forest") if job else None
-    if job:
-        # Sequential Omni runs multiple children in one job. Each has its own attempt.
-        admission = forest.admission(wepp, prepared=False, watershed_only=False)
-        job.meta["forest"] = dict(admission, attempt=uuid.uuid4().hex)
-    try:
-        workers = omni.rq_job_pool_max_worker_per_scenario_task
-        wepp.prep_hillslopes(max_workers=workers)
-        wepp.run_hillslopes(max_workers=workers)
-        wepp.prep_watershed()
-        wepp.run_watershed()
-    finally:
+    baseline = forest._read(forest._state(omni.wd))
+    if not baseline.get("completed"):
+        raise ValueError("Finish the Forest baseline before preparing scenarios")
+    with pollutant_deck.scenario_inputs(wepp.wd, baseline.get("tracers", {})):
+        job = get_current_job()
+        previous = job.meta.get("forest") if job else None
         if job:
-            if previous is None:
-                job.meta.pop("forest", None)
-            else:
-                job.meta["forest"] = previous
+            # Sequential Omni runs multiple children in one job. Each has its own attempt.
+            admission = forest.admission(wepp, prepared=False, watershed_only=False)
+            job.meta["forest"] = dict(admission, attempt=uuid.uuid4().hex)
+        try:
+            workers = omni.rq_job_pool_max_worker_per_scenario_task
+            wepp.prep_hillslopes(max_workers=workers)
+            wepp.run_hillslopes(max_workers=workers)
+            wepp.prep_watershed()
+            wepp.run_watershed()
+        finally:
+            if job:
+                if previous is None:
+                    job.meta.pop("forest", None)
+                else:
+                    job.meta["forest"] = previous
 
 
 def source_root(omni, key):
@@ -183,6 +187,14 @@ def prepare_contrast(omni, keys, mapping, options):
     topaz_ids = [int(translator.top(wepp=i)) for i in ids]
     if any(d["mapping"] != topaz_ids or d["record"]["ids"] != list(ids) for d in data.values()):
         raise ValueError("Forest source hillslope mapping changed")
+    metadata = base["record"].get("pollutants", {})
+    if metadata and not pollutant_deck.current_geometry(baseline, base["geometry"]):
+        raise ValueError("Delineation changed. Regenerate the Forest baseline.")
+    for source in data.values():
+        if (source["record"].get("pollutants", {}) != metadata
+                or source.get("tracers", {}) != base.get("tracers", {})
+                or (metadata and not pollutant_deck.current_geometry(baseline, source["geometry"]))):
+            raise ValueError("Rerun Omni sources with the same pollutant configuration and calendar")
     passes = _selected_passes(mapping, {root: data[root] for root in roots}, topaz_ids)
     runs = baseline / "wepp/runs"
     files = base["watershed_inputs"]
@@ -190,14 +202,66 @@ def prepare_contrast(omni, keys, mapping, options):
     control = read_watershed(runs)
     if forest.file_identity(runs / "pw0.run.toml") != identities["pw0.run.toml"]:
         raise ValueError("Watershed control changed during admission")
-    return runs, control, files, passes
+    sources = {}
+    if metadata:
+        for i, path in enumerate(passes, start=1):
+            sources.setdefault(path.parents[2], []).append(i)
+        for root in sources:
+            _check_hill_source(root, data[root])
+    return runs, control, files, passes, base, [(root, data[root], hills) for root, hills in sources.items()]
+
+
+def _check_hill_source(root, data):
+    from wepp_runner.pollutant_tables import HILL
+
+    record = data["record"]
+    name = "interchange/" + HILL
+    path = root / "wepp/output" / name
+    if path.parent.is_symlink() or path.parent.parent.is_symlink():
+        raise ValueError("Redirected Forest source table")
+    if (forest.file_identity(path) != record["identities"][name]
+            and forest.digest(path) != record["hashes"][name]):
+        raise ValueError("Changed pollutant hillslope table")
+    return path
+
+
+def _contrast_tracers(runner, base, sources, hashes):
+    import pyarrow as pa
+    import pyarrow.compute as pc
+    import pyarrow.parquet as pq
+    from wepp_runner.pollutant_tables import HILL
+
+    folder = runner.output / "interchange"
+    target = folder / HILL
+    metadata = base["record"]["pollutants"]
+    count = 0
+    # Filter streamed batches by the same element IDs that supplied each pass.
+    schema = pq.ParquetFile(_check_hill_source(*sources[0][:2])).schema_arrow
+    with pq.ParquetWriter(target, schema) as writer:
+        for root, source, hills in sources:
+            selected = pa.array(hills, type=pa.int32())
+            table = pq.ParquetFile(_check_hill_source(root, source))
+            for batch in table.iter_batches():
+                filtered = batch.filter(pc.is_in(batch.column("wepp_id"), value_set=selected))
+                if len(filtered):
+                    writer.write_batch(filtered)
+                    count += len(filtered)
+            _check_hill_source(root, source)
+    if count != len(base["record"]["ids"]) * len(metadata["ids"]) * len(metadata["years"]):
+        raise ValueError("Missing Forest contrast pollutant hill rows")
+    hashes[HILL] = forest.digest(target)
+    panel = base["tracers"]
+    result = dict(metadata, geometry=base["geometry"], generation=uuid.uuid4().hex, constituents=pollutant_deck.labels(panel),
+                  spatial=bool(panel["overrides"]), hashes=hashes, tracer_digest=base["tracer_digest"],
+                  identities={key: forest.file_identity(folder / key) for key in hashes})
+    forest._write(runner.output.parent / "forest-contrast-pollutants.json", result)
 
 
 def route_contrast(wepp, prepared, options, workers):
     from wepp_runner.forest_controls import write_control
     from wepppy.wepp.interchange.interchange_documentation import generate_interchange_documentation
 
-    inputs, control, files, passes = prepared
+    inputs, control, files, passes, base, sources = prepared
     runner = forest._runner(wepp, workers)
     runner.runs.mkdir(parents=True, exist_ok=True)
     for name, (_, expected) in files.items():
@@ -214,7 +278,11 @@ def route_contrast(wepp, prepared, options, workers):
     if options.get("tcr_out"):
         control["outputs"]["outlet_timing"] = True
     write_control(runner.runs, "pw0", control)
-    runner.contrast()
+    if sources:
+        hashes = runner.contrast(pollutants=base["record"]["pollutants"])
+        _contrast_tracers(runner, base, sources, hashes)
+    else:
+        runner.contrast()
     if any(forest.file_identity(p) != identity for p, identity in passes.items()):
         raise ValueError("Selected pass changed while routing")
     generate_interchange_documentation(str(runner.output / "interchange"))
@@ -227,7 +295,13 @@ def contrast_entry(omni, index, name, expected, wd):
     if index > len(names) or names[index - 1] != name or binding(current, index, name) != expected:
         raise ValueError("Omni sources or selection changed during routing")
     base = Path(wd) / "wepp"
+    details = {}
+    manifest = base / "forest-contrast-pollutants.json"
+    if manifest.exists() or (base / "output/interchange/pollutant.outlet.parquet").exists():
+        forest.file_identity(manifest)
+        details["tracers"] = json.loads(manifest.read_bytes())
     return {
+        **details,
         "forest": expected,
         "sidecar_identity": selection,
         "loss": forest.file_identity(base / "output/interchange/loss_pw0.out.parquet"),

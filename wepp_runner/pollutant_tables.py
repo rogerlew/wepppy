@@ -104,13 +104,11 @@ def check_hills(tables: Path, ids, panel, years: int) -> dict:
 
 
 def check_routed(tables: Path, panel: dict):
-    # Use reach element IDs, not channel enumeration. EBE identifies the outlet.
+    # channel_pollutants.rs routes to the last reach. In interchange/loss.rs
+    # wepp_id = hill count + one-based reach number. EBE contains user gauges.
     channels = pq.ParquetFile(tables / "loss_pw0.chn.parquet").read(columns=["wepp_id"])
     reaches = channels["wepp_id"].to_pylist()
-    terminal = pq.ParquetFile(tables / "ebe_pw0.parquet").read(columns=["element_id"])
-    outlets = terminal["element_id"].unique().to_pylist()
-    if (None in reaches or len(set(reaches)) != len(reaches) or len(outlets) != 1
-            or outlets[0] not in reaches):
+    if not reaches or None in reaches or len(set(reaches)) != len(reaches):
         raise ValueError("Inconsistent Forest reach mapping")
     _coverage(tables, CHANNEL, reaches, panel)
-    _coverage(tables, OUTLET, outlets, panel)
+    _coverage(tables, OUTLET, [max(reaches)], panel)

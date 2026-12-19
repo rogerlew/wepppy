@@ -817,7 +817,8 @@ def run_wepp_rq(runid: str) -> Job:
         _wait_for_wepp_unlock(wepp, runid=runid)
 
         climate = _climate_for_wepp_preparation(wd)
-        wepp.ensure_bootstrap_main()
+        from wepppy.nodb.core import pollutant_bootstrap
+        pollutant_bootstrap.checkout_main(wepp, job, runid)
 
         # send feedback to user
         wepp.logger.info("Running Wepp\n")
@@ -828,7 +829,9 @@ def run_wepp_rq(runid: str) -> Job:
 
         # quick prep operations that require locking
         wepp._check_and_set_baseflow_map()
-        wepp._check_and_set_phosphorus_map()
+        from wepppy.nodb.core import forest
+        if not forest.selected(wepp):
+            wepp._check_and_set_phosphorus_map()
 
         wepp.logger.info("    wepp_bin:{}".format(wepp.wepp_bin))
         if not wepp.run_wepp_watershed:
@@ -974,7 +977,8 @@ def run_wepp_watershed_rq(runid: str) -> Job:
 
         _wait_for_wepp_unlock(wepp, runid=runid)
 
-        wepp.ensure_bootstrap_main()
+        from wepppy.nodb.core import pollutant_bootstrap
+        pollutant_bootstrap.checkout_main(wepp, job, runid, watershed_only=True)
 
         if not wepp.run_wepp_watershed:
             wepp.logger.info("Skipping WEPP watershed run (wepp.run_wepp_watershed=False)")
@@ -1000,7 +1004,9 @@ def run_wepp_watershed_rq(runid: str) -> Job:
 
         # quick prep operations that require locking
         wepp._check_and_set_baseflow_map()
-        wepp._check_and_set_phosphorus_map()
+        from wepppy.nodb.core import forest
+        if not forest.selected(wepp):
+            wepp._check_and_set_phosphorus_map()
 
         wepp.logger.info("    wepp_bin:{}".format(wepp.wepp_bin))
 
@@ -1067,13 +1073,16 @@ def prep_wepp_watershed_rq(runid: str) -> Job:
         _wait_for_wepp_unlock(wepp, runid=runid)
 
         climate = _climate_for_wepp_preparation(wd)
-        wepp.ensure_bootstrap_main()
+        from wepppy.nodb.core import pollutant_bootstrap
+        pollutant_bootstrap.checkout_main(wepp, job, runid)
 
         wepp.logger.info("Preparing WEPP inputs only\n")
 
         # quick prep operations that require locking
         wepp._check_and_set_baseflow_map()
-        wepp._check_and_set_phosphorus_map()
+        from wepppy.nodb.core import forest
+        if not forest.selected(wepp):
+            wepp._check_and_set_phosphorus_map()
 
         wepp.logger.info("    wepp_bin:{}".format(wepp.wepp_bin))
 

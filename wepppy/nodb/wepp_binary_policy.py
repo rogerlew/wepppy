@@ -71,7 +71,18 @@ def submission_metadata(wepp, payload, *, prepared, watershed_only):
     effective = require_execution_binary(wepp, payload.get("wepp_bin"), payload=payload)
     if not prepared and not watershed_only:
         forest.require_manual_support(wepp, effective)
+    if "pollutants" in payload and (prepared or watershed_only or effective != forest.RELEASE):
+        raise ValueError("Pollutants require full preparation with a compatible WEPP executable.")
+    bootstrap = getattr(wepp, "bootstrap_enabled", False)
+    if ("replace_pollutant_spatial" in payload and
+            (effective == forest.RELEASE or prepared or watershed_only or not bootstrap)):
+        raise ValueError("Unexpected spatial replacement confirmation.")
+    if not bootstrap and "replace_spatial" in payload.get("pollutants", {}):
+        raise ValueError("No Bootstrap pollutant inputs to replace.")
     meta = {"wepp_binary": effective}
+    if not prepared and bootstrap:
+        from wepppy.nodb.core import pollutant_bootstrap
+        pollutant_bootstrap.admit(wepp, payload, meta, watershed_only=watershed_only)
     if effective == forest.RELEASE:
         meta["forest"] = forest.admission(wepp, prepared=prepared, watershed_only=watershed_only,
                                            requested=effective, payload=payload)

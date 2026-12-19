@@ -170,6 +170,21 @@ async def _handle_run_wepp_request(
             raise webhooks.AdmissionError('webhook_not_supported', 400)
         payload = await parse_request_payload(request, boolean_fields=WEPP_BOOLEAN_FIELDS,
                                               blank_false_fields={field for field in WEPP_BOOLEAN_FIELDS if not field.startswith("checkbox_") and field != "delete_after_interchange"})
+        if "replace_pollutant_spatial" in payload:
+            raw = getattr(request, "_json", None)
+            token = raw.get("replace_pollutant_spatial") if isinstance(raw, dict) else None
+            if job_key == "run_wepp_watershed_rq" or not isinstance(token, str) or not token:
+                return error_response("Invalid spatial replacement confirmation.", status_code=400)
+            payload["replace_pollutant_spatial"] = token
+        if "pollutants" in payload:
+            if job_key == "run_wepp_watershed_rq":
+                return error_response("Regenerate hillslopes to change pollutants.", status_code=400)
+            # The shared scalar normalizer collapses singleton lists. Preserve only this
+            # raw JSON subtree, including invalid nested containers, before validation.
+            raw = getattr(request, "_json", None)
+            if not isinstance(raw, dict):
+                return error_response("Send pollutants as nested JSON.", status_code=400)
+            payload["pollutants"] = raw["pollutants"]
         validate_wepp_payload(payload)
         if options:
             with redis.Redis(**redis_connection_kwargs(RedisDB.RQ)) as connection:
@@ -196,6 +211,8 @@ async def _handle_run_wepp_request(
         return error_response_with_traceback("Error preparing WEPP run request")
 
     if getattr(wepp, "run_group", "") == "batch" or _is_base_project_context(runid, config):
+        if "replace_pollutant_spatial" in payload or "replace_spatial" in payload.get("pollutants", {}):
+            return error_response("Configuration saves cannot replace spatial inputs.", status_code=400)
         result = _apply_run_payload(wd, payload, job_key=job_key)
         if isinstance(result, JSONResponse):
             return result
@@ -219,9 +236,14 @@ async def _handle_run_wepp_request(
                 ensure_no_active_wepp_job(runid, prep, redis_conn)
                 lease.checkpoint()
                 from wepppy.nodb.wepp_binary_policy import submission_metadata
+                from wepppy.nodb.core.pollutant_bootstrap import ReplacementRequired
                 try:
                     meta = submission_metadata(wepp, payload, prepared=False,
                                                watershed_only=job_key == "run_wepp_watershed_rq")
+                except ReplacementRequired as exc:
+                    return error_response(str(exc), status_code=409,
+                                          code="pollutants_spatial_confirmation_required",
+                                          details={"replace_spatial": exc.fingerprint})
                 except (OSError, KeyError, ValueError) as exc:
                     return error_response(str(exc), status_code=400, code="unsupported_capability")
                 wepp = _apply_run_payload(wd, payload, job_key=job_key)

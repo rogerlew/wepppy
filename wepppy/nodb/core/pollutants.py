@@ -96,6 +96,15 @@ def normalize(panel) -> dict:
     return result
 
 
+def legacy_phosphorus(binary) -> bool:
+    """Keep the positional default alias for projects without an explicit release."""
+    if binary in (None, "", "wepp"):
+        return True
+    if binary == RELEASE or not isinstance(binary, str):
+        return False
+    return pollutant_modes([binary])[binary] == "legacy"
+
+
 def resolve(wepp, payload=None) -> dict:
     """Resolve current or proposed settings for a normal preparation."""
     proposed = payload or {}

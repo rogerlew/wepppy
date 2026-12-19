@@ -184,7 +184,8 @@ def _prep_remaining_rq(runid: str) -> None:
             else:
                 wepp._remove_frost()
 
-            wepp._prep_phosphorus()
+            if not forest.selected(wepp):
+                wepp._prep_phosphorus()
 
             if wepp.run_baseflow:
                 wepp._prep_baseflow()

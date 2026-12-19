@@ -14,7 +14,7 @@ import uuid
 from wepp_runner import wepp_runner
 from wepp_runner.forest_controls import CHANNEL, OPTIONAL, input_identity, input_target, inspect_controls, make_control, write_control
 from wepp_runner.forest_release import RELEASE, digest
-from wepp_runner.wepp_rs_runner import WATERSHED_TABLES, ForestRunner, Generation, file_identity, retained_report
+from wepp_runner.wepp_rs_runner import watershed_tables, ForestRunner, Generation, file_identity, retained_report
 
 
 def selected(wepp):
@@ -48,14 +48,18 @@ def require_compatible(wepp, payload=None):
     step = option("dtchr_override") or getattr(wepp, "dtchr_override", None)
     if step is not None and float(step) != 600:
         raise ValueError("Forest requires a 600 second channel timestep")
-    phosphorus = getattr(wepp, "phosphorus_opts", None)
-    for key in ("surf_runoff", "lateral_flow", "baseflow", "sediment"):
-        value = option(key, option("phosphorus_opts_" + key, getattr(phosphorus, key, None)))
-        if value not in (None, ""):
-            raise ValueError("Forest does not support simple phosphorus inputs")
+    reject_legacy_phosphorus(payload or {})
     if not option("checkbox_wepp_watershed", getattr(wepp, "run_wepp_watershed", True)):
         raise ValueError("Native hillslope-only completion is unavailable")
 
+
+def reject_legacy_phosphorus(payload):
+    # Preserve saved coefficients for a later switch back. Check both aliases,
+    # even if a blank unprefixed value accompanies the prefixed field.
+    for key in ("surf_runoff", "lateral_flow", "baseflow", "sediment"):
+        for name in (key, "phosphorus_opts_" + key):
+            if payload.get(name) not in (None, ""):
+                raise ValueError("Selected WEPP executable does not support simple phosphorus inputs")
 
 
 def hill_ids(wepp):
@@ -178,6 +182,10 @@ def prepare(wepp, *, watershed=False, frost=None, baseflow=None, pmet=None, snow
     if watershed:
         write_control(runs, *make_control(years=years, options=opts, ids=ids))
         return
+    from . import pollutant_deck
+    hourly = wepp.run_wepp_ui if wepp_ui is None else wepp_ui
+    _check_panel_job(wepp)
+    configured = pollutant_deck.prepare(wepp, ids, hourly=hourly)
     wq = WeppWq.for_run(wepp.wd)
     enabled = set()
     if wq and management_owns_wq(wq):
@@ -190,12 +198,27 @@ def prepare(wepp, *, watershed=False, frost=None, baseflow=None, pmet=None, snow
                 enabled.add(i)
     for i in ids:
         write_control(runs, *make_control(years=years, options=opts, hill=i,
-                                          hourly=wepp.run_wepp_ui if wepp_ui is None else wepp_ui,
+                                          hourly=hourly, pollutants=configured,
                                           chemistry=i in enabled))
 
 
 def _fingerprint(value):
     return sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def _panel_binding(wepp, payload=None):
+    from .pollutant_deck import effective
+    hourly = (payload or {}).get("checkbox_hourly_seepage", getattr(wepp, "run_wepp_ui", False))
+    return _fingerprint([bool(hourly), effective(wepp, payload)])
+
+
+def _check_panel_job(wepp):
+    from rq import get_current_job
+    job = get_current_job()
+    bound = job.meta.get("forest", {}) if job else {}
+    if "panel" in bound and bound["panel"] != _panel_binding(wepp):
+        raise ValueError("Pollutants or hourly setting changed after admission")
+    return bound
 
 
 def admission(wepp, *, prepared, watershed_only, requested=None, payload=None):
@@ -210,10 +233,18 @@ def admission(wepp, *, prepared, watershed_only, requested=None, payload=None):
     result = dict(release=RELEASE, mapping=_fingerprint([ids, _mapping(wepp, ids)]))
     if not prepared and not watershed_only:
         result["manual_wq"] = _fingerprint(_manual_inputs(wepp, ids))
+        result["panel"] = _panel_binding(wepp, payload)
     if watershed_only:
         prior = load_generation(wepp.wd, wepp=wepp)
         result["prior"] = prior.receipt
-        result["attempt"] = _read(_state(wepp.wd))["attempt"]
+        data = _read(_state(wepp.wd))
+        result["attempt"] = data["attempt"]
+        if not prepared:
+            from .pollutant_deck import effective
+            saved = data.get("tracers", {})
+            proposed = effective(wepp, payload)
+            if proposed.get("rows") != saved.get("rows"):
+                raise ValueError("Regenerate hillslopes before changing pollutants.")
     if prepared:
         runs = Path(wepp.runs_dir)
         if not watershed_only:
@@ -336,7 +367,7 @@ def load_generation(wd, *, wepp=None, routed=False, completed=False):
         if routed or completed:
             _check_inputs(state, data["watershed_inputs"], data.get("watershed_identities"))
     if routed or completed:
-        if set(data["routed"]) != WATERSHED_TABLES:
+        if set(data["routed"]) != watershed_tables(generation.pollutants):
             raise ValueError("Incomplete Forest watershed publication")
         identities = data.get("routed_identities", {})
         for name, expected in data["routed"].items():
@@ -358,6 +389,7 @@ def complete(wepp):
     path = state.parent / "output/interchange/totalwatsed3.parquet"
     data["summary_identity"] = file_identity(path)
     ForestRunner.verify_summary(generation, path, generation.ids)
+    _check_panel_job(wepp)
     data["completed"] = digest(path)
     output = state.parent / "output"
     data["reports"] = {name: digest(output / name) for name in REPORTS if (output / name).exists()}
@@ -457,10 +489,19 @@ def run_hills(wepp, workers):
     if expected:
         _verify_manual_deck(wepp, ids, expected, admitted)
     attempt = _check_job(wepp, ids, inputs=admitted["files"], role="hills")
+    from .pollutant_deck import geometry, snapshot
+    bound = _check_panel_job(wepp)
+    tracers = snapshot(runner.runs, admitted.get("pollutants"))
+    if "panel" in bound and "hills" not in bound:
+        if bound["panel"] != _fingerprint([bool(getattr(wepp, "run_wepp_ui", False)), tracers]):
+            raise ValueError("Prepared pollutants differ from the admitted settings")
+    mapping_files = geometry(wepp.wd) if tracers else {}
     _retire_hills(wepp, runner, admitted)
     result = runner.hillslopes(ids, admitted=admitted)
     input_ids = _check_inputs(state, admitted["files"])
+    _check_panel_job(wepp)
     _write(state, dict(record=asdict(result), release=RELEASE, hillslope_threads=runner.threads,
+                       tracers=tracers, tracer_digest=_fingerprint(tracers), geometry=mapping_files,
                        inputs=admitted["files"], input_identities=input_ids,
                        diagnostics={name: digest(runner.runs / name) for name in admitted["diagnostics"]},
                        mapping=mapping, attempt=attempt or uuid.uuid4().hex))
@@ -483,7 +524,7 @@ def run_watershed(wepp):
     admitted = inspect_controls(runner.runs, generation.ids, watershed=True)
     _check_job(wepp, generation.ids, inputs=admitted["files"], role="watershed")
     if data.get("routed"):
-        if data["routed"] != runner.watershed_hashes(runner.output) or _read(state) != data:
+        if data["routed"] != runner.watershed_hashes(runner.output, pollutants=generation.pollutants) or _read(state) != data:
             raise ValueError("Previous watershed products changed")
         reports = [name for name in ROUTING_REPORTS if (runner.output / name).exists()]
         if any(digest(runner.output / name) != data.get("reports", {}).get(name) for name in reports):
@@ -501,7 +542,8 @@ def run_watershed(wepp):
     if _read(state)["attempt"] != data["attempt"]:
         raise ValueError("Superseded Forest run")
     data.pop("completed", None)
-    data.update(routed=routed, routed_identities=identities,
+    _check_panel_job(wepp)
+    data.update(routed=routed, routed_identities=identities, publication=uuid.uuid4().hex,
                 watershed_inputs=admitted["files"], watershed_identities=input_ids)
     _write(state, data)
     return True, time.monotonic() - start

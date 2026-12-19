@@ -118,6 +118,8 @@ SUPPORTED_WEPP_RUN_FORM_FIELDS: set[str] = {
     "checkbox_wepp_watershed",
     "checkbox_hourly_seepage",
     "reveg_scenario",
+    "pollutants",
+    "replace_pollutant_spatial",
     "surf_runoff",
     "lateral_flow",
     "baseflow",
@@ -163,6 +165,12 @@ def _parse_float(value: Any) -> float | None:
 
 
 def validate_wepp_payload(payload: dict[str, Any]) -> None:
+    if "pollutants" in payload:
+        from wepppy.nodb.core.pollutants import normalize
+        try:
+            normalize(payload["pollutants"])
+        except ValueError as exc:
+            raise RequestPayloadError() from exc
     proposed = dict(payload)
     _parse_int(_pop_scalar(proposed, "clip_soils_depth", None))
     _parse_float(_pop_scalar(proposed, "clip_soils_minimum_depth", None))
@@ -427,6 +435,7 @@ def apply_wepp_run_payload(
     swat_cls=Swat,
 ) -> Wepp:
     controller_payload: dict[str, Any] = dict(payload)
+    controller_payload.pop("replace_pollutant_spatial", None)
     wepp = wepp_cls.getInstance(wd)
     soils = soils_cls.getInstance(wd)
     watershed = watershed_cls.getInstance(wd)
@@ -456,6 +465,11 @@ def apply_wepp_run_payload(
     except ValueError as exc:
         raise WeppRunPayloadValidationError(str(exc), code="unsupported_capability", details=str(exc)) from exc
 
+    if "pollutants" in controller_payload:
+        from wepppy.nodb.core.pollutants import resolve
+        # This path also serves the existing configuration-only batch/base save.
+        panel = resolve(wepp, controller_payload)
+        controller_payload["pollutants"] = {k: panel[k] for k in ("enabled", "constituents")}
     clip_soils_update: bool | None = None
     clip_soils_depth_update: int | None = None
     clip_soils_minimum_update: bool | None = None
@@ -560,6 +574,9 @@ def apply_wepp_run_payload(
         if isinstance(routine_state, bool):
             routine_overrides[attr_name] = bool(routine_state)
 
+    if "pollutants" in controller_payload and "_run_wepp_ui" in routine_overrides:
+        # NoDb validates the coupled options before the routine flags are saved.
+        controller_payload["checkbox_hourly_seepage"] = routine_overrides["_run_wepp_ui"]
     reveg_scenario = _pop_scalar(controller_payload, "reveg_scenario", None)
     if isinstance(reveg_scenario, str):
         reveg_scenario = reveg_scenario.strip()

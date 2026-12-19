@@ -696,3 +696,55 @@ def test_spatial_pollutants_and_contrast(tmp_path):
     hill.write_bytes(b"changed")
     with pytest.raises(ValueError, match="Changed Forest source"):
         generation.verify(model.output)
+
+
+def test_pollutant_outlet_independent_of_reporting_gauges(tmp_path):
+    runs = project(tmp_path)
+    ids = (1, 2, 3)
+    for i in ids:
+        if i != 1:
+            for ext in ("cli", "slp", "sol", "man"):
+                shutil.copy(runs / f"p1.{ext}", runs / f"p{i}.{ext}")
+        write_panel(runs, i, [tracer()])
+    write_control(
+        runs, *make_control(years=1, ids=ids, options={"pmetpara": "pmetpara.txt"})
+    )
+    # WEPP-Forest tests/parquet.rs::headwaters
+    p = runs / "pw0.sol"
+    p.write_text(
+        "7778.0\ncomments: test\n3 1\n" + p.read_text().split("1 1\n", 1)[1] * 3
+    )
+    p = runs / "pw0.man"
+    p.write_text(
+        p.read_text().split("description 3", 1)[0].replace("98.4\n1\n", "98.4\n3\n", 1)
+        + "description 3\n3\n"
+        + "1\n" * 11
+    )
+    p = runs / "pw0.chn"
+    p.write_text("99.1\n3\n4\n1.5\n" + p.read_text().split("1.5\n", 1)[1] * 3)
+    (runs / "pw0.str").write_text(
+        "99.1\n2 0 0 1 0 0 0 0 0 0\n2 0 0 2 0 0 0 0 0 0\n2 3 0 0 4 5 0 0 0 0\n"
+    )
+    (runs / "pw0.slp").write_text(
+        "99.1\n3\n66.844 0.7\n2 894.0\n0.0, 0.03 1.0, 0.03\n22.0 1.2\n2 30.0\n0.0, 0.1 1.0, 0.1\n44.0 2.0\n2 50.0\n0.0, 0.05 1.0, 0.05\n"
+    )
+    (runs / "chan.inp").write_text("1 600\n0\n3\n6 4 5\n")
+    model = runner(runs)
+    gen = model.hillslopes(ids, admitted=inspect_controls(runs, ids))
+    model.watershed(gen, admitted=inspect_controls(runs, ids, watershed=True))
+    tables = model.output / "interchange"
+    gauges = pq.read_table(tables / "ebe_pw0.parquet")["element_id"]
+    outlet = pq.read_table(tables / "pollutant.outlet.parquet")["wepp_id"]
+    assert set(gauges.to_pylist()) == {4, 5, 6}
+    assert outlet.to_pylist() == [6] * 365
+
+
+def test_pasted_custom_name_survives_toml_and_native_execution(tmp_path):
+    from wepp_runner.pollutants import parse_panel
+
+    runs = project(tmp_path)
+    rows = [tracer(id=r"Group\x1", name="Cu\u00a0oxide • µg \x7f")]
+    write_panel(runs, 1, rows)
+    assert parse_panel((runs / "p1.pollutants.toml").read_bytes()) == rows
+    generation = runner(runs).hillslopes([1], admitted=inspect_controls(runs, [1]))
+    assert generation.pollutants["ids"] == [rows[0]["id"]]

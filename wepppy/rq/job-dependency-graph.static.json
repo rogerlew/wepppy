@@ -504,7 +504,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "_handle_run_wepp_request",
-    "source_lineno": 243,
+    "source_lineno": 265,
     "source_module": "wepppy/microservices/rq_engine/wepp_routes.py"
   },
   {
@@ -514,7 +514,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "_handle_run_wepp_request",
-    "source_lineno": 246,
+    "source_lineno": 268,
     "source_module": "wepppy/microservices/rq_engine/wepp_routes.py"
   },
   {
@@ -810,7 +810,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "run_wepp_watershed_noprep_rq",
-    "source_lineno": 1133,
+    "source_lineno": 1142,
     "source_module": "wepppy/rq/wepp_rq.py"
   },
   {
@@ -820,7 +820,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "run_wepp_watershed_rq",
-    "source_lineno": 984,
+    "source_lineno": 988,
     "source_module": "wepppy/rq/wepp_rq.py"
   },
   {
@@ -832,7 +832,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_log_prep_complete",
-    "source_lineno": 92,
+    "source_lineno": 93,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -842,7 +842,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_watershed_noprep_pipeline",
-    "source_lineno": 948,
+    "source_lineno": 951,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -852,7 +852,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_watershed_noprep_pipeline",
-    "source_lineno": 960,
+    "source_lineno": 963,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -865,7 +865,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_watershed_noprep_pipeline",
-    "source_lineno": 973,
+    "source_lineno": 976,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -878,7 +878,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_watershed_noprep_pipeline",
-    "source_lineno": 986,
+    "source_lineno": 989,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -891,7 +891,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_watershed_noprep_pipeline",
-    "source_lineno": 1000,
+    "source_lineno": 1003,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -903,7 +903,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_watershed_noprep_pipeline",
-    "source_lineno": 1013,
+    "source_lineno": 1016,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -915,7 +915,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_watershed_noprep_pipeline",
-    "source_lineno": 1025,
+    "source_lineno": 1028,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -931,7 +931,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_watershed_noprep_pipeline",
-    "source_lineno": 1039,
+    "source_lineno": 1042,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -948,7 +948,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_watershed_noprep_pipeline",
-    "source_lineno": 1051,
+    "source_lineno": 1054,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -958,7 +958,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_watershed_pipeline",
-    "source_lineno": 793,
+    "source_lineno": 796,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -970,7 +970,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_watershed_pipeline",
-    "source_lineno": 807,
+    "source_lineno": 810,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -982,7 +982,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_watershed_pipeline",
-    "source_lineno": 820,
+    "source_lineno": 823,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -996,7 +996,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_watershed_pipeline",
-    "source_lineno": 834,
+    "source_lineno": 837,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1010,7 +1010,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_watershed_pipeline",
-    "source_lineno": 847,
+    "source_lineno": 850,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1024,7 +1024,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_watershed_pipeline",
-    "source_lineno": 861,
+    "source_lineno": 864,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1036,7 +1036,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_watershed_pipeline",
-    "source_lineno": 874,
+    "source_lineno": 877,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1048,7 +1048,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_watershed_pipeline",
-    "source_lineno": 886,
+    "source_lineno": 889,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1064,7 +1064,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_watershed_pipeline",
-    "source_lineno": 900,
+    "source_lineno": 903,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1081,7 +1081,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_watershed_pipeline",
-    "source_lineno": 912,
+    "source_lineno": 915,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1091,7 +1091,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_noprep_pipeline",
-    "source_lineno": 577,
+    "source_lineno": 580,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1103,7 +1103,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_noprep_pipeline",
-    "source_lineno": 586,
+    "source_lineno": 589,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1115,7 +1115,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_noprep_pipeline",
-    "source_lineno": 598,
+    "source_lineno": 601,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1127,7 +1127,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_noprep_pipeline",
-    "source_lineno": 619,
+    "source_lineno": 622,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1139,7 +1139,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_noprep_pipeline",
-    "source_lineno": 632,
+    "source_lineno": 635,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1153,7 +1153,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_noprep_pipeline",
-    "source_lineno": 645,
+    "source_lineno": 648,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1167,7 +1167,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_noprep_pipeline",
-    "source_lineno": 658,
+    "source_lineno": 661,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1182,7 +1182,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_noprep_pipeline",
-    "source_lineno": 673,
+    "source_lineno": 676,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1196,7 +1196,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_noprep_pipeline",
-    "source_lineno": 686,
+    "source_lineno": 689,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1209,7 +1209,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_noprep_pipeline",
-    "source_lineno": 697,
+    "source_lineno": 700,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1222,7 +1222,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_noprep_pipeline",
-    "source_lineno": 710,
+    "source_lineno": 713,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1235,7 +1235,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_noprep_pipeline",
-    "source_lineno": 725,
+    "source_lineno": 728,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1252,7 +1252,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_noprep_pipeline",
-    "source_lineno": 738,
+    "source_lineno": 741,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1269,7 +1269,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_noprep_pipeline",
-    "source_lineno": 751,
+    "source_lineno": 754,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1291,7 +1291,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_noprep_pipeline",
-    "source_lineno": 769,
+    "source_lineno": 772,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1301,7 +1301,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_pipeline",
-    "source_lineno": 120,
+    "source_lineno": 121,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1311,7 +1311,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_pipeline",
-    "source_lineno": 131,
+    "source_lineno": 132,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1321,7 +1321,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_pipeline",
-    "source_lineno": 141,
+    "source_lineno": 142,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1331,7 +1331,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_pipeline",
-    "source_lineno": 150,
+    "source_lineno": 151,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1341,7 +1341,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_pipeline",
-    "source_lineno": 161,
+    "source_lineno": 162,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1357,7 +1357,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_pipeline",
-    "source_lineno": 171,
+    "source_lineno": 172,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1369,7 +1369,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_pipeline",
-    "source_lineno": 181,
+    "source_lineno": 182,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1381,7 +1381,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_pipeline",
-    "source_lineno": 194,
+    "source_lineno": 195,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1394,7 +1394,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_pipeline",
-    "source_lineno": 221,
+    "source_lineno": 222,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1406,7 +1406,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_pipeline",
-    "source_lineno": 230,
+    "source_lineno": 231,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1419,7 +1419,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_pipeline",
-    "source_lineno": 243,
+    "source_lineno": 244,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1431,7 +1431,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_pipeline",
-    "source_lineno": 254,
+    "source_lineno": 255,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1444,7 +1444,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_pipeline",
-    "source_lineno": 268,
+    "source_lineno": 269,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1456,7 +1456,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_pipeline",
-    "source_lineno": 277,
+    "source_lineno": 278,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1468,7 +1468,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_pipeline",
-    "source_lineno": 294,
+    "source_lineno": 295,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1480,7 +1480,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_pipeline",
-    "source_lineno": 307,
+    "source_lineno": 308,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1494,7 +1494,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_pipeline",
-    "source_lineno": 320,
+    "source_lineno": 321,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1508,7 +1508,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_pipeline",
-    "source_lineno": 333,
+    "source_lineno": 334,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1523,7 +1523,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_pipeline",
-    "source_lineno": 349,
+    "source_lineno": 350,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1537,7 +1537,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_pipeline",
-    "source_lineno": 362,
+    "source_lineno": 363,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1550,7 +1550,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_pipeline",
-    "source_lineno": 373,
+    "source_lineno": 374,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1563,7 +1563,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_pipeline",
-    "source_lineno": 386,
+    "source_lineno": 387,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1576,7 +1576,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_pipeline",
-    "source_lineno": 401,
+    "source_lineno": 402,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1593,7 +1593,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_pipeline",
-    "source_lineno": 414,
+    "source_lineno": 415,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1610,7 +1610,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_pipeline",
-    "source_lineno": 427,
+    "source_lineno": 428,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1633,7 +1633,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_pipeline",
-    "source_lineno": 448,
+    "source_lineno": 449,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1643,7 +1643,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_prep_only_pipeline",
-    "source_lineno": 474,
+    "source_lineno": 477,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1653,7 +1653,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_prep_only_pipeline",
-    "source_lineno": 485,
+    "source_lineno": 488,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1663,7 +1663,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_prep_only_pipeline",
-    "source_lineno": 495,
+    "source_lineno": 498,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1673,7 +1673,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_prep_only_pipeline",
-    "source_lineno": 505,
+    "source_lineno": 508,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1683,7 +1683,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_prep_only_pipeline",
-    "source_lineno": 516,
+    "source_lineno": 519,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1699,7 +1699,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_prep_only_pipeline",
-    "source_lineno": 526,
+    "source_lineno": 529,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {
@@ -1711,7 +1711,7 @@
     "notes": [],
     "queue_name": "default",
     "source_function": "enqueue_wepp_prep_only_pipeline",
-    "source_lineno": 536,
+    "source_lineno": 539,
     "source_module": "wepppy/rq/wepp_rq_pipeline.py"
   },
   {

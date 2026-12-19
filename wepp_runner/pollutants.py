@@ -1,10 +1,10 @@
 """WEPP-Forest v1 hillslope tracer input, independent of the project UI."""
 from __future__ import annotations
 
+import json
 import math
 import tomllib
 
-import toml
 
 
 SCHEMA = "wepp-forest-pollutants-v1"
@@ -53,7 +53,13 @@ def parse_panel(raw: bytes) -> list[dict]:
 
 def panel_text(rows: list[dict]) -> str:
     panel = validate_panel(rows)
-    text = toml.dumps({"schema": SCHEMA, "constituent": panel})
-    if parse_panel(text.encode("utf-8")) != panel:
-        raise ValueError("Lossy pollutant TOML serialization")
-    return text
+    # TOML basic strings share JSON's escapes except for a literal DEL.
+    # toml.dumps rewrites literal backslash-x and nonbreaking spaces.
+    lines = [f'schema = "{SCHEMA}"']
+    for row in panel:
+        lines.append("[[constituent]]")
+        for key, value in row.items():
+            literal = json.dumps(value, ensure_ascii=False).replace(chr(127), r"\u007f")
+            lines.append(f"{key} = {literal}")
+        lines.append("")
+    return "\n".join(lines)
