@@ -72,6 +72,8 @@ def _bootstrap_autocommit_with_lock(
             wepp.logger.warning("Skipped bootstrap auto-commit for %s: bootstrap lock busy", stage)
             return None
         try:
+            from wepppy.nodb.core import pollutant_bootstrap
+            pollutant_bootstrap.check_autocommit(wepp, getattr(get_current_job(), "meta", {}))
             return wepp.bootstrap_commit_inputs(stage)
         finally:
             release_bootstrap_git_lock(redis_conn, runid=runid, token=lock.token)

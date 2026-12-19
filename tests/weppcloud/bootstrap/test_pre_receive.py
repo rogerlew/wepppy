@@ -456,3 +456,100 @@ def test_spatial_push_changes_only_coefficients(tmp_path, monkeypatch):
         assert _run_git(remote, ["rev-parse", "main"]) == accepted
         assert log.read_bytes() == saved
         _run_git(source, ["reset", "--hard", accepted])
+
+
+def test_watershed_checkout_and_commit_guard_share_git_lock(tmp_path, monkeypatch):
+    import redis
+    from types import SimpleNamespace
+    from wepppy.nodb.core import pollutant_bootstrap as guard
+    from wepppy.rq import wepp_rq_stage_finalize as finalize
+    from wepppy.weppcloud.bootstrap import git_lock
+
+    wepp, path = _tracer_repo(tmp_path)
+    job = SimpleNamespace(id="job", meta={})
+    released = []
+    held = []
+
+    class LockStore:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            assert not held
+
+        def set(self, key, value, **kwargs):
+            held.append(json.loads(value)["operation"])
+            return True
+
+        def eval(self, script, count, key, token):
+            released.append(held.pop())
+            return 1
+
+    monkeypatch.setattr(redis, "Redis", lambda **kw: LockStore())
+    monkeypatch.setattr(finalize, "get_current_job", lambda: job)
+    monkeypatch.setattr(finalize, "acquire_bootstrap_git_lock", git_lock.acquire_bootstrap_git_lock)
+    monkeypatch.setattr(finalize, "release_bootstrap_git_lock", git_lock.release_bootstrap_git_lock)
+    wepp.ensure_bootstrap_main = lambda: _run_git(tmp_path, ["checkout", "main"])
+    wepp.bootstrap_commit_inputs = lambda stage: pytest.fail("must not commit an unexpected edit")
+    base = _run_git(tmp_path, ["rev-parse", "HEAD"])
+    path.write_text(path.read_text().replace("0.003", "0.009"))
+    spatial = _commit_all(tmp_path, "Spatial")
+    _run_git(tmp_path, ["checkout", "--detach", base])
+    with pytest.raises(ValueError, match="differ from main"):
+        guard.admit(wepp, {}, {}, watershed_only=True)
+    assert _run_git(tmp_path, ["rev-parse", "HEAD"]) == base
+
+    _run_git(tmp_path, ["checkout", "--detach", spatial])
+    guard.admit(wepp, {}, job.meta, watershed_only=True)
+    outside = path.parent / "p999.pollutants.toml"
+    outside.write_bytes(path.read_bytes())
+    with pytest.raises(ValueError, match="uncommitted"):
+        guard.checkout_main(wepp, job, "run", watershed_only=True)
+    assert _run_git(tmp_path, ["branch", "--show-current"]) == ""
+    outside.unlink()
+    _run_git(tmp_path, ["commit", "--allow-empty", "-m", "Unrelated change"])
+    with pytest.raises(ValueError, match="changed since submission"):
+        guard.checkout_main(wepp, job, "run", watershed_only=True)
+    assert _run_git(tmp_path, ["branch", "--show-current"]) == ""
+    guard.admit(wepp, {}, job.meta, watershed_only=True)
+    guard.checkout_main(wepp, job, "run", watershed_only=True)
+    assert _run_git(tmp_path, ["branch", "--show-current"]) == "main"
+    outside.write_bytes(path.read_bytes())
+    with pytest.raises(ValueError, match="Watershed-only"):
+        finalize._bootstrap_autocommit_with_lock("run", wepp, "watershed", actor="test")
+    assert released == ["checkout", "checkout", "checkout", "auto_commit"]
+    assert _run_git(tmp_path, ["rev-parse", "HEAD"]) == spatial
+    assert outside.exists()
+
+
+def test_auto_commit_only_generated_inputs(tmp_path):
+    from types import SimpleNamespace
+    from wepppy.nodb.core import forest, pollutant_deck, pollutant_bootstrap as guard
+
+    wepp, path = _tracer_repo(tmp_path)
+    translator = SimpleNamespace(top=lambda wepp: wepp, iter_wepp_sub_ids=lambda: (1, 2))
+    wepp.watershed_instance = SimpleNamespace(translator_factory=lambda: translator)
+    wepp.pollutants["constituents"][0]["surface_mg_l"] = 0.006
+    ids = forest.hill_ids(wepp)
+    meta = dict(forest=dict(panel=forest._panel_binding(wepp),
+                            mapping=forest._fingerprint([ids, forest._mapping(wepp, ids)])))
+    guard.admit(wepp, {}, meta, watershed_only=False)
+    pollutant_deck.prepare(wepp, ids, hourly=True)
+    guard.check_autocommit(wepp, meta)
+    generated = path.read_bytes()
+    path.write_bytes(generated.replace(b"0.006", b"0.009"))
+    with pytest.raises(ValueError, match="inputs changed"):
+        guard.check_autocommit(wepp, meta)
+    path.write_bytes(generated)
+    outside = path.parent / "p999.pollutants.toml"
+    outside.write_bytes(generated)
+    with pytest.raises(ValueError, match="Unexpected"):
+        guard.check_autocommit(wepp, meta)
+    _run_git(tmp_path, ["add", str(outside)])
+    with pytest.raises(ValueError, match="Unexpected"):
+        guard.check_autocommit(wepp, meta)
+    _run_git(tmp_path, ["rm", "--cached", str(outside)])
+    outside.unlink()
+    _run_git(tmp_path, ["commit", "--allow-empty", "-m", "New version"])
+    with pytest.raises(ValueError, match="checkout changed"):
+        guard.check_autocommit(wepp, meta)
