@@ -192,6 +192,12 @@ def _enqueue_no_prep_job(
                 )
                 ensure_no_active_wepp_job(runid, prep, redis_conn)
             lease.checkpoint()
+            if enforce_wepp_singleflight and not payload:
+                from wepppy.nodb.wepp_binary_policy import validate_project_wepp_binary_selection
+                try:
+                    validate_project_wepp_binary_selection(resolved_wepp, None)
+                except ValueError as exc:
+                    return error_response(str(exc), status_code=400)
             if payload:
                 # Only controller metadata changes; checked-out prepared inputs stay intact.
                 try:
@@ -206,6 +212,15 @@ def _enqueue_no_prep_job(
                     logger.exception("rq-engine %s payload apply failed", job_key)
                     return error_response("Error preparing WEPP no-prep request", status_code=500)
                 lease.checkpoint()
+            enqueue_options = {}
+            if enforce_wepp_singleflight:
+                from wepppy.nodb.core import forest
+                if forest.selected(resolved_wepp):
+                    if job_key == "run_swat_noprep_rq":
+                        raise ValueError("SWAT recall requires a compatible positional WEPP run")
+                    enqueue_options["meta"] = {"forest": forest.admission(
+                        resolved_wepp, prepared=True, watershed_only=job_key == "run_wepp_watershed_noprep_rq"
+                    )}
             for task in reset_tasks:
                 prep.remove_timestamp(task)
             q = Queue(connection=redis_conn)
@@ -222,6 +237,7 @@ def _enqueue_no_prep_job(
                 (runid,),
                 timeout=RQ_TIMEOUT,
                 job_id=replacement_job_id,
+                **enqueue_options,
             )
         finally:
             lock_context.__exit__(None, None, None)

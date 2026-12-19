@@ -87,11 +87,26 @@ class WeppWq(NoDbBase):
             else:
                 self._controls[str(int(key))] = text.rstrip("\r\n") + "\n"
 
-    def materialize(self, hillslope, runs_dir):
+    @staticmethod
+    def forest_manifest(text):
+        import toml
+        manifest = parse_wq_manifest(text)
+        manifest["outputs"] = dict(
+            measures=["runoff_n", "sediment_n", "vertical_n", "runoff_p", "sediment_p", "vertical_p"],
+            ofes=False, soil_layers=False,
+        )
+        staged = toml.dumps(manifest)
+        if parse_wq_manifest(staged) != manifest:
+            raise ValueError("Lossy Forest WQ serialization")
+        return staged
+
+    def materialize(self, hillslope, runs_dir, *, forest=False):
         text = self._controls.get(str(int(hillslope)))
         if text is None:
             return None
         parse_wq_manifest(text)
+        if forest:
+            text = self.forest_manifest(text)
         destination = Path(runs_dir) / f"p{int(hillslope)}.wq"
         fd, name = tempfile.mkstemp(dir=runs_dir, suffix=".wq.tmp")
         try:
@@ -100,6 +115,8 @@ class WeppWq(NoDbBase):
             os.replace(name, destination)
         finally:
             Path(name).unlink(missing_ok=True)
+        if forest:
+            return str(destination.absolute())
         # Fortran STATUS="REPLACE" follows an inherited link. Detach only
         # the two known products before the selected scenario writes them.
         for product in ("dailyChemicals.txt", "chemgraph.txt"):

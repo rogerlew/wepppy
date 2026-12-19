@@ -26,6 +26,12 @@ def project_wepp_binary_options(config, *, multi_ofe=None, backend=None):
 
 def validate_project_wepp_binary_selection(wepp, requested, *, backend=None):
     """Preserve omission/current legacy state; validate explicit changes before writes."""
+    from wepp_runner.forest_release import RELEASE
+    from wepp_runner.wepp_runner import get_linux_wepp_bin_opts
+    effective = getattr(wepp, "wepp_bin", None) if requested is None else requested
+    if isinstance(effective, str) and (effective == RELEASE or "/" in effective or "\\" in effective):
+        if effective not in get_linux_wepp_bin_opts():
+            raise ValueError("WEPP executable is not installed or does not support this project: " + repr(effective))
     if requested is None or requested == getattr(wepp, 'wepp_bin', None):
         return
     choices = project_wepp_binary_options(wepp, backend=backend)

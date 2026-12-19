@@ -22,6 +22,20 @@ for bin in "$@"; do
   echo
   echo "== ${bin} =="
   sha256sum "${bin}"
+  forest=false
+  case "${bin##*/}" in
+    wepp_forest_rs_261219|wepp_forest_rs_261219_hill)
+      # Verify the complete published pair before running ldd or granting the exception.
+      if ! python3 -I -c 'import sys; from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+from forest_release import verify_files
+verify_files(Path(sys.argv[2]).parent)' "$(dirname "$0")/../wepp_runner" "$bin"; then
+        status=1
+        continue
+      fi
+      forest=true
+      ;;
+  esac
 
   interpreter="$(
     readelf -l "${bin}" 2>/dev/null \
@@ -95,7 +109,12 @@ for bin in "$@"; do
   done < <(sed -n 's/.*=> \([^[:space:]]*\) (.*/\1/p' <<<"${ldd_out}")
 
   libgfortran_path="$(sed -n 's/.*libgfortran[^[:space:]]* => \([^[:space:]]*\) (.*/\1/p' <<<"${ldd_out}" | head -n1)"
-  if [[ -z "${libgfortran_path}" ]]; then
+  if [[ "$forest" == true ]]; then
+    if [[ -z "$ldd_out" || "$ldd_out" == *"not found"* || "$ldd_out" == *"not a dynamic executable"* ]]; then
+      echo "error: unresolved Forest runtime" >&2
+      status=1
+    fi
+  elif [[ -z "${libgfortran_path}" ]]; then
     echo "error: libgfortran dependency not found in ldd output: ${bin}" >&2
     status=1
   elif ! grep -Eq "${ALLOWED_LIB_PREFIXES_REGEX}" <<<"${libgfortran_path}"; then

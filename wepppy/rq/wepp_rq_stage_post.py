@@ -97,6 +97,11 @@ def _post_run_cleanup_out_rq(runid: str) -> None:
 
         climate = Climate.getInstance(wd)
         wepp = Wepp.getInstance(wd)
+        from wepppy.nodb.core import forest
+        if forest.selected(wepp):
+            forest.load_generation(wd, wepp=wepp)
+            StatusMessenger.publish(status_channel, f'rq:{job.id} COMPLETED {func_name}({runid})')
+            return
         if climate.climate_mode == ClimateMode.SingleStormBatch:
             for d in climate.ss_batch_storms:
                 ss_batch_key = d['ss_batch_key']
@@ -178,6 +183,11 @@ def _build_hillslope_interchange_rq(runid: str) -> None:
         StatusMessenger.publish(status_channel, f'rq:{job.id} STARTED {func_name}({runid})')
         climate = Climate.getInstance(wd)
         wepp = Wepp.getInstance(wd)
+        from wepppy.nodb.core import forest
+        if forest.selected(wepp):
+            forest.load_generation(wd, wepp=wepp)
+            StatusMessenger.publish(status_channel, f'rq:{job.id} COMPLETED {func_name}({runid})')
+            return
         delete_after_interchange = _delete_after_interchange_enabled(
             wepp=wepp,
             climate=climate,
@@ -297,6 +307,11 @@ def _post_watershed_interchange_rq(runid: str) -> None:
         StatusMessenger.publish(status_channel, f'rq:{job.id} STARTED {func_name}({runid})')
         climate = Climate.getInstance(wd)
         wepp = Wepp.getInstance(wd)
+        from wepppy.nodb.core import forest
+        if forest.selected(wepp):
+            forest.load_generation(wd, wepp=wepp, routed=True)
+            StatusMessenger.publish(status_channel, f'rq:{job.id} COMPLETED {func_name}({runid})')
+            return
         delete_after_interchange = _delete_after_interchange_enabled(
             wepp=wepp,
             climate=climate,

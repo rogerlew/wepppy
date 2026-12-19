@@ -31,6 +31,7 @@ def read_soil_input_capacity(watershed_path: str, hillslope_path: str) -> int:
 def _read_release_capabilities(watershed_path: str, hillslope_path: str):
     """Validate boolean features and integer input capacity in one metadata read."""
     declarations = []
+    formats = []
     releases = []
     capacities = []
     for role, executable in (('watershed', watershed_path), ('hillslope', hillslope_path)):
@@ -41,6 +42,7 @@ def _read_release_capabilities(watershed_path: str, hillslope_path: str):
             raw = sidecar.read_text(encoding='utf-8')
         except FileNotFoundError:
             declarations.append(dict.fromkeys(FEATURES))
+            formats.append(False)
             releases.append(None)
             capacities.append(None)
             continue
@@ -61,6 +63,13 @@ def _read_release_capabilities(watershed_path: str, hillslope_path: str):
         features = payload.get('features')
         if not isinstance(features, dict):
             raise ValueError(f'WEPP release sidecar features must be an object: {sidecar}')
+        native = any(key in features for key in ("run_file_version", "run_file_schemas", "run_file_format"))
+        formats.append(native)
+        if native:
+            from .forest_release import SCHEMAS
+            if (features.get("run_file_format") != "toml" or type(features.get("run_file_version")) is not int
+                    or features["run_file_version"] != 1 or features.get("run_file_schemas") != SCHEMAS):
+                raise ValueError("Unsupported WEPP run file declaration")
         identity = _collect_binary_identity(executable)
         if identity['binary_identity_status'] != 'ok' or payload.get('sha256') != identity['binary_sha256']:
             raise ValueError(f'WEPP release sidecar sha256 does not match executable: {sidecar}')
@@ -74,6 +83,13 @@ def _read_release_capabilities(watershed_path: str, hillslope_path: str):
         if (capacity is not None or any(value is True for value in selected.values())) and not all(isinstance(value, str) and value for value in release):
             raise ValueError(f'WEPP declared capabilities require release/source identity: {sidecar}')
         declarations.append(selected)
+    if any(formats):
+        from .forest_release import RELEASE, verify_pair
+        directory = Path(watershed_path).parent
+        if not all(formats) or (Path(watershed_path), Path(hillslope_path)) != (
+                directory / RELEASE, directory / (RELEASE + "_hill")):
+            raise ValueError("Expected matching published WEPP TOML roles")
+        verify_pair(directory)
     if capacities[0] != capacities[1]:
         raise ValueError("WEPP watershed and hillslope soil input capacities disagree.")
     if declarations[0] != declarations[1]:
@@ -111,12 +127,24 @@ def get_compatible_wepp_bin_opts(*, multi_ofe: bool = False,
     return tuple(choices)
 
 
+def sidecar_revision(paths) -> str:
+    """Hash actual sidecar bytes even when changed metadata has the same booleans."""
+    hashes = []
+    for path in paths:
+        try:
+            hashes.append(hashlib.sha256(Path(str(path) + ".json").read_bytes()).hexdigest())
+        except FileNotFoundError:
+            hashes.append(None)
+    return hashlib.sha256(json.dumps(hashes).encode()).hexdigest()
+
+
 def binary_selection_revision(binary_ids: tuple[str, ...]) -> str:
     """Bind effective choice metadata to current executable role bytes."""
     payload = {
         binary_id: {
             'features': get_binary_capabilities(binary_id),
             'soil_input_capacity': get_soil_input_capacity(binary_id),
+            'sidecars': sidecar_revision(get_linux_wepp_bin_role_paths(binary_id)),
             'roles': [_collect_binary_identity(path)['binary_sha256']
                       for path in get_linux_wepp_bin_role_paths(binary_id)],
         }

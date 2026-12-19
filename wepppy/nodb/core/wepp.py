@@ -1675,6 +1675,10 @@ class Wepp(NoDbBase):
     @property
     def has_run(self) -> bool:
         output_dir = self.output_dir
+        if any(os.path.lexists(_join(output_dir, 'interchange', name))
+               for name in ('H.reporting.json', 'H.peak.parquet', 'H.wat.annual.parquet')):
+            from wepppy.nodb.core import forest
+            return not self.islocked() and forest.has_run(output_dir)
         loss_pw0 = _join(output_dir, 'loss_pw0.txt')
         if _exists(loss_pw0) and not self.islocked():
             return True
@@ -1700,6 +1704,8 @@ class Wepp(NoDbBase):
 
     @property
     def has_phosphorus(self) -> bool:
+        if _exists(_join(self.output_dir, 'interchange', 'H.reporting.json')):
+            return False
         return self.has_run and \
                self.phosphorus_opts.isvalid and \
                _exists(_join(self.runs_dir, 'phosphorus.txt'))
@@ -2817,7 +2823,11 @@ class Wepp(NoDbBase):
     @nodb_timed
     def _build_totalwatsed3(self):
         from wepppy.wepp.interchange import run_totalwatsed3, generate_interchange_documentation
-        run_totalwatsed3(self.wepp_interchange_dir, baseflow_opts=self.baseflow_opts)
+        from wepppy.nodb.core import forest
+        if forest.selected(self):
+            forest.aggregate(self)
+        else:
+            run_totalwatsed3(self.wepp_interchange_dir, baseflow_opts=self.baseflow_opts)
         generate_interchange_documentation(self.wepp_interchange_dir)
 
     @nodb_timed
@@ -2962,6 +2972,9 @@ class Wepp(NoDbBase):
         return _WEPP_POSTPROCESS_SERVICE.query_chn_val(self, measure)
 
     def make_loss_grid(self) -> None:
+        from wepppy.nodb.core import forest
+        if forest.selected(self) or _exists(_join(self.output_dir, 'interchange', 'H.reporting.json')):
+            raise ValueError("Native WEPP-Forest does not publish soil-loss rasters")
         watershed = self.watershed_instance
         loss_grid_path = _join(self.plot_dir, 'loss.tif')
         print(watershed.subwta, watershed.discha, self.output_dir, loss_grid_path)

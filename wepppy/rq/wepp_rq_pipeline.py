@@ -40,6 +40,8 @@ def _enqueue(
     fork_options: dict[str, Any] = {}
     if meta is not None:
         fork_options["meta"] = dict(meta)
+    if "forest" in parent_job.meta:
+        fork_options.setdefault("meta", {})["forest"] = parent_job.meta["forest"]
     lineage = parent_job.meta.get("fork_failure")
     if isinstance(lineage, dict) and args and args[0] == lineage.get("target_runid"):
         from wepppy.rq.fork_failure import report_fork_failure
@@ -108,6 +110,8 @@ def enqueue_wepp_pipeline(
     tasks: Any,
     timeout: int,
 ) -> Job:
+    from wepppy.nodb.core import forest
+    forest.bind_queue(parent_job, wepp, prepared=False, watershed_only=False)
     watershed_options = (watershed_timeout_options(wepp, climate, timeout, prepared_inputs=False)
                          if wepp.run_wepp_watershed else {})
     jobs0_hillslopes_prep: list[Job] = []
@@ -353,7 +357,7 @@ def enqueue_wepp_pipeline(
                 )
             )
 
-        if not wepp.multi_ofe:
+        if not wepp.multi_ofe and not forest.selected(wepp):
             jobs4_post.append(
                 _enqueue(
                     q,
@@ -562,6 +566,8 @@ def enqueue_wepp_noprep_pipeline(
     tasks: Any,
     timeout: int,
 ) -> Job:
+    from wepppy.nodb.core import forest
+    forest.bind_queue(parent_job, wepp, prepared=True, watershed_only=False)
     watershed_options = (watershed_timeout_options(wepp, climate, timeout, prepared_inputs=True)
                          if wepp.run_wepp_watershed else {})
     # Bootstrap no-prep contract:
@@ -675,7 +681,7 @@ def enqueue_wepp_noprep_pipeline(
                 )
             )
 
-        if not wepp.multi_ofe:
+        if not wepp.multi_ofe and not forest.selected(wepp):
             jobs4_post.append(
                 _enqueue(
                     q,
@@ -781,6 +787,8 @@ def enqueue_watershed_pipeline(
     has_hillslope_outputs: bool,
     publish_status: Callable[[str], None] | None = None,
 ) -> Job:
+    from wepppy.nodb.core import forest
+    forest.bind_queue(parent_job, wepp, prepared=False, watershed_only=True)
     watershed_options = watershed_timeout_options(wepp, climate, timeout, prepared_inputs=False)
     job2_watershed_prep = _enqueue(
         q,
@@ -847,7 +855,7 @@ def enqueue_watershed_pipeline(
             )
         )
 
-    if not wepp.multi_ofe:
+    if not wepp.multi_ofe and not forest.selected(wepp):
         if has_hillslope_outputs:
             jobs4_post.append(
                 _enqueue(
@@ -914,6 +922,8 @@ def enqueue_watershed_noprep_pipeline(
     has_hillslope_outputs: bool,
     publish_status: Callable[[str], None] | None = None,
 ) -> Job:
+    from wepppy.nodb.core import forest
+    forest.bind_queue(parent_job, wepp, prepared=True, watershed_only=True)
     watershed_options = watershed_timeout_options(wepp, climate, timeout, prepared_inputs=True)
     # Bootstrap no-prep contract:
     # - execute watershed using checked-out inputs as-is
@@ -972,7 +982,7 @@ def enqueue_watershed_noprep_pipeline(
             )
         )
 
-    if not wepp.multi_ofe:
+    if not wepp.multi_ofe and not forest.selected(wepp):
         if has_hillslope_outputs:
             jobs4_post.append(
                 _enqueue(

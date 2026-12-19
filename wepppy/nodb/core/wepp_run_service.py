@@ -111,6 +111,11 @@ class WeppRunService:
         elif max_workers > max(cpu_count, 16):
             max_workers = max(cpu_count, 16)
 
+        from wepppy.nodb.core import forest
+        if forest.selected(wepp):
+            forest.run_hills(wepp, max_workers)
+            return
+
         watershed = wepp.watershed_instance
         translator = watershed.translator_factory()
         climate = wepp.climate_instance
@@ -309,6 +314,14 @@ class WeppRunService:
         wd = wepp.wd
         climate = wepp.climate_instance
         configured_wepp_bin = wepp.wepp_bin
+
+        from wepppy.nodb.core import forest
+        if forest.selected(wepp):
+            forest.run_watershed(wepp)
+            wepp._build_totalwatsed3()
+            wepp._run_hillslope_watbal()
+            forest.complete(wepp)
+            return
 
         wepp.logger.info(f"Running Watershed wepp_bin:{wepp.wepp_bin}")
         wepp.logger.info(f"    climate_mode:{climate.climate_mode.name}")

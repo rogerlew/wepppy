@@ -1,0 +1,243 @@
+"""Run the staged pair in temporary project layouts without enabling discovery."""
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+import json
+import shutil
+import time
+
+import pyarrow.parquet as pq
+import pytest
+
+from wepp_runner.forest_controls import inspect_controls, make_control, write_control
+from wepp_runner.forest_release import RELEASE, verify_pair
+from wepp_runner.wepp_rs_runner import Batch, ForestRunner
+from wepp_runner.wepp_runner import get_linux_wepp_bin_opts
+
+pytestmark = pytest.mark.integration
+ROOT = Path(__file__).resolve().parents[2]
+PAIR = ROOT / "wepp_runner/bin/candidates" / RELEASE
+FIXTURES = Path(__file__).parent / "fixtures"
+
+
+def project(tmp_path, *, leap=False, hourly=True):
+    runs = tmp_path / "wepp/runs"
+    shutil.copytree(FIXTURES / "forest_121", runs)
+    for name in ("p1.slp", "p1.sol", "p1.man", "pmetpara.txt"):
+        shutil.copy(FIXTURES / "hillslope_smoke/runs" / name, runs)
+    source = (FIXTURES / "hillslope_smoke/runs/p1.cli").read_text()
+    lines = source.replace(" 4.3  6.13 0.00   1.01  -1.4 -14.6",
+                           "80.0  1.30 0.10   3.10  15.0   8.0", 1).splitlines()
+    data = lines[:15]
+    year = 2000 if leap else 1
+    data[4] = f"40.27 -105.83 2554 40 {year} 1"
+    for line in lines[15:380]:
+        words = line.split()
+        words[2] = str(year)
+        data.append(" ".join(words))
+        if leap and words[:2] == ["28", "2"]:
+            data.append("29 " + " ".join(words[1:]))
+    if leap:
+        man = runs / "p1.man"
+        man.write_text(man.read_text().replace("1.50000 0.75000 330", "0.90000 0.75000 0")
+                       .replace("400.00000 0.04000", "0.00000 0.04000"))
+    for name in ("p1.cli", "pw0.cli"):
+        (runs / name).write_text("\n".join(data))
+    for hill in (1, None):
+        stem, doc = make_control(years=1, options={"pmetpara": "pmetpara.txt"},
+                                 hourly=hourly, hill=hill, ids=[1])
+        if leap and hill is None:
+            doc["routing"] = {"source_sampling": "interval_average"}
+        write_control(runs, stem, doc)
+    return runs
+
+
+def runner(runs, events):
+    return ForestRunner(PAIR, runs, threads=2, deadline=time.monotonic()+120,
+                        cancelled=lambda: False, progress=events.append, log=lambda b: None)
+
+
+@pytest.mark.parametrize("leap,hourly", [(False, True), (True, True), (False, False)])
+def test_connected_pair(tmp_path, leap, hourly):
+    runs = project(tmp_path, leap=leap, hourly=hourly)
+    events = []
+    model = runner(runs, events)
+    controls = inspect_controls(runs, (1,))
+    result = model.hillslopes([1], admitted=controls)
+    assert events[-1]["published"]
+    with ThreadPoolExecutor(2) as pool:
+        routing = pool.submit(model.watershed, result, admitted=inspect_controls(runs, (1,), watershed=True))
+        full = model.totalwatsed3(result)
+        routing.result()
+    assert controls == inspect_controls(runs, (1,))
+    assert not list(model.output.glob(".interchange-*"))
+    assert len(list(full.parent.glob("*.parquet"))) == 22
+    saved = full.read_bytes()
+    export = runs.parent / "export"
+    export.mkdir()
+    subset = model.totalwatsed3(result, selection=[1, 1], destination=export / "one.parquet")
+    assert saved == full.read_bytes() == subset.read_bytes()
+    wat = pq.read_table(full.parent / "H.wat.parquet")
+    peak = pq.read_table(full.parent / "H.peak.parquet")
+    passes = pq.read_table(full.parent / "H.pass.parquet")
+    outlet = pq.read_table(full.parent / "ebe_pw0.parquet")
+    assert len(wat) == len(passes) == len(peak) == len(outlet) == 365 + leap
+    if leap:
+        assert wat["day_of_month"][59].as_py() == 29
+        assert wat["water_year"][273:275].to_pylist() == [2000, 2001]
+    if hourly:
+        assert peak["peak_5min_m3_s"][1].as_py() == 0
+        assert peak["peak_5min_start_s"][1].as_py() is None
+        assert peak["peak_5min_m3_s"][0].as_py() > passes["peakro"][0].as_py()
+        assert outlet["sediment_yield"][0].as_py() == (5059.604941379301 if leap else 4816.4867058240525)
+    else:
+        assert peak["peak_5min_m3_s"].null_count == len(peak)
+    (model.output / "H1.hbp").write_bytes(b"changed")
+    with pytest.raises(ValueError, match="Changed Forest"):
+        result.verify(model.output)
+
+
+def test_changed_input_and_escape(tmp_path):
+    runs = project(tmp_path)
+    admitted = inspect_controls(runs, (1,))
+    soil = runs / "p1.sol"
+    soil.write_bytes(b"replacement")
+    with pytest.raises(ValueError, match="changed since"):
+        runner(runs, []).hillslopes([1], admitted=admitted)
+    soil.unlink()
+    soil.symlink_to(__file__)
+    with pytest.raises(ValueError, match="outside"):
+        inspect_controls(runs, (1,))
+
+
+def test_roles_and_sidecar_trust(tmp_path):
+    assert RELEASE not in get_linux_wepp_bin_opts()
+    verify_pair(PAIR)
+    copy = tmp_path / RELEASE
+    shutil.copytree(PAIR, copy)
+    path = copy / (RELEASE + "_hill.json")
+    doc = json.loads(path.read_bytes())
+    doc["features"]["run_file_version"] = True
+    path.write_text(json.dumps(doc))
+    with pytest.raises(ValueError, match="Unverified"):
+        verify_pair(copy)
+
+
+def test_progress_protocol():
+    batch = Batch((1, 2), 2)
+    with pytest.raises(ValueError):
+        batch.accept(dict(v=True, event="batch"))
+    batch.accept(dict(v=1, event="batch", selected=2, threads=2))
+    assert batch.accept(dict(v=1, event="simulation", id=1, days=64))
+    assert not batch.accept(dict(v=1, event="simulation", id=1, days=32))
+    with pytest.raises(RuntimeError, match="unknown hills"):
+        batch.finish(0)
+
+
+def test_attempt_all(tmp_path):
+    runs = project(tmp_path)
+    for hill in (2, 3, 4):
+        for suffix in ("cli", "sol", "slp", "man"):
+            shutil.copy(runs / f"p1.{suffix}", runs / f"p{hill}.{suffix}")
+        write_control(runs, *make_control(years=1, options={"pmetpara": "pmetpara.txt"}, hill=hill, hourly=True))
+    for hill in (1, 3):
+        (runs / f"p{hill}.sol").write_text("unreadable soil")
+    events = []
+    model = runner(runs, events)
+    with pytest.raises(RuntimeError, match="Forest failed"):
+        model.hillslopes([4, 2, 1, 3], admitted=inspect_controls(runs, (1, 2, 3, 4)))
+    assert {r["id"]: r["status"] for r in events if r["event"] == "terminal"} == {
+        1: "failed", 2: "succeeded", 3: "failed", 4: "succeeded"}
+    assert not (model.output / "interchange").exists()
+
+
+def test_generation_requires_verified_join(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    import logging
+    from wepppy.nodb.core import Wepp, forest
+
+    runs = project(tmp_path)
+    output = runs.parent / "output"
+    translator = SimpleNamespace(iter_wepp_sub_ids=lambda: [1], top=lambda wepp: 41)
+    wepp = SimpleNamespace(wepp_bin=RELEASE, runs_dir=str(runs), output_dir=str(output),
+                           wd=str(tmp_path), islocked=lambda: False, logger=logging.getLogger(__name__),
+                           watershed_instance=SimpleNamespace(translator_factory=lambda: translator))
+    with pytest.raises(ValueError, match="unavailable"):
+        forest.run_hills(wepp, 2)
+    monkeypatch.setattr(forest.wepp_runner, "get_linux_wepp_bin_opts", lambda: [RELEASE])
+    monkeypatch.setattr(forest.wepp_runner, "wepp_bin_dir", str(PAIR))
+    forest.run_hills(wepp, 2)
+    generation = forest.load_generation(tmp_path, wepp=wepp)
+    from dataclasses import replace
+    with pytest.raises(ValueError, match="inventory"):
+        replace(generation, hashes={}).verify(output)
+    receipt = output / "interchange/H.reporting.json"
+    receipt.rename(tmp_path / "saved")
+    receipt.symlink_to(tmp_path / "saved")
+    with pytest.raises(ValueError, match="regular"):
+        generation.verify(output)
+    receipt.unlink()
+    (tmp_path / "saved").rename(receipt)
+    soil = runs / "p1.sol"
+    original = soil.read_bytes()
+    soil.write_bytes(original + b" ")
+    with pytest.raises(ValueError, match="inputs changed"):
+        forest.run_watershed(wepp)
+    soil.write_bytes(original)
+    assert forest.run_watershed(wepp)[0]
+    assert not Wepp.has_run.fget(wepp)
+    forest.aggregate(wepp)
+    assert not Wepp.has_run.fget(wepp)
+    forest.complete(wepp)
+    assert Wepp.has_run.fget(wepp)
+    (runs / "phosphorus.txt").touch()
+    assert not Wepp.has_phosphorus.fget(wepp)
+    (receipt.parent / "ebe_pw0.parquet").unlink()
+    assert not Wepp.has_run.fget(wepp)
+
+
+def test_unattempted_and_cancelled(tmp_path):
+    batch = Batch((1,), 1)
+    batch.accept(dict(v=1, event="batch", selected=1, threads=1))
+    batch.accept(dict(v=1, event="terminal", id=None, control="p1.run.toml",
+                      index=0, status="unattempted"))
+    batch.accept(dict(v=1, event="summary", selected=1, attempted=0, succeeded=0,
+                      failed=0, unattempted=1, published=False, error="interrupted"))
+    with pytest.raises(RuntimeError, match="unattempted"):
+        batch.finish(1)
+    runs = project(tmp_path)
+    model = runner(runs, [])
+    model.callbacks["cancelled"] = lambda: True
+    with pytest.raises(TimeoutError, match="cancelled"):
+        model.hillslopes([1], admitted=inspect_controls(runs, (1,)))
+    assert not model.output.exists()
+
+
+@pytest.mark.parametrize("requested", [None, RELEASE, f"candidates/{RELEASE}/{RELEASE}"])
+def test_unqualified_effective_selection(requested):
+    from types import SimpleNamespace
+    from wepppy.nodb.wepp_binary_policy import validate_project_wepp_binary_selection
+    with pytest.raises(ValueError, match="not installed"):
+        validate_project_wepp_binary_selection(SimpleNamespace(wepp_bin=RELEASE), requested)
+
+
+def test_no_prep_admission_pins_checkout_and_mapping(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    from wepppy.nodb.core import forest
+    runs = project(tmp_path)
+    translator = SimpleNamespace(iter_wepp_sub_ids=lambda: [1], top=lambda wepp: 11)
+    wepp = SimpleNamespace(wepp_bin=RELEASE, runs_dir=str(runs), wd=str(tmp_path), run_wepp_watershed=True,
+                           watershed_instance=SimpleNamespace(translator_factory=lambda: translator))
+    monkeypatch.setattr(forest.wepp_runner, "get_linux_wepp_bin_opts", lambda: [RELEASE])
+    monkeypatch.setattr(forest.wepp_runner, "wepp_bin_dir", str(PAIR))
+    kwargs = dict(prepared=True, watershed_only=False)
+    original = forest.admission(wepp, **kwargs)
+    parent = SimpleNamespace(meta={"forest": original}, id="attempt")
+    soil = runs / "p1.sol"
+    source = soil.read_bytes()
+    soil.write_bytes(source + b" ")
+    with pytest.raises(ValueError, match="checkout changed"):
+        forest.bind_queue(parent, wepp, **kwargs)
+    soil.write_bytes(source)
+    translator.top = lambda wepp: 21
+    with pytest.raises(ValueError, match="checkout changed"):
+        forest.bind_queue(parent, wepp, **kwargs)

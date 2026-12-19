@@ -111,6 +111,12 @@ def _log_complete_rq(
                 actor=_bootstrap_autocommit_actor(job),
             )
 
+        from pathlib import Path
+        if (getattr(job, "meta", {}).get("forest")
+                or (Path(wd) / "wepp/output/interchange/H.reporting.json").exists()):
+            from wepppy.nodb.core import forest
+            forest.complete(Wepp.getInstance(wd))
+
         ron = Ron.getInstance(wd)
         name = ron.name
         scenario = ron.scenario

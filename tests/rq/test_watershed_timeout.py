@@ -119,3 +119,32 @@ def test_prepared_workload_requires_intact_record_layout(tmp_path, mutation):
     with pytest.raises(ValueError, match='intact'):
         watershed_timeout_options(SimpleNamespace(runs_dir=str(tmp_path)),
                                   SimpleNamespace(is_single_storm=False), 43200, prepared_inputs=True)
+
+
+@pytest.mark.parametrize("ids", [[1, 1], [0], [1, 3], [True], ["1"], [], [2, 1]])
+def test_forest_workload(tmp_path, ids):
+    import toml
+    from wepp_runner.forest_release import RELEASE, SCHEMAS
+
+    doc = dict(schema=SCHEMAS["watershed"], years=300000, inputs={
+        "hillslopes_block": [{"hillslope_id": i} for i in ids]})
+    path = tmp_path / "pw0.run.toml"
+    raw = toml.dumps(doc).encode().ljust(8 * 1024 * 1024, b" ")
+    path.write_bytes(raw)
+    wepp = SimpleNamespace(wepp_bin=RELEASE, runs_dir=tmp_path)
+
+    def budget():
+        return watershed_timeout_options(wepp, SimpleNamespace(is_single_storm=False),
+                                         43200, prepared_inputs=True)
+    if ids != [2, 1]:
+        with pytest.raises(ValueError):
+            budget()
+        return
+    assert budget()["meta"]["watershed_timeout"]["hillslopes"] == 2
+    assert path.read_bytes() == raw
+    path.write_bytes(raw + b" ")
+    with pytest.raises(ValueError, match="8 MiB"):
+        budget()
+    (tmp_path / "pw0.run").touch()
+    with pytest.raises(ValueError, match="competing"):
+        budget()

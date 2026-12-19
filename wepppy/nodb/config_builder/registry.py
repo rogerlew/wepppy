@@ -48,7 +48,7 @@ from wepp_runner.wepp_runner import (
     get_linux_wepp_bin_opts,
     get_linux_wepp_bin_role_paths,
 )
-from wepp_runner.wepp_binary_capabilities import read_binary_capabilities, read_soil_input_capacity
+from wepp_runner.wepp_binary_capabilities import read_binary_capabilities, read_soil_input_capacity, sidecar_revision
 
 __all__ = ["DEFAULT_PROFILES_ROOT", "RegistryError", "load_registry"]
 
@@ -722,6 +722,8 @@ def _read_registry(profiles_root: Path) -> Registry:
         digest.update(component.component_id.encode("utf-8"))
         digest.update(b"\0")
         digest.update(component.source_revision.encode("ascii"))
+        roles = get_linux_wepp_bin_role_paths(component.component_id)
+        digest.update(sidecar_revision(roles).encode("ascii"))
         digest.update(b"\0")
         digest.update(json.dumps(component.supported_features).encode("ascii"))
         digest.update(b"\0")
