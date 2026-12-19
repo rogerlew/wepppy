@@ -20,8 +20,18 @@ Mulch leaf 2ac0b7c6-f8b3-4d7e-92a2-756a58f3c7b8 bound to the uniform-low child. 
 
 On wrs-omni82cb658487 the burned baseline discharged 25.7492878 tonnes/yr. The undisturbed, uniform moderate and uniform high native scenarios discharged 17.4670164, 138.5333856 and 1456.8922700 tonnes/yr respectively. The undisturbed generation provided the source for the prescribed-fire and thinning submissions.
 
+Prescribed fire produced 45.5044481 tonnes/yr. An invalid 65/95 thinning lookup was rejected. Correcting it to the offered 65/93 choice queued only thinning leaf 5606aba9-3125-4f7a-adec-d61b7cf9593a. All 70 HBP files were present and annual outlet sediment was 28.1947665 tonnes/yr. Both summary compilation and finalization succeeded. The next coordinator cd5e4df1-7a92-4243-beba-43667549c7ec enqueued no model jobs. Read back 66 outlet records, 420 hillslope summaries and 174 channel summaries across the baseline and five alternatives.
+
 ## Fortran control
 
 On wrs-omniabe541f03a, wepp_261010 ran 73 hills and 100 years on the burned baseline and the undisturbed scenario. The original fixture had only one retained hill pass. On the copy, regenerated the complete baseline, preserved its incompatible partial interchange separately, then ran hillslope interchange, TotalWatSed3, water balance and watershed interchange from the completed Fortran files. Read back 2,666,325 pass rows, 36,525 daily rows, 73 hill losses, 31 channel losses and 11 outlet summary records.
 
 Scenario leaf 8de60ddd-db38-419f-9051-71dcdfb443a2 and group contrast leaf ebebdcf2-6286-4876-af6a-7cd64baab93d ran the Fortran executable. TOPAZ 102 took the undisturbed treatment. Baseline, undisturbed and mixed sediment discharge were 1705.9, 25.3 and 1718.0 tonnes/yr respectively. The contrast positional deck read .pass.dat files and the parent report contained 11 rows. Legacy return-period postprocessing logged its existing 60 s missing TotalWatSed3 diagnostic for the contrast. During the first repeat the recovered baseline lacked its RedisPrep watershed timestamp. The legacy coordinator scheduled a rerun. After checking the completed baseline tables, recorded the watershed timestamp using RedisPrep.
+
+After the recovered snapshot was bound, Fortran coordinator 79953f7a-6cd2-4824-a6b8-d8e984c7022e returned with zero children in 0.34 s. The contrast status was up_to_date.
+
+## Cost and regression checks
+
+Four stream-order leaves ran concurrently on Forest. The five leaves took 241–282 s each. Their private wepp directories contained 48.2–48.5 MB each, 13 routed Parquet tables and zero HBP copies. The 70-hill control and 41-year records stayed in their original source directories. The thinning watershed process recorded a resident high-water mark of 859,240 KiB. One-second samples during its last two minutes observed up to 44,396,969 apparent bytes in native staging.
+
+The isolated wctl suite covering query context, activation and catalog refresh passed all 109 tests after the repair. The saved-catalog regression failed on the observed schema_error before the change. An additional stubtest of wepppy.query_engine.catalog reported seven existing CatalogEntry dataclass constructor and match_args stub discrepancies. Its runtime fields, initializer and stub were unchanged.
