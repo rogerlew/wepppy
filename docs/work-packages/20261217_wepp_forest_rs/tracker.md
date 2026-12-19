@@ -4,14 +4,14 @@
 
 ## Status
 
-Planning only. The [Forest release](artifacts/forest-release-plan.md) follows the pending merge to Forest `main` and precedes WEPPpy implementation. Scaffold, local probes and [independent planning review](artifacts/review-disposition.md) complete. Two diagnostic findings corrected. Planning decisions cover all twelve findings. Production implementation, wiring, environment qualification, publication and deployment have yet to start. No contract checkpoint has been approved.
+Implementation started from 880119341 with planning merge 7a977c0ba. Forest 1.2.1 verified. Contract review pending.
 
 ## Task board
 
 | Stage | Owner | Status and exit evidence |
 | --- | --- | --- |
 | 0. Establish baseline | WEPPpy | Done. Released Linux pair, example output, installed extension, pinned package and isolated source build compared. |
-| Forest prerequisite | Forest | Wait for the pending merge, verify the actual revision, then implement run files, WQ, batch and native consolidation. Qualify [R12 runoff timing](artifacts/forest-release-plan.md#hillslope-to-watershed-timing) before release. Hand off the tested bundle and evidence. |
+| Forest prerequisite | Forest | Public 261219 verified, including timing at 600 s. |
 | 1. Decide scope and contracts | Operator and WEPPpy | R1–R12 decisions recorded. Verify the qualified timing contract. Specify R7 progress and channel subset arguments. Reconcile the enhanced release with the mode matrix and R9–R12 criteria. Record reviewed ancestor revision. |
 | 2. Qualify native outputs | Forest, wepppyo3 and WEPPpy | Verify the released batch, both TotalWatSed3 interfaces, water balance and catalog schemas. Preserve Fortran interchange regression coverage. |
 | 3. Prepare and run | Runner and NoDb | Pending. Replace six WQ beta pairs and update both Palouse presets under R1. Resolve both libgfortran checks and verify metadata dispatch, serialized inputs, connected passes, fresh outputs and legacy regressions. |

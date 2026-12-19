@@ -1,5 +1,8 @@
 # Hillslope Water Aggregation Contract
 
+**Conformance pending.** The [Forest 1.2.1 contract](forest-native-contract.md#reporting) takes precedence for its scope. Apply the native schema, generation and coverage rules to Rust. Historical layouts remain specific to their original producers.
+
+
 ## Scope and status
 
 On 2026-10-20 the operator authorized MOFE water consumer correction and selected

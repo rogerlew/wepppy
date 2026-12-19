@@ -1,5 +1,8 @@
 # Report cache content provenance
 
+**Conformance pending.** The [Forest 1.2.1 contract](forest-native-contract.md#reporting) takes precedence for its scope. Apply the native schema, generation and coverage rules to Rust. Historical layouts remain specific to their original producers.
+
+
 ## Scope and rationale (implemented)
 
 This contract covers only `HillslopeWatbalReport` (baseline and Roads) and

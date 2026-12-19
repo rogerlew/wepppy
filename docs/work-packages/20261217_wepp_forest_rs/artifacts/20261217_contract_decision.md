@@ -273,3 +273,15 @@ R9 through R12 are agreed. Forest still needs to qualify the numerical design fo
 | R12. Peaks and dates | Forest [routes resolved arrivals](#r12--route-resolved-hillslope-runoff) and publishes `H.peak.parquet` with physical dates. WEPPpy preserves the separate five-minute estimate, existing pass peak and routed outlet peak. | Check an ineligible null, a dry zero with no start, a wet event, leap day and water-year rollover. Never substitute a reporting estimate for the routing input. |
 
 For R9, compare the exact post-merge producer with the deployed readers. Verify [the native summary](#r9--native-hillslope-water-balance) against the existing report schema and numerical results.
+
+## December 19 implementation checkpoint
+
+Operator authorization to execute the 1.2.1 integration applies the decisions above. Base 8801193413fe034ec9ee430e3aa456751b39b06b includes #854. Planning head 8e219dd16 merged as 7a977c0ba. [Canonical delta](../../../schemas/forest-native-contract.md) and [ADR-0183](../../../adrs/ADR-0183-forest-prepared-workload.md) supersede the proposed inputs.wq spelling and pending release assumptions. Preserve the historical 1.2.0 results. The final CLI uses the new progress and standalone commands. R12 is qualified upstream for represented 600 s amounts only.
+
+### Compatibility and regression plan
+
+These are new application capabilities plus two shared behavior corrections, discovery without regeneration and completion after verified publication. Security impact is high at worker execution, file, Git, and overwrite boundaries. Retain existing access checks. The amendments to selection, project config, Palouse, runner and lifecycle govern R1/R4. Bootstrap, input, soil, persistence, pass and RQ govern R2/R3/R5/R7/R8. WQ, dashboard, output, water, cache and catalog govern R6/R9–R12. Conformance pending.
+
+Cross each admitted workflow with absent, empty, populated, legacy, stale and hostile state. Create missing optional state when needed. Omitted settings use effective saved values. Reject invalid execution and unsafe references before mutation under existing RQ errors. Report malformed artifacts as unavailable only for dependent actions. Check the real rendered page, lock/reload, Git hook, child metadata and actual worker readback. Verify source and output hashes through interruption, migration and retry. Exercise both cleanup settings, both engines and recovery matrix in the active plan. Preserve positional controls, defaults and saved choices. Keep unqualified modes hidden.
+
+Compare identical prepared inputs from day one, exact IDs, units, nulls, dates, field order, schemas, decoded numeric values and deterministic bytes. Use half the last printed unit for rounded text, exact native values for same-build replay, and report any difference before changing baselines. For independent reductions report actual rounding error and compare against accumulated input precision. Separate release changes from application errors. No deployment or beta retirement on partial evidence.

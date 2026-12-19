@@ -1,5 +1,8 @@
 # WeppCloud Bootstrap Specification
 
+**Conformance pending.** The [Forest 1.2.1 contract](schemas/forest-native-contract.md#inputs-and-execution) takes precedence for its scope. Apply the native TOML, protected checkout, workload and stage admission rules for Rust. Preserve existing leases, locks and response shapes.
+
+
 ## Overview
 
 Replace the external `wepppy-win-bootstrap` Windows tool with a server-side

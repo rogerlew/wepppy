@@ -1,4 +1,7 @@
 # RQ Response Contract
+
+**Conformance pending.** The [Forest 1.2.1 contract](forest-native-contract.md#inputs-and-execution) takes precedence for its scope. Apply the native TOML, protected checkout, workload and stage admission rules for Rust. Preserve existing leases, locks and response shapes.
+
 > Authoritative contract for rq-engine JSON responses (legacy weppcloud rq/api is removed).
 > **See also:** `docs/schemas/weppcloud-session-contract.md` for browser/session lifecycle rules.
 

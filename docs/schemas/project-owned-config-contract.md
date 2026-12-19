@@ -1,5 +1,8 @@
 # Project-Owned Configuration Contract
 
+**Conformance pending.** The [Forest 1.2.1 contract](forest-native-contract.md#installation-and-choices) takes precedence for its scope. For Rust, the approved public release and paired runtime checks replace Fortran build and library requirements. Keep discovery closed through qualification.
+
+
 > **Status:** Ratified 2026-08-04 by WP00R for implementation on
 > `feature/project-owned-config`; noncanonical until roadmap promotion to
 > `master`.

@@ -1,5 +1,8 @@
 # Palouse Agriculture interface
 
+**Conformance pending.** The [Forest 1.2.1 contract](forest-native-contract.md#installation-and-choices) takes precedence for its scope. For Rust, the approved public release and paired runtime checks replace Fortran build and library requirements. Keep discovery closed through qualification.
+
+
 New Palouse Agriculture projects assign generic cropland from watershed pixels using the [fallow-frequency mapping](palouse-agriculture-rotations.md). The original catalog tables below document the first beta. The project workflow and access rules still apply.
 
 Build Landuse uses NLCD by default or a user’s uploaded landcover raster. The selected raster defines the project’s cropland footprint. The Palouse catalog assigns rotation, tillage, and fertilizer together. Users can replace that combination across a management class in **Landuse** or on selected hillslopes in **Modify Landuse**. These two tools need only the Palouse management options. In Omni Scenarios, users can compare alternative treatments across the watershed’s original cultivated-crop hillslopes. The catalog supplies the field operations for WEPP and the dated nutrient applications for WEPP-WQ. Two fertilizer levels can share the same physical field operations, so a fertilizer comparison requires hillslope chemistry to distinguish the treatments.

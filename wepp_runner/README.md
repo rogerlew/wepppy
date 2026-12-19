@@ -1,5 +1,8 @@
 # `wepp_runner` a Python wrapper for running WEPP simulations.
 
+**Conformance pending.** The [Forest 1.2.1 contract](../docs/schemas/forest-native-contract.md#installation-and-choices) takes precedence for its scope. For Rust, the approved public release and paired runtime checks replace Fortran build and library requirements. Keep discovery closed through qualification.
+
+
 ============================================================================
 
 This module provides functions for running WEPP simulations for hillslopes, flowpaths, and watersheds

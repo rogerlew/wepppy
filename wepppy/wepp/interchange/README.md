@@ -1,5 +1,8 @@
 # WEPP Interchange
 
+**Conformance pending.** The [Forest 1.2.1 contract](../../../docs/schemas/forest-native-contract.md#shared-reads-and-recovery) takes precedence for its scope. For both engines, discovery and report reads must preserve interchange even when run_interchange=True. Manifest mismatch never authorizes deletion.
+
+
 WEPP interchange converts WEPP hillslope and watershed text reports into
 versioned, unit-aware Parquet datasets for queries, derived products, and
 exports. WEPPpy provides the public orchestration API;
@@ -65,7 +68,7 @@ Watershed writers produce:
 | `tc_out.txt` | `tc_out.parquet` |
 
 The aggregate entry points preflight all required native symbols for the selected
-formats before removing incompatible output or starting conversion. Watershed
+formats before starting conversion. Watershed
 formats run concurrently after that preflight; hillslope formats run as
 source-ordered native bulk conversions.
 
@@ -98,8 +101,7 @@ Every primary table carries the dataset version metadata defined by
 `dataset_version_minor`. `interchange_version.json` records the directory-level
 version.
 
-A major version mismatch causes `remove_incompatible_interchange()` to remove
-stale Parquet before regeneration. A minor version is additive and compatible.
+A major version mismatch must stop conversion and preserve existing results. A minor version is additive and compatible.
 Downstream consumers can use `needs_major_refresh()` before opening an older run.
 
 Fields carry `units` and `description` metadata. Unit metadata documents values;
@@ -205,8 +207,7 @@ location when available. Fix the input or paired release, then rerun the facade.
 
 ### Version mismatch
 
-Rerun the appropriate aggregate facade. It removes incompatible primary tables
-and writes a current `interchange_version.json` after successful conversion.
+Restore a compatible dataset or explicitly migrate verified Fortran sources. Preserve prior results until validation succeeds.
 
 ### Empty tables
 

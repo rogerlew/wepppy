@@ -1,10 +1,13 @@
 # WEPP-WQ hillslope inputs
 
+**Conformance pending.** The [Forest 1.2.1 contract](forest-native-contract.md#reporting) takes precedence for its scope. Apply the native schema, generation and coverage rules to Rust. Historical layouts remain specific to their original producers.
+
+
 WEPP-WQ is a selectable internal beta using the standalone WEPP-WQ group and current Internal acknowledgment. WQ-capable binaries remain available through the ordinary executable selector. A release declares its executable support with the boolean feature `wq_supported`. Missing declarations mean false.
 
 ## Continuous hillslope time limit
 
-Projects with the WEPP-WQ module enabled allow 1,800 seconds per continuous hillslope attempt for both single- and multi-OFE simulations. The run-scoped module selects the limit, including for management-driven projects. Selecting a WQ-capable executable alone uses the ordinary 120-second single-OFE or 300-second multi-OFE limit. See [ADR-0168](../adrs/ADR-0168-wepp-wq-hillslope-timeout.md).
+Fortran projects with the WEPP-WQ module enabled allow 1,800 seconds per continuous hillslope attempt for both single- and multi-OFE simulations. The run-scoped module selects the limit, including for management-driven projects. Selecting a WQ-capable executable alone uses the ordinary 120-second single-OFE or 300-second multi-OFE limit. See [ADR-0168](../adrs/ADR-0168-wepp-wq-hillslope-timeout.md).
 
 ## Existing manual beta projects
 
@@ -33,7 +36,7 @@ The existing manual beta workflow above remains available for projects that supp
 
 ## Native input format
 
-WEPPpy supports schema 1 TOML for both .wq and .chm. Both Palouse Agriculture presets select wepp_261210_wqbeta6. The dated wepp_261210 alias runs hydrology with chemistry disabled. The runner requires sidecar support for both schema versions before enabling WQ. Regenerate archived positional inputs or replace them before running chemistry.
+WEPPpy supports schema 1 TOML for both .wq and .chm. Both Palouse Agriculture presets select wepp_261210_wqbeta6. The dated wepp_261210 alias runs hydrology with chemistry disabled. The Fortran runner requires sidecar support for both schema versions before enabling WQ. For Rust require both verified roles to declare wq_supported=true and wq_daily_schema=wepp-forest-wq-daily-v2. Forest validates schema 1 .wq and .chm inputs selected by the run file. Do not scan for inputs or apply per-hill timeouts. Regenerate archived positional inputs or replace them before running chemistry.
 
 The manifest declares [files], [denitrification] and one [[ofe]] table per segment with its ID, management file, soil chemistry file and buried_residue_fractions. Each fraction array runs from the surface downward and sums to one within 0.000001. Paths are relative to the manifest. Each .chm declares [parameters] with rtn and rtof, optional cmn and optional [initial] pools. Omitted pools use native initialization. The native reader validates the complete input pair at execution. [Examples and migration](../../wepppy/weppcloud/routes/usersum/weppcloud/wepp-wq.md#example-control-text)
 

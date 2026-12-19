@@ -1,5 +1,8 @@
 # WEPP executable capabilities and selection (CBEXEC-01)
 
+**Conformance pending.** The [Forest 1.2.1 contract](forest-native-contract.md#installation-and-choices) takes precedence for its scope. For Rust, the approved public release and paired runtime checks replace Fortran build and library requirements. Keep discovery closed through qualification.
+
+
 Status: original CBEXEC-01 implemented and reviewed; MOFE-EXEC-02 amendment
 authorized 2026-11-06; selection repair scoped-tested and hotfixed on wepp1.
 

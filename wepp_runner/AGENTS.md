@@ -1,4 +1,7 @@
 # wepp_runner/AGENTS.md
+
+**Conformance pending.** The [Forest 1.2.1 contract](../docs/schemas/forest-native-contract.md#installation-and-choices) takes precedence for its scope. For Rust, the approved public release and paired runtime checks replace Fortran build and library requirements. Keep discovery closed through qualification.
+
 > Agent guide for vendoring and maintaining WEPP binaries used by `wepp_runner`.
 
 ## Authorship

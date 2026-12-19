@@ -1,6 +1,6 @@
 # WEPP-Forest Rust support in WEPP NoDb
 
-**Scaffolded 2026-12-18 00:47 UTC.** Planning only. The [Forest release](artifacts/forest-release-plan.md) comes first after the pending merge to Forest `main`. [Tracker](tracker.md) · [Active ExecPlan](prompts/active/implementation.md) · [Readiness evidence](artifacts/readiness.md) · [Review dispositions](artifacts/review-disposition.md)
+**Scaffolded 2026-12-18 00:47 UTC.** Implementation in progress against published Forest 1.2.1. [Tracker](tracker.md) · [Active ExecPlan](prompts/active/implementation.md) · [Readiness evidence](artifacts/readiness.md) · [Review dispositions](artifacts/review-disposition.md)
 
 ## User outcome and scope
 

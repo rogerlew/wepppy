@@ -1,5 +1,8 @@
 # WEPP Exec version selection
 
+**Conformance pending.** The [Forest 1.2.1 contract](../../schemas/forest-native-contract.md#installation-and-choices) takes precedence for its scope. For Rust, the approved public release and paired runtime checks replace Fortran build and library requirements. Keep discovery closed through qualification.
+
+
 This contract applies to **WEPP Advanced Options > WEPP Exec** on the run page.
 
 - Offer the explicit versions allowed for the project. Exclude the deprecated

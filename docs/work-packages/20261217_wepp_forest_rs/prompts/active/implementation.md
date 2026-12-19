@@ -40,7 +40,7 @@ A modeler should be able to choose a qualified Rust executable, reopen the proje
 - [x] 2026-12-18 05:32 UTC — Decoded hourly and interval runoff and traced the watershed use of peak and duration.
 - [x] 2026-12-18 05:35 UTC — Compared a scheduled storm pair through the binary pass and outlet. Added the R12 routing objective to Forest qualification.
 - [x] 2026-12-18 05:37 UTC — Recorded operator approval of R12 as a Forest release prerequisite. Planning decisions cover R1–R12.
-- [ ] Before WEPPpy implementation, verify the pending merge on Forest `main`, qualify the enhanced native release including R12 and record its exact identity.
+- [x] 2026-12-19 UTC — Verified Forest #20, the public 261219 pair and R12 interval qualification. Recheck application behavior separately.
 - [ ] 1. Reconcile the released R6 and R7 interfaces, specify subset arguments and progress details, verify the R8 exclusion and incorporate the R9–R12 acceptance cases. Complete the reviewed contract checkpoint.
 - [ ] 2. Validate released native outputs and their WEPPpy consumers.
 - [ ] 3. Implement and test preparation and execution on an isolated candidate.
@@ -374,3 +374,5 @@ Revision 2026-12-18 05:32 UTC — Traced hourly peak, interval volumes and effec
 Revision 2026-12-18 05:35 UTC — Added Forest hydrograph delivery to R12 and recorded the scheduled storm comparison.
 
 Revision 2026-12-18 05:37 UTC — Recorded R12 approval and required Forest timing evidence before integration.
+
+Revision 2026-12-19 UTC — Execute the operator's 1.2.1 brief. Use the [checkpoint](../../artifacts/20261217_contract_decision.md#december-19-implementation-checkpoint) and [released interface](../../../../schemas/forest-native-contract.md) in place of the historical Forest prerequisite, inputs.wq proposal and 1.2.0 command examples. Retain earlier measurements.
