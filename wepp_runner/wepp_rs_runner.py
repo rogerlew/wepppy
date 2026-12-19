@@ -1,13 +1,13 @@
 """Run the paired Forest CLI in a prepared project. See Forest docs/run-files/v1/batch.md."""
 from __future__ import annotations
 
-from calendar import isleap
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from hashlib import sha256
 import json
 import os
 from pathlib import Path
 import selectors
+import stat
 import subprocess
 import tempfile
 import time
@@ -75,6 +75,14 @@ def _execute(argv, runs, *, deadline, cancelled):
                 process.wait()
 
 
+def file_identity(path: Path) -> list[int]:
+    """Persist the identity of a hashed regular file across RQ workers."""
+    info = path.lstat()
+    if not stat.S_ISREG(info.st_mode):
+        raise ValueError(f"Expected a regular file at {path}")
+    return [info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns]
+
+
 @dataclass(frozen=True)
 class Generation:
     ids: tuple[int, ...]
@@ -82,7 +90,9 @@ class Generation:
     hashes: dict[str, str]
     generation: str
 
-    def verify(self, output: Path):
+    identities: dict[str, list[int]] = field(default_factory=dict)
+
+    def check_inventory(self, output: Path):
         tables = output / "interchange"
         if (output.is_symlink() or tables.is_symlink()
                 or {p.name for p in output.glob("H*.hbp")} != {f"H{i}.hbp" for i in self.ids}):
@@ -96,18 +106,21 @@ class Generation:
                 or {p.name for p in tables.glob("H.*.parquet")} !=
                 {Path(name).name for name in expected_names if name.endswith(".parquet")}):
             raise ValueError("Incorrect Forest generation inventory")
+
+    def verify(self, output: Path):
+        self.check_inventory(output)
         for name, expected in self.hashes.items():
             path = output / name
-            if path.is_symlink() or digest(path) != expected:
+            if file_identity(path) != self.identities.get(name) and digest(path) != expected:
                 raise ValueError(f"Changed Forest source {name}")
-        if digest(tables / "H.reporting.json") != self.receipt:
+        if digest(output / "interchange/H.reporting.json") != self.receipt:
             raise ValueError("Forest receipt changed")
 
 
 def _published(output: Path, ids, controls):
     tables = output / "interchange"
     receipt = tables / "H.reporting.json"
-    if tables.is_symlink() or receipt.is_symlink() or not receipt.is_file():
+    if output.is_symlink() or tables.is_symlink() or receipt.is_symlink() or not receipt.is_file():
         raise ValueError("Invalid Forest receipt location")
     raw = receipt.read_bytes()
     data = json.loads(raw)
@@ -117,60 +130,41 @@ def _published(output: Path, ids, controls):
             or sha256(encoded).hexdigest() != data["digest"]):
         raise ValueError("Invalid Forest generation")
     versions = tables / "interchange_version.json"
-    if json.loads(versions.read_bytes()) != {"major": 1, "minor": 2, "version": "1.2"}:
+    identities = {"interchange/interchange_version.json": file_identity(versions)}
+    version_bytes = versions.read_bytes()
+    if json.loads(version_bytes) != {"major": 1, "minor": 2, "version": "1.2"}:
         raise ValueError("Invalid Forest interchange version")
-    expected = SOURCES.copy()
-    if set(g["sha256"]) != expected:
+    if set(g["sha256"]) != SOURCES:
         raise ValueError("Incomplete Forest receipt")
-    for name, expected_hash in g["sha256"].items():
-        if digest(tables / name) != expected_hash:
-            raise ValueError(f"Forest receipt mismatch for {name}")
-    expected.update(("H.peak.parquet", "H.loss.parquet", "H.ebe.parquet"))
+    expected = HILL_TABLES.copy()
     if any("water_quality" in c for c in controls.values()):
         expected.add("H.wq.daily.parquet")
-    if {p.name for p in tables.glob("H.*.parquet")} != expected:
-        raise ValueError("Incorrect Forest table inventory")
-    hashes = {}
+    hashes = {"interchange/interchange_version.json": sha256(version_bytes).hexdigest()}
     for name in expected:
         path = tables / name
+        key = "interchange/" + name
+        identities[key] = file_identity(path)
+        hashes[key] = digest(path)
+        if name in SOURCES and hashes[key] != g["sha256"][name]:
+            raise ValueError(f"Forest receipt mismatch for {name}")
         meta = pq.ParquetFile(path)
         if meta.schema_arrow.metadata.get(b"field_definitions_version") != b"1":
             raise ValueError("Missing Forest schema")
         if name in ("H.peak.parquet", "H.pass.parquet") and meta.metadata.num_rows != sum(
                 h["days"] for h in g["hills"]):
             raise ValueError("Incorrect Forest day count")
-        hashes["interchange/" + name] = digest(path)
-    from wepppy.wepp.interchange._rust_interchange import require_wepppyo3_interchange
-    reader = require_wepppyo3_interchange("Forest passes", "hillslope_pass_to_columns")
-    columns = ["wepp_id", "year", "julian", "sim_day_index", "event", "peakro"]
-    # Stream consolidated rows in declared ID order without rescanning the file per hill.
-    rows = (row for chunk in pq.ParquetFile(tables / "H.pass.parquet").iter_batches(columns=columns)
-            for row in chunk.to_pylist())
-    for hill in g["hills"]:
-        i = hill["id"]
+    for i in ids:
         path = output / f"H{i}.hbp"
+        identities[path.name] = file_identity(path)
         minor = 2 if controls[f"p{i}"]["water_balance"] == "hourly" else 0
         with path.open("rb") as stream:
             if stream.read(12) != b"WFPHBP01\x02\x00" + bytes((minor, 0)):
                 raise ValueError("Unexpected Forest pass layout")
         hashes[path.name] = digest(path)
-        decoded = reader.hillslope_pass_to_columns(str(path), i, 0, pass_family="hbp")
-        if len(decoded["wepp_id"]) != hill["days"]:
-            raise ValueError("Forest pass day count mismatch")
-        year, julian = decoded["year"][0], 1
-        for day in range(hill["days"]):
-            row = next(rows)
-            if ((row["wepp_id"], row["year"], row["julian"]) != (i, year, julian)
-                    or any(row[key] != decoded[key][day] for key in columns)):
-                raise ValueError("Forest pass calendar or identity mismatch")
-            julian += 1
-            if julian > 365 + isleap(year):
-                year, julian = year + 1, 1
-    hashes["interchange/interchange_version.json"] = digest(versions)
-    generation = Generation(ids, digest(receipt), hashes, data["digest"])
+    generation = Generation(ids, sha256(raw).hexdigest(), hashes, data["digest"], identities)
     if any(output.glob(".interchange-*")):
         raise ValueError("Staging residue after Forest hillslopes")
-    generation.verify(output)
+    generation.check_inventory(output)
     return generation
 
 
@@ -215,7 +209,7 @@ class ForestRunner:
                 raise ValueError("Missing Forest diagnostic")
         return _published(self.output, ids, admitted["controls"])
 
-    def watershed(self, generation, *, admitted: dict):
+    def watershed(self, generation, *, admitted: dict, identities=None):
         binary, _ = verify_pair(self.directory)
         if inspect_controls(self.runs, generation.ids, watershed=True) != admitted:
             raise ValueError("Forest watershed input changed since admission")
@@ -225,13 +219,15 @@ class ForestRunner:
         argv = [binary, "watershed", "pw0.run.toml", "../output", "--threads", str(self.threads)]
         self._run(argv)
         generation.verify(self.output)
-        return self.watershed_hashes(self.output)
+        return self.watershed_hashes(self.output, identities=identities)
 
     @staticmethod
-    def watershed_hashes(output):
+    def watershed_hashes(output, *, identities=None):
         hashes = {}
         for name in WATERSHED_TABLES:
             path = output / "interchange" / name
+            if identities is not None:
+                identities[name] = file_identity(path)
             hashes[name] = digest(path)
             pq.ParquetFile(path)
         return hashes

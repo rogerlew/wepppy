@@ -2,6 +2,7 @@
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -107,6 +108,35 @@ def test_connected_pair(tmp_path, leap, hourly, monkeypatch):
     (model.output / "H1.hbp").write_bytes(b"changed")
     with pytest.raises(ValueError, match="Changed Forest"):
         result.verify(model.output)
+
+
+def test_publication_uses_metadata_and_one_hash_per_output(tmp_path, monkeypatch):
+    from wepp_runner import wepp_rs_runner
+    from wepppy.wepp.interchange import _rust_interchange
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("Forest publication must not decode pass records")
+
+    hashed = []
+    digest = wepp_rs_runner.digest
+
+    def capture(path):
+        hashed.append(path)
+        return digest(path)
+
+    runs = project(tmp_path)
+    model = runner(runs)
+    admitted = inspect_controls(runs, (1,))
+    monkeypatch.setattr(pq.ParquetFile, "iter_batches", forbidden)
+    monkeypatch.setattr(pq, "read_table", forbidden)
+    monkeypatch.setattr(_rust_interchange, "require_wepppyo3_interchange", forbidden)
+    monkeypatch.setattr(wepp_rs_runner, "digest", capture)
+    result = model.hillslopes([1], admitted=admitted)
+    assert set(hashed) == {model.output / name for name in result.hashes if not name.endswith(".json")}
+    assert len(hashed) == len(set(hashed))
+    hashed.clear()
+    result.verify(model.output)
+    assert hashed == [model.output / "interchange/H.reporting.json"]
 
 
 def test_changed_input_and_escape(tmp_path):
@@ -290,6 +320,40 @@ def test_generation_requires_verified_join(tmp_path, monkeypatch):
     forest.aggregate(wepp)
     forest.complete(wepp)
     assert Wepp.has_run.fget(wepp)
+    from wepp_runner import wepp_rs_runner
+
+    def only_receipt(path):
+        assert path == receipt
+        return original_digest(path)
+
+    original_digest = forest.digest
+    with monkeypatch.context() as patch:
+        patch.setattr(wepp_rs_runner, "digest", only_receipt)
+        patch.setattr(forest, "digest", only_receipt)
+        assert Wepp.has_run.fget(wepp)
+        forest.check_skipped_stage(wepp, routed=True)
+
+    # Detect same-size edits even after restoring mtime, and accept a byte-identical restore.
+    for path in (output / "H1.hbp", receipt.parent / "ebe_pw0.parquet", summary):
+        info = path.stat()
+        before = path.read_bytes()
+        path.write_bytes(before[:-1] + bytes([before[-1] ^ 1]))
+        os.utime(path, ns=(info.st_atime_ns, info.st_mtime_ns))
+        assert not Wepp.has_run.fget(wepp)
+        path.write_bytes(before)
+        assert Wepp.has_run.fget(wepp)
+
+    # Old records have digests only. They still check contents.
+    state = forest._state(tmp_path)
+    data = forest._read(state)
+    del data["record"]["identities"], data["routed_identities"], data["summary_identity"]
+    forest._write(state, data)
+    assert Wepp.has_run.fget(wepp)
+    hill = output / "H1.hbp"
+    before = hill.read_bytes()
+    hill.write_bytes(b"changed")
+    assert not Wepp.has_run.fget(wepp)
+    hill.write_bytes(before)
     (runs / "phosphorus.txt").touch()
     assert not Wepp.has_phosphorus.fget(wepp)
     original_unlink = Path.unlink

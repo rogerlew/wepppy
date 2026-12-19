@@ -14,7 +14,7 @@ import uuid
 from wepp_runner import wepp_runner
 from wepp_runner.forest_controls import CHANNEL, OPTIONAL, input_identity, inspect_controls, make_control, write_control
 from wepp_runner.forest_release import RELEASE, digest
-from wepp_runner.wepp_rs_runner import ForestRunner, Generation, retained_report
+from wepp_runner.wepp_rs_runner import WATERSHED_TABLES, ForestRunner, Generation, file_identity, retained_report
 
 
 def selected(wepp):
@@ -305,9 +305,19 @@ def _check_inputs(state, inputs):
         raise ValueError("Forest inputs changed during execution")
 
 
+def check_skipped_stage(wepp, *, routed=False):
+    """Bind legacy no-op stages to their attempt without rereading model files."""
+    data = _read(_state(wepp.wd))
+    _check_job(wepp, tuple(data["record"]["ids"]), attempt=data["attempt"])
+    if routed and not data.get("routed"):
+        raise ValueError("Missing Forest routing")
+
+
 def load_generation(wd, *, wepp=None, routed=False, completed=False):
     state = _state(wd)
     data = _read(state)
+    if completed and not data.get("completed"):
+        raise ValueError("Incomplete Forest publication")
     record = data["record"]
     record["ids"] = tuple(record["ids"])
     generation = Generation(**record)
@@ -321,11 +331,16 @@ def load_generation(wd, *, wepp=None, routed=False, completed=False):
         if routed or completed:
             _check_inputs(state, data["watershed_inputs"])
     if routed or completed:
-        if data["routed"] != ForestRunner.watershed_hashes(output):
-            raise ValueError("Forest watershed publication changed")
+        if set(data["routed"]) != WATERSHED_TABLES:
+            raise ValueError("Incomplete Forest watershed publication")
+        identities = data.get("routed_identities", {})
+        for name, expected in data["routed"].items():
+            path = output / "interchange" / name
+            if file_identity(path) != identities.get(name) and digest(path) != expected:
+                raise ValueError("Forest watershed publication changed")
     if completed:
         summary = output / "interchange/totalwatsed3.parquet"
-        if data["completed"] != digest(summary):
+        if file_identity(summary) != data.get("summary_identity") and data["completed"] != digest(summary):
             raise ValueError("Incomplete Forest publication")
         ForestRunner.verify_summary(generation, summary, generation.ids)
     return generation
@@ -336,6 +351,7 @@ def complete(wepp):
     data = _read(state)
     generation = load_generation(wepp.wd, wepp=wepp, routed=True)
     path = state.parent / "output/interchange/totalwatsed3.parquet"
+    data["summary_identity"] = file_identity(path)
     ForestRunner.verify_summary(generation, path, generation.ids)
     data["completed"] = digest(path)
     output = state.parent / "output"
@@ -474,12 +490,13 @@ def run_watershed(wepp):
             (runner.output / name).unlink()
         for name in previous:
             (runner.output / "interchange" / name).unlink()
-    routed = runner.watershed(generation, admitted=admitted)
+    identities = {}
+    routed = runner.watershed(generation, admitted=admitted, identities=identities)
     _check_inputs(state, admitted["files"])
     if _read(state)["attempt"] != data["attempt"]:
         raise ValueError("Superseded Forest run")
     data.pop("completed", None)
-    data.update(routed=routed, watershed_inputs=admitted["files"])
+    data.update(routed=routed, routed_identities=identities, watershed_inputs=admitted["files"])
     _write(state, data)
     return True, time.monotonic() - start
 
