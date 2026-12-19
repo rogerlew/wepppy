@@ -18,3 +18,7 @@ This contract applies to **WEPP Advanced Options > WEPP Exec** on the run page.
 This retains compatibility for saved projects while making the executable
 version explicit for future selections. Changing what an alias means would
 make reruns harder to reproduce and trace.
+
+## Hillslope pollutants
+
+[POL-01](../../schemas/wepp-pollutants-contract.md), approved 2026-12-19 UTC. Implementation conformance pending. Observe existing selection and hourly controls. Switch between legacy phosphorus and opt-in pollutant fields using verified capabilities.

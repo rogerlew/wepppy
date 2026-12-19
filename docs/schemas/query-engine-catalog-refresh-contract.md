@@ -493,3 +493,7 @@ For a managed fork destination that participates in automatic stall termination,
 ### Forest native publication
 
 Exclude Forest writer staging directories matching `wepp/output/.interchange-*` from catalog publication, required inventories and reads of existing catalogs. The native writer can create a Parquet file before its footer exists. Reports must read the published interchange files while another scenario or contrast is routing. Retain the same catalog format and historical public dataset paths. Exercise a historical catalog containing the scanner's truncated-footer diagnostic and verify that reading and republishing preserve the public dataset.
+
+## Hillslope pollutants
+
+[POL-01](wepp-pollutants-contract.md), approved 2026-12-19 UTC. Implementation conformance pending. Refresh the three scoped pollutant datasets on complete publication and retire stale entries, including on disable.

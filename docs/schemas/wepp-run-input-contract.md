@@ -259,3 +259,7 @@ upper/lower overrides, omission/clearing, MOFE/hourly eligibility, finite bounds
 and prepared-artifact requirements. Validate submitted overrides before other
 parser mutations. No other input default, routine toggle, authorization or
 persistence behavior changes. Implementation conformance pending its checkpoint.
+
+## Hillslope pollutants
+
+[POL-01](wepp-pollutants-contract.md), approved 2026-12-19 UTC. Implementation conformance pending. Validate the effective nested panel before mutation. Bind admitted settings through worker entry and distinguish preparation from checkout reuse.

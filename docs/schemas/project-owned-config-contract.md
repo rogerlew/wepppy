@@ -2473,3 +2473,7 @@ EDDE-WEPP-01 adds `future_edde_v2` (ClimateMode17) to current live Continental-U
 ## ESDAC subsoil build settings
 
 The gridded ESDAC soil builder exposes one project-owned fallback profile, independent of prior soil artifact state. Its visibility and admission follow the effective source authority and actual soil builder. Setting it does not change project locale, source, representation, or soil mode. [ESDAC source contract](esdac-soil-source-contract.md#project-defaults-for-a-missing-subsoil-material)
+
+## Hillslope pollutants
+
+[POL-01](wepp-pollutants-contract.md), approved 2026-12-19 UTC. Implementation conformance pending. Persist separate project drafts on accepted full Run and Prep only. Retain inactive legacy fields.

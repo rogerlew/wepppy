@@ -165,3 +165,7 @@ Provider role identities retain their historical form for effective capacity ten
 Other capacities append `:soil_capacity=N` (integer 1–23); capability-graph
 validation accepts both forms. This binds changed capacity to registry freshness
 without invalidating historical identities solely through serialization changes.
+
+## Hillslope pollutants
+
+[POL-01](wepp-pollutants-contract.md), approved 2026-12-19 UTC. Implementation conformance pending. Expose the verified matched pair mode independently of WQ. Preserve legacy selection and ordinary runs without v1.

@@ -46,3 +46,7 @@ The 2026-11-10 restriction uses focused Bootstrap, browse/files, D-Tale, stub,
 documentation and source-search checks plus a separately authorized scoped
 deployment smoke. The operator explicitly waived full Python and frontend
 suites for this bounded change; focused local evidence is not deployment proof.
+
+## Hillslope pollutants
+
+[POL-01](wepp-pollutants-contract.md), approved 2026-12-19 UTC. Implementation conformance pending. Permit coefficient edits in referenced per-hill pollutant files. Protect generated controls and verify the entire checkout at consumption.
