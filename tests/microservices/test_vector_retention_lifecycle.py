@@ -305,11 +305,13 @@ def test_parent_cleanup_preserves_active_child_upload(environment):
         ledger=n.RedisRetentionLedger(env.conn),
     )
     original = prepared.attempt_dir / prepared.receipt['source_path']
-    controller = SimpleNamespace(wd=str(parent), runid=parent_id,
-                                 _contrast_sidecar_dir=lambda: str(parent / 'omni/contrasts'))
+    controller = OmniStateContrastMixin()
+    controller.wd = str(parent)
+    controller.runid = parent_id
+    controller.omni_dir = str(parent / "omni")
     try:
         with pytest.raises(n.VectorUploadError):
-            OmniStateContrastMixin._clean_stale_contrast_runs(controller, [])
+            controller._clean_stale_contrast_runs([])
         prepared.lease.assert_owned()
         assert original.read_bytes() == payload
         assert not env.conn.smembers(env.prefix + ':rebuild-pending')

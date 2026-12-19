@@ -372,7 +372,10 @@ def test_omni_cleanup_borrows_live_upload_scope_and_preserves_reservation(ledger
     sidecar.mkdir(parents=True)
     runid = f'borrowed-{env.root.name}'
     key = f'run:{runid}'
-    controller = SimpleNamespace(wd=str(project), runid=runid, _contrast_sidecar_dir=lambda: str(sidecar))
+    controller = OmniStateContrastMixin()
+    controller.wd = str(project)
+    controller.runid = runid
+    controller.omni_dir = str(sidecar.parent)
     initialize_ledger(env)
     payload = json.dumps({'type': 'FeatureCollection', 'features': [
         {'type': 'Feature', 'properties': {}, 'geometry': {
@@ -392,7 +395,7 @@ def test_omni_cleanup_borrows_live_upload_scope_and_preserves_reservation(ledger
     try:
         before = env.connection.hgetall(f'{env.prefix}:totals')
         with _omni_workflow_operation(str(project), runid, prepared.lease):
-            OmniStateContrastMixin._clean_stale_contrast_runs(controller, [])
+            controller._clean_stale_contrast_runs([])
         after = env.connection.hgetall(f'{env.prefix}:totals')
         assert after['reserved'] == before['reserved']
         assert after['inflight'] == before['inflight']

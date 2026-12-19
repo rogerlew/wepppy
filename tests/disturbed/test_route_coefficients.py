@@ -47,21 +47,21 @@ def test_static_extended_lookup_contains_valid_route_coefficients():
 
 def test_route_coefficient_defaults_cover_active_extended_classes():
     _, rows, _ = _static_extended_lookup_rows()
-    active_classes = {row["disturbed_class"] for row in rows}
-
-    assert active_classes
-    assert active_classes.issubset(DISTURBED_ROUTE_COEFFICIENT_DEFAULTS)
+    assert rows
+    for row in rows:
+        # ADR-0179 assigns Armored Bare the existing Bare routing calibration.
+        route_class = "bare" if row["disturbed_class"] == "armored bare" else row["disturbed_class"]
+        assert routing_coefficients_from_row(row) == DISTURBED_ROUTE_COEFFICIENT_DEFAULTS[route_class]
 
 
 def test_route_coefficient_defaults_cover_base_lookup_classes():
     _, rows = _base_lookup_rows()
-    active_classes = {row["luse"] for row in rows}
-
-    assert active_classes
-    assert active_classes.issubset(DISTURBED_ROUTE_COEFFICIENT_DEFAULTS)
+    assert rows
     for raw_row in rows:
         row = enrich_route_coefficient_row(dict(raw_row, disturbed_class=raw_row["luse"]))
         validate_route_coefficient_row(row)
+        route_class = "bare" if raw_row["luse"] == "armored bare" else raw_row["luse"]
+        assert routing_coefficients_from_row(row) == DISTURBED_ROUTE_COEFFICIENT_DEFAULTS[route_class]
 
 
 def test_enrich_route_coefficient_row_is_texture_invariant_for_active_rows():
