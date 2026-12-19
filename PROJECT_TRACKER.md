@@ -8,6 +8,8 @@ Active mitigation — [NOAA Atlas 14 worker TLS recovery](docs/work-packages/202
 
 Verified locally — [Blackwood Armored Bare selection](docs/work-packages/20261217_blackwood_outcrop/package.md).
 
+Planning — [WEPP-Forest Rust support in WEPP NoDb](docs/work-packages/20261217_wepp_forest_rs/package.md). The [Forest release plan](docs/work-packages/20261217_wepp_forest_rs/artifacts/forest-release-plan.md) starts after the pending merge to Forest `main` and precedes WEPPpy integration.
+
 Verified locally — [Peridot synchronization](docs/work-packages/20261217_peridot_sync/package.md).
 
 Completed study — [Western Cascades burn-severity representation](docs/work-packages/20261216_mofe_burn_severity/package.md).
