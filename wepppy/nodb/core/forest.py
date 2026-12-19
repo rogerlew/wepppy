@@ -37,7 +37,7 @@ def require_compatible(wepp, payload=None):
         return value
 
     if RELEASE not in wepp_runner.get_linux_wepp_bin_opts():
-        raise ValueError("WEPP-Forest 1.2.2 is unavailable. Choose an installed WEPP Exec release.")
+        raise ValueError("WEPP-Forest 1.3.0 is unavailable. Choose an installed WEPP Exec release.")
     if set(getattr(wepp, "mods", ()) or ()) & {"swat", "roads"} or single_input_uploads_enabled(wepp):
         raise ValueError("Forest does not support SWAT recall, Roads or single-input uploads")
     climate = getattr(wepp, "climate_instance", None)

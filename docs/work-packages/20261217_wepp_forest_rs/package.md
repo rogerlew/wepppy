@@ -2,6 +2,8 @@
 
 **Closed 2026-12-19 UTC by operator direction. Deployment held.** [Tracker](tracker.md) · [Completed plan](prompts/completed/implementation.md) · [Application contract](../../schemas/forest-native-contract.md)
 
+See the later [1.3.0 qualification](artifacts/20261219_vendoring_130.md) for the sediment correction, unchanged selector and Forest development rollout.
+
 ## State at closure
 
 WEPPpy implements Forest 1.2.1 through WEPP Exec, Builder, NoDb, Bootstrap and RQ. Both Palouse presets use the verified pair. Six WQ beta pairs were retired. The paired CLI owns the simulation and produces native passes, Parquet and TotalWatSed3. WEPPpy reads reports and verifies publication without decoding daily pass records.
