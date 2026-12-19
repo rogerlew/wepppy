@@ -784,3 +784,35 @@ def test_contrasts_report_reads_contrast_outputs_from_pups(tmp_path, monkeypatch
     assert str(contrast_path) in read_calls
     assert str(control_path) in read_calls
     assert df["control-contrast_v"].iloc[0] == 1.0
+
+
+def test_historical_contrast_uses_producer_after_engine_switch(tmp_path, monkeypatch, omni_module):
+    from wepppy.nodb.mods.omni import omni_forest
+
+    omni = omni_module.Omni.__new__(omni_module.Omni)
+    omni.wd = str(tmp_path)
+    omni.logger = logging.getLogger("tests.omni.history")
+    omni._contrast_names = ["None,10__to__undisturbed"]
+    omni._contrast_selection_mode = "cumulative"
+    monkeypatch.setattr(omni_module.Omni, "base_scenario", property(lambda _: "undisturbed"))
+    monkeypatch.setattr(omni_module.Omni, "_refresh_catalog", lambda *_: None)
+    (tmp_path / "omni").mkdir()
+    routed = tmp_path / "_pups/omni/contrasts/1/wepp"
+    for root, value in [(tmp_path / "wepp", 7.0), (routed, 3.0)]:
+        tables = root / "output/interchange"
+        tables.mkdir(parents=True)
+        pd.DataFrame({"key": ["discharge"], "value": [value], "units": ["m^3/yr"]}).to_parquet(
+            tables / "loss_pw0.out.parquet"
+        )
+    monkeypatch.setattr(omni_forest, "native", lambda _: True)
+    assert omni.contrasts_report()["control-contrast_v"].item() == 4.0
+    prior = tmp_path / "omni/contrasts.out.parquet"
+    original = prior.read_bytes()
+    monkeypatch.setattr(omni_forest, "native", lambda _: False)
+    (routed / "runs").mkdir()
+    (routed / "runs/pw0.run.toml").touch()
+    assert omni.contrasts_report().empty
+    assert prior.read_bytes() == original
+    omni._contrast_selection_mode = "stream_order"
+    monkeypatch.setattr(omni_forest, "contrast_status", lambda *_: "up_to_date")
+    assert omni.contrasts_report()["control-contrast_v"].item() == 4.0

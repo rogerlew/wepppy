@@ -1010,6 +1010,45 @@ async def _run_omni(
     )
 
 
+def _native_contrast_conflict(omni, runid, payload):
+    """Under the request lifecycle lock, protect sidecars used by queued leaves."""
+    from rq.job import Job
+    from rq.exceptions import NoSuchJobError
+    from wepppy.nodb.mods.omni.omni_forest import native
+
+    if not native(omni):
+        return None
+    key = "omni_contrast_output_plot_pw0"
+    try:
+        plot = _coerce_optional_bool(payload.get(key, omni.contrast_output_plot_pw0), key)
+    except ValueError as exc:
+        return error_response(str(exc), status_code=400)
+    if plot:
+        return error_response("Forest does not support plot_pw0.txt. Uncheck Plot output.", status_code=400)
+    if (_normalize_contrast_selection_mode(payload.get("omni_contrast_selection_mode")) == "cumulative"
+            and str(payload.get("omni_contrast_objective_parameter")).strip().lower() == "total_phosphorus_kg"):
+        return error_response("Select a water or sediment objective for Forest.", status_code=400)
+    prep = RedisPrep.getInstance(omni.wd)
+    with redis.Redis(**redis_connection_kwargs(RedisDB.RQ)) as conn:
+        for key in ("run_omni_contrasts_rq", "delete_omni_contrasts_rq"):
+            job_id = prep.get_rq_job_id(key)
+            if not job_id:
+                continue
+            try:
+                root = Job.fetch(job_id, connection=conn)
+            except NoSuchJobError:
+                continue
+            if root.args and root.args[0] == runid:
+                ids = [root.id, *(v for k, v in root.meta.items() if k.startswith("jobs:") and v)]
+                with conn.pipeline(transaction=False) as pipe:
+                    for jid in ids:
+                        pipe.hget(Job.key_for(jid), "status")
+                    active = {"queued", "started", "scheduled", "deferred"}
+                    if any((s.decode() if isinstance(s, bytes) else s) in active for s in pipe.execute()):
+                        return error_response("An Omni contrast job is active.", status_code=409, code="job_active")
+    return None
+
+
 async def _run_omni_contrasts(
     runid: str,
     config: str,
@@ -1022,6 +1061,9 @@ async def _run_omni_contrasts(
     _preflight_omni_roots(wd)
     omni = Omni.getInstance(wd)
 
+    conflict = _native_contrast_conflict(omni, runid, payload)
+    if conflict is not None:
+        return conflict
     webhook_error = reject_unsupported_payload(payload)
     if webhook_error is not None:
         return webhook_error
@@ -1195,6 +1237,9 @@ async def _dry_run_omni_contrasts(
     _preflight_omni_roots(wd)
     omni = Omni.getInstance(wd)
 
+    conflict = _native_contrast_conflict(omni, runid, payload)
+    if conflict is not None:
+        return conflict
     raw_json = getattr(request, "_json", None)
     form = await request_form(request)
 

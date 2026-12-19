@@ -15,7 +15,7 @@ import time
 import pyarrow.parquet as pq
 
 from .forest_controls import inspect_controls
-from .forest_release import digest, verify_pair
+from .forest_release import RELEASE, digest, installed, verify_pair
 
 
 # Keep the final batch diagnosis without accumulating an error per failed hill.
@@ -208,6 +208,22 @@ class ForestRunner:
             if path.is_symlink() or not path.stat().st_size:
                 raise ValueError("Missing Forest diagnostic")
         return _published(self.output, ids, admitted["controls"])
+
+    def contrast(self):
+        """Route a fresh Omni workspace with authorized passes from other runs."""
+        # Reuse the installed pair check while the release files are unchanged.
+        if not installed(self.directory):
+            raise ValueError("Forest contrast requires the installed pair")
+        binary = self.directory / RELEASE
+        if self.output.is_symlink() or self.output.exists() and any(self.output.iterdir()):
+            raise ValueError("Expected fresh Forest contrast output")
+        self._run([binary, "watershed", "pw0.run.toml", "../output", "--threads", str(self.threads)])
+        tables = self.output / "interchange"
+        for name in WATERSHED_TABLES | {"interchange_version.json"}:
+            path = tables / name
+            file_identity(path)
+            if name.endswith(".parquet"):
+                pq.ParquetFile(path)
 
     def watershed(self, generation, *, admitted: dict, identities=None):
         binary, _ = verify_pair(self.directory)

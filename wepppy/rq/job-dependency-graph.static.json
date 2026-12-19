@@ -280,7 +280,7 @@
     "notes": [],
     "queue_name": "batch",
     "source_function": "_delete_omni_contrasts",
-    "source_lineno": 1339,
+    "source_lineno": 1384,
     "source_module": "wepppy/microservices/rq_engine/omni_routes.py"
   },
   {
@@ -300,7 +300,7 @@
     "notes": [],
     "queue_name": "batch",
     "source_function": "_run_omni_contrasts",
-    "source_lineno": 1157,
+    "source_lineno": 1199,
     "source_module": "wepppy/microservices/rq_engine/omni_routes.py"
   },
   {
@@ -612,7 +612,7 @@
     "notes": [],
     "queue_name": "batch",
     "source_function": "run_omni_contrasts_rq",
-    "source_lineno": 929,
+    "source_lineno": 947,
     "source_module": "wepppy/rq/omni_rq.py"
   },
   {
@@ -624,7 +624,7 @@
     "notes": [],
     "queue_name": "batch",
     "source_function": "run_omni_contrasts_rq",
-    "source_lineno": 944,
+    "source_lineno": 962,
     "source_module": "wepppy/rq/omni_rq.py"
   },
   {
@@ -634,7 +634,7 @@
     "notes": [],
     "queue_name": "batch",
     "source_function": "run_omni_scenarios_rq",
-    "source_lineno": 734,
+    "source_lineno": 745,
     "source_module": "wepppy/rq/omni_rq.py"
   },
   {
@@ -646,7 +646,7 @@
     "notes": [],
     "queue_name": "batch",
     "source_function": "run_omni_scenarios_rq",
-    "source_lineno": 753,
+    "source_lineno": 763,
     "source_module": "wepppy/rq/omni_rq.py"
   },
   {
@@ -658,7 +658,7 @@
     "notes": [],
     "queue_name": "batch",
     "source_function": "run_omni_scenarios_rq",
-    "source_lineno": 772,
+    "source_lineno": 781,
     "source_module": "wepppy/rq/omni_rq.py"
   },
   {
@@ -670,7 +670,7 @@
     "notes": [],
     "queue_name": "batch",
     "source_function": "run_omni_scenarios_rq",
-    "source_lineno": 784,
+    "source_lineno": 793,
     "source_module": "wepppy/rq/omni_rq.py"
   },
   {

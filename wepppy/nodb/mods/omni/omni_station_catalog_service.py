@@ -228,6 +228,8 @@ class OmniStationCatalogService:
     ) -> Optional[str]:
         from wepppy.nodb.mods.omni.omni import OmniScenario
 
+        if scenario in (OmniScenario.Thinning, OmniScenario.PrescribedFire):
+            return str(OmniScenario.Undisturbed)
         if scenario == OmniScenario.Mulch:
             return scenario_def.get("base_scenario")
         return str(omni.base_scenario)

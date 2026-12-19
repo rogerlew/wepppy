@@ -34,7 +34,7 @@ Keep one working set. After admission a normal full prepare can reset runs, outp
 
 ## Omni scenarios and contrasts
 
-December 19 refactor, conformance pending. For eligible continuous projects retain selection, treatment, SBS, queue and access rules. Preserve Fortran and historical reads. Prepare child-local controls with actual climate and slope. Run one native batch and watershed per changed scenario. Track the source generation separately from the SBS signature. Apply these rules to direct, sequential and pooled execution.
+December 19 refactor. Pooled and sequential Palouse Agriculture comparisons verified with cumulative selection. Wider mode qualification remains open. Require a compatible Fortran executable for Omni 9005 revegetation until native controls bind its fire and cover inputs. For eligible continuous projects retain selection, treatment, SBS, queue and access rules. Preserve Fortran and historical reads. Prepare child-local controls with actual climate and slope. Run one native batch and watershed per changed scenario. Track the source generation separately from the SBS signature. Apply these rules to direct, sequential and pooled execution.
 
 Select one complete HBP per translated hill from the control or treatment. Derive authorized source roots and paths from project ownership and the mapping. Route once into a private child. Never regenerate source hills for native contrasts, including with text cleanup enabled. Use baseline watershed settings. Forest writes its fixed Parquet inventory. Map concentration to outlet timing. Preserve saved options and reject requests for unsupported plot text and pollutant objectives before reset. No fabricated hillslope receipt, combined TotalWatSed3 or return-period wait for contrasts.
 

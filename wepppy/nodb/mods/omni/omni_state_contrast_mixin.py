@@ -8,6 +8,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 from pathlib import Path
+from contextlib import contextmanager
+from uuid import uuid4
 
 from wepppy.microservices.vector_retention_lifecycle import retained_tree_operation, retained_tree_repair_pending
 
@@ -78,6 +80,20 @@ def _clear_nodb_cache_and_locks(runid: str, pup_relpath: str | None = None) -> N
 
 def _hash_file_sha1(path: str | None) -> str | None:
     return _omni_module()._hash_file_sha1(path)
+
+
+@contextmanager
+def _atomic_text(path: str, encoding: str):
+    """Use normal creation permissions without following existing output links."""
+    target = Path(path)
+    temp = target.with_name(f".{target.name}.{uuid4().hex}")
+    with open(temp, "x", encoding=encoding, newline="\n") as fp:
+        try:
+            yield fp
+            fp.close()
+            temp.replace(target)
+        finally:
+            temp.unlink(missing_ok=True)
 
 
 class OmniStateContrastMixin:
@@ -511,16 +527,22 @@ class OmniStateContrastMixin:
         self._remove_contrast_id_definitions_psv()
 
     def _reset_contrast_build_state(self) -> None:
+        from .omni_forest import native
+        preserve = native(self)
+        self._contrast_sidecar_dir()
         with self.locked():
             self._contrasts = None
             self._contrast_names = []
             self._contrast_labels = {}
-            self._contrast_dependency_tree = {}
-        self._clean_contrast_runs()
+            if not preserve:
+                self._contrast_dependency_tree = {}
+        # Native results are retired per changed selection after admission.
+        if not preserve:
+            self._clean_contrast_runs()
         self._remove_contrast_id_definitions_psv()
 
     def _clean_contrast_runs(self) -> None:
-        contrasts_dir = _join(self.wd, OMNI_REL_DIR, 'contrasts')
+        contrasts_dir = self._contrast_workspace()
         if not _exists(contrasts_dir):
             contrasts_dir = None
         if contrasts_dir:
@@ -548,7 +570,7 @@ class OmniStateContrastMixin:
                         self.logger.debug("Failed to remove contrast status %s: %s", path, exc)
 
     def _clean_stale_contrast_runs(self, active_ids: Iterable[int]) -> None:
-        contrasts_dir = _join(self.wd, OMNI_REL_DIR, 'contrasts')
+        contrasts_dir = self._contrast_workspace()
         if not _exists(contrasts_dir):
             contrasts_dir = None
         active = {str(contrast_id) for contrast_id in active_ids}
@@ -584,8 +606,8 @@ class OmniStateContrastMixin:
                             self.logger.debug("Failed to remove contrast status %s: %s", path, exc)
 
     def _clean_contrast_run(self, contrast_id: int) -> None:
-        contrasts_dir = _join(self.wd, OMNI_REL_DIR, 'contrasts')
-        path = _join(contrasts_dir, str(contrast_id))
+        from .omni_forest import child_root
+        path = str(child_root(self.wd, "contrasts", str(contrast_id)))
         if isdir(path) or retained_tree_repair_pending(Path(path), "omni_contrast_delete"):
             with retained_tree_operation(
                 Path(path), project_keys=(f"run:{self.runid}",),
@@ -596,8 +618,16 @@ class OmniStateContrastMixin:
                     shutil.rmtree(path)
         self._clear_contrast_run_status(contrast_id)
 
+    def _contrast_workspace(self) -> str:
+        from .omni_forest import child_root
+        return str(child_root(self.wd, "contrasts"))
+
     def _contrast_sidecar_dir(self) -> str:
-        return _join(self.omni_dir, 'contrasts')
+        self._contrast_workspace()
+        directory = Path(self.omni_dir) / "contrasts"
+        if directory.is_symlink() or directory.parent.is_symlink():
+            raise ValueError("Redirected Omni contrast sidecar directory")
+        return str(directory)
 
     def _contrast_sidecar_path(self, contrast_id: int) -> str:
         return _join(self._contrast_sidecar_dir(), f'contrast_{contrast_id:05d}.tsv')
@@ -851,6 +881,8 @@ class OmniStateContrastMixin:
         sidecar_fn = self._contrast_sidecar_path(contrast_id)
         if not _exists(sidecar_fn):
             raise FileNotFoundError(f'Contrast sidecar missing: {sidecar_fn}')
+        if Path(sidecar_fn).is_symlink():
+            raise ValueError("Redirected Omni contrast sidecar")
         contrast: ContrastMapping = {}
         with open(sidecar_fn, 'r', encoding='ascii') as fp:
             for line in fp:
@@ -858,8 +890,8 @@ class OmniStateContrastMixin:
                 if not line:
                     continue
                 topaz_id, sep, wepp_id_path = line.partition('\t')
-                if not sep:
-                    continue
+                if not sep or topaz_id in contrast or not wepp_id_path:
+                    raise ValueError("Malformed or duplicate Omni contrast entry")
                 contrast[topaz_id] = wepp_id_path
         return contrast
 
@@ -867,7 +899,7 @@ class OmniStateContrastMixin:
         sidecar_dir = self._contrast_sidecar_dir()
         os.makedirs(sidecar_dir, exist_ok=True)
         sidecar_fn = self._contrast_sidecar_path(contrast_id)
-        with open(sidecar_fn, 'w', encoding='ascii', newline='\n') as fp:
+        with _atomic_text(sidecar_fn, "ascii") as fp:
             for topaz_id, wepp_id_path in contrast.items():
                 fp.write(f'{topaz_id}\t{wepp_id_path}\n')
         return sidecar_fn
@@ -923,7 +955,7 @@ class OmniStateContrastMixin:
         path = self._contrast_run_status_path(contrast_id)
         os.makedirs(self._contrast_sidecar_dir(), exist_ok=True)
         try:
-            with open(path, "w", encoding="utf-8") as fp:
+            with _atomic_text(path, "utf-8") as fp:
                 json.dump(payload, fp)
         except OSError as exc:
             self.logger.debug("Failed to write contrast status to %s: %s", path, exc)
@@ -1040,6 +1072,11 @@ class OmniStateContrastMixin:
         return _OMNI_STATION_CATALOG_SERVICE.contrast_scenario_keys(self, contrast_name)
 
     def _contrast_run_status(self, contrast_id: int, contrast_name: str) -> str:
+        from . import omni_forest
+        if omni_forest.native(self):
+            return omni_forest.contrast_status(self, contrast_id, contrast_name)
+        if "forest" in self.contrast_dependency_tree.get(contrast_name, {}):
+            return "needs_run"
         run_marker = self._contrast_run_readme_path(contrast_id)
         if not _exists(run_marker):
             status_entry = self._load_contrast_run_status(contrast_id)

@@ -1675,6 +1675,10 @@ class Wepp(NoDbBase):
     @property
     def has_run(self) -> bool:
         output_dir = self.output_dir
+        if "omni/contrasts/" in str(output_dir):
+            from wepppy.nodb.mods.omni.omni_forest import contrast_completed, native_contrast
+            if native_contrast(self.wd):
+                return not self.islocked() and contrast_completed(self.wd)
         if any(os.path.lexists(_join(output_dir, 'interchange', name))
                for name in ('H.reporting.json', 'H.peak.parquet', 'H.wat.annual.parquet')):
             from wepppy.nodb.core import forest

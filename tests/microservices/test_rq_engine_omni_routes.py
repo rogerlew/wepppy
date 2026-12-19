@@ -2300,3 +2300,40 @@ def test_session_human_is_used_for_omni_retention(monkeypatch: pytest.MonkeyPatc
         lambda: {"token_class": "session", "user_id": 78, "session_id": "not-persisted"},
     )
     assert omni_routes._retention_actor().receipt_value() == {"kind": "human", "user_id": 78}
+
+
+@pytest.mark.parametrize("payload", [
+    {"omni_contrast_selection_mode": "objective", "omni_contrast_objective_parameter": "total_phosphorus_kg"},
+    {"omni_contrast_output_plot_pw0": "true"},
+])
+def test_native_unsupported_selection_before_mutation(monkeypatch, payload):
+    from types import SimpleNamespace
+    from wepppy.nodb.mods.omni import omni_forest
+
+    monkeypatch.setattr(omni_forest, "native", lambda _: True)
+    omni = SimpleNamespace(contrast_output_plot_pw0=False)
+    assert omni_routes._native_contrast_conflict(omni, "run", payload).status_code == 400
+
+
+def test_native_conflict_tracks_leaves_after_parent_exits(monkeypatch):
+    from types import SimpleNamespace
+    from unittest.mock import MagicMock
+    from rq.job import Job
+    from wepppy.nodb.mods.omni import omni_forest
+
+    monkeypatch.setattr(omni_forest, "native", lambda _: True)
+    omni = SimpleNamespace(wd="/tmp/omni", contrast_output_plot_pw0=True)
+    prep = SimpleNamespace(get_rq_job_id=lambda key: "parent" if key.startswith("run_") else None)
+    monkeypatch.setattr(omni_routes.RedisPrep, "getInstance", lambda _: prep)
+    root = SimpleNamespace(id="parent", args=("run",), meta={"jobs:contrast:1": "leaf"})
+    monkeypatch.setattr(Job, "fetch", lambda *args, **kwargs: root)
+    redis = MagicMock()
+    monkeypatch.setattr(omni_routes.redis, "Redis", redis)
+    conn = redis.return_value.__enter__.return_value
+    pipe = conn.pipeline.return_value.__enter__.return_value
+    payload = {"omni_contrast_output_plot_pw0": "false"}
+    pipe.execute.return_value = [b"finished", b"started"]
+    assert omni_routes._native_contrast_conflict(omni, "run", payload).status_code == 409
+    assert pipe.hget.call_count == 2
+    pipe.execute.return_value = [b"finished", b"finished"]
+    assert omni_routes._native_contrast_conflict(omni, "run", payload) is None

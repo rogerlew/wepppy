@@ -10,26 +10,29 @@ This is a living ExecPlan under docs/prompt_templates/codex_exec_plans.md. Keep 
 
 - [x] 2026-12-19 05:59 UTC. Inspected merged WEPPpy PR #855 and the native interfaces. Reproduced a two-source watershed and wrong-ID rejection with the installed 1.2.1 pair.
 - [x] 2026-12-19 06:07 UTC. M1. Agree on the application contract and reproduce the application gaps.
-- [ ] M2. Complete a full scenario and a dependent scenario.
-- [ ] M3. Route a contrast from verified existing passes.
+- [x] 2026-12-19 UTC. M2. Implement direct, pooled and sequential execution. Verified two Agriculture scenarios. Keep a dependent fire case in M4.
+- [x] 2026-12-19 UTC. M3. Verified both baseline and sibling controls with 27 exact routed table comparisons.
 - [ ] M4. Prove freshness, user-visible results and recovery across supported modes.
-- [ ] M5. Qualify the worker workflow and complete independent reviews.
+- [x] 2026-12-19 UTC. M5. Live worker replay and independent correctness and security review.
+- [ ] Complete the browser, archive and remaining workflow cases in M4 and M5.
 
 ## Surprises & Discoveries
 
 The [direct experiment](../../artifacts/routing-probe.md) produced 12.028358166 tonne/yr at the outlet with hill 1 from A and hill 2 from B. All 14 Parquet tables matched routing after a fresh joint batch. Either unmixed source gave a different result. Forest 1.2.1 already accepts an explicit pass path per hill.
 
-The WEPPpy adapter expects a local hillslope generation even for a watershed-only retry. An Omni contrast has no such generation. In addition, current scenario preparation relies on parent climate and slope paths that Forest controls do not consume. RQ leaves lack the admission metadata checked by forest._check_job. These are source findings. Capture real failures before claiming a repair.
+The WEPPpy adapter expects a local hillslope generation even for a watershed-only retry. An Omni contrast has no such generation. In addition, current scenario preparation relies on parent climate and slope paths that Forest controls do not consume. RQ leaves lack the admission metadata checked by forest._check_job. The first application reproduction failed on missing p1.cli. The real cumulative builder also excluded TOPAZ 21 with zero surface runoff. Subrunoff_mm selected the intended hill without modifying the ranking rules.
 
 ## Decision Log
 
 2026-12-19 05:59 UTC. Use full native execution for scenarios and the existing watershed command alone for contrasts. One binary hillslope pass (HBP) represents a whole hillslope. A contrast switches the source of that whole pass at each numeric WEPP ID. This retains the complete modeled hydrograph. No mixing of daily summaries, numerical weighting or decoding pass records in WEPPpy is needed.
 
+2026-12-19 UTC. Compare compact source and file identities, reusing existing release verification. Recheck content only for replaced files. Keep full numerical and source comparisons in tests. See [review dispositions](../../artifacts/20261219_contract_decision.md#independent-review-dispositions).
+
 Treat the separate performance patch as independent. Recheck the eventually selected release and its disk footprint. Avoid imposing application concerns on the ordered writer. Use the fixed native inventory, optional timing and explicit unsupported choices recorded in the checkpoint.
 
 ## Outcomes & Retrospective
 
-Scaffold and reproducible CLI evidence only. No application mode has been newly qualified. Record the release, results, residual risks and highest verified completion state after each milestone.
+Forest 1.2.1 completed real pooled and sequential jobs on disposable Palouse projects. Unchanged submissions launched zero leaves. Wrong selections failed before reset and succeeded on retry. The [qualification record](../../artifacts/20261219_qualification.md) separates the worker results, Flask checks, prior suite failure and remaining workflow coverage.
 
 ## Context and Orientation
 

@@ -1,6 +1,6 @@
 # Omni scenarios and contrasts with WEPP-Forest
 
-**Open · scoped 2026-12-19 05:59 UTC · implementation pending**
+**Open · implemented 2026-12-19 UTC · broader qualification pending**
 
 [Active ExecPlan](prompts/active/implementation.md) · [Tracker](tracker.md) · [Reproducible routing experiment](artifacts/routing-probe.md)
 
@@ -8,7 +8,7 @@
 
 A modeler with a completed Forest baseline can run an Omni treatment, compare the resulting child project with the baseline and evaluate treatment on selected hillslopes. Changing a selection routes a different combination of existing hillslope histories. It must leave the source projects intact. Users can see which comparisons are current, inspect failures and retry without silently changing the executable.
 
-The [previous integration](../20261217_wepp_forest_rs/package.md) explicitly excluded Omni. The [native contract](../../schemas/forest-native-contract.md#installation-and-choices) still withholds it. This scaffold records findings and proposals. The contract checkpoint precedes implementation or exposure.
+The [previous integration](../20261217_wepp_forest_rs/package.md) explicitly excluded Omni. The [contract checkpoint](artifacts/20261219_contract_decision.md) records the scope and review decisions. See the [current contract](../../schemas/forest-native-contract.md#omni-scenarios-and-contrasts) and [worker evidence](artifacts/20261219_qualification.md) for the verified cases and remaining limits.
 
 ## Scope and ownership
 

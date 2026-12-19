@@ -149,7 +149,16 @@ class OmniCloneContrastService:
             post_watershed_run_cleanup,
         ) = self._run_contrast_contract_refs()
 
-        new_wd = _join(wd, omni_rel_dir, "contrasts", contrast_id)
+        from . import omni_forest
+        from .omni import Omni
+
+        new_wd = str(omni_forest.child_root(wd, "contrasts", str(contrast_id)))
+        prepared = None
+        if omni_forest.forest.selected(Wepp.getInstance(wd)):
+            parent = Omni.getInstance(wd)
+            prepared = omni_forest.prepare_contrast(
+                parent, (control_scenario_key, contrast_scenario_key), contrasts, output_options or {}
+            )
         pup_relpath = os.path.relpath(new_wd, wd)
 
         if _exists(new_wd) or retained_tree_repair_pending(
@@ -173,7 +182,8 @@ class OmniCloneContrastService:
             if not _exists(dst):
                 _symlink_relative_to_destination(src_dir, dst)
 
-        for root in ("landuse", "soils"):
+        # Native contrasts need only the two merged tables written below.
+        for root in (() if prepared is not None else ("landuse", "soils")):
             resolved_root = nodir_resolve(wd, root, view="effective")
             if resolved_root is None:
                 continue
@@ -245,32 +255,35 @@ class OmniCloneContrastService:
             wepp.wepp_bin = wepp_bin
         else:
             wepp.wepp_bin = Wepp.getInstance(wd).wepp_bin
-        wepp.clean()
+        if prepared is not None:
+            normalized_contrasts = contrasts
+        else:
+            wepp.clean()
 
-        og_runs_dir = _join(wd, "wepp", "runs/")
-        omni_runs_dir = _join(new_wd, "wepp", "runs/")
-        for fn in os.listdir(og_runs_dir):
-            entry_name = _split(fn)[-1]
-            if entry_name in ("pw0.run", "pw0.err"):
-                continue
-            src = _join(og_runs_dir, fn)
-            if not _isfile(src):
-                continue
-            dst = _join(omni_runs_dir, fn)
-            if not _exists(dst):
-                _symlink_relative_to_destination(src, dst)
+            og_runs_dir = _join(wd, "wepp", "runs/")
+            omni_runs_dir = _join(new_wd, "wepp", "runs/")
+            for fn in os.listdir(og_runs_dir):
+                entry_name = _split(fn)[-1]
+                if entry_name in ("pw0.run", "pw0.err"):
+                    continue
+                src = _join(og_runs_dir, fn)
+                if not _isfile(src):
+                    continue
+                dst = _join(omni_runs_dir, fn)
+                if not _exists(dst):
+                    _symlink_relative_to_destination(src, dst)
 
-        old_prefix = _join(wd, "omni")
-        new_prefix = _join(wd, omni_rel_dir)
-        normalized_contrasts: Dict[int | str, str] = {}
-        for topaz_id, wepp_id_path in contrasts.items():
-            normalized_path = wepp_id_path
-            if isinstance(wepp_id_path, str) and wepp_id_path.startswith(old_prefix):
-                candidate = new_prefix + wepp_id_path[len(old_prefix) :]
-                if _exists(f"{candidate}.pass.dat"):
-                    logger.info("Updating contrast path %s -> %s", wepp_id_path, candidate)
-                    normalized_path = candidate
-            normalized_contrasts[topaz_id] = normalized_path
+            old_prefix = _join(wd, "omni")
+            new_prefix = _join(wd, omni_rel_dir)
+            normalized_contrasts: Dict[int | str, str] = {}
+            for topaz_id, wepp_id_path in contrasts.items():
+                normalized_path = wepp_id_path
+                if isinstance(wepp_id_path, str) and wepp_id_path.startswith(old_prefix):
+                    candidate = new_prefix + wepp_id_path[len(old_prefix) :]
+                    if _exists(f"{candidate}.pass.dat"):
+                        logger.info("Updating contrast path %s -> %s", wepp_id_path, candidate)
+                        normalized_path = candidate
+                normalized_contrasts[topaz_id] = normalized_path
 
         base_key = resolve_base_scenario_key(wd)
         control_wd = resolve_contrast_scenario_wd(wd, control_scenario_key, base_key)
@@ -315,6 +328,9 @@ class OmniCloneContrastService:
 
         if output_options is None:
             output_options = {}
+        if prepared is not None:
+            omni_forest.route_contrast(wepp, prepared, output_options, parent.rq_job_pool_max_worker_per_scenario_task)
+            return new_wd
         wepp._contrast_output_options = dict(output_options)
         wepp.make_watershed_run(
             wepp_id_paths=list(normalized_contrasts.values()),
@@ -358,7 +374,8 @@ class OmniCloneContrastService:
         ) = self._omni_clone_contract_refs()
 
         scenario_name = scenario_name_from_scenario_definition(scenario_def)
-        new_wd = _join(wd, omni_rel_dir, "scenarios", scenario_name)
+        from .omni_forest import child_root
+        new_wd = str(child_root(wd, "scenarios", scenario_name))
         pup_relpath = os.path.relpath(new_wd, wd)
 
         if before_reset is not None:
@@ -448,7 +465,7 @@ class OmniCloneContrastService:
                     shutil.copytree(str(src_root), str(dst_root))
 
         for fn in os.listdir(wd):
-            if fn == "_pups":
+            if fn == "_pups" or (fn == "wepp" and (Path(wd) / "wepp/forest-generation.json").is_file()):
                 continue
 
             src = _join(wd, fn)

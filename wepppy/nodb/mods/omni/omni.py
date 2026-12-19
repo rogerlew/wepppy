@@ -391,6 +391,8 @@ class OmniScenario(IntEnum):
 def _resolve_base_scenario_key(wd: str) -> str:
     from wepppy.nodb.mods.disturbed import Disturbed
 
+    if not _exists(_join(wd, "disturbed.nodb")) and _exists(_join(wd, "omni.nodb")):
+        return str(Omni.getInstance(wd).base_scenario)
     disturbed = Disturbed.getInstance(wd)
     if disturbed.has_sbs:
         return str(OmniScenario.SBSmap)
@@ -400,7 +402,8 @@ def _resolve_base_scenario_key(wd: str) -> str:
 def _resolve_contrast_scenario_wd(wd: str, scenario_key: str, base_key: str) -> str:
     if scenario_key == base_key:
         return wd
-    scenario_dir = _join(wd, OMNI_REL_DIR, "scenarios", scenario_key)
+    from .omni_forest import child_root
+    scenario_dir = str(child_root(wd, "scenarios", scenario_key))
     if not _exists(scenario_dir):
         raise FileNotFoundError(f"Scenario directory missing for {scenario_key}: {scenario_dir}")
     return scenario_dir
@@ -1300,7 +1303,10 @@ class Omni(OmniStateContrastMixin, NoDbBase):
         from wepppy.nodb.core import Ron
         ron = Ron.getInstance(omni_wd)
         try:
-            refresh_return_period_events(omni_wd)
+            if _exists(_join(omni_wd, "wepp", "forest-generation.json")):
+                refresh_return_period_events(omni_wd, wait_for_inputs=False)
+            elif not _exists(_join(omni_wd, "wepp", "forest-contrast.json")):
+                refresh_return_period_events(omni_wd)
         except Exception:  # Boundary: return-period refresh should not block run finalization.
             ron.logger.warning("omni: failed to refresh return-period assets", exc_info=True)
         with ron.locked():
@@ -1316,19 +1322,25 @@ class Omni(OmniStateContrastMixin, NoDbBase):
         """
         global OMNI_REL_DIR
 
+        from . import omni_forest
         ran_scenarios = []
         for scenario_def in self.scenarios:
             _scenario_name = _scenario_name_from_scenario_definition(scenario_def)
-            if _exists(_join(self.wd, OMNI_REL_DIR, 'scenarios', _scenario_name, 'wepp', 'output', 'loss_pw0.out.parquet')):
+            if not omni_forest.visible_scenario(self, _scenario_name):
+                continue
+            output = Path(self.wd) / OMNI_REL_DIR / "scenarios" / _scenario_name / "wepp/output"
+            if (output / "loss_pw0.out.parquet").is_file() or (output / "interchange/loss_pw0.out.parquet").is_file():
                 ran_scenarios.append(_scenario_name)
                 
         return ran_scenarios
 
     def scenario_run_markers(self) -> Dict[str, bool]:
+        from . import omni_forest
         markers: Dict[str, bool] = {}
         for scenario_def in self.scenarios:
             scenario_name = _scenario_name_from_scenario_definition(scenario_def)
-            markers[scenario_name] = _exists(self._scenario_run_readme_path(scenario_name))
+            markers[scenario_name] = (omni_forest.visible_scenario(self, scenario_name)
+                                      and _exists(self._scenario_run_readme_path(scenario_name)))
         base_name = str(self.base_scenario)
         if base_name not in markers:
             markers[base_name] = _exists(self._scenario_run_readme_path(base_name))
@@ -1368,22 +1380,12 @@ class Omni(OmniStateContrastMixin, NoDbBase):
 
     @property
     def has_ran_scenarios(self) -> bool:
-        global OMNI_REL_DIR
-        if not hasattr(self, 'scenarios'):
-            return False
-
-        for scenario_def in self.scenarios:
-            scenario = scenario_def.get('type')
-            _scenario_name = _scenario_name_from_scenario_definition(scenario_def)
-            if not (_exists(_join(self.wd, OMNI_REL_DIR, 'scenarios', _scenario_name, 'wepp', 'output', 'loss_pw0.out.parquet')) or
-                    _exists(_join(self.wd, OMNI_REL_DIR, 'scenarios', _scenario_name, 'wepp', 'output', 'interchange', 'loss_pw0.out.parquet'))):
-                return False
-
-        return True
+        return hasattr(self, "scenarios") and len(self.ran_scenarios) == len(self.scenarios)
 
     @property
     def has_ran_contrasts(self) -> bool:
         global OMNI_REL_DIR
+        from . import omni_forest
         contrasts_dir = _join(self.wd, OMNI_REL_DIR, 'contrasts')
         if not _exists(contrasts_dir):
             return False
@@ -1393,6 +1395,13 @@ class Omni(OmniStateContrastMixin, NoDbBase):
                 continue
             entry_dir = _join(contrasts_dir, entry)
             if not os.path.isdir(entry_dir):
+                continue
+            if omni_forest.native_contrast(entry_dir):
+                names = self.contrast_names or []
+                if entry.isdecimal() and 0 < int(entry) <= len(names):
+                    name = names[int(entry) - 1]
+                    if name and omni_forest.contrast_status(self, int(entry), name) == "up_to_date":
+                        return True
                 continue
             output_dir = _join(entry_dir, 'wepp', 'output')
             if _exists(_join(output_dir, 'interchange', 'loss_pw0.out.parquet')):

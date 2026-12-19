@@ -34,6 +34,7 @@ from wepppy.rq.job_dependencies import (
     release_deferred_job_if_ready as _release_deferred_job_if_ready,
 )
 from wepppy.rq.job_id import new_rq_job_id
+from wepppy.nodb.mods.omni import omni_forest
 from wepppy.rq.watershed_timeout import watershed_timeout_options
 
 from wepppy.nodb.base import clear_nodb_file_cache
@@ -130,8 +131,8 @@ def _update_dependency_state(
                 admit_sbs_association(omni, _sbs_execution, scenario_name, dependency_entry, run_state_entry)
             else:
                 with omni.locked():
-                    omni.scenario_dependency_tree[scenario_name] = dependency_entry
-                    omni.scenario_run_state.append(run_state_entry)
+                    omni._scenario_dependency_tree = {**omni.scenario_dependency_tree, scenario_name: dependency_entry}
+                    omni._scenario_run_state = [*omni.scenario_run_state, run_state_entry]
 
         except NoDbAlreadyLockedError:
             if attempt + 1 == max_tries:
@@ -290,7 +291,7 @@ def _rerun_hillslopes_for_contrast_scenarios(
 
     This reruns hillslopes only. It intentionally skips prep and interchange.
     """
-    if not bool(getattr(omni, "delete_after_interchange", False)):
+    if not bool(getattr(omni, "delete_after_interchange", False)) or omni_forest.native(omni):
         return
 
     scenario_keys = _collect_contrast_scenario_keys_for_run_ids(omni, contrast_names, run_ids)
@@ -390,9 +391,12 @@ def run_omni_scenario_rq(
         if is_sbs(scenario_payload):
             sbs_execution = SbsExecution.capture(scenario_payload, scenario_signature, require_selection=True)
             sbs_execution.before_reset(omni)
-            omni.run_omni_scenario(scenario_payload, _sbs_execution=sbs_execution)
+            result = omni.run_omni_scenario(scenario_payload, _sbs_execution=sbs_execution)
         else:
-            omni.run_omni_scenario(scenario_payload)
+            result = omni.run_omni_scenario(scenario_payload)
+
+        if omni_forest.native(omni):
+            omni._post_omni_run(*result)
 
         dependency_sha1 = _hash_file_sha1(dependency_loss_path)
         timestamp = time.time()
@@ -559,6 +563,7 @@ def run_omni_scenarios_rq(runid: str) -> Optional[Job]:
         stage1_tasks: List[Dict[str, Any]] = []
         stage2_tasks: List[Dict[str, Any]] = []
         scenarios_ran_count = 0
+        scheduled = set()
 
         def dependency_info(scenario_enum: OmniScenario, scenario_def: Dict[str, Any]):
             scenario_name = _scenario_name_from_scenario_definition(scenario_def)
@@ -573,6 +578,8 @@ def run_omni_scenarios_rq(runid: str) -> Optional[Job]:
                 previous is not None
                 and previous.get('dependency_sha1') == dependency_hash
                 and previous.get('signature') == signature_value
+                and (not omni_forest.native(omni) or omni_forest.scenario_current(omni, scenario_name, dependency_target))
+                and dependency_target not in scheduled
             )
             target_key = omni._normalize_scenario_key(dependency_target)
             if up_to_date and is_sbs(scenario_def):
@@ -644,6 +651,7 @@ def run_omni_scenarios_rq(runid: str) -> Optional[Job]:
             )
             scenarios_ran_count += 1
 
+        scheduled.update(task["scenario_name"] for task in stage1_tasks)
         # stage 2 scenarios: dependent on stage 1 results
         for scenario_def in omni.scenarios:
             scenario_payload = _scenario_payload_for_job(scenario_def)
@@ -719,6 +727,9 @@ def run_omni_scenarios_rq(runid: str) -> Optional[Job]:
             _omni_timeout_options(wd) if stage1_tasks or stage2_tasks else {}
         )
 
+        scenario_options = {**batch_options, **leaf_timeout_options}
+        if "meta" in batch_options:
+            scenario_options["meta"] = {**batch_options["meta"], **leaf_timeout_options.get("meta", {})}
         stage1_jobs: List[Job] = []
         stage2_jobs: List[Job] = []
 
@@ -732,7 +743,7 @@ def run_omni_scenarios_rq(runid: str) -> Optional[Job]:
                 job.meta[f"jobs:0,scenario:{task['scenario_name']}"] = child_job_id
                 job.save_meta()
                 child_job = q.enqueue_call(
-                    **batch_options,
+                    **scenario_options,
                     func=run_omni_scenario_rq,
                     args=[runid, task['scenario_def']],
                     kwargs={
@@ -740,7 +751,6 @@ def run_omni_scenarios_rq(runid: str) -> Optional[Job]:
                         'dependency_path': task['dependency_path'],
                         'signature': task['signature'],
                     },
-                    **leaf_timeout_options,
                     job_id=child_job_id,
                 )
                 stage1_jobs.append(child_job)
@@ -751,7 +761,7 @@ def run_omni_scenarios_rq(runid: str) -> Optional[Job]:
                 job.meta[f"jobs:1,scenario:{task['scenario_name']}"] = child_job_id
                 job.save_meta()
                 child_job = q.enqueue_call(
-                    **batch_options,
+                    **scenario_options,
                     func=run_omni_scenario_rq,
                     args=[runid, task['scenario_def']],
                     kwargs={
@@ -759,7 +769,6 @@ def run_omni_scenarios_rq(runid: str) -> Optional[Job]:
                         'dependency_path': task['dependency_path'],
                         'signature': task['signature'],
                     },
-                    **leaf_timeout_options,
                     depends_on=depends_on_stage2,
                     job_id=child_job_id,
                 )
@@ -835,6 +844,7 @@ def run_omni_contrasts_rq(runid: str) -> Optional[Job]:
         active_contrasts: Set[str] = set()
         run_ids: List[int] = []
         landuse_cache: Dict[str, Optional[Dict[int, Optional[str]]]] = {}
+        native = omni_forest.native(omni)
         skipped_landuse: Set[str] = set()
         for contrast_id, contrast_name in enumerate(contrast_names, start=1):
             if not contrast_name:
@@ -857,6 +867,8 @@ def run_omni_contrasts_rq(runid: str) -> Optional[Job]:
                 continue
             sidecar_path = omni._contrast_sidecar_path(contrast_id)
             if not os.path.isfile(sidecar_path):
+                if native:
+                    raise ValueError(f"Missing contrast selection {contrast_id}. Rebuild contrasts.")
                 omni.logger.info(
                     "  run_omni_contrasts: Missing sidecar for contrast_id=%s, skipping.",
                     contrast_id,
@@ -923,13 +935,19 @@ def run_omni_contrasts_rq(runid: str) -> Optional[Job]:
                 batch_jobs: List[Job] = []
                 depends_on_batch = _failure_tolerant_depends_on(batch_depends)
                 for contrast_id in run_ids[start:start + batch_size]:
+                    options = leaf_timeout_options
+                    if native:
+                        selection = omni_forest.binding(omni, contrast_id, contrast_names[contrast_id - 1])
+                        options = dict(leaf_timeout_options, meta={
+                            **leaf_timeout_options.get("meta", {}), "omni_forest": selection,
+                        })
                     child_job_id = new_rq_job_id()
                     job.meta[f'jobs:contrast:{contrast_id}'] = child_job_id
                     job.save()
                     child_job = q.enqueue_call(
                         func=run_omni_contrast_rq,
                         args=[runid, contrast_id],
-                        **leaf_timeout_options,
+                        **options,
                         depends_on=depends_on_batch,
                         job_id=child_job_id,
                     )

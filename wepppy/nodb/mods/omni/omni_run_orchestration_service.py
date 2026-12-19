@@ -10,6 +10,7 @@ from os.path import join as _join
 from typing import TYPE_CHECKING, Any, Dict, List, Optional, Set
 
 from wepppy.nodb.base import NoDbAlreadyLockedError
+from . import omni_forest
 
 if TYPE_CHECKING:
     from wepppy.nodb.mods.omni.omni import Omni, ScenarioDef
@@ -91,6 +92,10 @@ class OmniRunOrchestrationService:
                 omni.logger.info("  run_omni_contrasts: %s already running, skipping", contrast_name)
                 continue
 
+            if omni_forest.native(omni):
+                self.run_omni_contrast(omni, contrast_id)
+                dependency_tree = dict(omni.contrast_dependency_tree)
+                continue
             try:
                 contrast_payload = omni._load_contrast_sidecar(contrast_id)
             except FileNotFoundError:
@@ -147,6 +152,13 @@ class OmniRunOrchestrationService:
         if not contrast_name:
             raise ValueError(f"Contrast id {contrast_id} is skipped")
 
+        native = omni_forest.native(omni)
+        expected = omni_forest.binding(omni, contrast_id, contrast_name) if native else None
+        if rq_job_id:
+            from rq import get_current_job
+            job = get_current_job()
+            if job and job.meta.get("omni_forest") != expected:
+                raise ValueError("Omni contrast changed after submission")
         skip_reason = omni._contrast_landuse_skip_reason(contrast_id, contrast_name)
         if skip_reason:
             omni.logger.info("run_omni_contrast: %s skipped (%s)", contrast_name, skip_reason)
@@ -175,8 +187,11 @@ class OmniRunOrchestrationService:
                 contrast_key,
                 output_options=output_options,
             )
+            if native:
+                dependency_entry = omni_forest.finish_contrast(omni, contrast_id, contrast_name, expected, omni_wd)
+            else:
+                dependency_entry = omni._contrast_dependency_entry(contrast_id, contrast_name)
             omni._post_omni_run(omni_wd, contrast_name)
-            dependency_entry = omni._contrast_dependency_entry(contrast_id, contrast_name)
             omni._update_contrast_dependency_tree(contrast_name, dependency_entry)
         except Exception as exc:  # Boundary: status tracking must record any run failure before re-raising.
             omni._write_contrast_run_status(
@@ -262,6 +277,15 @@ class OmniRunOrchestrationService:
             if not crop_targets:
                 raise ValueError("The source landcover has no agricultural hillslopes.")
 
+        admitted = None
+        if omni_forest.native(omni):
+            disturbed = Disturbed.getInstance(wd, allow_nonexistent=True)
+            if disturbed is not None and disturbed.sol_ver == 9005.0:
+                raise ValueError("Omni revegetation inputs require a compatible Fortran executable.")
+            dependency = omni._scenario_dependency_target(scenario, scenario_def)
+            admitted = omni_forest.scenario_binding(omni, dependency)
+            omni_forest.forest.require_installed(Wepp.getInstance(wd))
+
         os.chdir(wd)
 
         if not isinstance(scenario, OmniScenario):
@@ -313,6 +337,20 @@ class OmniRunOrchestrationService:
 
         landuse.build_managements()
         wepp = Wepp.getInstance(new_wd)
+
+        if omni_forest.forest.selected(wepp) != (admitted is not None):
+            raise ValueError("Omni executable changed during scenario preparation")
+        if admitted is not None:
+            omni_forest.run_scenario(omni, wepp)
+            if _sbs_execution is not None:
+                _sbs_execution.validate_admission(omni)
+            if admitted != omni_forest.scenario_binding(omni, dependency):
+                raise ValueError("Omni source changed while running scenario")
+            omni_forest.forest._write(
+                omni_forest.forest._state(new_wd).with_name("forest-scenario.json"),
+                dict(admitted, child=omni_forest.source_token(new_wd)),
+            )
+            return new_wd, scenario_name
 
         man_relpath = ""
         cli_relpath = _hillslope_input_relpath_to_base_runs(omni.runs_dir, wepp.runs_dir)
@@ -418,7 +456,8 @@ class OmniRunOrchestrationService:
                 str(scenario_enum) != "agriculture" and
                 prev_entry is not None and
                 prev_entry.get("dependency_sha1") == dependency_hash and
-                prev_entry.get("signature") == signature
+                prev_entry.get("signature") == signature and
+                (not omni_forest.native(omni) or omni_forest.scenario_current(omni, scenario_name, dependency_target))
             )
             if up_to_date and is_sbs(scenario_def):
                 sbs_guards[scenario_name] = SbsReuse.capture(omni, scenario_def, signature)

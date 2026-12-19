@@ -532,3 +532,36 @@ def test_forest_queue_uses_joined_outputs_once(tmp_path, monkeypatch):
         call(export / "return_periods.tsv"),
         call(export / "return_periods_extraneous.tsv", extraneous=True),
     ]
+
+
+def test_omni_routes_external_pass_once(tmp_path, monkeypatch):
+    from wepp_runner.forest_controls import read_watershed
+
+    source = project(tmp_path / "source")
+    parent = runner(source)
+    parent.hillslopes([1], admitted=inspect_controls(source, (1,)))
+    hbp = parent.output / "H1.hbp"
+    original = hbp.read_bytes()
+    runs = project(tmp_path / "contrast")
+    control = read_watershed(runs)
+    control["inputs"]["hillslopes_block"][0]["pass_file"] = os.path.relpath(hbp, runs)
+    control["outputs"]["outlet_timing"] = True
+    write_control(runs, "pw0", control)
+    model = runner(runs)
+    launches = []
+    run = ForestRunner._run
+
+    def capture(self, args):
+        launches.append(args[1])
+        return run(self, args)
+
+    monkeypatch.setattr(ForestRunner, "_run", capture)
+    model.contrast()
+    with pytest.raises(ValueError, match="fresh"):
+        model.contrast()
+    assert launches == ["watershed"]
+    assert hbp.read_bytes() == original
+    assert not list(model.output.glob("*.hbp"))
+    tables = model.output / "interchange"
+    assert pq.read_table(tables / "loss_pw0.out.parquet").num_rows
+    assert not list(tables.glob("*totalwatsed*"))

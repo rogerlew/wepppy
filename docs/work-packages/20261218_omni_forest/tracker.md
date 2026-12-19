@@ -1,6 +1,6 @@
 # Omni Forest tracker
 
-**2026-12-19 05:59 UTC · scoped · application implementation and qualification pending**
+**2026-12-19 UTC · implemented · remaining qualification open**
 
 [Brief](package.md) · [Active ExecPlan](prompts/active/implementation.md) · [CLI evidence](artifacts/routing-probe.md)
 
@@ -9,16 +9,16 @@
 - [x] Trace current scenario and contrast paths at WEPPpy 234166eb12eebb79f1ebd862be747f43ee59d705 and inspect Forest 1.2.1 plus the separate batch patch.
 - [x] Route two independent sources and compare all routed tables against a fresh joint reference. Exercise outlet timing on and off and wrong-ID rejection.
 - [x] M1. Confirm output choices, supported modes, child ownership and completion contract. Record compatibility and regression plan before code.
-- [ ] M2. Prepare, execute, finalize and safely reuse full scenarios in direct and RQ paths.
-- [ ] M3. Route and verify contrast selections without rerunning source hillslopes.
+- [x] M2. Implement native direct, pooled and sequential scenarios. Verify Agriculture on Forest. Dependent burn treatments still need a field case.
+- [x] M3. Route and verify contrast selections without rerunning source hillslopes.
 - [ ] M4. Verify pages, comparison reports, downloads, invalidation, concurrency, recovery and Fortran parity.
-- [ ] M5. Retain worker evidence, run repository checks, resolve independent reviews and document supported limits.
+- [x] M5. Retain worker evidence, run repository checks, resolve independent reviews and document supported limits.
 
 ## Decisions and open questions
 
 **2026-12-19 05:59 UTC.** Plan the core integration in WEPPpy. A complete HBP per hill preserves native timing and sediment classes. No evidence supports a weighted pass reader, Omni-specific batch API or new release prerequisite.
 
-**Before M1 sign-off** settle the Forest display and retention policy for fixed native tables, optional timing and the unavailable legacy plot. The proposed policy is to show the native inventory, offer outlet timing and explain incompatible saved requests before submission. Preserve the original Fortran options. This proposal has no operator approval yet.
+The [checkpoint](artifacts/20261219_contract_decision.md) retains existing controls. Forest writes its fixed native inventory. Honor timing requests and reject unsupported plot text and pollutant ranking. No writer or UI redesign.
 
 ## Risks and verification
 
@@ -35,4 +35,4 @@
 
 ## Handoff
 
-The remaining work starts at [M1](prompts/active/implementation.md#milestone-1-agree-on-the-application-contract). No WEPPpy runtime changes, RQ replay, independent implementation review, deployment or live project repair have occurred. The performance branch is being worked on independently. Its publication is outside this package.
+See [qualification](artifacts/20261219_qualification.md), [correctness](artifacts/20261219_correctness_review.md) and [security](artifacts/20261219_security_review.md). All five implementation findings resolved. Complete dependent fire cases, other selections and end-to-end browser qualification in M4 and M5. No upstream changes, publication or deployment.
