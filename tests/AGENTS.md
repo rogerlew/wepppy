@@ -48,13 +48,15 @@ A test used as a gate must fail when its acceptance condition fails. Keep inform
   [worktree testing](../tools/wctl2/docs/worktree-tests.md) for explicit runtime
   prerequisites and source receipts. Do not invent per-task mount wrappers.
 - **Always run through the Docker wrapper.** `wctl run-pytest …` guarantees Redis stubs, optional dependencies, and env variables match production images.
-- **Disturbed native matrix is opt-in:** ordinary discovery deselects its 96
-  simulations and three dependent summaries. Add `--run-disturbed-matrix` for
-  relevant Disturbed/native/scientific changes. Lightweight contracts still run;
-  other matrix selection is unchanged.
-- **Target first; use a full sweep only when proportionate.**
+- **Run complete affected domains first.** Follow the [domain table](README.md#when-to-run-each-complete-file).
+  Include downstream domains for shared writers, tools and infrastructure.
+  Ordinary broad discovery samples eleven expensive files. Use explicit domain
+  paths or `tests --full-suite` to restore them. The native Disturbed study
+  independently requires `--run-disturbed-matrix` for its 96 simulations and
+  three summaries. Only complete study outputs qualify for publication.
+- **Check for unrelated regressions after focused work.**
   - Example focused run: `wctl run-pytest tests/weppcloud/routes/test_climate_bp.py`
-  - Full pre-handoff sweep for substantive code changes:
+  - Broad pre-handoff check for substantive code changes
     `wctl run-pytest tests --maxfail=1`
 - **Literal config edits are not test work.** Do not create, modify, or delete a
   test merely to pin a requested config string/number/boolean. Do not run

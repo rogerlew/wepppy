@@ -240,15 +240,17 @@ def build_worker_pytest_args(
 ) -> list[str]:
     shard_set = {_normalize_path(path) for path in shard_files}
     selected_targets: list[str] = []
+    explicit_files: set[str] = set()
     for target in original_targets:
         normalized = _normalized_file_target(target)
         if normalized is None:
             continue
         if normalized in shard_set:
             selected_targets.append(target)
+            explicit_files.add(normalized)
 
-    if not selected_targets:
-        selected_targets = list(shard_files)
+    # The same shard may also own files discovered through directory targets.
+    selected_targets.extend(path for path in shard_files if _normalize_path(path) not in explicit_files)
 
     worker_args: list[str] = list(pytest_options)
     if not _has_basetemp_option(pytest_options):
@@ -663,6 +665,15 @@ def _orchestrate(pytest_args: Sequence[str], workers: int) -> int:
         )
         return 2
 
+    pytest_options, original_targets = split_pytest_options_and_targets(pytest_args)
+    # Workers receive whole files. Discover the same cases even in modules
+    # that broad sampling would omit entirely, including on serial fallback.
+    if not original_targets or (
+        len(original_targets) == 1 and Path(original_targets[0]).resolve() in (REPO_ROOT, REPO_ROOT / "tests")
+    ):
+        # Preload the option for "." before pytest reaches tests/conftest.py.
+        pytest_args = ["-p", "tests.pytest_selection", "--full-suite", *pytest_args]
+
     files, collect_exit_code, collect_output = _collect_selected_files(pytest_args)
     if collect_exit_code not in (0, 5):
         print(
@@ -682,7 +693,6 @@ def _orchestrate(pytest_args: Sequence[str], workers: int) -> int:
         print(f"Collected {len(files)} file(s); running serial pytest.")
         return _run_pytest_subprocess(pytest_args)
 
-    pytest_options, original_targets = split_pytest_options_and_targets(pytest_args)
     timing_cache = load_module_timing_cache()
     cached_modules = sum(1 for file_path in files if _normalize_path(file_path) in timing_cache)
     if cached_modules > 0:

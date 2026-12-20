@@ -1,3 +1,5 @@
+Verified locally — [Broad pytest wall time](docs/work-packages/20261220_broad_validation_budget/package.md). Down 59.2% from 66m18s to 27m01s. [Full domain commands](tests/README.md#broad-and-domain-validation).
+
 Verified locally — [WEPP-Forest 1.3.3 integration](docs/work-packages/20261220_forest_133_integration/package.md). Both roles advertise sediment tracing. Completed runs retain their original citations.
 
 Verified locally — [WEPP-Forest 1.3.2 integration](docs/work-packages/20261220_forest_132_integration/package.md). Paired source, run citations and sediment publication. [PR 866](https://github.com/rogerlew/wepppy/pull/866).
