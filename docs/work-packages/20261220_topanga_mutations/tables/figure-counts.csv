@@ -1,0 +1,4 @@
+metric,n,outside_2x,outside_5x,outside_axis_limits,return_2x
+runoff_mm,252838,96,12,41,50
+sediment_kg_m,195366,637,194,0,381
+peak_mm_h,236636,1,1,10,0

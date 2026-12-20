@@ -1,0 +1,19 @@
+schema = "wepp-forest-hillslope-runfile-v1"
+run_name = "Topanga"
+unit_system = "metric"
+years = 45
+hillslope_id = 106
+water_balance = "hourly"
+[inputs]
+management = "p106.man"
+slope = "p106.slp"
+climate = "p106.cli"
+soil = "p106.sol"
+pmetpara = "pmetpara.txt"
+gwcoeff = "gwcoeff.txt"
+[inputs.snow]
+rst = -8.000711204658728e-12
+newsnw = 100.00349550000001
+ssd = 250.048785
+[outputs]
+csv_view = "daily"

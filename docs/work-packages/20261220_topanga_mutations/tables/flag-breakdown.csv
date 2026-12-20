@@ -1,0 +1,16 @@
+metric,group,eligible,flags,tie,below_both,percent_only,absolute_only,review,strict,dates,hills,return_present
+runoff_mm,all,252838,63203,50,62192,441,462,58,1,32,38,57
+runoff_mm,burned-cover,67241,31680,15,31471,169,22,3,0,3,2,2
+runoff_mm,burned-ksat,71030,2160,7,1737,86,306,24,0,5,14,24
+runoff_mm,undisturbed-cover,54883,28844,5,28557,175,77,30,1,25,23,30
+runoff_mm,undisturbed-ksat,59684,519,23,427,11,57,1,0,1,1,1
+sediment_kg_m,all,195366,10052,0,9360,495,166,31,0,10,14,31
+sediment_kg_m,burned-cover,53059,167,0,105,61,1,0,0,0,0,0
+sediment_kg_m,burned-ksat,53053,7697,0,7166,337,163,31,0,10,14,31
+sediment_kg_m,undisturbed-cover,44457,133,0,107,25,1,0,0,0,0,0
+sediment_kg_m,undisturbed-ksat,44797,2055,0,1982,72,1,0,0,0,0,0
+peak_mm_h,all,236636,80069,19091,57122,127,3582,147,1,56,65,146
+peak_mm_h,burned-cover,61204,33957,7000,26880,39,31,7,0,7,6,6
+peak_mm_h,burned-ksat,64920,8234,16,5049,59,3006,104,0,28,48,104
+peak_mm_h,undisturbed-cover,52912,35430,12050,23283,24,46,27,1,21,18,27
+peak_mm_h,undisturbed-ksat,57600,2448,25,1910,5,499,9,0,6,6,9
