@@ -15,7 +15,7 @@ pytestmark = pytest.mark.integration
 MOFE_BINARIES = (
     'wepp_260430', 'wepp_260803', 'wepp_261010', 'wepp_261021', 'wepp_261026',
     'wepp_261029', 'wepp_261118', 'wepp_261121', 'wepp_261207', 'wepp_261210',
-    'wepp_forest_rs_261219',
+    'wepp_forest_rs_261220',
 )
 
 

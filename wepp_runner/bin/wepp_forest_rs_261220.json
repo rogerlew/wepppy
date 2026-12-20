@@ -1,7 +1,7 @@
 {
-  "binary_name": "wepp_forest_rs_261219_hill",
-  "binary_role": "hillslope",
-  "built_utc": "2026-12-19T17:14:32Z",
+  "binary_name": "wepp_forest_rs_261220",
+  "binary_role": "watershed",
+  "built_utc": "2026-12-20T02:13:57Z",
   "features": {
     "hbp_calendar_policy": "wepp-gregorian-v1",
     "hbp_pass_family": "H*.hbp",
@@ -34,16 +34,16 @@
     "wq_daily_schema": "wepp-forest-wq-daily-v2",
     "wq_supported": true
   },
-  "package_version": "1.3.0",
-  "release_tag": "261219",
+  "package_version": "1.3.1",
+  "release_tag": "261220",
   "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
   "schema": "wepp-binary-release-metadata-v1",
-  "sha256": "36764f9f0452fd85b1ad6186403796376d946cf711c0fd04f1a7e58ee6d75389",
-  "source_branch": "build/1.3.0",
-  "source_commit": "e4f806c7d790bd99fc71e43e85ade665824242ae",
+  "sha256": "52fd021e2f495229225ddef0f57132bc2a25279045089a8355992c48d8a03118",
+  "source_branch": "investigate/extensional-routing",
+  "source_commit": "47cd1fc784a06b3654b8e2696364c5c6b9d7cc2b",
   "source_repo": "wepp-in-the-woods/wepp-forest-rs",
   "target": "x86_64-unknown-linux-gnu",
   "validation": {
-    "release_notes": "wepp_forest_rs_261219_release_notes.md"
+    "release_notes": "wepp_forest_rs_261220_release_notes.md"
   }
 }

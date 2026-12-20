@@ -6,7 +6,7 @@ For example, if runoff carries 0.5 mg/L of nitrate as nitrogen, how much nitroge
 
 ## Set up a run
 
-1. Open [WEPP Advanced Options](wepp-advanced-options.md). Under **WEPP Exec**, select a version that offers Pollutants, such as `wepp_forest_rs_261219`. Use a continuous watershed project. Under **WEPP UI**, select **Run hourly seepage**. Changing the water balance can change runoff and sediment too. Keep it consistent across comparisons.
+1. Open [WEPP Advanced Options](wepp-advanced-options.md). Under **WEPP Exec**, select a version that offers Pollutants, such as `wepp_forest_rs_261220`. Use a continuous watershed project. Under **WEPP UI**, select **Run hourly seepage**. Changing the water balance can change runoff and sediment too. Keep it consistent across comparisons.
 2. Expand **Pollutants**. **Run pollutants** starts unchecked. You can build or revise the list while it is off.
 3. Choose **Add constituent**. Pick one of 19 examples or **Custom**. For Custom, supply a unique, case-sensitive ID and a descriptive name including the reporting basis, such as `NO3_N_local` and “Nitrate as nitrogen”.
 4. Enter all four concentrations. Use zero to exclude a pathway. A blank is an unfinished value. When **Run pollutants** is checked, every constituent in the list runs. Use **Remove** beside a constituent to drop it.

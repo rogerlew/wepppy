@@ -8,11 +8,11 @@ import os
 from pathlib import Path
 import subprocess
 
-RELEASE = "wepp_forest_rs_261219"
-EXECUTABLE_SHA = "36764f9f0452fd85b1ad6186403796376d946cf711c0fd04f1a7e58ee6d75389"
+RELEASE = "wepp_forest_rs_261220"
+EXECUTABLE_SHA = "52fd021e2f495229225ddef0f57132bc2a25279045089a8355992c48d8a03118"
 SIDECARS = {
-    RELEASE: "4bf4654f2ae15c8b4b611f6e3b5749bd709897aa90432cb26808f08275e2f739",
-    RELEASE + "_hill": "cd98bccbe0df7136581c4f15d3f98515e05fa7534466fb4b076264ea45bb9448",
+    RELEASE: "ad3f3ecf3a62b0069f14816896fb87040bb29d105108b7ae8f8e992725569bde",
+    RELEASE + "_hill": "a5aea9a1c01122a431f282e63fc9a002ca1334d3ed428953cf05c847630e2305",
 }
 SCHEMAS = {role: f"wepp-forest-{role}-runfile-v1" for role in ("hillslope", "watershed")}
 
@@ -27,7 +27,7 @@ def digest(path: Path) -> str:
 def verify_files(directory: Path) -> dict:
     """Verify both roles and exact final metadata before inspecting dynamic libraries."""
     notes = directory / (RELEASE + "_release_notes.md")
-    if notes.is_symlink() or digest(notes) != "b33a8296a987f2a5b90786618220caa1026c22892f388f71fbf4234ec301c9ef":
+    if notes.is_symlink() or digest(notes) != "f7c6f40a7d0412f077e0bf8a8a215ad0a6fa022c85ca44f9740e673972c9d7c7":
         raise ValueError("Forest operator notes do not match the published release")
     for name, expected in SIDECARS.items():
         path = directory / name
