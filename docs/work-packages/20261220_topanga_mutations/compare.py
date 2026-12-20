@@ -89,7 +89,7 @@ def matched(f):
     )
 
 
-def main():
+def load_replays():
     current = pd.read_parquet(work / "current-pairs.parquet")
     past = pd.read_parquet(hist / "pairs.parquet")
     data = {
@@ -107,6 +107,11 @@ def main():
         v: (replace_sediment(p, m, v) if v != "August" else p, m)
         for v, (p, m) in data.items()
     }
+    return data
+
+
+def main():
+    data = load_replays()
     current = data["261220"][0]
     rows, detail, plot, largest = [], [], [], []
     for k, (metric, scale, _) in METRICS.items():

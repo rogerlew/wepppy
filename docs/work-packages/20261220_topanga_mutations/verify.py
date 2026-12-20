@@ -11,6 +11,21 @@ out = Path(__file__).resolve().parent / "tables"
 comparisons = pd.read_csv(out / "comparisons.csv").set_index(
     ["version", "metric", "group"]
 )
+weights = pd.read_csv(
+    out / "weighted.csv", dtype={"cohort": str, "version": str}
+).set_index(["metric", "cohort", "version", "group"])
+# Each nonzero unexpected change belongs to exactly one size category.
+parts = weights[
+    [
+        "below_both_contribution_pct",
+        "absolute_only_contribution_pct",
+        "percent_only_contribution_pct",
+        "review_contribution_pct",
+    ]
+]
+assert (
+    parts.loc[weights.incongruent_abs_change.gt(0)].sum(axis=1) - 100
+).abs().max() < 1e-7
 frames = []
 con = duckdb.connect()
 con.execute("set threads=4")
@@ -34,12 +49,48 @@ for k, key, lower in [
                 if v == "old" and label != "Rust":
                     col = "raw"
             con.execute(f"""create or replace temp table {v} as
-            with s as (select trial,scenario,hill,year,day,ofe,direction,
+            with s as (select trial,scenario,hill,year,day,ofe,direction,family,
                    {col}_base as x, {col}_mut as y from read_parquet('{path}'))
             select *, case when x=y then 'tie'
                 when (direction='plus' and y>x) or (direction='minus' and y<x) then 'same'
                 else 'inverse' end as sign_class, abs(y/x-1)>0.01 as over_one
             from s where x {lower} and y>0""")
+        if label == "261210":
+            # Independently recompute magnitude shares and means on the inner join.
+            scale = {"q": 1000, "peak": 3600000, "sed": 1}[k]
+            floor = 0.2 if k == "sed" else 0.1
+            for table, other, version in [
+                ("old", "new", "261210"),
+                ("new", "old", "261220"),
+            ]:
+                totals = con.sql(f"""
+                   with moves as (
+                     select a.scenario || '-' || a.family as stratum, a.x,
+                            (a.y-a.x) * if(a.direction='plus',1,-1) as signed_change
+                     from {table} a inner join {other} b using(trial,scenario,hill,year,day,ofe,direction)
+                   )
+                   select coalesce(stratum,'all'), count(*),sum(abs(signed_change)),
+                          sum(greatest(signed_change,0)),
+                          sum(if(signed_change*{scale}>={floor} and signed_change<0.05*x,signed_change,0)),
+                          count(*) filter(where signed_change*{scale}>={floor} and signed_change<0.05*x)
+                   from moves group by grouping sets ((stratum),())
+                """).fetchall()
+                for group, n, total, adverse, absolute_only, n_abs in totals:
+                    row = weights.loc[key, "261210", version, group]
+                    assert row.eligible == n
+                    if k == "peak" and version == "261220" and group == "all":
+                        assert n_abs == 3501
+                    assert (
+                        abs(
+                            row.absolute_only_contribution_pct
+                            - 100 * absolute_only / adverse
+                        )
+                        < 1e-8
+                    )
+                    assert abs(row.weighted_pct - 100 * adverse / total) < 1e-8
+                    assert (
+                        abs(row.mean_incongruent_per_pair - scale * adverse / n) < 1e-11
+                    )
         q = (
             con.sql("""select a.sign_class as previous_class,b.sign_class as current_class,count(*) as pairs,
                   count(*) filter(where a.over_one) as prior_over_one_pct,
@@ -140,6 +191,11 @@ assert (
 assert (raw.control_kg_m.gt(0) & raw.mutated_kg_m.gt(0)).all()
 assert not raw.duplicated(["trial", "year", "day", "ofe"]).any()
 m = pd.read_csv(out / "magnitude.csv")
+for item in m[m.screen == "review"].itertuples():
+    weighted = weights.loc[item.metric, item.cohort, item.version, "all"]
+    assert weighted.review_count == item.flagged
+    assert weighted.eligible == item.eligible
+    assert weighted.flagged == item.flags
 for label in ("261220", "261210", "Rust"):
     s = m[
         (m.metric == "sediment_kg_m")

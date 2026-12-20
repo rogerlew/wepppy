@@ -9,6 +9,12 @@ df = pd.read_csv(base / "tables/comparisons.csv").set_index(
     ["version", "metric", "group"]
 )
 counts = pd.read_csv(base / "tables/figure-counts.csv").set_index("metric")
+weights = pd.read_csv(
+    base / "tables/weighted.csv", dtype={"cohort": str, "version": str}
+)
+shared_weights = weights[weights.cohort == "261210"].set_index(
+    ["metric", "group", "version"]
+)
 names = {
     "runoff_mm": "Runoff",
     "peak_mm_h": "Peak flow",
@@ -110,6 +116,38 @@ def transitions(v):
     )
 
 
+def magnitude_pair(metric, group="all"):
+    return [shared_weights.loc[metric, group, v] for v in ("261210", "261220")]
+
+
+def weighted_rates(metric, group="all"):
+    return " → ".join(
+        f"{r.weighted_pct:.2f}%" if r.weighted_pct >= 0.01 else "&lt;0.01%"
+        for r in magnitude_pair(metric, group)
+    )
+
+
+def magnitudes():
+    rows = []
+    for m, unit in zip(names, ["mm", "mm/h", "kg/m"]):
+        prior, current = magnitude_pair(m)
+        rows.append(
+            [
+                f"{names[m]} ({unit})",
+                f"{prior.mean_incongruent_per_pair:.6f}",
+                f"{current.mean_incongruent_per_pair:.6f}",
+                f"{100 * (current.mean_incongruent_per_pair / prior.mean_incongruent_per_pair - 1):.1f}%",
+                f"{current.top10_contribution_pct:.2f}%",
+                f"{current.absolute_only_contribution_pct:.2f}%",
+                f"{current.review_contribution_pct:.2f}%",
+            ]
+        )
+    return table(
+        ["Response", "261210", "261220", "Change", "Top 10", "Abs. only", "Review"],
+        rows,
+    )
+
+
 def breakdown(m):
     rows = []
     for key, label in [
@@ -125,10 +163,10 @@ def breakdown(m):
                 label,
                 f"{s.eligible:,.0f}",
                 f"{s.incongruent:,.0f}",
-                f"{s.ties:,.0f}",
                 f"{s.percent:.2f}%",
                 f"{prev.common:,.0f}",
                 f"{prev.prior_common_pct:.2f}% → {prev.current_common_pct:.2f}%",
+                weighted_rates(m, key),
             ]
         )
     return table(
@@ -136,10 +174,10 @@ def breakdown(m):
             "Scenario and input",
             "Eligible",
             "Flagged",
-            "Ties",
             "Rate",
             "Shared",
-            "261210 → 261220",
+            "Flag rate",
+            "Weighted share",
         ],
         rows,
     )
@@ -153,7 +191,7 @@ def plot(m, fn, title, caption, text):
     <img src="figures/{fn}.png" alt="{names[m]} under each mutation versus its control on log scales, by burn scenario">
     <figcaption><b>{int(s.n):,} eligible pairs.</b> {int(s.outside_2x)} outside the twofold guides, {int(s.outside_5x)} outside the fivefold guides and {int(s.outside_axis_limits)} outside the axes. {caption}</figcaption>
     <h2>Directional incongruence by input</h2>{breakdown(m)}
-    <p class="note">The first four numeric columns describe 261220. The last two give the number of pairs eligible in both releases and the corresponding flag rates.</p>{text}""",
+    <p class="note">Eligible, flagged and rate refer to 261220. Both arrows compare <b>261210 → 261220</b> on shared pairs. The weighted share measures the fraction of absolute change in the unexpected direction (page 8).</p>{text}""",
         "compact",
     )
 
@@ -195,6 +233,7 @@ page(
 {transitions("261210")}
 <p class="note">Each row uses only trial dates eligible in both releases. Δ pp is the change in percentage points. New flags were previously inverse responses. Cleared flags now follow the expected direction.</p>
 <h2>Where the counts can mislead</h2>
+<p><b>Magnitude.</b> On shared pairs, the mean unexpected change per pair fell 73% for runoff, 86% for peak flow and 94% for sediment delivery. Page 8 shows why peak flow’s unexpected share still rose.</p>
 <p><b>Peak flow.</b> Of the 80,069 flags, just 3,848 changed by more than 1% of the control. The median absolute change among flagged peaks was 0.0069%. Pages 2–3 separate small changes from events worth reviewing.</p>
 <p><b>Erosion.</b> Both deliveries must be positive before rounding. This restores 10,762 pairs and eliminates the printed ties. Of 10,052 flags, 31 met the daily size thresholds and 11 also met them over three days.</p>
 <p><b>Interpretation.</b> Shared storms and repeated controls make these pairs dependent. The study measures model sensitivity. Observed accuracy remains untested.</p>
@@ -327,7 +366,7 @@ plot(
     "Runoff flags fell most on unburned hills",
     "Only 11 of the 96 twofold responses were flagged. Both panels use logarithmic axes.",
     """<p>Compared with 261210, the flag rate fell by 39.72 percentage points on shared unburned cover pairs and 2.76 points for burned cover. Across both scenarios the shared Ksat rate rose from 1.52% to 2.05%.</p>
-     <p>On 216,762 shared runoff pairs, twofold responses fell from 261 to 29. Of those, 57 in 261210 and three in 261220 moved in the unexpected direction.</p>""",
+     <p>The unexpected share of runoff change fell from 25.50% to 12.29% overall. It rose for Ksat in both scenarios. Of 261 prior and 29 current twofold responses, 57 and three were unexpected.</p>""",
 )
 
 plot(
@@ -336,7 +375,7 @@ plot(
     "More peak flags, fewer large changes",
     "The single extreme lies below the plot. On burned Hill 31, 3 May 2003, increasing Ksat by 1% lowered peak flow from 0.414 to 0.00879 mm/h.",
     """<p>Compared with 261210, the flag rate on shared cover pairs rose 31.25 percentage points on burned hills and fell 20.52 points on unburned hills. The largest Ksat increase was on burned hills.</p>
-     <p>On 195,180 shared peak pairs, twofold responses fell from 777 to one and fivefold responses from 127 to one. Of the twofold responses, 298 in 261210 and none in 261220 were incongruent.</p>""",
+     <p>The unexpected share of peak change rose from 23.93% to 28.63%, even as twofold responses fell from 777 to one. Of those, 298 were unexpected in 261210 and none in 261220.</p>""",
 )
 
 plot(
@@ -345,7 +384,7 @@ plot(
     "Erosion from unrounded event pairs",
     "Sediment delivery is the mass leaving the hillslope per metre of width. Both axes use the original positive values on logarithmic scales.",
     """<p>Compared with 261210, the flag rate fell in all four groups. The largest drop was for unburned Ksat changes, down 53.09 percentage points. On 132,342 shared pairs, twofold responses fell from 1,672 to 290.</p>
-     <p>Ksat changes accounted for 9,752 of 10,052 current flags. The median absolute change was 0.00428 kg/m. All 31 daily review candidates came from burned Ksat cases across 14 hills and 10 dates.</p>""",
+     <p>The unexpected share of sediment change fell from 20.99% to 1.53%. Ksat accounted for 9,752 of 10,052 current flags. All 31 daily review candidates came from burned Ksat cases across 14 hills and 10 dates.</p>""",
 )
 
 page(
@@ -376,6 +415,23 @@ page(
 <p class="note">The two middle rows make up the final population. The 132 control-only and 170 mutation-only positive deliveries are excluded. The largest change among the 480 additional flags was 0.0560 kg/m.</p>
 <p><b>Burned Hill 10, 23 January 1997.</b> Raising cover by 0.01 raised delivery about 49-fold, from 0.00000070 to 0.00003474 kg/m. Both amounts previously printed as zero. This large ratio adds very little sediment.</p>
 <p><b>Burned Hill 88, 17 January 2019.</b> Lowering Ksat by 1% reduced delivery from 9.772 to 9.009 kg/m. The 7.81% change was the largest absolute daily flag at 0.763 kg/m. Over three days the decrease was only 1.37%.</p>
+""",
+    "compact",
+)
+
+page(
+    "Magnitude of incongruence",
+    f"""
+<h1>How much change was unexpected?</h1>
+<p class="lede">Unexpected changes shrank for all three responses on shared pairs.</p>
+<p>Weight each pair by the absolute difference between mutation and control. The <b>weighted share</b> is the sum of these differences in the unexpected direction divided by their sum over all shared pairs. Ties carry zero weight. Even small changes count.</p>
+<img src="figures/magnitude-weighted.png" alt="Unexpected shares for 261210 and 261220 on shared pairs. Runoff {weighted_rates("runoff_mm")}, peak flow {weighted_rates("peak_mm_h")}, sediment delivery {weighted_rates("sediment_kg_m")}.">
+<figcaption>Each bar uses its own response’s 261210 total as the reference. The last column divides the orange portion by the full bar for that release. Values are calculated before rounding.</figcaption>
+<h2>Mean unexpected change per shared pair</h2>
+{magnitudes()}
+<p class="note">Means include zeros for ties and expected changes. The last three columns show shares of 261220’s unexpected change from the ten largest pairs, pairs reaching only the absolute threshold and pairs reaching both thresholds. The top ten can overlap either group.</p>
+<aside><b>Why the peak share rose.</b> Total peak change fell 88.6%, faster than the 86.4% fall in unexpected change. Of 261220’s unexpected change, 56.77% came from 3,501 pairs that reached 0.1 mm/h but fell short of 5%. The 98 pairs meeting both thresholds contributed just 2.09%.</aside>
+<p>Trials reuse controls and storms. These sums measure model sensitivity and cannot estimate watershed totals or prediction error.</p>
 """,
     "compact",
 )

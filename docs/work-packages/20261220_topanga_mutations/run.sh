@@ -33,6 +33,8 @@ bash build-sediment.sh "$w"
 "$py" figures.py "$w" plots
 "$py" effect_figure.py "$w" effects
 "$py" magnitude.py "$w" magnitude
+"$py" weights.py "$w" weights
+"$py" weighted_figure.py "$w" plot
 "$py" windows.py "$w" windows
 "$py" verify.py "$w"
 "$py" report.py

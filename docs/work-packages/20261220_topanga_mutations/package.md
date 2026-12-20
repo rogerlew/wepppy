@@ -1,6 +1,6 @@
 # Topanga hillslope mutations with WEPP-Forest 261220
 
-[Eight-page report](topanga-261220.pdf) · [HTML](report.html) · [Runoff](figures/runoff.png) · [Peak flow](figures/peakflow.png) · [Erosion](figures/erosion.png) · [Erosion effect sizes](figures/erosion-effects.png) · [Persistent events](tables/persistent-events.csv)
+[Nine-page report](topanga-261220.pdf) · [HTML](report.html) · [Runoff](figures/runoff.png) · [Peak flow](figures/peakflow.png) · [Erosion](figures/erosion.png) · [Erosion effect sizes](figures/erosion-effects.png) · [Magnitude comparison](figures/magnitude-weighted.png) · [Persistent events](tables/persistent-events.csv)
 
 All 1,368 histories gave byte-identical daily output across 261220 and the three 261219 builds. On dates eligible in both 261210 and 261220, the original peak flag rate rose from 25.64% to 33.26%. Ties increased by 15,893 while same-direction movements fell by 1,019. Larger unexpected peak responses fell from 1,292 to 98 on these same dates.
 
@@ -21,6 +21,20 @@ Retain the original directional screen, which counts both ties and changes in th
 | Sediment delivery | 195,366 | 10,052 | 0 | 31 | 11 |
 
 The last column uses daily release values. Apply both tests to the day and the centered three-day window, summing runoff and delivery and taking the maximum peak. Results span 86 distinct trial–date pairs. Of 71 peak responses, 48 involve burned Ksat trials. All 11 delivery responses involve burned Ksat trials on four dates. See pages 2–3 for the sensitivity analysis, event examples and interpretation limits. This study covers hourly hillslope peaks and sediment leaving the hillslope per unit width. It excludes the five-minute direct peak, gross detachment and watershed routing.
+
+## Magnitude-weighted incongruence
+
+Pages 4–6 compare flag rates and weighted shares by input and burn condition. Page 8 compares the amounts for the same eligible pairs. Weight each pair by the absolute difference between its mutation and control. Divide the sum in the unexpected direction by the sum in both directions. This gives ties zero weight, prevents opposing changes from cancelling and keeps small controls from dominating through ratios. The mean unexpected change divides the numerator by the full shared pair count. It retains the response units when the denominator of the weighted share changes.
+
+| Shared response | Pairs | Weighted share 261210 → 261220 | Mean unexpected change per pair 261210 → 261220 |
+| --- | ---: | ---: | ---: |
+| Runoff | 216,762 | 25.50% → 12.29% | 0.007790 → 0.002075 mm |
+| Peak flow | 195,180 | 23.93% → 28.63% | 0.039015 → 0.005317 mm/h |
+| Unrounded sediment delivery | 132,342 | 20.99% → 1.53% | 0.022748 → 0.001269 kg/m |
+
+Total peak movement fell 88.6%, faster than the 86.4% decline in unexpected movement. Of the unexpected peak movement in 261220, 56.77% came from 3,501 pairs reaching 0.1 mm/h but falling below 5%. The 98 pairs reaching both thresholds contributed 2.09%. Changes below both thresholds contributed 40.94% for peak, 84.07% for runoff and 75.28% for delivery. Small changes matter in aggregate even when individual cases have low priority for review. Repeated storms and controls preclude treating these sums as watershed totals or independent observations.
+
+[Weighted results](tables/weighted.csv) use cohort `261210` for the comparison above and `all` for each release’s own eligible pairs. Other named cohorts compare each previous executable with 261220. Select group `all` for totals. Families and scenario groups are overlapping breakdowns. The four threshold contributions partition unexpected change. The ten largest pairs can overlap any threshold group. [Largest unexpected changes](tables/largest-incongruent.csv) rank those pairs by absolute change, with signed mutation minus control in `delta` and their individual shares of the unexpected total in `contribution_pct`.
 
 ## Data guide
 
