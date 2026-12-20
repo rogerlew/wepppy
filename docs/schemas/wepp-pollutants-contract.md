@@ -2,7 +2,7 @@
 
 POL-01 · Operator approved 2026-12-19 UTC · Implemented and locally validated.
 
-This amendment governs the opt-in tracer list across the [Forest adapter](forest-native-contract.md), run page, prepared inputs, Omni and results. Keep routine requests, leases, authentication, execution budgets, queue topology and non-pollutant results unchanged. Preserve the existing boundaries of each owner. No new contrast objective, unsupported executable, daily hillslope or daily channel output is authorized.
+This amendment governs the opt-in tracer list across the [Forest adapter](forest-native-contract.md), run page, prepared inputs, Omni and results. Keep routine requests, leases, authentication, execution budgets, queue topology and non-pollutant results unchanged. Preserve the existing boundaries of each owner. No new contrast objective, unsupported executable, daily hillslope or daily channel pollutant output is authorized. The ordinary [sediment tables](forest-native-contract.md#routed-sediment-files) apply with and without pollutants.
 
 See [local acceptance and limitations](../work-packages/20261219_pollutants/artifacts/20261219_validation.md).
 
