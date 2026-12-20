@@ -1,6 +1,6 @@
 # wepp_runner/AGENTS.md
 
-**Forest development integration.** The [Forest native contract](../docs/schemas/forest-native-contract.md#installation-and-choices) takes precedence for its scope. For Rust, the approved public release and paired runtime checks replace Fortran build and library requirements. WEPP Exec and Config Builder offer wepp_forest_rs_261220 after both roles pass verification. Both Palouse Agriculture presets use it. The six WQ beta pairs are retired. The legacy aliases and non-WQ defaults are unchanged.
+**Forest development integration.** The [Forest native contract](../docs/schemas/forest-native-contract.md#installation-and-choices) takes precedence for its scope. For Rust, the approved public release and paired runtime checks replace Fortran build and library requirements. WEPP Exec and Config Builder offer wepp_forest_rs_261221 after both roles pass verification. Both Palouse Agriculture presets use it. The six WQ beta pairs are retired. The legacy aliases and non-WQ defaults are unchanged.
 
 > Agent guide for vendoring and maintaining WEPP binaries used by `wepp_runner`.
 

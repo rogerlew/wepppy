@@ -524,7 +524,7 @@ def test_native_contrast_finalization_failure_withholds_receipt(tmp_path, monkey
     loss.touch()
     _install_omni_module_stub(monkeypatch, run_contrast=lambda *args, **kwargs: str(child))
     omni = _ContrastOmniStub(tmp_path)
-    monkeypatch.setattr(omni_forest, "native", lambda _: True)
+    monkeypatch.setattr(omni_forest, "native", lambda _, **kwargs: True)
     monkeypatch.setattr(omni_forest, "binding", lambda *args: {})
     monkeypatch.setattr(omni_forest, "contrast_entry", lambda *args: {"loss": omni_forest.forest.file_identity(loss)})
 

@@ -810,5 +810,5 @@ def test_historical_contrast_uses_producer_after_engine_switch(tmp_path, monkeyp
     assert omni.contrasts_report().empty
     assert prior.read_bytes() == original
     omni._contrast_selection_mode = "stream_order"
-    monkeypatch.setattr(omni_forest, "contrast_status", lambda *_: "up_to_date")
+    monkeypatch.setattr(omni_forest, "contrast_status", lambda *_, **kwargs: "up_to_date")
     assert omni.contrasts_report()["control-contrast_v"].item() == 4.0

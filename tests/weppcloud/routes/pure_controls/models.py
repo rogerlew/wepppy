@@ -513,3 +513,18 @@ def test_postfire_model_header_and_conditional_upload_group(jinja_env: Environme
     assert '<div class="wc-summary-pane" data-pfdf-required aria-live="polite">' in rendered
     assert 'data-pfdf-dnbr-fields' in rendered
     assert rendered.index('data-pfdf-dnbr-fields') < rendered.index('data-pfdf-summary') < rendered.index('Design storm rainfall')
+
+
+@pytest.mark.routes
+def test_forest_available_source_preserves_retired_choice(jinja_env: Environment):
+    from wepp_runner.forest_release import MODEL, RELEASE
+    template = jinja_env.get_template("controls/wepp_pure_advanced_options/wepp_bin.htm")
+    retired = "wepp_forest_rs_261220"
+    args = dict(wepp=SimpleNamespace(wepp_bin=retired, multi_ofe=False, run_wepp_watershed=True),
+                forest_release=RELEASE, disabled_wepp_bin_options=[retired],
+                wepp_bin_options=[(retired, retired), (RELEASE, RELEASE)])
+    body = template.render(**args, available_forest_model=MODEL)
+    assert f'value="{retired}" selected disabled' in body
+    assert "Available model" in body and "Recorded model" not in body
+    assert MODEL["source_url"] in body and MODEL["source_doi"] in body
+    assert "Available model" not in template.render(**args, available_forest_model=None)

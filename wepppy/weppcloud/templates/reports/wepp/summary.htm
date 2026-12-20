@@ -1,6 +1,7 @@
 {% extends "reports/_base_report.htm" %}
 {% block report_title %}Loss summary{% endblock %}
 {% block report_content %}
+{% include "shared/forest_source.htm" %}
 {% macro render_scalar(value, units) -%}
   {% if value in (None, '') %}
     &mdash;

@@ -1,7 +1,9 @@
 # WEPP Exec version selection
 
-**Forest 261220 target inventory.** The [Forest native contract](../../schemas/forest-native-contract.md#installation-and-choices) takes precedence for its scope. For Rust, the approved public release and paired runtime checks replace Fortran build and library requirements. On Forest, choose `wepp_forest_rs_261220` in WEPP Exec or Config Builder. Both Palouse Agriculture presets use this pair. Saved 261219 and WQ beta choices remain visible for correction.
+**Forest 261221 inventory.** The [Forest native contract](../../schemas/forest-native-contract.md#installation-and-choices) takes precedence for its scope. For Rust, the approved public release and paired runtime checks replace Fortran build and library requirements. On Forest, choose `wepp_forest_rs_261221` in WEPP Exec or Config Builder. Both Palouse Agriculture presets use this pair. Saved 261220, 261219 and WQ beta choices remain visible for correction.
 
+
+Show the installed Forest choice with source and citation links separately from the recorded model in completed run summaries and reports. A saved retired choice needs explicit correction. See [run provenance](../../schemas/forest-native-contract.md#source-and-citation).
 
 On ordinary projects and manual WEPP-WQ projects, put WEPP Exec first in Advanced Options. Keep one binary field and the same saved selection. Identify the installed Rust choice by its exact ID. In the manual editor reflect the current form selection, including after a module toggle, and direct users to a compatible choice from the live list. Opening the editor or changing the field must never launch a run.
 

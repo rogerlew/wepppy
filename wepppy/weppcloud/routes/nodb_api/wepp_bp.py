@@ -11,6 +11,8 @@ import duckdb
 import pandas as pd
 import wepppy
 
+from wepp_runner.forest_release import recorded_model
+
 from .._common import *  # noqa: F401,F403
 
 from wepppy.nodb.single_input_policy import single_input_uploads_enabled
@@ -847,7 +849,9 @@ def report_wepp_results(runid, config):
     try:
         from wepppy.weppcloud.utils.query_cookie import fork_query_blocked
 
+        baseline = _resolve_output_scope() == "baseline"
         return render_template('controls/wepp_reports.htm',
+                               forest_model=recorded_model(Path(wd) / "wepp/output/interchange") if baseline else None,
                                climate=climate,
                                prep=prep,
                                runid=runid,
@@ -855,7 +859,7 @@ def report_wepp_results(runid, config):
                                run_results_title=run_results_title,
                                fork_query_blocked=fork_query_blocked(runid),
                                wepp_results_stale=wepp_results_stale,
-                               has_pollutants=(_resolve_output_scope() == "baseline"
+                               has_pollutants=(baseline
                                                and bool(pollutants.active(load_run_context(runid, config)))),
                                totalwatsed3_exists=totalwatsed3_exists,
                                totalwatsed2_exists=totalwatsed2_exists,
@@ -1059,6 +1063,8 @@ def report_wepp_run_summary(runid, config):
         subs_n += len(glob(_join(wd, 'wepp/output/*/*.pass.dat')))
 
     return render_template('reports/wepp_run_summary.htm', runid=runid, config=config,
+                           forest_model=(recorded_model(Path(wd) / "wepp/output/interchange")
+                                         if _resolve_output_scope() == "baseline" else None),
                            subs_n=subs_n,
                            ron=ron)
 
@@ -1145,6 +1151,7 @@ def report_wepp_loss(runid, config):
 
     return render_template(
         'reports/wepp/summary.htm',
+        forest_model=recorded_model(Path(wd) / "wepp/output/interchange") if output_scope == "baseline" else None,
         runid=runid,
         config=config,
         ron=ron,

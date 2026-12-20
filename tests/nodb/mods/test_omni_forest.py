@@ -105,10 +105,29 @@ def test_contrast_reuse_and_publication_cost(tmp_path, monkeypatch):
     loss = root / "wepp/output/interchange/loss_pw0.out.parquet"
     loss.parent.mkdir(parents=True)
     loss.touch()
+    (loss.parent / native.forest.DAILY).write_bytes(b"daily")
+    runs = root / "wepp/runs"
+    runs.mkdir()
+    (runs / "pw0.run.toml").write_text(
+        'schema = "wepp-forest-watershed-runfile-v1"\nyears = 1\n[[inputs.hillslopes_block]]\nhillslope_id = 1\n'
+    )
     bound = native.binding(ws, 1, "name")
     entry = native.contrast_entry(ws, 1, "name", bound, root)
     assert not native.contrast_completed(root)
     native.publish_contrast(root, entry)
+    from wepp_runner.forest_release import MODEL, recorded_model
+    assert recorded_model(loss.parent) == MODEL
+    daily = loss.parent / native.forest.DAILY
+    daily.write_bytes(b"changed")
+    assert not native.contrast_completed(root)
+    assert recorded_model(loss.parent) is None
+    daily.write_bytes(b"daily")
+    assert recorded_model(loss.parent) == MODEL
+    import json
+    import jsonpickle
+    second = native.contrast_entry(ws, 1, "name", native.binding(ws, 1, "name"), root)
+    raw = json.loads(jsonpickle.encode([entry, second]))
+    assert raw[0]["model"] == raw[1]["model"] == MODEL
     ws._contrast_dependency_tree = {"name": entry}
     with monkeypatch.context() as mp:
         mp.setattr(module, "_hash_file_sha1", lambda _: pytest.fail("unchanged sidecar reread"))
@@ -125,7 +144,18 @@ def test_contrast_reuse_and_publication_cost(tmp_path, monkeypatch):
     ws._contrast_output_tcr_out = not bound["options"]["tcr_out"]
     assert native.contrast_status(ws, 1, "name") == "needs_run"
     ws._contrast_output_tcr_out = bound["options"]["tcr_out"]
+    legacy = dict(entry, forest=dict(bound, release=native.forest.PREVIOUS_RELEASE))
+    native.forest._write(receipt, legacy)
+    assert not native.contrast_completed(root)
+    for key in ("model", "routed", "routed_identities", "trace_threshold_kg"):
+        legacy.pop(key)
+    native.forest._write(receipt, legacy)
+    ws._contrast_dependency_tree = {"name": legacy}
+    assert native.contrast_status(ws, 1, "name", historical=True) == "up_to_date"
+    assert native.contrast_status(ws, 1, "name") == "needs_run"
+    assert recorded_model(loss.parent) is None
     native.forest._write(state, {"attempt": "second"})
+    assert native.contrast_status(ws, 1, "name", historical=True) == "needs_run"
     assert native.contrast_status(ws, 1, "name") == "needs_run"
     with pytest.raises(ValueError, match="changed"):
         native.contrast_entry(ws, 1, "name", bound, root)

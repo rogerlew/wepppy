@@ -2310,7 +2310,7 @@ def test_native_unsupported_selection_before_mutation(monkeypatch, payload):
     from types import SimpleNamespace
     from wepppy.nodb.mods.omni import omni_forest
 
-    monkeypatch.setattr(omni_forest, "native", lambda _: True)
+    monkeypatch.setattr(omni_forest, "native", lambda _, **kwargs: True)
     omni = SimpleNamespace(contrast_output_plot_pw0=False)
     assert omni_routes._native_omni_conflict(omni, "run", payload).status_code == 400
 
@@ -2322,7 +2322,7 @@ def test_native_conflict_tracks_leaves_after_parent_exits(monkeypatch, job_key):
     from rq.job import Job
     from wepppy.nodb.mods.omni import omni_forest
 
-    monkeypatch.setattr(omni_forest, "native", lambda _: True)
+    monkeypatch.setattr(omni_forest, "native", lambda _, **kwargs: True)
     omni = SimpleNamespace(wd="/tmp/omni", contrast_output_plot_pw0=True)
     prep = SimpleNamespace(get_rq_job_id=lambda key: "parent" if key == job_key else None)
     monkeypatch.setattr(omni_routes.RedisPrep, "getInstance", lambda _: prep)
@@ -2346,3 +2346,42 @@ def test_native_conflict_tracks_leaves_after_parent_exits(monkeypatch, job_key):
     assert omni_routes._native_omni_conflict(omni, "run", payload, retry_key=job_key).status_code == 409
     pipe.execute.return_value = [b"finished", b"finished"]
     assert omni_routes._native_omni_conflict(omni, "run", payload) is None
+
+
+def test_retired_forest_omni_rejected_before_submission_or_reset(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    from wepppy.nodb.core import Wepp
+    from wepppy.nodb.mods.omni import omni_forest
+    from wepppy.nodb.mods.omni.omni_run_orchestration_service import OmniRunOrchestrationService
+
+    (tmp_path / "wepp.nodb").touch()
+    wepp = SimpleNamespace(wepp_bin="wepp_forest_rs_261220")
+    monkeypatch.setattr(Wepp, "getInstance", lambda _: wepp)
+    omni = SimpleNamespace(wd=str(tmp_path))
+    assert not omni_forest.native(omni)
+    for payload in (None, {}):
+        response = omni_routes._native_omni_conflict(omni, "run", payload)
+        assert response.status_code == 400 and b"installed WEPP Exec" in response.body
+    service = OmniRunOrchestrationService()
+    for action in (service.run_omni_scenarios, service.run_omni_contrasts):
+        with pytest.raises(ValueError, match="installed WEPP Exec"):
+            action(omni)
+    with pytest.raises(ValueError, match="installed WEPP Exec"):
+        omni_forest.execution_selection(wepp)
+
+    # Selecting the installed pair must not turn old passes into a new baseline.
+    from wepp_runner.forest_release import RELEASE
+    wepp.wepp_bin = RELEASE
+    sentinel = tmp_path / "_pups/omni/scenarios/burn/wepp/keep"
+    sentinel.parent.mkdir(parents=True)
+    sentinel.write_text("previous results")
+    state = omni_forest.forest._state(tmp_path)
+    state.parent.mkdir()
+    state.write_text('{"release":"wepp_forest_rs_261220","attempt":"old","completed":"old"}')
+    assert omni_forest.native(omni)
+    response = omni_routes._native_omni_conflict(omni, "run", None)
+    assert response.status_code == 400 and b"baseline" in response.body
+    for action in (service.run_omni_scenarios, service.run_omni_contrasts):
+        with pytest.raises(ValueError, match="baseline"):
+            action(omni)
+    assert sentinel.read_text() == "previous results"

@@ -8,11 +8,33 @@ import os
 from pathlib import Path
 import subprocess
 
-RELEASE = "wepp_forest_rs_261220"
-EXECUTABLE_SHA = "52fd021e2f495229225ddef0f57132bc2a25279045089a8355992c48d8a03118"
+PREVIOUS_RELEASE = "wepp_forest_rs_261220"
+RELEASE = "wepp_forest_rs_261221"
+EXECUTABLE_SHA = "a91be388edbbba1c7a13573a3975da9a6392a6e904f6d6b1e66bbe74e98a6149"
 SIDECARS = {
-    RELEASE: "ad3f3ecf3a62b0069f14816896fb87040bb29d105108b7ae8f8e992725569bde",
-    RELEASE + "_hill": "a5aea9a1c01122a431f282e63fc9a002ca1334d3ed428953cf05c847630e2305",
+    RELEASE: "2420e39c97644cfa3f5bc1174b4b822fc3db4c316d1ef03638b3e8594b10cd38",
+    RELEASE + "_hill": "225acec1f11fda1011cd5fce55617acad11672653c54d06ae165d6221883e29e",
+}
+NOTICES = {
+    RELEASE + "_release_notes.md": "3297d6ee08cd7de7c30425a90c5e664c1c980476b23792967a67473b47fe1eb2",
+    RELEASE + "_SOURCE.txt": "e3730c057e2a051c84ea20d2163da39ff23a8b45798697c4cf8dec0cb7838977",
+}
+# Preserve published identities independently of the installed files. Project
+# receipts may select a known citation but can never supply a hyperlink.
+MODEL = {
+    "source_tag": RELEASE,
+    "package_version": "1.3.2",
+    "source_commit": "68f562e33b2a3d85806628cc7fb056eae4a0d7b7",
+    "source_doi": "10.5281/zenodo.25455425",
+    "source_url": ("https://github.com/wepp-in-the-woods/wepp-forest-rs/releases/download/"
+                   "wepp_forest_rs_261221/wepp_forest_rs_261221_source.tar.gz"),
+    "source_sha256": "a0e541849a156c8de065d3634d30d095c199cd8469128b7a1f8ab4d93ab3ec93",
+    "license": "AGPL-3.0-only",
+    "target": "x86_64-unknown-linux-gnu",
+    "roles": {
+        "watershed": {"binary_name": RELEASE, "sha256": EXECUTABLE_SHA},
+        "hillslope": {"binary_name": RELEASE + "_hill", "sha256": EXECUTABLE_SHA},
+    },
 }
 SCHEMAS = {role: f"wepp-forest-{role}-runfile-v1" for role in ("hillslope", "watershed")}
 
@@ -26,9 +48,9 @@ def digest(path: Path) -> str:
 
 def verify_files(directory: Path) -> dict:
     """Verify both roles and exact final metadata before inspecting dynamic libraries."""
-    notes = directory / (RELEASE + "_release_notes.md")
-    if notes.is_symlink() or digest(notes) != "f7c6f40a7d0412f077e0bf8a8a215ad0a6fa022c85ca44f9740e673972c9d7c7":
-        raise ValueError("Forest operator notes do not match the published release")
+    for name, expected in NOTICES.items():
+        if digest(directory / name) != expected:
+            raise ValueError(f"Forest notice does not match the published release: {name}")
     for name, expected in SIDECARS.items():
         path = directory / name
         sidecar = directory / (name + ".json")
@@ -58,7 +80,7 @@ def installed(directory: Path) -> bool:
     """Cache discovery only while the installed roles and metadata are unchanged."""
     import logging
     try:
-        names = [*SIDECARS, *(name + ".json" for name in SIDECARS), RELEASE + "_release_notes.md"]
+        names = [*SIDECARS, *(name + ".json" for name in SIDECARS), *NOTICES]
         stats = [(directory / name).lstat() for name in names]
         identity = tuple((s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns) for s in stats)
         return _verified_inventory(directory, identity)
@@ -73,3 +95,36 @@ def installed(directory: Path) -> bool:
 def _verified_inventory(directory: Path, identity: tuple) -> bool:
     verify_pair(directory)
     return True
+
+
+def recorded_model(tables: Path, *, publishing=False) -> dict | None:
+    """Resolve only the local publication in the authorized project's interchange."""
+    from .wepp_rs_runner import file_identity, sediment_current
+
+    base = tables.parent.parent
+    if (base.name != "wepp" or tables.parent.name != "output" or tables.name != "interchange"
+            or any(p.is_symlink() for p in (base, tables.parent, tables))):
+        return None
+    contrast = base.parent.parts[-4:-1] == ("_pups", "omni", "contrasts")
+    receipt = base / ("forest-contrast.json" if contrast else "forest-generation.json")
+    loss = tables / "loss_pw0.out.parquet"
+    try:
+        # Receipts include per-hill input inventories. Bound optional report
+        # reads even for a malformed restored project, and never parse devices.
+        if file_identity(receipt)[2] > 128 * 1024 * 1024:
+            return None
+        data = json.loads(receipt.read_bytes())
+        release = data["forest"]["release"] if contrast else data["release"]
+        if release != MODEL["source_tag"] or data.get("model") != MODEL:
+            return None
+        if contrast:
+            if data["loss"] != file_identity(loss):
+                return None
+        else:
+            if not data["publication"] or not data["attempt"] or not (publishing or data.get("completed")):
+                return None
+            if digest(loss) != data["routed"][loss.name]:
+                return None
+        return MODEL if sediment_current(tables, data) else None
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, RecursionError, OverflowError):
+        return None

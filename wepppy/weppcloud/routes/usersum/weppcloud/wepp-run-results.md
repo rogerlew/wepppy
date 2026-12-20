@@ -19,6 +19,14 @@ have changed, the page shows progress while WEPPcloud builds a new report.
 If the results change again while the report is being built, wait for WEPP
 to finish and reopen the report.
 
+## Identify the model and trace sediment
+
+For a completed WEPP-Forest 1.3.2 run, use **Recorded model** in Run Results to cite the version and download the source. **Available model** in WEPP Exec describes a choice for the next run. An older result may have no citation. In Browse, keep `wepp/forest-generation.json` (or `wepp/forest-contrast.json` for an Omni contrast) and `wepp/output/interchange/README.md` with the data.
+
+In `wepp/output/interchange/`, open `sediment.channel.daily.parquet` for the daily channel budget in dry kilograms. Use the last bed stock for a period. Adding exports from connected channels can count the same sediment twice. Daily routing leaves bed pickup and storage blank.
+
+Prepared runs with hillslope tracing also include `sediment_delivery.hill.parquet`. It reports each hill’s contribution in the year sediment reaches the outlet. Older deposits can make a delivery ratio greater than one. A blank ratio means its denominator was zero. A positive threshold omits small source events and can turn small contributions into zeros. Tracing is off by default because carrying sediment sources through long histories can take substantial time and memory. See the [measurements and examples](https://github.com/wepp-in-the-woods/wepp-forest-rs/blob/a0bfd60047d01c1cbd59eea0e55fb3c4263be058/release/wepp_forest_rs_261221_release_notes.md).
+
 ## How To Use This Page
 
 The Run Results surface usually groups links into four families:

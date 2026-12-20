@@ -1037,8 +1037,11 @@ def _native_omni_conflict(omni, runid, contrast_options=None, *, retry_key=None)
     from rq.exceptions import NoSuchJobError
     from wepppy.nodb.mods.omni.omni_forest import native
 
-    if not native(omni):
-        return None
+    try:
+        if not native(omni, execution=True):
+            return None
+    except ValueError as exc:
+        return error_response(str(exc), status_code=400)
     if contrast_options is not None:
         key = "omni_contrast_output_plot_pw0"
         try:

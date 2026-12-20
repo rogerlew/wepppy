@@ -20,6 +20,11 @@ HILLSLOPE_DOC_ORDER: List[Tuple[str, str]] = [
 ]
 
 WATERSHED_DOC_ORDER: List[Tuple[str, str]] = [
+    ("sediment.channel.daily.parquet",
+     "Daily dry sediment by channel (kg). Sum transfers, take the last bed stock. Daily routing leaves pickup and stock null."),
+    ("sediment_delivery.hill.parquet",
+     "Annual outlet delivery by source hill and delivery year. Stored sediment can raise ratios above one. "
+     "A positive event threshold gives lower bounds."),
     ("chan.out.parquet", "Peak discharge report for watershed channels (chan.out)."),
     ("chanwb.parquet", "Daily channel routing water balance."),
     ("chnwb.parquet", "Channel OFE water balance (chnwb.txt)."),
@@ -121,19 +126,36 @@ def _summarize_file(parquet_path: Path, description: str) -> str:
         schema = source.schema_arrow
         batch = next(source.iter_batches(batch_size=MAX_SAMPLE_ROWS), None)
         table = pa.Table.from_batches([] if batch is None else [batch], schema=schema)
+    if parquet_path.name == "sediment_delivery.hill.parquet":
+        cutoff = (schema.metadata or {}).get(b"hillslope_event_threshold_kg")
+        if cutoff is not None:
+            description += f" Event threshold in kg: {float(cutoff)}."
     header = f"### `{parquet_path.name}`\n\n{description}\n\n"
     schema_md = _schema_markdown(schema)
     preview_md = _table_preview_markdown(table)
     return f"{header}{schema_md}\n\nPreview:\n\n{preview_md}\n"
 
 
-def generate_interchange_documentation(interchange_dir: Path | str, to_readme_md: bool = True) -> str:
+def generate_interchange_documentation(interchange_dir: Path | str, to_readme_md: bool = True, *,
+                                       forest_contrast: bool = False) -> str:
     base = Path(interchange_dir)
     if not base.exists():
         raise FileNotFoundError(base)
 
     sections: List[str] = ["# Interchange Documentation\n"]
 
+    from wepp_runner.forest_release import MODEL, recorded_model
+
+    # A fresh contrast is documented between native validation and receipt publication.
+    model = MODEL if forest_contrast else recorded_model(base, publishing=True)
+    if model:
+        sections.append(
+            f"## WEPP-Forest {model['package_version']} ({model['source_tag']})\n\n"
+            f"[Cite this version](https://doi.org/{model['source_doi']}) · "
+            f"[Corresponding Source with locked dependencies]({model['source_url']})\n\n"
+            f"{model['license']}. Follow `offline-build/README.txt` in the archive. "
+            f"Source commit `{model['source_commit']}`. Archive SHA-256 `{model['source_sha256']}`.\n"
+        )
     manifest_version = read_version_manifest(base)
     if manifest_version is None:
         version_text = f"unknown (manifest missing; documentation generator {INTERCHANGE_VERSION})"

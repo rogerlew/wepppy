@@ -40,7 +40,7 @@ def test_palouse_snapshot_initializes_required_controllers(tmp_path, monkeypatch
     keys = [*range(231, 237), *range(241, 253)]
     assert {options[str(key)] for key in keys} == expected
     wepp = Wepp.getInstance(wd)
-    assert wepp.wepp_bin == "wepp_forest_rs_261220"
+    assert wepp.wepp_bin == "wepp_forest_rs_261221"
     assert wepp.multi_ofe is multi_ofe
     assert Soils.getInstance(wd).ksflag == 1
     with ron.locked():
@@ -86,7 +86,7 @@ def test_saved_palouse_beta3_requires_a_paired_rerun(tmp_path):
                        None, None, tmp_path, "", None)
 
 
-@pytest.mark.parametrize("binary", ["wepp_forest_rs_261220"])
+@pytest.mark.parametrize("binary", ["wepp_forest_rs_261221"])
 def test_palouse_rejects_an_interchange_without_gregorian_exports(tmp_path, binary, monkeypatch):
     from types import SimpleNamespace
     from wepppy.nodb.mods.weppwq.palouse import prepare_inputs

@@ -1,0 +1,10 @@
+{% if forest_model is defined and forest_model %}
+  <p class="wc-text-muted">
+    {{ 'Available model' if installed_choice | default(false) else 'Recorded model' }}
+    <strong>WEPP-Forest {{ forest_model.package_version }}</strong>
+    (<code>{{ forest_model.source_tag }}</code>) ·
+    <a href="https://doi.org/{{ forest_model.source_doi }}">Cite this version (Zenodo)</a> ·
+    <a href="{{ forest_model.source_url }}">Download Corresponding Source with dependencies</a>
+    ({{ forest_model.license }})
+  </p>
+{% endif %}

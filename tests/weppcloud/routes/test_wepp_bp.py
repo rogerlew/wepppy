@@ -1941,3 +1941,41 @@ def test_native_results_do_not_serve_old_soil_loss_raster(wepp_client, monkeypat
     assert response.status_code == 404
     assert "unavailable" in response.get_json()["error"]["message"]
     assert (run_dir / "loss.WGS.tif").read_bytes() == b"old"
+
+
+def test_recorded_forest_model_uses_only_matching_local_publication(wepp_client):
+    import json
+    from wepp_runner.forest_release import MODEL, RELEASE, digest
+
+    client, controller, root = wepp_client
+    client.application.template_folder = str(Path(wepp_module.__file__).parents[2] / "templates")
+    controller.getInstance(root).wepp_bin = "wepp_260430"
+    tables = Path(root) / "wepp/output/interchange"
+    tables.mkdir(parents=True)
+    state = Path(root) / "wepp/forest-generation.json"
+    loss = tables / "loss_pw0.out.parquet"
+    daily = tables / "sediment.channel.daily.parquet"
+    loss.write_bytes(b"out")
+    daily.write_bytes(b"sediment")
+    data = dict(model=MODEL, attempt="a", publication="p", release=RELEASE, completed="done",
+                trace_threshold_kg=None, routed_identities={},
+                routed={loss.name: digest(loss), daily.name: digest(daily)})
+    url = f"/runs/{RUN_ID}/{CONFIG}/report/wepp/run_summary/"
+
+    def view(suffix=""):
+        response = client.get(url + suffix)
+        assert response.status_code == 200
+        assert "Hillslopes Ran" in response.text
+        assert "example.invalid" not in response.text
+        return response.text
+
+    assert "Recorded model" not in view()
+    for value in ("", "[]", "{", '{"release":"wepp_forest_rs_261220"}',
+                  json.dumps(dict(data, model=dict(MODEL, source_url="https://example.invalid/forged")))):
+        state.write_text(value)
+        assert "Recorded model" not in view()
+    state.write_text(json.dumps(data))
+    assert MODEL["source_url"] in view() and MODEL["source_doi"] in view()
+    assert "Recorded model" not in view("?output_scope=roads")
+    loss.write_bytes(b"superseded")
+    assert "Recorded model" not in view()

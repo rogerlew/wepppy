@@ -91,6 +91,7 @@ from tests.weppcloud.routes.pure_controls.models import (
     test_rangeland_cover_control_renders_modes_defaults_and_build,
     test_wepp_control_renders_core_run_and_lifecycle_contract,
     test_wepp_exec_latest_only_renders_as_a_saved_value,
+    test_forest_available_source_preserves_retired_choice,
     test_pmet_advanced_template_renders_payload_and_routine_contract,
     test_revegetation_advanced_template_renders_cover_transform_contract,
     test_treatments_control_renders_selection_upload_and_build_contract,

@@ -24,7 +24,7 @@ for bin in "$@"; do
   sha256sum "${bin}"
   forest=false
   case "${bin##*/}" in
-    wepp_forest_rs_261220|wepp_forest_rs_261220_hill)
+    wepp_forest_rs_261221|wepp_forest_rs_261221_hill)
       # Verify the complete published pair before running ldd or granting the exception.
       if ! python3 -I -c 'import sys; from pathlib import Path
 sys.path.insert(0, sys.argv[1])

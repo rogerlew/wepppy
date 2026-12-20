@@ -27,6 +27,7 @@
       {% set is_single_storm_batch = climate.climate_mode | default(-1) | int == 14 %}
       <section class="wc-stack">
         <h4 class="wc-heading wc-heading--sm">WEPP Results</h4>
+        {% include "shared/forest_source.htm" %}
         {% if is_single_storm %}
           <div class="wc-alert wc-alert--warning" role="alert" aria-live="assertive">
             <p class="wc-alert__body">

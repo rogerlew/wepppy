@@ -1,20 +1,49 @@
 """Native execution for Omni children. Forest owns simulation and pass decoding."""
 from __future__ import annotations
 
+from copy import deepcopy
 import json
 import os
 from pathlib import Path
 import shutil
 import uuid
 
+from wepp_runner.wepp_rs_runner import sediment_current
+from wepp_runner.forest_controls import read_watershed, trace_threshold
 from wepppy.nodb.core import forest, pollutant_deck
 
 
-def native(omni):
+def execution_selection(wepp):
+    """Never let a retired Rust pair fall through to destructive Fortran preparation."""
+    binary = getattr(wepp, "wepp_bin", None)
+    if isinstance(binary, str) and binary.startswith("wepp_forest_rs_"):
+        if not forest.selected(wepp):
+            raise ValueError("Choose an installed WEPP Exec release before running Omni.")
+        forest.require_installed(wepp)
+        return True
+    return False
+
+
+def native(omni, *, execution=False):
     from wepppy.nodb.core import Wepp
 
     wd = getattr(omni, "wd", None)
-    return bool(wd and (Path(wd) / "wepp.nodb").is_file() and forest.selected(Wepp.getInstance(wd)))
+    if not wd or not (Path(wd) / "wepp.nodb").is_file():
+        return False
+    wepp = Wepp.getInstance(wd)
+    if not execution:
+        return forest.selected(wepp)
+    if not execution_selection(wepp):
+        return False
+    # A corrected selector alone cannot upgrade the parent's passes. Check
+    # the receipt before a batch can skip a child or a leaf can reset one.
+    try:
+        baseline = forest._read(forest._state(wd))
+        if baseline.get("completed"):
+            return True
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError) as exc:
+        raise ValueError("Run the baseline with the selected WEPP Exec release before running Omni.") from exc
+    raise ValueError("Finish the Forest baseline before running Omni.")
 
 
 def child_root(wd, kind, name=None):
@@ -116,26 +145,42 @@ def binding(omni, index, name, *, previous=None):
 def contrast_completed(wd, *, expected=None):
     base = Path(wd) / "wepp"
     try:
-        saved = json.loads((base / "forest-contrast.json").read_bytes())
+        receipt = base / "forest-contrast.json"
+        tables = base / "output/interchange"
+        if any(path.is_symlink() for path in (base, tables.parent, tables)):
+            return False
+        forest.file_identity(receipt)
+        saved = json.loads(receipt.read_bytes())
         if expected is not None and saved != expected:
             return False
-        return saved["loss"] == forest.file_identity(base / "output/interchange/loss_pw0.out.parquet")
-    except (OSError, ValueError, KeyError, TypeError):
+        release = saved["forest"]["release"]
+        if release == forest.RELEASE:
+            if saved.get("model") != forest.MODEL or not sediment_current(tables, saved):
+                return False
+        elif release != forest.PREVIOUS_RELEASE or any(k in saved for k in ("model", "routed", "trace_threshold_kg")):
+            return False
+        return saved["loss"] == forest.file_identity(tables / "loss_pw0.out.parquet")
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError, OverflowError):
         return False
 
 
-def contrast_status(omni, index, name):
+def contrast_status(omni, index, name, *, historical=False):
     entry = omni.contrast_dependency_tree.get(name, {})
     try:
         root = child_root(omni.wd, "contrasts", str(index))
-        if "forest" not in entry or entry["forest"] != binding(omni, index, name, previous=entry):
+        if "forest" not in entry:
+            return "needs_run"
+        current = binding(omni, index, name, previous=entry)
+        if historical and entry["forest"].get("release") == forest.PREVIOUS_RELEASE:
+            current["release"] = forest.PREVIOUS_RELEASE
+        if entry["forest"] != current:
             return "needs_run"
         status = omni._load_contrast_run_status(index)
         if status and status.get("status") != "completed":
             return "needs_run"
         if not contrast_completed(root, expected=entry):
             return "needs_run"
-    except (OSError, ValueError):
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
         return "needs_run"
     return "up_to_date"
 
@@ -165,7 +210,6 @@ def _selected_passes(mapping, sources, topaz_ids):
 
 def prepare_contrast(omni, keys, mapping, options):
     """Resolve and validate the selection before resetting the child."""
-    from wepp_runner.forest_controls import read_watershed
     from wepppy.nodb.core import Wepp
 
     if options.get("plot_pw0"):
@@ -285,7 +329,7 @@ def route_contrast(wepp, prepared, options, workers):
         runner.contrast()
     if any(forest.file_identity(p) != identity for p, identity in passes.items()):
         raise ValueError("Selected pass changed while routing")
-    generate_interchange_documentation(str(runner.output / "interchange"))
+    generate_interchange_documentation(str(runner.output / "interchange"), forest_contrast=True)
 
 
 def contrast_entry(omni, index, name, expected, wd):
@@ -295,7 +339,19 @@ def contrast_entry(omni, index, name, expected, wd):
     if index > len(names) or names[index - 1] != name or binding(current, index, name) != expected:
         raise ValueError("Omni sources or selection changed during routing")
     base = Path(wd) / "wepp"
-    details = {}
+    threshold = trace_threshold(read_watershed(base / "runs"))
+    tables = base / "output/interchange"
+    hashes, identities = {}, {}
+    for name in (forest.DAILY, forest.ANNUAL):
+        if name == forest.ANNUAL and threshold is None:
+            continue
+        path = tables / name
+        identities[name] = forest.file_identity(path)
+        hashes[name] = forest.digest(path)
+    # Parent NoDb uses jsonpickle. Each entry must remain self-contained in
+    # its raw JSON for comparison with the child receipt during ZIP restore.
+    details = {"model": deepcopy(forest.MODEL), "trace_threshold_kg": threshold,
+               "routed": hashes, "routed_identities": identities}
     manifest = base / "forest-contrast-pollutants.json"
     if manifest.exists() or (base / "output/interchange/pollutant.outlet.parquet").exists():
         forest.file_identity(manifest)
@@ -309,8 +365,7 @@ def contrast_entry(omni, index, name, expected, wd):
 
 
 def publish_contrast(wd, entry):
-    if entry.get("tracers"):
-        forest.refresh_interchange(wd)
+    forest.refresh_interchange(wd)
     forest._write(Path(wd) / "wepp/forest-contrast.json", entry)
 
 
