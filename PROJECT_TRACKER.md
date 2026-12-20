@@ -1,4 +1,4 @@
-Active — [WEPP-Forest 1.3.3 integration](docs/work-packages/20261220_forest_133_integration/package.md). Verify sediment declarations and preserve citations.
+Verified locally — [WEPP-Forest 1.3.3 integration](docs/work-packages/20261220_forest_133_integration/package.md). Both roles advertise sediment tracing. Completed runs retain their original citations.
 
 Verified locally — [WEPP-Forest 1.3.2 integration](docs/work-packages/20261220_forest_132_integration/package.md). Paired source, run citations and sediment publication. [PR 866](https://github.com/rogerlew/wepppy/pull/866).
 

@@ -9,13 +9,15 @@ Both roles of the current Forest engine should advertise the three sediment capa
 ## Progress
 
 - [x] 2026-12-20 19:01 UTC. Confirmed native qualification and mapped historical readers.
-- [ ] Publish source, verify the archived version and qualify final downloads.
-- [ ] Review the contract, install and verify both roles and test receipt compatibility.
-- [ ] Validate, review and integrate the change. Keep deployment separate.
+- [x] Publish source, verify the archived version and qualify final downloads.
+- [x] Review the contract, install and verify both roles and test receipt compatibility.
+- [x] 2026-12-20 19:25 UTC. Verified local integration and closed both reviews. Track repository checks and remote integration on the pull request.
 
 ## Surprises & Discoveries
 
 261220 precedes run citations. 261221 already records a model and sediment tables. Treating both as one legacy format would discard provenance.
+
+Direct project, batch and culvert paths can clean before prep. Reject retired selections and unavailable pairs at that first mutation boundary. A stale positional-only job can also invalidate prior AgFields state.
 
 ## Decision Log
 
@@ -51,6 +53,6 @@ No additional services or dependencies. Keep exchange schemas, controls and perm
 
 ## Outcomes & Retrospective
 
-Qualification underway. No live deployment.
+Published and verified 1.3.3, completed local integration and checked historical citations. Preserve the original 1.3.2 receipts and measure actual outputs separately from declared capabilities. See the [validation record](../../artifacts/20261220_validation.md). No live deployment.
 
-Initial plan records the version-specific receipt difference and release sequence.
+December 20 revision records the direct cleanup findings, completed reviews and local evidence.
