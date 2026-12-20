@@ -1,21 +1,22 @@
 # WEPPcloud stack
 
-> Draft based on the local repositories under `~/src`, inspected 2026-09-15.
-> This is a source-level map, not a verification of the versions deployed on a server.
+> This source map builds on the September 2026 inspection. The December 2026
+> update covers the Rust WEPP-Forest engine and its integration with WEPPpy.
+> Check each deployment separately for its installed versions.
 
 ## Overview
 
 WEPPcloud turns terrain, soil, vegetation, climate, and management data into
 Water Erosion Prediction Project (WEPP) simulations and browsable results.
-The stack combines a Python web application and workflow engine, Rust terrain
-and data-processing components, a Python soil-property model, and Fortran
-terrain-processing, climate-generation, and simulation executables.
+WEPPpy coordinates the web application and model runs. Python, Rust, and
+Fortran tools prepare terrain, soil, and climate inputs. The selected Fortran
+or Rust WEPP engine simulates hillslopes and routes water and sediment through
+the watershed.
 A separate bootstrap repository supports running
 downloaded projects on a personal computer.
 
-The ten repositories have different integration boundaries: Python imports,
-command-line executables, generated files, and downloadable project bundles.
-They are integrated as libraries, tools, model engines, and clients.
+The repositories below work together through Python imports, command-line
+executables, generated files, and downloadable project bundles.
 
 | Repository | Role | How WEPPcloud uses it |
 | --- | --- | --- |
@@ -26,15 +27,15 @@ They are integrated as libraries, tools, model engines, and clients.
 | `peridot` | Converts delineated terrain into an explicit watershed graph and WEPP slope inputs | WEPPpy launches vendored command-line binaries and consumes their files |
 | `rosetta` | Estimates soil hydraulic properties from soil measurements | Imported by the soil-building code |
 | `jimf-cligen532` | CLIGEN 5.32-family Fortran climate generator, source and executables | WEPPpy's CLIGEN wrapper runs a selected bundled executable with station parameters to produce WEPP `.cli` climate inputs |
-| `wepp-forest` | Forest-oriented WEPP simulation source and releases | Compiled executables are vendored into WEPPpy and selected by the runner |
+| `wepp-forest` | Fortran implementation of WEPP-Forest | Compiled executables are vendored into WEPPpy and selected by the runner |
+| [`wepp-forest-rs`](https://github.com/wepp-in-the-woods/wepp-forest-rs) | Open-source Rust implementation of WEPP-Forest | WEPPpy runs the hillslope and watershed executables with TOML controls and reads native Parquet results |
 | `wepp-forest-revegetation` | Separate WEPP variant with vegetation-recovery and soil-conductivity behavior | Supplies a specialized model lineage; the desktop bootstrap explicitly supports a revegetation executable |
 | `wepppy-win-bootstrap` | Downloads and executes prepared WEPPcloud projects locally | Consumes exported projects and runs bundled model binaries outside the server stack |
 
 ## Relationships at a glance
 
-Arrows below describe calls or artifact transfers. The model boxes represent
-compiled releases from the source repositories; workers do not compile Fortran
-for each project.
+Arrows show calls or artifact transfers. For each server run, WEPPpy selects
+one of the compiled model releases based on the project’s WEPP Exec setting.
 
 ```mermaid
 flowchart TD
@@ -54,8 +55,10 @@ flowchart TD
     CG -->|WEPP .cli climate files| P
     P <--> N[wepppyo3: Python-callable Rust routines]
     P --> I[WEPP input files and run controls]
-    I --> F[Selected WEPP executable: wepp-forest or compatible variant]
+    I -->|Fortran| F[wepp-forest or compatible variant]
+    I -->|Rust| RS[wepp-forest-rs]
     F --> O[Model outputs]
+    RS -->|Native Parquet| O
     O --> X[wepppy and wepppyo3: interchange and reports]
     X --> V[Query engine, maps, reports, downloads]
     V --> U
@@ -272,6 +275,26 @@ Sources: [model README](https://github.com/wepp-in-the-woods/wepp-forest/blob/we
 [runner implementation](../wepp_runner/wepp_runner.py), and
 [prompt/capability contract](../wepp_runner/README.md#watershed-prompt-contracts-legacy-vs-modern-binaries).
 
+### wepp-forest-rs — Rust simulation engine
+
+[wepp-forest-rs](https://github.com/wepp-in-the-woods/wepp-forest-rs) is the open-source
+Rust implementation of WEPP-Forest for watershed hydrology and erosion modeling.
+For a supported project, select the
+Rust release in **WEPP Exec**. When switching engines, rerun the hillslopes
+and watershed together so the watershed reads passes from the selected release.
+
+WEPPpy writes a TOML control file for each hillslope and one for the watershed.
+The hillslope batch writes binary pass files (`H*.hbp`). The watershed reads
+those passes and routes runoff and sediment through connected channels.
+Both stages write Parquet tables directly to `wepp/output/interchange/`.
+
+WEPPpy vendors the [published release](https://github.com/wepp-in-the-woods/wepp-forest-rs/releases)
+and [verifies both executables](../wepp_runner/forest_release.py) against
+their metadata before use. The [Forest runner](../wepp_runner/wepp_rs_runner.py)
+sets a [6 GiB pass budget](adrs/ADR-0185-forest-pass-memory.md) for each
+watershed. See the [Forest native contract](schemas/forest-native-contract.md)
+for supported configurations and output checks.
+
 ### wepp-forest-revegetation — specialized model variant
 
 This separate Fortran source tree contains changes associated with vegetation
@@ -331,8 +354,8 @@ Sources: [desktop README](https://github.com/rogerlew/wepppy-win-bootstrap/blob/
 | Delineate terrain | WBT or another configured backend | Flow directions, channel network, hillslope/watershed rasters |
 | Abstract watershed | Peridot, invoked by WEPPpy | Slope profiles, topology, hillslope/channel tables and manifest |
 | Build model inputs | WEPPpy, Rosetta, selected native helpers | `.slp`, `.sol`, `.cli`, `.man`, routing and auxiliary inputs |
-| Run hillslopes and watershed | WEPPpy runner and selected Fortran release | Hillslope pass files, water balance, runoff, erosion and routing outputs |
-| Convert and publish results | WEPPpy and required wepppyo3 interchange | Parquet interchange, query catalogs, maps, reports and exports |
+| Run hillslopes and watershed | WEPPpy runner and selected Fortran or Rust release | Hillslope pass files, water balance, runoff, erosion and routing outputs |
+| Process and publish results | WEPPpy and wepppyo3 | Parquet interchange, query catalogs, maps, reports and exports |
 | Re-run locally, when requested | Windows bootstrap and bundled executable | Local simulation logs and model outputs from exported inputs |
 
 The canonical server run root is `/wc1/runs/`, conventionally
@@ -346,7 +369,7 @@ results are project records. Their visibility and archive behavior follow the
 
 ## Services surrounding the scientific components
 
-The ten repositories sit within a larger service topology. The following
+These repositories sit within a larger service topology. The following
 groups are visible in [development Compose](../docker/docker-compose.dev.yml);
 deployment presets determine which services run on a particular host.
 
@@ -367,7 +390,7 @@ deployment presets determine which services run on a particular host.
 | `webpush` | Optional Compose profile containing a placeholder service; no notification implementation is established by this definition |
 
 Scientific data collections, additional climate tools, GDAL/PROJ, and optional model
-integrations also sit outside the ten-repository list. This document maps the
+integrations also sit outside this repository list. This document maps the
 requested repositories and their service context; the Compose files and module
 contracts carry the exhaustive configuration for each deployment.
 
@@ -635,12 +658,11 @@ blanket permission for production mutations.
 
 ## wepp-forest release and vendoring
 
-The WEPP model release workflow is agent-driven CI/CD: a coding agent follows
-the repository playbooks to build a candidate, execute quality gates, retain
-evidence, and promote the validated executables into WEPPpy. The repeatable
-build and test scripts supply automation; the agent coordinates the cross-repo
-release and handoff. This is distinct from the GitHub workflow that subsequently
-builds and publishes the WEPPcloud container image.
+For the Fortran engine, a coding agent follows the repository playbooks
+to build a candidate, run automated checks, retain evidence, and promote
+the validated executables into WEPPpy. A separate GitHub workflow builds
+and publishes the WEPPcloud container image. For the Rust engine, follow
+the [Forest installation contract](schemas/forest-native-contract.md#installation-and-choices).
 
 The authoritative instructions are
 [wepp-forest/AGENTS.md](https://github.com/wepp-in-the-woods/wepp-forest/blob/wepp_260430_negmeltfix_comparator/AGENTS.md),
@@ -828,6 +850,14 @@ The [test matrix](https://github.com/wepp-in-the-woods/wepp-forest/blob/wepp_260
 `wepp` and `wepp_hill`, model smoke checks, and pytest according to change type.
 These checks require compatible compiled binaries and the specified run fixtures.
 
+### wepp-forest-rs
+
+The [native integration tests](https://github.com/wepp-in-the-woods/wepp-forest-rs/blob/wepp_forest_rs_261220/tests/parquet.rs)
+exercise leap-year routing, tributary confluences, and output consistency
+across worker counts. [WEPPpy runner tests](../tests/wepp_runner/test_forest_runner.py)
+exercise the vendored pair, watershed-only reruns, and Omni contrasts that
+reuse hillslope passes.
+
 ### wepp-forest-revegetation
 
 No automated test suite or dedicated regression harness was found in this
@@ -861,7 +891,8 @@ as [CLIGEN WC1 parity](../tests/climate/test_cligen_wc1_parity.py).
 
 ## Documentation and source-code footprint
 
-Measured on 2026-09-15 with **ocloc 0.5.1** across all ten local repositories.
+The 2026-09-15 **ocloc 0.5.1** snapshot covers the original ten repositories.
+The counts below exclude `wepp-forest-rs`, which was added to this map later.
 The unit below is **nonblank physical lines**, including code comments and
 Python docstrings. This measures repository text volume, not executable
 statement count, documentation quality, test coverage, or feature maturity.
@@ -991,6 +1022,7 @@ precompiled executables with separate provenance.
 | `weppcloud-wbt` | MIT (`MIT`) | Root [LICENSE.txt](https://github.com/rogerlew/weppcloud-wbt/blob/master/LICENSE.txt) names John Lindsay for core WBT/tools and Roger Lew for WEPPcloud tools/amendments; [Python package metadata](https://github.com/rogerlew/weppcloud-wbt/blob/master/pyproject.toml) also declares MIT |
 | `rosetta` | GNU GPL version 2 or later (`GPL-2.0-or-later`) | Root [license.txt](https://github.com/rogerlew/rosetta/blob/main/license.txt) explicitly permits version 2 or any later version; the README's shorter “GNU GPL V2” description omits that qualifier |
 | `wepp-forest` | No repository-level license declaration found; `CC0-1.0` on five rewritten routines | SPDX headers declare CC0 in [imppol.f90](https://github.com/wepp-in-the-woods/wepp-forest/blob/wepp_260430_negmeltfix_comparator/src/imppol.f90), [imppow.f90](https://github.com/wepp-in-the-woods/wepp-forest/blob/wepp_260430_negmeltfix_comparator/src/imppow.f90), [impris.f90](https://github.com/wepp-in-the-woods/wepp-forest/blob/wepp_260430_negmeltfix_comparator/src/impris.f90), [impsvb.f90](https://github.com/wepp-in-the-woods/wepp-forest/blob/wepp_260430_negmeltfix_comparator/src/impsvb.f90), and [impsvd.f90](https://github.com/wepp-in-the-woods/wepp-forest/blob/wepp_260430_negmeltfix_comparator/src/impsvd.f90); these are file-level declarations |
+| `wepp-forest-rs` | AGPL-3.0-only for original work | The [release notice](../wepp_runner/bin/notices/wepp_forest_rs_261220/NOTICE) identifies earlier contributions and their separate terms. |
 | `wepp-forest-revegetation` | No repository-level license declaration found | Source includes Numerical Recipes Software copyright notices in `imppol.for`, `imppow.for`, `impris.for`, `impsvb.for`, and [impsvd.for](https://github.com/wepp-in-the-woods/wepp-forest-revegetation/blob/master/src/impsvd.for); the forest repository's CC0 rewrite declarations do not describe these separate files |
 | `wepppy-win-bootstrap` | MIT (`MIT`) | Root [LICENSE](https://github.com/rogerlew/wepppy-win-bootstrap/blob/master/LICENSE); copyright University of Idaho, 2026. The README applies MIT to repository-authored code and preserves separate terms/notices for bundled third-party code, executables, and datasets |
 | `topaz` | No repository-level license declaration found | No license file found; [README](https://github.com/rogerlew/topaz/blob/main/README.md) credits Jurgen D. Garbrecht as author and Roger Lew as repository maintainer without declaring a license |
@@ -998,12 +1030,15 @@ precompiled executables with separate provenance.
 
 “No repository-level license declaration found” describes the inspection result,
 not a public-domain designation. Copyright notices are recorded separately from
-explicit license grants. The table covers these ten repositories' declarations,
-not a transitive dependency license audit.
+explicit license grants. The table covers repository declarations. Transitive
+dependencies require a separate review.
 
 ## Inspection provenance and remaining verification
 
-The draft was prepared from these local HEAD revisions and their working trees.
+The Rust update uses [WEPP-Forest 1.3.1 source](https://github.com/wepp-in-the-woods/wepp-forest-rs/tree/47cd1fc784a06b3654b8e2696364c5c6b9d7cc2b)
+and [WEPPpy at `d90a2f86e`](https://github.com/rogerlew/wepppy/tree/d90a2f86e300ff338c035e2aa8805fabe2f6c014).
+
+The original inspection used these local HEAD revisions and their working trees.
 Revisions identify the inspected source baseline, not the provenance of every
 precompiled binary stored within it. Existing unrelated WEPPpy working-tree
 changes were present during inspection.
