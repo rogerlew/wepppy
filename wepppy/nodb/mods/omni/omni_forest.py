@@ -8,6 +8,7 @@ from pathlib import Path
 import shutil
 import uuid
 
+from wepp_runner.forest_release import RELEASE_132, trusted_model
 from wepp_runner.wepp_rs_runner import sediment_current
 from wepp_runner.forest_controls import read_watershed, trace_threshold
 from wepppy.nodb.core import forest, pollutant_deck
@@ -15,10 +16,7 @@ from wepppy.nodb.core import forest, pollutant_deck
 
 def execution_selection(wepp):
     """Never let a retired Rust pair fall through to destructive Fortran preparation."""
-    binary = getattr(wepp, "wepp_bin", None)
-    if isinstance(binary, str) and binary.startswith("wepp_forest_rs_"):
-        if not forest.selected(wepp):
-            raise ValueError("Choose an installed WEPP Exec release before running Omni.")
+    if forest.selected_for_execution(wepp):
         forest.require_installed(wepp)
         return True
     return False
@@ -154,8 +152,8 @@ def contrast_completed(wd, *, expected=None):
         if expected is not None and saved != expected:
             return False
         release = saved["forest"]["release"]
-        if release == forest.RELEASE:
-            if saved.get("model") != forest.MODEL or not sediment_current(tables, saved):
+        if trusted_model(release, saved.get("model")) is not None:
+            if not sediment_current(tables, saved):
                 return False
         elif release != forest.PREVIOUS_RELEASE or any(k in saved for k in ("model", "routed", "trace_threshold_kg")):
             return False
@@ -171,8 +169,8 @@ def contrast_status(omni, index, name, *, historical=False):
         if "forest" not in entry:
             return "needs_run"
         current = binding(omni, index, name, previous=entry)
-        if historical and entry["forest"].get("release") == forest.PREVIOUS_RELEASE:
-            current["release"] = forest.PREVIOUS_RELEASE
+        if historical and entry["forest"].get("release") in (RELEASE_132, forest.PREVIOUS_RELEASE):
+            current["release"] = entry["forest"]["release"]
         if entry["forest"] != current:
             return "needs_run"
         status = omni._load_contrast_run_status(index)

@@ -185,11 +185,17 @@ def test_roles_and_sidecar_trust(tmp_path, monkeypatch):
     for role, expected in forest_release.MODEL["roles"].items():
         metadata = json.loads((copy / (expected["binary_name"] + ".json")).read_bytes())
         assert metadata["binary_role"] == role
+        features = metadata["features"]
+        assert features["channel_sediment_daily_supported"] is True
+        assert features["hillslope_sediment_tracing_supported"] is True
+        assert features["hillslope_sediment_event_threshold_supported"] is True
+        assert type(features["hillslope_sediment_tracing_version"]) is int
+        assert features["hillslope_sediment_tracing_version"] == 1
         assert expected.items() <= metadata.items()
         assert all(value == metadata[key] for key, value in forest_release.MODEL.items() if key != "roles")
     path = copy / (RELEASE + "_hill.json")
     doc = json.loads(path.read_bytes())
-    doc["features"]["run_file_version"] = True
+    doc["features"]["hillslope_sediment_tracing_version"] = True
     path.write_text(json.dumps(doc))
     with pytest.raises(ValueError, match="Unverified"):
         verify_pair(copy)
@@ -460,7 +466,7 @@ def test_no_prep_admission_pins_checkout_and_mapping(tmp_path, monkeypatch):
         forest.bind_queue(parent, wepp, **kwargs)
 
 
-@pytest.mark.parametrize("binary", [RELEASE + "_hill", "wepp_forest_rs_261220", "wepp_unknown", "", "../latest"])
+@pytest.mark.parametrize("binary", [RELEASE + "_hill", "wepp_forest_rs_261221", "wepp_forest_rs_261220", "wepp_unknown", "", "../latest"])
 def test_saved_invalid_binary_rejected_before_cleanup(binary):
     from types import SimpleNamespace
     from wepppy.nodb.wepp_binary_policy import require_execution_binary
@@ -777,7 +783,7 @@ def test_pasted_custom_name_survives_toml_and_native_execution(tmp_path):
 def test_source_attribution_reroute_and_retirement(tmp_path):
     from types import SimpleNamespace
     from wepp_runner.forest_controls import read_watershed
-    from wepp_runner.forest_release import MODEL, recorded_model
+    from wepp_runner.forest_release import MODEL, MODEL_132, RELEASE_132, recorded_model
     from wepppy.nodb.core import forest
     from wepppy.wepp.interchange.interchange_documentation import generate_interchange_documentation
 
@@ -820,10 +826,24 @@ def test_source_attribution_reroute_and_retirement(tmp_path):
             assert float(report.schema.metadata[b"hillslope_event_threshold_kg"]) == cutoff
             assert report["outlet_delivery_kg"].to_pylist() == [pytest.approx(0 if cutoff else 4816.457, abs=0.001)]
             assert report["wepp_id"].to_pylist() == [1]
+            # Reconstruct the 1.3.2 receipt over the unchanged sediment products.
+            forest._write(state, dict(data, release=RELEASE_132))
+            assert recorded_model(tables) is None
+            with pytest.raises(ValueError, match="provenance"):
+                forest.load_generation(tmp_path, completed=True)
+            forest._write(state, dict(data, release=RELEASE_132, model=MODEL_132))
+            assert recorded_model(tables) == MODEL_132
+            forest.load_generation(tmp_path, completed=True)
+            with pytest.raises(ValueError, match="provenance"):
+                forest.load_generation(tmp_path, wepp=wepp)
             saved = annual.read_bytes()
             annual.unlink()
             assert recorded_model(tables) is None
+            with pytest.raises(ValueError, match="Incomplete"):
+                forest.load_generation(tmp_path, completed=True)
             annual.write_bytes(saved)
+            assert recorded_model(tables) == MODEL_132
+            forest._write(state, data)
             assert recorded_model(tables) == MODEL
             with pytest.raises(ValueError, match="threshold"):
                 ForestRunner.watershed_hashes(tables.parent, threshold=cutoff + 1)

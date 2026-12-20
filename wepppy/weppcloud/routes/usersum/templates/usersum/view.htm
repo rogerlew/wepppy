@@ -18,10 +18,16 @@
 {% endif %}
 {% if active_doc and active_doc.doc_id == "usersum.weppcloud.wepp_forest_change_log" %}
 <aside aria-label="WEPP-Forest Rust releases">
-  <h2>WEPP-Forest 1.3.2 · 261221</h2>
-  <p>Choose <code>wepp_forest_rs_261221</code> in WEPP Exec for continuous runs with a 600-second routing step.
+  <h2>WEPP-Forest 1.3.3 · 261222</h2>
+  <p>Choose <code>wepp_forest_rs_261222</code> in WEPP Exec for continuous runs with a 600-second routing step.
     Both Palouse Agriculture presets use this version. Rerun hillslopes and the watershed together when switching.
     Rust runs do not produce soil-loss rasters.</p>
+  <p>Both programs now list daily channel sediment, hillslope sediment tracing version 1 and the optional event
+    threshold in their JSON sidecars. The outputs and defaults are the same as in 1.3.2.</p>
+  <p><a href="https://github.com/wepp-in-the-woods/wepp-forest-rs/releases/download/wepp_forest_rs_261222/wepp_forest_rs_261222_release_notes.md">Release notes and capability fields</a>
+    · <a href="https://doi.org/10.5281/zenodo.25460665">Cite WEPP-Forest 1.3.3</a>
+    · <a href="https://github.com/wepp-in-the-woods/wepp-forest-rs/releases/download/wepp_forest_rs_261222/wepp_forest_rs_261222_source.tar.gz">Download Corresponding Source with dependencies</a> (AGPL-3.0-only)</p>
+  <h2>WEPP-Forest 1.3.2 · 261221</h2>
   <p>Watershed runs add daily channel sediment to the interchange files. Optional tracing tracks each hill’s
     contribution to the outlet by delivery year, including deposits picked up in later years.
     It is off by default. Long histories can take substantially longer and large networks may need more memory.

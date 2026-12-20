@@ -1,13 +1,17 @@
 {
-  "binary_name": "wepp_forest_rs_261221_hill",
+  "binary_name": "wepp_forest_rs_261222_hill",
   "binary_role": "hillslope",
-  "built_utc": "2026-12-20T15:05:35Z",
+  "built_utc": "2026-12-20T18:52:59Z",
   "features": {
+    "channel_sediment_daily_supported": true,
     "hbp_calendar_policy": "wepp-gregorian-v1",
     "hbp_pass_family": "H*.hbp",
     "hbp_schema_major": 2,
     "hbp_schema_minor": 2,
     "hbp_supported": true,
+    "hillslope_sediment_event_threshold_supported": true,
+    "hillslope_sediment_tracing_supported": true,
+    "hillslope_sediment_tracing_version": 1,
     "hillslope_watbal_aggregation": "mofe-water-v2",
     "hillslope_watbal_file": "H.wat.annual.parquet",
     "hillslopes_attempt_all": true,
@@ -35,20 +39,20 @@
     "wq_supported": true
   },
   "license": "AGPL-3.0-only",
-  "package_version": "1.3.2",
-  "release_tag": "261221",
+  "package_version": "1.3.3",
+  "release_tag": "261222",
   "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
   "schema": "wepp-binary-release-metadata-v1",
-  "sha256": "a91be388edbbba1c7a13573a3975da9a6392a6e904f6d6b1e66bbe74e98a6149",
-  "source_branch": "build/release-1.3.2",
-  "source_commit": "68f562e33b2a3d85806628cc7fb056eae4a0d7b7",
-  "source_doi": "10.5281/zenodo.25455425",
+  "sha256": "b148cfc7defb2c74573d360687cbb044a57fc1f727230af7b16ccef270c7772c",
+  "source_branch": "build/release-1.3.3",
+  "source_commit": "65990305d76f8aa5065e3ba4a43a6e104ea957c2",
+  "source_doi": "10.5281/zenodo.25460665",
   "source_repo": "wepp-in-the-woods/wepp-forest-rs",
-  "source_sha256": "a0e541849a156c8de065d3634d30d095c199cd8469128b7a1f8ab4d93ab3ec93",
-  "source_tag": "wepp_forest_rs_261221",
-  "source_url": "https://github.com/wepp-in-the-woods/wepp-forest-rs/releases/download/wepp_forest_rs_261221/wepp_forest_rs_261221_source.tar.gz",
+  "source_sha256": "d8a19b9433c3d0dd4ef136eee6440e0bbb3a7b83e385da20e8d47946c791a797",
+  "source_tag": "wepp_forest_rs_261222",
+  "source_url": "https://github.com/wepp-in-the-woods/wepp-forest-rs/releases/download/wepp_forest_rs_261222/wepp_forest_rs_261222_source.tar.gz",
   "target": "x86_64-unknown-linux-gnu",
   "validation": {
-    "release_notes": "wepp_forest_rs_261221_release_notes.md"
+    "release_notes": "wepp_forest_rs_261222_release_notes.md"
   }
 }

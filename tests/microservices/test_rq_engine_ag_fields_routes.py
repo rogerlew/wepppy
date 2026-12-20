@@ -1607,3 +1607,20 @@ def test_crop_pmet_save_and_clear_route(route_context, monkeypatch):
         cleared = client.post(path, json={"previous": values, "assignments": {}})
         assert cleared.json()["assignments"] == {}
     assert [runid for _, runid in auth_calls] == ["demo"] * 4
+
+
+@pytest.mark.parametrize("parent", [True, False])
+@pytest.mark.parametrize("binary", ["wepp_forest_rs_261221", "wepp_forest_rs_261222"])
+def test_agfields_rejects_forest_before_queuing_watershed(route_context, monkeypatch, parent, binary):
+    controller, _ = route_context
+    Path(controller.sub_fields_wgs_geojson).touch()
+    (Path(controller.ag_field_wepp_runs_dir) / "p1.run").touch()
+    controller.wepp_instance = SimpleNamespace(wepp_bin=binary if parent else controller.wepp_bin)
+    if not parent:
+        controller.wepp_bin = binary
+    monkeypatch.setattr(ag_fields_routes, "_active_job_conflict_response", lambda wd: None)
+    monkeypatch.setattr(ag_fields_routes, "_enqueue_watershed_jobs", lambda *_: pytest.fail("queued"))
+    with TestClient(rq_engine.app) as client:
+        response = client.post("/api/runs/demo/cfg/agfields/run-watershed", json={})
+    assert response.status_code == 400
+    assert "weighted Forest HBP" in response.text

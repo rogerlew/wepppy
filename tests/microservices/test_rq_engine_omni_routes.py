@@ -2348,14 +2348,15 @@ def test_native_conflict_tracks_leaves_after_parent_exits(monkeypatch, job_key):
     assert omni_routes._native_omni_conflict(omni, "run", payload) is None
 
 
-def test_retired_forest_omni_rejected_before_submission_or_reset(tmp_path, monkeypatch):
+@pytest.mark.parametrize("retired", ["wepp_forest_rs_261220", "wepp_forest_rs_261221"])
+def test_retired_forest_omni_rejected_before_submission_or_reset(tmp_path, monkeypatch, retired):
     from types import SimpleNamespace
     from wepppy.nodb.core import Wepp
     from wepppy.nodb.mods.omni import omni_forest
     from wepppy.nodb.mods.omni.omni_run_orchestration_service import OmniRunOrchestrationService
 
     (tmp_path / "wepp.nodb").touch()
-    wepp = SimpleNamespace(wepp_bin="wepp_forest_rs_261220")
+    wepp = SimpleNamespace(wepp_bin=retired)
     monkeypatch.setattr(Wepp, "getInstance", lambda _: wepp)
     omni = SimpleNamespace(wd=str(tmp_path))
     assert not omni_forest.native(omni)
@@ -2370,14 +2371,17 @@ def test_retired_forest_omni_rejected_before_submission_or_reset(tmp_path, monke
         omni_forest.execution_selection(wepp)
 
     # Selecting the installed pair must not turn old passes into a new baseline.
-    from wepp_runner.forest_release import RELEASE
+    from wepp_runner.forest_release import MODEL_132, RELEASE, RELEASE_132
     wepp.wepp_bin = RELEASE
     sentinel = tmp_path / "_pups/omni/scenarios/burn/wepp/keep"
     sentinel.parent.mkdir(parents=True)
     sentinel.write_text("previous results")
     state = omni_forest.forest._state(tmp_path)
     state.parent.mkdir()
-    state.write_text('{"release":"wepp_forest_rs_261220","attempt":"old","completed":"old"}')
+    baseline = dict(release=retired, attempt="old", completed="old")
+    if retired == RELEASE_132:
+        baseline["model"] = MODEL_132
+    state.write_text(json.dumps(baseline))
     assert omni_forest.native(omni)
     response = omni_routes._native_omni_conflict(omni, "run", None)
     assert response.status_code == 400 and b"baseline" in response.body

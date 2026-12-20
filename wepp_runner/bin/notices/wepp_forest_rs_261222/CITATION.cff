@@ -79,6 +79,6 @@ references:
     start: 603
     end: 611
     url: "https://www.fs.usda.gov/rm/pubs_other/rmrs_2013_srivastava_a001.pdf"
-version: '1.3.2'
+version: '1.3.3'
 date-released: 2026-12-20
-doi: 10.5281/zenodo.25455425
+doi: 10.5281/zenodo.25460665

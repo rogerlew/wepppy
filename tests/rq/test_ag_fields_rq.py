@@ -606,3 +606,12 @@ def test_watershed_suite_finalizer_reports_failed_children_without_failing(
         "hybrid": "finished",
     }}
     assert any("AGFIELDS_RUN_WATERSHED_TASK_COMPLETED" in message for _, message in published)
+
+
+@pytest.mark.parametrize("requested", ["wepp_forest_rs_261221", None])
+def test_stale_forest_job_preserves_ag_fields_preflight(rq_context, requested):
+    events, _, controller_box = rq_context
+    controller_box["controller"] = SimpleNamespace(wepp_bin="wepp_forest_rs_261221")
+    with pytest.raises(ValueError, match="positional WEPP"):
+        ag_fields_rq.run_ag_fields_wepp_rq("demo", wepp_bin=requested)
+    assert ("preflight-remove", ag_fields_rq.TaskEnum.run_ag_fields) not in events

@@ -516,10 +516,10 @@ def test_postfire_model_header_and_conditional_upload_group(jinja_env: Environme
 
 
 @pytest.mark.routes
-def test_forest_available_source_preserves_retired_choice(jinja_env: Environment):
+@pytest.mark.parametrize("retired", ["wepp_forest_rs_261220", "wepp_forest_rs_261221"])
+def test_forest_available_source_preserves_retired_choice(jinja_env: Environment, retired):
     from wepp_runner.forest_release import MODEL, RELEASE
     template = jinja_env.get_template("controls/wepp_pure_advanced_options/wepp_bin.htm")
-    retired = "wepp_forest_rs_261220"
     args = dict(wepp=SimpleNamespace(wepp_bin=retired, multi_ofe=False, run_wepp_watershed=True),
                 forest_release=RELEASE, disabled_wepp_bin_options=[retired],
                 wepp_bin_options=[(retired, retired), (RELEASE, RELEASE)])

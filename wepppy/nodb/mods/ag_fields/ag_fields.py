@@ -1792,8 +1792,12 @@ class AgFields(NoDbBase):
 
         e.g. rotation_schedule_year_key_func = lambda year: f'Crop{year}'
         """
+        from wepppy.nodb.core.forest import is_forest_binary
+
         self.logger.info('run_wepp_ag_fields()')
         wepp_bin = self.wepp_bin
+        if is_forest_binary(wepp_bin):
+            raise ValueError("AgFields requires a positional WEPP executable")
         resolve_pass_family_for_wepp_bin('hbp', wepp_bin=wepp_bin)
         _subfield_hbp_template()
         from wepppy.wepp.interchange._rust_interchange import require_wepppyo3_interchange

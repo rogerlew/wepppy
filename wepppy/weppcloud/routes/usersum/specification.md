@@ -19,7 +19,7 @@ Primary module: `wepppy/weppcloud/routes/usersum/`
 
 ## Changelog table presentation
 
-Place the 1.3.2 release entry first with its approved operator notes, citation and vendored source. Retain earlier release and scientific report links.
+Place the 1.3.3 release entry first with its approved operator notes, citation and vendored source. Retain earlier release and scientific report links.
 
 The WEPP Forest changelog keeps long compiler, version and commit metadata within
 its cells. Values wrap rather than painting over neighboring columns. The table

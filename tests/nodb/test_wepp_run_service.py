@@ -382,3 +382,40 @@ def test_management_owned_wq_refuses_manual_edit(tmp_path, text):
     assert model.controls == {}
     with pytest.raises(ValueError, match="Landuse management requires"):
         _disable_mod_for_run(model, str(tmp_path), "weppwq")
+
+
+@pytest.mark.parametrize("retired", ["wepp_forest_rs_261221", "wepp_forest_rs_261220"])
+def test_retired_forest_preserves_outputs_before_direct_preparation_and_execution(tmp_path, retired, monkeypatch):
+    from wepppy.rq import project_rq
+
+    wepp = SimpleNamespace(
+        wepp_bin=retired, class_name="Wepp", logger=logging.getLogger(__name__), wd=str(tmp_path),
+        output_dir=str(tmp_path / "wepp/output"), runs_dir=str(tmp_path / "wepp/runs"),
+        climate_instance=None, run_wepp_watershed=True, mods=[],
+        clean=lambda: pytest.fail("cleanup before selection check"),
+    )
+    outputs = [tmp_path / "wepp/output/H1.hbp", tmp_path / "wepp/output/interchange/H.wq.daily.parquet"]
+    for path in outputs:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b"prior")
+    for action in (wepp_module.Wepp.prep_hillslopes, wepp_module.Wepp.run_hillslopes,
+                   wepp_module.Wepp.prep_watershed, wepp_module.Wepp.run_watershed):
+        with pytest.raises(ValueError, match="installed WEPP Exec"):
+            action(wepp)
+    monkeypatch.setattr(project_rq.StatusMessenger, "publish", lambda *_: None)
+    prep = {str(task): None for task in (project_rq.TaskEnum.run_wepp_hillslopes, project_rq.TaskEnum.run_wepp_watershed)}
+    with pytest.raises(ValueError, match="installed WEPP Exec"):
+        project_rq._execute_test_run(wepp, prep, "status")
+    assert all(path.read_bytes() == b"prior" for path in outputs)
+
+
+def test_project_run_validates_current_forest_pair_before_clean(monkeypatch):
+    from wepppy.nodb.core import forest
+    from wepppy.rq import project_rq
+
+    wepp = SimpleNamespace(wepp_bin=forest.RELEASE, clean=lambda: pytest.fail("cleaned unavailable pair"))
+    monkeypatch.setattr(forest.wepp_runner, "get_linux_wepp_bin_opts", lambda: [])
+    monkeypatch.setattr(project_rq.StatusMessenger, "publish", lambda *_: None)
+    prep = {str(task): None for task in (project_rq.TaskEnum.run_wepp_hillslopes, project_rq.TaskEnum.run_wepp_watershed)}
+    with pytest.raises(ValueError, match="unavailable"):
+        project_rq._execute_test_run(wepp, prep, "status")

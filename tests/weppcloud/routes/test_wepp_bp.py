@@ -1945,7 +1945,7 @@ def test_native_results_do_not_serve_old_soil_loss_raster(wepp_client, monkeypat
 
 def test_recorded_forest_model_uses_only_matching_local_publication(wepp_client):
     import json
-    from wepp_runner.forest_release import MODEL, RELEASE, digest
+    from wepp_runner.forest_release import MODEL, MODEL_132, RELEASE, RELEASE_132, digest
 
     client, controller, root = wepp_client
     client.application.template_folder = str(Path(wepp_module.__file__).parents[2] / "templates")
@@ -1974,6 +1974,12 @@ def test_recorded_forest_model_uses_only_matching_local_publication(wepp_client)
                   json.dumps(dict(data, model=dict(MODEL, source_url="https://example.invalid/forged")))):
         state.write_text(value)
         assert "Recorded model" not in view()
+    state.write_text(json.dumps(dict(data, release=RELEASE_132)))
+    assert "Recorded model" not in view()
+    state.write_text(json.dumps(dict(data, release=RELEASE_132, model=MODEL_132)))
+    historical = view()
+    assert MODEL_132["source_url"] in historical and MODEL_132["source_doi"] in historical
+    assert MODEL["source_doi"] not in historical
     state.write_text(json.dumps(data))
     assert MODEL["source_url"] in view() and MODEL["source_doi"] in view()
     assert "Recorded model" not in view("?output_scope=roads")
