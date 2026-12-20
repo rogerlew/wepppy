@@ -1,4 +1,4 @@
-Active — [WEPP-Forest 1.3.2 integration](docs/work-packages/20261220_forest_132_integration/package.md). Verify source, citation and native sediment reports.
+Verified locally — [WEPP-Forest 1.3.2 integration](docs/work-packages/20261220_forest_132_integration/package.md). Paired source, run citations and sediment publication. [PR 866](https://github.com/rogerlew/wepppy/pull/866).
 
 Verified on Forest — [Hillslope pollutants in WEPPcloud](docs/work-packages/20261219_pollutants/package.md). The [100-year run](docs/work-packages/20261219_pollutants/artifacts/20261219_forest.md) exercised all 19 example tracers, daily outlet reports, annual maps and downloads. Bootstrap and Omni were tested locally.
 

@@ -11,13 +11,15 @@ A user can run the new version and reopen the results later to locate the exact 
 - [x] 2026-12-20 15:43 UTC. Located the approved Linux release and inventoried current selection, receipts and downstream data.
 - [x] Reviewed and committed contracts at 5511e8658.
 - [x] Verified all Linux bundle members and both roles. First 82 checks passed.
-- [x] Bound the sediment inventory and model to generation and contrast receipts. Review in progress.
-- [ ] Render source and citation details and verify historical behavior.
-- [ ] Exercise real artifacts, recovery, security and regression gates.
+- [x] Bound the sediment inventory and model to generation and contrast receipts. Both reviews closed.
+- [x] Render source and citation details and verify historical behavior.
+- [x] Exercise real artifacts, recovery, security and regression gates.
 
 ## Surprises & Discoveries
 
 The existing runner requires an exact routed set. A new mandatory daily table and an optional annual table must participate in verification and cleanup.
+
+The reviewer found that changing the selector can leave a retired baseline underneath it. Protect Omni children before reset and preserve historical reads. Use a separate frozen worktree for longer regression runs. Quality telemetry rewrites a tracked JSON report, so generate it outside test windows.
 
 ## Decision Log
 
@@ -25,7 +27,7 @@ On December 20 the operator chose the verified release, historical provenance an
 
 ## Outcomes & Retrospective
 
-Pending qualification. Record the limits of the local environment and leave production rollout separate.
+Locally qualified on December 20 with 1,015 focused passes and two optional converter skips. See the [evidence](../../artifacts/20261220_validation.md). No production rollout.
 
 ## Context and Orientation
 
