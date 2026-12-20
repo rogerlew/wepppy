@@ -26,9 +26,6 @@ pd = pytest.importorskip("pandas")
 
 pytestmark = [pytest.mark.integration, pytest.mark.slow]
 
-if shutil.which("quarto") is None:
-    pytest.skip("quarto CLI not available", allow_module_level=True)
-
 from wepppy.nodb.mods.path_ce.path_cost_effective import (
     PathCostEffective,
     _normalize_config,
@@ -63,6 +60,7 @@ def _assemble_run_dir(tmp_path: Path) -> Path:
     return wd
 
 
+@pytest.mark.skipif(shutil.which("quarto") is None, reason="quarto CLI not available")
 def test_real_render_end_to_end(tmp_path):
     wd = _assemble_run_dir(tmp_path)
     controller = PathCostEffective.__new__(PathCostEffective)

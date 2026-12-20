@@ -123,13 +123,25 @@ The previous shared-container behavior is explicitly available as
 `run-pytest-sharded` remains an explicitly selected shared-container workflow.
 Do not remount another task's running stack.
 
+## Broad and focused discovery
+
+Use [the affected-domain table](../../../tests/README.md#when-to-run-each-complete-file)
+to run complete suites for the code you change. The ordinary `tests` command
+samples expensive domain cases. Explicit paths below `tests/`, focused filters
+and coverage runs keep the requested domain cases. Add `--full-suite` after
+`-- tests` to bypass sampling for the entire tree. This is a pytest selection
+option and has no effect on the wctl prerequisite profile.
+
+The sharded runner requests full discovery because it distributes whole files.
+The isolation checker also uses complete domain cases for both repeated and
+per-file checks. Both preserve the separate native Disturbed opt-in.
+
 ## Disturbed matrix selection
 
 Ordinary pytest discovery deselects the 96 native Disturbed simulation cases and
 their three dependent summaries. Lightweight Disturbed contracts remain selected.
-This operator-authorized policy avoids routine native simulation work on unrelated
-changes; it does not change scientific inputs, assertions or published provenance.
-Other matrices, including Roads, retain their existing selection policy.
+The native opt-in is independent of `--full-suite`. To run the complete Roads
+study, target `tests/roads/test_roads_matrix.py` directly.
 
 ```bash
 # Ordinary regression: contracts run, native Disturbed matrix stays deselected.

@@ -114,8 +114,7 @@ explicit dependency reuse and source receipts are specified in
 
 Operator direction on 2026-11-18 promotes the isolated runner to `run-pytest`;
 `run-pytest-worktree` is its alias and `run-pytest-shared` retains the prior shared
-execution path. The opt-in sharded command is unchanged. Root pytest selection
-excludes only the native Disturbed matrix and dependent summaries unless
-`--run-disturbed-matrix` is supplied. See worktree-tests.md for exact usage.
-This reduces unrelated routine native work without changing scientific producers
-or discarding lightweight contract coverage.
+execution path. The opt-in sharded command is unchanged. Root pytest discovery
+samples expensive domain tests. Explicit domain paths and `--full-suite` restore
+all sampled cases. Native Disturbed simulations and dependent summaries always
+require `--run-disturbed-matrix`. See [worktree testing](worktree-tests.md#broad-and-focused-discovery).

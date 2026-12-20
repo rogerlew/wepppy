@@ -1,0 +1,21 @@
+job,first_failure,selected_in_broad
+https://github.com/rogerlew/wepppy/actions/runs/50571467942/job/156045795338,tests/microservices/test_vector_retention_lifecycle.py::test_copy_keeps_source_provenance_and_charges_copying_actor[accepted],true
+https://github.com/rogerlew/wepppy/actions/runs/50543396358/job/155963048993,tests/roads/test_roads_publication.py::test_published_results_and_sources_are_current_or_explicitly_stale,true
+https://github.com/rogerlew/wepppy/actions/runs/50528361140/job/155914140821,tests/roads/test_roads_publication.py::test_published_results_and_sources_are_current_or_explicitly_stale,true
+https://github.com/rogerlew/wepppy/actions/runs/50517457333/job/155911542578,tests/roads/test_roads_publication.py::test_published_results_and_sources_are_current_or_explicitly_stale,true
+https://github.com/rogerlew/wepppy/actions/runs/50449673163/job/155672402301,tests/disturbed/test_matrix_contracts.py::test_published_report_sources_and_content_are_current_or_reviewed,true
+https://github.com/rogerlew/wepppy/actions/runs/50423328348/job/155581456202,tests/disturbed/test_matrix_contracts.py::test_published_report_sources_and_content_are_current_or_reviewed,true
+https://github.com/rogerlew/wepppy/actions/runs/50412838339/job/155545892832,tests/disturbed/test_matrix_contracts.py::test_published_report_sources_and_content_are_current_or_reviewed,true
+https://github.com/rogerlew/wepppy/actions/runs/50391061929/job/155475661397,tests/disturbed/test_matrix_contracts.py::test_published_report_sources_and_content_are_current_or_reviewed,true
+https://github.com/rogerlew/wepppy/actions/runs/50242071799/job/154960110760,tests/disturbed/test_matrix_contracts.py::test_published_report_sources_and_content_are_current_or_reviewed,true
+https://github.com/rogerlew/wepppy/actions/runs/49716913961/job/153970057372,tests/disturbed/test_matrix_contracts.py::test_published_report_sources_and_content_are_current_or_reviewed,true
+https://github.com/rogerlew/wepppy/actions/runs/49661494425/job/152976637739,log unavailable,unknown
+https://github.com/rogerlew/wepppy/actions/runs/49600977258/job/152755173876,tests/microservices/test_vector_retention_lifecycle.py::test_copy_keeps_source_provenance_and_charges_copying_actor[accepted],true
+https://github.com/rogerlew/wepppy/actions/runs/49504407039/job/152408712403,tests/microservices/test_vector_retention_lifecycle.py::test_copy_keeps_source_provenance_and_charges_copying_actor[accepted],true
+https://github.com/rogerlew/wepppy/actions/runs/49437143722/job/152179896584,tests/microservices/test_vector_retention_lifecycle.py::test_copy_keeps_source_provenance_and_charges_copying_actor[accepted],true
+https://github.com/rogerlew/wepppy/actions/runs/49186340078/job/151329955218,tests/microservices/test_vector_retention_lifecycle.py::test_copy_keeps_source_provenance_and_charges_copying_actor[accepted],true
+https://github.com/rogerlew/wepppy/actions/runs/49182036889/job/151298565310,tests/rq/test_vector_retention_deletion.py::test_deletion_retries_preserve_obligations_and_exact_ledger[none-run],true
+https://github.com/rogerlew/wepppy/actions/runs/49145371916/job/151194587495,tests/rq/test_vector_retention_deletion.py::test_deletion_retries_preserve_obligations_and_exact_ledger[none-run],true
+https://github.com/rogerlew/wepppy/actions/runs/49008329802/job/150743196529,tests/rq/test_vector_retention_deletion.py::test_deletion_retries_preserve_obligations_and_exact_ledger[none-run],true
+https://github.com/rogerlew/wepppy/actions/runs/48609894089/job/149382779884,tests/rq/test_vector_archive_recovery.py::test_sensitive_restore_identity_failure_has_no_project_mutation[missing_id-incoming],true
+https://github.com/rogerlew/wepppy/actions/runs/48449174714/job/148822580873,tests/rq/test_batch_rq_delete_batch.py::test_delete_batch_rq_handles_missing_workspace,true

@@ -27,7 +27,7 @@ Most files mirror the module they cover. For example, `tests/weppcloud/routes/te
   - Optionally create a project-root `.env` (gitignored) or point `WCTL_HOST_ENV` at a personal override.
   - Export anything ad-hoc (`export OPENTOPOGRAPHY_API_KEY=…`) before running tests; `wctl` will fold it in.
 
-2. **Use the `wctl` wrapper so tests run inside the dev container:**
+2. **Run tests in an isolated container with `wctl`**
 
    ```bash
    # Fast feedback on a specific area
@@ -40,7 +40,7 @@ Most files mirror the module they cover. For example, `tests/weppcloud/routes/te
    wctl run-pytest tests --maxfail=1
    ```
 
-   Under the hood this expands to `docker compose … exec weppcloud pytest …`, but `wctl` handles the env file merging and keeps the command short.
+   See [worktree testing](../tools/wctl2/docs/worktree-tests.md) for prerequisite checks and runtime reuse.
 
 3. **Helpful pytest flags**
 
@@ -50,6 +50,52 @@ Most files mirror the module they cover. For example, `tests/weppcloud/routes/te
    wctl run-pytest tests --lf           # last failures only
    wctl run-pytest tests --cov=wepppy   # coverage (HTML report in htmlcov/)
    ```
+
+## Broad and domain validation
+
+Run the complete affected domains during development. Then use the broad command to catch regressions elsewhere. A domain path runs every case in that path, subject to existing prerequisites and independent opt-ins. For changes to shared code, include downstream consumers. If unsure, request the comprehensive run.
+
+```bash
+# Roads development and the native study
+wctl run-pytest -- tests/roads tests/nodb/mods/roads_controller
+
+# Disturbed soils and the separate native study
+wctl run-pytest -- tests/nodb/mods/disturbed tests/nodb/test_mofe_scenario_artifacts.py tests/soils tests/disturbed --run-disturbed-matrix
+
+# Ordinary broad discovery, also used by baseline CI
+wctl run-pytest -- tests --maxfail=1
+
+# Restore all cases deferred by broad discovery
+wctl run-pytest -- tests --full-suite
+
+# Also include the independent native Disturbed study
+wctl run-pytest -- tests --full-suite --run-disturbed-matrix
+```
+
+The [pytest collection hook](pytest_selection.py) samples only a single repository or `tests` root, including default discovery. Explicit subdirectories, files, node IDs, multiple targets, `-k`, `-m`, `--lf`, `--ff` and coverage runs bypass sampling. Nightly coverage, the sharded runner and the isolation checker retain complete domain cases. This keeps their file inventories consistent. `--run-disturbed-matrix` controls only the 96 native simulations and three summaries. These stay opt-in even with `--full-suite`. Runtime profiles select prerequisites independently of pytest.
+
+### When to run each complete file
+
+Paths are relative to `tests/`. Pass them to `wctl run-pytest --` with the `tests/` prefix, alongside other tests for the change.
+
+| Change affects | Complete file | Ordinary broad coverage |
+| --- | --- | --- |
+| Roads, study inputs, native runner, shared slope, soil or management writers | `roads/test_roads_matrix.py` | Three native profiles cover no traffic, the reference template and four-segment geometry |
+| Disturbed, lookup tables, treatments, Omni, Rosetta or soil preparation | `nodb/mods/disturbed/test_treatment_soil_artifacts.py` | Single-segment thinning, five-segment mulch and a second mixed soil build |
+| Land use, management, Omni or multi-segment input assembly | `nodb/test_mofe_scenario_artifacts.py` | Three cover values, three treatments and all cases outside those grids |
+| Postfire M3, WhiteboxTools, climate export, WEPP input copying, source acquisition or publication | `nodb/mods/test_postfire_debris_flow_runtime_m3.py` | A fresh run and retry, climate file rematerialization and rejection after legacy input changes. Verify native prerequisites for this suite |
+| Soil generation, retention, staging, worker startup or binary layer limits | `soils/test_native_capacity_integration.py` and `soils/test_ssurgo_retention.py` | Large-profile preparation and rejection, material lineage, ordinary output and missing proof |
+| Deployment, Compose, wctl, worker registration, governance or release scripts | `scripts/test_deploy_production_execution.py` | Separate plan and Compose tests run. Execution permutations require focused validation |
+| Climate, playback, Redis, queues or NoDb locking | `nodb/test_build_climate_race_conditions.py` | Concurrent requests and the separate lock suite |
+| PATH CE, reports, assets or rendering dependencies | `nodb/mods/path_ce/test_report_render_integration.py` | Browser sweep columns. Real rendering requires Quarto |
+| Worker imports, packaging, notification credentials | `rq/test_optional_discord_imports.py` | Fresh interpreter without a token |
+| DEM, worker execution, project state, NoDb or Git | `rq/test_declarative_dem_integration.py` | Refusal and a successful module entry point |
+
+The postfire terrain fixture needs `STALEY_WBT_EXECUTABLE` or the default mounted WhiteboxTools path. A skipped fixture gives no evidence of native execution.
+
+Broad discovery retains publication checks. Never use partial matrix output for a report or scientific comparison. Run the complete producer and its analysis for that purpose.
+
+In modules listed in `BROAD_EXAMPLES`, new cases join domain validation by default. In mixed modules, only functions listed in `BROAD_PARAMETERS` are narrowed. When renaming an example, update the selection and compare ordinary and full `--collect-only -q` results. A missing example in a collected group stops broad discovery.
 
 ## Opt-In Integration Toggles
 

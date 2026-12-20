@@ -135,6 +135,18 @@ def test_build_worker_pytest_args_prefers_targeted_nodeids(tmp_path: Path) -> No
     assert f"{test_file_a}::test_a" not in worker_args
 
 
+def test_worker_keeps_directory_files_alongside_explicit_nodes(tmp_path: Path) -> None:
+    folder = tmp_path / "domain"
+    folder.mkdir()
+    discovered = str(folder / "test_domain.py")
+    explicit = str(tmp_path / "test_shared.py")
+    nodes = [f"{explicit}::test_first", f"{explicit}::test_second"]
+    args = shard_runner.build_worker_pytest_args(
+        [], [str(folder), *nodes], [discovered, explicit], basetemp_dir=str(tmp_path / "work"),
+    )
+    assert args[1:] == [*nodes, discovered]
+
+
 def test_stream_pipe_writes_stderr_channel(capsys: pytest.CaptureFixture[str]) -> None:
     lock = threading.Lock()
     shard_runner._stream_pipe(

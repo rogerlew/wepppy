@@ -578,6 +578,10 @@ class RecorderPlugin:
         self.collected: int = 0
         self._start = time.time()
 
+    def pytest_configure(self, config: Any) -> None:
+        # Compare repeated runs with the same full cases exercised per file.
+        config.option.full_suite = True
+
     # Snapshot after pytest/plugins/root conftest initialization, before collection.
     @pytest.hookimpl(trylast=True)
     def pytest_sessionstart(self, session: Any) -> None:

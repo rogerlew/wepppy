@@ -7,13 +7,15 @@ establish shuffled-order coverage. `--json` retains structured failure details;
 
 ## CI cadence and repair loop
 
-The automatic `Stubtest` workflow runs API stub checks and one full baseline
+The automatic `Stubtest` workflow runs API stub checks and one [broad baseline](../../tests/README.md#broad-and-domain-validation)
 suite on runner-02 (`remote-ci`). Exhaustive isolation belongs to
 `.github/forest_workflows/test-isolation.yml`, generated into the matching
 workflow: manual dispatch or Saturday at 08:17 UTC. It retains the baseline,
 five repeats, per-file execution/state checks, diagnostics, and cleanup. It does
 not run on pushes or pull requests. Existing assertions and failure reporting
-remain enforced within that workflow.
+remain enforced within that workflow. The initial baseline uses ordinary
+broad discovery. Repeats and per-file checks both include all domain cases so
+they exercise the same inputs. Native Disturbed remains independently opt-in.
 
 Operator decision, 2026-10-16: repository-wide isolation maintenance is separate
 from WMesque M7 acceptance. The baseline, latency, stubtest and operational rollout
