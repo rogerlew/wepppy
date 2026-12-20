@@ -6,9 +6,13 @@ Most WEPPcloud watershed projects run WEPP-Forest, a University of Idaho develop
 
 If you compare a WEPPcloud run with a desktop run, record the executable version for each, then compare climate, soils, management and enabled processes. In WEPPcloud the selection is under **WEPP Advanced Options → WEPP Exec → WEPP binary version**. [WEPP-Forest user summary](wepp-forest-usersum-2024.md) · [Documented differences from NSERL WEPP](../vendor/wepp-forest-history/docs/nserl-model-change-history.md)
 
+## What changes when I switch from Fortran to Rust in WEPP-Forest?
+
+Rust can run several hillslopes in parallel. It also follows storms across midnight and calculates erosion hour by hour. Even when daily runoff changes very little, peak flows and sediment delivery can change. See [WEPP-Forest in Rust](wepp-forest-rs-model.md) for examples, run times and what to check in a calibrated watershed.
+
 ## Is the WEPP-Forest model open source?
 
-Yes. [WEPP-Forest in Rust](https://github.com/wepp-in-the-woods/wepp-forest-rs/) is an open-source implementation of the model. Researchers can inspect the source code, run simulations independently of WEPPcloud, examine model comparisons and contribute to its development.
+Yes. The Rust implementation is open source. Researchers can inspect the [source code on GitHub](https://github.com/wepp-in-the-woods/wepp-forest-rs/), run simulations independently of WEPPcloud, examine model comparisons and contribute to its development.
 
 WEPP-Forest grew out of a research collaboration with USDA’s National Soil Erosion Research Laboratory (NSERL). NSERL shared the WEPP source with its research partners so they could develop and test extensions. We shared those changes back with NSERL, with the expectation that they would be incorporated into the official model as time and resources allowed.
 
