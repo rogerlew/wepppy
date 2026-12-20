@@ -2,6 +2,7 @@
 
 import pandas as pd
 from study import work, pkg, sha
+from delivery import replace_sediment
 from analyze import METRICS, limits, select
 
 assert (
@@ -13,7 +14,7 @@ import sys
 sys.path.insert(0, str(work))
 from renderer import draw
 
-p = pd.read_parquet(work / "current-pairs.parquet")
+p = replace_sediment(pd.read_parquet(work / "current-pairs.parquet"), "rust", "261220")
 audit = pd.read_csv(pkg / "tables/figure-counts.csv").set_index("metric")
 dest = pkg / "figures"
 dest.mkdir(exist_ok=True)

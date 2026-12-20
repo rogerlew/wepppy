@@ -4,6 +4,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from study import work, pkg
+from delivery import replace_sediment
 from analyze import select, METRICS, save
 from incongruence import classify
 
@@ -22,12 +23,9 @@ breakdown = []
 for k, (metric, scale, _) in METRICS.items():
     frames = {}
     for v, ledger in sources.items():
-        part = select(ledger, "rust", k)
-        frames[v] = part
-        if k == "sed" and v == "261220":
-            frames["261220-raw"] = part.assign(
-                x=ledger.rust_raw_base, y=ledger.rust_raw_mut
-            )
+        if k == "sed":
+            ledger = replace_sediment(ledger, "rust", v)
+        frames[v] = select(ledger, "rust", k)
     for v, f in frames.items():
         f["delta"] = f.y - f.x
         f["flag"] = classify(f) >= 0
@@ -38,14 +36,8 @@ for k, (metric, scale, _) in METRICS.items():
         )
         for level, (pct, water, sed) in levels.items():
             absolute = sed if k == "sed" else water
-            # Compare integer tenths for the EBE display grid, including exact boundaries.
-            if k == "sed" and v != "261220-raw":
-                x, y = (np.rint(s * 10).astype(int) for s in (f.x, f.y))
-                abs_ok = (y - x).abs() >= round(10 * absolute)
-                pct_ok = 100 * (y - x).abs() >= pct * x
-            else:
-                abs_ok = f.delta.abs() >= absolute
-                pct_ok = f.pct.abs() >= pct
+            abs_ok = f.delta.abs() >= absolute
+            pct_ok = f.pct.abs() >= pct
             f[level] = abs_ok & pct_ok
             if level == "review":
                 f["size"] = np.select(

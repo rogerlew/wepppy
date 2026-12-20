@@ -4,6 +4,7 @@ from pathlib import Path
 import pandas as pd
 
 from study import work, pkg, src
+from delivery import replace_sediment
 from analyze import METRICS, select, limits, counts, save
 from incongruence import classify, groups
 
@@ -68,10 +69,16 @@ def stats(f):
 
 
 def matched(f):
-    m = f.dropna(subset=["new"])
+    m = f.loc[f.new.notna()]
     a, b = m.bad, m.new.ge(0)
     return dict(
         common=len(m),
+        prior_common_2x=m.two.sum(),
+        current_common_2x=m.new_two.sum(),
+        prior_common_5x=m.five.sum(),
+        current_common_5x=m.new_five.sum(),
+        prior_common_flagged_2x=(m.two & a).sum(),
+        current_common_flagged_2x=(m.new_two & b).sum(),
         prior_flags=a.sum(),
         current_flags=b.sum(),
         became_inverse=(a & ~b).sum(),
@@ -96,6 +103,11 @@ def main():
     }
     if (work / "legacy-pairs.parquet").exists():
         data["261210"] = (pd.read_parquet(work / "legacy-pairs.parquet"), "rust")
+    data = {
+        v: (replace_sediment(p, m, v) if v != "August" else p, m)
+        for v, (p, m) in data.items()
+    }
+    current = data["261220"][0]
     rows, detail, plot, largest = [], [], [], []
     for k, (metric, scale, _) in METRICS.items():
         print(k, flush=True)
@@ -108,7 +120,10 @@ def main():
                 continue
             print(version, flush=True)
             f = labeled(p, model, k)
-            f["new"] = new.label
+            shared = new.reindex(f.index)
+            f["new"] = shared.label
+            f["new_two"] = shared.two.eq(True)
+            f["new_five"] = shared.five.eq(True)
             if version in ["Rust", "261210", "261010"]:
                 diff = (new.y - new.x).reindex(f.index) - (f.y - f.x)
                 frame = f.loc[
@@ -137,6 +152,7 @@ def main():
                 )
     key = ["version", "metric", "group"]
     baseline = pd.read_csv(src / "historical-sensitivity.csv").set_index(key)
+    baseline = baseline[baseline.index.get_level_values("metric") != "sediment_kg_m"]
     check = ["eligible", "incongruent", "ties", "beyond_2x", "beyond_5x"]
     table = pd.DataFrame(rows).set_index(key)
     pd.testing.assert_frame_equal(baseline[check], table.loc[baseline.index, check])
@@ -144,10 +160,6 @@ def main():
     save(out, "strata", detail)
     save(out, "figure-counts", plot)
     save(out, "largest", pd.concat(largest))
-    sed = labeled(current, "rust", "sed")
-    raw = current.set_index(keys).loc[sed.index]
-    fine = sed.assign(x=raw.rust_raw_base, y=raw.rust_raw_mut)
-    print("Raw sediment signs on EBE cohort", classify(fine).value_counts().to_dict())
     print(table.xs("all", level="group").round(4).to_string())
 
 

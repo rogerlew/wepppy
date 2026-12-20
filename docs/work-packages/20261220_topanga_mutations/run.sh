@@ -25,9 +25,13 @@ bash "$pkg/build-forest.sh" "$w/legacy"
 "$py" legacy.py "$w" legacy
 "$py" extract_events.py "$w" current
 "$py" extract_events.py "$w" legacy
+bash build-sediment.sh "$w"
+"$py" native_sediment.py "$w" collect > "$w/native.log" 2> "$w/native.sha256"
+"$py" delivery.py "$w" extract
 "$py" compare.py "$w" compare
 "$py" precision.py "$w" precision
 "$py" figures.py "$w" plots
+"$py" effect_figure.py "$w" effects
 "$py" magnitude.py "$w" magnitude
 "$py" windows.py "$w" windows
 "$py" verify.py "$w"

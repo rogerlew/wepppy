@@ -1,6 +1,7 @@
-"""Independently recount shared dates, printed ties and large flags with DuckDB."""
+"""Independently recount shared dates, exact ties and large flags with DuckDB."""
 
 import sys
+from hashlib import sha256
 from pathlib import Path
 import duckdb
 import pandas as pd
@@ -18,14 +19,23 @@ for k, key, lower in [
     ("peak", "peak_mm_h", ">=1e-7"),
     ("sed", "sediment_kg_m", ">0"),
 ]:
-    for label, prior in [
-        ("261210", work / "legacy-pairs.parquet"),
-        ("Rust", Path("/workdir/topanga-mutations.V7qrD1iL/pairs.parquet")),
-    ]:
+    prior_files = {
+        "261210": work / "legacy-pairs.parquet",
+        "Rust": Path("/workdir/topanga-mutations.V7qrD1iL/pairs.parquet"),
+    }
+    if k == "sed":
+        for version in ["261210", "261010", "Forest", "Pre-port", "260430"]:
+            prior_files[version] = work / f"{version}-delivery.parquet"
+    for label, prior in prior_files.items():
         for v, path in [("old", prior), ("new", work / "current-pairs.parquet")]:
+            col = f"rust_{k}"
+            if k == "sed":
+                col = "rust_raw"
+                if v == "old" and label != "Rust":
+                    col = "raw"
             con.execute(f"""create or replace temp table {v} as
             with s as (select trial,scenario,hill,year,day,ofe,direction,
-                   rust_{k}_base as x, rust_{k}_mut as y from read_parquet('{path}'))
+                   {col}_base as x, {col}_mut as y from read_parquet('{path}'))
             select *, case when x=y then 'tie'
                 when (direction='plus' and y>x) or (direction='minus' and y<x) then 'same'
                 else 'inverse' end as sign_class, abs(y/x-1)>0.01 as over_one
@@ -120,3 +130,62 @@ for metric, expected in [("runoff_mm", 21), ("peak_mm_h", 71), ("sediment_kg_m",
         assert ((y - x).abs() >= floor - 1e-10).all() and (
             (y / x - 1).abs() >= 0.05 - 1e-10
         ).all()
+
+raw = pd.read_parquet(work / "erosion-pairs.parquet")
+assert len(raw) == comparisons.loc["261220", "sediment_kg_m", "all"].eligible
+assert (
+    raw.incongruent.sum()
+    == comparisons.loc["261220", "sediment_kg_m", "all"].incongruent
+)
+assert (raw.control_kg_m.gt(0) & raw.mutated_kg_m.gt(0)).all()
+assert not raw.duplicated(["trial", "year", "day", "ofe"]).any()
+m = pd.read_csv(out / "magnitude.csv")
+for label in ("261220", "261210", "Rust"):
+    s = m[
+        (m.metric == "sediment_kg_m")
+        & (m.cohort == "all")
+        & (m.version == label)
+        & (m.screen == "review")
+    ].iloc[0]
+    assert s.eligible == comparisons.loc[label, "sediment_kg_m", "all"].eligible
+    assert s["flags"] == comparisons.loc[label, "sediment_kg_m", "all"].incongruent
+assert joined.daily_pass.all()
+candidate = (
+    raw.incongruent
+    & (raw.mutated_kg_m.sub(raw.control_kg_m).abs() >= 0.2)
+    & ((raw.ratio - 1).abs() >= 0.05)
+)
+key = ["trial", "year", "day", "ofe"]
+assert (
+    pd.MultiIndex.from_frame(raw.loc[candidate, key])
+    .sort_values()
+    .equals(
+        pd.MultiIndex.from_frame(
+            events.loc[events.metric == "sediment_kg_m", key]
+        ).sort_values()
+    )
+)
+# Every file logged here was written only after seven archived outputs matched.
+index = (work / "native.sha256").read_text().splitlines()
+assert len(index) == 5 * 1368
+paths = set()
+for line in index:
+    digest, name = line.split("  ")
+    assert sha256((work / "recorders" / name).read_bytes()).hexdigest() == digest
+    paths.add(name)
+assert len(paths) == len(index)
+
+csv_pairs = pd.read_csv(work / "erosion-pairs.csv.gz", float_precision="round_trip")
+pd.testing.assert_frame_equal(raw, csv_pairs, check_exact=True)
+observations = pd.read_parquet(work / "current-pairs.parquet")
+positive = (observations.rust_raw_base > 0) & (observations.rust_raw_mut > 0)
+for col, source in [
+    ("control_kg_m", "rust_raw_base"),
+    ("mutated_kg_m", "rust_raw_mut"),
+]:
+    pd.testing.assert_series_equal(
+        raw[col],
+        observations.loc[positive, source].reset_index(drop=True),
+        check_names=False,
+        check_exact=True,
+    )

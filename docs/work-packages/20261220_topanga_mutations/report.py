@@ -119,7 +119,7 @@ def breakdown(m):
         ("burned-ksat", "Burned · Ksat"),
     ]:
         s = row("261220", m, key)
-        prev = row("Rust", m, key)
+        prev = row("261210", m, key)
         rows.append(
             [
                 label,
@@ -127,6 +127,7 @@ def breakdown(m):
                 f"{s.incongruent:,.0f}",
                 f"{s.ties:,.0f}",
                 f"{s.percent:.2f}%",
+                f"{prev.common:,.0f}",
                 f"{prev.prior_common_pct:.2f}% → {prev.current_common_pct:.2f}%",
             ]
         )
@@ -137,7 +138,8 @@ def breakdown(m):
             "Flagged",
             "Ties",
             "Rate",
-            "14 Dec → 261220, shared",
+            "Shared",
+            "261210 → 261220",
         ],
         rows,
     )
@@ -151,7 +153,7 @@ def plot(m, fn, title, caption, text):
     <img src="figures/{fn}.png" alt="{names[m]} under each mutation versus its control on log scales, by burn scenario">
     <figcaption><b>{int(s.n):,} eligible pairs.</b> {int(s.outside_2x)} outside the twofold guides, {int(s.outside_5x)} outside the fivefold guides and {int(s.outside_axis_limits)} outside the axes. {caption}</figcaption>
     <h2>Directional incongruence by input</h2>{breakdown(m)}
-    <p class="note">Counts and rates use all eligible 261220 pairs. The last column compares only pairs eligible in both the 14 December Rust study and 261220.</p>{text}""",
+    <p class="note">The first four numeric columns describe 261220. The last two give the number of pairs eligible in both releases and the corresponding flag rates.</p>{text}""",
         "compact",
     )
 
@@ -183,7 +185,7 @@ page(
     "Study findings",
     f"""
 <h1>Topanga hillslope sensitivity</h1>
-<p class="lede">Compared with 261210, the peak flag rate rose, largely because of ties. On shared dates, peak flags large enough for review fell from 1,292 to 98. Large runoff and sediment responses in the unexpected direction also declined.</p>
+<p class="lede">On 132,342 erosion pairs shared with 261210, unexpected responses fell from 35.28% to 5.69% using unrounded sediment delivery. Those large enough for review fell from 790 to 17.</p>
 <aside><b>No daily output changed from 261219.</b> All 1,368 histories matched byte for byte across WEPP-Forest 1.3.1 and the three 261219 releases (1.2.1, 1.2.2 and 1.3.0). The observed changes predate 261220. This experiment stops at the hillslope outlet.</aside>
 <h2>How often did the response defy the expected direction?</h2>
 <p>Increasing soil conductivity (Ksat) or ground cover is expected to reduce each response. Decreasing either is expected to raise it. The original screen flags changes in the same direction as the input <b>and exact ties</b>. Excluding ties gives the share of nonzero changes that followed the input.</p>
@@ -194,7 +196,7 @@ page(
 <p class="note">Each row uses only trial dates eligible in both releases. Δ pp is the change in percentage points. New flags were previously inverse responses. Cleared flags now follow the expected direction.</p>
 <h2>Where the counts can mislead</h2>
 <p><b>Peak flow.</b> Of the 80,069 flags, just 3,848 changed by more than 1% of the control. The median absolute change among flagged peaks was 0.0069%. Pages 2–3 separate small changes from events worth reviewing.</p>
-<p><b>Erosion.</b> With the original rounding, 69.34% of eligible pairs were flagged. Using unrounded sediment delivery on those same pairs gives 5.19%. Only 11 flags cleared both the daily and three-day review thresholds.</p>
+<p><b>Erosion.</b> Both deliveries must be positive before rounding. This restores 10,762 pairs and eliminates the printed ties. Of 10,052 flags, 31 met the daily size thresholds and 11 also met them over three days.</p>
 <p><b>Interpretation.</b> Shared storms and repeated controls make these pairs dependent. The study measures model sensitivity. Observed accuracy remains untested.</p>
 """,
 )
@@ -205,7 +207,7 @@ page(
 <h1>Which changes warrant a closer look?</h1>
 <p class="lede">Larger same-direction responses were rarer in 261220 than in 261210 for all three metrics, even for peak flow.</p>
 <h2>Separate the direction test from the size of the change</h2>
-<p>For review, require a change of <b>at least 5% of the control</b> and at least <b>0.1 mm</b> runoff, <b>0.1 mm/h</b> peak flow or <b>0.2 kg/m</b> delivery. The absolute floor limits large ratios on small controls. The percentage floor separates changes from a large background. Two printed sediment increments reduce sensitivity to rounding.</p>
+<p>For review, require a change of <b>at least 5% of the control</b> and at least <b>0.1 mm</b> runoff, <b>0.1 mm/h</b> peak flow or <b>0.2 kg/m</b> delivery. The absolute floor limits large ratios on small controls. The percentage floor separates changes from a large background. The 0.2 kg/m threshold stays fixed so the precision change can be assessed separately.</p>
 {
         table(
             [
@@ -222,12 +224,12 @@ page(
                 ["Peak flow", "19,091", "57,122", "127", "3,582", "147", "80,069"],
                 [
                     "Sediment delivery",
-                    "126,341",
-                    "1,127",
-                    "201",
-                    "279",
-                    "58",
-                    "128,006",
+                    "0",
+                    "9,360",
+                    "495",
+                    "166",
+                    "31",
+                    "10,052",
                 ],
             ],
         )
@@ -239,8 +241,8 @@ page(
         table(
             ["Screen", "Minimum change", "Runoff", "Peak flow", "Sediment"],
             [
-                ["Loose", "1% + 0.01 / 0.01 / 0.1", "1,758", "3,780", "815"],
-                ["Review", "5% + 0.1 / 0.1 / 0.2", "58", "147", "58"],
+                ["Loose", "1% + 0.01 / 0.01 / 0.1", "1,758", "3,780", "219"],
+                ["Review", "5% + 0.1 / 0.1 / 0.2", "58", "147", "31"],
                 ["Strict", "10% + 1 / 1 / 1", "1", "1", "0"],
             ],
         )
@@ -256,16 +258,16 @@ page(
                     "Loose",
                     "5,582 → 551",
                     "35,503 → 2,650",
-                    "8,530 → 525",
+                    "3,121 → 127",
                 ],
-                ["261210 → 261220", "Review", "100 → 15", "1,292 → 98", "1,167 → 31"],
-                ["261210 → 261220", "Strict", "0 → 0", "915 → 0", "235 → 0"],
+                ["261210 → 261220", "Review", "100 → 15", "1,292 → 98", "790 → 17"],
+                ["261210 → 261220", "Strict", "0 → 0", "915 → 0", "238 → 0"],
                 [
                     "14 Dec Rust → 261220",
                     "Review",
                     "113 → 26",
                     "1,221 → 103",
-                    "1,181 → 21",
+                    "776 → 10",
                 ],
             ],
         )
@@ -278,25 +280,25 @@ page(
     "Event checks",
     f"""
 <h1>Which signals persist across days?</h1>
-<p class="lede">Of 263 daily flags that cleared both review thresholds, 103 also cleared them using daily release values before event rounding and a three-day window. These represent 86 distinct trial–date pairs.</p>
+<p class="lede">Of 236 daily flags that cleared both review thresholds, 103 also cleared them over three days. These represent 86 distinct trial–date pairs.</p>
 <p>For each candidate, include the day before and the day after. Apply the same direction and size tests to total runoff, maximum hourly peak and total delivered sediment across the three days. This checks whether a nearby peak or a shift in timing changes the result.</p>
 {
         table(
             [
                 "Response",
                 "Daily candidates",
-                "Full precision",
+                "Hills retained",
                 "Both windows",
                 "Distinct dates",
             ],
             [
-                ["Runoff", "58", "58", "21", "19"],
-                ["Peak flow", "147", "147", "71", "30"],
-                ["Sediment delivery", "58", "31", "11", "4"],
+                ["Runoff", "58", "18", "21", "19"],
+                ["Peak flow", "147", "46", "71", "30"],
+                ["Sediment delivery", "31", "5", "11", "4"],
             ],
         )
     }
-<p class="note">The check uses 227 verified daily histories. Overlapping windows can describe the same storm. A fixed window cannot establish storm independence.</p>
+<p class="note">The check uses 219 verified daily histories. Overlapping windows can describe the same storm. A fixed window cannot establish storm independence.</p>
 <h2>One large daily peak vanished at the longer scale</h2>
 <p><b>Unburned Hill 31, 10 January 1980.</b> Raising cover by 0.01 produced the only two strict flags. The runoff difference remained substantial over three days. The largest peak occurred on 11 January in both runs, leaving the three-day peak effectively unchanged.</p>
 {
@@ -315,7 +317,7 @@ page(
 <p><b>Unburned Hill 67, 28 January 2021.</b> Decreasing cover by 0.01 reduced runoff from 6.287 to 5.526 mm and the peak from 5.233 to 4.594 mm/h. Both changes exceeded 12%.</p>
 <p><b>Burned Hill 18, 17 March 1982.</b> Reducing Ksat by 1% lowered the peak from 6.912 to 6.101 mm/h (−11.73%). Burned Ksat trials account for 48 of 71 persistent peak flags.</p>
 <p><b>Burned Hill 23, 23 February 1998.</b> Raising Ksat by 1% increased delivery from 2.349 to 2.807 kg/m (+19.52%). All 11 persistent sediment flags came from burned Ksat trials.</p>
-<aside><b>Where to investigate first.</b> Inspect return flow and prior soil water on burned Ksat trials. Surface return occurred in 146 of the 147 daily peak candidates and all 58 sediment candidates. This association alone cannot identify a mechanism.</aside>
+<aside><b>Where to investigate first.</b> Inspect return flow and prior soil water on burned Ksat trials. Surface return occurred in 146 of the 147 daily peak candidates and all 31 sediment candidates. This association alone cannot identify a mechanism.</aside>
 """,
 )
 
@@ -324,8 +326,8 @@ plot(
     "runoff",
     "Runoff flags fell most on unburned hills",
     "Only 11 of the 96 twofold responses were flagged. Both panels use logarithmic axes.",
-    """<p>On shared unburned cover pairs the flag rate fell by 39.27 percentage points. The drop for burned cover was only 2.69 points. Across both scenarios, the shared Ksat rate rose slightly, from 1.48% to 2.10%.</p>
-     <p>Cover accounts for 60,524 of 63,203 current flags. Most are small. The median absolute change among flagged runoff pairs was 0.0164% and 2,374 exceeded 1% of the control.</p>""",
+    """<p>Compared with 261210, the flag rate fell by 39.72 percentage points on shared unburned cover pairs and 2.76 points for burned cover. Across both scenarios the shared Ksat rate rose from 1.52% to 2.05%.</p>
+     <p>On 216,762 shared runoff pairs, twofold responses fell from 261 to 29. Of those, 57 in 261210 and three in 261220 moved in the unexpected direction.</p>""",
 )
 
 plot(
@@ -333,17 +335,49 @@ plot(
     "peakflow",
     "More peak flags, fewer large changes",
     "The single extreme lies below the plot. On burned Hill 31, 3 May 2003, increasing Ksat by 1% lowered peak flow from 0.414 to 0.00879 mm/h.",
-    """<p>Burned and unburned cover moved in opposite directions. With surface return in either run, 65.11% of burned cover pairs were flagged, versus 4.30% without return. This association does not establish cause.</p>
-     <p>The December 14 Rust study had 790 twofold peaks and 187 fivefold peaks. In 261220, 19,091 peaks tied and the flag rate excluding ties was 28.03%. Cover accounted for 19,050 of those ties.</p>""",
+    """<p>Compared with 261210, the flag rate on shared cover pairs rose 31.25 percentage points on burned hills and fell 20.52 points on unburned hills. The largest Ksat increase was on burned hills.</p>
+     <p>On 195,180 shared peak pairs, twofold responses fell from 777 to one and fivefold responses from 127 to one. Of the twofold responses, 298 in 261210 and none in 261220 were incongruent.</p>""",
 )
 
 plot(
     "sediment_kg_m",
     "erosion",
-    "Erosion counts depend on precision",
-    "Erosion here means sediment delivered per metre of hillslope width. The banding reflects the original 0.1 kg/m event-report precision.",
-    """<p>Of 128,006 flags, 126,341 were printed ties. Only 1,665 moved in the same direction as the input at this precision. Among the 58,263 pairs with different printed values, that is 2.86%.</p>
-     <p>Using unrounded values on the same 184,604 pairs gives 9,572 same-direction responses and no ties. At printed precision the overall rate rose from 65.06% on December 14 to 69.34%, yet on the 122,578 shared pairs it fell from 64.45% to 61.69%.</p>""",
+    "Erosion from unrounded event pairs",
+    "Sediment delivery is the mass leaving the hillslope per metre of width. Both axes use the original positive values on logarithmic scales.",
+    """<p>Compared with 261210, the flag rate fell in all four groups. The largest drop was for unburned Ksat changes, down 53.09 percentage points. On 132,342 shared pairs, twofold responses fell from 1,672 to 290.</p>
+     <p>Ksat changes accounted for 9,752 of 10,052 current flags. The median absolute change was 0.00428 kg/m. All 31 daily review candidates came from burned Ksat cases across 14 hills and 10 dates.</p>""",
+)
+
+page(
+    "Sediment precision",
+    """
+<h1>Large ratios can hide tiny differences</h1>
+<p class="lede">All 194 fivefold changes came from pairs previously excluded by rounding. Of those, 17 moved in the unexpected direction. None of the 17 changed by as much as 0.043 kg/m.</p>
+<img src="figures/erosion-effects.png" alt="Absolute versus relative change for 10,052 sediment flags. All 480 newly eligible flags fall below the 0.2 kg/m review threshold.">
+<figcaption>Each point represents an incongruent 261220 sediment response. The shaded region requires both a 5% change and a 0.2 kg/m change. All newly eligible flags fall to its left.</figcaption>
+<h2>What changed when rounding was removed?</h2>
+"""
+    + table(
+        ["Selection and precision", "Eligible", "Ties", "Flagged", "Rate"],
+        [
+            [
+                "Original 0.1 kg/m event report",
+                "184,604",
+                "126,341",
+                "128,006",
+                "69.34%",
+            ],
+            ["Same pairs, unrounded", "184,604", "0", "9,572", "5.19%"],
+            ["Additional positive pairs only", "10,762", "0", "480", "4.46%"],
+            ["All positive pairs, unrounded", "195,366", "0", "10,052", "5.15%"],
+        ],
+    )
+    + """
+<p class="note">The two middle rows make up the final population. The 132 control-only and 170 mutation-only positive deliveries are excluded. The largest change among the 480 additional flags was 0.0560 kg/m.</p>
+<p><b>Burned Hill 10, 23 January 1997.</b> Raising cover by 0.01 raised delivery about 49-fold, from 0.00000070 to 0.00003474 kg/m. Both amounts previously printed as zero. This large ratio adds very little sediment.</p>
+<p><b>Burned Hill 88, 17 January 2019.</b> Lowering Ksat by 1% reduced delivery from 9.772 to 9.009 kg/m. The 7.81% change was the largest absolute daily flag at 0.763 kg/m. Over three days the decrease was only 1.37%.</p>
+""",
+    "compact",
 )
 
 page(
@@ -358,13 +392,13 @@ page(
 <p>Both the October and December Fortran comparisons show lower runoff and sediment flag rates and a higher peak rate on shared pairs. The April peak comparison goes the other way, from 36.83% to 33.54% on 193,057 shared pairs. These comparisons span multiple model changes.</p>
 <h2>Design and verification</h2>
 <p><b>Inputs.</b> Topanga uses 140 single-element hillslopes under burned and unburned conditions. Each mutation changes one parameter for 45 years. The 280 controls support 560 first-horizon Ksat trials (±1%) and 528 paired interrill and rill cover trials (±0.01). Another 32 cover trials would have required clipping and were excluded.</p>
-<p><b>Matching.</b> Pair by trial, hillslope, scenario, element, calendar year and day. In 261220 there were 257,784 matches, 210 control-only events and 185 mutation-only events. Leave missing events absent. Require a positive mutated value, control runoff ≥0.01 mm or control peak ≥0.36 mm/h. Use the historical hourly peak field. For delivery require both values positive after rounding to tenths.</p>
-<p><b>Evidence.</b> The 261220 recorder at source 47cd1fc7 matched the shipped executable across 22,485,816 daily rows. The 261210 recorder at 3ac8e81f matched all seven standard files per case. Archived ledgers supplied the other historical rows. </p>
+<p><b>Matching.</b> Pair by trial, hillslope, scenario, element, calendar year and day. In 261220 there were 257,784 matches, 210 control-only events and 185 mutation-only events. Leave missing events absent. Require a positive mutated value, control runoff ≥0.01 mm or control peak ≥0.36 mm/h. Use the historical hourly peak field. Require positive unrounded delivery in both runs.</p>
+<p><b>Evidence.</b> The 261220 recorder matched all 22,485,816 daily rows. Five Fortran replays recorded sediment before formatting. All seven standard output files matched for every case in each replay.</p>
 """,
     "compact",
 )
 
-html = f'<!doctype html><html lang="en"><meta charset="utf-8"><title>Topanga hillslope sensitivity | WEPP-Forest 261220</title><style>{css}</style><body>{"".join(pages)}</body></html>'
+html = f'<!doctype html><html lang="en"><meta charset="utf-8"><title>Topanga hillslope sensitivity | 261220 · Unrounded delivery</title><style>{css}</style><body>{"".join(pages)}</body></html>'
 file = base / "report.html"
 file.write_text(html)
 with sync_playwright() as p:

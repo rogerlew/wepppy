@@ -4,11 +4,11 @@ runoff_mm,burned-cover,67241,31680,15,31471,169,22,3,0,3,2,2
 runoff_mm,burned-ksat,71030,2160,7,1737,86,306,24,0,5,14,24
 runoff_mm,undisturbed-cover,54883,28844,5,28557,175,77,30,1,25,23,30
 runoff_mm,undisturbed-ksat,59684,519,23,427,11,57,1,0,1,1,1
-sediment_kg_m,all,184604,128006,126341,1127,201,279,58,0,17,19,58
-sediment_kg_m,burned-cover,50874,18045,18033,5,6,1,0,0,0,0,0
-sediment_kg_m,burned-ksat,50875,45618,44176,953,158,275,56,0,15,19,56
-sediment_kg_m,undisturbed-cover,41378,23433,23428,1,3,1,0,0,0,0,0
-sediment_kg_m,undisturbed-ksat,41477,40910,40704,168,34,2,2,0,2,2,2
+sediment_kg_m,all,195366,10052,0,9360,495,166,31,0,10,14,31
+sediment_kg_m,burned-cover,53059,167,0,105,61,1,0,0,0,0,0
+sediment_kg_m,burned-ksat,53053,7697,0,7166,337,163,31,0,10,14,31
+sediment_kg_m,undisturbed-cover,44457,133,0,107,25,1,0,0,0,0,0
+sediment_kg_m,undisturbed-ksat,44797,2055,0,1982,72,1,0,0,0,0,0
 peak_mm_h,all,236636,80069,19091,57122,127,3582,147,1,56,65,146
 peak_mm_h,burned-cover,61204,33957,7000,26880,39,31,7,0,7,6,6
 peak_mm_h,burned-ksat,64920,8234,16,5049,59,3006,104,0,28,48,104
