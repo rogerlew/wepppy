@@ -4,8 +4,6 @@ Operator decisions R1–R12, December 18 UTC, retained for the December 20 relea
 
 ## Installation and choices
 
-Implementation of 261220 is pending verification.
-
 Verify the [public 1.3.1 release](https://github.com/wepp-in-the-woods/wepp-forest-rs/releases/tag/wepp_forest_rs_261220), SHA256SUMS and approved source 47cd1fc784a06b3654b8e2696364c5c6b9d7cc2b merged into main at bdee4d2c75697c21fc4f59b083d0991ed22efb8e. This performance patch routes directly from the original passes. Keep the native default of 1,024 MiB for pass buffering. This is a nominal budget for passes only. There is no new WEPPcloud setting. Retain ordinary hourly HBP 2.2, daily HBP 2.0, optional pollutant HBP 2.3 under POL-01 and interchange 1.2.
 
 Retire the 261219 executables and sidecars together. Keep the release history and operator notes. Preserve saved 261219 selections for correction so existing projects never silently switch models. Select 261220 explicitly and rerun hillslopes and watershed together when upgrading. Existing 1.2.1 outputs remain compatible.

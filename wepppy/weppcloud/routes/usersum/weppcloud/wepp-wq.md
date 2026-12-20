@@ -6,7 +6,7 @@ For hillslope delivery to the watershed outlet under fixed concentration assumpt
 
 ## Palouse Agriculture
 
-In a **Palouse Agriculture** project, the crop treatment you select in **Landuse** supplies the fertilizer schedule. Run the project, then use **Omni Scenarios → Agriculture** to compare treatments. Both Palouse Agriculture presets use **wepp_forest_rs_261219** and prepare schema 1 TOML inputs. For an existing project with a retired beta selection, choose **wepp_forest_rs_261219** under **WEPP Advanced Options → WEPP Exec**. Rerun the hillslopes and watershed together before comparing scenarios. The Palouse guide walks you through a wheat–legume comparison and shows how to read the cost and nutrient results. [Compare rotations, tillage, and nitrogen rates in Palouse Agriculture](../../../../nodb/mods/palouse_ag/ENDUSER.md)
+In a **Palouse Agriculture** project, the crop treatment you select in **Landuse** supplies the fertilizer schedule. Run the project, then use **Omni Scenarios → Agriculture** to compare treatments. Both Palouse Agriculture presets use **wepp_forest_rs_261220** and prepare schema 1 TOML inputs. For an existing project with 261219 or a retired beta selected, choose **wepp_forest_rs_261220** under **WEPP Advanced Options → WEPP Exec**. Rerun the hillslopes and watershed together before comparing scenarios. The Palouse guide walks you through a wheat–legume comparison and shows how to read the cost and nutrient results. [Compare rotations, tillage, and nitrogen rates in Palouse Agriculture](../../../../nodb/mods/palouse_ag/ENDUSER.md)
 
 ## View results on the map
 
@@ -25,7 +25,7 @@ Use the manual **WEPP-WQ** editor when you have chemical management and soil che
 2. Choose **New hillslope input**. Enter the **WEPP hillslope ID** and paste the control text that lists the files for that hillslope. WEPP and TOPAZ use different hillslope numbers. [Find the WEPP hillslope ID](wepp-model.md#topaz-ids-and-wepp-ids)
 3. Place the referenced files where the model can read them. When preparing the run, WEPPcloud writes the control file to `wepp/runs/p<ID>.wq` in the selected project or scenario. Relative paths start in that file’s directory. Put `cropReferenceNumbers.dat` there as well so the model can match crop names to the crop database. Use regular files within `wepp/runs`. Avoid links, parent directory paths and filenames reserved for WEPP controls or outputs. With WEPP-WQ enabled, a full Rust run keeps the files listed in your saved inputs and the crop reference file. Keep your own copy of the source files before disabling WEPP-WQ or removing a saved input.
 4. Choose **Save hillslope input**. Its ID appears under **Saved hillslope inputs**, where you can select it to make changes. **Remove saved input** removes the selection for that hillslope. Turning off the module keeps the saved settings.
-5. In **WEPP Advanced Options → WEPP Exec**, select the water-quality executable **wepp_forest_rs_261219** and choose **Run WEPP**. The model checks the listed files and soil layers when the run starts. Hillslopes without a saved input still produce ordinary WEPP results.
+5. In **WEPP Advanced Options → WEPP Exec**, select the water-quality executable **wepp_forest_rs_261220** and choose **Run WEPP**. The model checks the listed files and soil layers when the run starts. Hillslopes without a saved input still produce ordinary WEPP results.
 
 ## What goes in a hillslope input?
 
