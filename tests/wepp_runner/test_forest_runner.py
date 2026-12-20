@@ -267,7 +267,10 @@ def test_watershed_reuses_hillslope_allocation(tmp_path, monkeypatch, requested,
     forest.run_watershed(wepp)
     forest.aggregate(wepp)
     forest.run_watershed(wepp)
-    route = ["watershed", "pw0.run.toml", "../output", "--threads", str(expected)]
+    route = [
+        "watershed", "pw0.run.toml", "../output",
+        "--pass-memory-mib", "6144", "--threads", str(expected),
+    ]
     assert commands == [
         ["hillslopes", "../output", "p1.run.toml", "--threads", str(expected)],
         route, ["totalwatsed3", "../output"], route,
@@ -552,14 +555,16 @@ def test_omni_routes_external_pass_once(tmp_path, monkeypatch):
     run = ForestRunner._run
 
     def capture(self, args):
-        launches.append(args[1])
+        launches.append(args[1:])
         return run(self, args)
 
     monkeypatch.setattr(ForestRunner, "_run", capture)
     model.contrast()
     with pytest.raises(ValueError, match="fresh"):
         model.contrast()
-    assert launches == ["watershed"]
+    assert launches == [
+        ["watershed", "pw0.run.toml", "../output", "--pass-memory-mib", "6144", "--threads", "2"],
+    ]
     assert hbp.read_bytes() == original
     assert not list(model.output.glob("*.hbp"))
     tables = model.output / "interchange"

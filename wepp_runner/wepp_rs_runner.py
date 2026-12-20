@@ -240,6 +240,12 @@ class ForestRunner:
                 raise ValueError("Missing Forest diagnostic")
         return _published(self.output, ids, admitted["controls"], admitted.get("pollutants"))
 
+    def _run_watershed(self, binary: Path) -> None:
+        self._run([
+            binary, "watershed", "pw0.run.toml", "../output",
+            "--pass-memory-mib", "6144", "--threads", str(self.threads),
+        ])
+
     def contrast(self, *, pollutants=None):
         """Route a fresh Omni workspace with authorized passes from other runs."""
         # Reuse the installed pair check while the release files are unchanged.
@@ -248,7 +254,7 @@ class ForestRunner:
         binary = self.directory / RELEASE
         if self.output.is_symlink() or self.output.exists() and any(self.output.iterdir()):
             raise ValueError("Expected fresh Forest contrast output")
-        self._run([binary, "watershed", "pw0.run.toml", "../output", "--threads", str(self.threads)])
+        self._run_watershed(binary)
         tables = self.output / "interchange"
         _check_tracer_files(tables, hill=False, routed=bool(pollutants))
         for name in watershed_tables(pollutants) | {"interchange_version.json"}:
@@ -269,8 +275,7 @@ class ForestRunner:
         _check_tracer_files(self.output / "interchange", hill=bool(generation.pollutants), routed=False)
         if any(os.path.lexists(self.output / "interchange" / name) for name in WATERSHED_TABLES):
             raise ValueError("Previous Forest watershed files require explicit retirement")
-        argv = [binary, "watershed", "pw0.run.toml", "../output", "--threads", str(self.threads)]
-        self._run(argv)
+        self._run_watershed(binary)
         generation.verify(self.output)
         return self.watershed_hashes(self.output, identities=identities, pollutants=generation.pollutants)
 
