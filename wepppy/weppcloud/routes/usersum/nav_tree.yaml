@@ -71,6 +71,8 @@ roots:
             doc_id: usersum.weppcloud.undisturbed_earth
           - key: usersum.weppcloud.models.wepp
             doc_id: usersum.weppcloud.models.wepp
+          - key: usersum.weppcloud.wepp_forest_rs_model
+            doc_id: usersum.weppcloud.wepp_forest_rs_model
           - key: usersum.weppcloud.models.ash_transport
             doc_id: usersum.weppcloud.models.ash_transport
           - key: usersum.weppcloud.models.debris_flow

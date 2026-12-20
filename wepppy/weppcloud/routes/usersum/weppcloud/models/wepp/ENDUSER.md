@@ -2,6 +2,8 @@
 
 Most WEPPcloud watershed projects use WEPP-Forest, the University of Idaho version of USDA’s Water Erosion Prediction Project model. WEPPcloud prepares your inputs and displays the results. The selected executable calculates hillslope runoff and erosion and routes water and sediment through the channels to the outlet.
 
+If you are choosing between Fortran and Rust, see [WEPP-Forest in Rust](../../wepp-forest-rs-model.md) for comparisons of peak flow, erosion and sediment delivery.
+
 ## Why might my results differ from official WEPP?
 
 WEPP-Forest grew from Anurag Srivastava’s WEPP model with baseflow. With groundwater routing enabled, part of the water draining from the soil can reach the stream after a storm. For a severely burned forest, the disturbed-soil option can reduce infiltration when the surface is dry. Later Forest builds also changed how water returning from the soil contributes to peak flow and how sediment moves through channels. These differences can affect low flows, flood peaks and outlet loads even when two projects receive the same rainfall.
