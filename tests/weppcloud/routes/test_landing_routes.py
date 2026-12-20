@@ -65,7 +65,8 @@ def test_landing_renders_semantic_content_and_auth_links(landing_client):
     stack = page.select_one("#resources #weppcloud-stack")
     assert stack.h3.text == "WEPPcloud Stack"
     rows = stack.select("table tbody tr")
-    assert len(rows) == 15
+    assert len(rows) == 16
+    assert stack.select_one('th a[href="https://github.com/wepp-in-the-woods/wepp-forest-rs"]')
     assert stack.select_one('th a[href="https://github.com/rogerlew/wepppy-win-bootstrap"]')
     private_names = set()
     for row in rows:
