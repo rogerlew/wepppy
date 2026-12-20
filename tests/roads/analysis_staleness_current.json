@@ -38,7 +38,7 @@
     },
     "wepp_runner/forest_release.py": {
       "recorded": null,
-      "current": "853ea5d89543bd4d1fa70ef8a28dfa62c6c710fba7c35dd8177e9c1e8d015deb"
+      "current": "0b5e056cb4ed40cf7f6f8d911b22b0d8179562b36f0610249647554e4ee7e69c"
     },
     "wepp_runner/pollutant_tables.py": {
       "recorded": null,
@@ -1030,6 +1030,24 @@
         }
       },
       "evidence": "Replayed tests/roads/test_roads_matrix.py and validated the retained matrix with tests.roads.roads_analysis. All 516 summaries, 3,612 native output hashes and 1,032 template hashes matched the published records. Of 2,580 prepared inputs, 372 soil file hashes differed, the same count as the 2026-12-19 replay. No historical report or execution provenance was replaced."
+    },
+    {
+      "date": "2026-12-20",
+      "commit": "a03f8c94eeec707f680dcbbc0a5c57968f9caa9b",
+      "scope": "Reviewed the Forest 1.3.3 trust anchors and historical citation lookup. The Roads matrix still selects the unchanged wepp_260409 pair. Historical full-project routing remains stale.",
+      "changes": {
+        "wepp_runner/forest_release.py": {
+          "previous_reviewed": {
+            "recorded": null,
+            "current": "853ea5d89543bd4d1fa70ef8a28dfa62c6c710fba7c35dd8177e9c1e8d015deb"
+          },
+          "current_review": {
+            "recorded": null,
+            "current": "0b5e056cb4ed40cf7f6f8d911b22b0d8179562b36f0610249647554e4ee7e69c"
+          }
+        }
+      },
+      "evidence": "Replayed all 516 profiles with the updated Forest module. Validated 516 matching summaries, 3,612 matching native output hashes and 1,032 matching template hashes. Of 2,580 input hashes, 372 soil files differed, as in the 1.3.2 review. Retained the original publication and provenance."
     }
   ]
 }
