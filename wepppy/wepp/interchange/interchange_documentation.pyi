@@ -5,6 +5,7 @@ from typing import Any, List, Sequence, Tuple
 
 HILLSLOPE_DOC_ORDER: List[Tuple[str, str]]
 WATERSHED_DOC_ORDER: List[Tuple[str, str]]
+COMPANION_DOCS: List[Tuple[str, str]]
 MAX_SAMPLE_ROWS: int
 
 def _format_units(field: Any) -> str: ...

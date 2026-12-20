@@ -31,7 +31,19 @@ def native(omni, *, execution=False):
     if not wd or not (Path(wd) / "wepp.nodb").is_file():
         return False
     wepp = Wepp.getInstance(wd)
-    return execution_selection(wepp) if execution else forest.selected(wepp)
+    if not execution:
+        return forest.selected(wepp)
+    if not execution_selection(wepp):
+        return False
+    # A corrected selector alone cannot upgrade the parent's passes. Check
+    # the receipt before a batch can skip a child or a leaf can reset one.
+    try:
+        baseline = forest._read(forest._state(wd))
+        if baseline.get("completed"):
+            return True
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError) as exc:
+        raise ValueError("Run the baseline with the selected WEPP Exec release before running Omni.") from exc
+    raise ValueError("Finish the Forest baseline before running Omni.")
 
 
 def child_root(wd, kind, name=None):

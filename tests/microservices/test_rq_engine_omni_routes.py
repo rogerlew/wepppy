@@ -2368,3 +2368,20 @@ def test_retired_forest_omni_rejected_before_submission_or_reset(tmp_path, monke
             action(omni)
     with pytest.raises(ValueError, match="installed WEPP Exec"):
         omni_forest.execution_selection(wepp)
+
+    # Selecting the installed pair must not turn old passes into a new baseline.
+    from wepp_runner.forest_release import RELEASE
+    wepp.wepp_bin = RELEASE
+    sentinel = tmp_path / "_pups/omni/scenarios/burn/wepp/keep"
+    sentinel.parent.mkdir(parents=True)
+    sentinel.write_text("previous results")
+    state = omni_forest.forest._state(tmp_path)
+    state.parent.mkdir()
+    state.write_text('{"release":"wepp_forest_rs_261220","attempt":"old","completed":"old"}')
+    assert omni_forest.native(omni)
+    response = omni_routes._native_omni_conflict(omni, "run", None)
+    assert response.status_code == 400 and b"baseline" in response.body
+    for action in (service.run_omni_scenarios, service.run_omni_contrasts):
+        with pytest.raises(ValueError, match="baseline"):
+            action(omni)
+    assert sentinel.read_text() == "previous results"

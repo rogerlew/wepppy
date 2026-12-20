@@ -529,7 +529,6 @@ def run_omni_scenarios_rq(runid: str) -> Optional[Job]:
 
         clear_nodb_file_cache(runid, pup_relpath="omni.nodb")
         omni = Omni.getInstance(wd)
-
         native = omni_forest.native(omni, execution=True)
         if not omni.use_rq_job_pool_concurrency:
             omni.run_omni_scenarios()
