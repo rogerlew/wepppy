@@ -15,6 +15,8 @@ WEPPcloud prepares climate, slope, soil and management files. For a WEPP-Forest 
 
 To reproduce a WEPPcloud result, record the **WEPP binary version** shown under **WEPP Advanced Options → WEPP Exec**, along with the climate, soils, management, burn severity and hydrology settings. Keep the same executable for a treatment and its control. If you change versions, rerun the contributing hillslopes and the watershed together so routing reads pass files produced by the selected build. [WEPP controls](models/wepp/ENDUSER.md) · [Model change history and NSERL comparison](../vendor/wepp-forest-history/docs/nserl-model-change-history.md)
 
+For studies using the Rust implementation, the [software citation and attribution guide](https://github.com/wepp-in-the-woods/wepp-forest-rs/blob/main/docs/attribution.md) describes how to identify the model release and acknowledge the underlying scientific contributions.
+
 ## About the technical reference
 
 The hillslope, watershed, plant, irrigation, impoundment and example-file material below draws on the *WEPP User Summary*, NSERL Report No. 11, edited by Dennis C. Flanagan and Stanley J. Livingston (1995), and the 2024 Windows release materials. The file examples use the version numbers of their source decks. Use the specification for the file version you are preparing and the release history for capabilities of your Forest build. [Official USDA WEPP materials](https://www.ars.usda.gov/midwest-area/west-lafayette-in/national-soil-erosion-research/docs/wepp/wepp-downloads/) · [WEPPcloud quick start](quick-start.md)

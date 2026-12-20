@@ -73,6 +73,7 @@ description beneath its repository on phones. Prefix every full owner/repo link
 with the decorative GitHub mark to identify the destination. Include
 wepp-in-the-woods/wepp-forest-revegetation alongside wepp-forest and associate
 both links with the visible note “Private repository. Collaborator access required.”
+List wepp-in-the-woods/wepp-forest-rs beside them. Name both languages so users can distinguish the open-source Rust implementation of WEPP-Forest from the private Fortran repositories.
 Present resources as action links, contacts as a
 directory and affiliates as individual themed cards with a linked logo and visible name.
 Display the nine original light landing captions, including mottos, verbatim
