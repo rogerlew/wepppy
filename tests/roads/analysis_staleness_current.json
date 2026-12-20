@@ -34,23 +34,31 @@
     },
     "wepp_runner/forest_controls.py": {
       "recorded": null,
-      "current": "c418ab012317b0573c7b422f220fe51329a5987c3d1f7b52a57321d74b7c3b3d"
+      "current": "2d46ff5d92d95829b30bc1af0a903b3e4843a8c0853054136ec35088cdc77a85"
     },
     "wepp_runner/forest_release.py": {
       "recorded": null,
-      "current": "4c8540dc9265f5b092a490605c1e0bddb23bc9c60c8392ae59acded9e9baad46"
+      "current": "853ea5d89543bd4d1fa70ef8a28dfa62c6c710fba7c35dd8177e9c1e8d015deb"
+    },
+    "wepp_runner/pollutant_tables.py": {
+      "recorded": null,
+      "current": "28460cac5ae02b555c2d4abd30951a1693472a37eaf35eb5190508d71e0f041b"
+    },
+    "wepp_runner/pollutants.py": {
+      "recorded": null,
+      "current": "92bd4f935cb119146baf2687895c8bcc36e0cebd36bfd123a3670eb5bacd038e"
     },
     "wepp_runner/wepp_binary_capabilities.py": {
       "recorded": "6be8a7b609e123759cc095cd7cd6f0f351e1641479e5c8b8bb2f54f12a3529db",
-      "current": "23653dbd0592ab941bb9d606300f92281db084a0c5278c20cb2977c3db5f6d9c"
+      "current": "179d668d70e12f6c1c228890dc7e6a26cdac5b201bc457dafd1a42468fc17c44"
     },
     "wepp_runner/wepp_rs_runner.py": {
       "recorded": null,
-      "current": "3e7edfd53aecee28cb4cb882e1b50e4142d0f8e23050c97ed4049264acca0b08"
+      "current": "4a7e8d1454dbea4a56f56a7a25437297fa453f690b7f588941582a3a2120d15e"
     },
     "wepp_runner/wepp_runner.py": {
       "recorded": "d87f0615b6ba9201ce70ae17256924555d391bd7e6c294e8dc0500eb1346d718",
-      "current": "225351caa3ed3ca9dd098c33a1a3b6a8d75f3b52c348a46a1af59da8905585aa"
+      "current": "d3e7e8384c57d6b88e2c697b897ff4f08d8d1299eea58c9ae84e655367631475"
     },
     "wepppy/nodb/mods/roads/_constants.py": {
       "recorded": null,
@@ -170,7 +178,7 @@
     },
     "wepppy/wepp/interchange/interchange_documentation.py": {
       "recorded": "59504e01c8024339facc901ea39b7e82e8263a5e596ffcd96cab9a35f01f6cce",
-      "current": "3cd4446dcaaeaebec59287f2d2bb523ddd1e71af31a9375684640d99026f429e"
+      "current": "e86d1dc54eef04f6393ab3859218b502ba939144d38cc38304e9f247cb31178f"
     },
     "wepppy/wepp/interchange/versioning.py": {
       "recorded": "5c404479e1e9e15e367e61be8a4f7d2254161d8353eaa4dbf9b85be71399e2cd",
@@ -940,6 +948,88 @@
         }
       },
       "evidence": "docs/work-packages/20261219_suite_recovery/artifacts/roads-parity.json"
+    },
+    {
+      "date": "2026-12-20",
+      "commit": "71eaca50ca281b11becd447d33aa84535647f02a",
+      "scope": "Reviewed Forest release selection, pollutant capabilities and tables, watershed resource limits, sediment controls and output, and interchange citations. Fixed Roads profiles still explicitly select wepp_260409. Historical full-project routing remains stale.",
+      "changes": {
+        "wepp_runner/forest_controls.py": {
+          "previous_reviewed": {
+            "recorded": null,
+            "current": "c418ab012317b0573c7b422f220fe51329a5987c3d1f7b52a57321d74b7c3b3d"
+          },
+          "current_review": {
+            "recorded": null,
+            "current": "2d46ff5d92d95829b30bc1af0a903b3e4843a8c0853054136ec35088cdc77a85"
+          }
+        },
+        "wepp_runner/forest_release.py": {
+          "previous_reviewed": {
+            "recorded": null,
+            "current": "4c8540dc9265f5b092a490605c1e0bddb23bc9c60c8392ae59acded9e9baad46"
+          },
+          "current_review": {
+            "recorded": null,
+            "current": "853ea5d89543bd4d1fa70ef8a28dfa62c6c710fba7c35dd8177e9c1e8d015deb"
+          }
+        },
+        "wepp_runner/pollutant_tables.py": {
+          "previous_reviewed": null,
+          "current_review": {
+            "recorded": null,
+            "current": "28460cac5ae02b555c2d4abd30951a1693472a37eaf35eb5190508d71e0f041b"
+          }
+        },
+        "wepp_runner/pollutants.py": {
+          "previous_reviewed": null,
+          "current_review": {
+            "recorded": null,
+            "current": "92bd4f935cb119146baf2687895c8bcc36e0cebd36bfd123a3670eb5bacd038e"
+          }
+        },
+        "wepp_runner/wepp_binary_capabilities.py": {
+          "previous_reviewed": {
+            "recorded": "6be8a7b609e123759cc095cd7cd6f0f351e1641479e5c8b8bb2f54f12a3529db",
+            "current": "23653dbd0592ab941bb9d606300f92281db084a0c5278c20cb2977c3db5f6d9c"
+          },
+          "current_review": {
+            "recorded": "6be8a7b609e123759cc095cd7cd6f0f351e1641479e5c8b8bb2f54f12a3529db",
+            "current": "179d668d70e12f6c1c228890dc7e6a26cdac5b201bc457dafd1a42468fc17c44"
+          }
+        },
+        "wepp_runner/wepp_rs_runner.py": {
+          "previous_reviewed": {
+            "recorded": null,
+            "current": "3e7edfd53aecee28cb4cb882e1b50e4142d0f8e23050c97ed4049264acca0b08"
+          },
+          "current_review": {
+            "recorded": null,
+            "current": "4a7e8d1454dbea4a56f56a7a25437297fa453f690b7f588941582a3a2120d15e"
+          }
+        },
+        "wepp_runner/wepp_runner.py": {
+          "previous_reviewed": {
+            "recorded": "d87f0615b6ba9201ce70ae17256924555d391bd7e6c294e8dc0500eb1346d718",
+            "current": "225351caa3ed3ca9dd098c33a1a3b6a8d75f3b52c348a46a1af59da8905585aa"
+          },
+          "current_review": {
+            "recorded": "d87f0615b6ba9201ce70ae17256924555d391bd7e6c294e8dc0500eb1346d718",
+            "current": "d3e7e8384c57d6b88e2c697b897ff4f08d8d1299eea58c9ae84e655367631475"
+          }
+        },
+        "wepppy/wepp/interchange/interchange_documentation.py": {
+          "previous_reviewed": {
+            "recorded": "59504e01c8024339facc901ea39b7e82e8263a5e596ffcd96cab9a35f01f6cce",
+            "current": "3cd4446dcaaeaebec59287f2d2bb523ddd1e71af31a9375684640d99026f429e"
+          },
+          "current_review": {
+            "recorded": "59504e01c8024339facc901ea39b7e82e8263a5e596ffcd96cab9a35f01f6cce",
+            "current": "e86d1dc54eef04f6393ab3859218b502ba939144d38cc38304e9f247cb31178f"
+          }
+        }
+      },
+      "evidence": "Replayed tests/roads/test_roads_matrix.py and validated the retained matrix with tests.roads.roads_analysis. All 516 summaries, 3,612 native output hashes and 1,032 template hashes matched the published records. Of 2,580 prepared inputs, 372 soil file hashes differed, the same count as the 2026-12-19 replay. No historical report or execution provenance was replaced."
     }
   ]
 }
