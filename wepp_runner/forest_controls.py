@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from hashlib import sha256
+import math
 import os
 import stat
 from pathlib import Path
@@ -17,6 +18,20 @@ MAX_WATERSHED_BYTES = 8 * 1024 * 1024  # ADR-0183, including CRLF at 50,000 hill
 PHYSICAL = {"management": "man", "slope": "slp", "soil": "sol", "climate": "cli"}
 CHANNEL = {"channel": "pw0.chn", "structure": "pw0.str", "chaninp": "chan.inp"}
 OPTIONAL = {"frost": "frost.txt", "pmetpara": "pmetpara.txt", "gwcoeff": "gwcoeff.txt"}
+
+
+def trace_threshold(control: dict) -> float | None:
+    """None means disabled. Zero labels every event, including after a reroute."""
+    routing = control.get("routing", {})
+    allowed = {"source_sampling", "trace_hillslope_sediment", "hillslope_event_threshold_kg"}
+    if not isinstance(routing, dict) or set(routing) - allowed:
+        raise ValueError("Unqualified Forest routing override")
+    enabled = routing.get("trace_hillslope_sediment", False)
+    cutoff = routing.get("hillslope_event_threshold_kg", 0)
+    if (type(enabled) is not bool or type(cutoff) not in (float, int)
+            or cutoff < 0 or not math.isfinite(cutoff)):
+        raise ValueError("Invalid Forest sediment tracing settings")
+    return float(cutoff) if enabled else None
 
 
 def read_watershed(runs: Path) -> dict:
@@ -155,8 +170,8 @@ def inspect_controls(runs: Path, ids: tuple[int, ...], *, watershed=False, owned
         keys.update({"routing"} if watershed else {"water_quality", "water_balance", "hillslope_id"})
         if set(c) - keys or c["outputs"].get("format") != "parquet":
             raise ValueError("Unexpected Forest control or report type")
-        if watershed and set(c.get("routing", {})) - {"source_sampling"}:
-            raise ValueError("Unqualified Forest routing override")
+        if watershed:
+            trace_threshold(c)
         if not watershed and (c["water_balance"] not in ("daily", "hourly")
                               or c["outputs"].get("totalwatsed3") is not False):
             raise ValueError("Require explicit water balance and standalone aggregation")

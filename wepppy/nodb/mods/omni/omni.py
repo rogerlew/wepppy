@@ -1400,7 +1400,7 @@ class Omni(OmniStateContrastMixin, NoDbBase):
                 names = self.contrast_names or []
                 if entry.isdecimal() and 0 < int(entry) <= len(names):
                     name = names[int(entry) - 1]
-                    if name and omni_forest.contrast_status(self, int(entry), name) == "up_to_date":
+                    if name and omni_forest.contrast_status(self, int(entry), name, historical=True) == "up_to_date":
                         return True
                 continue
             output_dir = _join(entry_dir, 'wepp', 'output')

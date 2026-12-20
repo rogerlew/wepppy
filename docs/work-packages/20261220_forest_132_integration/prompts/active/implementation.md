@@ -9,9 +9,9 @@ A user can run the new version and reopen the results later to locate the exact 
 ## Progress
 
 - [x] 2026-12-20 15:43 UTC. Located the approved Linux release and inventoried current selection, receipts and downstream data.
-- [ ] Commit reviewed contract amendments.
-- [ ] Install and validate the pair and selectors.
-- [ ] Bind provenance and sediment files to publication and replay.
+- [x] Reviewed and committed contracts at 5511e8658.
+- [x] Verified all Linux bundle members and both roles. First 82 checks passed.
+- [x] Bound the sediment inventory and model to generation and contrast receipts. Review in progress.
 - [ ] Render source and citation details and verify historical behavior.
 - [ ] Exercise real artifacts, recovery, security and regression gates.
 

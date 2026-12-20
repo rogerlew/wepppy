@@ -5,6 +5,8 @@ from dataclasses import dataclass, field
 from hashlib import sha256
 import json
 import os
+import math
+import re
 from pathlib import Path
 import selectors
 import stat
@@ -12,10 +14,11 @@ import subprocess
 import tempfile
 import time
 
+import pyarrow as pa
 import pyarrow.parquet as pq
 
 from . import pollutant_tables as tracers
-from .forest_controls import inspect_controls
+from .forest_controls import inspect_controls, read_watershed, trace_threshold
 from .forest_release import RELEASE, digest, installed, verify_pair
 
 
@@ -23,7 +26,9 @@ from .forest_release import RELEASE, digest, installed, verify_pair
 STDERR_LIMIT = 64 * 1024  # bytes per process
 SOURCES = {"H." + name + ".parquet" for name in ("wat", "soil", "element", "pass", "wat.annual")}
 HILL_TABLES = SOURCES | {"H.peak.parquet", "H.loss.parquet", "H.ebe.parquet"}
-WATERSHED_TABLES = {name + ".parquet" for name in (
+DAILY = "sediment.channel.daily.parquet"
+ANNUAL = "sediment_delivery.hill.parquet"
+WATERSHED_TABLES = {DAILY} | {name + ".parquet" for name in (
     "ebe_pw0", "chan.out", "chanwb", "chnwb", "soil_pw0",
     "loss_pw0.hill", "loss_pw0.out", "loss_pw0.chn", "loss_pw0.class_data",
     "loss_pw0.all_years.hill", "loss_pw0.all_years.out",
@@ -31,9 +36,63 @@ WATERSHED_TABLES = {name + ".parquet" for name in (
 )}
 
 
-def watershed_tables(pollutants):
-    """The optional routed products belong to the admitted hill generation."""
-    return WATERSHED_TABLES | tracers.ROUTED if pollutants else WATERSHED_TABLES
+def watershed_tables(pollutants, threshold=None):
+    tables = WATERSHED_TABLES | tracers.ROUTED if pollutants else WATERSHED_TABLES
+    return tables | {ANNUAL} if threshold is not None else tables
+
+
+def _check_sediment(path, source, threshold):
+    # Read the footer already opened for publication. Scientific calculations
+    # and row-level mass balance belong to the producer and fixture tests.
+    schema = source.schema_arrow
+    metadata = schema.metadata or {}
+    fields = {"year": pa.int16(), "wepp_id": pa.int32()}
+    if path.name == DAILY:
+        fields["julian"] = pa.int16()
+        values = ("sediment_export_kg", "bed_deposition_kg", "bed_remobilization_kg", "bed_storage_end_kg")
+        if metadata.get(b"sediment_mode") not in (b"daily", b"hourly"):
+            raise ValueError("Invalid channel sediment mode")
+    else:
+        values = ("gross_detachment_kg", "hillslope_export_kg", "outlet_delivery_kg",
+                  "hillslope_to_outlet_sdr", "channel_delivery_ratio")
+        if float(metadata.get(b"hillslope_event_threshold_kg", b"nan")) != threshold:
+            raise ValueError("Unexpected Forest sediment threshold")
+    fields.update(dict.fromkeys(values, pa.float64()))
+    if (metadata.get(b"schema_version") != b"1" or not source.metadata.num_rows
+            or any(schema.get_field_index(key) < 0 or schema.field(key).type != kind
+                   for key, kind in fields.items())):
+        raise ValueError(f"Invalid Forest sediment publication {path.name}")
+
+
+def _check_routed_table(path, threshold):
+    if path.name in WATERSHED_TABLES or path.name == ANNUAL:
+        with pq.ParquetFile(path) as source:
+            if path.name in (DAILY, ANNUAL):
+                _check_sediment(path, source, threshold)
+
+
+def _check_annual(tables, threshold):
+    if os.path.lexists(tables / ANNUAL) != (threshold is not None):
+        raise ValueError("Unexpected or missing Forest annual sediment delivery")
+
+
+def sediment_current(tables: Path, data: dict) -> bool:
+    """Use the publication identity until a replacement or archive restore."""
+    cutoff = data["trace_threshold_kg"]
+    if cutoff is not None and (type(cutoff) not in (int, float) or not math.isfinite(cutoff) or cutoff < 0):
+        return False
+    hashes = data["routed"]
+    identities = data["routed_identities"]
+    if (ANNUAL in hashes) != (cutoff is not None):
+        return False
+    _check_annual(tables, cutoff)
+    for name in (DAILY, ANNUAL) if cutoff is not None else (DAILY,):
+        path = tables / name
+        if not re.fullmatch("[0-9a-f]{64}", hashes[name]):
+            return False
+        if file_identity(path) != identities.get(name) and digest(path) != hashes[name]:
+            return False
+    return True
 
 
 def _check_tracer_files(tables, *, hill, routed):
@@ -254,14 +313,15 @@ class ForestRunner:
         binary = self.directory / RELEASE
         if self.output.is_symlink() or self.output.exists() and any(self.output.iterdir()):
             raise ValueError("Expected fresh Forest contrast output")
+        threshold = trace_threshold(read_watershed(self.runs))
         self._run_watershed(binary)
         tables = self.output / "interchange"
         _check_tracer_files(tables, hill=False, routed=bool(pollutants))
-        for name in watershed_tables(pollutants) | {"interchange_version.json"}:
+        _check_annual(tables, threshold)
+        for name in watershed_tables(pollutants, threshold) | {"interchange_version.json"}:
             path = tables / name
             file_identity(path)
-            if name in WATERSHED_TABLES:
-                pq.ParquetFile(path)
+            _check_routed_table(path, threshold)
         if pollutants:
             tracers.check_routed(tables, pollutants)
             return {name: digest(tables / name) for name in tracers.ROUTED}
@@ -273,24 +333,25 @@ class ForestRunner:
             raise ValueError("Forest watershed input changed since admission")
         generation.verify(self.output)
         _check_tracer_files(self.output / "interchange", hill=bool(generation.pollutants), routed=False)
-        if any(os.path.lexists(self.output / "interchange" / name) for name in WATERSHED_TABLES):
+        if any(os.path.lexists(self.output / "interchange" / name) for name in WATERSHED_TABLES | {ANNUAL}):
             raise ValueError("Previous Forest watershed files require explicit retirement")
         self._run_watershed(binary)
         generation.verify(self.output)
-        return self.watershed_hashes(self.output, identities=identities, pollutants=generation.pollutants)
+        return self.watershed_hashes(self.output, identities=identities, pollutants=generation.pollutants,
+                                     threshold=trace_threshold(admitted["controls"]["pw0"]))
 
     @staticmethod
-    def watershed_hashes(output, *, identities=None, pollutants=None):
+    def watershed_hashes(output, *, identities=None, pollutants=None, threshold=None):
         tables = output / "interchange"
         _check_tracer_files(tables, hill=bool(pollutants), routed=bool(pollutants))
         hashes = {}
-        for name in watershed_tables(pollutants):
+        _check_annual(tables, threshold)
+        for name in watershed_tables(pollutants, threshold):
             path = output / "interchange" / name
             if identities is not None:
                 identities[name] = file_identity(path)
             hashes[name] = digest(path)
-            if name in WATERSHED_TABLES:
-                pq.ParquetFile(path)
+            _check_routed_table(path, threshold)
         if pollutants:
             tracers.check_routed(tables, pollutants)
         return hashes

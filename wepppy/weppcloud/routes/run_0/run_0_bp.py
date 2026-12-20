@@ -34,7 +34,7 @@ from werkzeug.exceptions import HTTPException
 
 import wepppy
 from wepppy.nodb.wepp_binary_policy import project_wepp_binary_options
-from wepp_runner.forest_release import RELEASE as FOREST_RELEASE
+from wepp_runner.forest_release import MODEL as FOREST_MODEL, RELEASE as FOREST_RELEASE
 from wepp_runner.wepp_runner import get_linux_wepp_bin_opts
 from wepppy.all_your_base import isint
 from wepppy.config.secrets import get_secret
@@ -1435,6 +1435,9 @@ def _build_runs0_context(runid, config, playwright_load_all, fork_root=None):
         wepp=wepp,
         wepp_bin_options=wepp_bin_options,
         forest_release=FOREST_RELEASE,
+        available_forest_model=FOREST_MODEL if any(
+            key == FOREST_RELEASE and key not in disabled_wepp_bin_options for key, _ in wepp_bin_options
+        ) else None,
         pollutant_editor=pollutant_editor,
         rhem=rhem,
         openet_ts=openet_ts,

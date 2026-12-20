@@ -530,6 +530,7 @@ def run_omni_scenarios_rq(runid: str) -> Optional[Job]:
         clear_nodb_file_cache(runid, pup_relpath="omni.nodb")
         omni = Omni.getInstance(wd)
 
+        native = omni_forest.native(omni, execution=True)
         if not omni.use_rq_job_pool_concurrency:
             omni.run_omni_scenarios()
 
@@ -578,7 +579,7 @@ def run_omni_scenarios_rq(runid: str) -> Optional[Job]:
                 previous is not None
                 and previous.get('dependency_sha1') == dependency_hash
                 and previous.get('signature') == signature_value
-                and (not omni_forest.native(omni) or omni_forest.scenario_current(omni, scenario_name, dependency_target))
+                and (not native or omni_forest.scenario_current(omni, scenario_name, dependency_target))
                 and dependency_target not in scheduled
             )
             target_key = omni._normalize_scenario_key(dependency_target)
@@ -830,6 +831,7 @@ def run_omni_contrasts_rq(runid: str) -> Optional[Job]:
 
         clear_nodb_file_cache(runid, pup_relpath="omni.nodb")
         omni = Omni.getInstance(wd)
+        native = omni_forest.native(omni, execution=True)
         contrast_names: List[Optional[str]] = omni.contrast_names or []
         if not contrast_names:
             omni.logger.info('  run_omni_contrasts: No contrasts to run')
@@ -844,7 +846,6 @@ def run_omni_contrasts_rq(runid: str) -> Optional[Job]:
         active_contrasts: Set[str] = set()
         run_ids: List[int] = []
         landuse_cache: Dict[str, Optional[Dict[int, Optional[str]]]] = {}
-        native = omni_forest.native(omni)
         skipped_landuse: Set[str] = set()
         for contrast_id, contrast_name in enumerate(contrast_names, start=1):
             if not contrast_name:

@@ -83,7 +83,12 @@ def test_connected_pair(tmp_path, leap, hourly, monkeypatch):
         routing.result()
     assert controls == inspect_controls(runs, (1,))
     assert not list(model.output.glob(".interchange-*"))
-    assert len(list(full.parent.glob("*.parquet"))) == 22
+    assert len(list(full.parent.glob("*.parquet"))) == 23
+    daily = pq.read_table(full.parent / "sediment.channel.daily.parquet")
+    assert len(daily) == 365 + leap
+    assert not (full.parent / "sediment_delivery.hill.parquet").exists()
+    for column in ("bed_remobilization_kg", "bed_storage_end_kg"):
+        assert daily[column].null_count == (0 if hourly else len(daily))
     saved = full.read_bytes()
     export = runs.parent / "export"
     export.mkdir()
@@ -170,6 +175,18 @@ def test_roles_and_sidecar_trust(tmp_path, monkeypatch):
     copy.mkdir()
     for item in PAIR.glob(RELEASE + "*"):
         shutil.copy(item, copy)
+    assert forest_release.installed(copy)
+    notice = copy / (RELEASE + "_SOURCE.txt")
+    notice.write_bytes(notice.read_bytes().replace(b"zenodo", b"forged"))
+    assert not forest_release.installed(copy)
+    with pytest.raises(ValueError, match="notice"):
+        verify_pair(copy)
+    shutil.copy(PAIR / notice.name, notice)
+    for role, expected in forest_release.MODEL["roles"].items():
+        metadata = json.loads((copy / (expected["binary_name"] + ".json")).read_bytes())
+        assert metadata["binary_role"] == role
+        assert expected.items() <= metadata.items()
+        assert all(value == metadata[key] for key, value in forest_release.MODEL.items() if key != "roles")
     path = copy / (RELEASE + "_hill.json")
     doc = json.loads(path.read_bytes())
     doc["features"]["run_file_version"] = True
@@ -443,7 +460,7 @@ def test_no_prep_admission_pins_checkout_and_mapping(tmp_path, monkeypatch):
         forest.bind_queue(parent, wepp, **kwargs)
 
 
-@pytest.mark.parametrize("binary", [RELEASE + "_hill", "wepp_unknown", "", "../latest"])
+@pytest.mark.parametrize("binary", [RELEASE + "_hill", "wepp_forest_rs_261220", "wepp_unknown", "", "../latest"])
 def test_saved_invalid_binary_rejected_before_cleanup(binary):
     from types import SimpleNamespace
     from wepppy.nodb.wepp_binary_policy import require_execution_binary
@@ -549,6 +566,7 @@ def test_omni_routes_external_pass_once(tmp_path, monkeypatch):
     control = read_watershed(runs)
     control["inputs"]["hillslopes_block"][0]["pass_file"] = os.path.relpath(hbp, runs)
     control["outputs"]["outlet_timing"] = True
+    control["routing"] = {"trace_hillslope_sediment": True}
     write_control(runs, "pw0", control)
     model = runner(runs)
     launches = []
@@ -569,6 +587,7 @@ def test_omni_routes_external_pass_once(tmp_path, monkeypatch):
     assert not list(model.output.glob("*.hbp"))
     tables = model.output / "interchange"
     assert pq.read_table(tables / "loss_pw0.out.parquet").num_rows
+    assert pq.read_table(tables / "sediment_delivery.hill.parquet").num_rows == 1
     assert not list(tables.glob("*totalwatsed*"))
 
 
@@ -753,3 +772,91 @@ def test_pasted_custom_name_survives_toml_and_native_execution(tmp_path):
     assert parse_panel((runs / "p1.pollutants.toml").read_bytes()) == rows
     generation = runner(runs).hillslopes([1], admitted=inspect_controls(runs, [1]))
     assert generation.pollutants["ids"] == [rows[0]["id"]]
+
+
+def test_source_attribution_reroute_and_retirement(tmp_path):
+    from types import SimpleNamespace
+    from wepp_runner.forest_controls import read_watershed
+    from wepp_runner.forest_release import MODEL, recorded_model
+    from wepppy.nodb.core import forest
+    from wepppy.wepp.interchange.interchange_documentation import generate_interchange_documentation
+
+    runs = project(tmp_path)
+    translator = SimpleNamespace(iter_wepp_sub_ids=lambda: [1], top=lambda wepp: 41)
+    wepp = SimpleNamespace(wepp_bin=RELEASE, runs_dir=str(runs), wd=str(tmp_path),
+                           watershed_instance=SimpleNamespace(translator_factory=lambda: translator))
+    state = forest._state(tmp_path)
+    tables = runs.parent / "output/interchange"
+    daily, annual = tables / forest.DAILY, tables / forest.ANNUAL
+    forest.run_hills(wepp, 2)
+    forest.aggregate(wepp)
+    control = read_watershed(runs)
+    other = tables / "other.txt"
+    other.write_text("keep")
+    physical = None
+    for cutoff in (None, 0, 20000, None):
+        control["routing"] = {"trace_hillslope_sediment": cutoff is not None,
+                              "hillslope_event_threshold_kg": 100 if cutoff is None else cutoff}
+        write_control(runs, "pw0", control)
+        forest.run_watershed(wepp)
+        assert recorded_model(tables) is None
+        doc = generate_interchange_documentation(tables)
+        assert MODEL["source_url"] in doc and MODEL["source_doi"] in doc and MODEL["source_sha256"] in doc
+        assert daily.name in doc and (annual.name in doc) == (cutoff is not None)
+        forest.complete(wepp)
+        data = forest._read(state)
+        assert data["trace_threshold_kg"] == cutoff
+        assert recorded_model(tables) == data["model"] == MODEL
+        paths = {f["path"] for f in json.loads((tmp_path / "_query_engine/catalog.json").read_bytes())["files"]}
+        assert str(daily.relative_to(tmp_path)) in paths
+        assert (str(annual.relative_to(tmp_path)) in paths) == (cutoff is not None) == annual.exists()
+        routed = {k: v for k, v in data["routed"].items() if k != annual.name}
+        if physical is None:
+            physical = routed
+        assert physical == routed
+        assert other.read_text() == "keep"
+        if cutoff is not None:
+            report = pq.read_table(annual)
+            assert float(report.schema.metadata[b"hillslope_event_threshold_kg"]) == cutoff
+            assert report["outlet_delivery_kg"].to_pylist() == [pytest.approx(0 if cutoff else 4816.457, abs=0.001)]
+            assert report["wepp_id"].to_pylist() == [1]
+            saved = annual.read_bytes()
+            annual.unlink()
+            assert recorded_model(tables) is None
+            annual.write_bytes(saved)
+            assert recorded_model(tables) == MODEL
+            with pytest.raises(ValueError, match="threshold"):
+                ForestRunner.watershed_hashes(tables.parent, threshold=cutoff + 1)
+    annual.write_bytes(b"unowned")
+    assert recorded_model(tables) is None
+    with pytest.raises(ValueError, match="annual sediment"):
+        forest.run_watershed(wepp)
+    assert annual.read_bytes() == b"unowned" and daily.exists()
+    annual.unlink()
+    original = daily.read_bytes()
+    daily.write_bytes(b"malformed")
+    assert recorded_model(tables) is None
+    with pytest.raises(ValueError):
+        forest.run_watershed(wepp)
+    daily.unlink()
+    with pytest.raises(FileNotFoundError):
+        forest.load_generation(tmp_path, completed=True)
+    daily.write_bytes(original)
+    data["model"]["source_url"] = "https://example.invalid/forged"
+    forest._write(state, data)
+    assert recorded_model(tables) is None
+    with pytest.raises(ValueError, match="provenance"):
+        forest.run_watershed(wepp)
+    # Reconstruct the previous inventory from unchanged physical results.
+    other.unlink()
+    daily.unlink()
+    data["release"] = "wepp_forest_rs_261220"
+    del data["model"], data["trace_threshold_kg"], data["routed"][daily.name], data["routed_identities"][daily.name]
+    forest._write(state, data)
+    assert forest.has_run(tables.parent)
+    assert recorded_model(tables) is None
+    with pytest.raises(ValueError, match="release"):
+        forest.run_watershed(wepp)
+    forest.run_hills(wepp, 1)
+    assert forest._read(state)["model"] == MODEL
+    assert not (tables / "loss_pw0.out.parquet").exists()

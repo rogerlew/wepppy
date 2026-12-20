@@ -32,12 +32,12 @@ def _source(root):
             saved = json.loads(state.read_bytes())
             if not saved.get("tracers"):
                 return None
-            if omni_forest.contrast_status(omni, int(name), saved["forest"]["name"]) != "up_to_date":
+            if omni_forest.contrast_status(omni, int(name), saved["forest"]["name"], historical=True) != "up_to_date":
                 return None
             return state, saved["tracers"]
         if kind != "scenarios" or not omni_forest.current_child(omni, name):
             return None
-    data = forest._read(state)
+    data = forest._read(state, allow_previous=True)
     record = data["record"]
     if not data.get("completed") or not record.get("pollutants"):
         return None

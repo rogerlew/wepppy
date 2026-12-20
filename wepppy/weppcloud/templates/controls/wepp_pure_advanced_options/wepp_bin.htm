@@ -26,6 +26,11 @@
     </p>
   {% endif %}
 
+  {% if available_forest_model is defined and available_forest_model %}
+    {% with forest_model=available_forest_model, installed_choice=true %}
+      {% include "shared/forest_source.htm" %}
+    {% endwith %}
+  {% endif %}
   <p class="wc-text-muted">
     Verify binary lineage and compiler history with
     {{ usersum_doc_link('weppcloud', 'wepp-forest-change-log.md', 'WEPP-Forest Change Log') }}.

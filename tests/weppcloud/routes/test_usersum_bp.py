@@ -316,7 +316,12 @@ def test_usersum_view_legacy_wepp_forest_change_log_alias_renders(usersum_client
     body = response.get_data(as_text=True)
     assert "WEPP-Forest Change Log" in body
     assert body.index("WEPP-Forest 1.3.1 · 261220") < body.index("WEPP-Forest 1.3.0 · 261219")
-    assert "Choose <code>wepp_forest_rs_261220</code>" in body
+    assert body.index("WEPP-Forest 1.3.2 · 261221") < body.index("WEPP-Forest 1.3.1 · 261220")
+    assert "Choose <code>wepp_forest_rs_261221</code>" in body
+    assert "Choose <code>wepp_forest_rs_261220</code>" not in body
+    assert "https://doi.org/10.5281/zenodo.25455425" in body
+    assert "wepp_forest_rs_261221_source.tar.gz" in body
+    assert "Approved notes, revision 1.1" in body
     assert "Choose <code>wepp_forest_rs_261219</code>" not in body
     current = "https://github.com/wepp-in-the-woods/wepp-forest-rs/releases/download/wepp_forest_rs_261220"
     assert f'href="{current}/wepp_forest_rs_261220_release_notes.md"' in body

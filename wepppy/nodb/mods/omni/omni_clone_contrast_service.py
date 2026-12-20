@@ -154,7 +154,7 @@ class OmniCloneContrastService:
 
         new_wd = str(omni_forest.child_root(wd, "contrasts", str(contrast_id)))
         prepared = None
-        if omni_forest.forest.selected(Wepp.getInstance(wd)):
+        if omni_forest.execution_selection(Wepp.getInstance(wd)):
             parent = Omni.getInstance(wd)
             prepared = omni_forest.prepare_contrast(
                 parent, (control_scenario_key, contrast_scenario_key), contrasts, output_options or {}

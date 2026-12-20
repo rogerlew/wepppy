@@ -1415,13 +1415,14 @@ def test_invalid_omni_link_inventory_preserves_live_project(archive_rq_environme
 def test_repacked_generation_must_match_archived_receipt(archive_rq_environment, replace_generation):
     from wepp_runner.wepp_rs_runner import file_identity
 
+    from wepp_runner.forest_release import MODEL, RELEASE
     project, root, _, _ = archive_rq_environment
     run = root / "demo"
     source = run / "wepp/forest-generation.json"
     child = run / "_pups/omni/scenarios/burn/wepp/forest-generation.json"
     for path in (source, child):
         path.parent.mkdir(parents=True)
-        path.write_text('{"attempt": "archived"}')
+        path.write_text(json.dumps(dict(attempt="archived", release=RELEASE, model=MODEL)))
     receipt = child.with_name("forest-scenario.json")
     saved = {"source": file_identity(source), "baseline": file_identity(source), "child": file_identity(child)}
     receipt.write_text(json.dumps(saved))
@@ -1437,3 +1438,5 @@ def test_repacked_generation_must_match_archived_receipt(archive_rq_environment,
     project.restore_archive_rq("demo", rebuilt.name)
     current = {"source": file_identity(source), "baseline": file_identity(source), "child": file_identity(child)}
     assert json.loads(receipt.read_text()) == (saved if replace_generation else current)
+    assert json.loads(child.read_bytes())["model"] == MODEL
+    assert json.loads(source.read_bytes()).get("model") == (None if replace_generation else MODEL)

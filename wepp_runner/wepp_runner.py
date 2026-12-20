@@ -98,7 +98,7 @@ wepp_bin_dir = os.path.abspath(_join(_thisdir, "bin"))
 def _compute_linux_wepp_bin_opts():
     from pathlib import Path
     from .forest_release import RELEASE, installed
-    opts = [path for path in glob(_join(wepp_bin_dir, "wepp_*")) if _split(path)[1] != RELEASE]
+    opts = [path for path in glob(_join(wepp_bin_dir, "wepp_*")) if not _split(path)[1].startswith("wepp_forest_rs_")]
     opts = [_split(p)[1] for p in opts]
     opts = [p for p in opts if '.' not in p]
     opts = [p for p in opts if not p.endswith('_hill')]

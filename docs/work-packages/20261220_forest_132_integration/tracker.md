@@ -4,3 +4,7 @@ Started 2026-12-20 15:43 UTC on feature/forest-132-integration from e92b915daeee
 [Package](package.md) · [Plan](prompts/active/implementation.md) · [Decision](artifacts/20261220_contract_decision.md)
 
 The operator requested the complete WEPPpy work package with production rollout and visualization deferred. Preserve the original executable identity on old projects. Check the release and run artifacts directly before making completion claims.
+
+Both reviews approved the checkpoint in 5511e8658. See [performance evidence](package.md#hillslope-sediment-tracing-and-capacity-planning) for the decision to retain opt-in tracing and zero cutoff.
+
+2026-12-20 15:59 UTC. Approved operator notes revision 1.1 in [model PR 32](https://github.com/wepp-in-the-woods/wepp-forest-rs/pull/32). Verified all six published asset IDs and digests unchanged after editing the release description. Compared the downloaded Linux bundle with the retained archive and verified its SHA-256 before extraction. Both roles passed the ELF provenance gate. The first 82 isolated tests passed. A temporary test image override and read-only browser dependency checkout passed all five broad preflight checks. Deployment is separate.

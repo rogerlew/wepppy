@@ -518,7 +518,7 @@ class OmniArtifactExportService:
             if not contrast_name:
                 continue
             native = omni_forest.native_contrast(omni_forest.child_root(omni.wd, "contrasts", str(contrast_id)))
-            if native and omni_forest.contrast_status(omni, contrast_id, contrast_name) != "up_to_date":
+            if native and omni_forest.contrast_status(omni, contrast_id, contrast_name, historical=True) != "up_to_date":
                 continue
             output_dir = _join(omni.wd, OMNI_REL_DIR, "contrasts", str(contrast_id), "wepp", "output")
             parquet_entries.append((contrast_id, contrast_name, _resolve_loss_out_parquet(output_dir), native))

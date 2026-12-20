@@ -12,9 +12,9 @@ import time
 import uuid
 
 from wepp_runner import wepp_runner
-from wepp_runner.forest_controls import CHANNEL, OPTIONAL, input_identity, input_target, inspect_controls, make_control, write_control
-from wepp_runner.forest_release import RELEASE, digest
-from wepp_runner.wepp_rs_runner import watershed_tables, ForestRunner, Generation, file_identity, retained_report
+from wepp_runner.forest_controls import CHANNEL, OPTIONAL, input_identity, input_target, inspect_controls, make_control, trace_threshold, write_control
+from wepp_runner.forest_release import MODEL, PREVIOUS_RELEASE, RELEASE, digest
+from wepp_runner.wepp_rs_runner import ANNUAL, DAILY, watershed_tables, ForestRunner, Generation, file_identity, retained_report
 
 
 def selected(wepp):
@@ -37,7 +37,7 @@ def require_compatible(wepp, payload=None):
         return value
 
     if RELEASE not in wepp_runner.get_linux_wepp_bin_opts():
-        raise ValueError("WEPP-Forest 1.3.1 is unavailable. Choose an installed WEPP Exec release.")
+        raise ValueError("WEPP-Forest 1.3.2 is unavailable. Choose an installed WEPP Exec release.")
     if set(getattr(wepp, "mods", ()) or ()) & {"swat", "roads"} or single_input_uploads_enabled(wepp):
         raise ValueError("Forest does not support SWAT recall, Roads or single-input uploads")
     climate = getattr(wepp, "climate_instance", None)
@@ -316,11 +316,14 @@ def _mapping(wepp, ids):
     return values
 
 
-def _read(state):
+def _read(state, *, allow_previous=False):
     if state.is_symlink() or state.parent.is_symlink() or not state.is_file():
         raise ValueError("Invalid Forest provenance location")
     data = json.loads(state.read_bytes())
-    if data["release"] != RELEASE or not data["attempt"]:
+    previous = allow_previous and data["release"] == PREVIOUS_RELEASE and "model" not in data
+    if not previous and (data["release"] != RELEASE or data.get("model") != MODEL):
+        raise ValueError("Forest release or source provenance changed")
+    if not data["attempt"]:
         raise ValueError("Forest release or attempt changed")
     return data
 
@@ -351,7 +354,9 @@ def check_skipped_stage(wepp, *, routed=False):
 
 def load_generation(wd, *, wepp=None, routed=False, completed=False):
     state = _state(wd)
-    data = _read(state)
+    # Historical results and verified retirement can read the previous inventory.
+    # Execution always passes the live project and requires the current pair.
+    data = _read(state, allow_previous=wepp is None)
     if completed and not data.get("completed"):
         raise ValueError("Incomplete Forest publication")
     record = data["record"]
@@ -367,7 +372,11 @@ def load_generation(wd, *, wepp=None, routed=False, completed=False):
         if routed or completed:
             _check_inputs(state, data["watershed_inputs"], data.get("watershed_identities"))
     if routed or completed:
-        if set(data["routed"]) != watershed_tables(generation.pollutants):
+        expected_tables = watershed_tables(generation.pollutants, data.get("trace_threshold_kg"))
+        if data["release"] != RELEASE:
+            expected_tables = expected_tables - {DAILY, ANNUAL}
+        if (set(data["routed"]) != expected_tables
+                or os.path.lexists(output / "interchange" / ANNUAL) != (ANNUAL in expected_tables)):
             raise ValueError("Incomplete Forest watershed publication")
         identities = data.get("routed_identities", {})
         for name, expected in data["routed"].items():
@@ -383,7 +392,7 @@ def load_generation(wd, *, wepp=None, routed=False, completed=False):
 
 
 def refresh_interchange(wd):
-    """One scoped refresh covers the three published files or their removal."""
+    """Refresh all native products after publication or retirement."""
     from wepppy.query_engine import request_catalog_refresh
 
     request_catalog_refresh(wd, "wepp/output/interchange")
@@ -397,8 +406,7 @@ def complete(wepp):
     data["summary_identity"] = file_identity(path)
     ForestRunner.verify_summary(generation, path, generation.ids)
     _check_panel_job(wepp)
-    if generation.pollutants:
-        refresh_interchange(wepp.wd)
+    refresh_interchange(wepp.wd)
     data["completed"] = digest(path)
     output = state.parent / "output"
     data["reports"] = {name: digest(output / name) for name in REPORTS if (output / name).exists()}
@@ -423,7 +431,7 @@ def _hill_controls(wepp, runs, ids):
     state = _state(wepp.wd)
     prior = None
     if (state.parent / "output/interchange/H.reporting.json").is_file():
-        prior = _read(state)
+        prior = _read(state, allow_previous=True)
     controls = inspect_controls(runs, ids, owned_csv=prior and prior.get("diagnostics"))
     return controls
 
@@ -434,7 +442,7 @@ def _retire_hills(wepp, runner, admitted):
     if not output.exists() or all(retained_report(p) for p in output.iterdir()):
         return
     state = _state(wepp.wd)
-    data = _read(state)
+    data = _read(state, allow_previous=True)
     generation = load_generation(wepp.wd, completed=True)
     files = dict(generation.hashes)
     files["interchange/H.reporting.json"] = generation.receipt
@@ -450,7 +458,7 @@ def _retire_hills(wepp, runner, admitted):
         path = runner.runs / name
         if path.exists():
             expected[path] = data["diagnostics"][name]
-    if _read(state) != data or any(digest(path) != sha for path, sha in expected.items()):
+    if _read(state, allow_previous=True) != data or any(digest(path) != sha for path, sha in expected.items()):
         raise ValueError("Previous Forest publication changed")
     # Invalidate completion before removing anything. Retire the legacy success
     # signal first so interruption cannot expose a previous run as finished.
@@ -462,8 +470,7 @@ def _retire_hills(wepp, runner, admitted):
         if path != loss:
             path.unlink()
     tables.rmdir()
-    if generation.pollutants:
-        refresh_interchange(wepp.wd)
+    refresh_interchange(wepp.wd)
 
 
 def _verify_manual_deck(wepp, ids, expected, admitted):
@@ -511,7 +518,7 @@ def run_hills(wepp, workers):
     result = runner.hillslopes(ids, admitted=admitted)
     input_ids = _check_inputs(state, admitted["files"])
     _check_panel_job(wepp)
-    _write(state, dict(record=asdict(result), release=RELEASE, hillslope_threads=runner.threads,
+    _write(state, dict(record=asdict(result), release=RELEASE, model=MODEL, hillslope_threads=runner.threads,
                        tracers=tracers, tracer_digest=_fingerprint(tracers), geometry=mapping_files,
                        inputs=admitted["files"], input_identities=input_ids,
                        diagnostics={name: digest(runner.runs / name) for name in admitted["diagnostics"]},
@@ -535,11 +542,13 @@ def run_watershed(wepp):
     admitted = inspect_controls(runner.runs, generation.ids, watershed=True)
     _check_job(wepp, generation.ids, inputs=admitted["files"], role="watershed")
     if data.get("routed"):
-        if data["routed"] != runner.watershed_hashes(runner.output, pollutants=generation.pollutants) or _read(state) != data:
+        prior = runner.watershed_hashes(runner.output, pollutants=generation.pollutants,
+                                        threshold=data.get("trace_threshold_kg"))
+        if data["routed"] != prior or _read(state) != data:
             raise ValueError("Previous watershed products changed")
-        reports = [name for name in ROUTING_REPORTS if (runner.output / name).exists()]
+        reports = [name for name in REPORTS if (runner.output / name).exists()]
         if any(digest(runner.output / name) != data.get("reports", {}).get(name) for name in reports):
-            raise ValueError("Previous Forest return-period products changed")
+            raise ValueError("Previous Forest reports changed")
         data.pop("completed", None)
         previous = data.pop("routed")
         _write(state, data)
@@ -547,9 +556,8 @@ def run_watershed(wepp):
             (runner.output / name).unlink()
         for name in previous:
             (runner.output / "interchange" / name).unlink()
-        if generation.pollutants:
-            # A failed reroute must not leave the removed products indexed.
-            refresh_interchange(wepp.wd)
+        # A failed reroute must not leave the removed products indexed.
+        refresh_interchange(wepp.wd)
     identities = {}
     routed = runner.watershed(generation, admitted=admitted, identities=identities)
     input_ids = _check_inputs(state, admitted["files"])
@@ -557,7 +565,8 @@ def run_watershed(wepp):
         raise ValueError("Superseded Forest run")
     data.pop("completed", None)
     _check_panel_job(wepp)
-    data.update(routed=routed, routed_identities=identities, publication=uuid.uuid4().hex,
+    data.update(trace_threshold_kg=trace_threshold(admitted["controls"]["pw0"]),
+                routed=routed, routed_identities=identities, publication=uuid.uuid4().hex,
                 watershed_inputs=admitted["files"], watershed_identities=input_ids)
     _write(state, data)
     return True, time.monotonic() - start
