@@ -2,7 +2,7 @@
 
 For an overview of how the University of Idaho model differs from the official USDA National Soil Erosion Research Laboratory releases, start with the [WEPP-Forest user summary](wepp-forest-usersum-2024.md). For specific changes to soils, baseflow, event peaks and sediment transport, see the [WEPP-Forest and NSERL model history](../vendor/wepp-forest-history/docs/nserl-model-change-history.md).
 
-[WEPP-Forest in Rust](https://github.com/wepp-in-the-woods/wepp-forest-rs/) continues this model development as an open-source scientific computing project. The repository includes model documentation, example simulations, numerical comparisons with earlier implementations and scientific release reports.
+[WEPP-Forest in Rust](wepp-forest-rs-model.md) explains how hourly runoff, storm timing and channel sediment storage affect predictions and what to check before switching a calibrated watershed. The [model repository](https://github.com/wepp-in-the-woods/wepp-forest-rs/) includes source code, example simulations and scientific release reports.
 
 ## WEPP Forest Release Notes and Investigations
 
