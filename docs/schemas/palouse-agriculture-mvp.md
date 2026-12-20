@@ -1,6 +1,6 @@
 # Palouse Agriculture interface
 
-**Forest 261221 target inventory.** The [Forest native contract](forest-native-contract.md#installation-and-choices) takes precedence for its scope. For Rust, the approved public release and paired runtime checks replace Fortran build and library requirements. On Forest, choose `wepp_forest_rs_261221` in WEPP Exec or Config Builder. Both Palouse Agriculture presets use this pair. Saved 261220, 261219 and WQ beta choices remain visible for correction.
+**Forest 261221 inventory.** The [Forest native contract](forest-native-contract.md#installation-and-choices) takes precedence for its scope. For Rust, the approved public release and paired runtime checks replace Fortran build and library requirements. On Forest, choose `wepp_forest_rs_261221` in WEPP Exec or Config Builder. Both Palouse Agriculture presets use this pair. Saved 261220, 261219 and WQ beta choices remain visible for correction.
 
 
 New Palouse Agriculture projects assign generic cropland from watershed pixels using the [fallow-frequency mapping](palouse-agriculture-rotations.md). The original catalog tables below document the first beta. The project workflow and access rules still apply.
