@@ -402,9 +402,9 @@ class AgFieldsWatershedIntegrator:
         return message.replace(str(application_root), "<application>")
 
     def _preflight(self) -> None:
+        from wepppy.nodb.core.forest import is_forest_binary
         for binary in {self.controller.wepp_bin, self._watershed_wepp_bin()}:
-            from wepp_runner.forest_release import RELEASE
-            if binary == RELEASE:
+            if is_forest_binary(binary):
                 raise AgFieldsWatershedIntegrationError("AgFields does not support weighted Forest HBP routing")
             resolve_pass_family_for_wepp_bin(PASS_FAMILY, wepp_bin=binary)
         from wepppy.wepp.interchange._rust_interchange import require_wepppyo3_interchange

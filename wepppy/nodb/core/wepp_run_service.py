@@ -112,7 +112,7 @@ class WeppRunService:
         max_workers = hillslope_worker_count(max_workers)
 
         from wepppy.nodb.core import forest
-        if forest.selected(wepp):
+        if forest.selected_for_execution(wepp):
             forest.run_hills(wepp, max_workers)
             return
 
@@ -316,7 +316,7 @@ class WeppRunService:
         configured_wepp_bin = wepp.wepp_bin
 
         from wepppy.nodb.core import forest
-        if forest.selected(wepp):
+        if forest.selected_for_execution(wepp):
             forest.run_watershed(wepp)
             wepp._build_totalwatsed3()
             wepp._run_hillslope_watbal()

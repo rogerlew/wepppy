@@ -227,8 +227,8 @@ def run_ag_fields_wepp_rq(
         wd = get_wd(runid)
         clear_nodb_file_cache(runid, pup_relpath="ag_fields.nodb")
         ag_fields = AgFields.getInstance(wd)
-        from wepp_runner.forest_release import RELEASE
-        if (wepp_bin or getattr(ag_fields, "wepp_bin", None)) == RELEASE:
+        from wepppy.nodb.core.forest import is_forest_binary
+        if is_forest_binary(wepp_bin or getattr(ag_fields, "wepp_bin", None)):
             raise ValueError("AgFields requires a positional WEPP executable")
         prep = _invalidate_ag_fields_preflight(wd)
         if wepp_bin is not None:

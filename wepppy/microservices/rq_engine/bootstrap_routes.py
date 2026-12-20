@@ -197,7 +197,7 @@ def _enqueue_no_prep_job(
                 from wepppy.nodb.core import forest
                 from wepppy.nodb.wepp_binary_policy import submission_metadata
                 if job_key == "run_swat_noprep_rq":
-                    if forest.selected(resolved_wepp):
+                    if forest.is_forest_binary(getattr(resolved_wepp, "wepp_bin", None)):
                         return error_response("SWAT recall requires a compatible positional WEPP run", status_code=400)
                 else:
                     try:

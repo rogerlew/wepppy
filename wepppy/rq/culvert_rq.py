@@ -1438,6 +1438,8 @@ def _process_culvert_run(
         landuse = Landuse.getInstance(wd)
         soils = Soils.getInstance(wd)
         wepp = Wepp.getInstance(wd)
+        from wepppy.nodb.core import forest
+        forest.check_before_preparation(wepp)
         # Culvert batches may need to re-run watershed interchange checks; retain
         # raw watershed outputs instead of deleting them after first interchange.
         wepp.delete_after_interchange = False

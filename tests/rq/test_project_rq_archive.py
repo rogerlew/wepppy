@@ -1440,3 +1440,44 @@ def test_repacked_generation_must_match_archived_receipt(archive_rq_environment,
     assert json.loads(receipt.read_text()) == (saved if replace_generation else current)
     assert json.loads(child.read_bytes())["model"] == MODEL
     assert json.loads(source.read_bytes()).get("model") == (None if replace_generation else MODEL)
+
+
+@pytest.mark.parametrize("historical", [False, True])
+def test_restored_forest_tracing_preserves_generation_and_contrast_citations(archive_rq_environment, historical):
+    from wepp_runner.forest_release import MODEL, MODEL_132, digest, recorded_model
+    from wepp_runner.wepp_rs_runner import ANNUAL, DAILY, file_identity
+    from wepppy.nodb.mods.omni.omni_forest import contrast_completed
+
+    model = MODEL_132 if historical else MODEL
+    project, root, _, _ = archive_rq_environment
+    run = root / "demo"
+    generation = run / "wepp/forest-generation.json"
+    contrast = run / "_pups/omni/contrasts/1/wepp/forest-contrast.json"
+    for path in (generation, contrast):
+        tables = path.parent / "output/interchange"
+        tables.mkdir(parents=True)
+        loss = tables / "loss_pw0.out.parquet"
+        routed = {}
+        for table in (loss, tables / DAILY, tables / ANNUAL):
+            table.write_bytes(table.name.encode())
+            routed[table.name] = digest(table)
+        saved = dict(model=model, trace_threshold_kg=0, routed=routed, routed_identities={})
+        if path == generation:
+            saved.update(release=model["source_tag"], attempt="a", publication="p", completed="done")
+        else:
+            binding = dict(release=model["source_tag"], name="name", index=1,
+                           sources={"base": file_identity(generation)})
+            saved.update(forest=binding, loss=file_identity(loss))
+            state = dict(wd=str(run), _contrast_dependency_tree={"name": saved})
+            (run / "omni.nodb").write_text(json.dumps({"py/state": state}))
+        path.write_text(json.dumps(saved))
+    project.archive_rq("demo")
+    archive, = (run / "archives").glob("*.zip")
+    project.restore_archive_rq("demo", archive.name)
+    assert contrast_completed(contrast.parent.parent)
+    for path in (generation, contrast):
+        tables = path.parent / "output/interchange"
+        assert recorded_model(tables) == model
+        (tables / ANNUAL).write_bytes(b"replaced")
+        assert recorded_model(tables) is None
+    assert not contrast_completed(contrast.parent.parent)

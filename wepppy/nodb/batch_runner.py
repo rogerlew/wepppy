@@ -770,6 +770,10 @@ class BatchRunner(NoDbBase):
         logger.info(f'run_hillslopes: {run_hillslopes}')
         logger.info(f'run_watershed: {run_watershed}')
 
+        if run_hillslopes or run_watershed:
+            from wepppy.nodb.core import forest
+            forest.check_before_preparation(wepp)
+
         if run_hillslopes:
             logger.info('calling wepp.clean()')
             wepp.clean()

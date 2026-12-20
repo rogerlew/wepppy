@@ -21,7 +21,7 @@ to finish and reopen the report.
 
 ## Identify the model and trace sediment
 
-For a completed WEPP-Forest 1.3.2 run, use **Recorded model** in Run Results to cite the version and download the source. **Available model** in WEPP Exec describes a choice for the next run. An older result may have no citation. In Browse, keep `wepp/forest-generation.json` (or `wepp/forest-contrast.json` for an Omni contrast) and `wepp/output/interchange/README.md` with the data.
+For a completed WEPP-Forest 1.3.2 or 1.3.3 run, use **Recorded model** in Run Results to cite the version and download the source. **Available model** in WEPP Exec describes a choice for the next run. An older result may have no citation. In Browse, keep `wepp/forest-generation.json` (or `wepp/forest-contrast.json` for an Omni contrast) and `wepp/output/interchange/README.md` with the data.
 
 In `wepp/output/interchange/`, open `sediment.channel.daily.parquet` for the daily channel budget in dry kilograms. Use the last bed stock for a period. Adding exports from connected channels can count the same sediment twice. Daily routing leaves bed pickup and storage blank.
 

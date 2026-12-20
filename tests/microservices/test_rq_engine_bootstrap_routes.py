@@ -1245,3 +1245,18 @@ def test_bootstrap_noprep_release_lock_failure_after_enqueue_returns_job_id(
 
     assert response.status_code == 200
     assert response.json() == {"job_id": "job-release"}
+
+
+def test_bootstrap_swat_rejects_retired_forest_before_enqueue(monkeypatch):
+    _stub_auth(monkeypatch)
+    _stub_queue(monkeypatch, job_id="unexpected")
+    _stub_prep(monkeypatch, [])
+    wepp = _make_dummy_bootstrap_wepp()
+    wepp.wepp_bin = "wepp_forest_rs_261221"
+    monkeypatch.setattr(bootstrap_routes.Wepp, "getInstance", lambda wd: wepp)
+    monkeypatch.setattr(bootstrap_routes, "get_wd", lambda runid, prefer_active=False: "/tmp/run")
+    with TestClient(rq_engine.app) as client:
+        response = client.post("/api/runs/run-1/cfg/run-swat-noprep", json={})
+    assert response.status_code == 400
+    assert "positional WEPP" in response.text
+    assert not wepp.persist_job_hint_calls

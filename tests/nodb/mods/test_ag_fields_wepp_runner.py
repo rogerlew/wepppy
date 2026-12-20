@@ -177,3 +177,11 @@ def test_field_pmet_rejects_symlink_before_reading(tmp_path):
     with pytest.raises(ValueError, match="regular file"):
         pmet.merge_parent_table(tmp_path, field)
     assert outside.read_text() == "retained"
+
+
+@pytest.mark.parametrize("binary", ["wepp_forest_rs_261221", "wepp_forest_rs_261222"])
+def test_direct_forest_rejected_before_subfield_mutation(binary):
+    controller = SimpleNamespace(logger=ag_fields_module.logging.getLogger(__name__), wepp_bin=binary,
+                                 locked=lambda: pytest.fail("cleared previous signatures"))
+    with pytest.raises(ValueError, match="positional WEPP"):
+        ag_fields_module.AgFields.run_wepp_ag_fields(controller)

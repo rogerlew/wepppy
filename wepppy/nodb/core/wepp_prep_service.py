@@ -46,8 +46,8 @@ class WeppPrepService:
         from wepppy.nodb.core import wepp as wepp_module
 
         from wepppy.nodb.core import forest
-        if forest.selected(wepp):
-            forest.require_installed(wepp)
+
+        forest.check_before_preparation(wepp)
         func_name = inspect.currentframe().f_code.co_name  # type: ignore[union-attr]
         wepp.logger.info(
             f"{wepp.class_name}.{func_name}(frost={frost}, baseflow={baseflow}, "
@@ -788,8 +788,8 @@ class WeppPrepService:
         channel_manning_roughness_coefficient_veg: Optional[float] = None,
     ) -> None:
         from wepppy.nodb.core import forest
-        if forest.selected(wepp):
-            forest.require_installed(wepp)
+
+        forest.check_before_preparation(wepp)
         wepp.logger.info("Prepping Watershed... ")
 
         watershed = wepp.watershed_instance

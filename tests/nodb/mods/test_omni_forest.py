@@ -115,7 +115,7 @@ def test_contrast_reuse_and_publication_cost(tmp_path, monkeypatch):
     entry = native.contrast_entry(ws, 1, "name", bound, root)
     assert not native.contrast_completed(root)
     native.publish_contrast(root, entry)
-    from wepp_runner.forest_release import MODEL, recorded_model
+    from wepp_runner.forest_release import MODEL, MODEL_132, RELEASE_132, recorded_model
     assert recorded_model(loss.parent) == MODEL
     daily = loss.parent / native.forest.DAILY
     daily.write_bytes(b"changed")
@@ -144,6 +144,23 @@ def test_contrast_reuse_and_publication_cost(tmp_path, monkeypatch):
     ws._contrast_output_tcr_out = not bound["options"]["tcr_out"]
     assert native.contrast_status(ws, 1, "name") == "needs_run"
     ws._contrast_output_tcr_out = bound["options"]["tcr_out"]
+    prior = dict(entry, forest=dict(bound, release=RELEASE_132))
+    native.forest._write(receipt, prior)
+    assert not native.contrast_completed(root)
+    assert recorded_model(loss.parent) is None
+    annual = loss.parent / native.forest.ANNUAL
+    annual.write_bytes(b"annual")
+    prior.update(model=MODEL_132, trace_threshold_kg=0,
+                 routed={**entry["routed"], annual.name: native.forest.digest(annual)})
+    native.forest._write(receipt, prior)
+    ws._contrast_dependency_tree = {"name": prior}
+    assert native.contrast_status(ws, 1, "name", historical=True) == "up_to_date"
+    assert native.contrast_status(ws, 1, "name") == "needs_run"
+    assert recorded_model(loss.parent) == MODEL_132
+    annual.write_bytes(b"changed")
+    assert native.contrast_status(ws, 1, "name", historical=True) == "needs_run"
+    assert recorded_model(loss.parent) is None
+    annual.unlink()
     legacy = dict(entry, forest=dict(bound, release=native.forest.PREVIOUS_RELEASE))
     native.forest._write(receipt, legacy)
     assert not native.contrast_completed(root)

@@ -317,7 +317,13 @@ def test_usersum_view_legacy_wepp_forest_change_log_alias_renders(usersum_client
     assert "WEPP-Forest Change Log" in body
     assert body.index("WEPP-Forest 1.3.1 · 261220") < body.index("WEPP-Forest 1.3.0 · 261219")
     assert body.index("WEPP-Forest 1.3.2 · 261221") < body.index("WEPP-Forest 1.3.1 · 261220")
-    assert "Choose <code>wepp_forest_rs_261221</code>" in body
+    assert body.index("WEPP-Forest 1.3.3 · 261222") < body.index("WEPP-Forest 1.3.2 · 261221")
+    assert "Choose <code>wepp_forest_rs_261222</code>" in body
+    assert "Choose <code>wepp_forest_rs_261221</code>" not in body
+    assert "hillslope sediment tracing version 1" in body
+    assert "https://doi.org/10.5281/zenodo.25460665" in body
+    assert "wepp_forest_rs_261222_source.tar.gz" in body
+    assert "wepp_forest_rs_261222_release_notes.md" in body
     assert "Choose <code>wepp_forest_rs_261220</code>" not in body
     assert "https://doi.org/10.5281/zenodo.25455425" in body
     assert "wepp_forest_rs_261221_source.tar.gz" in body

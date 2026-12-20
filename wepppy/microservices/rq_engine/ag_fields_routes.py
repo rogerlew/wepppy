@@ -1212,8 +1212,8 @@ async def run_wepp(runid: str, config: str, request: Request) -> JSONResponse:
         if max_workers is not None and max_workers < 1:
             raise ValueError("max_workers must be at least 1 when provided.")
         wepp_bin = str(payload.get("wepp_bin") or ag_fields.wepp_bin or "").strip()
-        from wepp_runner.forest_release import RELEASE
-        if wepp_bin == RELEASE:
+        from wepppy.nodb.core.forest import is_forest_binary
+        if is_forest_binary(wepp_bin):
             raise ValueError("AgFields requires a positional WEPP executable")
         if wepp_bin not in get_linux_wepp_bin_opts():
             raise ValueError(f"Unknown WEPP executable: {wepp_bin}")
@@ -1285,9 +1285,10 @@ async def run_watershed(runid: str, config: str, request: Request) -> JSONRespon
         max_workers = validate_watershed_max_workers(
             None if raw_max_workers in (None, "") else raw_max_workers
         )
-        from wepp_runner.forest_release import RELEASE
+        from wepppy.nodb.core.forest import is_forest_binary
         fields = AgFields.getInstance(wd)
-        if RELEASE in (fields.wepp_bin, getattr(getattr(fields, "wepp_instance", None), "wepp_bin", None)):
+        parent_binary = getattr(getattr(fields, "wepp_instance", None), "wepp_bin", None)
+        if is_forest_binary(fields.wepp_bin) or is_forest_binary(parent_binary):
             raise ValueError("AgFields does not support weighted Forest HBP routing")
         schemes = expand_routing_scheme_request(payload.get("scheme"))
         return _enqueue_watershed_jobs(

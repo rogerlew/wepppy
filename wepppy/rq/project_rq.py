@@ -751,6 +751,10 @@ def _execute_test_run(wepp: Wepp, prep: RedisPrep, status_channel: str) -> None:
     StatusMessenger.publish(status_channel, f'run_hillslopes: {run_hillslopes}')
     StatusMessenger.publish(status_channel, f'run_watershed: {run_watershed}')
 
+    if run_hillslopes or run_watershed:
+        from wepppy.nodb.core import forest
+        forest.check_before_preparation(wepp)
+
     if run_hillslopes:
         StatusMessenger.publish(status_channel, 'calling wepp.clean()')
         wepp.clean()

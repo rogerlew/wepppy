@@ -8,34 +8,50 @@ import os
 from pathlib import Path
 import subprocess
 
+# Last pre-DOI release, with no sediment inventory.
 PREVIOUS_RELEASE = "wepp_forest_rs_261220"
-RELEASE = "wepp_forest_rs_261221"
-EXECUTABLE_SHA = "a91be388edbbba1c7a13573a3975da9a6392a6e904f6d6b1e66bbe74e98a6149"
+RELEASE_132 = "wepp_forest_rs_261221"
+RELEASE = "wepp_forest_rs_261222"
+EXECUTABLE_SHA = "b148cfc7defb2c74573d360687cbb044a57fc1f727230af7b16ccef270c7772c"
 SIDECARS = {
-    RELEASE: "2420e39c97644cfa3f5bc1174b4b822fc3db4c316d1ef03638b3e8594b10cd38",
-    RELEASE + "_hill": "225acec1f11fda1011cd5fce55617acad11672653c54d06ae165d6221883e29e",
+    RELEASE: "4caba03d10675dc40e0122237cb345bbf546bbea7c7202ced60ad526d835b178",
+    RELEASE + "_hill": "3b98ddc97bf1a688856f0d1a565e67210f325a844117ece6b696944baaadeeff",
 }
 NOTICES = {
-    RELEASE + "_release_notes.md": "3297d6ee08cd7de7c30425a90c5e664c1c980476b23792967a67473b47fe1eb2",
-    RELEASE + "_SOURCE.txt": "e3730c057e2a051c84ea20d2163da39ff23a8b45798697c4cf8dec0cb7838977",
+    RELEASE + "_release_notes.md": "1a2a18834464e3f654bef4125408cb33b0a559b9835dae610b637bf80c4e11aa",
+    RELEASE + "_SOURCE.txt": "4199847a81679affbfd6808645fead84b237dcbfa8eea5d8fa08fc4525e263fc",
 }
+
+
 # Preserve published identities independently of the installed files. Project
 # receipts may select a known citation but can never supply a hyperlink.
-MODEL = {
-    "source_tag": RELEASE,
-    "package_version": "1.3.2",
-    "source_commit": "68f562e33b2a3d85806628cc7fb056eae4a0d7b7",
-    "source_doi": "10.5281/zenodo.25455425",
-    "source_url": ("https://github.com/wepp-in-the-woods/wepp-forest-rs/releases/download/"
-                   "wepp_forest_rs_261221/wepp_forest_rs_261221_source.tar.gz"),
-    "source_sha256": "a0e541849a156c8de065d3634d30d095c199cd8469128b7a1f8ab4d93ab3ec93",
-    "license": "AGPL-3.0-only",
-    "target": "x86_64-unknown-linux-gnu",
-    "roles": {
-        "watershed": {"binary_name": RELEASE, "sha256": EXECUTABLE_SHA},
-        "hillslope": {"binary_name": RELEASE + "_hill", "sha256": EXECUTABLE_SHA},
-    },
-}
+def _model(tag, version, commit, doi, source_sha, binary_sha):
+    return {
+        "source_tag": tag,
+        "package_version": version,
+        "source_commit": commit,
+        "source_doi": doi,
+        "source_url": ("https://github.com/wepp-in-the-woods/wepp-forest-rs/releases/download/"
+                       f"{tag}/{tag}_source.tar.gz"),
+        "source_sha256": source_sha,
+        "license": "AGPL-3.0-only",
+        "target": "x86_64-unknown-linux-gnu",
+        "roles": {
+            "watershed": {"binary_name": tag, "sha256": binary_sha},
+            "hillslope": {"binary_name": tag + "_hill", "sha256": binary_sha},
+        },
+    }
+
+
+MODEL_132 = _model(
+    RELEASE_132, "1.3.2", "68f562e33b2a3d85806628cc7fb056eae4a0d7b7", "10.5281/zenodo.25455425",
+    "a0e541849a156c8de065d3634d30d095c199cd8469128b7a1f8ab4d93ab3ec93",
+    "a91be388edbbba1c7a13573a3975da9a6392a6e904f6d6b1e66bbe74e98a6149",
+)
+MODEL = _model(
+    RELEASE, "1.3.3", "65990305d76f8aa5065e3ba4a43a6e104ea957c2", "10.5281/zenodo.25460665",
+    "d8a19b9433c3d0dd4ef136eee6440e0bbb3a7b83e385da20e8d47946c791a797", EXECUTABLE_SHA,
+)
 SCHEMAS = {role: f"wepp-forest-{role}-runfile-v1" for role in ("hillslope", "watershed")}
 
 
@@ -97,6 +113,14 @@ def _verified_inventory(directory: Path, identity: tuple) -> bool:
     return True
 
 
+def trusted_model(release, model) -> dict | None:
+    """Match the full receipt to a known release before using local citation data."""
+    for known in (MODEL, MODEL_132):
+        if release == known["source_tag"] and model == known:
+            return known
+    return None
+
+
 def recorded_model(tables: Path, *, publishing=False) -> dict | None:
     """Resolve only the local publication in the authorized project's interchange."""
     from .wepp_rs_runner import file_identity, sediment_current
@@ -115,7 +139,8 @@ def recorded_model(tables: Path, *, publishing=False) -> dict | None:
             return None
         data = json.loads(receipt.read_bytes())
         release = data["forest"]["release"] if contrast else data["release"]
-        if release != MODEL["source_tag"] or data.get("model") != MODEL:
+        model = trusted_model(release, data.get("model"))
+        if model is None:
             return None
         if contrast:
             if data["loss"] != file_identity(loss):
@@ -125,6 +150,6 @@ def recorded_model(tables: Path, *, publishing=False) -> dict | None:
                 return None
             if digest(loss) != data["routed"][loss.name]:
                 return None
-        return MODEL if sediment_current(tables, data) else None
+        return model if sediment_current(tables, data) else None
     except (OSError, ValueError, TypeError, KeyError, AttributeError, RecursionError, OverflowError):
         return None

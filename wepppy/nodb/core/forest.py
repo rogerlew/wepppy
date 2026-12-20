@@ -13,12 +13,31 @@ import uuid
 
 from wepp_runner import wepp_runner
 from wepp_runner.forest_controls import CHANNEL, OPTIONAL, input_identity, input_target, inspect_controls, make_control, trace_threshold, write_control
-from wepp_runner.forest_release import MODEL, PREVIOUS_RELEASE, RELEASE, digest
+from wepp_runner.forest_release import MODEL, PREVIOUS_RELEASE, RELEASE, digest, trusted_model
 from wepp_runner.wepp_rs_runner import ANNUAL, DAILY, watershed_tables, ForestRunner, Generation, file_identity, retained_report
 
 
 def selected(wepp):
     return getattr(wepp, "wepp_bin", None) == RELEASE
+
+
+def is_forest_binary(binary):
+    """Recognize the reserved family for rejection, never for authorizing a run."""
+    return isinstance(binary, str) and binary.startswith("wepp_forest_rs_")
+
+
+def selected_for_execution(wepp):
+    """Reject a retired selection before positional preparation or cleanup."""
+    binary = getattr(wepp, "wepp_bin", None)
+    if is_forest_binary(binary) and binary != RELEASE:
+        raise ValueError("Choose an installed WEPP Exec release before running WEPP.")
+    return binary == RELEASE
+
+
+def check_before_preparation(wepp):
+    """Check the installed pair before removing any earlier run products."""
+    if selected_for_execution(wepp):
+        require_installed(wepp)
 
 
 def require_installed(wepp):
@@ -37,7 +56,7 @@ def require_compatible(wepp, payload=None):
         return value
 
     if RELEASE not in wepp_runner.get_linux_wepp_bin_opts():
-        raise ValueError("WEPP-Forest 1.3.2 is unavailable. Choose an installed WEPP Exec release.")
+        raise ValueError("WEPP-Forest is unavailable. Choose an installed WEPP Exec release.")
     if set(getattr(wepp, "mods", ()) or ()) & {"swat", "roads"} or single_input_uploads_enabled(wepp):
         raise ValueError("Forest does not support SWAT recall, Roads or single-input uploads")
     climate = getattr(wepp, "climate_instance", None)
@@ -321,7 +340,10 @@ def _read(state, *, allow_previous=False):
         raise ValueError("Invalid Forest provenance location")
     data = json.loads(state.read_bytes())
     previous = allow_previous and data["release"] == PREVIOUS_RELEASE and "model" not in data
-    if not previous and (data["release"] != RELEASE or data.get("model") != MODEL):
+    if not previous and (
+        (not allow_previous and data["release"] != RELEASE)
+        or trusted_model(data["release"], data.get("model")) is None
+    ):
         raise ValueError("Forest release or source provenance changed")
     if not data["attempt"]:
         raise ValueError("Forest release or attempt changed")
@@ -373,7 +395,7 @@ def load_generation(wd, *, wepp=None, routed=False, completed=False):
             _check_inputs(state, data["watershed_inputs"], data.get("watershed_identities"))
     if routed or completed:
         expected_tables = watershed_tables(generation.pollutants, data.get("trace_threshold_kg"))
-        if data["release"] != RELEASE:
+        if data["release"] == PREVIOUS_RELEASE:
             expected_tables = expected_tables - {DAILY, ANNUAL}
         if (set(data["routed"]) != expected_tables
                 or os.path.lexists(output / "interchange" / ANNUAL) != (ANNUAL in expected_tables)):
