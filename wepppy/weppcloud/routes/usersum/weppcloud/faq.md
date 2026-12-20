@@ -6,11 +6,13 @@ Most WEPPcloud watershed projects run WEPP-Forest, a University of Idaho develop
 
 If you compare a WEPPcloud run with a desktop run, record the executable version for each, then compare climate, soils, management and enabled processes. In WEPPcloud the selection is under **WEPP Advanced Options → WEPP Exec → WEPP binary version**. [WEPP-Forest user summary](wepp-forest-usersum-2024.md) · [Documented differences from NSERL WEPP](../vendor/wepp-forest-history/docs/nserl-model-change-history.md)
 
-## Why aren’t the WEPP-Forest and WEPP-Forest-Revegetation source repositories public?
+## Is the WEPP-Forest model open source?
+
+Yes. [WEPP-Forest in Rust](https://github.com/wepp-in-the-woods/wepp-forest-rs/) is an open-source implementation of the model. Researchers can inspect the source code, run simulations independently of WEPPcloud, examine model comparisons and contribute to its development.
 
 WEPP-Forest grew out of a research collaboration with USDA’s National Soil Erosion Research Laboratory (NSERL). NSERL shared the WEPP source with its research partners so they could develop and test extensions. We shared those changes back with NSERL, with the expectation that they would be incorporated into the official model as time and resources allowed.
 
-Over the past decade, the models have continued to develop along separate paths. Our team continues to honor the original understanding about how the shared source would be used. That is why we keep the WEPP-Forest and WEPP-Forest-Revegetation source repositories private. For users comparing results, the [WEPP-Forest model history](../vendor/wepp-forest-history/docs/nserl-model-change-history.md) describes the changes and how they affect runoff, erosion, and sediment delivery.
+Over the past decade, the models have continued to develop along separate paths. Our team continues to honor the original understanding about how the shared source would be used. That is why we keep the original Fortran repositories for WEPP-Forest and WEPP-Forest-Revegetation private. For users comparing results, the [WEPP-Forest model history](../vendor/wepp-forest-history/docs/nserl-model-change-history.md) describes the changes and how they affect runoff, erosion, and sediment delivery.
 
 ## How do you calibrate the WEPP model?
 

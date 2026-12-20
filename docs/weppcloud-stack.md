@@ -28,7 +28,7 @@ executables, generated files, and downloadable project bundles.
 | `rosetta` | Estimates soil hydraulic properties from soil measurements | Imported by the soil-building code |
 | `jimf-cligen532` | CLIGEN 5.32-family Fortran climate generator, source and executables | WEPPpy's CLIGEN wrapper runs a selected bundled executable with station parameters to produce WEPP `.cli` climate inputs |
 | `wepp-forest` | Fortran implementation of WEPP-Forest | Compiled executables are vendored into WEPPpy and selected by the runner |
-| [`wepp-forest-rs`](https://github.com/wepp-in-the-woods/wepp-forest-rs) | Rust implementation of WEPP-Forest | WEPPpy runs the hillslope and watershed executables with TOML controls and reads native Parquet results |
+| [`wepp-forest-rs`](https://github.com/wepp-in-the-woods/wepp-forest-rs) | Open-source Rust implementation of WEPP-Forest | WEPPpy runs the hillslope and watershed executables with TOML controls and reads native Parquet results |
 | `wepp-forest-revegetation` | Separate WEPP variant with vegetation-recovery and soil-conductivity behavior | Supplies a specialized model lineage; the desktop bootstrap explicitly supports a revegetation executable |
 | `wepppy-win-bootstrap` | Downloads and executes prepared WEPPcloud projects locally | Consumes exported projects and runs bundled model binaries outside the server stack |
 
@@ -277,8 +277,9 @@ Sources: [model README](https://github.com/wepp-in-the-woods/wepp-forest/blob/we
 
 ### wepp-forest-rs — Rust simulation engine
 
-The public [wepp-forest-rs repository](https://github.com/wepp-in-the-woods/wepp-forest-rs)
-contains the Rust port of WEPP-Forest. For a supported project, select the
+[wepp-forest-rs](https://github.com/wepp-in-the-woods/wepp-forest-rs) is the open-source
+Rust implementation of WEPP-Forest for watershed hydrology and erosion modeling.
+For a supported project, select the
 Rust release in **WEPP Exec**. When switching engines, rerun the hillslopes
 and watershed together so the watershed reads passes from the selected release.
 

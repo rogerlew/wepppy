@@ -48,7 +48,7 @@ WEPPcloud was developed primarily for forestry applications as a joint effort be
 
 ### Open Source and User Access
 
-The WEPPcloud platform is open source. The WEPP-Forest and WEPP-Forest-Revegetation model source repositories remain private under the research collaboration described in the [FAQ](faq.md#why-arent-the-wepp-forest-and-wepp-forest-revegetation-source-repositories-public).
+The WEPPcloud platform and the [Rust implementation of WEPP-Forest](https://github.com/wepp-in-the-woods/wepp-forest-rs/) are open source. The original Fortran repositories for WEPP-Forest and WEPP-Forest-Revegetation remain private under the research collaboration described in the [FAQ](faq.md#is-the-wepp-forest-model-open-source).
 
 Users have full access to their runs, can browse project files, and can download their work at any time. The platform is free to use, with no subscription fees, usage limits, or premium tiers, and it is publicly funded through federal research grants and university support.
 
