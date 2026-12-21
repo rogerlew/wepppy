@@ -1,6 +1,6 @@
 # Armored Bare in Soils
 
-**Accepted for the opt-in pilot on 15 December 2026. Local pilot implemented. Deployment qualification pending.** The operator requested Armored Bare in every management map. Automatic detection, assignment and the configurable Soils control are limited to Continental United States runs with Disturbed enabled. Disturbed decides application from the selected land use. The classifier and parameter values remain experimental.
+**Accepted for the opt-in pilot on 15 December 2026. Local pilot implemented. Deployment qualification pending.** The operator requested Armored Bare in every management map. Automatic detection, assignment and the configurable Soils control are limited to Continental United States runs with Disturbed enabled. Disturbed decides application from the selected land use. The classifier and parameter values remain experimental. The 21 December conductivity amendment is accepted with local implementation pending.
 
 ## User decision
 
@@ -115,7 +115,7 @@ The [proposed local correction](../../adrs/ADR-0180-armored-bare-soil-majority.m
 
 Keep candidate `cells` and `joint` semantics. For mapped selections joint counts both original MUKEY and selected key. For explicit whole-unit and Single choices the selection covers the unit, so joint equals matching soil. Add `soil_cells` for the decision and, on gridded inputs, `mapped_cells` and `mapped_joint` for actual class and intersection counts even after explicit edits. Keep `insufficient_overlap` for inadequate support. Older results lack the new counts and describe the previous rule until rebuilt.
 
-Use the active mapping and preserve existing management overrides. A borrowed profile, mismatched component, channel, incompatible mode or unsupported source cannot qualify. Apply 90% initial interrill and rill cover and 10% of standard Bare Kr with unchanged Bare conductivity. Limit maximum leaf area index to 0.1 for low transpiration per ADR-0179. Do not migrate custom files. A missing required pairing must fail explicitly.
+Use the active mapping and preserve existing management overrides. A borrowed profile, mismatched component, channel, incompatible mode or unsupported source cannot qualify. Apply 90% initial interrill and rill cover and 10% of standard Bare Kr with a bundled Armored Bare surface conductivity input (`avke`) of 1 mm/h for each texture under the [ADR-0179 conductivity amendment](../../adrs/ADR-0179-armored-bare-pilot.md#surface-conductivity-amendment-21-december-2026). The outcrop sensitivity study supports this adjustable starting value. Preserve saved project values. Limit maximum leaf area index to 0.1 for low transpiration per ADR-0179. Do not migrate custom files. A missing required pairing must fail explicitly.
 
 Persist only additive preference, assignment origin and outcome data. Projects predating the pilot have no automatic assignments. Recompute from selections at soil rebuild. A new land-use build supersedes previous selections. Explicit edits take precedence even if the new key equals the prior automatic target. On failure restore affected land-use assignments and keep dependent builds stale. Server admission and worker execution must compare the accepted state under the normal build locks. Preserve existing upload, batch and error behavior.
 
