@@ -1,0 +1,77 @@
+% All positions are in PDF points, measured from the top left.
+\usepackage[paperwidth=960bp,paperheight=540bp,margin=0pt]{geometry}
+\usepackage{fontspec,tikz}
+\usepackage{fix-cm}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={WEPP-Forest in Rust | WEPPcloud},pdfauthor={WEPPcloud},pdfsubject={Model brief for hydrologists and soil scientists},pdfpagemode=UseNone}
+\setmainfont{Lato}[Numbers=Lining]
+\newfontfamily\heavy{Lato Heavy}
+\newfontfamily\boldface{Lato Black}
+\newfontfamily\caps{Lato Heavy}[LetterSpace=9]
+\pagestyle{empty}
+\hyphenpenalty=10000\exhyphenpenalty=10000
+\setlength{\parindent}{0pt}
+\definecolor{Paper}{HTML}{F7F7F1}
+\definecolor{Ink}{HTML}{103732}
+\definecolor{Deep}{HTML}{092F2D}
+\definecolor{Body}{HTML}{214540}
+\definecolor{Mid}{HTML}{46615C}
+\definecolor{Sea}{HTML}{00796A}
+\definecolor{Mint}{HTML}{84E3C1}
+\definecolor{Ice}{HTML}{D6EFE5}
+\definecolor{Pale}{HTML}{BDD6C9}
+\definecolor{Stone}{HTML}{D1DFD7}
+\definecolor{Clay}{HTML}{AF4D24}
+\definecolor{Sun}{HTML}{FFB469}
+\definecolor{Sand}{HTML}{F6D9AE}
+\definecolor{Lake}{HTML}{226997}
+\definecolor{Slate}{HTML}{58716F}
+\newcommand{\sz}[2]{\fontsize{#1bp}{#2bp}\selectfont}
+\newcommand{\atxt}[5]{\node[anchor=west,inner sep=0pt,outer sep=0pt,text=#3,font={#4}] at (#1,#2) {#5};}
+\newcommand{\rtxt}[5]{\node[anchor=east,inner sep=0pt,outer sep=0pt,text=#3,font={#4}] at (#1,#2) {#5};}
+\newcommand{\ctxt}[5]{\node[anchor=center,inner sep=0pt,outer sep=0pt,text=#3,font={#4}] at (#1,#2) {#5};}
+\newcommand{\para}[6]{\node[anchor=north west,text=#4,inner sep=0pt,outer sep=0pt,text width=#3bp,font={#5}] at (#1,#2) {\raggedright\hyphenpenalty=10000 #6};}
+\newcommand{\body}[4]{\para{#1}{#2}{#3}{Body}{\sz{19}{25}}{#4}}
+\newcommand{\smallbody}[4]{\para{#1}{#2}{#3}{Body}{\sz{17}{22}}{#4}}
+\newcommand{\labelat}[4]{\atxt{#1}{#2}{#3}{\caps\sz{12.8}{15}}{#4}}
+\newcommand{\head}[3]{\atxt{#1}{#2}{Ink}{\heavy\sz{22}{26}}{#3}}
+\newcommand{\lin}[5]{\draw[#5,line width=1bp] (#1,#2)--(#3,#4);}
+\newcommand{\arrowline}[5]{\draw[#5,line width=2.2bp,-{Stealth[length=8bp,width=8bp]}] (#1,#2)--(#3,#4);}
+\newcommand{\brand}[2]{%
+\begin{scope}[shift={(46,34)}]
+\draw[line width=2.6bp,line join=round,line cap=round,#1] (0,3)--(9,-7)--(16,1)--(23,-9)--(33,3);
+\draw[line width=2.4bp,line cap=round,#2] (1,8)..controls(10,2)and(21,12)..(32,6);
+\atxt{42}{0}{#1}{\boldface\sz{19}{20}}{WEPPcloud}
+\end{scope}}
+\newcommand{\beginpage}[1]{\noindent\begin{tikzpicture}[remember picture,overlay,x=1bp,y=-1bp]
+\begin{scope}[shift={(current page.north west)}]
+\fill[#1] (0,0) rectangle (960,540);}
+\newcommand{\closepage}{\end{scope}\end{tikzpicture}\null\newpage}
+\newcommand{\topline}[2]{\brand{Ink}{Sea}
+\rtxt{913}{34}{Sea}{\caps\sz{13}{16}}{#1}
+\lin{46}{60}{914}{60}{Stone}
+\atxt{45}{101}{Ink}{\boldface\sz{34}{39}}{#2}}
+\newcommand{\slide}[2]{\beginpage{Paper}\topline{#1}{#2}}
+\newcommand{\topic}[3]{\slide{WHAT TO EXPECT\hspace{13bp}/\hspace{13bp}#1\hspace{13bp}#2}{#3}}
+\newcommand{\subtitle}[1]{\atxt{46}{147}{Mid}{\sz{19}{22}}{#1}}
+\newcommand{\finish}[1]{%
+\lin{46}{490}{914}{490}{Stone}
+\atxt{46}{514}{Sea}{\heavy\sz{13.2}{15}}{#1}
+\rtxt{914}{514}{Mid}{\heavy\sz{13}{15}}{WEPP-FOREST-RS\hspace{12bp}/\hspace{12bp}\ifnum\value{page}<10 0\fi\thepage}
+\closepage}
+\newcommand{\rslink}[2]{\href{https://github.com/wepp-in-the-woods/wepp-forest-rs/blob/wepp_forest_rs_261222/#1}{\underline{#2}}}
+\newcommand{\study}[2]{\rslink{docs/work-packages/#1}{#2}}
+\newcommand{\pylink}[2]{\href{https://github.com/rogerlew/wepppy/blob/ef5fa09bcb5f9050331274dc59f9f7b14ed88259/#1}{\underline{#2}}}
+\newcommand{\guide}[2]{\pylink{wepppy/weppcloud/routes/usersum/weppcloud/#1}{#2}}
+\newcommand{\gap}{\hspace{12bp}·\hspace{12bp}}
+\newcommand{\rowbar}[7]{% x,y,width,colour,name,value,base
+\atxt{#1}{#2}{Body}{\heavy\sz{16.5}{18}}{#5}
+\fill[#7] (#1,#2+18) rectangle (#1+#3,#2+35);
+\atxt{#1+#3+9}{#2+26}{#4}{\heavy\sz{18}{20}}{#6}}
+\newcommand{\legend}[4]{\draw[#3,line width=3bp] (#1,#2)--(#1+24,#2);
+\atxt{#1+31}{#2}{Body}{\heavy\sz{15}{17}}{#4}}
+\newcommand{\axislabel}[3]{\ctxt{#1}{#2}{Mid}{\sz{14.5}{16}}{#3}}
+\newcommand{\gridy}[4]{\lin{#1}{#3}{#2}{#3}{Stone}\rtxt{#1-9}{#3}{Mid}{\sz{14}{16}}{#4}}
+\newcommand{\rulebox}[1]{\fill[Ice] (46,420) rectangle (914,471);
+\atxt{62}{445.5}{Ink}{\heavy\sz{18}{20}}{#1}}

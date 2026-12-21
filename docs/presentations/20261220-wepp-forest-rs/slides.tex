@@ -1,0 +1,332 @@
+\input{cover}
+\input{build/charts}\input{build/comparisons}
+
+% 02  Model lineage and access
+\slide{MODEL OVERVIEW}{An open WEPP model for forest watersheds}
+\subtitle{WEPP-Forest in Rust brings three lines of model development into one open-source release.}
+\labelat{46}{204}{Sea}{MODEL ORIGINS}
+\foreach \y in {249,332,415}{
+  \draw[Stone,line width=1.6bp] (54,\y)--(54,\y+44);
+  \fill[Sea] (54,\y) circle[radius=5bp];}
+\head{77}{249}{USDA WEPP}
+\smallbody{77}{269}{385}{Hillslope and watershed equations for runoff and erosion.}
+\head{77}{332}{WEPP-UI and WEPP-Forest}
+\smallbody{77}{352}{388}{Groundwater, forest cover and the response of burned soils.}
+\head{77}{415}{WEPP-WQ}
+\smallbody{77}{435}{385}{Hillslope chemistry and nutrient cycling.}
+\fill[Deep] (475,181) rectangle (914,467);
+\labelat{500}{212}{Mint}{OPEN SOURCE SCIENCE}
+\atxt{499}{258}{Paper}{\boldface\sz{32}{35}}{AGPL-3.0-only}
+\para{500}{288}{389}{Paper}{\sz{18}{24}}{Inspect the equations, modify the code and share the exact release behind a study. Cite the archived version so others can rerun it.}
+\lin{500}{373}{889}{373}{Mid}
+\para{500}{391}{390}{Pale}{\sz{16}{21}}{Restrictions on redistributing the full Fortran source keep that release from meeting the Open Source Initiative’s definition.}
+\finish{\rslink{docs/software-management.md}{Source and licensing}\gap\rslink{LICENSE}{AGPL-3.0-only license}\gap\href{https://doi.org/10.5281/zenodo.25460665}{\underline{Archived model}}}
+
+% 03  Execution and maintenance
+\slide{PERFORMANCE AND MAINTENANCE}{Faster simulations and easier maintenance}
+\subtitle{Rust routes independent tributaries in parallel. Each soil profile keeps its own water balance.}
+\labelat{46}{202}{Sea}{WATERSHED ROUTING\hspace{11bp}/\hspace{11bp}21 YEARS, 560 CHANNELS}
+\atxt{44}{260}{Sea}{\boldface\sz{48}{53}}{6.5× faster}
+\rowbar{46}{313}{310}{Clay}{Fortran WQbeta6}{834 s}{Clay}
+\rowbar{46}{381}{48}{Sea}{Rust 1.0.0, eight workers}{129 s}{Sea}
+\atxt{46}{453}{Body}{\sz{17}{21}}{Peak memory fell from 9.33 to 0.70 GiB.}
+\lin{470}{191}{470}{459}{Stone}
+\head{501}{208}{Who changed the soil moisture?}
+\body{501}{238}{406}{Imagine a 70,000-line Python script with soil moisture and snowpack in global variables. Many routines could change either value. Fortran’s \texttt{COMMON} blocks work much the same way.}
+\body{501}{373}{409}{Rust gives each soil profile its own record. Researchers can trace a meltwater update and test its effect on the water balance.}
+\finish{\rslink{docs/release-notes/wepp_forest_rs_261215/wepp_forest_rs_261215_release-notes-r1.0.pdf}{Routing benchmark}\gap\rslink{CONTRIBUTING.md}{Testing model changes}}
+
+% 04  Baseline
+\slide{MODEL AGREEMENT}{How closely does Rust reproduce Fortran?}
+\subtitle{The team compared 1,672 hillslope histories before coupling hourly runoff and erosion.}
+\labelat{46}{200}{Sea}{AGREEMENT WITHIN 0.1 MM ON EVERY DAY AND SLOPE SECTION}
+\atxt{44}{272}{Mid}{\boldface\sz{55}{60}}{97.1\%}
+\arrowline{219}{272}{302}{272}{Slate}
+\atxt{338}{272}{Sea}{\boldface\sz{55}{60}}{99.5\%}
+\atxt{46}{326}{Mid}{\heavy\sz{18}{22}}{Initial comparison}
+\atxt{339}{326}{Sea}{\heavy\sz{18}{22}}{After corrections}
+\body{46}{376}{460}{The team traced discrepancies to individual calculations and corrected both models. The Fortran history records over 140 repairs.}
+\fill[Ice] (544,228) rectangle (914,464);
+\atxt{566}{267}{Ink}{\boldface\sz{30}{34}}{1,664 of 1,672}
+\smallbody{567}{298}{323}{histories met the criterion, including all 1,642 water-only histories.}
+\lin{567}{362}{888}{362}{Pale}
+\smallbody{567}{384}{322}{All eight exceptions involved feedback between nutrients and crop growth.}
+\finish{\rslink{docs/release-notes/wepp_forest_rs_261215/README.md}{Initial comparison}\gap\study{20261213_archive_parity/package.md}{Corrected comparison}\gap\study{20261213_archive_parity/stress/README.md}{Eight exceptions}\gap\rslink{docs/release-notes/wepp_forest_rs_261215/planning/ledger.csv}{Fortran repairs}}
+
+% 05  Daily water
+\topic{01}{WATER BALANCE}{Winter precipitation now counts once}
+\subtitle{An audit traced the largest daily water balance error to a storm that the model counted twice.}
+\labelat{46}{201}{Sea}{SIMULATED WINTER STORM}
+\head{46}{242}{28.70 mm of precipitation}
+\fill[Sea] (46,274) rectangle (151,319);
+\fill[Lake] (151,274) rectangle (472,319);
+\ctxt{98}{296}{Paper}{\heavy\sz{19}{21}}{7.07}
+\ctxt{311}{296}{Paper}{\heavy\sz{19}{21}}{21.63 mm}
+\ctxt{98}{340}{Sea}{\heavy\sz{16}{18}}{Liquid}
+\ctxt{311}{340}{Lake}{\heavy\sz{16}{18}}{Stored in snow}
+\body{46}{379}{432}{The earlier calculation released the full storm as rain. The next day it released the stored 21.63~mm again as snowmelt.}
+\lin{506}{189}{506}{466}{Stone}
+\labelat{538}{201}{Sea}{MAXIMUM ABSOLUTE DAILY ERROR}
+\atxt{538}{252}{Clay}{\boldface\sz{37}{41}}{21.63 mm}
+\rtxt{906}{252}{Mid}{\heavy\sz{16}{20}}{Before}
+\lin{538}{287}{907}{287}{Stone}
+\atxt{538}{329}{Sea}{\boldface\sz{37}{41}}{0.00155 mm}
+\rtxt{906}{329}{Mid}{\heavy\sz{16}{20}}{After}
+\smallbody{538}{385}{372}{The Rust audit covered 1,647 hourly simulations and 12.48 million days across individual slope sections.}
+\finish{\study{20261215_winter_rain/package.md}{Winter storm reconstruction and water balance audit}}
+
+% 06  Cedar
+\topic{02}{SNOW AND FROST}{At Cedar Creek, frost slightly improved the fit}
+\subtitle{Rust adjusts snow depth as density changes while conserving the water stored in the snowpack.}
+\labelat{46}{198}{Sea}{SIMULATED FROZEN SOIL WATER\hspace{9bp}/\hspace{9bp}mm}
+\foreach \v in {0,5,10,15,20}{\gridy{86}{525}{392-7.6*\v}{\v}}
+\frostplot
+\fill[Sea] (408,232) circle[radius=4.6bp];
+\rtxt{390}{237}{Sea}{\heavy\sz{16}{19}}{21.08 mm}
+\foreach \v in {1,6,11,16,21,26,31}{\axislabel{71.367+14.633*\v}{413}{\v}}
+\axislabel{305}{447}{December 1998\gap Cedar Creek, Oregon}
+\labelat{574}{198}{Sea}{DAILY DISCHARGE AT USGS 14139700}
+\smallbody{574}{228}{339}{Kling–Gupta efficiency (KGE) measures agreement with gauge data. A perfect fit scores 1.}
+\atxt{574}{328}{Body}{\heavy\sz{19}{22}}{Frost off}
+\rtxt{911}{328}{Mid}{\boldface\sz{27}{31}}{0.81263}
+\lin{574}{352}{911}{352}{Stone}
+\atxt{574}{379}{Body}{\heavy\sz{19}{22}}{Frost on}
+\rtxt{911}{379}{Sea}{\boldface\sz{27}{31}}{0.81299}
+\smallbody{574}{419}{338}{Both runs used the same calibration over 3,194 validation days in 1995–2003.}
+\finish{\study{20261214_cedar_calibration/frost/README.md}{Cedar Creek frost comparison}\gap\study{20261214_cedar_calibration/frost/on.csv}{Daily frozen water}}
+
+% 07  Blackwood
+\topic{03}{STORM TIMING}{Storms can continue across midnight}
+\subtitle{Rust carries water and sediment into the next day. At Blackwood Creek, that shift changed the fit.}
+\labelat{46}{192}{Sea}{MONTHLY MEAN DISCHARGE\hspace{9bp}/\hspace{9bp}m³/s}
+\foreach \v in {0,0.5,1,1.5,2}{\gridy{80}{533}{394-76*\v}{\v}}
+\blackplot
+\foreach \v [count=\i from 0] in {Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec}{\axislabel{80+41.18*\i}{416}{\v}}
+\legend{66}{452}{Ink}{Gauge}
+\draw[Clay,dashed,line width=3bp] (170,452)--(193,452);
+\atxt{201}{452}{Body}{\heavy\sz{15}{17}}{1.1.0}
+\legend{277}{452}{Sea}{1.1.0 after recalibration}
+\labelat{576}{192}{Sea}{KGE FOR DAILY MEAN DISCHARGE}
+\atxt{576}{235}{Body}{\sz{18}{20}}{Rust 1.0.0}
+\rtxt{914}{235}{Mid}{\heavy\sz{22}{24}}{0.700}
+\lin{576}{257}{914}{257}{Stone}
+\atxt{576}{281}{Body}{\sz{18}{20}}{1.1.0, same parameters}
+\rtxt{914}{281}{Mid}{\heavy\sz{22}{24}}{0.612}
+\lin{576}{304}{914}{304}{Stone}
+\atxt{576}{329}{Sea}{\heavy\sz{18}{20}}{1.1.0, recalibrated}
+\rtxt{914}{329}{Sea}{\boldface\sz{26}{28}}{0.846}
+\smallbody{576}{359}{345}{The trial used a −1.5 °C rain–snow threshold and 20\% more precipitation.}
+\para{576}{430}{337}{Mid}{\sz{15}{19}}{USGS 10336660\gap 1 Jan 1986 – 29 Sep 1992}
+\finish{\study{20261216_midnight_review/package.md}{Storm carryover}\gap\study{20261216_blackwood_cedar_110/package.md}{Blackwood Creek calibration}\gap\study{20261216_blackwood_cedar_110/black-plot.csv}{Monthly data}}
+
+% 08  Topanga
+\topic{04}{PREDICTION STABILITY}{Peak runoff and erosion responded more consistently}
+\subtitle{The Topanga study tested how soil hydraulic conductivity and ground cover affect runoff and erosion.}
+\labelat{46}{200}{Sea}{LARGE CHANGES IN THE UNEXPECTED DIRECTION ON MATCHED TRIAL DATES}
+\lin{46}{225}{914}{225}{Stone}
+\atxt{46}{251}{Mid}{\heavy\sz{16}{19}}{Model response}
+\rtxt{493}{251}{Mid}{\heavy\sz{16}{19}}{Fortran 261210}
+\rtxt{680}{251}{Mid}{\heavy\sz{16}{19}}{Rust 261220}
+\rtxt{910}{251}{Mid}{\heavy\sz{16}{19}}{Reduction}
+\foreach \y/\what/\a/\b/\c in {300/Hourly runoff peak/{1,292}/98/92,364/Hillslope sediment delivery/790/17/98}{
+  \lin{46}{\y-28}{914}{\y-28}{Stone}
+  \atxt{46}{\y}{Ink}{\heavy\sz{20}{23}}{\what}
+  \rtxt{493}{\y}{Clay}{\heavy\sz{23}{26}}{\a}
+  \rtxt{680}{\y}{Sea}{\heavy\sz{23}{26}}{\b}
+  \rtxt{910}{\y}{Sea}{\boldface\sz{29}{32}}{\c\%}}
+\lin{46}{395}{914}{395}{Stone}
+\smallbody{46}{418}{406}{Adding ground cover usually reduces sediment delivery. The study counted large increases as unexpected.}
+\smallbody{501}{418}{412}{A change had to reach 5\% and at least 0.1~mm/h for peak runoff or 0.2~kg per meter of slope width for sediment.}
+\finish{\pylink{docs/work-packages/20261220_topanga_mutations/package.md}{Topanga sensitivity study}\gap\study{20261214_hourly_event/package.md}{Hourly sediment continuity solver}}
+
+% 09  Matched release replay
+\topic{05}{PEAK FLOW}{Peak flow drives rill erosion}
+\subtitle{In a simulated storm at McKenzie Bridge, Oregon, 67.6 mm fell in 8 h 17 min. Rain peaked at 37.5 mm/h.}
+\labelat{46}{193}{Sea}{MODEL}
+\labelat{233}{193}{Sea}{PEAK RUNOFF\hspace{7bp}/\hspace{7bp}mm/h}
+\labelat{633}{193}{Sea}{SOIL DETACHED\hspace{7bp}/\hspace{7bp}kg}
+\lin{46}{212}{914}{212}{Stone}
+\stormbars
+\lin{46}{325}{914}{325}{Stone}
+\smallbody{46}{343}{419}{Fortran compressed hours of soil return into the 6.3~minutes when rain exceeded infiltration capacity. At most 4~mm fell then. The high peak increased the shear stress that detaches soil in rills.}
+\smallbody{501}{343}{414}{Rust uses each hour’s flow to calculate erosion. It also reports a five-minute peak for direct runoff. That peak was 0~mm/h because all runoff came from soil return.}
+\atxt{46}{462}{Sea}{\heavy\sz{17}{20}}{Both runs produced about 58.5 mm of runoff. Rust calculated 87\% less soil detachment on this hillslope.}
+\finish{\study{20261214_disturbed_hourly_peak/package.md}{McKenzie storm}\gap\study{20261214_disturbed_equifinality/cases.csv}{Hillslope 93 inputs}\gap\rslink{docs/user-guide.md}{Five-minute peak}\gap\rslink{docs/run-files/v1/hillslope.md}{Sediment accounting}}
+
+% 10  Timing of discharge
+\topic{06}{CHANNEL ROUTING}{Runoff timing changes when the flood peak arrives}
+\subtitle{Rust distributes each hour’s runoff across ten-minute steps and routes it with Muskingum–Cunge.}
+\labelat{46}{198}{Sea}{GRAND LAKE SIMULATION\hspace{9bp}/\hspace{9bp}OUTLET DISCHARGE IN m³/s}
+\foreach \v in {0,0.2,0.4,0.6}{\gridy{82}{554}{390-240*\v}{\v}}
+\flowplot
+\fill[Sea] (160.67,230.23) circle[radius=4.4bp];
+\fill[Clay] (229.5,237.3) circle[radius=4.4bp];
+\foreach \v in {0,1,2,3,4,5,6,7,8}{\axislabel{82+59*\v}{411}{\v}}
+\axislabel{318}{440}{Hours from the start of the simulated day}
+\atxt{595}{234}{Sea}{\boldface\sz{38}{43}}{70 minutes}
+\atxt{597}{274}{Ink}{\heavy\sz{20}{24}}{earlier at the outlet}
+\smallbody{597}{307}{316}{Both runs used the same hillslope runoff volume and peak rate. Only the timing of inflow changed.}
+\legend{597}{414}{Sea}{Hourly inputs • 1 h 20 min}
+\draw[Clay,dashed,line width=3bp] (597,447)--(621,447);
+\atxt{628}{447}{Body}{\heavy\sz{15}{18}}{Reconstructed event • 2 h 30 min}
+\finish{\pylink{docs/technical-briefs/20261215-hourly-routing/outlet_flow.csv}{Ten-minute outlet data}\gap\pylink{docs/technical-briefs/20261215-hourly-routing/content.tex}{Six-hour storm experiment}\gap\study{20261218_hydrograph_routing/package.md}{Channel routing}}
+
+% 11  Sediment storage
+\topic{07}{CHANNEL SEDIMENT}{Channel beds retain sediment between storms}
+\subtitle{The R3 channel model tracks deposits across storms and years, even when flow stops between events.}
+\labelat{46}{193}{Sea}{FIRST STORM\hspace{10bp}/\hspace{10bp}DEPOSITION}
+\labelat{501}{193}{Sea}{LATER STORM\hspace{10bp}/\hspace{10bp}REMOBILIZATION}
+\foreach \x in {46,501}{
+\begin{scope}[shift={(\x,213)}]
+\fill[Ice] (0,0) rectangle (412,112);
+\fill[Sand] (0,79)..controls(127,75)and(191,115)..(412,79)--(412,112)--(0,112)--cycle;
+\draw[Clay,line width=1.5bp] (0,79)..controls(127,75)and(191,115)..(412,79);
+\arrowline{22}{27}{140}{27}{Sea}
+\end{scope}}
+\fill[Clay!62!Sun] (126,298)..controls(236,277)and(315,271)..(422,297)..controls(311,312)and(197,305)..(126,298);
+\fill[Clay!62!Sun] (581,298)..controls(660,292)and(731,295)..(786,304)..controls(691,311)and(622,304)..(581,298);
+\foreach \x/\y in {82/264,111/276,134/262,162/288,191/264,204/283,224/268,243/279,270/273,294/268,319/283,353/278,376/292,421/270,559/269,615/284,650/274,676/289,697/267,740/281,757/257,772/273,801/254,835/262,859/243,888/266}{\fill[Clay] (\x,\y) circle[radius=3.3bp];}
+\draw[Clay,line width=2bp,-{Stealth[length=8bp]}] (227,236) .. controls (269,235) and (287,253) .. (305,277);
+\draw[Clay,line width=2bp,-{Stealth[length=8bp]}] (705,293) .. controls (745,246) and (765,234) .. (821,234);
+\smallbody{46}{345}{407}{Particles can settle even when the sediment load is below the flow’s transport capacity.}
+\smallbody{501}{345}{412}{The next storm can lift earlier deposits before it erodes fresh channel material.}
+\rulebox{Hillslope tracing shows how much sediment from each slope reaches the outlet each year.}
+\finish{\rslink{docs/usersum/channel-parameterization.md}{Channel parameters}\gap\study{20261215_channel_sediment_storage/report.md}{Storage trials}\gap\guide{wepp-run-results.md}{Reading sediment sources}}
+
+% 12  Constituents
+\topic{08}{WATER QUALITY}{Track multiple pollutants in one run}
+\subtitle{The Pollutants option extends the original phosphorus input to a list of constituents you choose.}
+\labelat{46}{200}{Sea}{INPUTS FOR EACH CONSTITUENT}
+\foreach \y/\what/\unit in {245/Surface runoff/L,300/Lateral flow/L,355/Baseflow/L,410/Sediment/kg}{
+  \atxt{46}{\y}{Ink}{\heavy\sz{20}{23}}{\what}
+  \rtxt{397}{\y}{Mid}{\sz{18}{22}}{mg/\unit}
+  \lin{46}{\y+25}{397}{\y+25}{Stone}}
+\fill[Deep] (452,182) rectangle (914,466);
+\labelat{477}{214}{Mint}{EXAMPLE\hspace{10bp}/\hspace{10bp}NITRATE AS NITROGEN}
+\atxt{477}{262}{Paper}{\heavy\sz{23}{28}}{0.5 mg/L in 100 m³ of runoff}
+\atxt{475}{327}{Mint}{\boldface\sz{45}{49}}{0.05 kg of N}
+\para{477}{375}{408}{Paper}{\sz{18}{24}}{That is the hillslope contribution. Channel storage and losses affect how much reaches the outlet and when.}
+\finish{\guide{wepp-pollutants.md}{Pollutant setup and worked examples}\gap\pylink{docs/adrs/ADR-0184-pollutant-examples.md}{Concentration sources and assumptions}}
+
+% 13  Nutrient model
+\topic{09}{WEPP-WQ}{Microbes link residue decay to nitrogen cycling}
+\subtitle{In the original model, straw changes nitrate supply. In the revision, it also fuels denitrification.}
+\foreach \x/\n/\term in {46/01/Residue decay,344/02/Microbial growth,646/03/Turnover}{
+  \fill[Sea] (\x+17,218) circle[radius=17bp];
+  \ctxt{\x+17}{218}{Paper}{\heavy\sz{15}{18}}{\n}
+  \head{\x}{272}{\term}}
+\arrowline{93}{218}{324}{218}{Pale!60!Sea}
+\arrowline{391}{218}{626}{218}{Pale!60!Sea}
+\smallbody{46}{298}{249}{Temperature and soil water regulate how quickly crop residues break down.}
+\smallbody{344}{298}{257}{Microbes take up ammonium first, then nitrate, to meet their nitrogen demand.}
+\smallbody{646}{298}{268}{As microbes turn over, nitrogen returns to ammonium and active humus.}
+\lin{46}{386}{914}{386}{Stone}
+\atxt{46}{415}{Ink}{\heavy\sz{18}{21}}{Denitrification}
+\atxt{191}{415}{Body}{\sz{17}{21}}{The revised model links nitrate loss as gas to soil wetness and microbial respiration.}
+\atxt{46}{456}{Sea}{\heavy\sz{17}{20}}{The microbial model is experimental. WEPP-WQ and Pollutants estimate loads independently.}
+\finish{\study{20261212_coupled_n/package.md}{Microbial nitrogen equations and tests}\gap\rslink{docs/user-guide.md}{WEPP-WQ options}}
+
+% 14  Coupled nitrogen defaults
+\topic{09}{WEPP-WQ}{How the model sets microbial nitrogen demand}
+\subtitle{The Fuhrberg soil simulations use WEPP-WQ’s default microbial parameters for incorporated residue.}
+\fill[Deep] (46,183) rectangle (429,466);
+\labelat{69}{212}{Mint}{MICROBIAL GROWTH\hspace{9bp}/\hspace{9bp}EXAMPLE}
+\atxt{69}{254}{Paper}{\heavy\sz{22}{26}}{100 kg of carbon processed}
+\atxt{69}{284}{Paper}{\sz{17}{21}}{At 40\% efficiency, microbes can use up to}
+\atxt{69}{307}{Paper}{\sz{17}{21}}{40 kg of that carbon for growth.}
+\lin{69}{331}{405}{331}{Mid}
+\atxt{67}{369}{Mint}{\boldface\sz{37}{42}}{5 kg of nitrogen}
+\para{69}{403}{339}{Paper}{\sz{17}{22}}{Microbial C:N is 8:1. Uptake depends on available mineral nitrogen.}
+\head{464}{199}{Residue decay}
+\smallbody{464}{222}{450}{The crop decay multiplier is 1.0. Of the nitrogen released, 20\% enters active organic matter and 80\% enters the nitrate pool.}
+\head{464}{309}{Microbial turnover}
+\smallbody{464}{332}{450}{At full activity, 5\% of microbial N turns over daily. Half becomes ammonium and half enters active humus.}
+\head{464}{412}{Denitrification}
+\smallbody{464}{435}{450}{A rate coefficient of 0.08 scales nitrate loss to gas. Soil water, temperature and carbon control the daily loss.}
+\finish{\study{20261212_coupled_calibration/package.md}{Nitrogen parameter guide}\gap\rslink{examples/wq/coupled.toml}{Example settings}\gap\rslink{src/continuous/wq/coupled.rs}{Soil equations}\gap\rslink{tools/straw_core.rs}{Fuhrberg simulation settings}}
+
+% 15  Original and revised WEPP-WQ, matching high-straw treatment
+\topic{09}{WEPP-WQ}{The revised model better predicts early gas loss}
+\subtitle{Researchers added 5 g of maize straw per kg of Fuhrberg soil and measured nitrogen loss over 30 days.}
+\labelat{46}{194}{Sea}{N₂ + N₂O AS N}
+\labelat{234}{194}{Sea}{FIRST 13 DAYS\hspace{8bp}/\hspace{8bp}kg N/ha}
+\labelat{610}{194}{Sea}{NEXT 17 DAYS\hspace{8bp}/\hspace{8bp}kg N/ha}
+\lin{46}{218}{914}{218}{Stone}
+\foreach \x in {234,610}{\lin{\x}{234}{\x}{384}{Stone}}
+\gasbars
+\lin{46}{397}{914}{397}{Stone}
+\smallbody{46}{414}{414}{The original model lost almost all its starting nitrate as gas in the first 13 days.}
+\smallbody{501}{414}{413}{The microbial model came close to the early measurement. It still overestimated gas loss in the second interval.}
+\finish{\study{20261212_wq_hunt/straw.md}{Senbayram et al. (2018) and assay design}\gap\study{20261212_wq_hunt/straw-comparisons.csv}{Original WEPP-WQ}\gap\study{20261212_coupled_n/competition.csv}{Revised WEPP-WQ}}
+
+% 16  Response across all four doses
+\topic{09}{WEPP-WQ}{More straw left less nitrate in the soil}
+\subtitle{The revised equations captured the decline in nitrate but overestimated how much remained after 30 days.}
+\labelat{46}{188}{Sea}{SOIL NITRATE ON DAY 30\hspace{8bp}/\hspace{8bp}mg N/kg DRY SOIL}
+\foreach \v in {0,20,40,60,80}{\gridy{89}{524}{385-2.16*\v}{\v}}
+\nitratelines
+\foreach \dose in {0,1,2.5,5}{\axislabel{89+87*\dose}{407}{\dose}}
+\axislabel{306}{434}{Maize straw added (g/kg dry soil)}
+\draw[Clay,dashed,line width=2.8bp] (52,465)--(73,465);
+\draw[Clay,line width=1.7bp,fill=Paper] (59,461.5) rectangle (66,468.5);
+\atxt{81}{465}{Body}{\heavy\sz{14}{16}}{Original WEPP-WQ}
+\legend{218}{465}{Sea}{Revised WEPP-WQ}
+\fill[Sea] (230,465) circle[radius=4bp];
+\legend{405}{465}{Ink}{Measured}
+\fill[Ink] (417,460)--(412,468)--(422,468)--cycle;
+\head{573}{208}{Fuhrberg soil incubation}
+\smallbody{573}{237}{341}{Both models started with 92~mg of nitrate-N per kg of soil. The original equations left almost no nitrate at any straw dose.}
+\smallbody{573}{338}{340}{At the highest dose, the revised model left 32.3~mg~N/kg. Researchers measured zero.}
+\para{573}{429}{340}{Mid}{\sz{15}{19}}{Soil temperature was 20~°C and water filled 67\% of the pore space.}
+\finish{\study{20261212_wq_hunt/straw.md}{Fuhrberg experiment}\gap\study{20261212_wq_hunt/straw-comparisons.csv}{Original WEPP-WQ}\gap\study{20261212_coupled_n/competition.csv}{Revised WEPP-WQ}\gap\study{20261212_coupled_n/package.md}{Model interpretation}}
+
+% 17  Execution time
+\topic{10}{RUN TIME}{A century of hillslope runs in under two minutes}
+\subtitle{Rust writes hillslope results directly to Parquet tables, saving a separate conversion step.}
+\labelat{46}{205}{Sea}{159 HILLSLOPES\hspace{10bp}/\hspace{10bp}100 SIMULATED YEARS}
+\rowbar{46}{259}{423}{Mid}{One Rust worker}{973 s}{Mid}
+\rowbar{46}{340}{43.63}{Sea}{16 Rust workers}{100 s}{Sea}
+\smallbody{46}{416}{481}{The benchmark includes reading inputs, running the model and writing output files.}
+\lin{576}{197}{576}{460}{Stone}
+\atxt{612}{262}{Sea}{\boldface\sz{58}{61}}{9.7×}
+\head{615}{318}{faster with 16 workers}
+\smallbody{615}{359}{292}{Independent hillslopes can run at the same time. The two runs produced identical files.}
+\finish{\study{20261218_hillslope_batch_performance/package.md}{Parallel hillslope benchmark}\gap\study{20261218_hillslope_batch_performance/measurements.csv}{Timing data}}
+
+% 18  Limits
+\slide{CAVEATS FOR USE}{Check seasonal flows before reusing a calibration}
+\subtitle{Different parameter combinations can fit the same gauge record. A daily score can hide seasonal bias.}
+\labelat{46}{196}{Sea}{BLACKWOOD CREEK\hspace{10bp}/\hspace{10bp}VOLUME BIAS AFTER RECALIBRATION}
+\foreach \y/\name/\len/\val in {240/Winter/160/+80,287/Spring/-40/−20,334/Summer/8/+4,381/Autumn/232/+116}{
+  \atxt{46}{\y}{Body}{\heavy\sz{17}{19}}{\name}
+  \fill[Sea] (212,\y-9) rectangle (212+\len,\y+9);
+  \ifnum\len<0
+    \rtxt{202+\len}{\y}{Ink}{\heavy\sz{16}{18}}{\val\%}
+  \else
+    \atxt{222+\len}{\y}{Ink}{\heavy\sz{16}{18}}{\val\%}
+  \fi}
+\lin{212}{218}{212}{401}{Slate}
+\smallbody{46}{423}{462}{Daily discharge KGE reached 0.846, yet simulated winter volume exceeded observations by 80\%.}
+\lin{522}{191}{522}{465}{Stone}
+\head{548}{203}{Check project compatibility}
+\smallbody{548}{230}{365}{Version 1.3.3 requires continuous climate without breakpoints and a 600-second channel step.}
+\smallbody{548}{308}{365}{Single storms, Roads, SWAT recall and gridded soil-loss maps are unavailable.}
+\smallbody{548}{385}{365}{Large development runs passed. Routine production use remains untested. Stricter numerical checks may stop older projects.}
+\finish{\study{20261216_blackwood_cedar_110/seasons.csv}{Seasonal comparison}\gap\guide{weppcloud-calibration-guidance.md}{Calibration guidance}\gap\guide{wepp-forest-rs-model.md}{Version support}}
+
+% 19  Close
+\beginpage{Deep}
+\brand{Paper}{Mint}
+\rtxt{913}{34}{Mint}{\caps\sz{13}{16}}{GETTING STARTED\hspace{12bp}/\hspace{12bp}\thepage}
+\lin{46}{60}{914}{60}{Mid}
+\atxt{45}{111}{Paper}{\boldface\sz{36}{42}}{Compare both models on your watershed}
+\foreach \y/\n/\title in {190/01/Save your original run,267/02/Select the Rust release,344/03/Rerun the whole watershed,421/04/Compare the results}{
+  \atxt{46}{\y}{Mint}{\heavy\sz{19}{22}}{\n}
+  \atxt{90}{\y}{Paper}{\heavy\sz{21}{24}}{\title}
+  \lin{46}{\y+50}{914}{\y+50}{Mid}}
+\para{399}{178}{508}{Paper}{\sz{17.5}{23}}{Keep the original inputs, parameters and results so you can isolate the effect of the model change.}
+\para{399}{255}{511}{Paper}{\sz{17.5}{23}}{Under \textbf{WEPP Advanced Options → WEPP Exec}, select \textbf{wepp\_forest\_rs\_261222}.}
+\para{399}{332}{511}{Paper}{\sz{17.5}{23}}{Select \textbf{Run hourly seepage} under \textbf{WEPP UI}. Choose \textbf{Run WEPP} to rerun hillslopes and channels together.}
+\para{399}{409}{511}{Paper}{\sz{17.5}{23}}{Check daily discharge, seasonal volumes and sediment loads. Cite the \textbf{Recorded model} in \textbf{Run Results}.}
+\atxt{46}{507}{Mint}{\heavy\sz{16}{20}}{\guide{wepp-forest-rs-model.md}{Read the model guide}\gap\guide{wepp-run-results.md}{Explore run results}\gap\href{https://github.com/wepp-in-the-woods/wepp-forest-rs}{\underline{Get the source code}}}
+\closepage
