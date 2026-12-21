@@ -1,0 +1,3 @@
+model,date,runoff_mm,peak_basis,peak_mm_h,five_min_direct_mm_h,detachment_kg,deposition_kg,sediment_kg_per_m
+Fortran 260430,2088-02-10,58.521,instantaneous,555.494,,241.77,0.0,2.361
+Rust 1.3.3,2088-02-10,58.45811080932617,hourly mean,26.59015044628177,0,31.865676516876544,0.0,0.3111882472351226

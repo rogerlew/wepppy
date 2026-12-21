@@ -1,5 +1,5 @@
 \input{cover}
-\input{build/charts}
+\input{build/charts}\input{build/comparisons}
 
 % 02  Model lineage and access
 \slide{MODEL OVERVIEW}{An open WEPP model for forest watersheds}
@@ -139,19 +139,19 @@
 \smallbody{501}{418}{412}{A change had to reach 5\% and at least 0.1~mm/h for peak runoff or 0.2~kg per meter of slope width for sediment.}
 \finish{\pylink{docs/work-packages/20261220_topanga_mutations/package.md}{Topanga sensitivity study}\gap\study{20261214_hourly_event/package.md}{Hourly sediment continuity solver}}
 
-% 09  An anomalous peak
+% 09  Matched release replay
 \topic{05}{PEAK FLOW}{Peak flow drives rill erosion}
-\subtitle{Higher flow increases the shear stress that detaches soil in rills and the flow’s capacity to carry it.}
-\labelat{46}{191}{Sea}{MCKENZIE BRIDGE, OREGON\hspace{10bp}/\hspace{10bp}SIMULATED STORM}
-\rowbar{46}{229}{379}{Clay}{Fortran 260430 • Instantaneous runoff peak}{555.5}{Clay}
-\rowbar{46}{295}{25.59}{Lake}{Peak rainfall intensity}{37.5}{Lake}
-\rowbar{46}{361}{18.15}{Sea}{Rust 1.0.0 • Highest hourly mean runoff}{26.6}{Sea}
-\atxt{46}{420}{Mid}{\sz{15}{18}}{All rates in mm/h\gap Both models gave about 58.5 mm of daily runoff.}
-\head{539}{196}{Why was the peak so high?}
-\smallbody{539}{223}{375}{The storm delivered 67.6~mm in 8~hours and 17~minutes. Rain exceeded infiltration capacity for only 6.3~minutes. At most 4~mm fell in that interval.}
-\smallbody{539}{330}{375}{Fortran compressed hours of soil return (58.5~mm) into those minutes. Rust uses each hour’s flow to calculate erosion.}
-\para{46}{441}{866}{Sea}{\heavy\sz{16}{19}}{Hourly averages can hide short bursts. Rainfed hillslopes with one overland flow element also report a rolling five-minute peak for direct runoff. This estimate does not drive erosion.}
-\finish{\study{20261214_disturbed_hourly_peak/package.md}{McKenzie storm}\gap\rslink{docs/release-notes/wepp_forest_rs_261215/figures/compression.pdf}{Runoff comparison}\gap\rslink{docs/user-guide.md}{Five-minute peak guidance}}
+\subtitle{In a simulated storm at McKenzie Bridge, Oregon, 67.6 mm fell in 8 h 17 min. Rain peaked at 37.5 mm/h.}
+\labelat{46}{193}{Sea}{MODEL}
+\labelat{233}{193}{Sea}{PEAK RUNOFF\hspace{7bp}/\hspace{7bp}mm/h}
+\labelat{633}{193}{Sea}{SOIL DETACHED\hspace{7bp}/\hspace{7bp}kg}
+\lin{46}{212}{914}{212}{Stone}
+\stormbars
+\lin{46}{325}{914}{325}{Stone}
+\smallbody{46}{343}{419}{Fortran compressed hours of soil return into the 6.3~minutes when rain exceeded infiltration capacity. At most 4~mm fell then. The high peak increased the shear stress that detaches soil in rills.}
+\smallbody{501}{343}{414}{Rust uses each hour’s flow to calculate erosion. It also reports a five-minute peak for direct runoff. That peak was 0~mm/h because all runoff came from soil return.}
+\atxt{46}{462}{Sea}{\heavy\sz{17}{20}}{Both runs produced about 58.5 mm of runoff. Rust calculated 87\% less soil detachment on this hillslope.}
+\finish{\study{20261214_disturbed_hourly_peak/package.md}{McKenzie storm}\gap\study{20261214_disturbed_equifinality/cases.csv}{Hillslope 93 inputs}\gap\rslink{docs/user-guide.md}{Five-minute peak}\gap\rslink{docs/run-files/v1/hillslope.md}{Sediment accounting}}
 
 % 10  Timing of discharge
 \topic{06}{CHANNEL ROUTING}{Runoff timing changes when the flood peak arrives}
@@ -210,7 +210,7 @@
 
 % 13  Nutrient model
 \topic{09}{WEPP-WQ}{Microbes link residue decay to nitrogen cycling}
-\subtitle{The experimental WEPP-WQ option follows nitrogen through microbial growth and turnover in the soil.}
+\subtitle{In the original model, straw changes nitrate supply. In the revision, it also fuels denitrification.}
 \foreach \x/\n/\term in {46/01/Residue decay,344/02/Microbial growth,646/03/Turnover}{
   \fill[Sea] (\x+17,218) circle[radius=17bp];
   \ctxt{\x+17}{218}{Paper}{\heavy\sz{15}{18}}{\n}
@@ -222,11 +222,46 @@
 \smallbody{646}{298}{268}{As microbes turn over, nitrogen returns to ammonium and active humus.}
 \lin{46}{386}{914}{386}{Stone}
 \atxt{46}{415}{Ink}{\heavy\sz{18}{21}}{Denitrification}
-\atxt{191}{415}{Body}{\sz{17}{21}}{Soil wetness and microbial respiration influence how much nitrate leaves as gas.}
-\atxt{46}{456}{Sea}{\heavy\sz{17}{20}}{WEPP-WQ and Pollutants estimate loads independently. Keep their results separate.}
+\atxt{191}{415}{Body}{\sz{17}{21}}{The revised model links nitrate loss as gas to soil wetness and microbial respiration.}
+\atxt{46}{456}{Sea}{\heavy\sz{17}{20}}{The microbial model is experimental. WEPP-WQ and Pollutants estimate loads independently.}
 \finish{\study{20261212_coupled_n/package.md}{Microbial nitrogen equations and tests}\gap\rslink{docs/user-guide.md}{WEPP-WQ options}}
 
-% 14  Execution time
+% 14  Original and revised WEPP-WQ, matching high-straw treatment
+\topic{09}{WEPP-WQ}{The revised model better predicts early gas loss}
+\subtitle{Researchers added 5 g of maize straw per kg of Fuhrberg soil and measured nitrogen loss over 30 days.}
+\labelat{46}{194}{Sea}{N₂ + N₂O AS N}
+\labelat{234}{194}{Sea}{FIRST 13 DAYS\hspace{8bp}/\hspace{8bp}kg N/ha}
+\labelat{610}{194}{Sea}{NEXT 17 DAYS\hspace{8bp}/\hspace{8bp}kg N/ha}
+\lin{46}{218}{914}{218}{Stone}
+\foreach \x in {234,610}{\lin{\x}{234}{\x}{384}{Stone}}
+\gasbars
+\lin{46}{397}{914}{397}{Stone}
+\smallbody{46}{414}{414}{The original model lost almost all its starting nitrate as gas in the first 13 days.}
+\smallbody{501}{414}{413}{The microbial model came close to the early measurement. It still overestimated gas loss in the second interval.}
+\finish{\study{20261212_wq_hunt/straw.md}{Senbayram et al. (2018) and assay design}\gap\study{20261212_wq_hunt/straw-comparisons.csv}{Original WEPP-WQ}\gap\study{20261212_coupled_n/competition.csv}{Revised WEPP-WQ}}
+
+% 15  Response across all four doses
+\topic{09}{WEPP-WQ}{More straw left less nitrate in the soil}
+\subtitle{The revised equations captured the decline in nitrate but overestimated how much remained after 30 days.}
+\labelat{46}{188}{Sea}{SOIL NITRATE ON DAY 30\hspace{8bp}/\hspace{8bp}mg N/kg DRY SOIL}
+\foreach \v in {0,20,40,60,80}{\gridy{89}{524}{385-2.16*\v}{\v}}
+\nitratelines
+\foreach \dose in {0,1,2.5,5}{\axislabel{89+87*\dose}{407}{\dose}}
+\axislabel{306}{434}{Maize straw added (g/kg dry soil)}
+\draw[Clay,dashed,line width=2.8bp] (52,465)--(73,465);
+\draw[Clay,line width=1.7bp,fill=Paper] (59,461.5) rectangle (66,468.5);
+\atxt{81}{465}{Body}{\heavy\sz{14}{16}}{Original WEPP-WQ}
+\legend{218}{465}{Sea}{Revised WEPP-WQ}
+\fill[Sea] (230,465) circle[radius=4bp];
+\legend{405}{465}{Ink}{Measured}
+\fill[Ink] (417,460)--(412,468)--(422,468)--cycle;
+\head{573}{208}{Fuhrberg soil incubation}
+\smallbody{573}{237}{341}{Both models started with 92~mg of nitrate-N per kg of soil. The original equations left almost no nitrate at any straw dose.}
+\smallbody{573}{338}{340}{At the highest dose, the revised model left 32.3~mg~N/kg. Researchers measured zero.}
+\para{573}{429}{340}{Mid}{\sz{15}{19}}{Soil temperature was 20~°C and water filled 67\% of the pore space.}
+\finish{\study{20261212_wq_hunt/straw.md}{Fuhrberg experiment}\gap\study{20261212_wq_hunt/straw-comparisons.csv}{Original WEPP-WQ}\gap\study{20261212_coupled_n/competition.csv}{Revised WEPP-WQ}\gap\study{20261212_coupled_n/package.md}{Model interpretation}}
+
+% 16  Execution time
 \topic{10}{RUN TIME}{A century of hillslope runs in under two minutes}
 \subtitle{Rust writes hillslope results directly to Parquet tables, saving a separate conversion step.}
 \labelat{46}{205}{Sea}{159 HILLSLOPES\hspace{10bp}/\hspace{10bp}100 SIMULATED YEARS}
@@ -239,7 +274,7 @@
 \smallbody{615}{359}{292}{Independent hillslopes can run at the same time. The two runs produced identical files.}
 \finish{\study{20261218_hillslope_batch_performance/package.md}{Parallel hillslope benchmark}\gap\study{20261218_hillslope_batch_performance/measurements.csv}{Timing data}}
 
-% 15  Limits
+% 17  Limits
 \slide{CAVEATS FOR USE}{Check seasonal flows before reusing a calibration}
 \subtitle{Different parameter combinations can fit the same gauge record. A daily score can hide seasonal bias.}
 \labelat{46}{196}{Sea}{BLACKWOOD CREEK\hspace{10bp}/\hspace{10bp}VOLUME BIAS AFTER RECALIBRATION}
@@ -260,10 +295,10 @@
 \smallbody{548}{385}{365}{Large development runs passed. Routine production use remains untested. Stricter numerical checks may stop older projects.}
 \finish{\study{20261216_blackwood_cedar_110/seasons.csv}{Seasonal comparison}\gap\guide{weppcloud-calibration-guidance.md}{Calibration guidance}\gap\guide{wepp-forest-rs-model.md}{Version support}}
 
-% 16  Close
+% 18  Close
 \beginpage{Deep}
 \brand{Paper}{Mint}
-\rtxt{913}{34}{Mint}{\caps\sz{13}{16}}{GETTING STARTED\hspace{12bp}/\hspace{12bp}16}
+\rtxt{913}{34}{Mint}{\caps\sz{13}{16}}{GETTING STARTED\hspace{12bp}/\hspace{12bp}\thepage}
 \lin{46}{60}{914}{60}{Mid}
 \atxt{45}{111}{Paper}{\boldface\sz{36}{42}}{Compare both models on your watershed}
 \foreach \y/\n/\title in {190/01/Save your original run,267/02/Select the Rust release,344/03/Rerun the whole watershed,421/04/Compare the results}{

@@ -8,7 +8,7 @@ folder = Path("build")
 pdf = folder / "wepp-forest-rs.pdf"
 bbox = subprocess.check_output(["pdftotext", "-bbox", pdf, "-"])
 pages = ElementTree.fromstring(bbox).findall(".//{*}page")
-assert len(pages) == 16
+assert len(pages) == 18
 for i, page in enumerate(pages, 1):
     assert (float(page.get("width")), float(page.get("height"))) == (960, 540)
     words = page.findall(".//{*}word")
@@ -21,7 +21,10 @@ for i, page in enumerate(pages, 1):
         assert struct.unpack(">II", f.read(24)[16:]) == (1920, 1080)
 text = (folder / "text.txt").read_text().split("\f")
 assert all(text[11].count(unit) == n for unit,n in [("mg/L",4),("mg/kg",1)])
-assert all(s in text[8] for s in ["555.5","26.6","37.5"])
-assert "0.846" in text[6] and "0.846" in text[14]
+assert all(s in text[8] for s in ["555.5","26.6","37.5","241.8","31.9","Rust 1.3.3"])
+assert "1.0.0" not in text[8]
+assert all(s in text[13] for s in ["60.01","8.08","7.79","0.04","5.18","1.86"])
+assert "32.3" in text[14] and "Measured" in text[14]
+assert "0.846" in text[6] and "0.846" in text[16]
 assert all(s not in (folder / "wepp-forest-rs.log").read_text() for s in ("Overfull", "Missing character"))
-print("Checked all 16 slides, branding, text bounds, concentration units, key results and PNG sizes.")
+print("Checked all 18 slides, branding, text bounds, concentration units, key results and PNG sizes.")
