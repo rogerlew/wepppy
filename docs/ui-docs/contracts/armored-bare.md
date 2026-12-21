@@ -1,6 +1,6 @@
 # Armored Bare in Soils
 
-**Accepted for the opt-in pilot on 15 December 2026. Local pilot implemented. Deployment qualification pending.** The operator requested Armored Bare in every management map. Automatic detection, assignment and the configurable Soils control are limited to Continental United States runs with Disturbed enabled. Disturbed decides application from the selected land use. The classifier and parameter values remain experimental. The 21 December conductivity amendment is accepted with local implementation pending.
+**Accepted for the opt-in pilot on 15 December 2026. Local pilot implemented. Deployment qualification pending.** The operator requested Armored Bare in every management map. Automatic detection, assignment and the configurable Soils control are limited to Continental United States runs with Disturbed enabled. Disturbed decides application from the selected land use. The classifier and parameter values remain experimental. The 21 December conductivity amendment is implemented locally.
 
 ## User decision
 

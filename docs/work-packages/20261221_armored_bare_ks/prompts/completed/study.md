@@ -7,7 +7,7 @@ Apply only the approved lookup change in the Disturbed data and management expor
 ## Progress
 
 - [x] 2026-12-21 22:31 UTC. Prepared the amendment.
-- [ ] Check the bundled data and update the manual.
+- [x] 2026-12-21 22:34 UTC. Confirmed the three tables and updated both help pages.
 
 ## Decision Log
 
@@ -19,4 +19,4 @@ The catalog check assumes conductivity matches Bare.
 
 ## Outcomes & Retrospective
 
-Pending.
+The Disturbed parser read 1 mm/h for all twelve entries. Only the Armored Bare conductivity cells changed. Superseded the old cross-class equality check for conductivity and retained the remaining checks. See the [tracker](../../tracker.md) for evidence.
