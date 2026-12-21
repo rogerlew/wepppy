@@ -226,7 +226,26 @@
 \atxt{46}{456}{Sea}{\heavy\sz{17}{20}}{The microbial model is experimental. WEPP-WQ and Pollutants estimate loads independently.}
 \finish{\study{20261212_coupled_n/package.md}{Microbial nitrogen equations and tests}\gap\rslink{docs/user-guide.md}{WEPP-WQ options}}
 
-% 14  Original and revised WEPP-WQ, matching high-straw treatment
+% 14  Coupled nitrogen defaults
+\topic{09}{WEPP-WQ}{How the model sets microbial nitrogen demand}
+\subtitle{The Fuhrberg soil simulations use WEPP-WQ’s default microbial parameters for incorporated residue.}
+\fill[Deep] (46,183) rectangle (429,466);
+\labelat{69}{212}{Mint}{MICROBIAL GROWTH\hspace{9bp}/\hspace{9bp}EXAMPLE}
+\atxt{69}{254}{Paper}{\heavy\sz{22}{26}}{100 kg of carbon processed}
+\atxt{69}{284}{Paper}{\sz{17}{21}}{At 40\% efficiency, microbes can use up to}
+\atxt{69}{307}{Paper}{\sz{17}{21}}{40 kg of that carbon for growth.}
+\lin{69}{331}{405}{331}{Mid}
+\atxt{67}{369}{Mint}{\boldface\sz{37}{42}}{5 kg of nitrogen}
+\para{69}{403}{339}{Paper}{\sz{17}{22}}{Microbial C:N is 8:1. Uptake depends on available mineral nitrogen.}
+\head{464}{199}{Residue decay}
+\smallbody{464}{222}{450}{The crop decay multiplier is 1.0. Of the nitrogen released, 20\% enters active organic matter and 80\% enters the nitrate pool.}
+\head{464}{309}{Microbial turnover}
+\smallbody{464}{332}{450}{At full activity, 5\% of microbial N turns over daily. Half becomes ammonium and half enters active humus.}
+\head{464}{412}{Denitrification}
+\smallbody{464}{435}{450}{A rate coefficient of 0.08 scales nitrate loss to gas. Soil water, temperature and carbon control the daily loss.}
+\finish{\study{20261212_coupled_calibration/package.md}{Nitrogen parameter guide}\gap\rslink{examples/wq/coupled.toml}{Example settings}\gap\rslink{src/continuous/wq/coupled.rs}{Soil equations}\gap\rslink{tools/straw_core.rs}{Fuhrberg simulation settings}}
+
+% 15  Original and revised WEPP-WQ, matching high-straw treatment
 \topic{09}{WEPP-WQ}{The revised model better predicts early gas loss}
 \subtitle{Researchers added 5 g of maize straw per kg of Fuhrberg soil and measured nitrogen loss over 30 days.}
 \labelat{46}{194}{Sea}{N₂ + N₂O AS N}
@@ -240,7 +259,7 @@
 \smallbody{501}{414}{413}{The microbial model came close to the early measurement. It still overestimated gas loss in the second interval.}
 \finish{\study{20261212_wq_hunt/straw.md}{Senbayram et al. (2018) and assay design}\gap\study{20261212_wq_hunt/straw-comparisons.csv}{Original WEPP-WQ}\gap\study{20261212_coupled_n/competition.csv}{Revised WEPP-WQ}}
 
-% 15  Response across all four doses
+% 16  Response across all four doses
 \topic{09}{WEPP-WQ}{More straw left less nitrate in the soil}
 \subtitle{The revised equations captured the decline in nitrate but overestimated how much remained after 30 days.}
 \labelat{46}{188}{Sea}{SOIL NITRATE ON DAY 30\hspace{8bp}/\hspace{8bp}mg N/kg DRY SOIL}
@@ -261,7 +280,7 @@
 \para{573}{429}{340}{Mid}{\sz{15}{19}}{Soil temperature was 20~°C and water filled 67\% of the pore space.}
 \finish{\study{20261212_wq_hunt/straw.md}{Fuhrberg experiment}\gap\study{20261212_wq_hunt/straw-comparisons.csv}{Original WEPP-WQ}\gap\study{20261212_coupled_n/competition.csv}{Revised WEPP-WQ}\gap\study{20261212_coupled_n/package.md}{Model interpretation}}
 
-% 16  Execution time
+% 17  Execution time
 \topic{10}{RUN TIME}{A century of hillslope runs in under two minutes}
 \subtitle{Rust writes hillslope results directly to Parquet tables, saving a separate conversion step.}
 \labelat{46}{205}{Sea}{159 HILLSLOPES\hspace{10bp}/\hspace{10bp}100 SIMULATED YEARS}
@@ -274,7 +293,7 @@
 \smallbody{615}{359}{292}{Independent hillslopes can run at the same time. The two runs produced identical files.}
 \finish{\study{20261218_hillslope_batch_performance/package.md}{Parallel hillslope benchmark}\gap\study{20261218_hillslope_batch_performance/measurements.csv}{Timing data}}
 
-% 17  Limits
+% 18  Limits
 \slide{CAVEATS FOR USE}{Check seasonal flows before reusing a calibration}
 \subtitle{Different parameter combinations can fit the same gauge record. A daily score can hide seasonal bias.}
 \labelat{46}{196}{Sea}{BLACKWOOD CREEK\hspace{10bp}/\hspace{10bp}VOLUME BIAS AFTER RECALIBRATION}
@@ -295,7 +314,7 @@
 \smallbody{548}{385}{365}{Large development runs passed. Routine production use remains untested. Stricter numerical checks may stop older projects.}
 \finish{\study{20261216_blackwood_cedar_110/seasons.csv}{Seasonal comparison}\gap\guide{weppcloud-calibration-guidance.md}{Calibration guidance}\gap\guide{wepp-forest-rs-model.md}{Version support}}
 
-% 18  Close
+% 19  Close
 \beginpage{Deep}
 \brand{Paper}{Mint}
 \rtxt{913}{34}{Mint}{\caps\sz{13}{16}}{GETTING STARTED\hspace{12bp}/\hspace{12bp}\thepage}

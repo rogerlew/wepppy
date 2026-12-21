@@ -1,8 +1,8 @@
 # WEPP-Forest in Rust
 
-An 18-slide, 16:9 WEPPcloud briefing for soil scientists and hydrologists. Open [the PDF](wepp-forest-rs.pdf) in full-screen mode to present it. The underlined text on each slide opens the relevant model, study or user documentation.
+A 19-slide, 16:9 WEPPcloud briefing for soil scientists and hydrologists. Open [the PDF](wepp-forest-rs.pdf) in full-screen mode to present it. The underlined text on each slide opens the relevant model, study or user documentation.
 
-The [WEPPcloud model guide](https://github.com/rogerlew/wepppy/blob/ef5fa09bcb5f9050331274dc59f9f7b14ed88259/wepppy/weppcloud/routes/usersum/weppcloud/wepp-forest-rs-model.md) supplies the outline and the December 20, 2026 support snapshot. Slides 5–16 follow its ten expectations in order. The workflow uses Rust 1.3.3. The case studies identify earlier releases where applicable.
+The [WEPPcloud model guide](https://github.com/rogerlew/wepppy/blob/ef5fa09bcb5f9050331274dc59f9f7b14ed88259/wepppy/weppcloud/routes/usersum/weppcloud/wepp-forest-rs-model.md) supplies the outline and the December 20, 2026 support snapshot. Slides 5–17 follow its ten expectations in order. The workflow uses Rust 1.3.3. The case studies identify earlier releases where applicable.
 
 ## Rebuild
 
@@ -38,7 +38,9 @@ Select simulation year 89, day 41. Compare the Fortran ELEMENT instantaneous pea
 
 ## WEPP-WQ figures
 
-Slides 14 and 15 use the Fuhrberg incubation measurements from Senbayram et al. (2018) as tabulated in the [experiment description](https://github.com/wepp-in-the-woods/wepp-forest-rs/blob/wepp_forest_rs_261222/docs/work-packages/20261212_wq_hunt/straw.md). The original series is the Rust implementation of the original WEPP-WQ stock equations at rate 0.8. The revised series uses the experimental coupled microbial nitrogen model. Both are archived soil reaction tests.
+Slide 14 uses the [coupled soil defaults](https://github.com/wepp-in-the-woods/wepp-forest-rs/blob/wepp_forest_rs_261222/src/continuous/wq/coupled.rs) used by the [Fuhrberg reaction tests](https://github.com/wepp-in-the-woods/wepp-forest-rs/blob/wepp_forest_rs_261222/tools/straw_core.rs). The 100 kg of processed carbon is an arithmetic example. Potential microbial N demand equals processed carbon times growth efficiency divided by microbial C:N. The 5% daily turnover at full activity applies to incorporated residue. The optional surface litter model has its own turnover rate. The denitrification coefficient of 0.08 scales the exponent in the daily loss equation.
+
+Slides 15 and 16 use the Fuhrberg incubation measurements from Senbayram et al. (2018) as tabulated in the [experiment description](https://github.com/wepp-in-the-woods/wepp-forest-rs/blob/wepp_forest_rs_261222/docs/work-packages/20261212_wq_hunt/straw.md). The original series is the Rust implementation of the original WEPP-WQ stock equations at rate 0.8. The revised series uses the experimental coupled microbial nitrogen model. Both are archived soil reaction tests.
 
 The paired rows in `data/fuhrberg.csv` come from [original results](https://github.com/wepp-in-the-woods/wepp-forest-rs/blob/wepp_forest_rs_261222/docs/work-packages/20261212_wq_hunt/straw-comparisons.csv) and [revised results](https://github.com/wepp-in-the-woods/wepp-forest-rs/blob/wepp_forest_rs_261222/docs/work-packages/20261212_coupled_n/competition.csv). Use `setup=crop`, `immobilize_n=true`, `opening_mg_kg=92` and `sampled=true` in both. The two archives agree on all 12 observed values. Both runs used the usual soil reaction order and the same reconstructed initial nitrate and day-13 sample withdrawal. Gas is nitrogen lost as N₂ and N₂O, expressed per hectare of core surface area. The nitrate graph connects treatment means at four straw doses.
 

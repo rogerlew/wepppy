@@ -10,6 +10,6 @@ pdf=build/wepp-forest-rs.pdf
 pdfinfo "$pdf" | grep -E 'Pages:|Page size:|File size:'
 pdftotext -layout "$pdf" build/text.txt
 pdftoppm -scale-to 1920 -png "$pdf" build/screens/slide
-magick montage build/screens/slide-??.png -tile 3x6 -geometry 480x270+5+5 -background '#c4ceca' build/overview.png
+magick montage build/screens/slide-??.png -tile 4x5 -geometry 480x270+5+5 -background '#c4ceca' build/overview.png
 python3 check.py
 cp "$pdf" wepp-forest-rs.pdf
