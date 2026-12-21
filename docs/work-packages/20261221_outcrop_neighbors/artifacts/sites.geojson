@@ -1,0 +1,917 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -120.16183433,
+          38.92427411
+        ]
+      },
+      "properties": {
+        "outcrop": 1652136,
+        "neighbor": 1652042,
+        "survey": "CA693",
+        "edge_m": 43.42,
+        "station": "nv263205",
+        "station_name": "GLENBROOK NV 263205 0",
+        "station_lon": -119.93,
+        "station_lat": 39.08,
+        "km": 26.48,
+        "precip_mm_yr": 416.448,
+        "fixed_pilot_delta": -81.537587,
+        "fixed_same_bare_delta": 1.574448
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -111.93595785,
+          43.24689134
+        ]
+      },
+      "properties": {
+        "outcrop": 79943,
+        "neighbor": 80002,
+        "survey": "ID770",
+        "edge_m": 11961.0,
+        "station": "id104457",
+        "station_name": "IDAHO FALLS CAA AP ID 104457 0",
+        "station_lon": -112.07,
+        "station_lat": 43.52,
+        "km": 32.242,
+        "precip_mm_yr": 227.422,
+        "fixed_pilot_delta": 28.8211768,
+        "fixed_same_bare_delta": 93.3809437
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -108.85224769,
+          40.4706214
+        ]
+      },
+      "properties": {
+        "outcrop": 506270,
+        "neighbor": 506287,
+        "survey": "CO692",
+        "edge_m": 293.28,
+        "station": "ut422173",
+        "station_name": "DINOSAUR NAT'L MNT # 2 422173 0",
+        "station_lon": -109.3,
+        "station_lat": 40.43,
+        "km": 38.155,
+        "precip_mm_yr": 210.47,
+        "fixed_pilot_delta": -112.7022531,
+        "fixed_same_bare_delta": -53.375002
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -84.67264476,
+          34.6188805
+        ]
+      },
+      "properties": {
+        "outcrop": 562972,
+        "neighbor": 562964,
+        "survey": "GA648",
+        "edge_m": 417.82,
+        "station": "ga094648",
+        "station_name": "JASPER GA 94648 0",
+        "station_lon": -84.43,
+        "station_lat": 34.47,
+        "km": 27.712,
+        "precip_mm_yr": 1441.842,
+        "fixed_pilot_delta": -53.676923,
+        "fixed_same_bare_delta": 265.318822
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.25172833,
+          46.89915062
+        ]
+      },
+      "properties": {
+        "outcrop": 74693,
+        "neighbor": 74663,
+        "survey": "WA653",
+        "edge_m": 984.32,
+        "station": "wa455224",
+        "station_name": "MC MILLIN RESERVOIR WA 455224 0",
+        "station_lon": -122.27,
+        "station_lat": 47.13,
+        "km": 25.707,
+        "precip_mm_yr": 1062.821,
+        "fixed_pilot_delta": -227.992364,
+        "fixed_same_bare_delta": -99.627414
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.49832584,
+          41.00836286
+        ]
+      },
+      "properties": {
+        "outcrop": 1444045,
+        "neighbor": 298548,
+        "survey": "NJ027",
+        "edge_m": 9072.96,
+        "station": "nj281582",
+        "station_name": "CHARLOTTEBURG NJ 281582 0",
+        "station_lon": -74.43,
+        "station_lat": 41.03,
+        "km": 6.217,
+        "precip_mm_yr": 1322.101,
+        "fixed_pilot_delta": -212.841511,
+        "fixed_same_bare_delta": 36.111371
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -106.45012315,
+          35.25626218
+        ]
+      },
+      "properties": {
+        "outcrop": 55683,
+        "neighbor": 55655,
+        "survey": "NM600",
+        "edge_m": 2129.38,
+        "station": "nm290234",
+        "station_name": "ALBUQUERQUE WB AP NM 29 234 0",
+        "station_lon": -106.62,
+        "station_lat": 35.05,
+        "km": 27.651,
+        "precip_mm_yr": 230.391,
+        "fixed_pilot_delta": 43.282467,
+        "fixed_same_bare_delta": 112.837489
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -99.68056224,
+          44.22066666
+        ]
+      },
+      "properties": {
+        "outcrop": 353333,
+        "neighbor": 353330,
+        "survey": "SD065",
+        "edge_m": 1679.81,
+        "station": "sd397992",
+        "station_name": "STEPHAN SD 397992 0",
+        "station_lon": -99.45,
+        "station_lat": 44.25,
+        "km": 18.656,
+        "precip_mm_yr": 462.017,
+        "fixed_pilot_delta": 122.4778616,
+        "fixed_same_bare_delta": 208.3812666
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.75427157,
+          44.09136588
+        ]
+      },
+      "properties": {
+        "outcrop": 3490474,
+        "neighbor": 3490469,
+        "survey": "OR605",
+        "edge_m": 470.51,
+        "station": "or355362",
+        "station_name": "MC KENZIE BRIDGE RS OR 355362 0",
+        "station_lon": -122.17,
+        "station_lat": 44.17,
+        "km": 34.312,
+        "precip_mm_yr": 1178.96,
+        "fixed_pilot_delta": -175.327631,
+        "fixed_same_bare_delta": -121.852186
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.68999669,
+          43.86109796
+        ]
+      },
+      "properties": {
+        "outcrop": 2677786,
+        "neighbor": 2677803,
+        "survey": "NY049",
+        "edge_m": 4061.72,
+        "station": "ny304912",
+        "station_name": "LOWVILLE NY 304912 0",
+        "station_lon": -75.48,
+        "station_lat": 43.8,
+        "km": 18.163,
+        "precip_mm_yr": 1050.316,
+        "fixed_pilot_delta": 82.770295,
+        "fixed_same_bare_delta": 266.579051
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -87.36680353,
+          44.95543859
+        ]
+      },
+      "properties": {
+        "outcrop": 422264,
+        "neighbor": 2861506,
+        "survey": "WI029",
+        "edge_m": 3180.37,
+        "station": "wi478267",
+        "station_name": "STURGEON BAY EXP FM WI 478267 0",
+        "station_lon": -87.33,
+        "station_lat": 44.87,
+        "km": 9.933,
+        "precip_mm_yr": 788.451,
+        "fixed_pilot_delta": -87.034246,
+        "fixed_same_bare_delta": 81.810868
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -84.94387353,
+          35.27741454
+        ]
+      },
+      "properties": {
+        "outcrop": 526980,
+        "neighbor": 526981,
+        "survey": "TN011",
+        "edge_m": 744.53,
+        "station": "tn401808",
+        "station_name": "CLEVELAND 6 NE TN 401808 0",
+        "station_lon": -84.78,
+        "station_lat": 35.22,
+        "km": 16.193,
+        "precip_mm_yr": 1359.412,
+        "fixed_pilot_delta": 110.210134,
+        "fixed_same_bare_delta": 366.174965
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -98.64992039,
+          30.4317824
+        ]
+      },
+      "properties": {
+        "outcrop": 366187,
+        "neighbor": 366212,
+        "survey": "TX171",
+        "edge_m": 1276.14,
+        "station": "tx413329",
+        "station_name": "FREDERICKSBURG TX 413329 0",
+        "station_lon": -98.87,
+        "station_lat": 30.28,
+        "km": 27.033,
+        "precip_mm_yr": 758.796,
+        "fixed_pilot_delta": -60.050157,
+        "fixed_same_bare_delta": 80.726559
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.27207378,
+          35.23530765
+        ]
+      },
+      "properties": {
+        "outcrop": 112655,
+        "neighbor": 112661,
+        "survey": "NC071",
+        "edge_m": 3014.28,
+        "station": "nc313356",
+        "station_name": "GASTONIA NC 313356 0",
+        "station_lon": -81.18,
+        "station_lat": 35.27,
+        "km": 9.208,
+        "precip_mm_yr": 1114.966,
+        "fixed_pilot_delta": -42.637748,
+        "fixed_same_bare_delta": 420.698162
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.74865323,
+          34.59995113
+        ]
+      },
+      "properties": {
+        "outcrop": 130329,
+        "neighbor": 130272,
+        "survey": "SC057",
+        "edge_m": 1411.94,
+        "station": "sc389327",
+        "station_name": "WINNSBORO SC 389327 0",
+        "station_lon": -81.08,
+        "station_lat": 34.38,
+        "km": 38.992,
+        "precip_mm_yr": 1127.323,
+        "fixed_pilot_delta": -381.038428,
+        "fixed_same_bare_delta": -142.553796
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -72.85098723,
+          44.44248244
+        ]
+      },
+      "properties": {
+        "outcrop": 281748,
+        "neighbor": 281746,
+        "survey": "VT007",
+        "edge_m": 2463.23,
+        "station": "vt431081",
+        "station_name": "BURLINGTON WB AP VT 431081 0",
+        "station_lon": -73.15,
+        "station_lat": 44.47,
+        "km": 23.929,
+        "precip_mm_yr": 941.085,
+        "fixed_pilot_delta": -280.372136,
+        "fixed_same_bare_delta": 104.899251
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -112.00576512,
+          37.52373573
+        ]
+      },
+      "properties": {
+        "outcrop": 59771,
+        "neighbor": 818127,
+        "survey": "UT686",
+        "edge_m": 6692.24,
+        "station": "ut421008",
+        "station_name": "BRYCE CANYON NATL PK HD 421008 0",
+        "station_lon": -112.17,
+        "station_lat": 37.65,
+        "km": 20.163,
+        "precip_mm_yr": 387.717,
+        "fixed_pilot_delta": -56.579968,
+        "fixed_same_bare_delta": 52.834102
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -84.28840532,
+          33.19708431
+        ]
+      },
+      "properties": {
+        "outcrop": 124989,
+        "neighbor": 124944,
+        "survey": "GA255",
+        "edge_m": 234.08,
+        "station": "ga090451",
+        "station_name": "ATLANTA WB AIRPORT GA 9 451 0",
+        "station_lon": -84.42,
+        "station_lat": 33.65,
+        "km": 51.822,
+        "precip_mm_yr": 1250.5,
+        "fixed_pilot_delta": 42.330749,
+        "fixed_same_bare_delta": 527.935375
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.24366297,
+          40.80285469
+        ]
+      },
+      "properties": {
+        "outcrop": 300229,
+        "neighbor": 298941,
+        "survey": "NJ013",
+        "edge_m": 207.99,
+        "station": "nj281335",
+        "station_name": "CANOE BROOK NJ 281335 0",
+        "station_lon": -74.35,
+        "station_lat": 40.75,
+        "km": 10.711,
+        "precip_mm_yr": 1256.273,
+        "fixed_pilot_delta": -385.957716,
+        "fixed_same_bare_delta": -62.091986
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -104.28646719,
+          44.24884548
+        ]
+      },
+      "properties": {
+        "outcrop": 2745796,
+        "neighbor": 2745934,
+        "survey": "WY011",
+        "edge_m": 670.21,
+        "station": "wy488705",
+        "station_name": "SUNDANCE WY 488705 0",
+        "station_lon": -104.35,
+        "station_lat": 44.4,
+        "km": 17.551,
+        "precip_mm_yr": 449.668,
+        "fixed_pilot_delta": 70.4856121,
+        "fixed_same_bare_delta": 193.1267051
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -116.13723908,
+          45.81395628
+        ]
+      },
+      "properties": {
+        "outcrop": 2686342,
+        "neighbor": 1014559,
+        "survey": "ID609",
+        "edge_m": 352.22,
+        "station": "id103771",
+        "station_name": "GRANGEVILLE ID 103771 0",
+        "station_lon": -116.13,
+        "station_lat": 45.93,
+        "km": 12.916,
+        "precip_mm_yr": 582.061,
+        "fixed_pilot_delta": 47.1020135,
+        "fixed_same_bare_delta": 189.7227585
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.08890944,
+          45.95471917
+        ]
+      },
+      "properties": {
+        "outcrop": 69576,
+        "neighbor": 69555,
+        "survey": "WA605",
+        "edge_m": 3770.12,
+        "station": "wa454154",
+        "station_name": "KENNEWICK WA 454154 0",
+        "station_lon": -119.13,
+        "station_lat": 46.22,
+        "km": 29.668,
+        "precip_mm_yr": 188.968,
+        "fixed_pilot_delta": -46.0752585,
+        "fixed_same_bare_delta": -3.0995931
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -84.15476498,
+          33.80891482
+        ]
+      },
+      "properties": {
+        "outcrop": 124277,
+        "neighbor": 124237,
+        "survey": "GA089",
+        "edge_m": 3422.64,
+        "station": "ga090451",
+        "station_name": "ATLANTA WB AIRPORT GA 9 451 0",
+        "station_lon": -84.42,
+        "station_lat": 33.65,
+        "km": 30.23,
+        "precip_mm_yr": 1250.5,
+        "fixed_pilot_delta": -571.052879,
+        "fixed_same_bare_delta": -85.448253
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -108.04230865,
+          36.08513472
+        ]
+      },
+      "properties": {
+        "outcrop": 56617,
+        "neighbor": 56587,
+        "survey": "NM618",
+        "edge_m": 25317.51,
+        "station": "nm291647",
+        "station_name": "CHACO CANYON NM NM 291647 0",
+        "station_lon": -107.97,
+        "station_lat": 36.07,
+        "km": 6.713,
+        "precip_mm_yr": 212.392,
+        "fixed_pilot_delta": 13.3582053,
+        "fixed_same_bare_delta": 70.9284741
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -83.971376,
+          33.72136727
+        ]
+      },
+      "properties": {
+        "outcrop": 127382,
+        "neighbor": 127340,
+        "survey": "GA649",
+        "edge_m": 2090.33,
+        "station": "ga090451",
+        "station_name": "ATLANTA WB AIRPORT GA 9 451 0",
+        "station_lon": -84.42,
+        "station_lat": 33.65,
+        "km": 42.26,
+        "precip_mm_yr": 1250.5,
+        "fixed_pilot_delta": -541.028976,
+        "fixed_same_bare_delta": -55.42435
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.21091955,
+          38.27184143
+        ]
+      },
+      "properties": {
+        "outcrop": 816880,
+        "neighbor": 456145,
+        "survey": "CA095",
+        "edge_m": 57.12,
+        "station": "ca046074",
+        "station_name": "NAPA STATE HOSPITAL CA 46074 0",
+        "station_lon": -122.27,
+        "station_lat": 38.28,
+        "km": 5.236,
+        "precip_mm_yr": 654.717,
+        "fixed_pilot_delta": 72.89163,
+        "fixed_same_bare_delta": 170.242157
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -85.14610468,
+          33.24275395
+        ]
+      },
+      "properties": {
+        "outcrop": 125630,
+        "neighbor": 125622,
+        "survey": "GA629",
+        "edge_m": 3100.74,
+        "station": "ga091640",
+        "station_name": "CARROLLTON GA 91640 0",
+        "station_lon": -85.07,
+        "station_lat": 33.58,
+        "km": 38.16,
+        "precip_mm_yr": 1289.779,
+        "fixed_pilot_delta": -428.139545,
+        "fixed_same_bare_delta": -47.211791
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2340017,
+          46.72167792
+        ]
+      },
+      "properties": {
+        "outcrop": 68582,
+        "neighbor": 68586,
+        "survey": "WA075",
+        "edge_m": 20228.04,
+        "station": "wa453546",
+        "station_name": "HATTON 10 E WA 453546 0",
+        "station_lon": -118.62,
+        "station_lat": 46.75,
+        "km": 29.585,
+        "precip_mm_yr": 257.305,
+        "fixed_pilot_delta": -60.4400891,
+        "fixed_same_bare_delta": -3.7487144
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.92246309,
+          33.67319744
+        ]
+      },
+      "properties": {
+        "outcrop": 365146,
+        "neighbor": 365154,
+        "survey": "TX125",
+        "edge_m": 2921.79,
+        "station": "tx412121",
+        "station_name": "CROSBYTON TX 412121 0",
+        "station_lon": -101.22,
+        "station_lat": 33.65,
+        "km": 27.658,
+        "precip_mm_yr": 571.691,
+        "fixed_pilot_delta": -76.234451,
+        "fixed_same_bare_delta": 39.65913
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.91561449,
+          48.38100815
+        ]
+      },
+      "properties": {
+        "outcrop": 74737,
+        "neighbor": 74860,
+        "survey": "WA657",
+        "edge_m": 1106.26,
+        "station": "wa451679",
+        "station_name": "CONCRETE WA 451679 0",
+        "station_lon": -121.75,
+        "station_lat": 48.53,
+        "km": 20.582,
+        "precip_mm_yr": 1746.429,
+        "fixed_pilot_delta": 27.256687,
+        "fixed_same_bare_delta": 79.858268
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.9348751,
+          47.9127065
+        ]
+      },
+      "properties": {
+        "outcrop": 73390,
+        "neighbor": 73320,
+        "survey": "WA607",
+        "edge_m": 2600.39,
+        "station": "wa451400",
+        "station_name": "CHIEF JOSEPH DAM WA 451400 0",
+        "station_lon": -119.65,
+        "station_lat": 48.0,
+        "km": 23.329,
+        "precip_mm_yr": 271.686,
+        "fixed_pilot_delta": -162.2148097,
+        "fixed_same_bare_delta": -113.117231
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -109.00273095,
+          38.32996745
+        ]
+      },
+      "properties": {
+        "outcrop": 502140,
+        "neighbor": 502009,
+        "survey": "CO675",
+        "edge_m": 3235.73,
+        "station": "co058560",
+        "station_name": "URAVAN CO 58560 0",
+        "station_lon": -108.73,
+        "station_lat": 38.37,
+        "km": 24.196,
+        "precip_mm_yr": 317.211,
+        "fixed_pilot_delta": -57.8272213,
+        "fixed_same_bare_delta": 35.941977
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -116.00367681,
+          46.30765701
+        ]
+      },
+      "properties": {
+        "outcrop": 154129,
+        "neighbor": 154115,
+        "survey": "ID618",
+        "edge_m": 7326.38,
+        "station": "id106424",
+        "station_name": "NEZPERCE 2 E ID 106424 0",
+        "station_lon": -116.2,
+        "station_lat": 46.25,
+        "km": 16.394,
+        "precip_mm_yr": 460.475,
+        "fixed_pilot_delta": -3.7255935,
+        "fixed_same_bare_delta": 109.09649
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -107.227545,
+          33.12289094
+        ]
+      },
+      "properties": {
+        "outcrop": 56555,
+        "neighbor": 56546,
+        "survey": "NM660",
+        "edge_m": 1636.89,
+        "station": "nm292848",
+        "station_name": "ELEPHANT BUTTE DAM NM 292848 0",
+        "station_lon": -107.18,
+        "station_lat": 33.15,
+        "km": 5.356,
+        "precip_mm_yr": 241.434,
+        "fixed_pilot_delta": -80.047701,
+        "fixed_same_bare_delta": -23.476697
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -120.78596795,
+          39.07270396
+        ]
+      },
+      "properties": {
+        "outcrop": 1585946,
+        "neighbor": 464713,
+        "survey": "CA719",
+        "edge_m": 178.44,
+        "station": "ca041912",
+        "station_name": "COLFAX CA 41912 0",
+        "station_lon": -120.97,
+        "station_lat": 39.1,
+        "km": 16.171,
+        "precip_mm_yr": 1100.454,
+        "fixed_pilot_delta": 151.072522,
+        "fixed_same_bare_delta": 339.578638
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.36390784,
+          46.80151247
+        ]
+      },
+      "properties": {
+        "outcrop": 68220,
+        "neighbor": 68270,
+        "survey": "WA001",
+        "edge_m": 1215.71,
+        "station": "wa457015",
+        "station_name": "RICHLAND 2 NW WA 457015 0",
+        "station_lon": -119.3,
+        "station_lat": 46.3,
+        "km": 55.979,
+        "precip_mm_yr": 187.195,
+        "fixed_pilot_delta": -57.8624865,
+        "fixed_same_bare_delta": -16.4934227
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -82.2569722,
+          33.54081857
+        ]
+      },
+      "properties": {
+        "outcrop": 125576,
+        "neighbor": 125549,
+        "survey": "GA628",
+        "edge_m": 953.31,
+        "station": "sc381726",
+        "station_name": "CLARK HILL DAM SC 381726 0",
+        "station_lon": -82.18,
+        "station_lat": 33.53,
+        "km": 7.235,
+        "precip_mm_yr": 1076.819,
+        "fixed_pilot_delta": -113.305843,
+        "fixed_same_bare_delta": 298.427632
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.9352554,
+          46.02156891
+        ]
+      },
+      "properties": {
+        "outcrop": 71296,
+        "neighbor": 71402,
+        "survey": "WA671",
+        "edge_m": 1545.49,
+        "station": "wa454154",
+        "station_name": "KENNEWICK WA 454154 0",
+        "station_lon": -119.13,
+        "station_lat": 46.22,
+        "km": 26.686,
+        "precip_mm_yr": 188.968,
+        "fixed_pilot_delta": -73.2475889,
+        "fixed_same_bare_delta": -30.2719235
+      }
+    }
+  ]
+}

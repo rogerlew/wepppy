@@ -58,7 +58,7 @@ def test_catalog_and_parameters():
         bare = rows[texture, "bare"]
         armor = rows[texture, pilot.CLASS]
         assert float(armor["kr"]) == pytest.approx(float(bare["kr"]) * 0.1)
-        for field in ("ki", "shcrit", "avke", "pmet_kcb", "pmet_rawp"):
+        for field in ("ki", "shcrit", "pmet_kcb", "pmet_rawp"):
             assert armor[field] == bare[field]
 
 

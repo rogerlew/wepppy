@@ -1,0 +1,11 @@
+--- a/src/continuous/mod.rs
++++ b/src/continuous/mod.rs
+@@ -1367,7 +1367,7 @@
+                     };
+                     let requested = event::interception(live_mass, plant.cover);
+                     let residue = if pack.depth <= 0. {
+-                        event::interception(plant.residue, cover)
++                        0.0 // Scratch bound for mineral cover without residue interception.
+                     } else {
+                         0.
+                     };

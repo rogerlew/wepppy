@@ -1,3 +1,9 @@
+Closed 2026-12-21 UTC — [Armored Bare water and sediment](docs/work-packages/20261221_outcrop_evaporation/package.md). Lower surface conductivity raised runoff at 38 of 38 sites with a sediment tradeoff.
+
+Closed 2026-12-21 UTC — [Tall Grass and outcrop albedo](docs/work-packages/20261221_outcrop_grass_albedo/package.md). Daily PMET water balances were identical across soil albedos at standard settings.
+
+Closed 2026-12-21 UTC — [Matched outcrop runoff](docs/work-packages/20261221_outcrop_neighbors/package.md). 38 pairs with 100-year nearest-station climates.
+
 Verified locally — [Broad pytest wall time](docs/work-packages/20261220_broad_validation_budget/package.md). Down 59.2% from 66m18s to 27m01s. [Full domain commands](tests/README.md#broad-and-domain-validation).
 
 Verified locally — [WEPP-Forest 1.3.3 integration](docs/work-packages/20261220_forest_133_integration/package.md). Both roles advertise sediment tracing. Completed runs retain their original citations.

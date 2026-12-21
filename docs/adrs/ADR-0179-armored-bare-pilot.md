@@ -41,3 +41,13 @@ The H547 runoff change warrants checking local water balance. Remove the six pai
 ## Proposed spatial amendment
 
 [ADR-0180](ADR-0180-armored-bare-soil-majority.md) proposes replacing only the joint-majority test for local verification. The original pilot decision and evidence above describe the historical rule.
+
+## Surface conductivity amendment, 21 December 2026
+
+**Accepted.** This amendment supersedes the original conductivity choice only. At 22:30 UTC on 2026-12-21 in the workspace conversation, the project operator (decision owner) directed Codex (implementer) to set Armored Bare surface Ks to 1 mm/h through the Disturbed lookup. Both participated.
+
+Set the bundled Armored Bare `avke` input to **1 mm/h** for all textures. The previous inputs were 6 for clay loam and silt loam and 10 for loam and sand loam. Keep ordinary Bare, 90% initial rill and interrill cover, reduced Kr, maximum leaf area index 0.1, Kcb 0.95, conductivity adjustments and deeper soil inputs unchanged. Preserve saved lookup values and rebuild soils and WEPP inputs after any project edit.
+
+The [38-site sensitivity study](../work-packages/20261221_outcrop_evaporation/package.md) tested 10, 1 and 0.1 mm/h on generated sand loam outcrops. At 1 mm/h, runoff increased at every site. Mean delivery rose from 0.116 to 0.159 t/ha/year and remained 89% below ordinary Bare. The operator judged the increase from 0.0116 to 0.0147 t/ha/year at the sampled Tahoe contact inconsequential for this application. Reducing evaporation alone gave inconsistent runoff changes. The 0.1 mm/h case nearly eliminated lateral flow.
+
+The chosen order of magnitude is an adjustable modeling assumption. Applying it to the other three textures extrapolates beyond the sample. Fractured rock can admit more water and the default may overpredict runoff or sediment. Compare both outputs with local evidence. To revert, restore the texture values above in the relevant lookup and rebuild. Do not overwrite other project edits.
