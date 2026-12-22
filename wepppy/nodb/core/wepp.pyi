@@ -107,6 +107,8 @@ class Wepp(NoDbBase):
     p_lateral_flow_map: Incomplete
     p_baseflow_map: Incomplete
     p_sediment_map: Incomplete
+    trace_hillslope_sediment: bool
+    hillslope_event_threshold_kg: float
     snow_opts: Incomplete
     frost_opts: Incomplete
     tcr_opts: Incomplete

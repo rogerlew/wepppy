@@ -506,8 +506,23 @@ var Wepp = (function () {
             ? window.WeppPollutants(formElement, dom) : null;
         var pendingHourly;
 
+        function syncSedimentTracing() {
+            var card = formElement.querySelector("[data-tracing-binary]");
+            if (!card) { return; }
+            var binary = formElement.querySelector("#wepp_bin");
+            card.hidden = !binary || binary.value !== card.dataset.tracingBinary;
+            card.querySelector("[data-trace-cutoff]").hidden = !card.querySelector("#trace_hillslope_sediment").checked;
+        }
+
         function buildPayload(action) {
             var payload = forms.serializeForm(formElement, { format: "json" }) || {};
+            var card = formElement.querySelector("[data-tracing-binary]");
+            if (!card || card.hidden || action === "checkout" || action === "swat") {
+                delete payload.trace_hillslope_sediment;
+            }
+            if (!payload.trace_hillslope_sediment) {
+                delete payload.hillslope_event_threshold_kg;
+            }
             return pollutants ? pollutants.build(payload, action) : payload;
         }
 
@@ -1336,6 +1351,8 @@ var Wepp = (function () {
             }
 
             wepp._delegates.push(dom.delegate(formElement, "change", "#wepp_bin", wepp.syncWqSupport));
+            wepp._delegates.push(dom.delegate(formElement, "change", "#wepp_bin, #trace_hillslope_sediment", syncSedimentTracing));
+            syncSedimentTracing();
             wepp._delegates.push(dom.delegate(formElement, "change", "#wq-saved", function (event, select) {
                 var editor = select.closest("[data-wq-editor]");
                 var records = JSON.parse(editor.dataset.controls);

@@ -827,6 +827,10 @@ class Wepp(NoDbBase):
 
     filename = 'wepp.nodb'
 
+    # Class defaults also cover older wepp.nodb records.
+    trace_hillslope_sediment: bool = False
+    hillslope_event_threshold_kg: float = 0.0
+
     _BASEFLOW_BFCOEFF_BOUNDS = (0.01, 0.1)
     _SNOW_NEWSNW_BOUNDS = (25.0, 500.0)
     _SNOW_SSD_BOUNDS = (75.0, 750.0)

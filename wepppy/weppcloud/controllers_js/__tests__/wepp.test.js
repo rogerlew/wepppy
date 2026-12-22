@@ -187,6 +187,48 @@ describe("Wepp controller", () => {
         }
     });
 
+    test("tracing follows WEPP Exec and only sends active preparation settings", async () => {
+        const form = document.querySelector("#wepp_form");
+        form.insertAdjacentHTML("beforeend", `<select id="wepp_bin"><option>standard</option>
+            <option>forest</option></select>
+            <details data-tracing-binary="forest" hidden>
+              <input type="checkbox" id="trace_hillslope_sediment" name="trace_hillslope_sediment">
+              <div data-trace-cutoff><input name="hillslope_event_threshold_kg" value="2.5"></div>
+            </details>`);
+        const binary = form.querySelector("#wepp_bin");
+        const card = form.querySelector("[data-tracing-binary]");
+        const checkbox = card.querySelector("input");
+        const select = value => {
+            binary.value = value;
+            binary.dispatchEvent(new Event("change", { bubbles: true }));
+        };
+        async function submit(action) {
+            postJsonMock.mockClear();
+            await wepp[action]();
+            return postJsonMock.mock.calls[0][1];
+        }
+        select("forest");
+        expect(card.hidden).toBe(false);
+        expect(card.querySelector("[data-trace-cutoff]").hidden).toBe(true);
+        const off = await submit("run");
+        expect(off.trace_hillslope_sediment).toBe(false);
+        expect(off).not.toHaveProperty("hillslope_event_threshold_kg");
+        checkbox.click();
+        expect(card.querySelector("[data-trace-cutoff]").hidden).toBe(false);
+        const enabled = { trace_hillslope_sediment: true, hillslope_event_threshold_kg: "2.5" };
+        expect(await submit("runWatershed")).toMatchObject(enabled);
+        select("standard");
+        expect(card.hidden).toBe(true);
+        expect(await submit("run")).not.toHaveProperty("trace_hillslope_sediment");
+        select("forest");
+        expect(await submit("prepWatershedOnly")).toMatchObject(enabled);
+        for (const action of ["runNoPrep", "runWatershedNoPrep", "runSwat"]) {
+            const payload = await submit(action);
+            expect(payload).not.toHaveProperty("trace_hillslope_sediment");
+            expect(payload).not.toHaveProperty("hillslope_event_threshold_kg");
+        }
+    });
+
     test("uses the current WEPP Exec selection on WQ mount and subsequent changes", () => {
         const form = document.querySelector("#wepp_form");
         form.insertAdjacentHTML("beforeend", `<select id="wepp_bin"><option>standard</option>
