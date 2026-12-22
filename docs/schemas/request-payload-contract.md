@@ -124,6 +124,7 @@ silently ignoring it. Existing domain validators remain additive.
 | Fields | Missing/null/blank | Other supplied values |
 | --- | --- | --- |
 | WEPP `snow_opts_albedo` | Omission preserves saved or legacy default. Reject explicit null or blank. | Accept one finite numeric fraction or numeric form string in [0, 1]. Reject booleans, collections and malformed values before mutation. |
+| WEPP `trace_hillslope_sediment` and `hillslope_event_threshold_kg` (TRACE-01, implemented and verified locally) | Omission preserves each value. Reject blank, null, repeated form fields and collections. JSON retains the shared decoder’s last-key behavior. | Accept JSON boolean or form true/false for tracing. Accept a finite nonnegative number or numeric string in dry kg per hillslope per day for the cutoff. Reject boolean cutoffs. See [run inputs](wepp-run-input-contract.md#hillslope-sediment-tracing). |
 | WEPP clip depths, initial_sat and clipping length aliases | No override; preserve existing empty-collection/first-nonempty selection | Existing finite int/float conversion; invalid selected value rejects |
 | Watershed clipping length and three MOFE numeric options | No override; preserve existing first-item collection selection | Existing finite conversion; invalid selected value rejects |
 | DSS export mode | No mode override | Existing conversion; result must be existing mode 1 or 2 |

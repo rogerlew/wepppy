@@ -576,6 +576,31 @@ Applies optional post-fire cover transformation scenarios that rescale RAP cover
 - User CSV uploads are accepted by filename/type; keep file structure consistent with expected cover-transform format.
 - Use physically defensible recovery assumptions and document the scenario source.
 
+## 16) Hillslope Sediment Tracing
+
+### What this section does
+
+Trace sediment from each hillslope through the channel network to the watershed outlet. This card appears when the selected **WEPP Exec** supports tracing and a minimum export threshold.
+
+### Inputs and parameters
+
+- **Trace hillslope sediment** is off by default. Turn it on to write annual results for each hillslope to `wepp/output/interchange/sediment_delivery.hill.parquet`.
+- **Minimum daily export per hillslope** defaults to **0 kg** for complete tracking. For example, at 10 kg, WEPP starts tracking sediment from a hillslope on days when at least 10 kg of dry sediment leaves its foot across all particle sizes combined.
+
+### Modeling impact
+
+Tracing leaves erosion and sediment routing unchanged. Sediment deposited in a channel can reach the outlet years later. The report counts that delivery in the year it reaches the outlet.
+
+A positive minimum skips smaller exports. Delivery and the two delivery ratios then give lower bounds. A zero can mean the cutoff excluded a source. Previously traced sediment remains tracked.
+
+### When to adjust
+
+Use tracing to identify which hillslopes supply sediment at the outlet. You can change the cutoff and run **Run WEPP Watershed** with existing compatible hillslope results. Runs without preparation use the settings in the prepared watershed file.
+
+### Cautions
+
+Large watersheds and long simulations can use substantially more memory and routing time. In one [46-year development test](https://github.com/wepp-in-the-woods/wepp-forest-rs/blob/a0bfd60047d01c1cbd59eea0e55fb3c4263be058/release/wepp_forest_rs_261221_release_notes.md#what-to-expect-from-routing-time-and-memory), adding daily channel output and complete tracing together increased routing time from about 10 to 19 minutes. Your run may differ. Compare a positive cutoff against zero before relying on it to save time.
+
 ## Related references
 
 - [Disturbed Land Soil Lookup Table](./disturbed-land-soil-lookup.md)

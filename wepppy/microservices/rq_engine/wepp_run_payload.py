@@ -57,6 +57,8 @@ WEPP_BOOLEAN_FIELDS: set[str] = {
 
 SUPPORTED_WEPP_RUN_FORM_FIELDS: set[str] = {
     # Channel + routing parameters
+    "trace_hillslope_sediment",
+    "hillslope_event_threshold_kg",
     "channel_critical_shear",
     "channel_erodibility",
     "minimum_channel_width_m",
@@ -166,11 +168,24 @@ def _parse_float(value: Any) -> float | None:
 
 
 def validate_wepp_payload(payload: dict[str, Any], *, raw_json=None) -> None:
+    raw = raw_json if isinstance(raw_json, dict) else payload
+    if "trace_hillslope_sediment" in payload:
+        flag = raw["trace_hillslope_sediment"]
+        if raw_json is None and flag in ("true", "false"):
+            flag = flag == "true"
+        if type(flag) is not bool:
+            raise RequestPayloadError("trace_hillslope_sediment")
+        payload["trace_hillslope_sediment"] = flag
+    if "hillslope_event_threshold_kg" in payload:
+        cutoff = _parse_float(raw["hillslope_event_threshold_kg"])
+        if cutoff is None or cutoff < 0:
+            raise RequestPayloadError("hillslope_event_threshold_kg")
+        payload["hillslope_event_threshold_kg"] = cutoff
+
     if "snow_opts_albedo" in payload:
         from wepppy.nodb.core.wepp import SnowOpts
 
         # The shared form normalizer also collapses singleton JSON arrays.
-        raw = raw_json if isinstance(raw_json, dict) else payload
         try:
             payload["snow_opts_albedo"] = SnowOpts.parse_albedo(raw["snow_opts_albedo"])
         except ValueError as exc:
@@ -439,6 +454,7 @@ def apply_wepp_run_payload(
     wd: str,
     payload: dict[str, Any],
     *,
+    prepared: bool = False,
     wepp_cls=Wepp,
     soils_cls=Soils,
     watershed_cls=Watershed,
@@ -473,7 +489,9 @@ def apply_wepp_run_payload(
         backend = authority.defaults["delineation_backend"]
     try:
         validate_project_wepp_binary_selection(wepp, requested_wepp_bin, backend=backend or None)
-        from wepppy.nodb.core.forest import snow_albedo
+        from wepppy.nodb.core.forest import sediment_routing, snow_albedo
+        if not prepared:
+            sediment_routing(wepp, requested_wepp_bin or getattr(wepp, "wepp_bin", None), controller_payload)
         snow_albedo(wepp, binary=requested_wepp_bin, payload=controller_payload)
     except ValueError as exc:
         raise WeppRunPayloadValidationError(str(exc), code="unsupported_capability", details=str(exc)) from exc

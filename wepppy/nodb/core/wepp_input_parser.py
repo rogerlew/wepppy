@@ -57,6 +57,10 @@ class WeppInputParser:
             wepp.pollutants = panel
         elif effective != RELEASE and isinstance(getattr(wepp, "pollutants", None), dict):
             wepp.pollutants = dict(wepp.pollutants, enabled=False)
+        if "trace_hillslope_sediment" in kwds:
+            wepp.trace_hillslope_sediment = kwds["trace_hillslope_sediment"]
+        if "hillslope_event_threshold_kg" in kwds:
+            wepp.hillslope_event_threshold_kg = kwds["hillslope_event_threshold_kg"]
         wepp.baseflow_opts.parse_inputs(kwds)
         if legacy:
             wepp.phosphorus_opts.parse_inputs(kwds)
