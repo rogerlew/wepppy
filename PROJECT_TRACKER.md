@@ -1,3 +1,5 @@
+Closed 2026-12-21 PST — [Snow albedo](docs/work-packages/20261221_snow_albedo_control/package.md). Added fixed albedo to Snow options and Forest controls. Custom values require a compatible release.
+
 Closed 2026-12-21 UTC — [Armored Bare water and sediment](docs/work-packages/20261221_outcrop_evaporation/package.md). Lower surface conductivity raised runoff at 38 of 38 sites with a sediment tradeoff.
 
 Closed 2026-12-21 UTC — [Tall Grass and outcrop albedo](docs/work-packages/20261221_outcrop_grass_albedo/package.md). Daily PMET water balances were identical across soil albedos at standard settings.

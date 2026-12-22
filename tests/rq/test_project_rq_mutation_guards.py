@@ -115,6 +115,8 @@ def test_inline_run_observes_stage_order_and_timestamps(monkeypatch, tmp_path, r
     stages.Watershed.outlet.requested_loc = SimpleNamespace(lng=1, lat=2)
     stages.Climate.observed_start_year = 2001
     stages.Climate.observed_end_year = 2003
+    stages.Wepp.run_snow = True
+    stages.Wepp.snow_opts = SimpleNamespace(albedo=0.5)
     monkeypatch.setattr(project_rq.RAP_TS, "tryGetInstance", lambda wd: None if resume else stages.rap)
 
     assert project_rq.test_run_rq("demo") == ("ron",)

@@ -84,6 +84,7 @@ from tests.weppcloud.routes.pure_controls.models import (
     test_path_ce_control_renders_thresholds_treatments_and_lifecycle,
     test_rusle_control_renders_modes_defaults_and_build,
     test_frost_advanced_template_renders_wepp_variable_labels,
+    test_snow_albedo_field,
     test_interchange_advanced_template_renders_delete_after_interchange_checkbox,
     test_rap_ts_control_renders_acquisition_and_schedule_contract,
     test_openet_ts_control_renders_acquisition_contract,

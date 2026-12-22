@@ -185,7 +185,7 @@ async def _handle_run_wepp_request(
             if not isinstance(raw, dict):
                 return error_response("Send pollutants as nested JSON.", status_code=400)
             payload["pollutants"] = raw["pollutants"]
-        validate_wepp_payload(payload)
+        validate_wepp_payload(payload, raw_json=getattr(request, "_json", None))
         if options:
             with redis.Redis(**redis_connection_kwargs(RedisDB.RQ)) as connection:
                 callback = webhooks.Submission(connection, options=options, claims=claims or {},

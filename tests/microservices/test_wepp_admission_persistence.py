@@ -443,3 +443,24 @@ def test_confirm_switch_away_from_spatial_inputs(admission):
         response = client.post(url, json=dict(payload, replace_pollutant_spatial=token))
         assert response.status_code == 200, response.text
         assert token.encode() not in (a.wd / "wepp.nodb").read_bytes()
+
+
+@pytest.mark.parametrize("endpoint", ["run-wepp", "run-wepp-npprep"])
+def test_snow_albedo_validation_and_reload(admission, endpoint):
+    a = admission
+    url = f"/api/runs/{a.runid}/cfg/{endpoint}"
+    Wepp.getInstance(str(a.wd)).set_run_snow(True)
+    before = _snapshot(a)
+    with TestClient(a.app) as client:
+        for flag in ("", "  ", None, True):
+            response = client.post(url, json={"checkbox_wepp_snow": flag, "snow_opts_albedo": 0.7})
+            assert response.status_code == 400 and "0.50" in response.text
+        for bad in (None, "", False, [0.7], {}, -0.1, 1.1, "nan", "1e400"):
+            assert client.post(url, json={"snow_opts_albedo": bad}).status_code == 400
+        assert client.post(url, data={"snow_opts_albedo": ["0.4", "0.7"]}).status_code == 400
+        assert _snapshot(a) == before and not a.jobs
+        reply = client.post(url, data={"checkbox_wepp_snow": "false", "snow_opts_albedo": "0"})
+        assert reply.status_code == 200, reply.text
+    saved = Wepp.load_detached(str(a.wd))
+    assert saved.snow_opts.albedo == 0 and not saved.run_snow
+    assert len(saved.snow_opts.contents.splitlines()) == 3

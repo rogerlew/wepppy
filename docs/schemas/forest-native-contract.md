@@ -69,3 +69,9 @@ Project ZIP creation and same-project restore preserve the relative links create
 ## Hillslope pollutants
 
 [POL-01](wepp-pollutants-contract.md), approved 2026-12-19 UTC. Implemented and locally validated. Only configured hourly runs use HBP 2.3 and the additional products. Match the optional inventories, trusted identities, retirement and contrast selection to the active panel.
+
+## Snow albedo
+
+Implemented locally. Release integration pending. Under [ADR-0186](../adrs/ADR-0186-snow-albedo.md), a verified installed pair declaring `snow_albedo_supported = true` accepts optional `inputs.snow.albedo` in both v1 controls. Retain the three required snow keys when the table is supplied. Generate the custom value for each stage being prepared with snow inputs enabled. Do not emit the new key for 0.50 or a disabled routine. Keep positional snow.txt unchanged. The current pinned 261222 pair lacks this feature. Reject active custom settings on incompatible engines before execution and during direct preparation. Never trust user-supplied capabilities. Do not change release admission, hashes, provenance or prepared checkout authority.
+
+Watershed-only preparation uses the current setting for channel snow and reuses the existing hillslope passes as supplied. The operator accepts differing albedos across stages. Do not track albedo in generation metadata, compare it with pass history or require regeneration. Full preparation applies the setting to both roles. Checked-out no-prep controls remain authoritative.

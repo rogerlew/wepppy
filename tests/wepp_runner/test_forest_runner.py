@@ -880,3 +880,41 @@ def test_source_attribution_reroute_and_retirement(tmp_path):
     forest.run_hills(wepp, 1)
     assert forest._read(state)["model"] == MODEL
     assert not (tables / "loss_pw0.out.parquet").exists()
+
+
+def test_snow_albedo_controls_and_independent_reroute(tmp_path, monkeypatch):
+    import tomllib
+    from types import SimpleNamespace
+    from wepp_runner import forest_release
+    from wepppy.nodb.core import forest
+    from wepppy.nodb.core.wepp import SnowOpts
+
+    runs = project(tmp_path)
+    wepp = SimpleNamespace(
+        wd=str(tmp_path), wepp_bin=RELEASE, runs_dir=str(runs), run_frost=False,
+        run_baseflow=False, run_pmet=True, run_snow=True, run_wepp_ui=True,
+        snow_opts=SnowOpts(), climate_instance=SimpleNamespace(is_single_storm=False, input_years=1),
+        watershed_instance=SimpleNamespace(translator_factory=lambda: SimpleNamespace(iter_wepp_sub_ids=lambda: [1])),
+    )
+    hill, channel = runs / "p1.run.toml", runs / "pw0.run.toml"
+    def inputs(path):
+        return tomllib.loads(path.read_text())["inputs"]
+
+    del wepp.snow_opts.albedo  # A legacy NoDb record.
+    forest.prepare(wepp)
+    assert inputs(hill)["snow"] == {"rst": 0., "newsnw": 100., "ssd": 250.}
+    wepp.snow_opts.albedo = 0.7
+    with pytest.raises(ValueError, match="snow albedo support"):
+        forest.prepare(wepp)
+    forest.prepare(wepp, snow=False)
+    assert "snow" not in inputs(hill)
+
+    # Simulate only the capability of a later release. Keep real TOML writers.
+    monkeypatch.setattr(forest_release, "verify_files", lambda directory: {"snow_albedo_supported": True})
+    forest.prepare(wepp)
+    assert inputs(hill)["snow"]["albedo"] == 0.7
+    before = hill.read_bytes()
+    wepp.snow_opts.albedo = 0.
+    forest.prepare(wepp, watershed=True)
+    assert inputs(channel)["snow"]["albedo"] == 0.
+    assert hill.read_bytes() == before
