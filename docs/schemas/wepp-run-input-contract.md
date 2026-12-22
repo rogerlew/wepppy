@@ -265,3 +265,9 @@ persistence behavior changes. Implementation conformance pending its checkpoint.
 [POL-01](wepp-pollutants-contract.md), approved 2026-12-19 UTC. Implemented and locally validated. Validate the effective nested panel before mutation. Bind admitted settings through worker entry and distinguish preparation from checkout reuse.
 
 Confirm replacement of committed Bootstrap concentrations with `pollutants.replace_spatial` on v1, or the request-only `replace_pollutant_spatial` string on a switch away from v1. Reject confirmations on reuse paths.
+
+## Snow albedo (implementation pending)
+
+Under WEPP Advanced Options → Snow expose a dimensionless numeric fraction with bounds 0 and 1 inclusive, default 0.50, the effect of raising it and the requirement for enabled snow inputs and compatible Forest. Respect existing read-only and form submission behavior. Keep the setting editable for correction. Missing saved albedo on older SnowOpts reads as 0.50 without writes. Render a malformed saved value as an empty field with correction guidance, preserve other controls and reject use until corrected. Preserve zero.
+
+Accept the single field `snow_opts_albedo` under the [request rules](request-payload-contract.md). Parse before proposed mutation. Persist a supplied valid float on `Wepp.snow_opts.albedo` under the existing lock and reload via wepp.nodb. When snow inputs are disabled, retain the setting without applying it. Resolve submitted routine and executable choices together with saved values for omitted keys. Reject active custom values on unsupported executables with actionable validation before applying or enqueuing. Existing preparation, checked-out no-prep, batch save, authentication, admission and error contracts otherwise stand. See [native inputs](forest-native-contract.md#snow-albedo) and [ADR-0186](../adrs/ADR-0186-snow-albedo.md).
