@@ -28,7 +28,7 @@ def text(id, x, y, label, size=16, color='#243448', background=False):
 node('corner_a',0,0,shape='point',width=0,label='',style='invis')
 node('corner_b',data['width'],H,shape='point',width=0,label='',style='invis')
 text('title',data['width']/2,32,data['title'],30)
-text('subtitle',data['width']/2,82,'NSERL contributions and research derivatives • Forest lineage emphasized • Evidence through December 7, 2026',17,'#526174')
+text('subtitle',data['width']/2,82,'NSERL contributions and research derivatives • Forest lineage emphasized • Evidence through December 22, 2026',17,'#526174')
 for i,(x,year) in enumerate(data['ticks']):
     text('year'+str(i),x,130,year,16,'#58677b')
     node('gridtop'+str(i),x,150,shape='point',width=0,label='',style='invis')
