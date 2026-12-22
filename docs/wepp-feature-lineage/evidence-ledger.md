@@ -1,6 +1,6 @@
 # Claim and diagram evidence ledger
 
-Draft audit updated December 7, 2026 Pacific. IDs are stable references for the [report](report.md). A source-presence claim is bounded to the pinned tree. “Repository-reported” means a maintainer comparison or release record was inspected but its full experiment was not rerun. No model binaries were executed for this documentation task.
+Draft audit updated December 22, 2026 Pacific. IDs are stable references for the [report](report.md). A source-presence claim is bounded to the pinned tree. “Repository-reported” means a maintainer comparison or release record was inspected but its full experiment was not rerun. No model binaries were executed for this documentation task.
 
 **Source authority:** use Daily Erosion's verbatim NSERL imports for NSERL source claims and `/Users/roger/src/wepp-forest` at the pinned commits for Forest claims. DEP-local patches are a separate derivative. The user explicitly confirms that groundwater/baseflow is absent from NSERL WEPP; the inspected NSERL entry point also lacks the Forest groundwater coefficient interface.
 
@@ -47,6 +47,7 @@ Draft audit updated December 7, 2026 Pacific. IDs are stable references for the 
 | --- | --- | --- | --- |
 | E25 | WEPP-family component → WEPP–3ST1D coupling, 2009–2011 | [Papanicolaou and Ellis 2009](references.md#papanicolaou-and-ellis-2009); [Dermisis et al. 2011](references.md#dermisis-et-al-2011); [Abban et al. 2011](references.md#abban-et-al-2011), ARS technical abstract. | Proposal followed by preliminary watershed application. Publication-reported coupling, not inspected source. The diagram's 2004.7 departure is a schematic family anchor, not a verified parent. Coding roles, public package, maintenance and release adoption unresolved. |
 | E26 | WEPP-family component → WEPP–CENTURY / ER architecture, 2014–2016 | [Wacha et al. 2014](references.md#wacha-et-al-2014), abstract; [Papanicolaou et al. 2015](references.md#papanicolaou-et-al-2015), Figures 2–3 / ER methods; [Wilson et al. 2016](references.md#wilson-et-al-2016), Figure 2 / p. 156 and acknowledgments. | Off-the-shelf/loosely coupled WEPP descriptions support a coupled variant. Substantial ER development does not identify which WEPP-core files changed. No parent edge is drawn: ancestry through WEPP–3ST1D or directly from NSERL is unresolved. Public source and release incorporation unresolved; no inferred descent from the 2018 resistance model. |
+| E37 | 3ST1D hydraulic design and WEPP rill erosion equations → RILL1D (2010) | [Papanicolaou et al. 2010](references.md#papanicolaou-et-al-2010), ¶¶8–9, 43–44, 55 and eqs. 24–25. Later context in [Brantley et al. 2017](references.md#brantley-et-al-2017), table 3 and [Tennessee Water Resources Research Center 2019](references.md#tennessee-water-resources-research-center-2019), PDF p. 14. | Publication-reported use of two model specifications. The authors describe a new sediment component. Shared source files, the implementation behind the observatory listing and adoption in an NSERL or Forest release remain unverified. |
 
 ## Additional shared-collaboration features
 

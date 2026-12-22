@@ -1,6 +1,6 @@
 # WEPP feature lineage tracker
 
-Last updated: 2026-12-08 UTC. Status: complete first draft; historical audit open; security impact none.
+Last updated: 2026-12-22 UTC. Status: complete first draft; historical audit open; security impact none.
 
 ## Progress
 
@@ -151,3 +151,7 @@ December 7, 2026 Pacific: added Ohio State Elliot–Wu collaboration and WSU Wu�
 December 7, 2026 Pacific: added Robichaud’s 1996 Idaho agricultural-engineering PhD and major professor Myron P. Molnau, citing the university catalog and commencement record. Recorded Lew’s proposed Elliot/Robichaud funding of Wu’s graduate students as an explicitly unverified funding-research hypothesis. Checked reference anchors and whitespace; refreshed output mirror.
 
 December 7 integration preparation: reviewed contributor/advising references and funding-hypothesis scope; local links/anchors and git diff --check passed. wctl is not on PATH. Local hook installer check reports unsupported /usr/bin/python3 (<3.10); no hook or shared-master ref changed. Integration will use GitHub PR merge and required remote governance checks.
+
+## RILL1D · December 22, 2026 Pacific
+
+Added E37 and a sixteenth lane to the [report](../../wepp-feature-lineage/report.md#papanicolaou-lab-related-research-developments). The two inputs are hydraulic design and erosion equations. Direct source reuse and release incorporation remain open. Checked 104 bibliography links from the report and ledger, inspected the figure and reproduced the DOT, SVG and PNG byte for byte with neato 2.43.0.

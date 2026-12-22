@@ -1,7 +1,7 @@
 {
   "title": "WEPP feature and fork lineage",
   "width": 8880,
-  "height": 3512,
+  "height": 3752,
   "lanes": [
     {
       "id": "weps",
@@ -107,6 +107,13 @@
       "y": 3112,
       "color": "#8a7055",
       "contributors": "Kenneth Wacha · A. N. Papanicolaou\nChristopher Wilson · Benjamin Abban\nJerry Hatfield · Charles Stanier\nTimothy Filley  [E26]"
+    },
+    {
+      "id": "rill",
+      "label": "RILL1D",
+      "y": 3312,
+      "color": "#326d75",
+      "contributors": "A. N. Papanicolaou · J. T. Sanford\nD. C. Dermisis · G. A. Mancilla  [E37]"
     }
   ],
   "nodes": [
@@ -743,6 +750,50 @@
       ],
       "kind": "publication",
       "below": true
+    },
+    {
+      "id": "rill_hydraulics",
+      "lane": "rill",
+      "x": 2730,
+      "year": "undated",
+      "label": "3ST1D\nhydraulic design",
+      "refs": [
+        "E37"
+      ],
+      "kind": "external",
+      "below": false,
+      "y": 3240,
+      "label_dx": -166,
+      "label_dy": 0
+    },
+    {
+      "id": "rill_erosion",
+      "lane": "rill",
+      "x": 2730,
+      "year": "undated",
+      "label": "WEPP\nrill erosion equations",
+      "refs": [
+        "E37"
+      ],
+      "kind": "external",
+      "below": false,
+      "y": 3428,
+      "label_dx": -166,
+      "label_dy": 0
+    },
+    {
+      "id": "rill10",
+      "lane": "rill",
+      "x": 4059,
+      "year": 2010,
+      "label": "RILL1D · 2010\nSingle-rill flow and bed evolution\nWEPP source reuse unresolved",
+      "refs": [
+        "E37"
+      ],
+      "kind": "publication",
+      "below": false,
+      "label_dx": 280,
+      "label_dy": 0
     }
   ],
   "edges": [
@@ -1270,6 +1321,24 @@
         "E07",
         "E08"
       ]
+    },
+    {
+      "source": "rill_hydraulics",
+      "target": "rill10",
+      "kind": "specification",
+      "refs": [
+        "E37"
+      ],
+      "via": 4020
+    },
+    {
+      "source": "rill_erosion",
+      "target": "rill10",
+      "kind": "specification",
+      "refs": [
+        "E37"
+      ],
+      "via": 4020
     }
   ],
   "ticks": [
@@ -1420,20 +1489,21 @@
       "id": "lab_provenance",
       "x": 850,
       "y": 3070,
-      "label": "Flow resistance / WEPP–CENTURY\nBranching provenance unresolved\nPossible ancestry: WEPP–3ST1D or NSERL\nLab grouping does not establish source ancestry\nE16 / E25 / E26",
+      "label": "Flow resistance / WEPP–CENTURY\nBranching provenance unresolved\nPossible ancestry: WEPP–3ST1D or NSERL\nLab grouping does not establish source ancestry\nE16 / E25 / E26 / E37",
       "size": 15
     }
   ],
   "groups": [
     {
       "id": "papanicolaou_lab",
-      "x": 435,
+      "x": 475,
       "top": 2675,
-      "bottom": 3200,
+      "bottom": 3400,
       "lanes": [
         "res",
         "st",
-        "century"
+        "century",
+        "rill"
       ]
     }
   ]

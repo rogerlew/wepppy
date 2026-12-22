@@ -114,6 +114,18 @@ Guo, T., Srivastava, A., & Flanagan, D. C. (2021). Improving and calibrating cha
 
 USDA-ARS National Soil Erosion Research Laboratory. (2024). *WEPP User Summary*, July 1995/August 2024 edition. [Official PDF](https://www.ars.usda.gov/ARSUserFiles/50201000/WEPP/usersum2024.pdf). Relevant locator: `wepp-co2.txt` section, PDF p. 102, describes the optional experimental feature and multi-OFE limitation. Pair documentation with the [DEP-preserved NSERL source](#dep-source-2026) when asserting source incorporation; this manual does not establish identity with every published CO₂ research implementation.
 
+## Papanicolaou et al. 2010
+
+Papanicolaou, A. N., Sanford, J. T., Dermisis, D. C., & Mancilla, G. A. (2010). [A 1-D morphodynamic model for rill erosion](https://doi.org/10.1029/2009WR008486). *Water Resources Research*, 46, W09541. Paragraphs 8–9 distinguish the 3ST1D hydraulic design from the new sediment component. Section 2.2.3, paragraphs 43–44 and equations 24–25 identify the WEPP erosion formulation. Paragraph 55 describes the Fortran program. Paragraph 86 discusses particle residence in pools and depressions.
+
+## Brantley et al. 2017
+
+Brantley, S. L., McDowell, W. H., Dietrich, W. E., White, T. S., Kumar, P., Anderson, S. P., Chorover, J., Lohse, K. A., Bales, R. C., Richter, D. D., Grant, G., & Gaillardet, J. (2017). [Designing a network of critical zone observatories to explore the living skin of the terrestrial Earth](https://doi.org/10.5194/esurf-5-841-2017). *Earth Surface Dynamics*, 5, 841–860. [Table 3, p. 846](https://research.fs.usda.gov/download/treesearch/55959.pdf#page=6) groups WEPP-Rill1D(3ST1D) with the Intensively Managed Landscapes observatory models.
+
+## Tennessee Water Resources Research Center 2019
+
+Tennessee Water Resources Research Center. [FY 2019 annual report](https://water.usgs.gov/wrri/AnnualReports/2019/FY2019_TN_Annual_Report.pdf), [PDF p. 14, project 2019TN248B](https://water.usgs.gov/wrri/AnnualReports/2019/FY2019_TN_Annual_Report.pdf#page=14). The project describes enhanced WEPP on hillslopes, cites Papanicolaou et al. (2010) for gully bed incision and assigns stream routing to 3ST1D. The grant identifies the later project only.
+
 ## Papanicolaou et al. 2018
 
 Papanicolaou, A. N., Abban, B. K. B., Dermisis, D. C., Giannopoulos, C. P., Flanagan, D. C., Frankenberger, J. R., & Wacha, K. M. (2018). Flow Resistance Interactions on Hillslopes With Heterogeneous Attributes: Effects on Runoff Hydrograph Characteristics. *Water Resources Research*, 54(1), 359–380. [DOI and publisher text: 10.1002/2017WR021109](https://doi.org/10.1002/2017WR021109). The reported addition of space/time-varying resistance relationships supports a research modification; full source availability and incorporation into a named release are unresolved.
