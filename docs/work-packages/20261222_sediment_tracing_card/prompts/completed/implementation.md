@@ -7,8 +7,8 @@ A WEPPcloud user can ask Forest to label hillslope sediment as it moves through 
 ## Progress
 
 - [x] 2026-12-22 UTC. Locate the installed role capabilities and benchmark evidence.
-- [ ] Review and commit the contracts.
-- [ ] Implement, verify and close.
+- [x] Review and commit the contracts.
+- [x] Implement, verify and close.
 
 ## Surprises & Discoveries
 
@@ -24,4 +24,4 @@ From the WEPPpy root review the contracts listed in artifacts/20261222_contract_
 
 ## Outcomes & Retrospective
 
-Pending execution.
+Implemented locally in ef6a2ce53 after the 4e61f4de2 checkpoint. On 2026-12-22 UTC the native reroute reproduced identical physical output hashes and changed only the annual attribution as requested. The tracker records focused validation and the broad preflight limitation. The card reuses the standard collapsible card and numeric field alongside WEPP Exec.

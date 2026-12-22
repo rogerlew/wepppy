@@ -1,4 +1,4 @@
-Active 2026-12-22 UTC — [Hillslope sediment tracing](docs/work-packages/20261222_sediment_tracing_card/package.md). Expose the installed routing diagnostic through Advanced Options.
+Closed 2026-12-22 UTC — [Hillslope sediment tracing](docs/work-packages/20261222_sediment_tracing_card/package.md). Implemented and verified the optional Advanced Options card locally.
 
 Closed 2026-12-21 PST — [Snow albedo](docs/work-packages/20261221_snow_albedo_control/package.md). Added fixed albedo to Snow options and Forest controls. Custom values require a compatible release.
 
