@@ -21,4 +21,4 @@ This isolates a single sensitivity without adopting an aging curve or fitting a 
 
 ## Consequences, risks and rollback
 
-A constant fraction cannot represent fresh snowfall and subsequent aging. Calibrate against snow storage and timing together. Unsupported executables cannot apply a custom fraction. Reset to 0.50, regenerate both sets of controls and rerun both stages before rolling back to an earlier executable. Retain historical inputs with their outputs.
+A constant fraction cannot represent fresh snowfall and subsequent aging. Calibrate against snow storage and timing together. Unsupported executables cannot apply a custom fraction. For a consistent return to the default, reset to 0.50 and rerun both stages. Watershed-only runs intentionally reuse the existing hillslope passes. The operator accepts the possibility of different settings in those passes to keep expert rerouting simple. Retain historical inputs with their outputs.

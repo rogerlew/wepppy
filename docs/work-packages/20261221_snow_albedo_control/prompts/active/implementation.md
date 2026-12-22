@@ -20,3 +20,4 @@ Use isolated branches from WEPPpy be2556d34 and Rust cad39231. Use the contract 
 
 ## Outcomes & Retrospective
 Pending.
+The operator chose unrestricted watershed-only reuse. Preserve existing passes and apply current settings to the prepared role without new provenance fields.

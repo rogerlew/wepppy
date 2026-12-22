@@ -9,3 +9,8 @@ Compatibility and test plan. Cover missing legacy field, default, populated, dis
 ## Independent reviews and disposition
 
 At 2026-12-22 00:08 UTC against be2556d34, snow_control_contract (correctness and valid states, conditional approval) and snow_control_security (security and noninterference, pass with clarifications) independently reviewed read-only before implementation. Both asked for explicit watershed-only semantics and rejection of singleton JSON arrays. Accepted both findings. Preserve raw scalar types on ordinary and Bootstrap routes. Test singleton arrays and duplicates along with invalid scalar types. Require regeneration when effective albedo differs from the admitted hillslope history. Store an additive generation field derived from actual controls and treat older generation records as 0.50. No-prep continues to honor checked-out controls. Test both paths. Keep immediate routine toggles separate. Explain current release limitations and recovery in field help and both guides. No open contract findings.
+
+## Operator clarification, December 21 at 16:12 PST
+
+Supersedes the preceding review disposition on reuse only. The operator explicitly accepts different settings when rerouting existing passes. Apply current snow inputs to channels on ordinary watershed-only preparation. Leave hillslope passes and metadata unchanged, with no albedo comparison or regeneration rule. Explain this distinction in user help. Check that a watershed-only change leaves earlier hillslope controls alone. Retain no-prep authority and numeric validation.
+Read-only delta review by snow_control_contract at 00:13 UTC and snow_control_security at 00:14 UTC on December 22 approved the operator clarification with no remaining findings.
