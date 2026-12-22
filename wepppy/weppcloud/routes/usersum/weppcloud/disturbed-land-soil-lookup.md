@@ -153,6 +153,18 @@ Found under WEPP Advanced Options - Snow.
 - Use `0` for `Daymet`.
 - Use `-2` for `GridMET`.
 
+### Snow Albedo
+
+Under **WEPP → Advanced Options → Snow**, enable **Write snow inputs** to adjust **Snow albedo**. This setting applies across the run. The Disturbed lookup table has no separate albedo for each burn severity.
+
+Snow albedo is the fraction of sunlight that snow reflects, from 0 to 1. The default is **0.50**. Increasing it reduces the energy available for melt from sunlight and can delay spring runoff. Lowering it can advance melt.
+
+- Check the undisturbed run against observed snow water equivalent (SWE) over several winters. If peak SWE is too low, check precipitation and the rain/snow threshold first.
+- If peak SWE is reasonable but the snowpack consistently melts too early, compare 0.50 with 0.60 on a supported WEPP-Forest build. Check both snow disappearance and streamflow timing. Fortran and WEPP-Forest 261222 use 0.50.
+- Keep the same albedo in burned and unburned runs unless local snow observations justify a difference. Rerun hillslopes and the watershed to test the full effect. A watershed-only run changes channel snow and reuses the existing hillslope passes.
+
+See [Spring snowmelt timing](./weppcloud-calibration-guidance.md#spring-snowmelt-timing) for the calibration steps.
+
 ### Underlying Bedrock Conductivity (ksat for restrictive layer - kslast)
 
 Found under WEPP Advanced Options - Bedrock

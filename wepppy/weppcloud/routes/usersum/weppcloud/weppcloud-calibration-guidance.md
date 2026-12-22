@@ -137,6 +137,8 @@ The reason is that WEPPcloud already alters soil and vegetation properties by bu
 3. whether the watershed build and channel network are credible,
 4. whether the undisturbed baseline was already defensible.
 
+In snow-dominated watersheds, carry the undisturbed [snow albedo](./disturbed-land-soil-lookup.md#snow-albedo) into the burned scenario unless local snow observations justify a change. This keeps the comparison focused on the effects of fire.
+
 Do not treat the disturbed land soil lookup table as the first place to tune a burned watershed. In most post-fire workflows, it is better to improve the inputs than to manually override the severity-driven parameterization.
 
 ## Calibration Workflow Checklist
