@@ -190,16 +190,17 @@ frost execution is gated by soil `ksflag`.
 
 ### What this section does
 
-Writes `snow.txt` to control rain/snow partition and snow density behavior.
+Sets the rain/snow threshold, snow density and, on supported WEPP-Forest builds, snow albedo.
 
 ### Inputs and parameters
 
 | UI control | What it means |
 |---|---|
-| **Write snow inputs (snow.txt)** | Enables explicit snow parameter file use. |
+| **Write snow inputs** | Uses these settings. When cleared, the model uses its defaults. |
 | **Rain/snow threshold temperature** | Temperature threshold used to separate rainfall vs snowfall. |
 | **Density of new snow** | New snow density parameter. |
 | **Snow settling density** | Settled snow density parameter. |
+| **Snow albedo** | Fraction of sunlight reflected by snow, from 0 to 1. The default is 0.50. Higher values can delay melt. |
 
 ### Modeling impact
 
@@ -214,7 +215,8 @@ Writes `snow.txt` to control rain/snow partition and snow density behavior.
 
 ### Cautions
 
-- If values are unrealistic, melt timing errors can overwhelm downstream calibration work.
+- Keep 0.50 for Fortran and WEPP-Forest 261222. A supported Forest build reads custom values from `[inputs.snow]` in the run TOML files. The legacy `snow.txt` contains only the threshold and densities.
+- A watershed-only run applies the setting to channels and reuses existing hillslope passes. See [Spring snowmelt timing](weppcloud-calibration-guidance.md#spring-snowmelt-timing).
 
 ## 5) Baseflow Processing
 

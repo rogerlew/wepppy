@@ -64,6 +64,7 @@ Start with the simplest process questions:
 | Calibration question | What to inspect first | Primary lever | Typical directional rule |
 | --- | --- | --- | --- |
 | Does the climate represent the watershed? | climate source, snow seasonality, rain vs snow partition | `Rain-snow threshold` | Use `0` for `CLIGEN` and `Daymet`, and `-2` for `GridMET` unless you have evidence for another threshold |
+| Is spring snow disappearing too early or too late? | Observed peak snow water equivalent and its decline | Snow albedo | Higher values can delay melt. Lower values can advance it. |
 | Is annual water yield too high? | long-term `P - Q = ET` balance | `Basal crop coefficient` | If modeled water yield is too high, increase ET by increasing `kcb` |
 | Is annual water yield too low? | long-term `P - Q = ET` balance | `Basal crop coefficient` | If modeled water yield is too low, decrease ET by lowering `kcb` |
 | Are peak flows too high? | return periods, storm peaks, flashy runoff behavior | `Bedrock conductivity` | Increase `kslast` to allow more deep seepage and reduce quick runoff response |
@@ -75,6 +76,14 @@ Two important cautions:
 
 - `Effective hydraulic conductivity` is a major runoff-control parameter, but it should be treated as field-based and not changed casually.
 - If the hydrology is poor, do not move on to sediment calibration yet.
+
+### Spring snowmelt timing
+
+Compare modeled snow water equivalent (SWE) with a representative snow station over several winters. Check the amount and date of peak SWE first. If too little snow accumulates, review precipitation, elevation and the rain/snow threshold before adjusting melt.
+
+If the peak is reasonable and SWE consistently declines too early, enable **Write snow inputs** in **WEPP → Advanced Options → Snow**. Start with **Snow albedo** at **0.50** and try **0.60** on a supported WEPP-Forest build. This reduces solar melt energy by 20%. The change in total melt depends on shading, temperature, wind and rain. A lower fraction lets snow absorb more sunlight.
+
+Rerun hillslopes and the watershed to compare dates when SWE drops below half its peak and when snow disappears. Check streamflow timing and volume separately. A watershed-only run changes channel snow and reuses the earlier hillslope passes. Fortran and WEPP-Forest 261222 use 0.50. See [Snow options](wepp-advanced-options.md#4-snow).
 
 ## Sediment Calibration for Undisturbed Conditions
 

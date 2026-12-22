@@ -266,7 +266,7 @@ persistence behavior changes. Implementation conformance pending its checkpoint.
 
 Confirm replacement of committed Bootstrap concentrations with `pollutants.replace_spatial` on v1, or the request-only `replace_pollutant_spatial` string on a switch away from v1. Reject confirmations on reuse paths.
 
-## Snow albedo (implementation pending)
+## Snow albedo (implemented locally)
 
 Under WEPP Advanced Options → Snow expose a dimensionless numeric fraction with bounds 0 and 1 inclusive, default 0.50, the effect of raising it and the requirement for enabled snow inputs and compatible Forest. Respect existing read-only and form submission behavior. Keep the setting editable for correction. Missing saved albedo on older SnowOpts reads as 0.50 without writes. Render a malformed saved value as an empty field with correction guidance, preserve other controls and reject use until corrected. Preserve zero.
 

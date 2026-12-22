@@ -6,8 +6,8 @@ Use WEPP-Forest-RS v1 TOML and the existing WEPP Snow options form, request and 
 ## Progress
 - [x] Identify the legacy coefficient, control path and release constraints.
 - [x] Ratify the contract, record two independent reviews and commit the checkpoint.
-- [ ] Change Rust and test shared hillslope and channel behavior. Test WEPPpy from form to emitted controls.
-- [ ] Update calibration guidance and retain local evidence.
+- [x] Change Rust and test shared hillslope and channel behavior. Test WEPPpy from form to emitted controls.
+- [x] Update calibration guidance and retain local evidence.
 
 ## Decision Log
 The operator requested the TOML field, existing default, Snow advanced field, NoDb serialization, calibration guidance and a WEPPpy ADR. On December 21 PST the operator authorized two reviewers and local commits.
@@ -19,5 +19,5 @@ The installed 261222 release denies unknown fields. Avoid writing the new key fo
 Use isolated branches from WEPPpy be2556d34 and Rust cad39231. Use the contract decision as the compatibility, security and regression plan. Run Cargo tests and a snow fixture through the new local executable. Run targeted WEPPpy tests and inspect generated controls. Reverting both changes and resetting any custom settings to 0.50 restores previous behavior.
 
 ## Outcomes & Retrospective
-Pending.
+Verified locally in the Rust release build and in WEPPpy tests. The installed release lacks the custom setting.
 The operator chose unrestricted watershed-only reuse. Preserve existing passes and apply current settings to the prepared role without new provenance fields.

@@ -123,7 +123,7 @@ silently ignoring it. Existing domain validators remain additive.
 
 | Fields | Missing/null/blank | Other supplied values |
 | --- | --- | --- |
-| WEPP `snow_opts_albedo` | Omission preserves saved or legacy default. Reject explicit null or blank. | Accept one finite numeric fraction or numeric form string in [0, 1]. Reject booleans, collections and malformed values before mutation. Implementation pending. |
+| WEPP `snow_opts_albedo` | Omission preserves saved or legacy default. Reject explicit null or blank. | Accept one finite numeric fraction or numeric form string in [0, 1]. Reject booleans, collections and malformed values before mutation. |
 | WEPP clip depths, initial_sat and clipping length aliases | No override; preserve existing empty-collection/first-nonempty selection | Existing finite int/float conversion; invalid selected value rejects |
 | Watershed clipping length and three MOFE numeric options | No override; preserve existing first-item collection selection | Existing finite conversion; invalid selected value rejects |
 | DSS export mode | No mode override | Existing conversion; result must be existing mode 1 or 2 |

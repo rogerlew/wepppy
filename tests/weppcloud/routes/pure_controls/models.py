@@ -528,3 +528,21 @@ def test_forest_available_source_preserves_retired_choice(jinja_env: Environment
     assert "Available model" in body and "Recorded model" not in body
     assert MODEL["source_url"] in body and MODEL["source_doi"] in body
     assert "Available model" not in template.render(**args, available_forest_model=None)
+
+
+def test_snow_albedo_field(jinja_env: Environment) -> None:
+    from wepppy.nodb.core.wepp import SnowOpts
+
+    template = jinja_env.get_template("controls/wepp_pure_advanced_options/snow.htm")
+    snow = SnowOpts()
+    def field():
+        html = template.render(wepp=SimpleNamespace(run_snow=True, snow_opts=snow))
+        assert 'name="snow_opts_rst"' in html
+        assert re.search(r'<input[^>]*disable-readonly[^>]*name="snow_opts_albedo"', html)
+        return html.split('name="snow_opts_albedo"', 1)[1].split(">", 1)[0]
+
+    assert 'value="0.5"' in field()
+    snow.albedo = 0.0
+    assert 'value="0.0"' in field() and 'min="0"' in field() and 'max="1"' in field()
+    snow.albedo = "<bad>"
+    assert 'aria-invalid="true"' in field() and 'value=""' in field()
