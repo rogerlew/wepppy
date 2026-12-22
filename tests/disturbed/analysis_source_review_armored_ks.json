@@ -1,0 +1,23 @@
+{
+  "revision": "7331c14301b714b4b929f76b600158f209cf4cb1",
+  "lookup_change": "245645568a71ec7483ed0af4a85edf13d44036ca",
+  "lookup_deltas": {
+    "wepppy/nodb/mods/disturbed/data/disturbed_land_soil_lookup.csv": {
+      "before": "5b22c34c0846d35b8f1a4738a84de86594e64aca8b32eb5aa2e2b3f0c13e3f42",
+      "after": "4acfead46c935f5b2a817f6072e0641ee43bc4f755b37f7ff14fc36c72780271"
+    },
+    "wepppy/nodb/mods/disturbed/data/extended_land_soil_lookup.csv": {
+      "before": "1ad7895138b389091f7805c7ab0912aeef31d913a28de41429130562358833a8",
+      "after": "56a22d94be35b1b6e4d798b59972bc69488eadcfcc57818a1c7fde1082ad4d5f"
+    }
+  },
+  "comparison": "Each table changed only avke to 1 mm/h on four Armored Bare rows. The published matrix covers six other vegetation types. Replayed using wctl in the test container and compared against the published SHA-256 hashes. The 96 soils matched the verified original files after excluding the generated build date comment.",
+  "reference": "tests/disturbed/analysis_results_current.provenance.json",
+  "binary": "wepp_261010",
+  "matrix_pytest_passed": 99,
+  "cases": 96,
+  "distinct_prepared_inputs": 486,
+  "soils_matching_except_build_date": 96,
+  "native_output_matches": 768,
+  "report_sha256": "31cbd80b8996db905a9bdb4b20666132af8a124c93abbbeebb75a98ba770b947"
+}
