@@ -14,6 +14,12 @@ If a writable project has no selection (absent, null or empty), the first succes
 
 These rules govern candidate lists, not automatic repair of old state. A historical PAR name is evidence of a prior build, not authority to undo a later choice. Retain existing uploads, locale and capability restrictions, auth and action validation. No change to station input contracts, build APIs, stored schemas, generated files or previously computed runs.
 
+## Page-local reuse
+
+Accepted scope, implementation pending. Within one mounted Climate control, identical overlapping station list reads share a request. Reuse successful distance, multi-factor, EU and AU lists by run URL and method while the selected station still matches. This avoids repeating the same search when switching methods. The server returns selection-specific markup and can initialize the first station. Require an explicit enabled server selection with a nonempty ID and at least two options for completed reuse. A single option may be the saved station alone. Keep every station-mode POST, current selection and list completion behavior. Preserve explicit fresh reads. Auto and user-defined modes perform no ranking.
+
+Discard pending and completed entries on explicit station changes, dataset changes, local watershed rebuilds and climate build or upload completion. Superseded responses must never overwrite newer choices or repopulate invalidated entries. Empty, failed or unavailable results must allow a fresh search. Keep results in page memory only. Reloading starts fresh. Edits in other tabs still require reloading for a consistent view.
+
 ## Acceptance
 
 Replay Mill Creek with the 2015 catalog and recorded centroid, elevation and monthly precipitation. Expect Walla Walla first by distance and Dayton first by multi-factor ranking. Check the meter fallback, each regional consumer, initial choice, explicit reselection, reloading, saved choices outside the shortlist, legacy and unavailable selections, read-only behavior and failure paths. Verify the rendered options and durable state together.
