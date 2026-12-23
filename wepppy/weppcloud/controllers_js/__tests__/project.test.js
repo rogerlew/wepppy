@@ -57,11 +57,7 @@ describe("Project controller", () => {
         global.WCRecorder = { emit: jest.fn() };
 
         delegateTeardowns = [];
-        global.controlBase = jest.fn(() => ({
-            pushResponseStacktrace: jest.fn(),
-            stacktrace: { show: jest.fn(), text: jest.fn() },
-            command_btn_id: null
-        }));
+        await import("../control_base.js");
 
         global.WCDom = {
             qsa: jest.fn((selector) => Array.from(document.querySelectorAll(selector))),
@@ -122,7 +118,9 @@ describe("Project controller", () => {
         });
 
         requestMock = jest.fn(() => Promise.resolve({ body: {} }));
-        getJsonMock = jest.fn(() => Promise.resolve({ body: {} }));
+        getJsonMock = jest.fn((url) => Promise.resolve(
+            url.startsWith("/rq-engine/api/jobstatus/") ? { status: "finished" } : { body: {} }
+        ));
         global.WCHttp = {
             postJson: postJsonMock,
             request: requestMock,
@@ -220,6 +218,8 @@ describe("Project controller", () => {
         jest.clearAllTimers();
         jest.useRealTimers();
 
+        window.sessionStorage.clear();
+        delete window.readonly;
         delete window.Project;
         delete global.WCDom;
         delete global.WCHttp;
@@ -379,6 +379,79 @@ describe("Project controller", () => {
         await flushPromises();
 
         expect(postJsonMock).toHaveBeenCalledWith("tasks/set_readonly", { readonly: true });
+    });
+
+    test("one uncheck waits for the worker and survives a reload without another POST", async () => {
+        const checkbox = document.querySelector('[data-project-toggle="readonly"]');
+        const target = document.getElementById("readonlyTarget");
+        const context = { user: { readonly: true }, jobIds: { set_readonly: "job-1" } };
+        checkbox.checked = true;
+        project.bootstrap(context);
+        expect(getJsonMock).not.toHaveBeenCalled();
+
+        getJsonMock.mockResolvedValueOnce({ status: "started" });
+        checkbox.click();
+        await new Promise(resolve => setTimeout(resolve, 0));
+        expect(postJsonMock).toHaveBeenCalledWith("tasks/set_readonly", { readonly: false });
+        expect(getJsonMock).toHaveBeenCalledWith("/rq-engine/api/jobstatus/job-1", expect.anything());
+        expect(checkbox.disabled).toBe(true);
+        expect(target.readOnly).toBe(true);
+        project.stop_job_status_polling(project);
+
+        // Reload rendered the old marker while the original job was running.
+        checkbox.checked = true;
+        checkbox.disabled = false;
+        delegateTeardowns.forEach(fn => fn());
+        window.runContext = context;
+        jest.resetModules();
+        await import("../project.js");
+        project = window.Project.getInstance();
+        const changed = jest.fn();
+        project.events.on("project:readonly:changed", changed);
+        project.bootstrap(context);
+        await new Promise(resolve => setTimeout(resolve, 0));
+        expect(postJsonMock).toHaveBeenCalledTimes(1);
+        expect(checkbox.disabled).toBe(false);
+        expect(checkbox.checked).toBe(false);
+        expect(target.readOnly).toBe(false);
+        expect(window.readonly).toBe(false);
+        expect(context.user.readonly).toBe(false);
+        expect(changed).toHaveBeenCalledWith(expect.objectContaining({ readonly: false, previous: true }));
+        expect(window.sessionStorage).toHaveLength(0);
+    });
+
+    test.each(["failed", "canceled", "not_found", "deferred"])(
+        "a %s read-only job restores the last confirmed state", async status => {
+            const checkbox = document.querySelector('[data-project-toggle="readonly"]');
+            project.bootstrap({ user: { readonly: true } });
+            checkbox.checked = true;
+            const failed = jest.fn();
+            project.events.on("project:readonly:update:failed", failed);
+            getJsonMock.mockResolvedValueOnce({ status });
+            checkbox.click();
+            await new Promise(resolve => setTimeout(resolve, 0));
+            expect(checkbox.checked).toBe(true);
+            expect(checkbox.disabled).toBe(false);
+            expect(document.getElementById("readonlyTarget").readOnly).toBe(true);
+            expect(failed).toHaveBeenCalledWith(expect.objectContaining({ attempted: false, previous: true }));
+        }
+    );
+
+    test("a superseded request cannot override the page or start polling", () => {
+        window.sessionStorage.setItem("weppcloud:readonly:old", "false");
+        project.bootstrap({ user: { readonly: true }, jobIds: { set_readonly: "new" } });
+        expect(getJsonMock).not.toHaveBeenCalled();
+        expect(document.getElementById("readonlyTarget").readOnly).toBe(true);
+    });
+
+    test("rejected enqueue rolls back the user click without polling", async () => {
+        const checkbox = document.querySelector('[data-project-toggle="readonly"]');
+        postJsonMock.mockResolvedValueOnce({ body: { error: { message: "Conflict" } } });
+        checkbox.click();
+        await new Promise(resolve => setTimeout(resolve, 0));
+        expect(checkbox.checked).toBe(false);
+        expect(checkbox.disabled).toBe(false);
+        expect(getJsonMock).not.toHaveBeenCalled();
     });
 
     test("handleGlobalUnitPreference persists preferences and emits events", async () => {

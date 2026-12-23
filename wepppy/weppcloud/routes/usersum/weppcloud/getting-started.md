@@ -312,7 +312,11 @@ Invite collaborators to your project by email address. Shared team members can v
 
 ### Readonly Toggle
 
-Lock your project to prevent accidental modifications. When Readonly is enabled, all Build and Run buttons are disabled. Readonly also disables automatic deletion due to inactivity while the project remains readonly. See [How to keep your project](run-ttl-deletion.md) for details.
+Select **More → Readonly** to prevent accidental changes. While the project is read-only, Build and Run buttons are disabled and automatic deletion due to inactivity is paused.
+
+To edit again, clear **Readonly** once. Wait for confirmation that you can edit the project. If WEPPcloud can’t confirm the change, reload the page to check the setting.
+
+See [How to keep your project](run-ttl-deletion.md) for details.
 
 ### Public Toggle
 
