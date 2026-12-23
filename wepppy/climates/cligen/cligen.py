@@ -1928,19 +1928,21 @@ class CligenStationsManager:
         return self.get_stations_heuristic_search(location, pool=pool)[0]
 
     @staticmethod
-    def query_station_climate(location):
+    def query_station_climate(location, *, elevation_m=None):
         """Fetch the point elevation (meters) and monthly precipitation (inches)."""
-        try:
-            elev = elevationquery(*location)
-        except RuntimeError as exc:
-            _LOGGER.warning(
-                "Heuristic station search continuing without query elevation "
-                "because elevation lookup failed for (%s, %s): %s",
-                location[0],
-                location[1],
-                exc,
-            )
-            elev = np.nan
+        elev = elevation_m
+        if elev is None:
+            try:
+                elev = elevationquery(*location)
+            except RuntimeError as exc:
+                _LOGGER.warning(
+                    "Heuristic station search continuing without query elevation "
+                    "because elevation lookup failed for (%s, %s): %s",
+                    location[0],
+                    location[1],
+                    exc,
+                )
+                elev = np.nan
         return elev, get_prism_monthly_ppt(*location, units='inch')
 
     def get_stations_heuristic_search(self, location, pool=10, *, observation=None):

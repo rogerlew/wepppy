@@ -1148,7 +1148,7 @@ def test_station_search_reuses_only_successful_same_point_observations(tmp_path,
     monkeypatch.setattr(cligen, "elevationquery", elevation)
     monkeypatch.setattr(cligen, "get_prism_monthly_ppt", lambda *a, **kw: np.ones(12))
     monkeypatch.setattr(Climate, "watershed_instance", property(lambda _: SimpleNamespace(require_centroid=lambda: tuple(point))))
-    monkeypatch.setattr(Climate, "ron_instance", property(lambda _: SimpleNamespace(_locales=("us",), mods=[])))
+    monkeypatch.setattr(Climate, "ron_instance", property(lambda _: SimpleNamespace(_locales=("us",), mods=[], dem_fn=str(tmp_path / "dem.tif"))))
     monkeypatch.setattr(climate_module, "get_wd", lambda _: str(tmp_path))
     app = Flask(__name__)
     app.config["TESTING"] = True
@@ -1187,3 +1187,27 @@ def test_station_search_reuses_only_successful_same_point_observations(tmp_path,
         read("heuristic")
         assert len(calls) == 4
         assert state()["_station_search_observation"]["acquired_at"] > 0
+
+        # A new or replaced project raster must supersede a still-fresh observation.
+        import rasterio
+        from rasterio.transform import from_origin
+
+        assert state()["_station_search_observation"]["source"] == "usgs"
+        dem = tmp_path / "dem.tif"
+        lists = []
+        for height in (0.0, 1900.0):
+            with rasterio.open(dem, "w", driver="GTiff", width=1, height=1, count=1,
+                               dtype="float32", crs="EPSG:4326", transform=from_origin(-119, 46, 1, 1)) as ds:
+                ds.write(np.array([[height]], dtype="float32"), 1)
+            lists.append(read("heuristic"))
+            obs = state()["_station_search_observation"]
+            assert obs["source"] == "dem" and obs["elevation_m"] == height
+            assert read("heuristic") == lists[-1]
+            assert len(calls) == 4
+            assert state()["_climatestation"] == saved
+        assert lists[0] != lists[1]
+        dem.unlink()
+        read("heuristic")
+        assert len(calls) == 5
+        assert state()["_station_search_observation"]["source"] == "usgs"
+        assert state()["_climatestation"] == saved

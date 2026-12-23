@@ -99,8 +99,8 @@ Each blueprint section below documents:
 | `/runs/<string:runid>/<config>/report/climate[/]` | `GET` | Climate.climatestation_meta | — |
 | `/runs/<string:runid>/<config>/tasks/set_climate_mode[/]` | `POST` | Climate._resolve_catalog_dataset, Climate.catalog_id (set), Climate.climate_mode (set) | — |
 | `/runs/<string:runid>/<config>/tasks/set_climate_spatialmode[/]` | `POST` | Climate.climate_spatialmode (set) | — |
-| `/runs/<string:runid>/<config>/view/closest_stations[/]` | `GET` | Climate.climatestation, Climate.closest_stations, Climate.find_closest_stations, Climate.readonly | Calls `Climate.getInstance(..., ignore_lock=True)` so read-only runs can preview options |
-| `/runs/<string:runid>/<config>/view/heuristic_stations[/]` | `GET` | Climate.climatestation, Climate.find_heuristic_stations, Climate.heuristic_stations, Climate.readonly | Uses `ignore_lock=True` and falls back to cached heuristics when readonly |
+| `/runs/<string:runid>/<config>/view/closest_stations[/]` | `GET` | Climate.climatestation, Climate.closest_stations, Climate.find_closest_stations, Climate.readonly | Calls `Climate.getInstance(..., ignore_lock=True)` so read-only runs can preview options. Unchanged populated lists skip persistence. |
+| `/runs/<string:runid>/<config>/view/heuristic_stations[/]` | `GET` | Climate.climatestation, Climate.find_heuristic_stations, Climate.heuristic_stations, Climate.readonly | Uses `ignore_lock=True` and falls back to saved lists when read-only. Writable US searches prefer project terrain and [reuse successful observations](../../../../docs/ui-docs/contracts/climate-station-ranking-contract.md#server-side-search). |
 | `/runs/<string:runid>/<config>/view/par[/]` | `GET` | Climate.climatestation_par_contents | — |
 | `/runs/<string:runid>/<config>/view/eu_heuristic_stations[/]` | `GET` | Climate.climatestation, Climate.find_eu_heuristic_stations | `ignore_lock=True` EU heuristic lookup |
 | `/runs/<string:runid>/<config>/view/au_heuristic_stations[/]` | `GET` | Climate.climatestation, Climate.find_au_heuristic_stations | `ignore_lock=True` AU heuristic lookup |

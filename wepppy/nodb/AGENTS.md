@@ -78,7 +78,8 @@ For AgFields execution and native aggregation follow the [HBP routing contract](
   preserving facade contracts.
 * Keep the extraction order consistent: input parser -> build
   router/orchestrator -> mode-specific builders -> scaling -> artifact export ->
-  station/catalog resolution.
+  station/catalog resolution. For ranked lists and observation reuse follow
+  [the station contract](../../docs/ui-docs/contracts/climate-station-ranking-contract.md#server-side-search).
 
 ## Task Start: `nodb/core` Bugfixes
 

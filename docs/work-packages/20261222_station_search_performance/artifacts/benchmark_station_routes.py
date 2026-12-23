@@ -1,7 +1,8 @@
 """Manual Forest benchmark. Invoke with wctl run-pytest on this file and -s.
 
 Use -k 'not live' for the deterministic cases only. The live case sends
-the public Mill Creek test centroid to USGS and metquery.
+the public Mill Creek test centroid to metquery. Project DEM values are
+synthetic, set to the measured USGS value to hold ranking inputs constant.
 """
 import hashlib
 import statistics
@@ -10,6 +11,8 @@ from types import SimpleNamespace
 
 import numpy as np
 import pytest
+import rasterio
+from rasterio.transform import from_origin
 from flask import Flask
 
 from tests.nodb.lock_contention_utils import ensure_climate_stub
@@ -24,7 +27,7 @@ PPT = np.array([
 ])
 
 
-@pytest.mark.parametrize("case", ["closest", "live", "recorded"])
+@pytest.mark.parametrize("case", ["closest", "live", "live_project_1", "live_project_2", "live_project_3", "recorded", "fallback"])
 def test_station_timings(case, tmp_path, monkeypatch):
     ensure_climate_stub(str(tmp_path))
     climate = Climate.getInstance(str(tmp_path))
@@ -35,7 +38,13 @@ def test_station_timings(case, tmp_path, monkeypatch):
         climate._closest_stations = None
         climate._heuristic_stations = None
     watershed = SimpleNamespace(require_centroid=lambda: POINT)
-    ron = SimpleNamespace(_locales=("us",), mods=[])
+    dem = tmp_path / "dem.tif"
+    if case not in ("closest", "fallback"):
+        with rasterio.open(dem, "w", driver="GTiff", width=32, height=32, count=1,
+                           crs="EPSG:4326", transform=from_origin(-118.03, 46.01, 0.001, 0.001),
+                           dtype="float64") as ds:
+            ds.write(np.full((32, 32), 977.493469238), 1)
+    ron = SimpleNamespace(_locales=("us",), mods=[], dem_fn=str(dem))
     monkeypatch.setattr(Climate, "watershed_instance", property(lambda _: watershed))
     monkeypatch.setattr(Climate, "ron_instance", property(lambda _: ron))
     monkeypatch.setattr(climate_bp, "get_wd", lambda _: str(tmp_path))
@@ -53,9 +62,12 @@ def test_station_timings(case, tmp_path, monkeypatch):
             return result
         return sample
 
-    elevation = cligen.elevationquery
+    def elevation(*_):
+        pytest.fail("Unexpected USGS query with valid DEM")
+
+
     precipitation = cligen.get_prism_monthly_ppt
-    if case == "recorded":
+    if case in ("recorded", "fallback"):
         elevation = lambda *_: 977.493469238
         precipitation = lambda *a, **kw: PPT
     monkeypatch.setattr(cligen, "elevationquery", timed("elevation", elevation))
@@ -76,9 +88,11 @@ def test_station_timings(case, tmp_path, monkeypatch):
             assert response.status_code == 200
             assert response.data.count(b"<option") == 10
             assert b'wa452030" selected' in response.data
-            if case != "live":
+            if not case.startswith("live"):
                 assert digest == ("8546f08568cd" if case == "closest" else "06a9fc050378")
             elapsed.append(ms)
-            if case == "live" and index >= 2 and calls:
-                break
+            if index:
+                assert not calls
+            elif case.startswith("live"):
+                assert [entry[:2] for entry in calls] == [("prism", "ok")]
     print("RESULT", case, "first", elapsed[0], "repeat median", statistics.median(elapsed[1:]))

@@ -1,11 +1,18 @@
 from __future__ import annotations
 
+import logging
 import math
 import time
 from dataclasses import replace
 from typing import TYPE_CHECKING, Any, Dict, List, Optional
 
 import numpy as np
+import rasterio
+# warp.transform can propagate GDAL projection-domain errors outside RasterioError.
+from rasterio._err import CPLE_BaseError
+from rasterio.errors import RasterioError
+from rasterio.warp import transform
+from rasterio.windows import Window
 
 from wepppy.all_your_base.geo import RasterDatasetInterpolator
 from wepppy.climates.cligen import CligenStationsManager
@@ -18,9 +25,32 @@ if TYPE_CHECKING:
     from wepppy.nodb.core.climate import Climate
 
 
-def _station_observation(record, location, now):
+def _project_elevation_m(dem_fn: str, point: tuple[float, float]) -> float | None:
+    """Sample the current project terrain at the centroid (ADR-0188)."""
+    try:
+        with rasterio.open(dem_fn) as dem:
+            if (dem.count != 1 or not dem.crs or dem.transform.is_degenerate
+                    or dem.scales[0] != 1 or dem.offsets[0] != 0
+                    or (dem.units[0] or "").strip().lower() not in
+                    {"", "m", "meter", "meters", "metre", "metres"}):
+                return None
+            xs, ys = transform("EPSG:4326", dem.crs, [point[0]], [point[1]])
+            row, col = dem.index(xs[0], ys[0])
+            if not (0 <= row < dem.height and 0 <= col < dem.width):
+                return None
+            cell = dem.read(1, window=Window(col, row, 1, 1), masked=True)[0, 0]
+            if np.ma.is_masked(cell) or cell == dem.nodata or np.iscomplexobj(cell):
+                return None
+            return float(cell) if math.isfinite(cell) else None
+    except (OSError, RasterioError, CPLE_BaseError, ValueError, OverflowError) as exc:
+        logging.getLogger(__name__).warning("Station DEM unavailable, using USGS: %s", type(exc).__name__)
+        return None
+
+
+def _station_observation(record, location, now, dem_elevation):
     """Read only the complete, fresh observation written by this service."""
-    if not isinstance(record, dict):
+    source = "dem" if dem_elevation is not None else "usgs"
+    if not isinstance(record, dict) or not isinstance(record.get("source"), str) or record["source"] != source:
         return None
     point = record.get("point")
     if (not isinstance(point, list) or len(point) != 2
@@ -32,6 +62,7 @@ def _station_observation(record, location, now):
     precipitation = record.get("monthly_inches")
     if not (type(acquired) is float and 0 <= now - acquired < 3600
             and type(elevation) is float and math.isfinite(elevation)
+            and (dem_elevation is None or elevation == dem_elevation)
             and isinstance(precipitation, list) and len(precipitation) == 12
             and all(type(v) is float and math.isfinite(v) and v >= 0 for v in precipitation)):
         return None
@@ -257,9 +288,10 @@ class ClimateStationCatalogService:
 
         point = climate.watershed_instance.require_centroid()
         manager = CligenStationsManager(version=climate.cligen_db, nearest=(point, num_stations))
+        dem_elevation = _project_elevation_m(climate.ron_instance.dem_fn, point)
         now = time.time()
         observation = _station_observation(
-            getattr(climate, "_station_search_observation", None), point, now
+            getattr(climate, "_station_search_observation", None), point, now, dem_elevation
         )
         if observation is not None:
             results = manager.get_stations_heuristic_search(point, num_stations, observation=observation)
@@ -268,17 +300,18 @@ class ClimateStationCatalogService:
 
         with climate.locked():
             if observation is None:
-                elevation, precipitation = manager.query_station_climate(point)
+                elevation, precipitation = manager.query_station_climate(point, elevation_m=dem_elevation)
                 results = manager.get_stations_heuristic_search(
                     point, num_stations, observation=(elevation, precipitation)
                 )
                 record = {
                     "point": list(point),
+                    "source": "dem" if dem_elevation is not None else "usgs",
                     "acquired_at": now,
                     "elevation_m": float(elevation),
                     "monthly_inches": precipitation.tolist(),
                 }
-                if _station_observation(record, point, now) is not None:
+                if _station_observation(record, point, now, dem_elevation) is not None:
                     climate._station_search_observation = record
             climate._heuristic_stations = results
             self._initialize_station(climate, results)

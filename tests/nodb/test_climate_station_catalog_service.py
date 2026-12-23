@@ -228,7 +228,7 @@ def test_ranked_search_defaults_only_an_unset_station(monkeypatch, method, saved
     candidates = [_Station("STA-1"), _Station("STA-2")]
     manager = SimpleNamespace(
         get_closest_stations=lambda *_: candidates,
-        query_station_climate=lambda _: (float("nan"), np.ones(12)),
+        query_station_climate=lambda _, **kw: (float("nan"), np.ones(12)),
         get_stations_heuristic_search=lambda *_, **kw: candidates,
         get_stations_eu_heuristic_search=lambda *_: candidates,
         get_stations_au_heuristic_search=lambda *_: candidates,
@@ -243,7 +243,7 @@ def test_ranked_search_defaults_only_an_unset_station(monkeypatch, method, saved
 
 
 @pytest.mark.parametrize("change", [
-    {"acquired_at": 0.0}, {"acquired_at": 4001.0}, {"acquired_at": True},
+    {"source": None}, {"source": "dem"}, {"source": "other"}, {"source": np.array(["dem", "usgs"])}, {"acquired_at": 0.0}, {"acquired_at": 4001.0}, {"acquired_at": True},
     {"point": [True, 2.0]}, {"point": np.array([1.0, 2.0])},
     {"point": [1.0, 3.0]}, {"elevation_m": float("nan")}, {"elevation_m": True},
     {"monthly_inches": [1.0] * 11}, {"monthly_inches": [False] * 12},
@@ -252,8 +252,8 @@ def test_ranked_search_defaults_only_an_unset_station(monkeypatch, method, saved
 def test_station_observation_invalid_data_is_a_miss(change):
     from wepppy.nodb.core.climate_station_catalog_service import _station_observation
 
-    record = {"point": [1.0, 2.0], "acquired_at": 3999.0, "elevation_m": 20.0, "monthly_inches": [1.0] * 12}
-    assert _station_observation({**record, **change}, (1.0, 2.0), 4000.0) is None
+    record = {"source": "usgs", "point": [1.0, 2.0], "acquired_at": 3999.0, "elevation_m": 20.0, "monthly_inches": [1.0] * 12}
+    assert _station_observation({**record, **change}, (1.0, 2.0), 4000.0, None) is None
 
 
 @pytest.mark.parametrize("method", ["closest", "heuristic"])
@@ -271,3 +271,50 @@ def test_search_repairs_absent_or_malformed_previous_rows(method, monkeypatch):
     assert climate.climatestation == expected[0]["id"]
     setattr(climate, key, [None] * len(expected))
     assert search(climate) == expected
+
+
+@pytest.mark.parametrize("case", [
+    "projected", "symlink", "vrt", "zero", "negative", "edge", "outside", "unreadable",
+    "nodata", "masked", "nan", "infinite", "offset", "scale", "feet", "missing_crs", "multiband", "unprojectable",
+])
+def test_project_dem_sampling(tmp_path, case):
+    import rasterio
+    from rasterio.shutil import copy
+    from rasterio.transform import from_origin
+    from rasterio.warp import transform
+    from wepppy.nodb.core.climate_station_catalog_service import _project_elevation_m
+
+    point = (-118.0, 46.0)
+    x, y = transform("EPSG:4326", "EPSG:32611", [-118.0], [46.0])
+    path = tmp_path / "dem.tif"
+    # Column 0 at fractional pixel 0.8. Rounding would select the wrong cell.
+    height = {"zero": 0, "negative": -30, "nan": np.nan,
+              "infinite": np.inf, "nodata": -9999}.get(case, 812.5)
+    shift = {"edge": 0, "outside": 20}.get(case, 8)
+    crs = {
+        "missing_crs": None,
+        "unprojectable": "+proj=ortho +lat_0=0 +lon_0=0 +datum=WGS84 +units=m +no_defs",
+    }.get(case, "EPSG:32611")
+    with rasterio.open(path, "w", driver="GTiff", width=2, height=1, dtype="float32",
+                       crs=crs,
+                       count=2 if case == "multiband" else 1, nodata=-9999,
+                       transform=from_origin(x[0] - shift, y[0] + 5, 10, 10)) as ds:
+        ds.write(np.array([[height, 999]], dtype="float32"), 1)
+        if case == "masked":
+            ds.write_mask(np.array([[0, 255]], dtype="uint8"))
+        elif case == "feet":
+            ds.set_band_unit(1, "ft")
+        elif case == "offset":
+            ds.offsets = (10,)
+        elif case == "scale":
+            ds.scales = (0.1,)
+    if case == "unreadable":
+        path.write_bytes(b"invalid")
+    elif case == "symlink":
+        path = tmp_path / "link.tif"
+        path.symlink_to("dem.tif")
+    elif case == "vrt":
+        copy(path, tmp_path / "dem.vrt", driver="VRT")
+        path = tmp_path / "dem.vrt"
+    valid = case in ("projected", "symlink", "vrt", "zero", "negative", "edge")
+    assert _project_elevation_m(str(path), point) == (height if valid else None)
