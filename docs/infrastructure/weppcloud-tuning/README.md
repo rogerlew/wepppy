@@ -5,6 +5,7 @@ Track one change at a time on wepp1. Record the release, observation window in U
 | Change | Status | Primary check |
 | --- | --- | --- |
 | [Disable automatic project recording](recorder.md) | Candidate, awaiting rollout | Ordinary project loads and polls produce zero recorder POSTs from refreshed clients. |
+| [Remove duplicate station searches](climate-station-search.md) | Verified on Forest, awaiting rollout | Reloading a project in a ranked mode sends one station search. |
 
 ## Comparing releases
 

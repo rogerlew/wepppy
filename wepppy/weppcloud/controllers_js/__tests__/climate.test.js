@@ -694,10 +694,29 @@ describe("Climate controller", () => {
         expect(controlBaseInstance.detach_status_stream).toHaveBeenCalled();
     });
 
-    test("bootstrap wires job id and refreshes climate data", () => {
+    test.each([
+        [0, "view/closest_stations/", "STA-1"],
+        [1, "view/heuristic_stations/", "STA-2"]
+    ])("bootstrap leaves the pending and completed %s ranking alone", async (mode, endpoint, station) => {
+        const context = { data: { climate: { hasStation: true } } };
+        requestMock.mockClear();
+        climate.setStationMode(mode, { silent: true });
+        climate.bootstrap(context);
+        expect(requestMock.mock.calls.map(([url]) => url)).toEqual([endpoint]);
+
+        await Promise.resolve();
+        expect(climate.stationSelect.value).toBe(station);
+        expect(requestMock.mock.calls.map(([url]) => url)).toEqual([endpoint, "view/climate_monthlies/"]);
+        climate.bootstrap(context);
+        expect(requestMock).toHaveBeenCalledTimes(2);
+
+        climate.refreshStationSelection();
+        expect(requestMock).toHaveBeenLastCalledWith(endpoint, { params: { mode } });
+        expect(requestMock).toHaveBeenCalledTimes(3);
+    });
+
+    test("bootstrap wires job and report without repeating the initial Auto summary", () => {
         const precipSpy = jest.spyOn(climate, "handlePrecipScalingModeChange");
-        const refreshSpy = jest.spyOn(climate, "refreshStationSelection").mockImplementation(() => {});
-        const monthliesSpy = jest.spyOn(climate, "viewStationMonthlies").mockImplementation(() => {});
         climate.report = jest.fn();
         const pollCompletionValues = [];
         controlBaseInstance.set_rq_job_id.mockImplementationOnce((self) => {
@@ -713,8 +732,7 @@ describe("Climate controller", () => {
         expect(controlBaseInstance.set_rq_job_id).toHaveBeenCalledWith(climate, "climate-job");
         expect(pollCompletionValues).toEqual(["CLIMATE_BUILD_TASK_COMPLETED"]);
         expect(precipSpy).toHaveBeenCalledWith("model");
-        expect(refreshSpy).toHaveBeenCalled();
-        expect(monthliesSpy).toHaveBeenCalled();
+        expect(requestMock.mock.calls.map(([url]) => url)).toEqual(["view/climate_monthlies/"]);
         expect(climate.report).toHaveBeenCalled();
     });
 

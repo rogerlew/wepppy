@@ -1456,13 +1456,11 @@ var Climate = (function () {
         }
 
         climate.attachStatusStream({ autoConnect: false });
+        // Load station data once here, including on pages without run bootstrap.
         climate.refreshStationSelection();
         climate.viewStationMonthlies();
 
-        var bootstrapState = {
-            reportTriggered: false,
-            stationRefreshed: false
-        };
+        var reportTriggered = false;
 
         climate.bootstrap = function bootstrap(context) {
             var ctx = context || {};
@@ -1498,36 +1496,13 @@ var Climate = (function () {
             }
 
             var climateData = (ctx.data && ctx.data.climate) || {};
-            var hasStation = controllerContext.hasStation;
-            if (hasStation === undefined) {
-                hasStation = climateData.hasStation;
-            }
-
-            if (hasStation) {
-                if (typeof climate.refreshStationSelection === "function") {
-                    climate.refreshStationSelection();
-                }
-                if (typeof climate.viewStationMonthlies === "function") {
-                    climate.viewStationMonthlies();
-                }
-                bootstrapState.stationRefreshed = true;
-            } else if (!bootstrapState.stationRefreshed && climateData.hasStation) {
-                if (typeof climate.refreshStationSelection === "function") {
-                    climate.refreshStationSelection();
-                }
-                if (typeof climate.viewStationMonthlies === "function") {
-                    climate.viewStationMonthlies();
-                }
-                bootstrapState.stationRefreshed = true;
-            }
-
             var hasClimate = controllerContext.hasClimate;
             if (hasClimate === undefined) {
                 hasClimate = climateData.hasClimate;
             }
-            if (hasClimate && !bootstrapState.reportTriggered && typeof climate.report === "function") {
+            if (hasClimate && !reportTriggered && typeof climate.report === "function") {
                 climate.report();
-                bootstrapState.reportTriggered = true;
+                reportTriggered = true;
             }
 
             return climate;
