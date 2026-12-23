@@ -368,8 +368,6 @@ def test_playback_session_waits_and_skips_polling(monkeypatch: pytest.MonkeyPatc
             "ok": True,
             "endpoint_suffix": "rq-engine/api/jobstatus/demo-job",
         },
-        {"stage": "request", "id": "3", "method": "GET", "endpoint_suffix": "elevationquery/sample"},
-        {"stage": "response", "id": "3", "status": 200, "ok": True, "endpoint_suffix": "elevationquery/sample"},
         {
             "stage": "request",
             "id": "4",
@@ -405,11 +403,9 @@ def test_playback_session_waits_and_skips_polling(monkeypatch: pytest.MonkeyPatc
 
     assert wait_calls == ["job-1", "job-2"]
     assert all("/rq-engine/api/jobstatus/" not in call[1] for call in recording_session.calls)
-    assert all("/elevationquery/" not in call[1] for call in recording_session.calls)
 
     statuses = {status for _, status in session.results}
     assert any("skipped recorded jobstatus poll" in status for status in statuses)
-    assert any("skipped recorded elevation query" in status for status in statuses)
 
 
 @pytest.mark.unit

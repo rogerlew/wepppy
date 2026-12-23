@@ -26,7 +26,7 @@ if TYPE_CHECKING:
 
 
 def _project_elevation_m(dem_fn: str, point: tuple[float, float]) -> float | None:
-    """Sample the current project terrain at the centroid (ADR-0188)."""
+    """Sample the current project terrain at the centroid (ADR-0189)."""
     try:
         with rasterio.open(dem_fn) as dem:
             if (dem.count != 1 or not dem.crs or dem.transform.is_degenerate
@@ -43,14 +43,16 @@ def _project_elevation_m(dem_fn: str, point: tuple[float, float]) -> float | Non
                 return None
             return float(cell) if math.isfinite(cell) else None
     except (OSError, RasterioError, CPLE_BaseError, ValueError, OverflowError) as exc:
-        logging.getLogger(__name__).warning("Station DEM unavailable, using USGS: %s", type(exc).__name__)
+        logging.getLogger(__name__).warning("Station DEM unavailable (%s)", type(exc).__name__)
         return None
 
 
 def _station_observation(record, location, now, dem_elevation):
     """Read only the complete, fresh observation written by this service."""
-    source = "dem" if dem_elevation is not None else "usgs"
-    if not isinstance(record, dict) or not isinstance(record.get("source"), str) or record["source"] != source:
+    if dem_elevation is None or not isinstance(record, dict):
+        return None
+    source = record.get("source")
+    if not isinstance(source, str) or source != "dem":
         return None
     point = record.get("point")
     if (not isinstance(point, list) or len(point) != 2
@@ -62,7 +64,7 @@ def _station_observation(record, location, now, dem_elevation):
     precipitation = record.get("monthly_inches")
     if not (type(acquired) is float and 0 <= now - acquired < 3600
             and type(elevation) is float and math.isfinite(elevation)
-            and (dem_elevation is None or elevation == dem_elevation)
+            and elevation == dem_elevation
             and isinstance(precipitation, list) and len(precipitation) == 12
             and all(type(v) is float and math.isfinite(v) and v >= 0 for v in precipitation)):
         return None
@@ -306,7 +308,7 @@ class ClimateStationCatalogService:
                 )
                 record = {
                     "point": list(point),
-                    "source": "dem" if dem_elevation is not None else "usgs",
+                    "source": "dem",
                     "acquired_at": now,
                     "elevation_m": float(elevation),
                     "monthly_inches": precipitation.tolist(),

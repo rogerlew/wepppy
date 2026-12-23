@@ -537,7 +537,7 @@ wctl docker compose config
 | `redis`        | Redis 7.4 | 6379 | Dev: `.docker-data/redis`, Prod: `redis-data` volume |
 | `postgres`     | PostgreSQL 16 | 5432 | Dev: `.docker-data/postgres`, Prod: `postgres-data` volume |
 | `caddy`        | Reverse proxy + TLS terminator (dev: HTTP only) | 8080 | Serves static assets and forwards to upstream services. |
-| Legacy profiles (`elevationquery`, `metquery`, `wmesque`, `wmesque2`) | Optional legacy web services | 8002, 8004, 8003, 8030 | Activated via `--profile legacy`. |
+| Legacy profiles (`metquery`, `wmesque`, `wmesque2`) | Optional legacy web services | 8004, 8003, 8030 | Activated via `--profile legacy`. |
 | `webpush`      | Placeholder container for future WebPush service | — | No-op until implemented. |
 
 ### Scaling rq-worker-batch

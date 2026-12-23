@@ -1139,14 +1139,11 @@ def test_station_search_reuses_only_successful_same_point_observations(tmp_path,
 
     point = [-118.01588463980694, 45.99546393872519]
     calls = []
-    def elevation(*coords):
+    def precipitation(*coords, **kwargs):
         calls.append(coords)
-        if len(calls) == 1:
-            raise RuntimeError("temporary provider failure")
-        return 977.493469238
+        return np.ones(12)
 
-    monkeypatch.setattr(cligen, "elevationquery", elevation)
-    monkeypatch.setattr(cligen, "get_prism_monthly_ppt", lambda *a, **kw: np.ones(12))
+    monkeypatch.setattr(cligen, "get_prism_monthly_ppt", precipitation)
     monkeypatch.setattr(Climate, "watershed_instance", property(lambda _: SimpleNamespace(require_centroid=lambda: tuple(point))))
     monkeypatch.setattr(Climate, "ron_instance", property(lambda _: SimpleNamespace(_locales=("us",), mods=[], dem_fn=str(tmp_path / "dem.tif"))))
     monkeypatch.setattr(climate_module, "get_wd", lambda _: str(tmp_path))
@@ -1164,9 +1161,21 @@ def test_station_search_reuses_only_successful_same_point_observations(tmp_path,
             assert response.data.count(b"<option") == 10
             return response.data
 
+        import rasterio
+        from rasterio.transform import from_origin
+
+        dem = tmp_path / "dem.tif"
+
+        def terrain(height):
+            with rasterio.open(dem, "w", driver="GTiff", width=1, height=1, count=1,
+                               dtype="float32", crs="EPSG:4326", transform=from_origin(-119, 46, 1, 1)) as ds:
+                ds.write(np.array([[height]], dtype="float32"), 1)
+
+        # Missing terrain permits initial selection but cannot seed a cache hit.
         read("heuristic")
         assert not state().get("_station_search_observation")
         saved = state()["_climatestation"]
+        terrain(977.5)
         for method in ("heuristic", "closest"):
             html = read(method)
             before = path.stat()
@@ -1175,7 +1184,7 @@ def test_station_search_reuses_only_successful_same_point_observations(tmp_path,
             assert path.stat().st_mtime_ns == before.st_mtime_ns
             assert state()["_climatestation"] == saved
         assert len(calls) == 2
-        assert state()["_station_search_observation"]["elevation_m"] == 977.493469238
+        assert state()["_station_search_observation"]["elevation_m"] == 977.5
         point[0] += 0.001
         read("heuristic")
         assert calls[-1] == tuple(point)
@@ -1188,26 +1197,24 @@ def test_station_search_reuses_only_successful_same_point_observations(tmp_path,
         assert len(calls) == 4
         assert state()["_station_search_observation"]["acquired_at"] > 0
 
-        # A new or replaced project raster must supersede a still-fresh observation.
-        import rasterio
-        from rasterio.transform import from_origin
+        climate = Climate.getInstance(str(tmp_path))
+        with climate.locked():
+            climate._station_search_observation["source"] = "legacy"
+        read("heuristic")
+        assert len(calls) == 5
+        assert state()["_station_search_observation"]["source"] == "dem"
 
-        assert state()["_station_search_observation"]["source"] == "usgs"
-        dem = tmp_path / "dem.tif"
         lists = []
         for height in (0.0, 1900.0):
-            with rasterio.open(dem, "w", driver="GTiff", width=1, height=1, count=1,
-                               dtype="float32", crs="EPSG:4326", transform=from_origin(-119, 46, 1, 1)) as ds:
-                ds.write(np.array([[height]], dtype="float32"), 1)
+            terrain(height)
             lists.append(read("heuristic"))
             obs = state()["_station_search_observation"]
             assert obs["source"] == "dem" and obs["elevation_m"] == height
             assert read("heuristic") == lists[-1]
-            assert len(calls) == 4
             assert state()["_climatestation"] == saved
         assert lists[0] != lists[1]
+        assert len(calls) == 7
         dem.unlink()
         read("heuristic")
-        assert len(calls) == 5
-        assert state()["_station_search_observation"]["source"] == "usgs"
         assert state()["_climatestation"] == saved
+        assert len(calls) == 8

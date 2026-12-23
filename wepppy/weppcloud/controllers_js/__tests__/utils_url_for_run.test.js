@@ -23,27 +23,27 @@ describe("url_for_run helper", () => {
   test("rewrites omni scenario pup_relpath into composite runid", () => {
     window.pup_relpath = "omni/scenarios/treated";
 
-    const url = window.url_for_run("elevationquery/");
+    const url = window.url_for_run("query/outlet/");
 
-    expect(url).toContain("/runs/decimal-pleasing%3B%3Bomni%3B%3Btreated/cfg/elevationquery/");
+    expect(url).toContain("/runs/decimal-pleasing%3B%3Bomni%3B%3Btreated/cfg/query/outlet/");
     expect(url).not.toContain("pup=");
   });
 
   test("rewrites omni contrast pup_relpath into composite runid", () => {
     window.pup_relpath = "omni/contrasts/3";
 
-    const url = window.url_for_run("elevationquery/");
+    const url = window.url_for_run("query/outlet/");
 
-    expect(url).toContain("/runs/decimal-pleasing%3B%3Bomni-contrast%3B%3B3/cfg/elevationquery/");
+    expect(url).toContain("/runs/decimal-pleasing%3B%3Bomni-contrast%3B%3B3/cfg/query/outlet/");
     expect(url).not.toContain("pup=");
   });
 
   test("does not rewrite non-omni pup_relpath", () => {
     window.pup_relpath = "some/pup";
 
-    const url = window.url_for_run("elevationquery/");
+    const url = window.url_for_run("query/outlet/");
 
-    expect(url).toContain("/runs/decimal-pleasing/cfg/elevationquery/");
+    expect(url).toContain("/runs/decimal-pleasing/cfg/query/outlet/");
     expect(url.toLowerCase()).not.toContain("%3b%3b");
   });
 });

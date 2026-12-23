@@ -211,7 +211,7 @@ evidence verified result. No raw exception text or credentials enter result reco
 
 Baseline/acceptance extent: `[-116.10,46.70,-116.09,46.71]`, public `ned1/2024`,
 `disturbed9002`, 30 m, ordinary `dem/dem.tif`. Verify NoDb reloaded map and source,
-and the actual raster semantics. Implementation pending. Finalization must verify
+and the actual raster semantics. Finalization must verify
 that the reloaded Ron path identifies the canonical TIFF, reject a competing
 dem/dem.vrt, and verify the recorded digest and inputs. For independent readback,
 open the actual TIFF read-only, project the geographic extent center into its CRS

@@ -255,7 +255,7 @@ Notes:
   - `Ron.dem_fn` composes `dem.vrt` vs `dem.tif` from `_dem_is_vrt`; VRT creation requires a crop window; call sites now resolve DEMs via Ron.
   - `WhiteboxToolsTopazEmulator` composes `relief/flovec/netful/chnjnt` paths from `_flovec_netful_relief_chnjnt_are_vrt`; WBT builds reset this flag to `.tif`.
   - `Landuse.lc_fn` and `Soils.ssurgo_fn` resolve `.vrt` vs `.tif` based on `_landuse_is_vrt`/`_soils_is_vrt`; retrieval workflows reset these flags to `.tif`.
-  - `elevationquery` accepts `dem.vrt`; `_compute_ruggedness_from_dem` uses `ron.dem_fn`.
+  - `_compute_ruggedness_from_dem` uses `ron.dem_fn`.
 - Assumptions: culvert payloads are UTM; run raster grids are aligned so a shared crop window is valid across DEM/flovec/netful/relief/chnjnt.
 
 ## Phase 4c handoff summary

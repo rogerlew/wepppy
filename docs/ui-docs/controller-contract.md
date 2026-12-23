@@ -341,7 +341,7 @@ Presentation does not replace backend mutation enforcement.
 
 ## Run map cursor
 
-Implementation pending. The [map cursor](map-specification-and-behavior.md#phase-6-cursor-coordinates)
+Verified locally on Forest. Deployment pending. The [map cursor](map-specification-and-behavior.md#phase-6-cursor-coordinates)
 shows longitude and latitude locally and clears two seconds after leaving unless
 the cursor returns. No HTTP request, elevation readout, adapter, event or replay
 exception is supported for cursor sampling. This eliminates repeated requests on

@@ -7,12 +7,14 @@ Complete the operator’s permanent removal of two web paths while keeping curso
 ## Progress
 
 - [x] 2026-12-23 05:06 UTC. Identify both paths and non-HTTP consumers.
-- [ ] Review and commit contract checkpoint before code.
-- [ ] Update tests first, remove clients, server and transport, validate artifacts and record results.
+- [x] 2026-12-23 05:08 UTC. Approved contract checkpoint committed before code.
+- [x] 2026-12-23 05:17 UTC. Cursor regression reproduced. Removed clients, service, legacy module and transport. Verified frontend, focused Python and configuration.
+- [x] 2026-12-23 06:08 UTC. Completed the broad sample in parts. Three Redis cancellation cases timed out across those runs.
+- [x] 2026-12-23 06:10 UTC. All three passed in isolation. Completed review and validation records.
 
 ## Surprises & Discoveries
 
-Declarative finalization imports the map server’s path locator. Simply deleting it would break completed builds.
+Declarative finalization imports the map server’s path locator. Simply deleting it would break completed builds. A dormant Flask module also remained outside active routes. Production Compose recreation can leave removed containers running.
 
 ## Decision Log
 
@@ -28,4 +30,4 @@ Run wctl run-npm lint and test, wctl run-pytest for the affected climate, declar
 
 ## Outcomes & Retrospective
 
-Pending.
+Completed on Forest. See the [tracker](../../tracker.md) for receipts and limits. Both request paths were deleted. Coordinate updates issued no requests in Chromium. Station selection and canonical raster checks passed. No opt-in. An authorized rollout must verify the absence of orphan containers and serve current assets. No deployment performed.

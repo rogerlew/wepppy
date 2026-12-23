@@ -1,4 +1,4 @@
-Active 2026-12-23 UTC — [Local terrain](docs/work-packages/20261222_local_terrain/package.md). Permanent removal of both elevation request paths.
+Closed 2026-12-23 UTC — [Local terrain](docs/work-packages/20261222_local_terrain/package.md). Both elevation request paths removed locally. Rollout pending.
 
 Closed 2026-12-23 UTC — [Station search performance](docs/work-packages/20261222_station_search_performance/package.md). Forest repeat target met. First requests below target. Rollout pending.
 

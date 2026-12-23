@@ -23,7 +23,7 @@ Browser
     -> Flask app (wepppy.weppcloud.app)
       -> NoDb controllers (wepppy.nodb.*)
       -> RQ enqueue (Redis DB 9)
-      -> Microservice calls (elevationquery, browse, metquery, wmesque2, dtale)
+      -> Microservice calls (browse, metquery, wmesque2, dtale)
     -> rq-engine FastAPI (wepppy.microservices.rq_engine)
       -> Job polling, cancel, enqueue API surface
     -> query-engine Starlette (wepppy.query_engine.app)
@@ -48,7 +48,7 @@ Go services
 | RQ tasks/worker | `wepppy/rq/` | RQ on Redis | Background execution, dependency trees, status publication |
 | rq-engine | `wepppy/microservices/rq_engine/` | FastAPI | Job-centric API (`/rq-engine/api/*`), auth/scopes, canonical errors |
 | Query engine | `wepppy/query_engine/` | Starlette + DuckDB | Run analytics over Parquet/GeoJSON + MCP-compatible routes |
-| Microservices | `wepppy/microservices/` | Starlette/FastAPI | Lightweight services (`elevationquery`, `browse`, support helpers) |
+| Microservices | `wepppy/microservices/` | Starlette/FastAPI | Lightweight services (`browse`, support helpers) |
 | Webservices | `wepppy/webservices/` | Flask/FastAPI | Dataset and raster services (`metquery`, `wmesque2`, `dtale`) |
 | Telemetry proxies | `services/status2`, `services/preflight2` | Go | Redis pub/sub to WebSocket fan-out |
 | Native geospatial/model substrate | `/workdir/wepppyo3`, `/workdir/peridot`, `/workdir/weppcloud-wbt` | Rust/PyO3/CLI | WEPPpy native kernels, watershed abstraction, delineation performance |
@@ -126,7 +126,7 @@ wepppy/
   wepppy/
     nodb/                      # Run-state controllers
     rq/                        # Queue tasks + worker
-    microservices/             # rq-engine, elevationquery, browse
+    microservices/             # rq-engine, browse
     query_engine/              # DuckDB analytics API + MCP
     webservices/               # metquery, wmesque2, dtale
     weppcloud/                 # Flask app, routes, templates, controllers_js

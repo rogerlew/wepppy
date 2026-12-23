@@ -283,7 +283,7 @@ These are `ui_exposed=False` in the current catalog and are primarily system/con
 
 ## Station Selection Mode
 
-For US multi-factor searches, WEPPcloud uses the elevation at the watershed center from your project’s digital elevation model (DEM). If that elevation is unavailable, it asks USGS. A new DEM can change the recommendations. WEPPcloud can reuse precipitation and USGS data for up to an hour at the same location.
+For US multi-factor searches, WEPPcloud uses the elevation at the watershed center from your project’s digital elevation model (DEM). If that elevation is unavailable, WEPPcloud ranks stations using the remaining information. A new DEM can change the recommendations. WEPPcloud can reuse precipitation data for up to an hour at the same location and elevation.
 
 Choose a ranking method to see recommended stations. Switching back to a ranking method in the same tab can reuse its list. Changing the station or dataset clears those lists. Reload the page to see changes made in another tab. The first recommendation becomes the initial selection if no station is saved. Changing the ranking or reopening the project keeps your saved choice. To use a different station, select it in the **Station** list. If the saved station is unavailable, choose a replacement before building climate.
 

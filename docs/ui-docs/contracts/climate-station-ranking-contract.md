@@ -22,7 +22,7 @@ Discard pending and completed entries on explicit station changes, dataset chang
 
 ## Server-side search
 
-Implementation pending. Reuse immutable catalog data while the source file is unchanged. Keep query-specific station objects independent. Preserve the scalar distance, catalog order in ties and all ranking rules. Identical populated results with a saved choice can skip rewriting Climate. Preserve existing write locks, access checks and mode initialization.
+Verified locally on Forest. Deployment pending. Reuse immutable catalog data while the source file is unchanged. Keep query-specific station objects independent. Preserve the scalar distance, catalog order in ties and all ranking rules. Identical populated results with a saved choice can skip rewriting Climate. Preserve existing write locks, access checks and mode initialization.
 
 Use only local elevation inputs per [ADR-0189](../../adrs/ADR-0189-local-station-terrain.md). US Climate Options projects the centroid into the current Ron DEM and samples its containing cell on each ranking. Accept finite values including zero and negatives in a single unscaled meter band (unlabeled project DEMs use meters). Missing, unreadable, unprojectable, out-of-bounds, masked, NoData, nonfinite or unsupported terrain gives an unavailable elevation. Direct US CLIGEN searches without an observation use the same unavailable case. Preserve existing stable ordering for tied unavailable differences and retain PRISM. No regional search fetches missing station metadata.
 

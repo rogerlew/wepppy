@@ -15,7 +15,7 @@ The `wepppy` package is the computational heart of WEPPcloud, providing:
 - **Soil and landuse databases** - SSURGO, STATSGO2, NLCD, RAP integration
 - **Web application framework** - Flask app with routes, templates, and frontend controllers
 - **Background job orchestration** - Redis Queue (RQ) task management and status streaming
-- **Microservices** - FastAPI and Starlette services for elevation queries and raster serving
+- **Microservices** - FastAPI and Starlette services for file access and raster serving
 
 This package is designed for watershed-scale erosion modeling, wildfire response analytics, and agricultural runoff prediction. It glues together legacy Fortran executables, modern Python services, and owned Rust-native substrate components to deliver repeatable, high-throughput simulations.
 
@@ -58,7 +58,7 @@ wepppy/
 │   ├── wepp_rq.py          # WEPP model execution tasks
 │   └── rq_worker.py        # Custom worker implementation
 ├── microservices/          # Standalone microservices
-│   └── elevationquery/     # Starlette elevation query service
+│   └── browse/             # Starlette file browsing
 ├── webservices/            # FastAPI/Flask services
 │   ├── metquery/           # Monthly climate data service
 │   ├── wmesque2/           # Raster tile server

@@ -45,7 +45,6 @@ from heapq import nsmallest
 
 from wepppy.all_your_base import isfloat, clamp
 
-from wepppy.all_your_base.geo.webclients import elevationquery
 from wepppy.all_your_base.geo import haversine
 from wepppy.climates.cligen.binary_provenance import write_cligen_binary_identity
 
@@ -1909,19 +1908,9 @@ class CligenStationsManager:
     @staticmethod
     def _resolve_station_elevation(station: StationMeta) -> float:
         """Return meters for ranking. Catalog rows retain PAR feet (ADR-0182)."""
-        if station.elevation is not None and not math.isnan(station.elevation):
-            return station.elevation * 0.3048
-
-        # The elevation service already returns meters.
-        try:
-            resolved = elevationquery(station.longitude, station.latitude)
-        except Exception:
+        if station.elevation is None or not math.isfinite(station.elevation):
             return np.nan
-
-        try:
-            return float(resolved)
-        except (TypeError, ValueError):
-            return np.nan
+        return station.elevation * 0.3048
 
     def get_station_heuristic_search(self, location, pool=10):
         """Return the best heuristic match near ``location``."""
@@ -1929,20 +1918,8 @@ class CligenStationsManager:
 
     @staticmethod
     def query_station_climate(location, *, elevation_m=None):
-        """Fetch the point elevation (meters) and monthly precipitation (inches)."""
-        elev = elevation_m
-        if elev is None:
-            try:
-                elev = elevationquery(*location)
-            except RuntimeError as exc:
-                _LOGGER.warning(
-                    "Heuristic station search continuing without query elevation "
-                    "because elevation lookup failed for (%s, %s): %s",
-                    location[0],
-                    location[1],
-                    exc,
-                )
-                elev = np.nan
+        """Pair local terrain with PRISM inches. Missing heights tie in distance order."""
+        elev = np.nan if elevation_m is None else elevation_m
         return elev, get_prism_monthly_ppt(*location, units='inch')
 
     def get_stations_heuristic_search(self, location, pool=10, *, observation=None):

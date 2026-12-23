@@ -135,7 +135,7 @@ def test_real_raster_and_zero_write_consumer(project):
     import rasterio
     from rasterio.transform import from_origin
     from wepppy.declarative.observations import raster_summary
-    from wepppy.microservices.elevationquery import _sample_dem
+    from rasterio.warp import transform
     wd, _ = project
     (wd / "dem").mkdir()
     path = wd / "dem/dem.tif"
@@ -144,7 +144,9 @@ def test_real_raster_and_zero_write_consumer(project):
         ds.write(np.array([[100, 200], [300, 400]], dtype="float32"), 1)
     (wd / "READONLY").touch()
     before = records.protected_manifest(wd)
-    assert _sample_dem(path, -116.0975, 46.7075) == 100
+    with rasterio.open(path) as source:
+        xs, ys = transform("EPSG:4326", source.crs, [-116.0975], [46.7075])
+        assert next(source.sample([(xs[0], ys[0])], indexes=1, masked=True))[0] == 100
     summary = raster_summary(path)
     assert summary["valid_cells"] == 4
     assert summary["minimum"] == 100
@@ -181,7 +183,7 @@ def test_observation_refuses_replaced_project(tmp_path):
     assert not (tmp_path / f'provenance/attempts/{observation.attempt_id}.json').exists()
 
 
-def test_science_boundary_rejects_changed_dem_and_alternate_viewer(project, monkeypatch):
+def test_science_boundary_rejects_changed_or_ambiguous_dem(project, monkeypatch):
     from wepppy.declarative.adapter import _verify_science_boundary
     from wepppy.nodb.core import Ron
     wd, admission = project
@@ -205,7 +207,13 @@ def test_science_boundary_rejects_changed_dem_and_alternate_viewer(project, monk
     with pytest.raises(schema.AdmissionError):
         _verify_science_boundary(wd, admission)
     dem.write_bytes(b'acquired raster')
-    (wd / 'dem/dem.vrt').write_text('alternate consumer')
+    original = dem.rename(wd / 'dem/other.tif')
+    dem.symlink_to(original)
+    with pytest.raises(records.ProtectedProjectError):
+        _verify_science_boundary(wd, admission)
+    dem.unlink()
+    original.rename(dem)
+    (wd / 'dem/dem.vrt').write_text('alternate raster')
     with pytest.raises(schema.AdmissionError):
         _verify_science_boundary(wd, admission)
 

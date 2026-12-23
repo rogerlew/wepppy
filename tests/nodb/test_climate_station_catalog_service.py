@@ -243,7 +243,7 @@ def test_ranked_search_defaults_only_an_unset_station(monkeypatch, method, saved
 
 
 @pytest.mark.parametrize("change", [
-    {"source": None}, {"source": "dem"}, {"source": "other"}, {"source": np.array(["dem", "usgs"])}, {"acquired_at": 0.0}, {"acquired_at": 4001.0}, {"acquired_at": True},
+    {"source": None}, {"source": "legacy"}, {"source": "other"}, {"source": np.array(["dem", "usgs"])}, {"acquired_at": 0.0}, {"acquired_at": 4001.0}, {"acquired_at": True},
     {"point": [True, 2.0]}, {"point": np.array([1.0, 2.0])},
     {"point": [1.0, 3.0]}, {"elevation_m": float("nan")}, {"elevation_m": True},
     {"monthly_inches": [1.0] * 11}, {"monthly_inches": [False] * 12},
@@ -252,8 +252,8 @@ def test_ranked_search_defaults_only_an_unset_station(monkeypatch, method, saved
 def test_station_observation_invalid_data_is_a_miss(change):
     from wepppy.nodb.core.climate_station_catalog_service import _station_observation
 
-    record = {"source": "usgs", "point": [1.0, 2.0], "acquired_at": 3999.0, "elevation_m": 20.0, "monthly_inches": [1.0] * 12}
-    assert _station_observation({**record, **change}, (1.0, 2.0), 4000.0, None) is None
+    record = {"source": "dem", "point": [1.0, 2.0], "acquired_at": 3999.0, "elevation_m": 20.0, "monthly_inches": [1.0] * 12}
+    assert _station_observation({**record, **change}, (1.0, 2.0), 4000.0, 20.0) is None
 
 
 @pytest.mark.parametrize("method", ["closest", "heuristic"])
@@ -264,7 +264,6 @@ def test_search_repairs_absent_or_malformed_previous_rows(method, monkeypatch):
     del climate._climatestation
     key = f"_{method}_stations"
     delattr(climate, key)
-    monkeypatch.setattr(cligen, "elevationquery", lambda *args: 920.0)
     monkeypatch.setattr(cligen, "get_prism_monthly_ppt", lambda *args, **kw: np.ones(12))
     search = getattr(ClimateStationCatalogService(), f"find_{method}_stations")
     expected = search(climate)

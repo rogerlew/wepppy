@@ -1,6 +1,6 @@
 # WEPPpy Microservices
 
-> Lightweight Starlette/FastAPI services for file browsing, elevation queries, and job polling within the wepppy ecosystem.
+> Lightweight Starlette/FastAPI services for file browsing and job polling within the wepppy ecosystem.
 
 > **See also:** [AGENTS.md](../../AGENTS.md) for microservices architecture, deployment topology, and Redis integration notes.
 
@@ -12,10 +12,10 @@ This directory contains lightweight microservices built with Starlette or FastAP
 - **Async-first**: Built on ASGI frameworks for high-concurrency scenarios
 - **Run-scoped**: Services operate within the context of specific WEPPcloud runs
 - **Self-contained**: Minimal dependencies; can be deployed independently
-- **Fast**: Optimized for specific tasks (file serving, elevation lookups, GDAL operations)
+- **Fast**: Optimized for specific tasks (file serving and GDAL operations)
 
 **Separation from `webservices/`:**
-- `wepppy/microservices/`: Lightweight Starlette/FastAPI services (file browsing, elevation queries, job polling)
+- `wepppy/microservices/`: Lightweight Starlette/FastAPI services (file browsing and job polling)
 - `wepppy/webservices/`: Heavier Flask/FastAPI services (climate data, raster servers, D-Tale integration)
 
 ## Services
@@ -53,30 +53,6 @@ Dedicated Starlette service for critical exact run archive downloads. It preserv
 - Supporting browser/download-client resume via single-range byte responses
 - Logging archive download bytes, duration, status, range metadata, client identity fields, and sanitized artifact identity
 
-### Elevation Query Service
-
-**File**: `elevationquery.py`
-
-Run-scoped elevation tile server that provides on-demand DEM queries for watershed delineation and analysis.
-
-**Key features:**
-- Serves elevation data from configured DEM sources
-- Emits lower_snake_case payloads with canonical error objects
-- Custom exception handlers for transparent error reporting
-- Starlette-based for high throughput
-
-**Typical usage:**
-```python
-# Called by watershed delineation modules
-response = requests.get(
-    f"http://elevationquery:8000/runs/{runid}/{config}/elevation",
-    params={"lng": -116.5, "lat": 43.2}
-)
-elevation = response.json()["elevation"]
-```
-
-**Deployment**: Runs as a separate container in Docker Compose stacks; see `docker/docker-compose.dev.yml`.
-
 ### RQ Engine Service
 
 **Package**: `rq_engine/`
@@ -106,7 +82,7 @@ and admin debugging endpoints.
 
 1. **Client request** → WEPPcloud Flask app
 2. **Flask delegates** → Microservice via internal HTTP
-3. **Microservice** processes (file I/O, GDAL, elevation lookup)
+3. **Microservice** processes (file I/O, GDAL)
 4. **Response** returned to Flask → Client
 
 ### Integration with WEPPcloud

@@ -314,7 +314,7 @@ Assumptions (historical; Phase 13 flips defaults):
 
 ### Phase 6: cursor coordinates
 
-Implementation pending. Deck hover updates longitude and latitude locally in `#mapstatus-cursor` without network requests. Clear the coordinates two seconds after leaving the map unless the cursor returns. Preserve layer labels, click handling and drilldown.
+Verified locally on Forest. Deployment pending. Deck hover updates longitude and latitude locally in `#mapstatus-cursor` without network requests. Clear the coordinates two seconds after leaving the map unless the cursor returns. Preserve layer labels, click handling and drilldown.
 
 ### Phase 7: outlet selection
 - Scope: deck `onClick` dispatches `{ latlng }` to map click handlers; outlet cursor mode submits `rq-engine/api/runs/<runid>/<config>/set-outlet`, shows temp feedback, and renders the final outlet marker from `query/outlet/`.

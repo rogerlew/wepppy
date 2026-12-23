@@ -383,7 +383,7 @@ deployment presets determine which services run on a particular host.
 | `status`, `preflight` | Go services streaming status and readiness information to clients |
 | `browse`, `download`, `dtale` | Run artifact browsing, downloads and tabular inspection |
 | `query-engine` | DuckDB-backed run analytics and MCP/API access |
-| `elevationquery`, `metquery`, `wmesque`, `wmesque2` | Elevation, meteorological and raster-data services |
+| `metquery`, `wmesque`, `wmesque2` | Meteorological and raster-data services |
 | `weppcloudr` | R-based report-rendering service |
 | `shape-converter` | Geospatial upload/conversion service |
 | CAP, profile-playback, `fcgiwrap` | Challenge verification, recorded workflow playback, and CGI support |

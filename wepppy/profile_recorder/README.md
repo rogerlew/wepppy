@@ -80,7 +80,7 @@ A FastAPI microservice that rehydrates sandboxed runs and replays captured traff
 **Playback semantics:**
 - Hydrates `profiles/<slug>/run/` snapshot into clean sandbox workspace (`/workdir/wepppy-test-engine-data/playback/runs/<sandbox_uuid>`)
 - Rewrites URLs from `/runs/<original>/` to `/runs/{playback_run_id}/`; the FastAPI service issues playback run IDs in the form `profile;;tmp;;<sandbox_uuid>` so sandbox runs stay isolated while the original ID remains available for reporting
-- Skips recorded elevation queries and jobstatus polls (replays generate fresh job IDs)
+- Skips recorded jobstatus polls (replays generate fresh job IDs)
 - Automatically rebuilds multipart form-data payloads using seed assets (landuse, SBS, CLI, ash, omni uploads)
 - Polls new job IDs until completion via `/rq-engine/api/jobinfo/<id>`, parses hierarchical job trees on failures
 - Applies 1-second delays between requests to prevent race conditions in async workflows
