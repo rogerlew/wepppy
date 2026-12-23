@@ -166,10 +166,10 @@
               </a>
             </div>
           </details>
-          <details class="wc-run-header__menu">
-            <summary class="wc-run-header__menu-button pure-button pure-button-secondary">
-              More
-            </summary>
+          {% import "header/_more_menu.htm" as more %}
+          {{ more.loading() }}
+          <details class="wc-run-header__menu" data-project-more hidden>
+            {{ more.summary() }}
             <div class="wc-run-header__menu-content">
               <label class="wc-run-header__toggle">
                 <input id="checkbox_open_links_new_tab"

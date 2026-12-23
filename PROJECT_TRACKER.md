@@ -1,3 +1,5 @@
+Closed 2026-12-23 UTC — [More menu readiness](docs/work-packages/20261223_more_menu_readiness/package.md). Forest behavior verified. All 14 themes reviewed. Rollout pending.
+
 Closed 2026-12-23 UTC — [Local terrain](docs/work-packages/20261222_local_terrain/package.md). Both elevation request paths removed locally. Rollout pending.
 
 Closed 2026-12-23 UTC — [Station search performance](docs/work-packages/20261222_station_search_performance/package.md). Forest repeat target met. First requests below target. Rollout pending.

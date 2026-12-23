@@ -210,6 +210,31 @@ def component_gallery() -> str:
             ],
         },
         {
+            "id": "wc_more_menu",
+            "label": "More menu readiness",
+            "composite_foreground": True,
+            "threshold": 4.5,
+            "pairs": [
+                {"name": "ready_text", "foreground": "#theme_lab_more summary"},
+                {"name": "disabled_text", "foreground": "#theme_lab_more button span"},
+                {"name": "loading_text", "foreground": "#theme_lab_more small"},
+                {
+                    "name": "hourglass",
+                    "foreground": "#theme_lab_more svg path",
+                    "foreground_mode": "stroke",
+                    "aa_kind": "non_text",
+                    "threshold": 3.0,
+                },
+                {
+                    "name": "disabled_border",
+                    "foreground": "#theme_lab_more button",
+                    "foreground_mode": "border",
+                    "aa_kind": "non_text",
+                    "threshold": 3.0,
+                },
+            ],
+        },
+        {
             "id": "wc_field_help",
             "label": "Helper copy vs input background",
             "threshold": 4.5,

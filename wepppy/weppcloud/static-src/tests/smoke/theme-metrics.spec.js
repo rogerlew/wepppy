@@ -169,14 +169,20 @@ test.describe('theme contrast metrics', () => {
         } else {
           document.addEventListener('DOMContentLoaded', () => applyTheme(currentTheme), { once: true });
         }
-        window.__applyThemeForPlaywright = (theme) => {
-          syncStorage(theme);
-          applyTheme(theme);
-        };
+        // The picker resets hidden catalog themes to default during DOMContentLoaded.
+        window.addEventListener('load', () => applyTheme(currentTheme), { once: true });
       }, { themeId });
 
       await themedPage.goto(themeLabUrl.toString(), { waitUntil: 'networkidle' });
       await themedPage.locator('#themeContrastTargets').waitFor({ state: 'attached' });
+
+      expect(await themedPage.locator('html').getAttribute('data-theme') || 'default').toBe(themeId);
+      const more = themedPage.locator('#theme_lab_more');
+      await expect(more.locator('summary')).toBeVisible();
+      await expect(more.locator('button')).toBeDisabled();
+      await expect(more.locator('button')).toHaveCSS('border-top-style', 'dashed');
+      await expect(more.getByText('Loading…', { exact: true })).toBeVisible();
+      await expect(more.locator('svg path')).toBeVisible();
 
       for (const target of targets) {
         const measurements = await measureTarget(themedPage, target);
@@ -200,15 +206,19 @@ test.describe('theme contrast metrics', () => {
       `Missing enforced themes in theme metrics output: ${missingEnforcedThemes.join(', ')}`
     ).toEqual([]);
 
-    const inputPairs = [
-      'text_vs_background', 'readonly_text_vs_background', 'scale_factor_map_text_vs_background',
-    ];
+    const requiredPairs = {
+      wc_input_disabled: ['text_vs_background', 'readonly_text_vs_background', 'scale_factor_map_text_vs_background'],
+      wc_more_menu: ['ready_text', 'disabled_text', 'loading_text', 'hourglass', 'disabled_border'],
+    };
     for (const themeId of themeIds) {
-      for (const pairName of inputPairs) {
-        const entry = results.find((result) => result.theme === themeId
-          && result.targetId === 'wc_input_disabled' && result.pairName === pairName);
-        expect(entry, `Missing Pure form input metric: ${themeId}/${pairName}`).toBeDefined();
-        expect(entry?.passed, `Pure form input contrast failed: ${themeId}/${pairName} ratio=${entry?.ratio}`).toBe(true);
+      for (const [targetId, pairNames] of Object.entries(requiredPairs)) {
+        for (const pairName of pairNames) {
+          const entry = results.find((result) => result.theme === themeId
+            && result.targetId === targetId && result.pairName === pairName);
+          const label = `${themeId}/${targetId}/${pairName}`;
+          expect(entry, `Missing theme metric: ${label}`).toBeDefined();
+          expect(entry?.passed, `Contrast failed: ${label} ratio=${entry?.ratio}`).toBe(true);
+        }
       }
     }
 

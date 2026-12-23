@@ -296,7 +296,7 @@ Click the **Mods** dropdown in the header and toggle a module on. A new section 
 
 ## The "More" Menu
 
-The **More** dropdown in the header provides access to project settings, utilities, and navigation. Here is what you will find:
+The **More** menu in the header contains project settings, utilities, and links. An hourglass and **Loading…** mean the menu is disabled. When the arrow appears, select **More** to open it.
 
 ### Browse
 

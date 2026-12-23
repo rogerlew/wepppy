@@ -371,6 +371,32 @@ describe("Project controller", () => {
         }));
     });
 
+    test("More becomes available only after Project wires its actions, including on reports", async () => {
+        delegateTeardowns.forEach(fn => fn());
+        jest.resetModules();
+        document.body.innerHTML = `
+            <button disabled data-project-more-loading>More…</button>
+            <details hidden data-project-more><summary>More</summary>
+                <input type="checkbox" data-project-toggle="readonly" checked>
+                <input type="checkbox" data-project-toggle="public" disabled>
+            </details>`;
+        const menu = document.querySelector("details");
+        await import("../project.js");
+        expect(menu.hidden).toBe(true);
+        const controller = window.Project.getInstance();
+        expect(document.querySelector("[data-project-more-loading]")).toBeNull();
+        expect(menu.hidden).toBe(false);
+        expect(menu.open).toBe(false);
+        expect(menu.querySelector('[data-project-toggle="public"]').disabled).toBe(true);
+        menu.querySelector("summary").click();
+        expect(window.Project.getInstance()).toBe(controller);
+        expect(menu.open).toBe(true);
+        menu.querySelector('[data-project-toggle="readonly"]').click();
+        await flushPromises();
+        expect(postJsonMock).toHaveBeenCalledTimes(1);
+        expect(postJsonMock).toHaveBeenCalledWith("tasks/set_readonly", { readonly: false });
+    });
+
     test("readonly checkbox change delegates to controller", async () => {
         const checkbox = document.querySelector('[data-project-toggle="readonly"]');
         checkbox.checked = true;
