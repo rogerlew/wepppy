@@ -2280,6 +2280,10 @@ var Project = (function () {
 
         project.set_readonly_controls(state.readonly);
 
+        // Reports also initialize Project here, without calling bootstrap.
+        dom.qsa("[data-project-more-loading]").forEach(function (button) { button.remove(); });
+        dom.qsa("[data-project-more]").forEach(function (menu) { menu.hidden = false; });
+
         project.bootstrap = function bootstrap(context) {
             var ctx = context || {};
             var controllerContext = ctx.controllers && ctx.controllers.project ? ctx.controllers.project : {};

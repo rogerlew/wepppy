@@ -19,8 +19,6 @@ On project run and report pages, **More** must be visibly and semantically disab
 
 Once ready, expose the existing closed disclosure with normal keyboard and pointer behavior. Preserve each action’s availability and permissions. Leave Mods and unrelated menus unchanged. Do not wait for maps, unrelated controllers or background jobs. Verify delayed startup and a first successful action on a rendered page.
 
-Implementation verification pending.
-
 ### Optional profile recording
 
 Apply the [recording policy](../../wepppy/profile_recorder/PROFILE_TEST_ENGINE_SPEC.md#recording-policy) before loading the shared controller bundle. Disabled pages leave WCHttp unwrapped and send no recorder events. Normal requests, errors, job polling, streams and session renewal must remain usable without a recorder. This prevents routine polling from generating additional web requests and filesystem writes.

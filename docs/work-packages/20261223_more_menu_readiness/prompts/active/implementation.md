@@ -7,8 +7,9 @@ Users must see when More can accept a selection. The browser can open a native d
 ## Progress
 
 - [x] 2026-12-23 21:35 UTC. Reproduce before the first request.
-- [ ] Review and commit the contract before implementation.
-- [ ] Implement, test and review the header behavior.
+- [x] 2026-12-23 21:36 UTC. Review and commit the contract before implementation.
+- [x] 2026-12-23 21:40 UTC. Implement, test and review the header behavior.
+- [ ] Complete broad validation.
 
 ## Surprises & Discoveries
 
@@ -32,4 +33,4 @@ Repeated initialization must preserve ready controls. Revert the paired template
 
 ## Outcomes & Retrospective
 
-Pending. The initial revision records the reproduced failure and acceptance conditions before editing code.
+The shared initialization releases both report layouts and run pages. The new tests and Forest check passed. The tracker records evidence and remaining broad validation.

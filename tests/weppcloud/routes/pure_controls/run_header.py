@@ -5,6 +5,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+from bs4 import BeautifulSoup
 from jinja2 import Environment
 
 from wepppy.nodb.core.ron import Ron, RonViewModel
@@ -23,6 +24,26 @@ def _render_signed_in_run_header(
     return jinja_env.get_template("header/_run_header_fixed.htm").render(
         user=user, current_user=user, request=_run_request(), **context
     )
+
+
+@pytest.mark.parametrize("template_name", [
+    "header/_run_header_fixed.htm", "reports/_base_report.htm", "reports/_page_container.htm",
+])
+@pytest.mark.parametrize("authenticated", [False, True])
+def test_more_menu_starts_disabled_until_project_is_ready(jinja_env, template_name, authenticated):
+    user = _template_user(authenticated=authenticated)
+    rendered = jinja_env.get_template(template_name).render(
+        user=user, current_user=user, request=_run_request(),
+    )
+    header = BeautifulSoup(rendered, "html.parser").select_one(".wc-run-header")
+    pending = header.select_one("button[data-project-more-loading][disabled]")
+    assert pending is not None and "More" in pending.get_text()
+    menu = header.select_one("details[data-project-more][hidden]")
+    assert menu is not None and not menu.has_attr("open")
+    assert menu.summary.get_text(strip=True) == "More"
+    assert "GL Dashboard" in menu.get_text()
+    assert (menu.select_one("#checkbox_ttl_disabled") is not None) is authenticated
+    assert not header.select(".wc-run-header__mods[hidden]")
 
 
 def test_run_header_hides_team_public_readonly_for_anonymous(jinja_env: Environment) -> None:
