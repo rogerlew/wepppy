@@ -98,10 +98,10 @@
           {% endif %}
         </div>
         <div class="wc-run-header__right">
-          <button type="button" class="pure-button pure-button-secondary"
-                  data-project-more-loading disabled aria-label="More options loading">More…</button>
+          {% import "header/_more_menu.htm" as more %}
+          {{ more.loading() }}
           <details class="wc-run-header__menu" data-project-more hidden>
-            <summary class="wc-run-header__menu-button pure-button pure-button-secondary">More</summary>
+            {{ more.summary() }}
             <div class="wc-run-header__menu-content">
               <label class="wc-run-header__toggle">
                 <input id="checkbox_open_links_new_tab"

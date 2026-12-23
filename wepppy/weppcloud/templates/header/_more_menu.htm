@@ -1,0 +1,14 @@
+{% macro loading(preview=false) -%}
+  <button type="button" class="pure-button pure-button-secondary wc-run-header__more"
+          {% if not preview %}data-project-more-loading{% endif %} disabled>
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"
+         fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+      <path d="M4 3h16M4 21h16M6 3v4l5 5-5 5v4M18 3v4l-5 5 5 5v4M8 7h8"/>
+    </svg>
+    <span>More <small>Loading…</small></span>
+  </button>
+{%- endmacro %}
+
+{% macro summary() -%}
+  <summary class="wc-run-header__menu-button pure-button pure-button-secondary wc-run-header__more">More</summary>
+{%- endmacro %}

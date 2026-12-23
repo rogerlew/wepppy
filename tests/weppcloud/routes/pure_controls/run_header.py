@@ -37,7 +37,8 @@ def test_more_menu_starts_disabled_until_project_is_ready(jinja_env, template_na
     )
     header = BeautifulSoup(rendered, "html.parser").select_one(".wc-run-header")
     pending = header.select_one("button[data-project-more-loading][disabled]")
-    assert pending is not None and "More" in pending.get_text()
+    assert pending is not None and pending.get_text(" ", strip=True) == "More Loading…"
+    assert pending.select_one('svg[aria-hidden="true"]') is not None
     menu = header.select_one("details[data-project-more][hidden]")
     assert menu is not None and not menu.has_attr("open")
     assert menu.summary.get_text(strip=True) == "More"

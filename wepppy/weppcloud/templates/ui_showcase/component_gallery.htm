@@ -553,6 +553,22 @@
         </article>
       </div>
       <div class="pure-u-1 pure-u-md-1-2 pure-u-lg-1-3">
+        <article class="wc-card wc-theme-lab__card" data-contrast-id="wc-more-menu">
+          <header class="wc-card__header">
+            <h3 class="wc-card__title">More menu</h3>
+            <p class="wc-card__description">Compare the ready menu with the disabled button during loading.</p>
+          </header>
+          <div id="theme_lab_more" class="wc-card__body wc-button-row">
+            {% import "header/_more_menu.htm" as more %}
+            <details class="wc-run-header__menu">
+              {{ more.summary() }}
+              <p>Project settings appear here.</p>
+            </details>
+            {{ more.loading(preview=true) }}
+          </div>
+        </article>
+      </div>
+      <div class="pure-u-1 pure-u-md-1-2 pure-u-lg-1-3">
         <article class="wc-card wc-theme-lab__card" data-contrast-id="wc-field-help">
           <header class="wc-card__header">
             <h3 class="wc-card__title">Helper copy</h3>

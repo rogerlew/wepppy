@@ -102,7 +102,7 @@ export async function measureTarget(page, target) {
     }
 
     if (sample.foreground && sample.background) {
-      ratio = computeContrast(sample.foreground, sample.background);
+      ratio = computeContrast(sample.foreground, sample.background, target.composite_foreground);
     }
 
     pairResults.push({
@@ -391,8 +391,11 @@ async function samplePairColors(page, pair) {
   }
 }
 
-export function computeContrast(foreground, background) {
-  const lumA = relativeLuminance(foreground);
+export function computeContrast(foreground, background, compositeForeground = false) {
+  // Translucent theme text is painted over its fill before luminance is measured.
+  const alpha = compositeForeground ? foreground.a ?? 1 : 1;
+  const blend = (channel) => foreground[channel] * alpha + background[channel] * (1 - alpha);
+  const lumA = relativeLuminance({ r: blend('r'), g: blend('g'), b: blend('b') });
   const lumB = relativeLuminance(background);
   const [lighter, darker] = lumA >= lumB ? [lumA, lumB] : [lumB, lumA];
   return Number(((lighter + 0.05) / (darker + 0.05)).toFixed(3));
