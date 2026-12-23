@@ -1,0 +1,28 @@
+WEPP-Forest release history through the 260430 reissue
+30 April 2026
+
+Scope and evidence
+The audited version is the second issuance of wepp_260430, commit dac3c950d8b16cc73774bf5ce2e7e11f80baac70. The keys 260430 and 260430r2 distinguish the two builds with the same filenames. The suffix r2 is an audit identifier. The first pair used a fixed-form assignment that truncated the leap-year length to 36 days in the watershed pass writer. The reissue corrected it. Its archived SHA-256 hashes begin b11c94d8 for wepp_260430 and 3b2fdd2b for wepp_260430_hill. These match the prefixes in the release record.
+
+https://github.com/wepp-in-the-woods/wepp-forest/blob/dac3c950d8b16cc73774bf5ce2e7e11f80baac70/change-log.md#L15-L16
+https://github.com/wepp-in-the-woods/wepp-forest/tree/dac3c950d8b16cc73774bf5ce2e7e11f80baac70/release
+https://www.ars.usda.gov/ARSUserFiles/50201000/WEPP/weppHistory.pdf
+https://www.ars.usda.gov/midwest-area/west-lafayette-in/national-soil-erosion-research/docs/wepp/wepp-release-notes/
+
+How to read releases.csv
+The 92 milestones include 12 antecedents, one source import, 14 selected source changes, 63 build events and two aliases. The 12 antecedents give historical context for public WEPP and Forest Service tools, including a 2014.2 file label retained in the archive. Precise source ancestry before the import remains uncertain. Build events include replacements, rebuilds and platform variants. Major is an editorial assessment of scope or consequence. The ledger groups related changes. A source entry alone makes no claim about distribution. Routine fixes, experiments and documentation updates also appear in history.csv.
+
+The canonical log reaches back to July 2022. Earlier milestones rely on source, build and archive history. Event dates use the contemporary release record where available and otherwise use the Git author date or explicit historical evidence. The event link can identify a representative code change, a packaging commit or the relevant record. It cannot establish that those exact source bytes produced a binary, especially when the log describes local build edits. The archive first records several early binaries on 23 October 2020 under labels derived from earlier source commits.
+
+Dating inherited features
+The second repository commit imported WEPP_Lake_Tahoe_5_15_2020 on 15 May 2020. The key Import marks verified presence by that date. Three older dates in those files offer development clues. The hourly water balance switch has a comment dated 15 February 2011. The original log-slope channel critical shear option has a comment dated 21 March 2016. The phosphorus and baseflow banner carries 19 July 2018. These dates do not establish publication or public availability. The four-parameter shear curve in 260430 first appears in this history on 29 September 2021 (key 57943e5), with a Linux build on 1 October (key TCR).
+
+https://github.com/wepp-in-the-woods/wepp-forest/blob/48c4be0d57cc895ef43e3cc920ae623e54839455/WEPP_Lake_Tahoe_5_15_2020/watbal.for#L237-L245
+https://github.com/wepp-in-the-woods/wepp-forest/blob/48c4be0d57cc895ef43e3cc920ae623e54839455/WEPP_Lake_Tahoe_5_15_2020/wshinp.for#L429-L440
+https://github.com/wepp-in-the-woods/wepp-forest/blob/48c4be0d57cc895ef43e3cc920ae623e54839455/WEPP_Lake_Tahoe_5_15_2020/main.for#L552
+https://github.com/wepp-in-the-woods/wepp-forest/blob/48c4be0d57cc895ef43e3cc920ae623e54839455/WEPP_Lake_Tahoe_5_15_2020/contin.for#L1082-L1105
+
+Archive checks
+history.csv includes all 264 commits reachable from the audited commit in topological order with Git author and committer dates and subject lines. Subjects summarize authors' claims. The search covered the original import directory as well as src/.
+
+release-packages.csv records 101 file additions and modifications with 74 distinct SHA-256 values computed from the archived Git blobs. To reproduce the selection, run git log dac3c950d8b16cc73774bf5ce2e7e11f80baac70 --no-renames --no-merges --raw --no-abbrev -- release. Keep direct release/wepp* binary paths and exclude notes, reports, JSON and nested files. A rename can appear as an addition. The query excludes deletions, merge-only changes, development binaries outside release/, external vendor copies and local worktree files. A repeated hash can indicate a renamed binary or a change in executable permissions. The 260414 .exe pair contains ELF headers despite the suffix. The 260429 log describes a second build while the archived pair still matches the original digests. This chronology used archived binaries and their hashes. Separate source builds and smoke tests are recorded in verification.txt.

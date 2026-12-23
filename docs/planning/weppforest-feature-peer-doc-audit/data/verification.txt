@@ -1,0 +1,18 @@
+April 30, 2026 source checks
+
+Commit dac3c950d8b16cc73774bf5ce2e7e11f80baac70
+Repository https://github.com/wepp-in-the-woods/wepp-forest
+The source build ran outside the working tree. Separate targets used Ubuntu GNU Fortran 13.3.0. The fixture used the archived p1 files and shared inputs. Reproduction from a fresh extraction directory follows.
+
+git -C /workdir/wepp-forest archive dac3c950d8b16cc73774bf5ce2e7e11f80baac70 src tests/fixtures/delicate_game_pw0/runs tools/smoke_wepp_binary_host.sh tests/test_wshpas_leap_day_guard.py | tar -xf -
+make -C src COMPILER=/usr/bin/gfortran wepp
+make -C src COMPILER=/usr/bin/gfortran wepp_hill
+for role in wepp wepp_hill
+do
+  RUNS_DIR="$PWD/tests/fixtures/delicate_game_pw0/runs" CASES=p1 bash tools/smoke_wepp_binary_host.sh "src/$role"
+done
+python3 -c "import runpy; runpy.run_path('tests/test_wshpas_leap_day_guard.py')['test_wshpas_leap_day_assignment_survives_fixed_form_truncation']()"
+
+Both source builds returned 0 with a hillslope success marker and years 1, 2 and 3. The regression function passed when invoked directly. Pytest was unavailable in the selected interpreter. The first issue's assignment truncated to 36 at column 72. The reissue retains 366 at wshpas.for line 365. The hillslope run does not test that watershed pass path. No full watershed replay, scientific calibration or equivalence claim is made. The published binaries were inspected by Git blob and digest. No build outputs are vendored.
+
+The release-history workstream inspected archives without executing a binary. The separate source checks here complement that historical review.

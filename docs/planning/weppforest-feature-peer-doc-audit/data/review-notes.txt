@@ -1,0 +1,15 @@
+Scope and adjudication through April 30, 2026
+
+The hydrology and sediment searches returned 40 and 47 selected article records. Fifteen DOIs overlap, leaving 72 articles. Candidate counts in the two search notes overlap and include unrelated acronyms. Neither can serve as a denominator for publication coverage. Journal type and exact DOI were checked for each against the Crossref endpoint in papers.csv. Title and year alone were insufficient for merging.
+
+Additional targeted terms included WEPP 9002 ksatfac, 9003 lkeff, wepp-forest conductivity, wepp_260, watershed routing and WEPP 2020.5. The direct model claims in these additional checks came from the manuals or the articles already represented. A search with no matches leaves coverage unresolved.
+
+The combined evidence register collapses duplicate DOI and feature pairs. Where one source supplied more detail, use that passage. Preserve both research IDs and reasons. Specific contributor evidence supersedes generic team membership. The strongest documented site classification was retained. H39 and S43 refer to the same two Portuguese catchments. Their common physical setting takes precedence over the earlier uncertainty. Article access is the best level available for the DOI. A Text link means a passage of that paper was reviewed, without a claim that each pairing was checked against the full manuscript.
+
+The column detail flags a conservative subset of descriptions in which an explanatory link between inputs, process and response or an operational rule was recovered. A configuration or finding can be substantive at the broader level. Absence of a mechanism mark does not establish that the complete article lacks an equation. The described count follows the wider HEC-RAS criterion. The mechanism count is a stricter sensitivity check. Use the evidence text for adjudication.
+
+Separate storm shape inputs from storm reconstruction. Storm shape experiments do not establish the eleven-point reconstruction. Distinguish baseflow generation from later integrated routing. Do not promote H33 nonlinear baseflow, generic fire scenarios or a fixed initial snow depth to evaluations of the linear reservoir, 9002 power adjustment or snow storage algorithm. For S39, the disturbed-area setting is evidence for configuration of the disturbance fraction. Its value of one does not demonstrate a partial-width test. The initial ridge height alone says nothing about decay. Table 2 of S34 identifies a modified kinematic approximation without supporting equation-level attribution.
+
+S39 shares the model banner, which persisted across different executables. The Forest label is a version clue only. The April source is the designated reference for matching claims, not an assertion that every cited paper used that source. H40 was published online March 19 before the cutoff. Date intervals preserve the precision available in the two streams.
+
+The evidence register retains short original assessments and links. No article PDF or commercial bibliographic database is redistributed.

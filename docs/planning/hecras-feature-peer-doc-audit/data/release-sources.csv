@@ -1,0 +1,104 @@
+release_keys,source,coverage,url,sha256_if_downloaded
+"1.0-beta1, 1.0-beta2, 1.0, 2.0, 3.0, 4.0",USACE HEC,PDF,https://www.hec.usace.army.mil/newsletters/HEC_Newsletter_Summer2009.pdf,5cccf702f00d42c4563c1adb428e302b49a333331aec3cb23076feefc449cfb2
+"1.0-beta1, 1.0-beta2, 1.0, 1.1",USACE HEC,PDF,https://www.hec.usace.army.mil/publications/TechnicalPapers/TP-151.pdf,f99fc35b6a8deface9fca45eec3ed4dc7f9d22378a52adf452e22f1c362680f9
+"1.1, 1.2, 2.0, 2.1",USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasum/6.2/foreword,05f18230b76d7b7a176fed18d87c8c9311465e565b779cf3868ccda58670f3a5
+1.2,National Transportation Library,Indexed PDF excerpts,https://rosap.ntl.bts.gov/view/dot/14516/dot_14516_DS1.pdf,
+2.1,University of Texas at Austin,HTML,https://caee.webhost.utexas.edu/prof/maidment/grad/tate/study/gis/GISTerm.html,2baf209725882c5ca45831c8d431eaa959c78dcf8425544b452503eecf4e2af1
+"2.2, 3.0",USACE HEC,PDF,https://www.hec.usace.army.mil/misc/files/CEIWR-HEC%20Eng%20Asst%20Summary%202017.pdf,dc7b98652e7c4e04d94bee4c6a2598b50cb1857a320f04820247f8ddd71117bd
+2.2,FEMA,Indexed PDF excerpts,https://www.fema.gov/sites/default/files/documents/fema_floodplain-modeling-manual_hec-ras-procedures-hec-2-modelers_4-2002.pdf,
+3.1,USACE HEC,PDF,https://www.hec.usace.army.mil/newsletters/HEC_Newsletter_Winter2003.pdf,f344d50f2d49b5864f494df7048d4e9cb802582e2001e9c9237e0fd63e31c710
+"3.1, 3.1.1, 3.1.2, 3.1.3",HEC notes on Scribd,Indexed release note text,https://www.scribd.com/document/616937865/HEC-RAS3-1-3-Release-Notes,
+"3.1.1, 3.1.2",FEMA,Indexed PDF excerpts,https://www.fema.gov/sites/default/files/documents/fema_hec-res_version-updates-memo-2004_08-17-2004.pdf,
+"3.1.3, 4.0-beta, 4.0",USACE HEC,PDF,https://www.hec.usace.army.mil/software/hec-ras/documentation/HEC-RAS_4.0_Release_Notes.pdf,821f849d146b6064d171edce67db6e8eb2c0b9475031571c0ec477d56e20791f
+4.1,USACE HEC,PDF,https://www.hec.usace.army.mil/software/hec-ras/documentation/HEC-RAS_4.1_Release_Notes.pdf,f8d93bc40e172656e990602127e26c977c780537bc9851789a4f621773a63e45
+4.2-alpha,The RAS Solution,HTML,https://hecrasmodel.blogspot.com/2013/04/a-preview-of-ras2d-two-dimensional.html,431cad3328aeb01351dbc10f3d12cf1e8a6ccd7f883cf6c2f9fb0e177daa6bf0
+"5.0-beta1, 5.0-beta2",The RAS Solution,HTML,https://hecrasmodel.blogspot.com/2014/05/hec-ras-50-beta-with-2d-modeling-is-out.html,a02a3af53e0f333421e3ab1819cf92e3ed7ddf89cd5179b462e6359cb8302593
+5.0-beta2,The RAS Solution,HTML,https://hecrasmodel.blogspot.com/2014/06/update-to-hec-ras-50-beta.html,0a1319b8d7f658bc97100cff0cc5784218c0a0f9d147e8ad1b1010af26a7a8a8
+5.0-beta3,The RAS Solution,HTML,https://hecrasmodel.blogspot.com/2014/10/updated-hec-ras-version-50-beta-now.html,dd0bd50b6b073d056ec6c86a3d38d1edfa0be35e0c6f195fe9825be88b4cb4d1
+"5.0-rc1, 5.0-rc2",The RAS Solution,HTML,https://hecrasmodel.blogspot.com/2015/09/new-beta-version-of-hec-ras-50.html,79d2acee992f59deb2484222d0b31b7a0ff561015bb98c217d63c708d69df425
+5.0,USACE HEC,PDF,https://www.hec.usace.army.mil/software/hec-ras/documentation/HEC-RAS%205.0%20Release%20Notes.pdf,c6c4bbaeb1094c0486865d6a7d6184616bf6d7825015a6b535f84d804efd68b0
+5.0,USACE HEC,PDF,https://www.hec.usace.army.mil/newsletters/HEC_Newsletter_Spring2016.pdf,906f1c04b6900d1f7ed4d53a6961c707b184e3d6dd2c7adfd643e3ec85d43687
+5.0.1,USACE HEC,PDF,https://www.hec.usace.army.mil/software/hec-ras/documentation/HEC-RAS%205.0.1%20Release%20Notes.pdf,2b72459508206b6aa787ff5a5b4d1ae866d0627e45cae798cfeb37fe494c9b4e
+"5.0.1, 5.0.3, 5.0.5, 5.0.7",USACE HEC,PDF,https://www.hec.usace.army.mil/software/hec-ras/documentation/HEC-RAS_5.0.7_Release_Notes.pdf,c342494dbf04371c586c060d03fcc06388d60eb55f40001bda28d70c6ab32632
+5.0.2,USACE HEC,PDF,https://www.hec.usace.army.mil/software/hec-ras/documentation/HEC-RAS%205.0.2%20Release%20Notes.pdf,3f5818835b5e8607c88c8f749b6668f604bf1b76229368b18b0dc1908af39cba
+"5.0.2, 5.0.3",USACE HEC,PDF,https://www.hec.usace.army.mil/software/hec-ras/documentation/HEC-RAS_5.0.3_Release_Notes.pdf,50062d2c0b07b5da596524d1e3da77cbb708673c812d368eb8864d2a8b88bfee
+5.0.4,USACE HEC,PDF,https://www.hec.usace.army.mil/software/hec-ras/documentation/HEC-RAS_5.0.4_Release_Notes.pdf,9c0499d6dca127483f5dbaeb607268f542a781b08e10657bd3894de26692dfdf
+5.0.5,USACE HEC,PDF,https://www.hec.usace.army.mil/software/hec-ras/documentation/HEC-RAS_5.0.5_Release%20Notes.pdf,9ab8c8eca7d9986b47d4174016cd9f909f88c3557b169d3c5f8ba0cc370399e3
+5.0.6,USACE HEC,PDF,https://www.hec.usace.army.mil/software/hec-ras/documentation/HEC-RAS_5.0.6_Release_Notes.pdf,48ce924b44d36cb42a6c4766a7a1a3ae5711c6d58834c88a8081273eb379f069
+6.0-beta,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/raski/6.0_beta,6965514cd1b1056eb38629cee91482e6b759089664a0e753dd0e47d91c692a64
+6.0-beta1u,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/raski/6.0_beta_update_1,9b28a0302f12157111e745b562d52880fc27dd02d8c8641548013bd91af57d6d
+"6.0-beta1u, 6.0-beta2",USACE HEC,PDF,https://www.hec.usace.army.mil/confluence/rasdocs/raski/files/6.0_beta_2/49250575/49251282/2/1612460647199/HEC-RAS+Issues+Fixed+for+6.0+Beta+2.pdf,7e005ed169104ca09afb50ae272ccf2ac777e72bb760fee074e23119753dd9b1
+6.0-beta2,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/raski/6.0_beta_2,29affb4ec26571a77374e56d3a8c735f435f5be60945ae4cdc0333c74d9da0bb
+"6.0-beta3, 6.0",USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/raski/6.0_beta_3,d8e73bc25ad9fb4868e541cb2dca837407e2dc58f82401c8327fe6373f8127bb
+6.0-beta3,USACE HEC,PDF,https://www.hec.usace.army.mil/confluence/rasdocs/raski/files/6.0_beta_3/54661230/54661232/1/1616534999858/HEC-RAS+Issues+Fixed+for+6.0+Beta+3.pdf,16be464995cd7b2a67f7a037cfacd65454485312074909f24544efc6cb0edc9a
+6.0,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasrn/6.0/new-features,e918eaaf949d7146067946f0cb0e4e03f3a01891f00ec409b90b0387b3935ab2
+6.1,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasrn/6.1/new-features,426a4220ab79a7f4deeb3271b0a8d8ec75d6ed0b5f7a2d9bb3953f3f70b2b39e
+6.1,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasrn/6.1/resolved-issues,338c50a83e2bbf6e774f1ec744d78e6018a19b960ab8d02713be36e63101425d
+6.2,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasrn/6.2/new-features,10db5a275d2c50fe4c288da99ea7a87ac18c2528f1b8111fabbbc6985c112fc5
+6.2,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasrn/6.2/resolved-issues,25e33135487d191dc92021d99b2c36876c67e77d525beee8016c74afd09e55f2
+6.3,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasrn/6.3/new-features,2f673aaf97c73e7091619cd7d3be34b81fed149dab887b294cfc328c9a066b28
+6.3,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasrn/6.3/resolved-issues,84022dfcd502abdf7219d8bce9b888b6b81597c411297d65878c92b1f431314a
+6.3.1,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasrn/6.3.1/new-features,cc80fccad1de663a9e30a90506c1e7d5d326292348b57d1783b12a7389d32e07
+"6.3.1, 6.3.1-installer",USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasrn/6.3.1/resolved-issues,625e0867ef3bcb5b2e5a345d0488403d46b30618e0fc4d7327fc9e0d6feaf184
+6.4,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasrn/6.4/new-features,58f276e938470cdb1e6a51e19f2557a38f41e342f1b58d79c45e5c9e0c6331d4
+6.4,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasrn/6.4/resolved-issues,f91146fda23069afc40df992ec5274a0a0b43291c1af33a19928d374b3aaefe4
+6.4.1,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasrn/6.4.1/new-features,ce0109fe7cb21fefa832123d89e6169a386d0ec443a4a069b1ac28ead37fa69a
+6.4.1,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasrn/6.4.1/resolved-issues,5b51a4719a0955778e2ff8a9bd7a3c437b2cd467053d9685e002f257d9687c60
+6.5-beta,USACE HEC,PDF,https://www.hec.usace.army.mil/software/hec-ras/documentation/HEC-RAS_Release_Notes_65_Beta.pdf,d144b811a8fdad47cf644b92f7e5319bad7a20ec9ce4b55a250b0666737189a8
+6.5-beta,HEC package register,HEC GitHub release metadata,https://github.com/HydrologicEngineeringCenter/hec-downloads/releases/tag/1.0.30,
+6.5,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasrn/6.5/new-features,0cdd59f8444f224af708c3cf1c79723f1fc8d5690df7b495c4fd03ebf584c13d
+6.5,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasrn/6.5,c11ac1adc27d4a41175f78119535ec3a4e863d92b465ae71db16f381bbcd0d52
+6.6,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasrn/6.6/new-features,81fe29388e837eb92b886a5f3dcc6c20765de8472553a992476217e44707f60f
+6.6,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasrn/6.6/resolved-issues,60883d6a7fb24601587546009fcd4cdf227fdd17ef91c280990f845756c1a194
+6.7-beta1,HEC package register,HEC GitHub release metadata,https://github.com/HydrologicEngineeringCenter/hec-downloads/releases/tag/1.0.35,
+6.7-beta1,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/hecnews/summer-2026/hec-ras-updates,9cf7254e1e0d5dc7a286cb559331bb97afe65c35f895a7ea622a796540f79fc3
+6.7-beta2,HEC package register,HEC GitHub release metadata,https://github.com/HydrologicEngineeringCenter/hec-downloads/releases/tag/1.0.36,
+"6.7-beta2, 6.7-beta5, 7.0",USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasrn/7.0/new-features,7f01d66f42a9008836fa72bed762a5c813f179af1ed050a95f9abf2113842953
+6.7-beta3,HEC package register,HEC GitHub release metadata,https://github.com/HydrologicEngineeringCenter/hec-downloads/releases/tag/1.0.37,
+"6.7-beta3, 6.7-beta4a",USACE HEC,HTML,https://www.hec.usace.army.mil/software/hec-ras/download.aspx,bb577de424b058ddc10812cb9cc35bf4a29d37191eb530c637278f16a33849f8
+6.7-beta4,HEC package register,HEC GitHub release metadata,https://github.com/HydrologicEngineeringCenter/hec-downloads/releases/tag/1.0.39,
+6.7-beta4,Antonio Cotroneo,HTML,https://antoniocotroneo.substack.com/p/hec-ras-67-beta-4,de29a7e5133db5373b8bef920604ca6443034bbb696cc2b277c9b4584ba18189
+6.7-beta4a,HEC package register,HEC GitHub release metadata,https://github.com/HydrologicEngineeringCenter/hec-downloads/releases/tag/1.0.41,
+6.7-beta5,HEC package register,HEC GitHub release metadata,https://github.com/HydrologicEngineeringCenter/hec-downloads/releases/tag/1.0.42,
+7.0,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasrn/7.0,f6b21d440f51ddb702e5d3f9963729225cc60aafe499cf23af8c62ce46afe00c
+7.0.1,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasrn/7.0.1/new-features,36adbb5f10a448d140c748d7b8b4990c8d6379b8a4da22888e8a9e28581397b9
+7.0.1,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasrn/7.0.1/resolved-issues,1ed9d5a80dc6b5d2eff8c8af8a24fe97c2c65899891343dadca76a432f9fe9a1
+7.0.2,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasrn/7.0.2/new-features,5188b78455f5b241b53f0378f816a8941fd09d513b97ebd7997efedfb38fe441
+7.0.2,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasrn/7.0.2/resolved-issues,b2e77a7959589149982e0727aa958711d7d8395774d91c909f57a5a89928b169
+"2025-alpha1, 2025-1266, 2025-1295, 2025-1323, 2025-1384, 2025-1421, 2025-1506, 2025-1576, 2025-1678, 2025-1822, 2025-2089, 2025-2889, 2025-2965, 2025-5048",USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/hecras/beta/release-notes,fc0bff9affd27b1ab34cf86b3f7fe685eae6a6dc1f9982a66848538b2508389f
+"2025-alpha1, 2025-1266, 2025-1295, 2025-1323, 2025-1384, 2025-1421, 2025-1506, 2025-1576, 2025-1678, 2025-1822, 2025-2089, 2025-2889, 2025-2965, 2025-5048",USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/hecras/beta/announcements,58cd5e4065aa90a5c7a6d147844b7e60c026f0115beb8cc9d6c0f5bf2d4ace8a
+7.0.2,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasrn/7.0.2,4a4d12ee232d1a1925cdb84cb6f4ce7337514921911ae5f485e257179871857f
+7.0.1,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasrn/7.0.1,74fe64dca67da5b61a1e86f652f80579f00a5277ca53c2678129572f7a409508
+7.0,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasrn/7.0/resolved-issues,661cf95e3f0bc8c370cc8d22083c8c51b0028365c3571fd270219f3d2dda8231
+6.6,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasrn/6.6,0829733efd96e5559a7b5e9d6d331fb6427215646ac9e0348bf8d15fd7637f6e
+6.5,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasrn/6.5/resolved-issues,54a84e44e7d8a25b4598951e566082f1d5a914810198b9c586b1bfc1a8214e1a
+6.4.1,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasrn/6.4.1,2e0834b11ca6af18a812c07dbe488e7d85cf2657a77edfd39ac4322fd25b10eb
+6.4,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasrn/6.4,f4d179518aff3e4d6b4209eb0b3fc4a7cca53005316139abf9fb3d5517189ad1
+6.3.1,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasrn/6.3.1,e112529eb35b6798aa542db02424912253eb52daadd70f5cfe6c41057a945e24
+6.3,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasrn/6.3,efa66dc724917d82bc5f6de46f42ce481df0680b4972163aa87ec4a74689913f
+6.2,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasrn/6.2,d460802c2e8fc0be195e08912cf48bc727c6735bc1c3342a71f8a8c0796a101b
+6.1,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasrn/6.1,b07773c93fe218ec559e548be9e3c8d845b5252fdc60291224e2fede8909bffa
+6.0,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasrn/6.0,a7cb38109d0bde44719c3d79796f673ab6f37182f820bbd440ae577a39458d5b
+6.0,USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/rasrn/6.0/resolved-issues,4ff8b92fe4d3409694799265c1f943d15142c825d875e89d6822131bd965d52c
+6.7-beta5,Red Mountain Engineering,HTML,https://www.redmountaineng.com/post/hec-ras-6-7-beta-5-release-notes-new-features,9f0aa5b4e39d12bc589f4aa48a20653db38434c4f39a68d7982c503ddfff7ace
+"6.6, 6.7-beta1",USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/cweyr/fy25/hec-ras-308222644.html,4003fd510937acc6695127accc2ed82ee2afc16c7191c323eb57c81f61887e79
+"6.0-beta, 6.0-beta1u, 6.0-beta2, 6.0-beta3",USACE HEC,HTML,https://www.hec.usace.army.mil/confluence/rasdocs/raski/latest,bf8b8d86e8ce93218d7c9b6c23514566e85b1c71534b361df3b0b5db3f522f81
+7.0.2,HEC package register,HEC GitHub release metadata,https://github.com/HydrologicEngineeringCenter/hec-downloads/releases/tag/1.0.48,
+7.0.1,HEC package register,HEC GitHub release metadata,https://github.com/HydrologicEngineeringCenter/hec-downloads/releases/tag/1.0.46,
+7.0,HEC package register,HEC GitHub release metadata,https://github.com/HydrologicEngineeringCenter/hec-downloads/releases/tag/1.0.45,
+2025-2889,HEC package register,HEC GitHub release metadata,https://github.com/HydrologicEngineeringCenter/hec-downloads/releases/tag/1.0.44,
+"6.6, 2025-alpha1",HEC package register,HEC GitHub release metadata,https://github.com/HydrologicEngineeringCenter/hec-downloads/releases/tag/1.0.33,
+6.5,HEC package register,HEC GitHub release metadata,https://github.com/HydrologicEngineeringCenter/hec-downloads/releases/tag/1.0.31,
+"6.4.1, 6.4",HEC package register,HEC GitHub release metadata,https://github.com/HydrologicEngineeringCenter/hec-downloads/releases/tag/1.0.28,
+"6.3.1, 6.3.1-installer",HEC package register,HEC GitHub release metadata,https://github.com/HydrologicEngineeringCenter/hec-downloads/releases/tag/1.0.26,
+6.3,HEC package register,HEC GitHub release metadata,https://github.com/HydrologicEngineeringCenter/hec-downloads/releases/tag/1.0.25,
+6.2,HEC package register,HEC GitHub release metadata,https://github.com/HydrologicEngineeringCenter/hec-downloads/releases/tag/1.0.23,
+6.1,HEC package register,HEC GitHub release metadata,https://github.com/HydrologicEngineeringCenter/hec-downloads/releases/tag/1.0.21,
+6.0,HEC package register,HEC GitHub release metadata,https://github.com/HydrologicEngineeringCenter/hec-downloads/releases/tag/1.0.20,
+6.0-beta3,HEC package register,HEC GitHub release metadata,https://github.com/HydrologicEngineeringCenter/hec-downloads/releases/tag/1.0.18,
+6.0-beta2,HEC package register,HEC GitHub release metadata,https://github.com/HydrologicEngineeringCenter/hec-downloads/releases/tag/1.0.17,
+6.0-beta1u,HEC package register,HEC GitHub release metadata,https://github.com/HydrologicEngineeringCenter/hec-downloads/releases/tag/1.0.15,
+6.0-beta,HEC package register,HEC GitHub release metadata,https://github.com/HydrologicEngineeringCenter/hec-downloads/releases/tag/1.0.14,
+5.0.7,HEC package register,HEC GitHub release metadata,https://github.com/HydrologicEngineeringCenter/hec-downloads/releases/tag/1.0.7,
+5.0.6,HEC package register,HEC GitHub release metadata,https://github.com/HydrologicEngineeringCenter/hec-downloads/releases/tag/1.0.5.0.6,
+5.0.5,HEC package register,HEC GitHub release metadata,https://github.com/HydrologicEngineeringCenter/hec-downloads/releases/tag/1.0.5.0.5,

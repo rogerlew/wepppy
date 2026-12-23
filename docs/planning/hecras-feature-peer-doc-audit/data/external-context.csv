@@ -1,0 +1,6 @@
+paper,feature,depth,role,credit,evidence
+H21,Optimization,Related,User,External study. No author matched to this feature in HEC hydraulic manual credits.,AFORAS and CLIRAS change encroachment limits externally. No evidence of an internal swarm optimizer.
+H22,Optimization,Related,User,External study. No author matched to this feature in HEC hydraulic manual credits.,The researchers wrap HEC-RAS in an external multiobjective optimizer.
+H25,Optimization,Related,User,External study. No author matched to this feature in HEC hydraulic manual credits.,A separate optimization system proposes operations. Hydraulic evaluation uses HEC-RAS.
+H04,Probabilistic inundation mapping,Related,User,External application. No match to a developer of this feature was established.,The authors use an external GLUE analysis. This cannot date an internal uncertainty feature.
+S09,Probabilistic inundation mapping,Related,User,External application. No match to a developer of this feature was established.,Uncertainty in future profiles is explored with scenarios outside the native model.

@@ -1,0 +1,16 @@
+Sediment, water quality, non-Newtonian, mapping and automation literature search
+Audit cutoff 22 December 2026. One targeted stream of the HEC-RAS feature audit.
+
+OpenAlex Works API, filters type:article, primary_location.source.type:journal, has_doi:true. Publication date ascending, 200 results per page. The title.search filter "HEC-RAS" returned 949 records. Additional title_and_abstract.search filters were:
+
+"HEC-RAS" AND (BSTEM OR SIAM OR Gibson OR cohesive OR mobile-bed OR non-Newtonian) — 50
+"HEC-RAS" AND (RASMapper OR "RAS Mapper" OR HECRASController OR "RAS controller") — 62
+"HEC-RAS" AND (QUAL2 OR "water quality" OR eutrophication OR nutrient OR "water temperature") — 146
+"HEC-RAS" AND (sedimentation OR "sediment transport") — 292
+"HEC-RAS" AND ("HEC-GeoRAS" OR "HEC GeoRAS") — 157
+
+The combined queries yielded 1,413 different DOI strings after deduplication in this stream only. Retrieval totals are candidate records, not studies reviewed in full, eligible papers or unique counts across streams. Keyword and byline screening of titles and indexed abstracts prioritized early references, implementation detail, distinct sites and feature-specific work. Additional discovery used selected author records, Crossref metadata, publisher pages, journal PDFs and web searches for GIS terrain exchange, SIAM, sluicing, debris flows and new bridge scour tools. One additional GIS record came from a direct DOI lookup. Online-first dates are used where identified. Otherwise dates follow available publisher or index metadata, including issue dates. Record dates can change as indexes update.
+
+This is a purposive sample. It may miss articles without DOIs, poorly indexed journals, methods mentioned only in full text or work using alternate names. Each record identifies the material inspected. Indexed abstracts can support a description when they give a specific deployment, comparison or mechanism. A description of setup need not establish the implementation or validate it. The journal filter is a publication-type proxy. Individual referee files were not examined. Proceedings, manuals and technical reports were excluded from journal priority. For example, the early sediment paper at https://doi.org/10.1061/40792(173)442 is a proceedings contribution.
+
+External wrappers, GIS preprocessing and research modifications count only for the native interface or behavior they expressly identify. Mobile-bed scour simulations before 7.0 do not establish prior use of the dedicated bridge scour workflow. Sluicing experiments do not by themselves identify a specific sediment gate rule. Software attribution follows explicit contribution statements when available. A user classification is provisional. It records an application for which a feature developer was not identified. Different settings require documented climate or channel contrasts. A slope contrast between surveyed streams can qualify while their load calibration remains unverified.

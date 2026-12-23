@@ -1,0 +1,265 @@
+commit,date,committed,subject,url
+05507637c5d5feeb97c3382225ee0556be76da6e,2020-05-15,2020-05-15,Initial commit,https://github.com/wepp-in-the-woods/wepp-forest/commit/05507637c5d5feeb97c3382225ee0556be76da6e
+48c4be0d57cc895ef43e3cc920ae623e54839455,2020-05-15,2020-05-15,WEPP Source codes for Lake Tahoe Interface,https://github.com/wepp-in-the-woods/wepp-forest/commit/48c4be0d57cc895ef43e3cc920ae623e54839455
+de9818d7c65b968ce663dd02004ed43ec855f044,2020-05-15,2020-05-15,Create command_line_options_for_WEPP_compilation.txt,https://github.com/wepp-in-the-woods/wepp-forest/commit/de9818d7c65b968ce663dd02004ed43ec855f044
+cbbac066a34c601f8e14d832ed0702c49e76505c,2020-07-14,2020-07-14,Bugs fix,https://github.com/wepp-in-the-woods/wepp-forest/commit/cbbac066a34c601f8e14d832ed0702c49e76505c
+74aec63f57969108a5578184e394f239444278ec,2020-08-21,2020-08-21,Update README.md,https://github.com/wepp-in-the-woods/wepp-forest/commit/74aec63f57969108a5578184e394f239444278ec
+3a9eeaa6f51085bef8037e803e711054d69abac4,2020-08-21,2020-08-21,Update infile.for,https://github.com/wepp-in-the-woods/wepp-forest/commit/3a9eeaa6f51085bef8037e803e711054d69abac4
+a48ac737c1d3b26ff8abbf3469291ab21c683fef,2020-08-21,2020-08-21,Update README.md,https://github.com/wepp-in-the-woods/wepp-forest/commit/a48ac737c1d3b26ff8abbf3469291ab21c683fef
+b727bae011d9ff8bae48ef5a46b142a38f075cac,2020-08-21,2020-08-21,Update infile.for,https://github.com/wepp-in-the-woods/wepp-forest/commit/b727bae011d9ff8bae48ef5a46b142a38f075cac
+a22ee266df8eb46fabae9921053f8074be15865a,2020-08-21,2020-08-21,Update infile.for,https://github.com/wepp-in-the-woods/wepp-forest/commit/a22ee266df8eb46fabae9921053f8074be15865a
+3b8099a49ec704a8548431f903d4f57ace0a1d06,2020-08-21,2020-08-21,Update infile.for,https://github.com/wepp-in-the-woods/wepp-forest/commit/3b8099a49ec704a8548431f903d4f57ace0a1d06
+ebb27eb1a98ec66c1ada4fb26e66ac716ddfe7a5,2020-08-24,2020-08-24,Updated WEPP-Cloud Codes,https://github.com/wepp-in-the-woods/wepp-forest/commit/ebb27eb1a98ec66c1ada4fb26e66ac716ddfe7a5
+4f63445961929d22c064e1659cde6c93a5c4a42a,2020-08-24,2020-08-24,Rename input_wepp2014.2.for to input_wepp2014.2.for.bak,https://github.com/wepp-in-the-woods/wepp-forest/commit/4f63445961929d22c064e1659cde6c93a5c4a42a
+987939cdf47a4385d2ded83b4454a71acde7d6d1,2020-08-25,2020-08-25,Update makefile,https://github.com/wepp-in-the-woods/wepp-forest/commit/987939cdf47a4385d2ded83b4454a71acde7d6d1
+617d277bb7d7b43ee875eec46275ac3767af8a49,2020-08-25,2020-08-25,g95 lib,https://github.com/wepp-in-the-woods/wepp-forest/commit/617d277bb7d7b43ee875eec46275ac3767af8a49
+72ab220168382ac8c3d29b6268aa56a13dce2b26,2020-08-25,2020-08-25,rename src,https://github.com/wepp-in-the-woods/wepp-forest/commit/72ab220168382ac8c3d29b6268aa56a13dce2b26
+c70bad57b704b0b607ee30cc251439b9bbf8d0ed,2020-08-25,2020-08-25,track files,https://github.com/wepp-in-the-woods/wepp-forest/commit/c70bad57b704b0b607ee30cc251439b9bbf8d0ed
+f1ff1db4a32686ac7c681d2f84cd163eb672851b,2020-08-25,2020-08-25,Update makefile to for g95 lib,https://github.com/wepp-in-the-woods/wepp-forest/commit/f1ff1db4a32686ac7c681d2f84cd163eb672851b
+d3279422dda0af3f48369cc4f271dd7bba897e2d,2020-08-25,2020-08-25,executable with make,https://github.com/wepp-in-the-woods/wepp-forest/commit/d3279422dda0af3f48369cc4f271dd7bba897e2d
+4a9b9f012a968eae306d08a3218dfe18dc941604,2020-08-25,2020-08-25,Update README.md,https://github.com/wepp-in-the-woods/wepp-forest/commit/4a9b9f012a968eae306d08a3218dfe18dc941604
+69dd36ba349a8533a102791dfc1dc61da2f7a042,2020-08-25,2020-08-25,Merge branch 'master' of https://github.com/rogerlew/wepp-lt,https://github.com/wepp-in-the-woods/wepp-forest/commit/69dd36ba349a8533a102791dfc1dc61da2f7a042
+347f3bdd567ddc946b71441061fa70817c452127,2020-08-25,2020-08-25,add files to build,https://github.com/wepp-in-the-woods/wepp-forest/commit/347f3bdd567ddc946b71441061fa70817c452127
+838c98c37820a1c141dcb4fd0ba2c2bb66c9afa4,2020-08-27,2020-08-27,Update README.md,https://github.com/wepp-in-the-woods/wepp-forest/commit/838c98c37820a1c141dcb4fd0ba2c2bb66c9afa4
+a4b38fc9bc65e6c20b2301d77134935dbd267dd9,2020-09-03,2020-09-03,Update makefile,https://github.com/wepp-in-the-woods/wepp-forest/commit/a4b38fc9bc65e6c20b2301d77134935dbd267dd9
+d052b316a28a86ce646aa394f8cdca3037d0284e,2020-09-04,2020-09-04,Update infile.for,https://github.com/wepp-in-the-woods/wepp-forest/commit/d052b316a28a86ce646aa394f8cdca3037d0284e
+9300f82e0aa69f369f9db5424f76fe147859d31f,2020-09-04,2020-09-04,Update cclim.inc,https://github.com/wepp-in-the-woods/wepp-forest/commit/9300f82e0aa69f369f9db5424f76fe147859d31f
+6eb1b0bd11f5427dc23cee7659f5d62d9de62a4f,2020-09-04,2020-09-04,Update stmtim.for,https://github.com/wepp-in-the-woods/wepp-forest/commit/6eb1b0bd11f5427dc23cee7659f5d62d9de62a4f
+b24afc2e6f03cca114f12b5f3b0fbcbe43d85243,2020-09-04,2020-09-04,Update snowd.for,https://github.com/wepp-in-the-woods/wepp-forest/commit/b24afc2e6f03cca114f12b5f3b0fbcbe43d85243
+f23d916ffaefd062d10b37a65482c81f446d0db5,2020-09-04,2020-09-04,Create snow.txt,https://github.com/wepp-in-the-woods/wepp-forest/commit/f23d916ffaefd062d10b37a65482c81f446d0db5
+84ca755d53116e6c1d2bcb933fc431bd0b9c6ff1,2020-09-04,2020-09-04,Update snow.txt,https://github.com/wepp-in-the-woods/wepp-forest/commit/84ca755d53116e6c1d2bcb933fc431bd0b9c6ff1
+bd16b693ecd42d7c616bd43782a2194257c3e28f,2020-09-04,2020-09-04,build with evappm.o dependencies,https://github.com/wepp-in-the-woods/wepp-forest/commit/bd16b693ecd42d7c616bd43782a2194257c3e28f
+f3459708f4368de20fb41040d030380e7e8a3318,2020-09-04,2020-09-04,Update perc.for,https://github.com/wepp-in-the-woods/wepp-forest/commit/f3459708f4368de20fb41040d030380e7e8a3318
+87fab30fdba83a0eb22ac3862777146d3b25bf14,2020-09-04,2020-09-04,Update evappm.for,https://github.com/wepp-in-the-woods/wepp-forest/commit/87fab30fdba83a0eb22ac3862777146d3b25bf14
+2e49572566c072fe8de996c3bdb663a4785efeac,2020-09-04,2020-09-04,Update evappm.for,https://github.com/wepp-in-the-woods/wepp-forest/commit/2e49572566c072fe8de996c3bdb663a4785efeac
+a7783df9059d74b82addd1a49699e0b28f8546c9,2020-09-04,2020-09-04,Update makefile,https://github.com/wepp-in-the-woods/wepp-forest/commit/a7783df9059d74b82addd1a49699e0b28f8546c9
+64bf5aa7a2ee43a4cd3776f4b6a1f2f010f39027,2020-09-04,2020-09-04,compiled with perc,https://github.com/wepp-in-the-woods/wepp-forest/commit/64bf5aa7a2ee43a4cd3776f4b6a1f2f010f39027
+e5a0a83d632161277d3767c924545cdd24f0a0f2,2020-09-10,2020-09-10,Update locate.for,https://github.com/wepp-in-the-woods/wepp-forest/commit/e5a0a83d632161277d3767c924545cdd24f0a0f2
+6c9b6cf9d2ec2e92470281bbdc4f3a887312250a,2020-09-25,2020-09-25,Breakpoint precipitation,https://github.com/wepp-in-the-woods/wepp-forest/commit/6c9b6cf9d2ec2e92470281bbdc4f3a887312250a
+de244d19e7e99e35b2d5786186d3ef6e0b59dc6b,2020-09-25,2020-09-25,new build with 1500 climate break limit,https://github.com/wepp-in-the-woods/wepp-forest/commit/de244d19e7e99e35b2d5786186d3ef6e0b59dc6b
+10dc73d0ceea201aef9d76a3e2f085ea32bf5540,2020-09-25,2020-09-25,Update README.md,https://github.com/wepp-in-the-woods/wepp-forest/commit/10dc73d0ceea201aef9d76a3e2f085ea32bf5540
+8d2129e682250dd31c9f253acbfbe131f03ae81c,2020-09-25,2020-09-25,Merge branch 'master' of https://github.com/rogerlew/wepp-lt,https://github.com/wepp-in-the-woods/wepp-forest/commit/8d2129e682250dd31c9f253acbfbe131f03ae81c
+2c68d1bf1f1a5c3caa4567d85107354618e4ad79,2020-10-23,2020-10-23,"changed hillslope limit to 9,000, channel limit to 3,000, impoundment limit to 300 and total elements to 12,300.",https://github.com/wepp-in-the-woods/wepp-forest/commit/2c68d1bf1f1a5c3caa4567d85107354618e4ad79
+49b4b2e7fbeda8ebd896b8508e1b4e5a65877fc2,2020-09-29,2020-09-29,Update README.md,https://github.com/wepp-in-the-woods/wepp-forest/commit/49b4b2e7fbeda8ebd896b8508e1b4e5a65877fc2
+5d0b5fefea4bc22ae3820848aaeef72fc8731370,2020-10-22,2020-10-22,Update pmxpln.inc,https://github.com/wepp-in-the-woods/wepp-forest/commit/5d0b5fefea4bc22ae3820848aaeef72fc8731370
+035d743552134ed11d01da6bb70a885a6c9157af,2020-10-22,2020-10-22,Update pmxelm.inc,https://github.com/wepp-in-the-woods/wepp-forest/commit/035d743552134ed11d01da6bb70a885a6c9157af
+a2b2e327ef39335b49eac326c31c6f9eba43f69a,2020-10-22,2020-10-22,Update pmxhil.inc,https://github.com/wepp-in-the-woods/wepp-forest/commit/a2b2e327ef39335b49eac326c31c6f9eba43f69a
+564679bc61eda6f63b91649d30723593743c550a,2020-10-23,2020-10-23,Merge branch 'master' of https://github.com/rogerlew/wepp-lt,https://github.com/wepp-in-the-woods/wepp-forest/commit/564679bc61eda6f63b91649d30723593743c550a
+8c6b313ef951741b68db5f4aacde38cb33fb8e64,2020-10-23,2020-10-23,"hillslope limit 9,000",https://github.com/wepp-in-the-woods/wepp-forest/commit/8c6b313ef951741b68db5f4aacde38cb33fb8e64
+d080f4597e20d0756563444fc6b57db17e2c40b0,2020-10-23,2020-10-23,release 8c6b313,https://github.com/wepp-in-the-woods/wepp-forest/commit/d080f4597e20d0756563444fc6b57db17e2c40b0
+f04243f40ac0d14d873a1af92156f7b50f28f036,2020-10-23,2020-10-23,makee release folder,https://github.com/wepp-in-the-woods/wepp-forest/commit/f04243f40ac0d14d873a1af92156f7b50f28f036
+3f7b0e3ed01ff10ddbcf2ca19ffcaef4484716ea,2020-10-23,2020-10-23,add release,https://github.com/wepp-in-the-woods/wepp-forest/commit/3f7b0e3ed01ff10ddbcf2ca19ffcaef4484716ea
+3d573d2557846439a65aaf3c0ef501a9c45f795a,2020-10-27,2020-10-27,Update pntype.inc,https://github.com/wepp-in-the-woods/wepp-forest/commit/3d573d2557846439a65aaf3c0ef501a9c45f795a
+127f75194eafd45d29d30a041428e7463aa1a5a3,2020-10-27,2020-10-27,linux build for more than 1000 iofes,https://github.com/wepp-in-the-woods/wepp-forest/commit/127f75194eafd45d29d30a041428e7463aa1a5a3
+e9c5bdf445d664432cfedafd5bb5fb5a54a4f0aa,2020-10-27,2020-10-27,"readme, binary release",https://github.com/wepp-in-the-woods/wepp-forest/commit/e9c5bdf445d664432cfedafd5bb5fb5a54a4f0aa
+66ecce321d7013d84e367c72686a4d2618eff01e,2020-10-27,2020-10-27,binary release,https://github.com/wepp-in-the-woods/wepp-forest/commit/66ecce321d7013d84e367c72686a4d2618eff01e
+2dc3eba6b37e964d45a9a5d3cbd2b3c593e7a76b,2020-10-28,2020-10-28,Increasing integer and floating point,https://github.com/wepp-in-the-woods/wepp-forest/commit/2dc3eba6b37e964d45a9a5d3cbd2b3c593e7a76b
+02a7043b7cb03438a6f24c4c95e244ffb0b406d7,2020-10-28,2020-10-28,build updated with increased format for loss,https://github.com/wepp-in-the-woods/wepp-forest/commit/02a7043b7cb03438a6f24c4c95e244ffb0b406d7
+cfa36760ececc035e26f5a6ede6f83223c5a6bb0,2020-10-28,2020-10-28,move snow.txt to in_files,https://github.com/wepp-in-the-woods/wepp-forest/commit/cfa36760ececc035e26f5a6ede6f83223c5a6bb0
+edb845acf60d6f10067b4aeea6fd009d0f97dda2,2020-10-28,2020-10-28,refactor snow to in_files. updated release and readme.,https://github.com/wepp-in-the-woods/wepp-forest/commit/edb845acf60d6f10067b4aeea6fd009d0f97dda2
+aa57a1d7853d44fe250581589198a0d9fca52972,2020-10-29,2020-10-29,"endchn.for format for hill and chn tables, disable routing related messages",https://github.com/wepp-in-the-woods/wepp-forest/commit/aa57a1d7853d44fe250581589198a0d9fca52972
+f01aa7385051d71e75eeae4d09cc26d73696cc34,2020-12-07,2020-12-07,Update README.md,https://github.com/wepp-in-the-woods/wepp-forest/commit/f01aa7385051d71e75eeae4d09cc26d73696cc34
+9b678d216ee66e13aead8742bedb3e7bbbfda442,2020-12-14,2020-12-14,Update wshdrv.for,https://github.com/wepp-in-the-woods/wepp-forest/commit/9b678d216ee66e13aead8742bedb3e7bbbfda442
+69002dc4ff34070c5826fa0b00e0922118a245a9,2020-12-14,2020-12-14,Update wshchr.for,https://github.com/wepp-in-the-woods/wepp-forest/commit/69002dc4ff34070c5826fa0b00e0922118a245a9
+dbc4b5743acf16b0c7ec8f39cd65ff8629f6d57c,2020-12-16,2020-12-16,channel order fix,https://github.com/wepp-in-the-woods/wepp-forest/commit/dbc4b5743acf16b0c7ec8f39cd65ff8629f6d57c
+b43e1c701c7f2fe43e02d1f61cd1f547a07cbe41,2020-12-16,2020-12-16,update release and readme,https://github.com/wepp-in-the-woods/wepp-forest/commit/b43e1c701c7f2fe43e02d1f61cd1f547a07cbe41
+3fb2b788bdba8fe6e516af7eea43b801a4a63b9e,2020-12-16,2020-12-16,wepp_dbc4b57,https://github.com/wepp-in-the-woods/wepp-forest/commit/3fb2b788bdba8fe6e516af7eea43b801a4a63b9e
+44352a18fbcec508bc6a02bda317ecbba8cd644c,2021-01-26,2021-01-26,Removed 'runout' output file from WEPP,https://github.com/wepp-in-the-woods/wepp-forest/commit/44352a18fbcec508bc6a02bda317ecbba8cd644c
+240636ddaf4b626b641c642f211ec8a1af8fc574,2021-01-27,2021-01-27,Year Format,https://github.com/wepp-in-the-woods/wepp-forest/commit/240636ddaf4b626b641c642f211ec8a1af8fc574
+da7e67f3652aff135678f460d9df87f4c5c2c9ea,2021-01-27,2021-01-27,Update to remove runout,https://github.com/wepp-in-the-woods/wepp-forest/commit/da7e67f3652aff135678f460d9df87f4c5c2c9ea
+b0dc61779c2bd6c14f5e4130cef0aa47ebbf1528,2021-01-27,2021-01-27,update version,https://github.com/wepp-in-the-woods/wepp-forest/commit/b0dc61779c2bd6c14f5e4130cef0aa47ebbf1528
+eba7227e18dff58ef03ef687d167bb77b2085bfe,2021-01-27,2021-01-27,Merge branch 'master' of https://github.com/rogerlew/wepp-lt,https://github.com/wepp-in-the-woods/wepp-forest/commit/eba7227e18dff58ef03ef687d167bb77b2085bfe
+6714f1c633067547bde75eae03d27aebb1ac2cbf,2021-01-28,2021-01-28,linux build element output gregorian year,https://github.com/wepp-in-the-woods/wepp-forest/commit/6714f1c633067547bde75eae03d27aebb1ac2cbf
+99f59130fa1001f2dcedf68502baa1a4005324ac,2021-01-28,2021-01-28,wepp_6714fc version,https://github.com/wepp-in-the-woods/wepp-forest/commit/99f59130fa1001f2dcedf68502baa1a4005324ac
+9b69bda6b0d6d15f2832dcbcbebfea1bb1a9c8bb,2021-02-17,2021-02-17,Breakpoint climate rain-snow partition error correction,https://github.com/wepp-in-the-woods/wepp-forest/commit/9b69bda6b0d6d15f2832dcbcbebfea1bb1a9c8bb
+070ab19e60dda635eeb830a304bf111c52e90bb9,2021-02-17,2021-02-17,Rain-snow partition correction extended,https://github.com/wepp-in-the-woods/wepp-forest/commit/070ab19e60dda635eeb830a304bf111c52e90bb9
+7b433f9e929160c0f48d3bc08acdb35b37812dc9,2021-08-04,2021-08-04,Updating 'ebe_pw0.txt' file,https://github.com/wepp-in-the-woods/wepp-forest/commit/7b433f9e929160c0f48d3bc08acdb35b37812dc9
+e15c1ce92320250e154c180cf70f49501ce3bf9e,2021-08-13,2021-08-13,Update sedout.for,https://github.com/wepp-in-the-woods/wepp-forest/commit/e15c1ce92320250e154c180cf70f49501ce3bf9e
+57943e52908b1977c9ef3d302a4ed550a01c2ac5,2021-09-29,2021-09-29,Channel critical shear vs channel slope,https://github.com/wepp-in-the-woods/wepp-forest/commit/57943e52908b1977c9ef3d302a4ed550a01c2ac5
+da205e9e27f5d43285ead48d2ee220040b4d746b,2021-10-01,2021-10-01,linux build for tcr model,https://github.com/wepp-in-the-woods/wepp-forest/commit/da205e9e27f5d43285ead48d2ee220040b4d746b
+d9bd2d2207b1675bf95ae1d0ef0943d975754441,2021-10-01,2021-10-01,Update README.md,https://github.com/wepp-in-the-woods/wepp-forest/commit/d9bd2d2207b1675bf95ae1d0ef0943d975754441
+1eb69b161c29d2e6378034f23bf30e53ad4b851c,2022-01-20,2022-01-20,Added soil saturation fraction of the top soil layer,https://github.com/wepp-in-the-woods/wepp-forest/commit/1eb69b161c29d2e6378034f23bf30e53ad4b851c
+eec395cab0f05dfffafc2ce51f3d4c0f844cf902,2022-01-20,2022-01-20,Added soil saturation fraction of the top soil layer,https://github.com/wepp-in-the-woods/wepp-forest/commit/eec395cab0f05dfffafc2ce51f3d4c0f844cf902
+a480c7aa88cec20579b0ec7188ca2e639bd5d69d,2022-01-20,2022-01-20,Added soil water content of the top soil layer,https://github.com/wepp-in-the-woods/wepp-forest/commit/a480c7aa88cec20579b0ec7188ca2e639bd5d69d
+3ddb34cde0aec26ada805cb5523d049a7bc9f93c,2022-07-19,2022-07-19,Update input.for,https://github.com/wepp-in-the-woods/wepp-forest/commit/3ddb34cde0aec26ada805cb5523d049a7bc9f93c
+189e32e8a44dd1de53654426e86b4b284834f45b,2022-07-19,2022-07-19,Ksat adjustment and switching off frost simulation,https://github.com/wepp-in-the-woods/wepp-forest/commit/189e32e8a44dd1de53654426e86b4b284834f45b
+38870ac3e5bf0f4a2dee45275ee3ec386eb94c2b,2022-07-19,2022-07-19,Updated the new soil format 9000 --> 9001,https://github.com/wepp-in-the-woods/wepp-forest/commit/38870ac3e5bf0f4a2dee45275ee3ec386eb94c2b
+a3a57cb32df754586c605cdc18bf6571de39a112,2022-08-09,2022-08-09,Added 9002 format soil with Van Genuchten parameters,https://github.com/wepp-in-the-woods/wepp-forest/commit/a3a57cb32df754586c605cdc18bf6571de39a112
+2153d5135f05417ae14083b5388778d09d6476b6,2022-08-09,2022-08-09,Commented debug lines,https://github.com/wepp-in-the-woods/wepp-forest/commit/2153d5135f05417ae14083b5388778d09d6476b6
+81fd28114dc8fd0dc37984c6837c1b740b30e831,2022-07-19,2022-07-19,linux build 9001 soils,https://github.com/wepp-in-the-woods/wepp-forest/commit/81fd28114dc8fd0dc37984c6837c1b740b30e831
+0764f22c203e7fb99dd2830a756c8599a5b505c3,2022-07-19,2022-07-19,linux build 9001 soils,https://github.com/wepp-in-the-woods/wepp-forest/commit/0764f22c203e7fb99dd2830a756c8599a5b505c3
+a42e2d2fa049969ddd7d8062464b4cfa5bcca815,2022-07-19,2022-07-19,Update README.md,https://github.com/wepp-in-the-woods/wepp-forest/commit/a42e2d2fa049969ddd7d8062464b4cfa5bcca815
+07d7ee1e34fe8c3a39da120068fab047e2f64e9b,2022-08-05,2022-08-05,Create cvgpar.inc,https://github.com/wepp-in-the-woods/wepp-forest/commit/07d7ee1e34fe8c3a39da120068fab047e2f64e9b
+dfbb185b259e63afd16fa4b220ce766189acb083,2022-08-05,2022-08-05,Update input.for for 9002 soils,https://github.com/wepp-in-the-woods/wepp-forest/commit/dfbb185b259e63afd16fa4b220ce766189acb083
+9b33b7be644aa304ae1f05dcb454e0a2ed2c43b9,2022-08-05,2022-08-05,Update makefile for 9002 soils,https://github.com/wepp-in-the-woods/wepp-forest/commit/9b33b7be644aa304ae1f05dcb454e0a2ed2c43b9
+f5fc4cb7751b2c6cbd9796e1effee4a30518bc87,2022-08-05,2022-08-05,9002 soil vg pars,https://github.com/wepp-in-the-woods/wepp-forest/commit/f5fc4cb7751b2c6cbd9796e1effee4a30518bc87
+0ce822c6303bb4063304e3dd1de6de3d80e94010,2022-08-05,2022-08-05,release with 9002 sol parsing,https://github.com/wepp-in-the-woods/wepp-forest/commit/0ce822c6303bb4063304e3dd1de6de3d80e94010
+3d791dc9ee998b2c0f1147b501cab5d4f6681d4c,2022-08-05,2022-08-05,9002 soil parsing,https://github.com/wepp-in-the-woods/wepp-forest/commit/3d791dc9ee998b2c0f1147b501cab5d4f6681d4c
+57afbc862058bbf0fcddf875900fc16264df7a0c,2022-08-05,2022-08-05,valided 9002,https://github.com/wepp-in-the-woods/wepp-forest/commit/57afbc862058bbf0fcddf875900fc16264df7a0c
+6f95048e0771771eca0fa8a5d25d3a97456fbadf,2022-08-05,2022-08-05,release,https://github.com/wepp-in-the-woods/wepp-forest/commit/6f95048e0771771eca0fa8a5d25d3a97456fbadf
+8061c7f92541bd34dae263015316488c5b95c189,2022-08-09,2022-08-09,Merge branch 'master' of https://github.com/rogerlew/wepp-lt,https://github.com/wepp-in-the-woods/wepp-forest/commit/8061c7f92541bd34dae263015316488c5b95c189
+5800970a90227fbf6a7a9ffa2bac73342b914b06,2022-08-09,2022-08-09,9002 wepp linux,https://github.com/wepp-in-the-woods/wepp-forest/commit/5800970a90227fbf6a7a9ffa2bac73342b914b06
+e62bbb95087616952ada4c2fcf0bbb49e56cd16d,2023-03-28,2023-03-28,Updated codes for 9003 format soils,https://github.com/wepp-in-the-woods/wepp-forest/commit/e62bbb95087616952ada4c2fcf0bbb49e56cd16d
+eeaed4b8bfaf677cc215a18a7ba5dddcc16f7ebc,2023-03-30,2023-03-30,linux compiled,https://github.com/wepp-in-the-woods/wepp-forest/commit/eeaed4b8bfaf677cc215a18a7ba5dddcc16f7ebc
+3bfb9ac01f3b140e4f3d25a1924385933ab219f5,2023-03-30,2023-03-30,wepp_eeaed4b,https://github.com/wepp-in-the-woods/wepp-forest/commit/3bfb9ac01f3b140e4f3d25a1924385933ab219f5
+e4cdc9303496763b6e820a6cbe29267a3ed8079f,2023-04-14,2023-04-14,Increase maximum channels to 3600,https://github.com/wepp-in-the-woods/wepp-forest/commit/e4cdc9303496763b6e820a6cbe29267a3ed8079f
+8a1b04ff6b3548aab5bcccd5232c189f7e32b590,2023-04-14,2023-04-14,rev version,https://github.com/wepp-in-the-woods/wepp-forest/commit/8a1b04ff6b3548aab5bcccd5232c189f7e32b590
+6dc40ff93a9aca762b011713a22770f557002435,2023-04-21,2023-04-21,Increase watershed size limit,https://github.com/wepp-in-the-woods/wepp-forest/commit/6dc40ff93a9aca762b011713a22770f557002435
+201e0205f3d2aa47aacadc210529cc166fdc870c,2023-04-21,2023-04-21,Increase watershed size limit,https://github.com/wepp-in-the-woods/wepp-forest/commit/201e0205f3d2aa47aacadc210529cc166fdc870c
+899ae8c6d41c6a70b8e2b996a80983f29c0b3cd3,2023-06-13,2023-06-13,Update for 9003 format soil with lower keff threshold,https://github.com/wepp-in-the-woods/wepp-forest/commit/899ae8c6d41c6a70b8e2b996a80983f29c0b3cd3
+544efb028a241200ad5d92cb2200484322cd85d5,2023-04-24,2023-04-24,wepp_201e020,https://github.com/wepp-in-the-woods/wepp-forest/commit/544efb028a241200ad5d92cb2200484322cd85d5
+c4bada2f4050a403d3525269303e43cdba9d9d3b,2023-06-13,2023-06-13,Merge branch 'master' of https://github.com/rogerlew/wepp-lt,https://github.com/wepp-in-the-woods/wepp-forest/commit/c4bada2f4050a403d3525269303e43cdba9d9d3b
+551ed646dfa1a0e9f95a53d2cc5e63ca7d2f6d03,2023-06-13,2023-06-13,remove .o from src,https://github.com/wepp-in-the-woods/wepp-forest/commit/551ed646dfa1a0e9f95a53d2cc5e63ca7d2f6d03
+050dd9df8b0d03a5e26b8f72043ddf573b83fcc6,2023-06-13,2023-06-13,release/wepp,https://github.com/wepp-in-the-woods/wepp-forest/commit/050dd9df8b0d03a5e26b8f72043ddf573b83fcc6
+0bbbdceff45768b6d77bd902ba3c34ce34cea0ab,2023-06-13,2023-06-13,version 050dd9d,https://github.com/wepp-in-the-woods/wepp-forest/commit/0bbbdceff45768b6d77bd902ba3c34ce34cea0ab
+31131a79f0f2a9e697a5419912c552173fb683fe,2023-06-13,2023-06-13,conditional for setting keff based on lkeff,https://github.com/wepp-in-the-woods/wepp-forest/commit/31131a79f0f2a9e697a5419912c552173fb683fe
+75b490a9b777f6538af8a57fc2fe0a8f3b8736ae,2023-06-13,2023-06-13,version 31131a7,https://github.com/wepp-in-the-woods/wepp-forest/commit/75b490a9b777f6538af8a57fc2fe0a8f3b8736ae
+03cb5b3fab0d5e675c0d0ecd577dca04c305999a,2023-06-22,2023-06-22,feedback for reading gwcoeff.txt and phoshorus.txt,https://github.com/wepp-in-the-woods/wepp-forest/commit/03cb5b3fab0d5e675c0d0ecd577dca04c305999a
+d45ee9271ffc0f1d01940a2b11ce2c7a12203c8e,2023-06-15,2023-06-15,Increased float number in the ebe_pw0.txt file,https://github.com/wepp-in-the-woods/wepp-forest/commit/d45ee9271ffc0f1d01940a2b11ce2c7a12203c8e
+e0bb5223c9ce12599f85a768b3f12a9f4c6bd39c,2023-06-22,2023-06-22,Merge branch 'master' of https://github.com/rogerlew/wepp-lt,https://github.com/wepp-in-the-woods/wepp-forest/commit/e0bb5223c9ce12599f85a768b3f12a9f4c6bd39c
+bc9bccbaf89eee84d18e54bea72ee4c6f307de1d,2023-06-22,2023-06-22,rev release,https://github.com/wepp-in-the-woods/wepp-forest/commit/bc9bccbaf89eee84d18e54bea72ee4c6f307de1d
+3a70d962fa05d1e920917af2a05a538da5a24045,2023-06-22,2023-06-22,version,https://github.com/wepp-in-the-woods/wepp-forest/commit/3a70d962fa05d1e920917af2a05a538da5a24045
+05cb2a3765527849e15aaaf7a3b727f5f1b7ef91,2023-09-08,2023-09-08,Update README.md,https://github.com/wepp-in-the-woods/wepp-forest/commit/05cb2a3765527849e15aaaf7a3b727f5f1b7ef91
+6e47b5a6942045fb0be1bea1358577c40a44a2dc,2024-06-06,2024-06-06,oufil.for filen length extended to 91 characters to allow for longer paths in .run files,https://github.com/wepp-in-the-woods/wepp-forest/commit/6e47b5a6942045fb0be1bea1358577c40a44a2dc
+fbc4df800f863c42fa7905e775e46d0b74bc1dc5,2024-06-06,2024-06-06,wepp_6e47b5a,https://github.com/wepp-in-the-woods/wepp-forest/commit/fbc4df800f863c42fa7905e775e46d0b74bc1dc5
+548fe073afd1b4d07eeab493e704fc24d3931e64,2024-06-06,2024-06-06,outfil.for and open.for support for 91 character paths,https://github.com/wepp-in-the-woods/wepp-forest/commit/548fe073afd1b4d07eeab493e704fc24d3931e64
+beb2a6cd268891deb241cf2f622fc00ef09ed0ba,2024-06-06,2024-06-06,wepp_548fe07,https://github.com/wepp-in-the-woods/wepp-forest/commit/beb2a6cd268891deb241cf2f622fc00ef09ed0ba
+1d7b79d90f59a1a2dd0a8424fe80ba070b512924,2025-07-02,2025-07-02,Soil saturation fraction correction,https://github.com/wepp-in-the-woods/wepp-forest/commit/1d7b79d90f59a1a2dd0a8424fe80ba070b512924
+0591efdcbd37c1dfbad4a84a503b0cbda9e7ff77,2025-03-11,2025-03-11,release notes,https://github.com/wepp-in-the-woods/wepp-forest/commit/0591efdcbd37c1dfbad4a84a503b0cbda9e7ff77
+30ae9f7a0784d771b95a321f3790fcaca85597ce,2025-03-11,2025-03-11,extend filen to 111,https://github.com/wepp-in-the-woods/wepp-forest/commit/30ae9f7a0784d771b95a321f3790fcaca85597ce
+c84d0712a5a94a4d0d6d9e0e9c801753b010183e,2025-03-11,2025-03-11,Add wepp_30ae9f7,https://github.com/wepp-in-the-woods/wepp-forest/commit/c84d0712a5a94a4d0d6d9e0e9c801753b010183e
+d941b21f0f37a4ef62e1fa2cbc7bb6f8d3a49894,2025-03-11,2025-03-11,Add wepp to release,https://github.com/wepp-in-the-woods/wepp-forest/commit/d941b21f0f37a4ef62e1fa2cbc7bb6f8d3a49894
+bcf2ac58e3ef0c8da07d6791f99089764f6ad625,2025-03-11,2025-03-11,Update cwshed.inc,https://github.com/wepp-in-the-woods/wepp-forest/commit/bcf2ac58e3ef0c8da07d6791f99089764f6ad625
+41e25b8287a72f4bac1daf4e55ded72261f15449,2025-03-11,2025-03-11,Add wepp_30ae9f7,https://github.com/wepp-in-the-woods/wepp-forest/commit/41e25b8287a72f4bac1daf4e55ded72261f15449
+726fbd5c1379ec54bdff25c82028464edb2979ac,2025-03-12,2025-03-12,increase wepp pass file name size,https://github.com/wepp-in-the-woods/wepp-forest/commit/726fbd5c1379ec54bdff25c82028464edb2979ac
+a5579978a5fad7b3766139b3225265f4f08325a3,2025-03-12,2025-03-12,watershed pass file reading with longer file names in first hillslope table,https://github.com/wepp-in-the-woods/wepp-forest/commit/a5579978a5fad7b3766139b3225265f4f08325a3
+98ac37ccd8eda0fd5635bebb01a4b226edc25749,2025-03-12,2025-03-12,watershed pass file reading with longer file names in first hillslope table,https://github.com/wepp-in-the-woods/wepp-forest/commit/98ac37ccd8eda0fd5635bebb01a4b226edc25749
+0ac3c609aa05c5ebf1387098a1d7d31eb9089b57,2025-03-12,2025-03-12,watershed pass file reading with longer file names in first hillslope table,https://github.com/wepp-in-the-woods/wepp-forest/commit/0ac3c609aa05c5ebf1387098a1d7d31eb9089b57
+11881540cbc50cea59379cbc686a94fb805a0c23,2025-03-12,2025-03-12,wepp_a557997 release,https://github.com/wepp-in-the-woods/wepp-forest/commit/11881540cbc50cea59379cbc686a94fb805a0c23
+642bca8324f0804343dfaf52d47c8ef3de73af69,2025-03-12,2025-03-12,wepp_a557997 release,https://github.com/wepp-in-the-woods/wepp-forest/commit/642bca8324f0804343dfaf52d47c8ef3de73af69
+4be075d2b3ef76e9735cd2782afbc28611c53a7c,2025-03-17,2025-03-17,apple silicon,https://github.com/wepp-in-the-woods/wepp-forest/commit/4be075d2b3ef76e9735cd2782afbc28611c53a7c
+ab829a52a3d606bf2974613e2f10a9b65fc01b10,2025-03-17,2025-03-17,Update makefile.arm64.mac,https://github.com/wepp-in-the-woods/wepp-forest/commit/ab829a52a3d606bf2974613e2f10a9b65fc01b10
+53674d8310e0aed82e3ad711fc7e325155d17b4e,2025-07-02,2025-07-02,Merge branch 'master' of https://github.com/wepp-in-the-woods/wepp-forest,https://github.com/wepp-in-the-woods/wepp-forest/commit/53674d8310e0aed82e3ad711fc7e325155d17b4e
+f885960317e7ec643baaa20533dd64918a7457d0,2025-07-02,2025-07-02,Update,https://github.com/wepp-in-the-woods/wepp-forest/commit/f885960317e7ec643baaa20533dd64918a7457d0
+cb1dd4675bb553fa0ffa839257dac750e1c99557,2025-07-02,2025-07-02,Recorrection saturation fraction,https://github.com/wepp-in-the-woods/wepp-forest/commit/cb1dd4675bb553fa0ffa839257dac750e1c99557
+15dc8d2ebf785fba32c355717bbfea7de2a8f63d,2025-07-02,2025-07-02,"Revert ""Recorrection saturation fraction""",https://github.com/wepp-in-the-woods/wepp-forest/commit/15dc8d2ebf785fba32c355717bbfea7de2a8f63d
+7c557af2eced3df289277b7087aacef3adb55263,2025-07-02,2025-07-02,"Revert ""Update""",https://github.com/wepp-in-the-woods/wepp-forest/commit/7c557af2eced3df289277b7087aacef3adb55263
+10a2a07b776d15b7b9fe9ed1b90e391088681a60,2025-07-02,2025-07-02,Updates on soil saturation percent,https://github.com/wepp-in-the-woods/wepp-forest/commit/10a2a07b776d15b7b9fe9ed1b90e391088681a60
+dcc52a6c7595f57d5de7d4517cffa50937795a9d,2025-07-02,2025-07-02,Updated soil saturation fraction,https://github.com/wepp-in-the-woods/wepp-forest/commit/dcc52a6c7595f57d5de7d4517cffa50937795a9d
+8a4d50544a349bd8b03ece116baffcbd2c5dd779,2025-07-07,2025-07-07,Merge branch 'master' of https://github.com/rogerlew/wepp-lt,https://github.com/wepp-in-the-woods/wepp-forest/commit/8a4d50544a349bd8b03ece116baffcbd2c5dd779
+73fc1b1db9aac4ccde3eddca81659150faf8ba31,2025-07-07,2025-07-07,wepp,https://github.com/wepp-in-the-woods/wepp-forest/commit/73fc1b1db9aac4ccde3eddca81659150faf8ba31
+3b461a944f5a910da1374d91debb3aefb9b06847,2025-08-02,2025-08-02,Changes to watershed dimensions,https://github.com/wepp-in-the-woods/wepp-forest/commit/3b461a944f5a910da1374d91debb3aefb9b06847
+f48e49597d93d588eec076c4ce5db9647a7ff801,2025-08-05,2025-08-05,wepp_50k,https://github.com/wepp-in-the-woods/wepp-forest/commit/f48e49597d93d588eec076c4ce5db9647a7ff801
+1272745b3843ec604100a114f887f045906cb9fe,2025-08-06,2025-08-06,set ntype and pntype to 15000 channels,https://github.com/wepp-in-the-woods/wepp-forest/commit/1272745b3843ec604100a114f887f045906cb9fe
+b08975ecf3410f093bd117f91727cb769f351402,2025-08-07,2025-08-07,wepp_50k output file revisions channel/hillslopes > i4,https://github.com/wepp-in-the-woods/wepp-forest/commit/b08975ecf3410f093bd117f91727cb769f351402
+38c05a7f3f83a421c8bc31bfb168bf4bde7315e9,2025-08-08,2025-08-08,fix line wrap in loss_pw0.txt for channel average annual table,https://github.com/wepp-in-the-woods/wepp-forest/commit/38c05a7f3f83a421c8bc31bfb168bf4bde7315e9
+f63fcf5123ff6292e00986d8c55881b90f6ad655,2025-08-08,2025-08-08,rev wepp_50k,https://github.com/wepp-in-the-woods/wepp-forest/commit/f63fcf5123ff6292e00986d8c55881b90f6ad655
+b3f12cddfb85fa84790ec44c478256b1e6aa293c,2025-08-27,2025-08-27,revise hillslope loss file output formating to avoid truncated values,https://github.com/wepp-in-the-woods/wepp-forest/commit/b3f12cddfb85fa84790ec44c478256b1e6aa293c
+08e8872a1c9835b2325c2c5a9e730842ff455d07,2025-09-15,2025-09-15,ifx 50k makefile and releae,https://github.com/wepp-in-the-woods/wepp-forest/commit/08e8872a1c9835b2325c2c5a9e730842ff455d07
+7391f25280e2da45c1d7621e9d4d5a407acb8ca0,2025-09-15,2025-09-15,.gitignore,https://github.com/wepp-in-the-woods/wepp-forest/commit/7391f25280e2da45c1d7621e9d4d5a407acb8ca0
+356f64daa23524c4d007baf07fcf94423863cf8e,2025-10-03,2025-10-03,Add hillslope optimized build alongside existing watershed binary (wepp_hill),https://github.com/wepp-in-the-woods/wepp-forest/commit/356f64daa23524c4d007baf07fcf94423863cf8e
+7255cb4403587ccba161b57fdfd12eae10d0d450,2025-10-03,2025-10-03,fix for includes dirs for hill and watershed versions,https://github.com/wepp-in-the-woods/wepp-forest/commit/7255cb4403587ccba161b57fdfd12eae10d0d450
+74ec02608106d69035fb894672420be4f6093298,2025-10-03,2025-10-03,Fix WEPP hillslope hangs under IFX build by relaxing deposition tolerance,https://github.com/wepp-in-the-woods/wepp-forest/commit/74ec02608106d69035fb894672420be4f6093298
+5ac577eaec99137b5f2904c9bbf6ef2af7faa17d,2026-03-10,2026-03-10,Partition daily runoff depth,https://github.com/wepp-in-the-woods/wepp-forest/commit/5ac577eaec99137b5f2904c9bbf6ef2af7faa17d
+3a022ae710894dc5c62add2a0d1b6e2e48bd5dd8,2026-02-11,2026-02-11,Add TSMF soil output column and saturation guard,https://github.com/wepp-in-the-woods/wepp-forest/commit/3a022ae710894dc5c62add2a0d1b6e2e48bd5dd8
+8a2950626c16b0c25dfd2a96ad35c79de3bd3bc4,2026-03-10,2026-03-10,Merge branch 'master' of https://github.com/wepp-in-the-woods/wepp-forest,https://github.com/wepp-in-the-woods/wepp-forest/commit/8a2950626c16b0c25dfd2a96ad35c79de3bd3bc4
+497def855bd50dab56b3149eb8805cc29d2d9f5c,2026-03-19,2026-03-19,Add WEPP run comparison tools,https://github.com/wepp-in-the-woods/wepp-forest/commit/497def855bd50dab56b3149eb8805cc29d2d9f5c
+cf469465fdab265d8f297258c8ef39c2b52d4a49,2026-03-19,2026-03-19,Add tests for WEPP comparison tools,https://github.com/wepp-in-the-woods/wepp-forest/commit/cf469465fdab265d8f297258c8ef39c2b52d4a49
+c54c3d81d4047c8c87819c256b6a7249099c0f59,2026-03-19,2026-03-19,Fix element output formatting and refresh oneAPI builds,https://github.com/wepp-in-the-woods/wepp-forest/commit/c54c3d81d4047c8c87819c256b6a7249099c0f59
+8e203e947a493f9de4b9673dbbc346548c9c7455,2026-03-19,2026-03-19,Add up-pedantry H5 instability fixture and save gfortran build profile,https://github.com/wepp-in-the-woods/wepp-forest/commit/8e203e947a493f9de4b9673dbbc346548c9c7455
+4a4a3f3c3779267fc6d988ff3f9ab34b0dc8da1b,2026-03-19,2026-03-19,Add dumbfounded-patentee p962 instability regression fixture,https://github.com/wepp-in-the-woods/wepp-forest/commit/4a4a3f3c3779267fc6d988ff3f9ab34b0dc8da1b
+be4cf6d90985df1fc7c570137e359efe83d8f561,2026-03-19,2026-03-19,Add pinned gfortran rebuild script and refresh 260319 binaries,https://github.com/wepp-in-the-woods/wepp-forest/commit/be4cf6d90985df1fc7c570137e359efe83d8f561
+cba381551d79ee88be2e2e7bdfaddb9ddeba0fe1,2026-03-19,2026-03-19,Default WEPP builds to gfortran and document fixture validation,https://github.com/wepp-in-the-woods/wepp-forest/commit/cba381551d79ee88be2e2e7bdfaddb9ddeba0fe1
+41dc0207b1a0e14c793563f1a5e9e96b9d0331a8,2026-03-24,2026-03-24,Widen hillslope/channel ID output fields and rebuild binaries,https://github.com/wepp-in-the-woods/wepp-forest/commit/41dc0207b1a0e14c793563f1a5e9e96b9d0331a8
+121bf42a489d693261b162dec8baa97568f499d7,2026-03-24,2026-03-24,Add agent-oriented docs playbooks and release documentation map,https://github.com/wepp-in-the-woods/wepp-forest/commit/121bf42a489d693261b162dec8baa97568f499d7
+347834c43e7f3d87d2e583f39c92970e7c381794,2026-03-24,2026-03-24,Add ELF loader compatibility gate to release docs,https://github.com/wepp-in-the-woods/wepp-forest/commit/347834c43e7f3d87d2e583f39c92970e7c381794
+72c8f611403d93cad6a757936b97b2ef8b293885,2026-03-24,2026-03-24,Add gfortran-pinned wepp_260324 build artifacts,https://github.com/wepp-in-the-woods/wepp-forest/commit/72c8f611403d93cad6a757936b97b2ef8b293885
+d6b923b5eb83aeddc3b7a5a70b926cc4f24eb062,2026-03-24,2026-03-24,Fix watershed pass metadata parsing for widened IDs,https://github.com/wepp-in-the-woods/wepp-forest/commit/d6b923b5eb83aeddc3b7a5a70b926cc4f24eb062
+67cc8ebeebe8f3a275c662e369969fbd5e4eb0a7,2026-04-05,2026-04-05,docs: split change log into dedicated file and update release references,https://github.com/wepp-in-the-woods/wepp-forest/commit/67cc8ebeebe8f3a275c662e369969fbd5e4eb0a7
+c982160f87a59683e74a5d4157b269e41834896a,2026-04-09,2026-04-09,release: wepp_260409 hydchn lower-bound table fix,https://github.com/wepp-in-the-woods/wepp-forest/commit/c982160f87a59683e74a5d4157b269e41834896a
+a54532c9392f5591676c298d5fa9417d864c28ce,2026-04-09,2026-04-09,docs: record wepp_260409 release commit hash,https://github.com/wepp-in-the-woods/wepp-forest/commit/a54532c9392f5591676c298d5fa9417d864c28ce
+7157369ff8c96d8af5b5ae57170a6dd40f4a90fc,2026-04-09,2026-04-09,Enable default FP traps in WEPP builds,https://github.com/wepp-in-the-woods/wepp-forest/commit/7157369ff8c96d8af5b5ae57170a6dd40f4a90fc
+dbbbdf25c3553d6cfa840e6a030743e20a00e434,2026-04-14,2026-04-14,Add WEPP observability protocol and watershed stability fixes,https://github.com/wepp-in-the-woods/wepp-forest/commit/dbbbdf25c3553d6cfa840e6a030743e20a00e434
+ad214df7aa63f28b9722783388de564ccea81788,2026-04-14,2026-04-14,docs: add stakeholder brief on compiler fragility,https://github.com/wepp-in-the-woods/wepp-forest/commit/ad214df7aa63f28b9722783388de564ccea81788
+a371884ba5d51eb2249f7ec0009902d915766ae3,2026-04-14,2026-04-14,Add dated release workflow and in-repo delicate-game parity fixture,https://github.com/wepp-in-the-woods/wepp-forest/commit/a371884ba5d51eb2249f7ec0009902d915766ae3
+cf8293b0c8cbe91b0908b7da86f2e85a0b8b6847,2026-04-14,2026-04-14,Update change-log entry with release commit hash,https://github.com/wepp-in-the-woods/wepp-forest/commit/cf8293b0c8cbe91b0908b7da86f2e85a0b8b6847
+9c8b0feff2ed3926a37798cb3969b75203af3215,2026-04-15,2026-04-15,windows build,https://github.com/wepp-in-the-woods/wepp-forest/commit/9c8b0feff2ed3926a37798cb3969b75203af3215
+83b0c0be6e4abddcb158939d134061abbdde09d1,2026-04-15,2026-04-15,docs: add x-platform parity campaign and LF normalization,https://github.com/wepp-in-the-woods/wepp-forest/commit/83b0c0be6e4abddcb158939d134061abbdde09d1
+eb88c57d6604185c810d8198f06f97ac6f47f8af,2026-04-17,2026-04-17,Peak flow update for irs.for,https://github.com/wepp-in-the-woods/wepp-forest/commit/eb88c57d6604185c810d8198f06f97ac6f47f8af
+098dbd5548ccbb9cedd29d80b72c5dd9de47911b,2026-04-17,2026-04-17,Release wepp_260417 and wepp_260417_hill,https://github.com/wepp-in-the-woods/wepp-forest/commit/098dbd5548ccbb9cedd29d80b72c5dd9de47911b
+52ca9f1f0a28868578901a34a83172817f8f5769,2026-04-17,2026-04-17,Document Anurag's Windows IFX build provenance,https://github.com/wepp-in-the-woods/wepp-forest/commit/52ca9f1f0a28868578901a34a83172817f8f5769
+9e0973006f5f44decada1086bfeaa9d3f7447ff5,2026-04-18,2026-04-18,Clarify peakro contour scaling comments in irs,https://github.com/wepp-in-the-woods/wepp-forest/commit/9e0973006f5f44decada1086bfeaa9d3f7447ff5
+96357a72ab9346bd0df16c5ab78f92d7f6849f5a,2026-04-18,2026-04-18,Release wepp_260418 and add p26 SIGFPE ablation fixture,https://github.com/wepp-in-the-woods/wepp-forest/commit/96357a72ab9346bd0df16c5ab78f92d7f6849f5a
+c3a082e2eee00ab010f0eb1cb33d01114bdc0216,2026-04-18,2026-04-18,Release 260418 hillslope hardening and add p325 fixture,https://github.com/wepp-in-the-woods/wepp-forest/commit/c3a082e2eee00ab010f0eb1cb33d01114bdc0216
+8ff9cc8679fa76659a45c96880d20997f928ed4b,2026-04-18,2026-04-18,Update 260418 changelog entry with release commit hash,https://github.com/wepp-in-the-woods/wepp-forest/commit/8ff9cc8679fa76659a45c96880d20997f928ed4b
+a3ec82384daa2d3fbd827ded8ed2a9d466cc79bd,2026-04-18,2026-04-18,Document non-ffpe-trap consistency note for p325 fix,https://github.com/wepp-in-the-woods/wepp-forest/commit/a3ec82384daa2d3fbd827ded8ed2a9d466cc79bd
+b171c18b9f4b984e9d3bc5d32b0b0c0cf998e73c,2026-04-19,2026-04-19,fix: guard locate bounds and add ablation investigation artifacts,https://github.com/wepp-in-the-woods/wepp-forest/commit/b171c18b9f4b984e9d3bc5d32b0b0c0cf998e73c
+c0b07c893068906f82c2a499a72f55329c6bee1e,2026-04-19,2026-04-19,Harden frost-adjacent guards and close index review findings,https://github.com/wepp-in-the-woods/wepp-forest/commit/c0b07c893068906f82c2a499a72f55329c6bee1e
+3baaea2564d2dd41f14ff354f8f65b38fdc16a04,2026-04-19,2026-04-19,Release wepp_260419 rebuild and ablation documentation updates,https://github.com/wepp-in-the-woods/wepp-forest/commit/3baaea2564d2dd41f14ff354f8f65b38fdc16a04
+51a3c9c32ce87234d8b531925985dc03925c8667,2026-04-19,2026-04-19,update stakeholder brief,https://github.com/wepp-in-the-woods/wepp-forest/commit/51a3c9c32ce87234d8b531925985dc03925c8667
+42b380343f2fcd7ae63946c8d69290c0247362ae,2026-04-19,2026-04-19,Close out wshpas campaign packages and prune bulky repro artifacts,https://github.com/wepp-in-the-woods/wepp-forest/commit/42b380343f2fcd7ae63946c8d69290c0247362ae
+38daa99ffb8f024706ac84a3e44a47a4d108b2fd,2026-04-19,2026-04-19,docs: add dry-watershed hardening to stakeholder brief,https://github.com/wepp-in-the-woods/wepp-forest/commit/38daa99ffb8f024706ac84a3e44a47a4d108b2fd
+d9bb2e877eee9fce4eeaee01b12e38a2b2742eeb,2026-04-19,2026-04-19,update docs/20260414-stakeholder-brief-compiler-fragility.md,https://github.com/wepp-in-the-woods/wepp-forest/commit/d9bb2e877eee9fce4eeaee01b12e38a2b2742eeb
+bbf813cc7125bffa135cf0c6a76cb964ddd221b1,2026-04-20,2026-04-20,Release wepp_260421 and wepp_260421_hill,https://github.com/wepp-in-the-woods/wepp-forest/commit/bbf813cc7125bffa135cf0c6a76cb964ddd221b1
+4dbb00ad9792945313fa4084e7878549f6382a30,2026-04-20,2026-04-20,Fix wepp_260421 changelog commit hash,https://github.com/wepp-in-the-woods/wepp-forest/commit/4dbb00ad9792945313fa4084e7878549f6382a30
+b3dab948d595b4c6c977c26a6a28fa4507875fec,2026-04-20,2026-04-20,Fix hill OFE bound to 20 and rebuild wepp_260421_hill,https://github.com/wepp-in-the-woods/wepp-forest/commit/b3dab948d595b4c6c977c26a6a28fa4507875fec
+b44daaa7fb91bc64a6396387ba024e0cac4786fd,2026-04-20,2026-04-20,Update wepp_260421 changelog entry with commit hash,https://github.com/wepp-in-the-woods/wepp-forest/commit/b44daaa7fb91bc64a6396387ba024e0cac4786fd
+cdf83c2908c095232a146a5ea0877da4a051134f,2026-04-20,2026-04-20,Fix saxfun SIGFPE path and close pw0 ablation campaign,https://github.com/wepp-in-the-woods/wepp-forest/commit/cdf83c2908c095232a146a5ea0877da4a051134f
+2a7de19e7f38a5c9c14e57a894a87c86ff8ac7f7,2026-04-20,2026-04-20,docs(brief): add primitive-hug saxfun frost-season fix,https://github.com/wepp-in-the-woods/wepp-forest/commit/2a7de19e7f38a5c9c14e57a894a87c86ff8ac7f7
+d10d06158e532372bf5d29d698bf9d54b0919222,2026-04-20,2026-04-20,20260420_exorbitant-affidavit_p14_sigfpe-perc-purk-watbal,https://github.com/wepp-in-the-woods/wepp-forest/commit/d10d06158e532372bf5d29d698bf9d54b0919222
+9a44f7c001cbce506ee6995688214f40963890f5,2026-04-20,2026-04-20,Release wepp_20260421 and wepp_20260421_hill,https://github.com/wepp-in-the-woods/wepp-forest/commit/9a44f7c001cbce506ee6995688214f40963890f5
+40e093a00451e9b545f04870e00466a4869b0b34,2026-04-20,2026-04-20,Add exorbitant-affidavit p14 SIGFPE ablation package,https://github.com/wepp-in-the-woods/wepp-forest/commit/40e093a00451e9b545f04870e00466a4869b0b34
+ad358d6f28c0a7f3f1226987f9c20819e1eae9f5,2026-04-20,2026-04-20,Document and annotate _hill mxplan/ntype sync contract,https://github.com/wepp-in-the-woods/wepp-forest/commit/ad358d6f28c0a7f3f1226987f9c20819e1eae9f5
+0a1c219700c5a4e441c79793e7e4aa2a9b20ffb6,2026-04-20,2026-04-20,docs(brief): add exorbitant-affidavit perc.for hillslope SIGFPE fix,https://github.com/wepp-in-the-woods/wepp-forest/commit/0a1c219700c5a4e441c79793e7e4aa2a9b20ffb6
+81dd7f952d0c5bded3cb1330b828d36e65bf3856,2026-04-20,2026-04-20,Document wepp_260421 retag to 20260421 build artifacts,https://github.com/wepp-in-the-woods/wepp-forest/commit/81dd7f952d0c5bded3cb1330b828d36e65bf3856
+078e9a831782c77ee33e587fda1df9313a201c1b,2026-04-20,2026-04-20,Release wepp_260421b with p24 wshpas SIGFPE fix,https://github.com/wepp-in-the-woods/wepp-forest/commit/078e9a831782c77ee33e587fda1df9313a201c1b
+db675e57518568776214ade53b5587192c620300,2026-04-20,2026-04-20,fix(wshpas): add guards for zero-duration runoff events in time-of-concentration calculation,https://github.com/wepp-in-the-woods/wepp-forest/commit/db675e57518568776214ade53b5587192c620300
+1c6a33b68872936a32b49fa6680c29e7cde52064,2026-04-21,2026-04-21,Add Milestone 0 generative fuzzing baseline and signature parser,https://github.com/wepp-in-the-woods/wepp-forest/commit/1c6a33b68872936a32b49fa6680c29e7cde52064
+9dbc588f68516141580f7b9df0601ce875488fc5,2026-04-21,2026-04-21,Complete Milestone 1 wrapper property work-package evidence,https://github.com/wepp-in-the-woods/wepp-forest/commit/9dbc588f68516141580f7b9df0601ce875488fc5
+e5ec18636870148f80076debe6ac9ebe0eecdf08,2026-04-21,2026-04-21,Record Milestone 2 seeded generator evidence and pilot artifacts,https://github.com/wepp-in-the-woods/wepp-forest/commit/e5ec18636870148f80076debe6ac9ebe0eecdf08
+2d6ea50e456c847b5640a3cfe9bee3db19074ea1,2026-04-21,2026-04-21,Add generative fuzzing milestones 3-5 packages and campaign evidence,https://github.com/wepp-in-the-woods/wepp-forest/commit/2d6ea50e456c847b5640a3cfe9bee3db19074ea1
+e9e28a71f20c46df780da7a292878f26a0e95904,2026-04-22,2026-04-22,fuzzing: add milestone6-7 closure artifacts and triage tooling,https://github.com/wepp-in-the-woods/wepp-forest/commit/e9e28a71f20c46df780da7a292878f26a0e95904
+d2bfb6770817ed05662256aed9d41ebfecf79c96,2026-04-22,2026-04-22,docs: add milestone8-9 fuzzing ablation execution artifacts,https://github.com/wepp-in-the-woods/wepp-forest/commit/d2bfb6770817ed05662256aed9d41ebfecf79c96
+c6ec6f1443fdee0dfd839a621397a34e32b5125b,2026-04-22,2026-04-22,update ablation protocol,https://github.com/wepp-in-the-woods/wepp-forest/commit/c6ec6f1443fdee0dfd839a621397a34e32b5125b
+9898da3e81b4ead5a27509923dbdf9280e6b6257,2026-04-22,2026-04-22,Implement LCR-03 f90 rewrites and migration header policy,https://github.com/wepp-in-the-woods/wepp-forest/commit/9898da3e81b4ead5a27509923dbdf9280e6b6257
+91b6afbf1e89fd8dabf3fc88e951812d75a3f820,2026-04-22,2026-04-22,Complete LCR-04 rewrites and close follow-ups,https://github.com/wepp-in-the-woods/wepp-forest/commit/91b6afbf1e89fd8dabf3fc88e951812d75a3f820
+5d0fbab8b33f4b8ed0f9ca38518ce0cf5836b5c3,2026-04-23,2026-04-23,Close out LCR-05 through LCR-07,https://github.com/wepp-in-the-woods/wepp-forest/commit/5d0fbab8b33f4b8ed0f9ca38518ce0cf5836b5c3
+bdb1c059f371507211fb20867c38a41572620044,2026-04-23,2026-04-23,Update stakeholder brief and refresh WEPP binaries,https://github.com/wepp-in-the-woods/wepp-forest/commit/bdb1c059f371507211fb20867c38a41572620044
+2337b78c3d7950d5fc9e5a987ac0982d12f82c08,2026-04-23,2026-04-23,docs: add milestone10 p4 ablation execution artifacts,https://github.com/wepp-in-the-woods/wepp-forest/commit/2337b78c3d7950d5fc9e5a987ac0982d12f82c08
+b8ddff91f6de1e78c3e0cf092dd15868f8dd9467,2026-04-23,2026-04-23,docs: add milestone11 evaluation hardening execution artifacts,https://github.com/wepp-in-the-woods/wepp-forest/commit/b8ddff91f6de1e78c3e0cf092dd15868f8dd9467
+8e8e8e37316e510ccc9bebcfdcf977b7bc21557c,2026-04-24,2026-04-24,docs: record milestone12 c1 gated ablation evidence,https://github.com/wepp-in-the-woods/wepp-forest/commit/8e8e8e37316e510ccc9bebcfdcf977b7bc21557c
+bb78367ca27151f30d7155644ffac87caab8b2a6,2026-04-24,2026-04-24,docs: finalize milestone12 c2 cycle and freeze trigger,https://github.com/wepp-in-the-woods/wepp-forest/commit/bb78367ca27151f30d7155644ffac87caab8b2a6
+53c2c74afda57dec9d9c242c75d3060ce8d21cb1,2026-04-24,2026-04-24,docs: note final milestone12 freeze artifact push,https://github.com/wepp-in-the-woods/wepp-forest/commit/53c2c74afda57dec9d9c242c75d3060ce8d21cb1
+d452402a367d5e2ed4705ea5c1fa7dc60f79b90d,2026-04-25,2026-04-25,Close out p258/p1319 SIGFPE ablation and build wepp_260425 release binaries,https://github.com/wepp-in-the-woods/wepp-forest/commit/d452402a367d5e2ed4705ea5c1fa7dc60f79b90d
+513dc0457251e5caf4e34332d8400f3f7cb75476,2026-04-25,2026-04-25,Update change-log for wepp_260425 release,https://github.com/wepp-in-the-woods/wepp-forest/commit/513dc0457251e5caf4e34332d8400f3f7cb75476
+a99451bb82484739fb74caf7c095a3703bd2cf19,2026-04-25,2026-04-25,docs: update stakeholder brief with revisions on compiler fragility and hydraulic calibration fixes,https://github.com/wepp-in-the-woods/wepp-forest/commit/a99451bb82484739fb74caf7c095a3703bd2cf19
+44e09670def62aac4d3ccf2451e212384221495a,2026-04-26,2026-04-26,Resolve p1408 watbal log10 SIGFPE and build wepp_260426 release binaries,https://github.com/wepp-in-the-woods/wepp-forest/commit/44e09670def62aac4d3ccf2451e212384221495a
+915d592fd65c18474bbd9c3375159d92df1cba4d,2026-04-26,2026-04-26,Update change-log for wepp_260426 release,https://github.com/wepp-in-the-woods/wepp-forest/commit/915d592fd65c18474bbd9c3375159d92df1cba4d
+599c2dfa986a10e2b48b8e9d10c4e6d2f8846c23,2026-04-26,2026-04-26,Add canonical hillslope watchlist vendoring gate,https://github.com/wepp-in-the-woods/wepp-forest/commit/599c2dfa986a10e2b48b8e9d10c4e6d2f8846c23
+9cbed3ecf92b78004458840583af3292233c2b98,2026-04-26,2026-04-26,Rebuild wepp_260426 and close p1408 ablation campaign,https://github.com/wepp-in-the-woods/wepp-forest/commit/9cbed3ecf92b78004458840583af3292233c2b98
+bdd6b54e7a85765ef3616760df8695076d66e705,2026-04-26,2026-04-26,Fill wepp_260426 changelog commit hash,https://github.com/wepp-in-the-woods/wepp-forest/commit/bdd6b54e7a85765ef3616760df8695076d66e705
+6bb872ca0501e43725439cebeac562aa96fe6de4,2026-04-26,2026-04-26,Clarify wepp_260426 release closeout in stakeholder brief,https://github.com/wepp-in-the-woods/wepp-forest/commit/6bb872ca0501e43725439cebeac562aa96fe6de4
+241b6c5f14b71b0f7cff28d0a93f568f9d15259c,2026-04-27,2026-04-27,Release wepp_260427 with traceability build flags,https://github.com/wepp-in-the-woods/wepp-forest/commit/241b6c5f14b71b0f7cff28d0a93f568f9d15259c
+362feb42772ce53f4f83e822dfcfd14cf7dfff7e,2026-04-28,2026-04-28,fix(evappm): guard etks denominator and close unveiled-grinder,https://github.com/wepp-in-the-woods/wepp-forest/commit/362feb42772ce53f4f83e822dfcfd14cf7dfff7e
+2e0f92e4c500d7eb048f6759b38f9740cd22c046,2026-04-28,2026-04-28,docs(ablation): retain audit artifacts and hold out large raw payloads,https://github.com/wepp-in-the-woods/wepp-forest/commit/2e0f92e4c500d7eb048f6759b38f9740cd22c046
+15f91dc08e1c48246c3684c668db411680a234e2,2026-04-28,2026-04-28,docs(ablation): formalize repo vs holdout artifact policy,https://github.com/wepp-in-the-woods/wepp-forest/commit/15f91dc08e1c48246c3684c668db411680a234e2
+c2d59560c2b90ab1292f97340e96d2fbc1c6e97e,2026-04-28,2026-04-28,Rename WEPP 260428 release artifacts,https://github.com/wepp-in-the-woods/wepp-forest/commit/c2d59560c2b90ab1292f97340e96d2fbc1c6e97e
+f9fb2b19687695afa517a4e656f9ae3986e6ab8e,2026-04-28,2026-04-28,Add science contract framework and ablation gates,https://github.com/wepp-in-the-woods/wepp-forest/commit/f9fb2b19687695afa517a4e656f9ae3986e6ab8e
+fb1569a64391de7ea6c4aeff9cf05e2ba2b1f0d3,2026-04-28,2026-04-28,Add ablation artifact policy gate,https://github.com/wepp-in-the-woods/wepp-forest/commit/fb1569a64391de7ea6c4aeff9cf05e2ba2b1f0d3
+e6ab202ce2d4a8645cfebe94173c7634c1b79342,2026-04-28,2026-04-28,Wire ablation artifact pre-commit gate,https://github.com/wepp-in-the-woods/wepp-forest/commit/e6ab202ce2d4a8645cfebe94173c7634c1b79342
+eae33b57a7f7098898bb58f920215d95daacf4f9,2026-04-28,2026-04-28,docs: complete milestone 15 core science contract spec set,https://github.com/wepp-in-the-woods/wepp-forest/commit/eae33b57a7f7098898bb58f920215d95daacf4f9
+21a6f23ab98a47f2bc1dbc2a157fa7bae6e6d74e,2026-04-28,2026-04-28,docs: prepare milestone16 citation backfill package,https://github.com/wepp-in-the-woods/wepp-forest/commit/21a6f23ab98a47f2bc1dbc2a157fa7bae6e6d74e
+21d04385afd868e6647add9cd460f211d57fd6cd,2026-04-28,2026-04-28,docs: execute milestone 16 citation backfill baseline,https://github.com/wepp-in-the-woods/wepp-forest/commit/21d04385afd868e6647add9cd460f211d57fd6cd
+6792b97e1bf0f1d69e278cb3be034f99e67d9060,2026-04-28,2026-04-28,tools/docs/tests: enforce milestone 17 observation pipeline,https://github.com/wepp-in-the-woods/wepp-forest/commit/6792b97e1bf0f1d69e278cb3be034f99e67d9060
+e9efacb57277736324cc7140ed0592a45f135757,2026-04-28,2026-04-28,docs: execute milestone 18 confounder channel separation,https://github.com/wepp-in-the-woods/wepp-forest/commit/e9efacb57277736324cc7140ed0592a45f135757
+da3c51e6721c4f127d9f87d8f3301ba2290d3d10,2026-04-28,2026-04-28,docs: execute milestone 19 producer-obligation preflight alignment,https://github.com/wepp-in-the-woods/wepp-forest/commit/da3c51e6721c4f127d9f87d8f3301ba2290d3d10
+1cd642ad111aafd26abaf4a8589c5a69e4be7097,2026-04-28,2026-04-28,docs: finalize M20 re-gate chain and M21 GO launch mapping,https://github.com/wepp-in-the-woods/wepp-forest/commit/1cd642ad111aafd26abaf4a8589c5a69e4be7097
+dafc798e57ca3df259f56c983da96de1aa6b69f4,2026-04-28,2026-04-28,docs: publish M21 cycle A P4 execution and verdict artifacts,https://github.com/wepp-in-the-woods/wepp-forest/commit/dafc798e57ca3df259f56c983da96de1aa6b69f4
+67f7432fcde23eea4cffa8b5fd8701ce359fdd31,2026-04-29,2026-04-29,milestone 21 diagnostics and governance refresh,https://github.com/wepp-in-the-woods/wepp-forest/commit/67f7432fcde23eea4cffa8b5fd8701ce359fdd31
+d0b3e77ebaca84e05952160e4986f6f6af2b5af3,2026-04-29,2026-04-29,m22-s003 diagnostic attribution execution and evidence,https://github.com/wepp-in-the-woods/wepp-forest/commit/d0b3e77ebaca84e05952160e4986f6f6af2b5af3
+1bcf53ed533ee83aa8b7be24a5c1f401068c2c39,2026-04-29,2026-04-29,Emit optional WAT storage terms,https://github.com/wepp-in-the-woods/wepp-forest/commit/1bcf53ed533ee83aa8b7be24a5c1f401068c2c39
+ea7123e7f135f14b461fa4de6b4c1c9dd3f9793e,2026-04-29,2026-04-29,m22-s004 diagnostic attribution execution and package,https://github.com/wepp-in-the-woods/wepp-forest/commit/ea7123e7f135f14b461fa4de6b4c1c9dd3f9793e
+e978759793cf3f37bba5fa1a9bc7a8255e932b12,2026-04-29,2026-04-29,Release wepp_260429,https://github.com/wepp-in-the-woods/wepp-forest/commit/e978759793cf3f37bba5fa1a9bc7a8255e932b12
+6084c2605484c99ebc637c56818f5d3d2e2d7028,2026-04-30,2026-04-30,Fix observe hot-path overhead and refresh wepp_260429 changelog,https://github.com/wepp-in-the-woods/wepp-forest/commit/6084c2605484c99ebc637c56818f5d3d2e2d7028
+200291072eb9d2dad86739c9aee284688f28ae6d,2026-04-30,2026-04-30,Apply Gregorian leap-year rules with centurial day-366 tolerance,https://github.com/wepp-in-the-woods/wepp-forest/commit/200291072eb9d2dad86739c9aee284688f28ae6d
+dac3c950d8b16cc73774bf5ce2e7e11f80baac70,2026-04-30,2026-04-30,Fix wshpas leap-day truncation and re-release wepp_260430,https://github.com/wepp-in-the-woods/wepp-forest/commit/dac3c950d8b16cc73774bf5ce2e7e11f80baac70
