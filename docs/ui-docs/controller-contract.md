@@ -13,6 +13,14 @@
 
 Keep every otherwise accessible user-facing page loadable when an optional feature or saved setting is absent, stale or invalid. Keep unaffected controls and results usable. Handle the specific failure at the affected control, explain how to correct it and preserve saved data on read. Reject operations that require invalid inputs until corrected. Never hide unexpected errors, bypass authorization or project integrity checks, or silently substitute modeling inputs to make rendering succeed. Test the actual rendering boundary with persisted state, including supported legacy and malformed values.
 
+### More menu readiness
+
+On project run and report pages, **More** must be visibly and semantically disabled from first render. Prevent pointer and keyboard access to its actions until the Project controller has installed its handlers and applied initial control state. An early selection could otherwise appear saved without sending a request. If Project cannot initialize, keep More disabled and preserve unrelated content and existing diagnostics.
+
+Once ready, expose the existing closed disclosure with normal keyboard and pointer behavior. Preserve each action’s availability and permissions. Leave Mods and unrelated menus unchanged. Do not wait for maps, unrelated controllers or background jobs. Verify delayed startup and a first successful action on a rendered page.
+
+Implementation verification pending.
+
 ### Optional profile recording
 
 Apply the [recording policy](../../wepppy/profile_recorder/PROFILE_TEST_ENGINE_SPEC.md#recording-policy) before loading the shared controller bundle. Disabled pages leave WCHttp unwrapped and send no recorder events. Normal requests, errors, job polling, streams and session renewal must remain usable without a recorder. This prevents routine polling from generating additional web requests and filesystem writes.
