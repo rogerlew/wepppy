@@ -23,6 +23,16 @@
   - Geneva Storm Measure vs Intensity SVG marker specimens covering every series marker class and every duration label used by the report chart.
 - Each specimen uses Pure macros so markup stays in sync with `control-components.md`.
 
+### More menu readiness
+
+Render the [More disclosure and its disabled loading button](controller-contract.md#more-menu-readiness)
+from the header macros side by side. A subtle change in fill and an ellipsis
+were easy to miss. Keep the loading message and hourglass visible without
+relying on color. In every catalog theme, including hidden themes, require
+the `wc_more_menu` target to meet 4.5:1 for both labels and the loading
+message, and 3:1 for the hourglass and dashed border against the button fill.
+These are project readability targets for the disabled state.
+
 ### Disabled and read-only field regression
 
 The `wc_input_disabled` target must render inside `.pure-form`, using the
