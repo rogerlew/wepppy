@@ -283,7 +283,7 @@ These are `ui_exposed=False` in the current catalog and are primarily system/con
 
 ## Station Selection Mode
 
-Choose a ranking method to see recommended stations. When you reopen a project with a ranking method selected, the station list refreshes once. The first recommendation becomes the initial selection if no station is saved. Changing the ranking or reopening the project keeps your saved choice. To use a different station, select it in the **Station** list. If the saved station is unavailable, choose a replacement before building climate.
+Choose a ranking method to see recommended stations. Switching back to a ranking method in the same tab can reuse its list. Changing the station or dataset clears those lists. Reload the page to see changes made in another tab. The first recommendation becomes the initial selection if no station is saved. Changing the ranking or reopening the project keeps your saved choice. To use a different station, select it in the **Station** list. If the saved station is unavailable, choose a replacement before building climate.
 
 For an earlier run, check the station name and parameter filename in the header of `climate/wepp.cli` or a hillslope file such as `wepp/runs/p1.cli`. An older project may show a different station today. Changing the selection leaves existing files intact until you rebuild.
 

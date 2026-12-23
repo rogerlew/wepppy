@@ -1,4 +1,4 @@
-Active 2026-12-23 UTC — [Climate station list caching](docs/work-packages/20261222_climate_station_cache/package.md). Forest validation.
+Closed 2026-12-23 UTC — [Climate station list caching](docs/work-packages/20261222_climate_station_cache/package.md). Verified on Forest. Rollout pending.
 
 Closed 2026-12-23 UTC — [Opt-in recording on wepp1](docs/work-packages/20261222_wepp1_recorder/package.md). Verified locally. Rollout pending.
 

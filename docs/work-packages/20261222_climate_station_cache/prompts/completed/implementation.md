@@ -7,8 +7,8 @@ A person switching from Distance to Multi-factor ranking and back should wait fo
 ## Progress
 
 - [x] 2026-12-23 01:41 UTC. Traced ranking, selection, browser events and server behavior.
-- [ ] Review and commit the station contract before changing implementation.
-- [ ] Exercise both methods, invalidation and request races on Forest. Record results and update the tuning guide.
+- [x] 2026-12-23 01:43 UTC. Review and commit the station contract before changing implementation.
+- [x] 2026-12-23 01:49 UTC. Exercise both methods, invalidation and request races on Forest. Record results and update the tuning guide.
 
 ## Surprises & Discoveries
 
@@ -24,4 +24,4 @@ First record two independent contract reviews and commit the accepted domain ame
 
 ## Outcomes & Retrospective
 
-Review pending. Production deployment and measurement are separate.
+Regression tests and Chromium confirmed one GET per eligible method across eight switches, with all eight writes preserved. The tracker records test counts. The cache is confined to the open page. Production deployment and measurement are separate.

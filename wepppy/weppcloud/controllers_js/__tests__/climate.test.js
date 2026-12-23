@@ -256,6 +256,7 @@ describe("Climate controller", () => {
     afterEach(() => {
         jest.clearAllMocks();
         delete window.runid;
+        delete window.runContext;
         delete global.WCHttp;
         delete global.controlBase;
         delete global.StatusStream;
@@ -651,6 +652,164 @@ describe("Climate controller", () => {
             expect.objectContaining({ form: expect.any(HTMLFormElement) })
         );
         expect(handler).toHaveBeenCalledWith({ state: true });
+    });
+
+    const savedList = "<option value='D'>Dayton</option><option value='W' selected>Walla Walla</option>";
+
+    function stationReads() {
+        return requestMock.mock.calls.map(([url]) => url).filter(url => url.endsWith("_stations/"));
+    }
+
+    function serveRankings() {
+        requestMock.mockImplementation(url => Promise.resolve({
+            body: url.endsWith("_stations/") ? savedList.replace("Dayton", url) : ""
+        }));
+    }
+
+    test("switching methods reuses both rankings and still posts each mode", async () => {
+        serveRankings();
+        const loaded = jest.fn();
+        climate.events.on("climate:station:list:loaded", loaded);
+        for (const mode of [0, 1, 0, 1]) {
+            await climate.setStationMode(mode);
+            expect(climate.stationSelect.value).toBe("W");
+            expect(climate.stationSelect.options[0].text).toBe(mode ? "view/heuristic_stations/" : "view/closest_stations/");
+        }
+        expect(stationReads()).toEqual(["view/closest_stations/", "view/heuristic_stations/"]);
+        expect(postJsonMock.mock.calls.map(([, payload]) => payload.mode)).toEqual([0, 1, 0, 1]);
+        expect(loaded).toHaveBeenCalledTimes(4);
+        climate.refreshStationSelection();
+        expect(stationReads()).toHaveLength(3);
+    });
+
+    test.each([0, 1])("simultaneous reads for mode %i share one request and completion", async mode => {
+        let finish;
+        const loaded = jest.fn();
+        climate.events.on("climate:station:list:loaded", loaded);
+        requestMock.mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }));
+        climate.setStationMode(mode, { silent: true });
+        climate.refreshStationSelection();
+        expect(stationReads()).toHaveLength(1);
+        finish({ body: savedList });
+        await Promise.resolve();
+        expect(climate.stationSelect.value).toBe("W");
+        expect(loaded).toHaveBeenCalledTimes(1);
+    });
+
+    test("an empty result preserves the selection and allows retry", async () => {
+        const loaded = jest.fn();
+        climate.events.on("climate:station:list:loaded", loaded);
+        requestMock.mockResolvedValueOnce({ body: "" });
+        await climate.setStationMode(0, { silent: true });
+        expect(loaded).toHaveBeenCalledTimes(1);
+        expect(climate.stationSelect.value).toBe("STA-1");
+        await climate.setStationMode(0);
+        expect(stationReads()).toHaveLength(2);
+    });
+
+    test.each([
+        "<option value='W' selected>Walla Walla (saved station)</option>",
+        "<option value='D'>Dayton</option><option value='W'>Walla Walla</option>",
+        "<option value='D'>Dayton</option><option value='' selected disabled>Unavailable</option>"
+    ])("unconfirmed rankings are retried (%s)", async body => {
+        requestMock.mockImplementationOnce(() => Promise.resolve({ body }));
+        await climate.setStationMode(0, { silent: true });
+        await climate.setStationMode(0);
+        expect(stationReads()).toHaveLength(2);
+    });
+
+    test("a failed search is reported and retried", async () => {
+        requestMock.mockRejectedValueOnce(new Error("station lookup failed"));
+        await climate.setStationMode(1, { silent: true });
+        await Promise.resolve();
+        expect(controlBaseInstance.pushResponseStacktrace).toHaveBeenCalledTimes(1);
+        await climate.setStationMode(1);
+        expect(stationReads()).toHaveLength(2);
+    });
+
+    test.each(["BUILD_CHANNELS_TASK_COMPLETED", "SET_OUTLET_TASK_COMPLETED",
+        "BUILD_SUBCATCHMENTS_TASK_COMPLETED", "WATERSHED_ABSTRACTION_TASK_COMPLETED"
+    ])("%s invalidates both rankings", async eventName => {
+        serveRankings();
+        await climate.setStationMode(0);
+        await climate.setStationMode(1);
+        document.dispatchEvent(new CustomEvent(eventName, { detail: { event: eventName } }));
+        await climate.setStationMode(0);
+        await climate.setStationMode(1);
+        expect(stationReads()).toHaveLength(4);
+    });
+
+    test("restoring an outlet and old job results leaves the initial ranking intact", async () => {
+        let finish;
+        requestMock.mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }));
+        climate.setStationMode(1, { silent: true });
+        window.runContext = { jobIds: { build_subcatchments_and_abstract_watershed_rq: "old" },
+            controllers: { climate: { job_id: "old-climate" } } };
+        const detail = { source: "poll", job_id: "old", status: { ended_at: "2010-01-01T00:00:00Z" } };
+        document.dispatchEvent(new CustomEvent("SET_OUTLET_TASK_COMPLETED"));
+        document.dispatchEvent(new CustomEvent("WATERSHED_ABSTRACTION_TASK_COMPLETED", { detail }));
+        climate.triggerEvent("CLIMATE_BUILD_TASK_COMPLETED", { ...detail, job_id: "old-climate" });
+        finish({ body: savedList });
+        await Promise.resolve();
+        expect(climate.stationSelect.value).toBe("W");
+        await climate.setStationMode(1);
+        expect(stationReads()).toHaveLength(1);
+    });
+
+    test("a climate build invalidates a finished list with an off-list saved station", async () => {
+        requestMock.mockResolvedValueOnce({ body: savedList.replace("Walla Walla", "Off-list (saved station)") });
+        await climate.setStationMode(0, { silent: true });
+        await climate.setStationMode(0);
+        expect(stationReads()).toHaveLength(1);
+        expect(climate.stationSelect.selectedOptions[0].text).toBe("Off-list (saved station)");
+        climate.triggerEvent("CLIMATE_BUILD_TASK_COMPLETED", { job_id: "new" });
+        await climate.setStationMode(0);
+        expect(stationReads()).toHaveLength(2);
+    });
+
+    test("a changed selection cannot be replaced by a cached list", async () => {
+        serveRankings();
+        await climate.setStationMode(0);
+        climate.stationSelect.value = "D";
+        await climate.setStationMode(0);
+        expect(stationReads()).toHaveLength(2);
+    });
+
+    test.each(["resolve", "reject"])("an invalidated lookup cannot replace or evict its successor on %s", async result => {
+        serveRankings();
+        let finish;
+        requestMock.mockImplementationOnce(() => new Promise((resolve, reject) => {
+            finish = result === "resolve" ? () => resolve({ body: savedList.replace("Walla Walla", "stale") })
+                : () => reject(new Error("old failure"));
+        }));
+        climate.setStationMode(1, { silent: true });
+        climate.applyDataset("dataset_b", { skipStationRefresh: true });
+        await climate.setStationMode(1);
+        finish();
+        await Promise.resolve();
+        await climate.setStationMode(1);
+        expect(stationReads()).toHaveLength(2);
+        expect(climate.stationSelect.textContent).toContain("Walla Walla");
+        expect(controlBaseInstance.pushResponseStacktrace).not.toHaveBeenCalled();
+    });
+
+    test("station edits discard old lists and defer a new ranking until the save completes", async () => {
+        serveRankings();
+        await climate.setStationMode(0);
+        await climate.setStationMode(1);
+        let finish;
+        postJsonMock.mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }));
+        climate.stationSelect.value = "D";
+        climate.setStation("D");
+        await climate.setStationMode(0);
+        expect(stationReads()).toHaveLength(2);
+        requestMock.mockImplementation(url => Promise.resolve({
+            body: url.endsWith("_stations/") ? "<option value='W'>Walla Walla</option><option value='D' selected>Dayton</option>" : ""
+        }));
+        finish({ body: {} });
+        await new Promise(resolve => setTimeout(resolve, 0));
+        expect(stationReads()).toHaveLength(3);
+        expect(climate.stationSelect.value).toBe("D");
     });
 
     test("late ranking cannot replace an explicit station choice", async () => {

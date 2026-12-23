@@ -792,6 +792,9 @@ var Climate = (function () {
             if (!dataset) {
                 return null;
             }
+            if (climate.datasetId !== dataset.catalog_id) {
+                invalidateStationLists();
+            }
             climate.datasetId = dataset.catalog_id || null;
             if (climate.catalogHiddenInput) {
                 climate.catalogHiddenInput.value = dataset.catalog_id || "";
@@ -877,6 +880,41 @@ var Climate = (function () {
         };
 
         var stationListRevision = 0;
+        var stationLists = new Map();
+        var pendingStationSave = null;
+
+        function invalidateStationLists() {
+            stationListRevision += 1;
+            stationLists.clear();
+        }
+
+        function invalidateAfterJob(payload) {
+            // Polling restores finished jobs at startup. Those completions must
+            // not cancel the initial search. New jobs always invalidate.
+            if (payload && payload.source === "poll" && payload.status &&
+                    Date.parse(payload.status.ended_at) < window.performance.timeOrigin) {
+                var context = window.runContext || {};
+                var initialClimate = context.controllers && context.controllers.climate;
+                if (payload.job_id && (Object.values(context.jobIds || {}).includes(payload.job_id) ||
+                        (initialClimate && initialClimate.job_id === payload.job_id))) {
+                    return;
+                }
+            }
+            invalidateStationLists();
+        }
+
+        // controlBase dispatches these completion events from the watershed forms.
+        ["BUILD_CHANNELS_TASK_COMPLETED", "SET_OUTLET_TASK_COMPLETED",
+            "BUILD_SUBCATCHMENTS_TASK_COMPLETED", "WATERSHED_ABSTRACTION_TASK_COMPLETED"
+        ].forEach(function (eventName) {
+            document.addEventListener(eventName, function (event) {
+                // Outlet bootstrap also sends an empty event to show the saved outlet.
+                if (eventName === "SET_OUTLET_TASK_COMPLETED" && !event.detail) {
+                    return;
+                }
+                invalidateAfterJob(event.detail);
+            });
+        });
 
         climate.setStationMode = function (mode, options) {
             stationListRevision += 1;
@@ -890,7 +928,7 @@ var Climate = (function () {
 
             if (opts.silent) {
                 if (!opts.skipRefresh) {
-                    climate.refreshStationSelection();
+                    climate.refreshStationSelection({ reuse: true });
                 }
                 climate.events.emit("climate:station:mode", { mode: parsedMode, silent: true });
                 return Promise.resolve(null);
@@ -944,7 +982,7 @@ var Climate = (function () {
                 });
         };
 
-        climate.refreshStationSelection = function () {
+        climate.refreshStationSelection = function (options) {
             var revision = ++stationListRevision;
             if (!climate.stationSelect) {
                 return;
@@ -972,20 +1010,68 @@ var Climate = (function () {
                 return;
             }
 
-            climate.events.emit("climate:station:list:loading", { mode: mode });
+            // The list includes the saved selection. Wait for an outstanding edit.
+            if (pendingStationSave) {
+                pendingStationSave.refreshRevision = revision;
+                return;
+            }
 
+            var entry = stationLists.get(endpoint);
+            if (entry && entry.pending) {
+                entry.revision = revision;
+                return;
+            }
+
+            function displayList(html) {
+                if (html) {
+                    climate.stationSelect.innerHTML = html;
+                }
+                climate.triggerEvent("CLIMATE_SETSTATION_TASK_COMPLETED", { mode: mode });
+                climate.events.emit("climate:station:list:loaded", { mode: mode });
+            }
+
+            climate.events.emit("climate:station:list:loading", { mode: mode });
+            if (options && options.reuse && entry && entry.station === climate.stationSelect.value) {
+                displayList(entry.html);
+                return;
+            }
+
+            entry = { pending: true, revision: revision };
+            stationLists.set(endpoint, entry);
             http.request(endpoint, { params: { mode: mode } })
                 .then(function (response) {
-                    if (revision !== stationListRevision) {
+                    if (stationLists.get(endpoint) !== entry) {
                         return;
                     }
-                    var body = response.body;
-                    climate.stationSelect.innerHTML = typeof body === "string" ? body : "";
-                    climate.triggerEvent("CLIMATE_SETSTATION_TASK_COMPLETED", { mode: mode });
-                    climate.events.emit("climate:station:list:loaded", { mode: mode });
+                    stationLists.delete(endpoint);
+                    if (entry.revision !== stationListRevision) {
+                        return;
+                    }
+                    if (typeof response.body !== "string") {
+                        handleError(response.body);
+                        return;
+                    }
+                    if (!response.body.trim()) {
+                        displayList("");
+                        return;
+                    }
+                    displayList(response.body);
+                    var select = climate.stationSelect;
+                    var selected = select.selectedOptions[0];
+                    // One row could be only an off-list saved choice. A browser
+                    // default without a server selection is also inconclusive.
+                    if (entry.revision === stationListRevision && select.options.length > 1 &&
+                            selected && selected.defaultSelected && !selected.disabled && selected.value) {
+                        stationLists.set(endpoint, { station: selected.value, html: response.body });
+                    }
                 })
                 .catch(function (error) {
-                    handleError(error);
+                    if (stationLists.get(endpoint) === entry) {
+                        stationLists.delete(endpoint);
+                    }
+                    if (entry.revision === stationListRevision) {
+                        handleError(error);
+                    }
                 });
         };
 
@@ -1001,16 +1087,27 @@ var Climate = (function () {
             infoAdapter.text("");
             stacktraceAdapter.text("");
 
-            stationListRevision += 1;
+            invalidateStationLists();
+            var save = {};
+            pendingStationSave = save;
             climate.events.emit("climate:station:selected", { station: selectedStation });
 
             http.postJson(url_for_run("tasks/set_climatestation/"), { station: selectedStation }, { form: formElement })
                 .then(function (response) {
-                    var body = response.body || {};
-                    climate.triggerEvent("CLIMATE_SETSTATION_TASK_COMPLETED", body);
+                    if (pendingStationSave !== save) {
+                        return;
+                    }
+                    pendingStationSave = null;
+                    climate.triggerEvent("CLIMATE_SETSTATION_TASK_COMPLETED", response.body || {});
                     climate.resetParPreview();
+                    if (save.refreshRevision === stationListRevision) {
+                        climate.refreshStationSelection();
+                    }
                 })
                 .catch(function (error) {
+                    if (pendingStationSave === save) {
+                        pendingStationSave = null;
+                    }
                     handleError(error);
                 });
         };
@@ -1333,7 +1430,7 @@ var Climate = (function () {
                 var skipRefresh = payload && payload.skipRefresh;
                 var skipMonthlies = payload && payload.skipMonthlies;
                 if (!skipRefresh) {
-                    climate.refreshStationSelection();
+                    climate.refreshStationSelection({ reuse: true });
                 }
                 if (!skipMonthlies) {
                     climate.viewStationMonthlies();
@@ -1352,6 +1449,7 @@ var Climate = (function () {
                     return baseTriggerEvent(eventName, payload);
                 }
                 climate._completion_seen = true;
+                invalidateAfterJob(payload);
                 climate.report();
             }
             return baseTriggerEvent(eventName, payload);
