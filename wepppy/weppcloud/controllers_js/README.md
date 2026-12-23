@@ -206,7 +206,7 @@ control. Authorization, acknowledgment, and freshness remain server-enforced.
   and its empty stacktrace/details panel remains hidden.
 - Together, these two components are the contract for any control that launches asynchronous work: provide the DOM IDs, call `set_rq_job_id`, and the infrastructure handles the rest.
 - Controllers with domain-specific active-task latches (for example multi-action queue buttons) must treat bootstrap job IDs as hints only and reconcile stale local latches against authoritative server status before blocking user actions.
-- The Project controller applies the same contract when readonly toggles queue `set_run_readonly_rq`; the worker now pushes human-readable updates to `<runid>:command`, which the command bar consumes directly to surface messages such as `manifest.db creation finished` without extra wiring.
+- For **More → Readonly** and the command bar, the POST confirms submission only. Project uses `controlBase` to wait for the returned job to finish before changing editing controls and emitting `project:readonly:changed`. Worker messages about `manifest.db` are progress updates. A run page reloaded during the change resumes polling only when its latest `set_readonly` job matches a pending request in tab storage. This prevents a stale page from asking the user to uncheck twice. To diagnose a discrepancy, compare the job’s requested boolean, terminal status, the run’s `READONLY` marker and the reloaded checkbox.
 
 ### Polling Interval Reference (Client)
 | Surface | Poll target | Interval | Approx max rate | 429 behavior | Source of truth |
