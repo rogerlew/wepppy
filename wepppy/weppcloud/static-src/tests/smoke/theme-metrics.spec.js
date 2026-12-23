@@ -182,7 +182,7 @@ test.describe('theme contrast metrics', () => {
       await expect(more.locator('button')).toBeDisabled();
       await expect(more.locator('button')).toHaveCSS('border-top-style', 'dashed');
       await expect(more.getByText('Loading…', { exact: true })).toBeVisible();
-      await expect(more.locator('svg')).toBeVisible();
+      await expect(more.locator('svg path')).toBeVisible();
 
       for (const target of targets) {
         const measurements = await measureTarget(themedPage, target);

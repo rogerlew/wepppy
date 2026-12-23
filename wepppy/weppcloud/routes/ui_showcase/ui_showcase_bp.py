@@ -220,7 +220,7 @@ def component_gallery() -> str:
                 {"name": "loading_text", "foreground": "#theme_lab_more small"},
                 {
                     "name": "hourglass",
-                    "foreground": "#theme_lab_more svg",
+                    "foreground": "#theme_lab_more svg path",
                     "foreground_mode": "stroke",
                     "aa_kind": "non_text",
                     "threshold": 3.0,

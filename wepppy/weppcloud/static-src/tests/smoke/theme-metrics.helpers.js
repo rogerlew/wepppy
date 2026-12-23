@@ -335,7 +335,8 @@ async function samplePairColors(page, pair) {
       const resolveForeground = (element, mode, pseudo) => {
         if (!element) return null;
         const paintColor = resolvePaint(element, mode, pseudo);
-        if (paintColor) {
+        // A missing SVG stroke must not pass contrast using the inherited text color.
+        if (paintColor || mode === 'stroke') {
           return paintColor;
         }
         const style = pseudo ? getComputedStyle(element, pseudo) : getComputedStyle(element);

@@ -9,15 +9,21 @@ Users must see when More can accept a selection. The browser can open a native d
 - [x] 2026-12-23 21:35 UTC. Reproduce before the first request.
 - [x] 2026-12-23 21:36 UTC. Review and commit the contract before implementation.
 - [x] 2026-12-23 21:40 UTC. Implement, test and review the header behavior.
-- [ ] Complete broad validation.
+- [x] 2026-12-23 21:56 UTC. Two independent usability agents accepted the revised [14-theme comparison](../../artifacts/more-by-theme.png).
+- [x] 2026-12-23 21:59 UTC. Run Theme Lab measurements across all bundled themes.
+- [x] 2026-12-23 22:01 UTC. Record targeted results and the interrupted broad run. The Redis cancellation case passed separately.
 
 ## Surprises & Discoveries
 
 The legacy report container includes the run header. The Pure report has its own header. Both call Project.getInstance on DOMContentLoaded.
 
+The first disabled style looked actionable. Both reviewers then found faint loading text in two light themes, which raw RGB values missed. Picker initialization also reset the hidden theme to Default.
+
 ## Decision Log
 
 2026-12-23 21:35 UTC. Use completion of Project setup as readiness so unrelated downloads cannot delay More. Follow the [contract decision](../../artifacts/20261223_contract_decision.md).
+
+2026-12-23 21:53 UTC. Use an hourglass, visible Loading message and dashed border. Share both states with Theme Lab and verify the applied theme. Measure translucent More foregrounds over their opaque fill. Record unrelated color findings separately.
 
 ## Plan of work and concrete steps
 
@@ -33,4 +39,4 @@ Repeated initialization must preserve ready controls. Revert the paired template
 
 ## Outcomes & Retrospective
 
-The shared initialization releases both report layouts and run pages. The new tests and Forest check passed. The tracker records evidence and remaining broad validation.
+The shared initialization releases both report layouts and run pages. Forest reproduced the missing event and verified the readiness change. All 70 More measurements and both visual reviews passed after the color correction. The [tracker](../../tracker.md) records test results and the broad suite limitation.
