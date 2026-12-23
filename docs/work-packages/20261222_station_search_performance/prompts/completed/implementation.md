@@ -2,14 +2,15 @@
 
 ## Purpose and context
 
-Opening Climate Options should return ranked stations quickly without changing an explicit selection. The public Flask handlers in wepppy/weppcloud/routes/nodb_api/climate_bp.py render station options. ClimateStationCatalogService in wepppy/nodb/core/climate_station_catalog_service.py owns the locked NoDb update, which saves the candidates in the project. The CLIGEN manager in wepppy/climates/cligen/cligen.py reads SQLite station rows, resolves PAR parameter files and ranks the candidates. For US heuristic ranking, elevation comes from USGS and monthly precipitation from metquery. Preserve the active ranking contract and ADR-0182.
+Opening Climate Options should return ranked stations quickly without changing an explicit selection. The public Flask handlers in wepppy/weppcloud/routes/nodb_api/climate_bp.py render station options. ClimateStationCatalogService in wepppy/nodb/core/climate_station_catalog_service.py owns the locked NoDb update, which saves the candidates in the project. The CLIGEN manager in wepppy/climates/cligen/cligen.py reads SQLite station rows, resolves PAR parameter files and ranks the candidates. At baseline, US heuristic ranking used USGS elevation and monthly precipitation from metquery. Preserve the active ranking contract and ADR-0182.
 
 ## Progress
 
 - [x] 2026-12-23 01:56 UTC. Isolated provider delays, ran the baseline Flask benchmark on Forest and inspected history.
 - [x] 2026-12-23 02:06 UTC. Recorded compatibility, committed shortlist and observation changes locally and tested the affected paths.
 - [x] 2026-12-23 02:12 UTC. After operator approval and a second contract checkpoint, implemented DEM sampling with USGS fallback. Added a projection-domain regression after review.
-- [ ] Rebuild measurements, review the result, update the tuning guide and record limits.
+- [x] 2026-12-23 02:18 UTC. Compared detached baseline with new project searches, completed reviews and recorded the 40× limit in the tuning guide.
+- [x] 2026-12-23 03:08 UTC. Recorded broad RQ probe timeouts in the tracker and closed local work with first-request performance below target.
 
 ## Surprises & Discoveries
 
@@ -29,4 +30,4 @@ At the repository root profile the two Flask GETs against temporary NoDb state w
 
 ## Outcomes & Retrospective
 
-Initial measurements recorded in the tracker. No production effect measured.
+Repeat heuristic requests were about 224× faster, first project searches on initialized workers 19× faster and repeat distance searches 16× faster. No production effect measured. Live PRISM and project writes exceed the fresh-project 40× budget. No local PRISM VRT was available on Forest for a parity test. The unchanged capability registry also adds first-use cost.

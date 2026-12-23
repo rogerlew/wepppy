@@ -16,7 +16,7 @@ The slow route repeated external lookups, station file checks and durable writes
 | Locked or read-only | Preserve existing return of available lists. Writes retain Climate ownership. |
 | Catalog replacement | Compare full sorts and independent mutable results across six catalogs. Exercise ties and a missing database. |
 
-The direct Mill Creek fixture checks scores and reads Dayton, 533 m and wa452030.par from a generated wepp.cli. The route benchmark reads ten rendered options with a saved selection. No downstream WEPP run or production data change belongs to this list search. Forest evidence uses disposable state, a controlled centroid and synthetic terrain. Live project and proxy behavior remain unverified.
+The direct Mill Creek fixture checks scores and reads Dayton, 533 m and wa452030.par from a generated wepp.cli. The route benchmark reads ten rendered options with a saved selection. No downstream WEPP run or production data change belongs to this list search. Forest evidence uses disposable state, a controlled centroid and synthetic terrain. Independent read-only sampling also matched GDAL on a real Forest project DEM. Live project route and proxy behavior remain unverified.
 
 ## Findings and disposition
 

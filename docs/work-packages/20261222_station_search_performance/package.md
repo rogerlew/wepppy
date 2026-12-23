@@ -1,3 +1,5 @@
 # Faster station searches
 
 The operator requested a 40× heuristic route speedup and faster closest lookup. Work on Forest at 702316f63. Preserve station choices, ranking parameters, read-only behavior and route contracts. Measure identical inputs before and after, separating the first live call, repeated live calls and fixed provider replay. No deployment. Security impact is high for the public path, filesystem and provider calls. Retain a dedicated security review. See the [tracker](tracker.md).
+
+Closed 2026-12-23 UTC for local work. Commits 2811f0940 and 30e43ee2e added shortlists, bounded successful inputs, current project terrain with USGS fallback, and skipped redundant persistence. See the [station contract](../../ui-docs/contracts/climate-station-ranking-contract.md#server-side-search) and [Forest measurements](../../infrastructure/weppcloud-tuning/station-search-performance.md). Repeat heuristic requests exceeded 40×. First requests remained below target. Live PRISM latency and capability registry startup warrant separate measurement before further changes. See the tracker for broad RQ test timeouts. Deployment pending.

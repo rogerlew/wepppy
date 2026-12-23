@@ -1,4 +1,4 @@
-Active 2026-12-23 UTC — [Station search performance](docs/work-packages/20261222_station_search_performance/package.md). Forest profiling.
+Closed 2026-12-23 UTC — [Station search performance](docs/work-packages/20261222_station_search_performance/package.md). Forest repeat target met. First requests below target. Rollout pending.
 
 Closed 2026-12-23 UTC — [Climate station list caching](docs/work-packages/20261222_climate_station_cache/package.md). Verified on Forest. Rollout pending.
 
