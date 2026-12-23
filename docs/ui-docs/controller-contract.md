@@ -336,8 +336,16 @@ This applies on placement, reload and overlay rebuild.
 See the [bounded DEM contract](../schemas/declarative-dem-v1-contract.md).
 Declarative DEM projects show origin and build/protection outcome with a normal
 browse link to provenance. Editing, unlocking and Bootstrap are unavailable;
-read-only browsing and the existing map elevation consumer remain available.
+read-only browsing and downloads remain available.
 Presentation does not replace backend mutation enforcement.
+
+## Run map cursor
+
+Implementation pending. The [map cursor](map-specification-and-behavior.md#phase-6-cursor-coordinates)
+shows longitude and latitude locally and clears two seconds after leaving unless
+the cursor returns. No HTTP request, elevation readout, adapter, event or replay
+exception is supported for cursor sampling. This eliminates repeated requests on
+pointer movement without affecting overlay interactions or outlet selection.
 
 ## Optional Forest Service basemap
 

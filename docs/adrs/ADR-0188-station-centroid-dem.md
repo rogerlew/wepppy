@@ -1,6 +1,6 @@
 # ADR-0188: Use project terrain for US station recommendations
 
-Status: Accepted
+Status: Superseded by [ADR-0189](ADR-0189-local-station-terrain.md)
 Date: 2026-12-22
 
 ## Context

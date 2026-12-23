@@ -1,6 +1,6 @@
 # ADR-0182: Compare CLIGEN station elevations in meters and retain station choices
 
-Status: Accepted
+Status: Accepted. [ADR-0189](ADR-0189-local-station-terrain.md) supersedes only the missing-station service fallback.
 Date: 2026-12-18
 
 ## Context

@@ -13,8 +13,7 @@ authorized the recorded receiving deployment and migrations. Future deployments
 still require explicit operator authorization and receiving verification. The initial
 source and project are public; private projects and sources are rejected by this
 protocol. Existing ordinary project visibility and authorization remain unchanged.
-This restriction avoids claiming private access enforcement in the existing
-unauthenticated elevation-query service. Adding private declarative builds requires
+Adding private declarative builds requires
 a separately reviewed access contract.
 
 ## Definition and approval
@@ -150,8 +149,8 @@ push authorization, checkout, no-prep and initialization reject before any Git o
 model writes. The frontend shows declarative origin/outcome and disables editing,
 unlocking and Bootstrap; backend guards remain authoritative.
 
-Allowed post-build operations are normal read-only browsing/downloads, map elevation
-query, and existing archive/restore under their authorization and lifecycle fences.
+Allowed post-build operations are normal read-only browsing/downloads
+and existing archive/restore under their authorization and lifecycle fences.
 Archive/restore must preserve the marker, records, protected bytes and READONLY;
 restoring a mutable archive over a declarative project is rejected. Before any
 deletion, validate incoming admission/build/run/submission/owner identity, exact
@@ -212,15 +211,13 @@ evidence verified result. No raw exception text or credentials enter result reco
 
 Baseline/acceptance extent: `[-116.10,46.70,-116.09,46.71]`, public `ned1/2024`,
 `disturbed9002`, 30 m, ordinary `dem/dem.tif`. Verify NoDb reloaded map and source,
-and the actual raster semantics. The existing map hover consumer is
-`wepppy.microservices.elevationquery:elevationquery_endpoint` -> `_sample_dem`,
-POST `/runs/<runid>/<config>/elevationquery/` at the extent center. Its fresh JSON
-response (elevation, units, longitude, latitude) is the derived viewing result.
-This is a real HTTP viewing task, not an RQ job or a persisted report. It has zero
-project writes and no catalog refresh, so no read-only catalog exception is needed.
-Retain its response and matching DEM hash in acceptance evidence outside protected
-build records. Fingerprint protected files before/after; failure belongs to the
-later request and never changes historical build outcome.
+and the actual raster semantics. Implementation pending. Finalization must verify
+that the reloaded Ron path identifies the canonical TIFF, reject a competing
+dem/dem.vrt, and verify the recorded digest and inputs. For independent readback,
+open the actual TIFF read-only, project the geographic extent center into its CRS
+and sample a valid cell. Retain the value and file digest outside protected build
+records. Fingerprint protected files before and after. No HTTP sampler, project
+write or catalog refresh is involved.
 
 ## Validation and deployment limits
 

@@ -386,7 +386,7 @@ replacement provenance and later masquerade as initial identity creation.
 ## Declarative DEM v1 (conformance pending)
 
 See the [bounded DEM contract](declarative-dem-v1-contract.md).
-The DEM v1 consumer is an existing zero-write elevation query. Prepare pending
+The DEM v1 consumer is direct read-only raster verification. Prepare pending
 catalogs through shared read-only finalization; no post-freeze publication
 exception is granted. Its final build record path exists before manifest creation.
 

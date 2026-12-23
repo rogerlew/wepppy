@@ -12,7 +12,7 @@ _Date: 2025-10-22 (updated audit aligned with current Pure migration status)_
 ## Interactive Controls (runs0 forms)
 | Control / Panel | Template Extends | JS Controller | Primary Backend / Routes | Inputs & Uploads | Behavior Notes & Dependencies |
 | --- | --- | --- | --- | --- | --- |
-| Map | Pure macros (`controls/map_pure_gl.htm`) | `map_gl.js` | `map_bp` (`routes/map.py`), geodata services, `elevationquery` microservice | Text input for center, tabbed map controls, deck.gl events | Deck.gl is the default; Leaflet path retired in Phase 13 |
+| Map | Pure macros (`controls/map_pure_gl.htm`) | `map_gl.js` | `map_bp` (`routes/map.py`), geodata services | Text input for center, tabbed map controls, deck.gl events | Deck.gl is the default; Leaflet path retired in Phase 13 |
 | BAER Upload | Pure macros (`disturbed_sbs_pure.htm`) · legacy `_base.htm` | `baer.js` | `disturbed_bp` (`tasks/upload-sbs` via `/rq-engine/api`, `tasks/remove_sbs`, `tasks/set_firedate`) | SBS raster upload, radio-mode switches, uniform builders | Uses `FormData`, refreshes map overlays, conditional content by `ron.mods`; JS now delegates via `data-sbs-*` hooks so both layouts stay functional |
 | Road Upload | `_base.htm` | Inline wiring via `run_page_bootstrap.js` (no dedicated module) | _TBD_ – legacy `disturbed` tasks (`/tasks/upload_road/`, `/tasks/remove_road/`) require confirmation; use `/rq-engine/api` for uploads if revived | `.geojson` upload, upload/remove buttons | Needs explicit JS controller + active route check before standardization |
 | Channel Delineation | Pure macros (`controls/channel_delineation_pure.htm`) | `channel_gl.js` | `watershed_bp` (`tasks/build_channels`, `tasks/update_extent`) | Map extent fields, numeric inputs, unitizer bindings | Deck.gl controller owns panel + overlay wiring |
@@ -68,7 +68,7 @@ _Date: 2025-10-22 (updated audit aligned with current Pure migration status)_
 - `nodb_api/observed_bp.py`: observed data ingestion, model fit, report & plot resources.
 - `nodb_api/treatments_bp.py`: optional treatments control tasks and RQ build endpoints.
 - `nodb_api/project_bp.py`: collaborator (`team`) management, project metadata.
-- `routes/map.py`, `routes/geodata.py`, and microservices (`elevationquery`) back the map control’s live data.
+- `routes/map.py` and `routes/geodata.py` back the map control’s live data.
 - `microservices/rq_engine`: job status (`/rq-engine/api/*`) polled by ControlBase across WEPP, treatments, Omni, etc.
 
 ## Additional Notes & Gaps
