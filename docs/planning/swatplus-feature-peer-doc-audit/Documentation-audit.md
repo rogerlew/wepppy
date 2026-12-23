@@ -1,6 +1,6 @@
 # SWAT+ documentation audit for 62.0.1
 
-**22 December 2026** · [Filterable audit workbook](SWATplus-documentation-audit.xlsx) · [Feature ledger](#feature-ledger) · [Release history and literature](Release-history.md)
+**22 December 2026** · [Feature checks CSV](data/documentation-features.csv) · [Findings CSV](data/documentation-findings.csv) · [Feature ledger](#feature-ledger) · [Release history and literature](Release-history.md)
 
 Of **208 feature families**, **189 (90.9%)** have a substantive explanation in the versioned manual. For **180 (86.5%)**, the specific claim checked agrees with the matching source. Seven explanations contain a conflict and two need further testing. Eight have partial coverage. Eleven historical features are outside the current comparison.
 
@@ -8,7 +8,7 @@ For scientific questions, the distinction between how to set up a feature and ho
 
 ## Scope and counts
 
-I used the [62.0.1 manual](https://docs.swat.tamu.edu/62.0.1/) identified by the [version list](https://docs.swat.tamu.edu/versions.json) and the [matching upstream source](https://github.com/swat-model/swatplus/tree/6f515368525e7d84089ae0f9d33f4c9115de5679/src). I searched all 112 pages and 1,404 entries in the [manual index](https://docs.swat.tamu.edu/62.0.1/search/search_index.json) using feature names, aliases, file names and model terms, then compared selected claims to source routines. The workbook includes page links and snapshot hashes. This covers the versioned engine manual, excluding third-party tutorials, older standalone wikis and editor documentation.
+I used the [62.0.1 manual](https://docs.swat.tamu.edu/62.0.1/) identified by the [version list](https://docs.swat.tamu.edu/versions.json) and the [matching upstream source](https://github.com/swat-model/swatplus/tree/6f515368525e7d84089ae0f9d33f4c9115de5679/src). I searched all 112 pages and 1,404 entries in the [manual index](https://docs.swat.tamu.edu/62.0.1/search/search_index.json) using feature names, aliases, file names and model terms, then compared selected claims to source routines. The [page register](data/documentation-pages.csv) includes page links and snapshot hashes. The SHA-256 digest of the search index was `b44852e4f08790c3f6543b3d60a52f825996ffb42d76a4f7a12c8fd01dc81d99`. This covers the versioned engine manual, excluding third-party tutorials, older standalone wikis and editor documentation.
 
 | Inventory | Total | Substantive | Agrees | Conflict | Unresolved | Partial | Historical | Agree / total |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -18,7 +18,7 @@ I used the [62.0.1 manual](https://docs.swat.tamu.edu/62.0.1/) identified by the
 | Current comparison | 197 | 189 | 180 | 7 | 2 | 8 | 0 | 91.4% |
 | Current science | 162 | 156 | 150 | 4 | 2 | 6 | 0 | 92.6% |
 
-The first three rows use the original [208-family inventory](SWATplus-evidence.xlsx). The last two remove 11 historical families. The original revision means earliest evidence in that inventory. All documentation judgments apply to 62.0.1, regardless of the original release. A single family may cover several changes. Each gets one vote.
+The first three rows use the original [208-family inventory](data/features.csv). The last two remove 11 historical families. The original revision means earliest evidence in that inventory. All documentation judgments apply to 62.0.1, regardless of the original release. A single family may cover several changes. Each gets one vote.
 
 A **substantive** entry explains a calculation, an observable behavior, a usable setup, the meaning or activation of a report, or a specific version limitation. A name, generic switch or neighboring topic alone earns **partial** credit. **Agrees** requires source support for the selected claim. Any identified contradiction takes precedence over matching material in the same family. **Unresolved** means a substantive description exists but the full connection could not be established. **Historical** covers superseded paths, missing readers and unused placeholders. An existing workflow with an accurately documented failure can still pass.
 
