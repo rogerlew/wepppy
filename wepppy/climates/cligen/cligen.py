@@ -40,6 +40,8 @@ import sqlite3
 import pandas as pd
 
 from collections import namedtuple
+from functools import lru_cache
+from heapq import nsmallest
 
 from wepppy.all_your_base import isfloat, clamp
 
@@ -1792,10 +1794,21 @@ class StationMeta:
 
 
 
+@lru_cache(maxsize=128)
+def _nearest_station_rows(db_path, signature, location, count):
+    """Keep only immutable SQLite rows, keyed by catalog revision and exact point."""
+    rows, states = _query_station_db(db_path, None)
+    # Match StationMeta.calculate_distance and SQLite order on ties. Avoid
+    # constructing and statting every PAR file for a ten-station request.
+    nearest = nsmallest(count, rows, key=lambda row: haversine(location, (row[4], row[3])))
+    return tuple(nearest), tuple(states)
+
+
 class CligenStationsManager:
     """Loads station catalogs and exposes distance/heuristic search utilities."""
     def __init__(
-        self, version: Union[str, int, None] = None, bbox: Sequence[float] | None = None
+        self, version: Union[str, int, None] = None, bbox: Sequence[float] | None = None,
+        *, nearest: tuple[tuple[float, float], int] | None = None,
     ):
         """Load station metadata from the requested catalog.
 
@@ -1804,12 +1817,28 @@ class CligenStationsManager:
                 ``chile``, ``tenerife``). Defaults to the 2015 catalog when omitted.
             bbox: Optional bounding box ``[ul_x, ul_y, lr_x, lr_y]`` that limits
                 stations during the initial query.
+            nearest: Restrict this manager to the closest rows for a point and count.
+                Use only for searches whose candidate pool is defined by distance.
         """
 
         self.db_path, self.stations_dir = _resolve_station_catalog(version)
 
+        if nearest is not None and bbox is not None:
+            raise ValueError("Choose either a station bounding box or a nearest search")
         try:
-            station_rows, state_rows = _query_station_db(self.db_path, bbox)
+            if nearest is None:
+                station_rows, state_rows = _query_station_db(self.db_path, bbox)
+            else:
+                location, count = nearest
+                try:
+                    info = os.stat(self.db_path)
+                except OSError as exc:
+                    # Follow the same recovery path as a failed SQLite open.
+                    raise sqlite3.OperationalError("Cannot stat station catalog") from exc
+                signature = (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns)
+                station_rows, state_rows = _nearest_station_rows(
+                    self.db_path, signature, tuple(location), count
+                )
             self.stations = [
                 StationMeta(*row, station_root=self.stations_dir) for row in station_rows
             ]
@@ -1898,15 +1927,9 @@ class CligenStationsManager:
         """Return the best heuristic match near ``location``."""
         return self.get_stations_heuristic_search(location, pool=pool)[0]
 
-    def get_stations_heuristic_search(self, location, pool=10):
-        """Rank nearby stations using distance, elevation, and PRISM similarity."""
-
-        stations = self.get_closest_stations(location, pool)
-
-        lat_ranks = [(i, abs(s.latitude - location[1]))
-                     for i, s in enumerate(stations)]
-        lat_ranks = sorted(lat_ranks, key=lambda x: x[1])
-
+    @staticmethod
+    def query_station_climate(location):
+        """Fetch the point elevation (meters) and monthly precipitation (inches)."""
         try:
             elev = elevationquery(*location)
         except RuntimeError as exc:
@@ -1918,7 +1941,18 @@ class CligenStationsManager:
                 exc,
             )
             elev = np.nan
+        return elev, get_prism_monthly_ppt(*location, units='inch')
 
+    def get_stations_heuristic_search(self, location, pool=10, *, observation=None):
+        """Rank nearby stations using distance, elevation, and PRISM similarity."""
+
+        stations = self.get_closest_stations(location, pool)
+
+        lat_ranks = [(i, abs(s.latitude - location[1]))
+                     for i, s in enumerate(stations)]
+        lat_ranks = sorted(lat_ranks, key=lambda x: x[1])
+
+        elev, ppts = self.query_station_climate(location) if observation is None else observation
         stations_elevs = np.array(
             [self._resolve_station_elevation(s) for s in stations],
             dtype=float
@@ -1927,8 +1961,6 @@ class CligenStationsManager:
         elev_diffs = np.where(np.isnan(elev_diffs), np.inf, elev_diffs)
         elev_ranks = [(i, err) for i, err in enumerate(elev_diffs)]
         elev_ranks = sorted(elev_ranks, key=lambda x: x[1])
-
-        ppts = get_prism_monthly_ppt(*location, units='inch')
 
         ppt_ranks = np.array([math.sqrt(np.sum((s.get_station().monthly_ppts - ppts)**2.0))
                               for s in stations])

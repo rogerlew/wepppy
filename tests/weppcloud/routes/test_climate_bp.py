@@ -1119,3 +1119,71 @@ def test_readonly_tenerife_rejects_unsupported_rankings(climate_client, method, 
     response = client.get(f"/runs/{RUN_ID}/{CONFIG}/view/{method}_stations/")
     assert response.status_code == 400
     assert "Station One" not in response.get_data(as_text=True)
+
+
+def test_station_search_reuses_only_successful_same_point_observations(tmp_path, monkeypatch):
+    import json
+    import numpy as np
+    from tests.nodb.lock_contention_utils import ensure_climate_stub
+    from wepppy.climates.cligen import cligen
+    from wepppy.nodb.core.climate import Climate, ClimateStationMode
+
+    ensure_climate_stub(str(tmp_path))
+    climate = Climate.getInstance(str(tmp_path))
+    with climate.locked():
+        climate._cligen_db = "2015_stations.db"
+        climate._climatestation_mode = ClimateStationMode.Heuristic
+        climate._climatestation = None
+        climate._closest_stations = None
+        climate._heuristic_stations = None
+
+    point = [-118.01588463980694, 45.99546393872519]
+    calls = []
+    def elevation(*coords):
+        calls.append(coords)
+        if len(calls) == 1:
+            raise RuntimeError("temporary provider failure")
+        return 977.493469238
+
+    monkeypatch.setattr(cligen, "elevationquery", elevation)
+    monkeypatch.setattr(cligen, "get_prism_monthly_ppt", lambda *a, **kw: np.ones(12))
+    monkeypatch.setattr(Climate, "watershed_instance", property(lambda _: SimpleNamespace(require_centroid=lambda: tuple(point))))
+    monkeypatch.setattr(Climate, "ron_instance", property(lambda _: SimpleNamespace(_locales=("us",), mods=[])))
+    monkeypatch.setattr(climate_module, "get_wd", lambda _: str(tmp_path))
+    app = Flask(__name__)
+    app.config["TESTING"] = True
+    app.register_blueprint(climate_module.climate_bp)
+    path = tmp_path / "climate.nodb"
+    def state():
+        return json.loads(path.read_text())["py/state"]
+
+    with app.test_client() as client:
+        def read(method):
+            response = client.get(f"/runs/{RUN_ID}/{CONFIG}/view/{method}_stations/")
+            assert response.status_code == 200
+            assert response.data.count(b"<option") == 10
+            return response.data
+
+        read("heuristic")
+        assert not state().get("_station_search_observation")
+        saved = state()["_climatestation"]
+        for method in ("heuristic", "closest"):
+            html = read(method)
+            before = path.stat()
+            Climate._instances.pop(str(tmp_path), None)
+            assert read(method) == html
+            assert path.stat().st_mtime_ns == before.st_mtime_ns
+            assert state()["_climatestation"] == saved
+        assert len(calls) == 2
+        assert state()["_station_search_observation"]["elevation_m"] == 977.493469238
+        point[0] += 0.001
+        read("heuristic")
+        assert calls[-1] == tuple(point)
+        assert len(calls) == 3
+        climate = Climate.getInstance(str(tmp_path))
+        with climate.locked():
+            climate._station_search_observation["acquired_at"] = 0
+        read("heuristic")
+        read("heuristic")
+        assert len(calls) == 4
+        assert state()["_station_search_observation"]["acquired_at"] > 0

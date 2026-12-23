@@ -1,7 +1,11 @@
 from __future__ import annotations
 
+import math
+import time
 from dataclasses import replace
 from typing import TYPE_CHECKING, Any, Dict, List, Optional
+
+import numpy as np
 
 from wepppy.all_your_base.geo import RasterDatasetInterpolator
 from wepppy.climates.cligen import CligenStationsManager
@@ -12,6 +16,34 @@ from wepppy.nodb.locales.climate_catalog import (
 
 if TYPE_CHECKING:
     from wepppy.nodb.core.climate import Climate
+
+
+def _station_observation(record, location, now):
+    """Read only the complete, fresh observation written by this service."""
+    if not isinstance(record, dict):
+        return None
+    point = record.get("point")
+    if (not isinstance(point, list) or len(point) != 2
+            or not all(type(v) is float and math.isfinite(v) for v in point)
+            or point != list(location)):
+        return None
+    acquired = record.get("acquired_at")
+    elevation = record.get("elevation_m")
+    precipitation = record.get("monthly_inches")
+    if not (type(acquired) is float and 0 <= now - acquired < 3600
+            and type(elevation) is float and math.isfinite(elevation)
+            and isinstance(precipitation, list) and len(precipitation) == 12
+            and all(type(v) is float and math.isfinite(v) and v >= 0 for v in precipitation)):
+        return None
+    return elevation, np.asarray(precipitation)
+
+
+def _unchanged_ranking(climate, previous, results):
+    """A missing choice still requires initialization, even on a list hit."""
+    return (getattr(climate, "_climatestation", None) not in (None, "")
+            and isinstance(previous, list) and len(previous) == len(results)
+            and all(type(old) is type(new) and vars(old) == vars(new)
+                    for old, new in zip(previous, results)))
 
 
 class ClimateStationCatalogService:
@@ -186,14 +218,17 @@ class ClimateStationCatalogService:
     ) -> Optional[List[Dict[str, Any]]]:
         from wepppy.nodb.core.climate import ClimateStationMode
 
-        if climate.islocked() and climate._closest_stations is not None:
+        previous = getattr(climate, "_closest_stations", None)
+        if climate.islocked() and previous is not None:
+            return climate.closest_stations
+
+        point = climate.watershed_instance.require_centroid()
+        manager = CligenStationsManager(version=climate.cligen_db, nearest=(point, num_stations))
+        results = manager.get_closest_stations(point, num_stations)
+        if _unchanged_ranking(climate, previous, results):
             return climate.closest_stations
 
         with climate.locked():
-            watershed = climate.watershed_instance
-            lng, lat = watershed.require_centroid()
-            station_manager = CligenStationsManager(version=climate.cligen_db)
-            results = station_manager.get_closest_stations((lng, lat), num_stations)
             climate._closest_stations = results
             initialized = self._initialize_station(climate, results)
             if initialized and set_mode and climate._climatestation_mode == ClimateStationMode.FindClosestAtRuntime:
@@ -205,7 +240,8 @@ class ClimateStationCatalogService:
         climate: "Climate",
         num_stations: int = 10,
     ) -> Optional[List[Dict[str, Any]]]:
-        if climate.islocked() and climate._heuristic_stations is not None:
+        previous = getattr(climate, "_heuristic_stations", None)
+        if climate.islocked() and previous is not None:
             return climate.heuristic_stations
 
         from wepppy.nodb.project_config_capabilities import (
@@ -219,11 +255,31 @@ class ClimateStationCatalogService:
         if "au" in effective_locales:
             return self.find_au_heuristic_stations(climate, num_stations=num_stations)
 
+        point = climate.watershed_instance.require_centroid()
+        manager = CligenStationsManager(version=climate.cligen_db, nearest=(point, num_stations))
+        now = time.time()
+        observation = _station_observation(
+            getattr(climate, "_station_search_observation", None), point, now
+        )
+        if observation is not None:
+            results = manager.get_stations_heuristic_search(point, num_stations, observation=observation)
+            if _unchanged_ranking(climate, previous, results):
+                return climate.heuristic_stations
+
         with climate.locked():
-            watershed = climate.watershed_instance
-            lng, lat = watershed.require_centroid()
-            station_manager = CligenStationsManager(version=climate.cligen_db)
-            results = station_manager.get_stations_heuristic_search((lng, lat), num_stations)
+            if observation is None:
+                elevation, precipitation = manager.query_station_climate(point)
+                results = manager.get_stations_heuristic_search(
+                    point, num_stations, observation=(elevation, precipitation)
+                )
+                record = {
+                    "point": list(point),
+                    "acquired_at": now,
+                    "elevation_m": float(elevation),
+                    "monthly_inches": precipitation.tolist(),
+                }
+                if _station_observation(record, point, now) is not None:
+                    climate._station_search_observation = record
             climate._heuristic_stations = results
             self._initialize_station(climate, results)
             return climate.heuristic_stations

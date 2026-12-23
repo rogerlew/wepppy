@@ -3,6 +3,7 @@ from __future__ import annotations
 from contextlib import contextmanager
 from types import SimpleNamespace
 
+import numpy as np
 import pytest
 
 from wepppy.nodb.core.climate import ClimateMode, ClimateStationMode
@@ -87,7 +88,8 @@ def test_find_closest_stations_sets_mode_and_selected_station(monkeypatch: pytes
     climate = _DummyClimate()
 
     class _Manager:
-        def __init__(self, version: str) -> None:
+        def __init__(self, version: str, *, nearest) -> None:
+            assert nearest == ((-116.2, 43.6), 3)
             assert version == "ghcn"
 
         def get_closest_stations(self, location, num_stations):
@@ -226,7 +228,8 @@ def test_ranked_search_defaults_only_an_unset_station(monkeypatch, method, saved
     candidates = [_Station("STA-1"), _Station("STA-2")]
     manager = SimpleNamespace(
         get_closest_stations=lambda *_: candidates,
-        get_stations_heuristic_search=lambda *_: candidates,
+        query_station_climate=lambda _: (float("nan"), np.ones(12)),
+        get_stations_heuristic_search=lambda *_, **kw: candidates,
         get_stations_eu_heuristic_search=lambda *_: candidates,
         get_stations_au_heuristic_search=lambda *_: candidates,
     )
@@ -237,3 +240,34 @@ def test_ranked_search_defaults_only_an_unset_station(monkeypatch, method, saved
     assert search(climate) == [{"id": "STA-1"}, {"id": "STA-2"}]
     assert climate.climatestation == (saved or "STA-1")
     assert climate._climatestation_mode == ClimateStationMode.Heuristic
+
+
+@pytest.mark.parametrize("change", [
+    {"acquired_at": 0.0}, {"acquired_at": 4001.0}, {"acquired_at": True},
+    {"point": [True, 2.0]}, {"point": np.array([1.0, 2.0])},
+    {"point": [1.0, 3.0]}, {"elevation_m": float("nan")}, {"elevation_m": True},
+    {"monthly_inches": [1.0] * 11}, {"monthly_inches": [False] * 12},
+    {"monthly_inches": [float("inf")] * 12}, {"monthly_inches": [-1.0] * 12},
+])
+def test_station_observation_invalid_data_is_a_miss(change):
+    from wepppy.nodb.core.climate_station_catalog_service import _station_observation
+
+    record = {"point": [1.0, 2.0], "acquired_at": 3999.0, "elevation_m": 20.0, "monthly_inches": [1.0] * 12}
+    assert _station_observation({**record, **change}, (1.0, 2.0), 4000.0) is None
+
+
+@pytest.mark.parametrize("method", ["closest", "heuristic"])
+def test_search_repairs_absent_or_malformed_previous_rows(method, monkeypatch):
+    from wepppy.climates.cligen import cligen
+    climate = _DummyClimate()
+    climate.cligen_db = "2015"
+    del climate._climatestation
+    key = f"_{method}_stations"
+    delattr(climate, key)
+    monkeypatch.setattr(cligen, "elevationquery", lambda *args: 920.0)
+    monkeypatch.setattr(cligen, "get_prism_monthly_ppt", lambda *args, **kw: np.ones(12))
+    search = getattr(ClimateStationCatalogService(), f"find_{method}_stations")
+    expected = search(climate)
+    assert climate.climatestation == expected[0]["id"]
+    setattr(climate, key, [None] * len(expected))
+    assert search(climate) == expected
