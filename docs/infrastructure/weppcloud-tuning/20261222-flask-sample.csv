@@ -1,0 +1,24 @@
+Flask route (relative to run),Recorded starts,HTTP 200 responses,Median ms,p95 ms (nearest rank),Max ms,HTTP 500 errors,Network errors,Client aborts,HTTP 200 >=5s,HTTP 200 >=10s
+api/disturbed/lookup_meta,3,3,1405.1,2317,2317,0,0,0,0,0
+query/baer_wgs_map/,12,4,3342.0,5843.8,5843.8,0,0,4,1,0
+query/delineation_pass/,18,17,1708.8,4639.9,4639.9,0,0,0,0,0
+query/outlet/,3,3,529,6447,6447,0,0,0,1,0
+query/wepp/phosphorus_opts/,1,1,675,675,675,0,0,0,0,0
+report/channel,16,14,2907.0,9356,9356,0,0,0,2,0
+report/climate/,18,17,2773.9,5155.9,5155.9,0,0,0,2,0
+report/landuse/,17,14,2581.0,16255,16255,0,1,0,3,1
+report/outlet/,3,3,4148,5175.9,5175.9,0,0,0,1,0
+report/soils/,16,16,1165.2,6537.8,6537.8,0,0,0,2,0
+report/subcatchments/,16,13,2811.9,6924.6,6924.6,0,0,0,3,0
+report/users/,3,3,4956.4,5550,5550,0,0,0,1,0
+report/wepp/results/,15,13,2424.5,12724,12724,0,1,0,3,2
+report/wepp/run_summary/,15,14,1475.9,98741,98741,0,1,0,2,2
+resources/baer.png,2,2,1299.2,1440.4,1440.4,0,0,0,0,0
+resources/channels.json,17,15,2009,7007.3,7007.3,0,0,0,1,0
+resources/subcatchments.json,17,15,2556.8,6689.9,6689.9,0,0,0,3,0
+tasks/set_mod,2,2,371.5,444,444,0,0,0,0,0
+tasks/set_unit_preferences/,32,3,3776,6067.1,6067.1,25,0,0,1,0
+view/climate_monthlies/,33,29,2617.5,5956.4,6034.1,0,0,0,3,0
+view/heuristic_stations/,6,6,21070.0,30047,30047,0,0,0,6,6
+view/mod/dss_export,2,2,2310.5,2663,2663,0,0,0,0,0
+view/modify_burn_class,4,2,4302.8,5842.6,5842.6,0,0,0,1,0

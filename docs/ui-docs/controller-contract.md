@@ -15,7 +15,7 @@ Keep every otherwise accessible user-facing page loadable when an optional featu
 
 ### Optional profile recording
 
-Implementation pending. Apply the [recording policy](../../wepppy/profile_recorder/PROFILE_TEST_ENGINE_SPEC.md#recording-policy) before loading the shared controller bundle. Disabled pages leave WCHttp unwrapped and send no recorder events. Normal requests, errors, job polling, streams and session renewal must remain usable without a recorder. This prevents routine polling from generating additional web requests and filesystem writes.
+Apply the [recording policy](../../wepppy/profile_recorder/PROFILE_TEST_ENGINE_SPEC.md#recording-policy) before loading the shared controller bundle. Disabled pages leave WCHttp unwrapped and send no recorder events. Normal requests, errors, job polling, streams and session renewal must remain usable without a recorder. This prevents routine polling from generating additional web requests and filesystem writes.
 
 ### Singleton + bootstrap
 - Export `getInstance()`; never allow `new`.

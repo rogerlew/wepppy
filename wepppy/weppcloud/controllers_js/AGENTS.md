@@ -32,6 +32,8 @@ See `docs/dev-notes/controller_foundations.md` for the canonical vision. Key pil
 
 > Controllers should focus on domain logic while helpers + documented contracts handle the boilerplate. If you find yourself re-implementing plumbing, improve the shared primitives instead.
 
+Recording is optional. Controllers must work with the original WCHttp and no WCRecorder. Follow the [recording policy](../../profile_recorder/PROFILE_TEST_ENGINE_SPEC.md#recording-policy).
+
 ## Presentation conventions (Required)
 
 Before writing markup or rendering UI, inspect a comparable existing controller,

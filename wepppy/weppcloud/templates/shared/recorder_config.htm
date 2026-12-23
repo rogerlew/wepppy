@@ -1,0 +1,4 @@
+{% if profile_recorder_enabled is false and
+      (ron is not defined or ron.profile_recorder_assembler_enabled is not true) %}
+<script>window.__WEPP_RECORDER_CONFIG = {enabled: false};</script>
+{% endif %}

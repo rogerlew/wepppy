@@ -1,6 +1,8 @@
 # Deployment And Tuning Knowledgebase
 > Consolidated deployment behavior, tuning levers, and incident signatures for WEPPcloud operators.
 
+See the [wepp1 tuning record](weppcloud-tuning/README.md) for incident baselines, changes and verification steps.
+
 ## Usage Model
 
 Follow [production deployment policy](production-deployment-policy.md) for

@@ -526,3 +526,21 @@ def test_runs0_observed_shell_requires_own_state(
         tag = re.search(r'<[^>]+ ' + attribute + r'="observed"[^>]*>', html)
         assert tag is not None
         assert ('hidden' in tag.group(0)) is (not visible)
+
+
+@pytest.mark.parametrize("automatic, flag, disabled", [
+    (True, False, False), (False, True, False), (False, False, True),
+    (False, None, True), (False, "true", True), (False, "", True),
+])
+def test_recorder_config_precedes_controllers(jinja_env, automatic, flag, disabled):
+    page = jinja_env.from_string(
+        '{% extends "base_pure.htm" %}{% block head_extras %}'
+        '<script src="controllers-gl.js"></script>{% endblock %}'
+    )
+    ron = SimpleNamespace()
+    if flag is not None:
+        ron.profile_recorder_assembler_enabled = flag
+    html = page.render(ron=ron, profile_recorder_enabled=automatic, static_url=lambda path: f"/static/{path}")
+    before, _, after = html.partition('src="controllers-gl.js"')
+    assert 'js/session_heartbeat.js' in after
+    assert ('window.__WEPP_RECORDER_CONFIG = {enabled: false}' in before) is disabled

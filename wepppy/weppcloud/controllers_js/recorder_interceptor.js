@@ -7,6 +7,9 @@
     }
 
     var recorderConfig = global.__WEPP_RECORDER_CONFIG || {};
+    if (recorderConfig.enabled === false) {
+        return;
+    }
     var recorder = global.WCRecorder || (function () {
         var queue = [];
         var flushTimer = null;

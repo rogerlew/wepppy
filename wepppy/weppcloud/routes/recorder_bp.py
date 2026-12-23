@@ -60,7 +60,6 @@ def recorder_events(runid: str, config: str) -> Response:
     if not events:
         return jsonify({"error": "events must be a non-empty array"}), 400
 
-    recorder = get_profile_recorder(current_app)
     assembler_override = None
     try:
         ron = Ron.getInstanceFromRunID(runid, ignore_lock=True)
@@ -71,8 +70,19 @@ def recorder_events(runid: str, config: str) -> Response:
         __import__("logging").getLogger(__name__).exception("Boundary exception at wepppy/weppcloud/routes/recorder_bp.py:46", extra={"runid": locals().get("runid"), "config": locals().get("config"), "job_id": locals().get("job_id")})
         assembler_override = None
 
+    automatic = current_app.config.get("PROFILE_RECORDER_ENABLED", True)
+    if not automatic and assembler_override is not True:
+        # A previously loaded page can still flush batches after capture is disabled.
+        return Response(status=204)
+
+    recorder = get_profile_recorder(current_app)
     for event in events:
-        event.setdefault("runId", runid)
+        if automatic:
+            event.setdefault("runId", runid)
+        else:
+            # Only the authorized URL run opted in to capture.
+            event["runId"] = runid
+            event.pop("run_id", None)
         event.setdefault("config", config)
         recorder.append_event(event, user=current_user, assembler_override=assembler_override)
 

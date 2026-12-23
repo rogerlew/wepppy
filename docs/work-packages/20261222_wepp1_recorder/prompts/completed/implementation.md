@@ -7,7 +7,8 @@ Keep project traffic off the recorder unless explicit capture is enabled. The re
 ## Progress
 
 - [x] 2026-12-23 00:32 UTC. Trace the browser, route, writer and playback paths.
-- [ ] Review and commit the contract, implement and verify both modes.
+- [x] 2026-12-23 00:39 UTC. Contract reviewed and committed. Both modes verified locally.
+- [x] 2026-12-23 01:30 UTC. Recorded broad validation and handoff in the tracker.
 
 ## Surprises & Discoveries
 
@@ -23,4 +24,4 @@ From the repository root, first record two independent reviews of the recorder s
 
 ## Outcomes & Retrospective
 
-Contract pending review. A local check cannot establish production latency changes.
+The broad check passed 14,688 tests. Focused tests and Chromium confirmed the recording policy. Local checks cannot establish production latency changes.

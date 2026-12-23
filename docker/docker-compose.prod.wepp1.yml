@@ -117,6 +117,9 @@ services:
       CAP_ASSET_ROOT: /opt/cap
   weppcloud:
     <<: *wepppy-image
+    environment:
+      <<: *wepppy-env
+      PROFILE_RECORDER_ENABLED: "false"
     volumes:
       - /geodata/wc1:/wc1
       - /geodata:/geodata

@@ -145,6 +145,7 @@ from tests.weppcloud.routes.pure_controls.run_header import (
     test_live_gl_dashboard_entries_show_fork_availability,
 )
 from tests.weppcloud.routes.pure_controls.run_page import (
+    test_recorder_config_precedes_controllers,
     test_team_template_renders_collaboration_contract,
     test_poweruser_panel_parquet_table_links_do_not_append_trailing_slash,
     test_poweruser_panel_no_longer_renders_disturbed_lookup_actions,
