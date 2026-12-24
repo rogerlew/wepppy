@@ -18,7 +18,7 @@ from tests.rq.test_project_rq_archive import archive_rq_environment
 from tests.nodb.test_climate_catalog import climate_factory
 from tests.nodb.test_single_input_artifacts import _prepare_independent_sources
 from wepppy.cligen_selection import project_selection
-from wepppy.climates.cligen import rust_adapter
+from wepppy.climates.cligen import ClimateFile, rust_adapter
 from wepppy.climates.cligen.rust_release import RELEASE_ID
 from wepppy.climates.gridmet import gridmet_singlelocation_client
 from wepppy.nodb.core.climate import Climate, ClimateMode
@@ -75,7 +75,9 @@ def _gridmet():
 ])
 def test_project_to_model(climate_factory, monkeypatch, mode, policy, route):
     climate = _project(climate_factory, monkeypatch, policy, mode)
-    monkeypatch.setattr(gridmet_singlelocation_client, "_request_point", lambda *a, **k: _gridmet())
+    source = _gridmet()
+    source["rmax(%)"][0] = 60.0  # Dry day with TD below Tmin.
+    monkeypatch.setattr(gridmet_singlelocation_client, "_request_point", lambda *a, **k: source)
     if route == "scaled":
         from wepppy.nodb.core.climate import ClimatePrecipScalingMode
 
@@ -105,8 +107,14 @@ def test_project_to_model(climate_factory, monkeypatch, mode, policy, route):
         assert v2.num_rows == report.num_rows == 731
         assert v2["precip_mm"][0].as_py() == 2.015
         assert v2["rhmin_pct"][0].as_py() == 35.1
+        assert v2["rhmax_pct"][0].as_py() == 60.0
+        td = v2["tdew_c"][0].as_py()
+        assert td < v2["tmin_c"][0].as_py()
+        assert ClimateFile(str(active)).as_dataframe().iloc[0].tdew == pytest.approx(td, abs=0.051)
     elif route == "prn":
         assert (series / "daily.prn").is_file()
+        original_min = source["tmmn(K)"][0] - 273.15
+        assert ClimateFile(str(active)).as_dataframe().iloc[0].tdew == pytest.approx(original_min, abs=0.051)
     _run_wepp(climate, monkeypatch)
 
 

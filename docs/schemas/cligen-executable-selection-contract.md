@@ -72,6 +72,15 @@ strict EDDE supervision and scaling within publication. Show these
 routes and seed differences before creation. Never infer a route from
 files or silently recover a failed mapping with PRN.
 
+For point and interpolated GridMET, preserve RHmin and RHmax and the
+unfloored MetPy dew point derived from mean temperature and mean RH.
+Use those values in acquisition Parquet, mapped forcing and v2. Keep
+mapped text as generated. Only legacy text replacement (including PRN
+with either executable, SNOTEL supplements and DEP NEXRAD overrides)
+uses max(dew point, original GridMET Tmin) in °C. Older acquisitions may
+already be floored. Reacquire from source for unfloored comparisons.
+See [ADR-0192](../adrs/ADR-0192-gridmet-dewpoint.md).
+
 Map one aligned Parquet per generated series using `observed_parquet_v1`.
 Declare exact names, units, calendar, donor geometry, source and humidity.
 Supplier joins by date precede invocation. Require complete ordered

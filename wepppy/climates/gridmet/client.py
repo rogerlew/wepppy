@@ -496,8 +496,6 @@ def interpolate_daily_timeseries_for_location(topaz_id, loc, dates,
     df['ravg(%)'] = (df['rmax(%)'] + df['rmin(%)']) / 2
     df['tdew(degc)'] = dewpoint_from_relative_humidity(df['tavg(degc)'].values * units.degC,
                                                        df['ravg(%)'].values * units.percent).magnitude
-    df['tdew(degc)'] = np.clip(df['tdew(degc)'], df['tmmn(degc)'], None)
-
 
     if 'parquet' in output_type:
         df.to_parquet(_join(output_dir, f'gridmet_observed_{topaz_id}_{start_year}-{end_year}.parquet'))

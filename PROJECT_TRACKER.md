@@ -1,3 +1,5 @@
+In progress 2026-12-24 UTC — [gridMET dew point](docs/work-packages/20261224_gridmet_dewpoint/package.md). Preserve mapped humidity and legacy text edits.
+
 Closed 2026-12-23 UTC — [More menu readiness](docs/work-packages/20261223_more_menu_readiness/package.md). Forest behavior verified. All 14 themes reviewed. Rollout pending.
 
 Closed 2026-12-23 UTC — [Local terrain](docs/work-packages/20261222_local_terrain/package.md). Both elevation request paths removed locally. Rollout pending.

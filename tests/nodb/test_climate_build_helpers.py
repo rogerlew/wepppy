@@ -547,7 +547,8 @@ def test_build_observed_gridmet_interpolated_retains_full_generated_suffix(
     df = pd.DataFrame(
         {
             "srad(l/day)": [300.0, 301.0, *missing_suffix],
-            "tdew(degc)": [5.0, 6.0, 7.0, *tdew_suffix],
+            "tmmn(degc)": [5.0, 4.0, 3.0, *tdew_suffix],
+            "tdew(degc)": [-2.0, 6.0, 7.0, *tdew_suffix],
             "vs(m/s)": [1.0, 2.0, 2.5, 2.75, *wind_speed_suffix],
             "th(DegreesClockwisefromnorth)": [
                 90.0,
