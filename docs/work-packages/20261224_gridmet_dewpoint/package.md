@@ -1,10 +1,24 @@
 # Preserve gridMET humidity and offer optional Jimf dew point clipping
 
-**Scaffolded on 2026-12-24 UTC. Documentation only. Implementation pending.**
+**Closed 2026-12-24 UTC.** Local verification complete.
+[PR #889](https://github.com/rogerlew/wepppy/pull/889) includes the
+[documentation PR](https://github.com/rogerlew/wepppy/pull/887) by ancestry.
+Integration and deployment are separate.
 
-[Tracker](tracker.md) · [Execution plan](prompts/active/implementation.md) ·
+[Tracker](tracker.md) · [Execution plan](prompts/completed/implementation.md) ·
 [Contract checkpoint](artifacts/20261224_contract_decision.md) ·
 [ADR-0192](../../adrs/ADR-0192-gridmet-dewpoint.md)
+
+## Outcome
+
+Both acquisition paths and mapped v2 preserve dry-day TD and the RH pair.
+Jimf retains the original text default and supports a saved opt-out. The
+dry-day project test read 3.7 °C checked and 0.7 °C cleared with the same
+PRN bytes. See [verification and producer handoff](artifacts/verification.md)
+and [independent review](artifacts/20261224_correctness_review.md).
+The broader check passed 15,117 tests. The separate A4b-STOCH work can
+use [this producer](https://github.com/rogerlew/wepppy/commit/245d6684b6863b32bc85a11fc2d094becd982096)
+with newly acquired inputs. No cligen-rs change was made.
 
 ## Goal
 
@@ -17,8 +31,7 @@ specifies the seasonal ET hint and the exact direction of clipping.
 The operator owns the decision. The WEPPpy implementer owns UI, state,
 generation, verification and documentation. The separate
 [A4b-STOCH package](https://github.com/rogerlew/cligen-rs/blob/329953b/docs/work-packages/20261224-a4b-stochastic-calibration/package.md)
-owns calibration. Send it the verified producer revision and derivation
-after the change is qualified. No calibration or cligen-rs code belongs here.
+owns calibration. The verification record supplies the producer revision and derivation. No calibration or cligen-rs code belongs here.
 
 ## Scope and compatibility
 
@@ -37,7 +50,7 @@ dependencies, project migrations, generator releases or changes to other
 sources. Security impact is low. Existing authorized run edits and read-only
 protections apply. No dedicated security artifact is required by this scope.
 
-## Exit criteria for implementation
+## Completed acceptance checks
 
 - Record independent contract review and commit the checkpoint before code.
 - Demonstrate the checked default, explicit false, persistence, read-only
@@ -45,7 +58,7 @@ protections apply. No dedicated security artifact is required by this scope.
 - Read acquisition, mapped input, v2, generated text and final WEPP inputs.
   Prove dry-day preservation, legacy compatibility and unchanged RH.
 - Run focused checks followed by the broader WEPPpy suite in the
-  [execution plan](prompts/active/implementation.md#validation-and-acceptance).
+  [execution plan](prompts/completed/implementation.md#validation-and-acceptance).
   Retain the final receipt, counts, skipped coverage and failure dispositions.
   An interrupted or preflight-only run cannot close this gate.
 - Record correctness review, update user documentation and link the verified

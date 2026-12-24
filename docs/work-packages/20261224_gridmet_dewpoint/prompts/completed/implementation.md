@@ -1,6 +1,9 @@
 # Preserve gridMET humidity and wire the Jimf clipping preference
 
-Maintain this living plan per `docs/prompt_templates/codex_exec_plans.md`.
+Completed 2026-12-24 UTC in [PR #889](https://github.com/rogerlew/wepppy/pull/889).
+Both writers preserve humidity and Jimf users can opt out of clipping.
+See [verification](../../artifacts/verification.md) and
+[review](../../artifacts/20261224_correctness_review.md).
 
 ## Purpose
 
@@ -15,8 +18,8 @@ with verified files. This scaffold alone cannot close implementation.
 - [x] 2026-12-24 UTC. Traced both writers, the PRN converter and text consumers. Prepared ADR-0192 and the contract amendment.
 - [x] 2026-12-24 UTC. Both reviewers approved PR #887. Recorded the checkpoint and accepted all recommendations.
 - [x] 2026-12-24 UTC. Implemented and exercised both writers, clipping, persistence and UI.
-- [ ] Verify generated artifacts and run focused gates.
-- [ ] Run the broader WEPPpy suite and record the receipt before closeout.
+- [x] 2026-12-24 UTC. Verified generated files and reran focused gates with batch contention coverage.
+- [x] 2026-12-24 UTC. Passed the broad suite and retained the receipt.
 
 ## Surprises & Discoveries
 
@@ -133,9 +136,12 @@ producers and consumers together if legacy behavior or raw data regress.
 
 The first six producer regressions reproduced the floor. Real project
 tests now cover Jimf rebuilds, revision and stale workers. Chromium exercised
-the actual rendered checkbox. Focused and broader suites remain open.
-
-2026-12-24 UTC validation update. Added
-`tests/nodb/test_batch_climate_rap_contention.py` to focused tests after
-the broad gate exposed a stale argument assertion. Rerun on the final
-candidate. Production sources are unchanged by this test correction.
+the actual rendered checkbox.
+The first broad run exposed an outdated argument assertion outside the climate
+globs. Added batch climate/RAP contention coverage and verified failed
+single builds. The final focused run passed 1,140 with 15 skipped. The
+repository run passed 15,117 with 328 skipped and 1,154 deselected on
+`0b1fece83ebca963e7de8dca71ec11ff2c3c88aa`. The verified producer is
+`245d6684b6863b32bc85a11fc2d094becd982096`. The only missing focused
+fixture after the Redis rerun was the historical breakpoint project.
+Separate calibration and deployment remain out of scope.

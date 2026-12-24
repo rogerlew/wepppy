@@ -1,4 +1,4 @@
-Scaffolded 2026-12-24 UTC — [gridMET dew point and Jimf clipping](docs/work-packages/20261224_gridmet_dewpoint/package.md). Preserve mapped humidity and specify a default-on Climate advanced option.
+Closed 2026-12-24 UTC — [gridMET dew point and Jimf clipping](docs/work-packages/20261224_gridmet_dewpoint/package.md). Verified acquisition, mapped v2 and default-on Jimf option. [PR #889](https://github.com/rogerlew/wepppy/pull/889). No deployment.
 
 Closed 2026-12-23 UTC — [More menu readiness](docs/work-packages/20261223_more_menu_readiness/package.md). Forest behavior verified. All 14 themes reviewed. Rollout pending.
 

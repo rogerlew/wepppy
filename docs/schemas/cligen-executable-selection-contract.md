@@ -94,7 +94,7 @@ bad metadata, timeouts, partial output, access denial and conflicting edits.
 
 ## gridMET dew point
 
-**Approved design, implementation pending.** [ADR-0192](../adrs/ADR-0192-gridmet-dewpoint.md)
+[Locally verified](../work-packages/20261224_gridmet_dewpoint/artifacts/verification.md). [ADR-0192](../adrs/ADR-0192-gridmet-dewpoint.md)
 keeps dry-day humidity available for comparison while preserving the
 default Jimf text treatment. This preference cannot select an executable
 or change the observed input policy.

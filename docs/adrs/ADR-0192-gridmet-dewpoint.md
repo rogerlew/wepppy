@@ -1,6 +1,6 @@
 # ADR-0192: Preserve gridMET humidity and make Jimf text clipping optional
 
-Status: Accepted design, implementation pending
+Status: Accepted, locally verified
 Date: 2026-12-24
 
 ## Context
@@ -62,7 +62,7 @@ and for comparisons with clipping off.
 ## Evidence
 
 See the [contract decision and verification plan](../work-packages/20261224_gridmet_dewpoint/artifacts/20261224_contract_decision.md).
-Implementation, generated-file verification and the broader test run are pending.
+The [verification record](../work-packages/20261224_gridmet_dewpoint/artifacts/verification.md) covers generated files and the broader test run.
 
 ## Risk and Rollback Notes
 

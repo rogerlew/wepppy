@@ -2,30 +2,21 @@
 
 ## Status
 
-2026-12-24 UTC. **Scaffolded.** The operator requested two separate work
-packages. [A4b-STOCH](https://github.com/rogerlew/cligen-rs/pull/9) covers
-calibration. This package covers WEPPpy acquisition, the Jimf option and
-verification. The [decision](artifacts/20261224_contract_decision.md)
-and [ADR](../../adrs/ADR-0192-gridmet-dewpoint.md) are prepared.
+**Closed 2026-12-24 UTC.** [PR #889](https://github.com/rogerlew/wepppy/pull/889)
+includes PR #887. Local gates passed. No deployment.
+[Verification and A4b handoff](artifacts/verification.md) ·
+[Review](artifacts/20261224_correctness_review.md) ·
+[Completed plan](prompts/completed/implementation.md)
 
 ## Decisions
 
 - 14:55 UTC. Preserve unclipped gridMET acquisition and mapped forcing.
   Reserve the adjustment for text postprocessing. PRN carries no dew point.
 - 15:06 UTC. Require a Jimf checkbox under Climate advanced options, on by
-  default, with seasonal ET guidance. Keep this change documentation-only.
+  default, with seasonal ET guidance. PR #887 covered documentation only.
 - 15:07 UTC. Run the broader WEPPpy suite during package execution. The
   superseded implementation proposal was closed without merging. Its
   interrupted broad run and earlier focused checks cannot qualify this design.
-
-## Remaining work
-
-1. Obtain two independent read-only reviews of the contract, record the
-   disposition and checkpoint revision, then begin the implementation branch.
-2. Verify both clients, wire the preference through single and multiple
-   builds, and exercise the saved state and generated artifacts.
-3. Run the focused and broader gates, record receipts and resolve findings.
-   Finish the correctness review and handoff before closing the package.
 
 ## Execution
 
@@ -43,3 +34,13 @@ All 14 Redis cases passed separately. First broad run stopped at an exact
 argument assertion in the batch climate/RAP contention suite. Require the
 new true default there and check the failed single build after a preference
 edit. Refresh the task branch with the unrelated master change and rerun.
+
+15:52 UTC. Final correctness review cleared `0b1fece83`. The focused
+rerun passed 1,140 with 15 skipped. The 14 optional Redis cases passed
+separately. The historical breakpoint fixture was unavailable.
+
+16:29 UTC. The full ordinary broad run finished with exit 0. Receipt
+`ee644a9561bd4c369f89fb6812496c1f` records no source or runtime drift.
+15,117 passed, 328 skipped and 1,154 deselected. Archive the plan.
+The [producer](https://github.com/rogerlew/wepppy/commit/245d6684b6863b32bc85a11fc2d094becd982096)
+is ready for separate evaluation. No calibration or remote integration claimed.
