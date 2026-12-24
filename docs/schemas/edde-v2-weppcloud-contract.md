@@ -40,3 +40,14 @@ Acceptance covers absent/empty legacy state, populated selections, preserved old
 ## Existing PRISM normal product identity
 
 The current Wmesque `prism/ppt`, `prism/tmin` and `prism/tmax` products are the 800 m M4 1991–2020 normal bundle, using monthly millimeters and degrees Celsius. Reference and target points must come from the same acquired rasters. Retain each response's product/acquisition metadata, raster hash and monthly values; reject mismatched product identifiers, missing bands, masked values or invalid normals. This is the existing normal product contract, not a period inferred from EDDE years. Original provider XML metadata verified on 2026-10-14 is retained with the integration evidence. Wmesque does not declare the period in each response; this limitation must remain explicit, and a provider product/period change requires a contract update before acceptance.
+
+## CLIGEN-01 project exception
+
+Only projects pinned to Rust under [CLIGEN-01](cligen-executable-selection-contract.md)
+use the released Rust PRN generator in place of 5.3.2. Implementation
+conformance pending. Preserve standalone and legacy defaults. Capture and
+recheck selection with build inputs. Record the actual executable digest,
+command and generated YAML burn in place of Fortran `-r`. Retain source
+checks, calendar, prepared PRN, generated text and strict supervision using
+Rust exhaustion. Keep in-transaction scaling, manifest and log files, 120 seconds, zero
+retries, strict failure and no MX .5 P adjustment or quality bypass.

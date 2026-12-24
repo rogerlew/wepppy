@@ -1,6 +1,6 @@
 # Integrate CLIGEN Rust 6.0.0 with WEPPpy
 
-Scaffold for operator review • 2026-12-24 UTC • Pacific start 2026-12-23
+Execution authorized • 2026-12-24 UTC • Pacific start 2026-12-23
 
 [Proposed contract](artifacts/20261223_contract_decision.md) · [Tracker](tracker.md) · [ExecPlan](prompts/active/implementation.md) · [Touch points](artifacts/touchpoints.md) · [Observed inputs](artifacts/observed.md) · [Seed comparison](artifacts/comparison.md) · [Mapped readback](artifacts/mapped-probe.md)
 
@@ -20,16 +20,16 @@ text and v2 `.cli.parquet` are required for acceptance. Test existing file
 imports and deprecated paths for unchanged behavior. No partial rollout
 satisfies this package.
 
-## Remaining decisions
+## Approved decisions
 
-| Decision | Recommendation and consequence |
+| Decision | Decision and consequence |
 | --- | --- |
 | Can a saved project switch? | Pin `[climate] cligen_binary` at creation to `cligen532` or `cligen-rs-6.0.0`. Omission keeps existing behavior. Rebuilds, updates, forks and restores keep the original selection. Use a new project to switch. Current config updates cannot replace a selection. In-place switching would need an approved operation with preview, atomic config and manifest changes, stale job rejection and invalidation of dependent outputs. |
 | Which seed guarantee? | Accept each release’s native stream for the full 0–99999 range. Document [K10](../../binary-lifecycle.md#cligen-seeds-and-storm-timing) in Builder review, seed help and receipts. Automatic modified PRISM, E-OBS and AGDC can burn 12345. Require reproducibility within a pinned release. Exact positive-burn equivalence across releases would require upstream support. |
 | How is observed input chosen? | Pin a separate `[climate] cligen_observed_input` policy in config and Builder. Recommend `prn` on omission. Offer `parquet` for Rust with a published dataset matrix. For datasets without supported humidity, declare PRN explicitly in that matrix. Preview the exact routes. Never infer a route from cache contents or retry a failed mapping as PRN. |
 | Which weather reaches WEPP? | Keep text as the model input. Preserve native precision and humidity in immutable v2. For mapped input use supplied TD, distinguish typed and rounded storms, and preserve existing model-specific edits as labeled text derivatives. Retain PRN semantics on PRN routes. Review [scientific choices](artifacts/observed.md#scientific-decisions) and the observed warning policy before wiring. |
 
-These recommendations await operator disposition. Never silently replace
+The operator approved these recommendations on 2026-12-23 Pacific. Never silently replace
 a generator, seed, station or forcing method. Document the affected action
 and recovery while keeping the project and existing results accessible.
 
@@ -55,7 +55,7 @@ The direct probes establish binary behavior only.
 
 ## Fidelity and acceptance
 
-This is scaffold/surrogate discovery. It cannot close implementation.
+Standalone probes cannot close implementation.
 The named successor is **full project integration** in the
 [ExecPlan](prompts/active/implementation.md). Target faithful extraction
 of the existing workflow for approved cases. Separate adapter implementation,
@@ -84,7 +84,7 @@ before wiring. Add a CLIGEN-specific selection contract under `docs/schemas/`
 and extend [binary lifecycle](../../binary-lifecycle.md). Preserve the
 [WEPP executable](../../schemas/wepp-executable-selection-contract.md)
 and [report lineage](../../schemas/climate-parquet-lineage-contract.md)
-contracts. This proposal grants no production authority.
+contracts. Deployment requires separate authority.
 
 Related evidence includes [CLIGEN provenance](../20261005_cligen_binary_provenance/package.md),
 [station ranking](../20261218_cligen_station_ranking/package.md) and

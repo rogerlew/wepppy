@@ -33,3 +33,13 @@ CLIGEN itself is responsible for returning a clean status at the end of valid
 observed input. WEPPpy is responsible for process supervision and for ensuring
 partial products from killed or failed attempts cannot be mistaken for valid
 climate files.
+
+## CLIGEN-01
+
+[Project selection](../schemas/cligen-executable-selection-contract.md)
+extends supervision to Rust PRN and mapped attempts. Implementation
+conformance pending. Isolate retries, retain failed attempts outside active
+files, and require matching companions before acceptance. Honor caller
+overrides including strict EDDE with 120 seconds and no retries. Rust reports
+exhaustion. Use it for strict failure or authorized aggregate warnings.
+Do not infer earlier recovered Fortran warnings from Rust exit status.

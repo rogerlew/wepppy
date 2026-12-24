@@ -1,4 +1,4 @@
-Scaffolded 2026-12-24 UTC — [CLIGEN integration](docs/work-packages/20261223_cligen_rs_integration/package.md). Config and all Builder creators. Comprehensive scope includes PRN and mapped Parquet v2. Selection lifetime and scientific policy under review.
+Executing 2026-12-24 UTC — [CLIGEN integration](docs/work-packages/20261223_cligen_rs_integration/package.md). Config and all Builder creators. Comprehensive scope includes PRN and mapped Parquet v2. Creation-time pinning and scientific policy approved.
 
 Closed 2026-12-23 UTC — [More menu readiness](docs/work-packages/20261223_more_menu_readiness/package.md). Forest behavior verified. All 14 themes reviewed. Rollout pending.
 

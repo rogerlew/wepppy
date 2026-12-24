@@ -214,3 +214,13 @@ not deployment approval. See [ADR-0084](adrs/ADR-0084-chrqin-source-normalizatio
   that persisted `wepp_260727` must explicitly select an installed compatible
   binary and regenerate the dependent hillslope/pass artifacts before watershed
   integration.
+
+## CLIGEN Rust installation
+
+[CLIGEN-01](schemas/cligen-executable-selection-contract.md) implementation
+conformance pending. Import the published Linux x86-64 v6.0.0 ZIP offline.
+Verify the pinned archive, final executable and final JSON digests. Keep
+license and notices with the program in a protected installation. Verify
+version, generator role and capabilities before activation. Reject symlinks,
+tampering or worker-writable installations. Never fetch at runtime or
+substitute a newer release. Preserve historical results on withdrawal.

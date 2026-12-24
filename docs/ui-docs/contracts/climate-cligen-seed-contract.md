@@ -107,3 +107,15 @@ The seed MUST remain a validated integer argv element. It MUST NOT be evaluated
 by a shell, interpreted as a path, or accepted outside the bounded range.
 Existing run authorization, NoDb locking, queue conflict handling, and project
 containment remain unchanged.
+
+## CLIGEN-01 release-specific invocation
+
+[Project selection](../../schemas/cligen-executable-selection-contract.md)
+introduces a bounded exception to the argv and logging rules above.
+Implementation conformance pending. Fortran keeps the exact argv contract.
+For Rust the bounded integer travels in generated YAML `rng.burn`. Record
+actual command, requested and effective burn separately. Preserve zero and
+omission distinctly. Modified PRISM, E-OBS and AGDC resolve automatic to
+12345. Rust advances K1–K9, while the bundled Fortran also advances K10.
+Disclose this storm timing difference in Builder and seed help. Require
+repeatability within the pinned release.

@@ -4,7 +4,7 @@
 
 ## Status and task board
 
-2026-12-24 04:53 UTC • Comprehensive scope confirmed. Lifetime and scientific decisions pending.
+2026-12-24 04:58 UTC • Execution authorized. CLIGEN-01 checkpoint underway.
 No implementation, wiring, remote integration, deployment or migration.
 
 - [x] Trace project creation through final model inputs and enumerate bypasses.
@@ -12,7 +12,7 @@ No implementation, wiring, remote integration, deployment or migration.
 - [x] Dispatch design reviews and record the dispositions below.
 - [x] Confirm unrestricted Builder visibility, comprehensive coverage and both observed routes.
 - [x] Document K10 and verify v2 with the released Linux binary.
-- [ ] Decide lifetime, input policy, seed guarantee, mapped transformations and warning semantics.
+- [x] Decide lifetime, input policy, seed guarantee, mapped transformations and warning semantics.
 - [ ] Ratify canonical contracts with two independent reviews and a standalone ancestor commit.
 - [ ] Execute full integration across all active generator paths and retain runtime, recovery, performance and deployment-readiness evidence.
 - [ ] Resolve implementation findings and record separate integration and environment receipts.
@@ -72,5 +72,4 @@ Use the [inventory](artifacts/touchpoints.md) for change ownership and the
 [ExecPlan](prompts/active/implementation.md) for commands. Test accessible
 pages, immutable historical identities, denial before mutation and the
 full artifact chain. Preserve anonymous and ordinary access where already
-authorized. The next step is operator disposition of the brief's decision
-table before contract amendments. No production tests claimed.
+authorized. The operator approved the decision table. Contract review in progress. No production tests claimed.

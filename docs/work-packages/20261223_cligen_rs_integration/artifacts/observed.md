@@ -3,12 +3,11 @@
 [Package](../package.md) · [Call sites](touchpoints.md#execution-paths) · [Release readback](mapped-probe.md) · [Upstream specification](https://github.com/rogerlew/cligen-rs/blob/v6.0.0/docs/specifications/SPEC-OBSERVED-PARQUET.md)
 
 Both routes must work through actual project creation, queued regeneration,
-publication, download, archive restore and a WEPP run. This is a proposal
-for the contract checkpoint. Keep existing projects and defaults unchanged.
+publication, download, archive restore and a WEPP run. The operator approved these routes for implementation. Keep existing projects and defaults unchanged.
 
 ## Choose before acquisition
 
-Recommend a project-owned `cligen_observed_input` policy, independent of
+Use a project-owned `cligen_observed_input` policy, independent of
 `cligen_binary`. Show the effective routes to all Builder authors. Omission
 or `prn` means PRN wherever observed CLIGEN runs. Explicit `parquet` on
 Rust means mapped input for the three supported producer families below,

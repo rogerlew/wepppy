@@ -10,8 +10,7 @@ Keep progress, findings, decisions and outcomes current with the tracker.
 
 Let every Config Builder creator choose a climate generator.
 A normal user continues using Climate Options and Run WEPP unchanged.
-Prove the choice through the bytes actually consumed by WEPP. The current
-stage is scaffold/surrogate discovery only. The successor covers all active project
+Prove the choice through the bytes actually consumed by WEPP. Execution covers all active project
 launchers, PRN replay and mapped Parquet with v2 output in the same delivery.
 Adapter implementation or a single working mode alone cannot close it.
 
@@ -27,7 +26,8 @@ Adapter implementation or a single working mode alone cannot close it.
 - [x] 2026-12-24 04:49 UTC. Replayed the A3 audit on released Linux bytes with the WEPPpy donor match.
 - [x] 2026-12-24 04:52 UTC. Incorporated unrestricted Builder visibility, full coverage and both input routes.
 - [x] 2026-12-24 04:54 UTC. Addressed final review of mapped calendars, EDDE overrides and selection visibility. Checked all 12 changed documents.
-- [ ] Record remaining operator decisions, update canonical contracts and commit independent reviews as the checkpoint.
+- [x] 2026-12-24 04:58 UTC. Operator pinned selection and approved remaining recommendations. Drafted canonical amendments.
+- [ ] Resolve independent contract reviews and commit the checkpoint.
 - [ ] Implement and test release admission and the adapter in isolation.
 - [ ] Wire project creation, job execution and safe publication across all active generators.
 - [ ] Qualify PRN and mapped producers, v2 artifacts, spatial derivatives and failure recovery.
@@ -67,11 +67,11 @@ independent of seed, station database, climate dataset and WEPP Exec.
 Deliver comprehensive integration including `.prn` and `.parquet` with v2.
 Document K10. This supersedes the original restricted scope.
 
-2026-12-24 UTC, integrator recommendation after review. Freeze the version
+2026-12-24 UTC, operator approval after review. Freeze the version
 and observed policy when materializing a project. Create a new project to
 switch. Preserve omission even during capability refresh. Use release-native
-burn behavior with attribution. See the [open decisions](../../package.md#remaining-decisions)
-for scientific choices awaiting approval.
+burn behavior with attribution. See the [approved decisions](../../package.md#approved-decisions)
+and ADR-0190.
 
 
 ## Outcomes & Retrospective
