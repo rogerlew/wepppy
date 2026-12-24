@@ -4,15 +4,17 @@
 
 ## Status and task board
 
-2026-12-24 04:40 UTC • Scaffold reviewed locally. Awaiting product decisions.
+2026-12-24 04:53 UTC • Comprehensive scope confirmed. Lifetime and scientific decisions pending.
 No implementation, wiring, remote integration, deployment or migration.
 
 - [x] Trace project creation through final model inputs and enumerate bypasses.
 - [x] Compare installed and released generators with unchanged station inputs.
 - [x] Dispatch design reviews and record the dispositions below.
-- [ ] Decide access, frozen ID, pilot scope, positive burns and observed phase.
+- [x] Confirm unrestricted Builder visibility, comprehensive coverage and both observed routes.
+- [x] Document K10 and verify v2 with the released Linux binary.
+- [ ] Decide lifetime, input policy, seed guarantee, mapped transformations and warning semantics.
 - [ ] Ratify canonical contracts with two independent reviews and a standalone ancestor commit.
-- [ ] Execute the wired pilot and retain runtime, recovery, performance and deployment-readiness evidence.
+- [ ] Execute full integration across all active generator paths and retain runtime, recovery, performance and deployment-readiness evidence.
 - [ ] Resolve implementation findings and record separate integration and environment receipts.
 
 ## Decisions and progress
@@ -22,17 +24,25 @@ No implementation, wiring, remote integration, deployment or migration.
   `cfa40f838e9cf70d723dc68b3e06d9c8e24dc1b6`. Deployment checkout untouched.
 - 2026-12-24 04:32 UTC. [Linux comparison](artifacts/comparison.md)
   matched both omitted and zero cases and diverged at all positive burns tested.
-- 2026-12-24 04:38 UTC. Proposed creation-only selection and limited pilot.
-  Defer public preset registration, K10-sensitive paths, observed quality
-  changes and v2 adoption. Operator has not approved those choices.
+- 2026-12-24 04:38 UTC. Proposed a narrow initial scope. Superseded.
+- 2026-12-24 04:48 UTC. Operator requested comprehensive coverage, no
+  Builder role restriction, both observed routes and K10 documentation.
+  Field replay isolated all measured differences to relative time to peak.
+- 2026-12-24 04:49 UTC. [Mapped probe](artifacts/mapped-probe.md) passed
+  the A3 release audit, including six fixtures and typed versus text traces.
+- 2026-12-24 04:53 UTC. Revised the package after independent reviews.
+  Recommend creation-time pinning because the config updater preserves
+  existing selections. No in-place switch has been authorized.
 
 ## Independent review dispositions
 
 | Reviewer | Finding | Scaffold response |
 | --- | --- | --- |
-| Configuration and follow-up review | New presets leak into ordinary discovery and writer-off paths. Updates can add defaults, and replay and generic attributes can bypass a UI restriction. | Defer preset registration. Require a flattened pilot project, explicit creation permission and negative discovery tests. Preserve omission across updates and replay. |
-| Runtime and follow-up review | Positive burns differ, the observed convergence warning can precede exhaustion, early cleanup can lose prior work, and publication accepts flat files. | Limit modes, preflight before clearing, preserve raw and active identities and isolate attempt evidence. Clarified job display vs retry ownership and combined logs. |
+| Configuration and follow-up review | New presets leak into ordinary discovery and writer-off paths. Updates can add defaults, and replay and generic attributes can bypass a UI restriction. | Use ordinary creation permission and a flattened project. Preserve omission across updates and replay. Test existing preset, alias and discovery paths. |
+| Runtime and follow-up review | Positive burns differ, the observed convergence warning can precede exhaustion, early cleanup can lose prior work, and publication accepts flat files. | Cover all active modes, preflight before clearing, preserve raw and active identities and isolate attempt evidence. Clarified job display vs retry ownership and combined logs. |
 | Release and security review | Legacy strict basename excludes Rust. Candidate and published sidecars have different identities. Effective worker mounts matter. | Use separate Linux release pins and protected installation. Require production-equivalent tests. Added sidecar verification to the direct probe. |
+| Configuration re-review | Additive updates and capability refresh cannot safely switch a stored binary. | Recommend creation-time pinning and new projects to switch. Remove additional access checks. Keep observed routing explicit. |
+| Producer re-review | Point and interpolated inputs differ. MACA and EDDE lack supported humidity. Existing text edits do not update v2. | Require [both input routes](artifacts/observed.md), declare each dataset route, test calendar and field alignment, preserve raw pairs and attribute derivatives. |
 
 These independent read-only reviews concern the scaffold. They do not
 ratify future amendments or accept residual risk. Follow the
@@ -48,6 +58,13 @@ Markdown files with worktree-scoped `wctl doc-lint`, reviewed `uk2us`
 previews, and ran `tools/check_agents_size.sh AGENTS.md` and
 `git diff --cached --check`. No new spelling changes indicated. Retained
 unrelated historical spellings in the project tracker.
+
+2026-12-24 04:54 UTC. Final producer review clarified unrestricted Builder
+access, mapped-only calendar requirements and EDDE’s strict 120-second
+timeout with no retries. Checked 12 changed Markdown files with worktree
+doc-lint, spelling previews, AGENTS size and staged whitespace checks.
+Kept unrelated historical tracker text unchanged. See [seed evidence](artifacts/comparison.md)
+and [v2 evidence](artifacts/mapped-probe.md) for binary-only results.
 
 ## Verification and handoff
 

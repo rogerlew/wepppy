@@ -8,11 +8,12 @@ Keep progress, findings, decisions and outcomes current with the tracker.
 ## Purpose / Big Picture
 
 
-Let an authorized author choose a climate generator at project creation.
+Let every Config Builder creator choose a climate generator.
 A normal user continues using Climate Options and Run WEPP unchanged.
 Prove the choice through the bytes actually consumed by WEPP. The current
-stage is scaffold/surrogate discovery only. The successor is the wired pilot
-below. Adapter implementation alone cannot close it.
+stage is scaffold/surrogate discovery only. The successor covers all active project
+launchers, PRN replay and mapped Parquet with v2 output in the same delivery.
+Adapter implementation or a single working mode alone cannot close it.
 
 
 ## Progress
@@ -22,10 +23,15 @@ below. Adapter implementation alone cannot close it.
 - [x] 2026-12-24 04:32 UTC. Compared the two Linux executables on ten paired cases.
 - [x] 2026-12-24 04:38 UTC. Mapped launchers, bypasses, consumers, controls and proposed contract changes. Withheld public preset registration.
 - [x] 2026-12-24 04:40 UTC. Replayed all ten comparisons from the documented probe and checked scaffold links.
-- [ ] Record operator decisions, update canonical contracts and commit independent reviews as the checkpoint.
+- [x] 2026-12-24 04:48 UTC. Rechecked field differences and the upstream K10 loop. Reviewed config update constraints and observed producers independently.
+- [x] 2026-12-24 04:49 UTC. Replayed the A3 audit on released Linux bytes with the WEPPpy donor match.
+- [x] 2026-12-24 04:52 UTC. Incorporated unrestricted Builder visibility, full coverage and both input routes.
+- [x] 2026-12-24 04:54 UTC. Addressed final review of mapped calendars, EDDE overrides and selection visibility. Checked all 12 changed documents.
+- [ ] Record remaining operator decisions, update canonical contracts and commit independent reviews as the checkpoint.
 - [ ] Implement and test release admission and the adapter in isolation.
-- [ ] Wire project creation, job execution and safe publication for the approved cases.
-- [ ] Verify a complete pilot through WEPP, browser, archive and recovery. Review before any broader activation.
+- [ ] Wire project creation, job execution and safe publication across all active generators.
+- [ ] Qualify PRN and mapped producers, v2 artifacts, spatial derivatives and failure recovery.
+- [ ] Verify comprehensive coverage through WEPP, browser and archive. Resolve independent review findings.
 
 
 ## Surprises & Discoveries
@@ -34,7 +40,7 @@ below. Adapter implementation alone cannot close it.
 The current WEPPpy generator advances the K10 storm timing random stream
 on positive burns. Rust 6.0.0 advances K1 through K9. At burn 17 the same
 station inputs produced 2,292 changed continuous lines and 690 changed
-observed lines. Some blank seed paths burn 12345. Legacy command flags
+observed lines. Automatic modified PRISM, E-OBS and AGDC burn 12345. Legacy command flags
 also appear in file headers. A literal header echo is distinct from proof
 of actual execution.
 
@@ -42,7 +48,13 @@ Generic config getters collapse malformed values into defaults, project
 updates can add missing keys and ordinary creation lists named presets.
 Some builds clear prior files before validating the requested mode. Queued
 jobs replay client input. Restricting a control in HTML cannot enforce
-the selection boundary.
+the selection boundary. The current project config update contract
+preserves saved selections. Even an additive backfill can change behavior.
+
+The [mapped release audit](../../artifacts/mapped-probe.md) preserved 0.02 mm
+in v2 where text showed 0.0 mm. The quality score describes text. Daily TD
+and VP inputs produce RH endpoints. A matching scalar alone cannot validate
+the humidity fields or storm history.
 
 
 ## Decision Log
@@ -51,19 +63,21 @@ the selection boundary.
 2026-12-24 04:30 UTC, operator. Selection is config and Config Builder only,
 independent of seed, station database, climate dataset and WEPP Exec.
 
-2026-12-24 04:38 UTC, integrator recommendation. Freeze a release ID in
-project-owned config. Restrict Builder selection to Admin/Root with current
-human identity, preserving ordinary execution permissions. Avoid listing a
-new preset. Begin with Linux x64 Vanilla Single, unchanged US 2015 donor,
-no scaling and absent or zero burn. Reject incompatible generated requests
-before mutation. These limits follow the measured differences and are
-pending operator approval. No automatic upgrades or Fortran substitutions.
+2026-12-24 UTC, operator. Any existing Builder creator may select CLIGEN.
+Deliver comprehensive integration including `.prn` and `.parquet` with v2.
+Document K10. This supersedes the original restricted scope.
+
+2026-12-24 UTC, integrator recommendation after review. Freeze the version
+and observed policy when materializing a project. Create a new project to
+switch. Preserve omission even during capability refresh. Use release-native
+burn behavior with attribution. See the [open decisions](../../package.md#remaining-decisions)
+for scientific choices awaiting approval.
 
 
 ## Outcomes & Retrospective
 
 
-The standalone comparison identifies a safe candidate for further tests.
+The standalone probes establish raw differences and paired v2 readback.
 It cannot certify integration. The project lifecycle, real worker, published
 climate, model output, performance and rollback evidence are outstanding.
 
@@ -90,7 +104,7 @@ reads prepared copies of that text. Keep this interface intact.
 
 Record decisions in [the checkpoint](../../artifacts/20261223_contract_decision.md).
 Apply `docs/standards/contract-first-change-standard.md`. Amend the listed
-contracts with implementation pending. Define who may select versus execute,
+contracts with implementation pending. Record existing creator access, selection lifetime,
 omission, explicit IDs, failure responses, compatibility matrix and artifact
 layout. Retain old clients and old results. Run two independent read-only
 reviews of the actual amendments. Record dispositions, then commit the
@@ -121,10 +135,13 @@ The run performs validation too. Preserve legacy timeouts unless measurements
 justify change. Terminate and reap failed processes. Persist actual command,
 return status, log, requested/effective burn and build identity.
 
-Use `cligen_runspec: 1`, `station.par`, `mode: continuous`, first year 1,
+For Vanilla use `cligen_runspec: 1`, `station.par`, `mode: continuous`, first year 1,
 requested years, interpolation `none`, `faithful_5_32_3`, faithful QC,
 `overwrite: false` and quality on. Use generated relative basenames only.
-Set `rng.burn` to 0 for explicit zero and omit it on automatic Vanilla.
+Resolve `rng.burn` from the actual caller. Preserve explicit zero, omit it
+on automatic Vanilla and verify automatic 12345 through modified stations.
+Test positive burns through 99999. Read [the K10 note](../../../../binary-lifecycle.md#cligen-seeds-and-storm-timing)
+before interpreting differences.
 For byte tests align `output.command_echo` to the prepared legacy argument
 order. Never use it to infer which executable ran. Validate all three
 products and their matching identifiers and hashes. Prove repeatability
@@ -134,13 +151,14 @@ and correct refusal with real binaries before exposing selection.
 ### 3. Wire the project and build
 
 
-Add one optional typed `cligen_binary` to `wepppy/nodb/config_builder/schema.py`,
+Add optional typed `cligen_binary` and `cligen_observed_input` to `wepppy/nodb/config_builder/schema.py`,
 `snapshot.py`, `registry.py` and `resolver.py` in that directory. Include
 the inventory in revision checks. Update `wepppy/microservices/rq_engine/builder_routes.py`,
 `wepppy/weppcloud/templates/config_builder.htm` and
-`wepppy/weppcloud/controllers_js/config_builder.js`. Only authorized authors
-receive the selector and can validate or create a selected project. Preview
-the exact release. Require a flattened `config.cfg` and matching
+`wepppy/weppcloud/controllers_js/config_builder.js`. Give all Builder creators the same choices.
+Retain standard validation and creation authorization. Preview the release, seed semantics
+and dataset routes. Include both values in review and replay identity.
+Require a flattened `config.cfg` and matching
 `config-manifest.json` at creation. Legacy omission must leave old snapshots
 and fingerprints usable. Preserve frozen selection through reader, update,
 clone, batch, parent and restore paths in the inventory.
@@ -150,31 +168,63 @@ requests and queue replay. In `wepppy/nodb/core/climate.py` and
 `climate_build_router.py` resolve identity from project authority before
 clearing anything. Check the effective mode and seed on parsed input before
 persisting it. Compare at worker admission and finalization to detect stale
-requests. Keep direct legacy calls unchanged. Route only admitted Vanilla
-through the adapter. Preserve station selection, climate directory locks and
+requests. Keep direct legacy calls unchanged.
+Wire Vanilla and `par_mod`, including modified PRISM,
+E-OBS and AGDC through serial and process-pool paths. Pass the same frozen
+identity through observed, Future and EDDE calls. Remove implicit Fortran
+selection from Rust branches. Exercise every route in the inventory.
+Preserve station selection, climate directory locks and
 existing supersession rules.
 
 Use visible attempt directories under `climate/` as for Daymet. Retain
 input, log, failed/partial products and status. Prepare a separate flat
 publish set using `wepppy/nodb/_derived_build.py`. Publish the accepted
 text, references and monthlies with rollback. Keep the previous successful
-climate until commit. Ensure retries and switching modes cannot delete
+climate until its contractual commit point. Respect staged centroid
+publication and unset hillslope mappings on later revision failure.
+Ensure retries and switching modes cannot delete
 evidence or select a raw stale file. Record active and raw digests. Verify
 report freshness and WEPP preparation without teaching them a new format.
 
 
-### 4. Qualify the wired pilot
+### 4. Deliver both observed routes
 
 
-Use private disposable projects with a real browser, admitted RQ worker and
-the actual Linux release. Verify the old default and pilot side by side,
-including a rejected positive seed, forbidden field injection, incomplete
-products, concurrent edits and a stale deployment. Run WEPP and compare
-the resulting reports, inputs and timestamps. Observe time, peak memory and
-disk use against equivalent legacy projects. Verify visible diagnostics,
-project download and archive restore under normal authorization. Obtain
-independent correctness and security reviews and close every medium/high
-finding. Record environment and permissions. Treat deployment separately.
+Use the [producer matrix and acceptance rules](../../artifacts/observed.md).
+Compare the actual PRN bytes, adjusted station, legacy flags, observed
+quality, timeouts, padding, replacements and year span across the existing
+routes. Run the Rust adapter with `observed.prn` on PRN inputs. Exercise
+EDDE's separate capture, strict supervision and generator digest.
+
+Build single-file mapped inputs upstream of PRN conversion. Qualify GridMET,
+Daymet and Prism800m point and spatial cases. Test masks and dates before
+interpolating or joining. Emit explicit physical names, units, humidity,
+calendar, source, location and paired outputs. Preserve `.cli.parquet` v2,
+`.cli`, provenance and quality together. Use independent readback and negative
+fixtures for version, header, daily weather, wet days, run IDs and hashes.
+
+Verify raw, revised and scaled products separately. Trace every child to
+its native cell or parent, including shared weather, wind, temperature,
+dew point, radiation, monthly adjustments and any model-only transformations.
+Compare resolved WEPP text and report lineage with the selected active
+derivative. Do not substitute report Parquet for the generator's product.
+
+
+### 5. Qualify the full integration
+
+
+Use disposable projects with a real browser, admitted RQ worker and the
+actual Linux release. Run legacy defaults and both Rust policies. Exercise
+ordinary creators, older clients, unsupported combinations, forbidden
+overrides, incomplete products, concurrent edits and stale jobs. Exercise
+catalogs, seeds, spatial modes, scaling, changes of dataset and imported
+files. Verify refresh, fork, batch, clone, download, restore and recovery.
+
+Run WEPP and inspect reports, consumed inputs and timestamps. Measure time,
+peak memory and disk use against equivalent legacy projects. Verify visible
+diagnostics under normal authorization. Obtain independent correctness
+and security reviews and close every medium/high finding. Record environment
+and permissions. Treat deployment separately.
 
 
 ## Concrete Steps
@@ -206,16 +256,19 @@ Run `wctl doc-lint --path FILE` for each edited document and
 ## Validation and Acceptance
 
 
-The old project must reproduce its baseline. On the same station the
-new permitted project must yield matching daily fields and a reviewed
-header, matching receipt and report source, and the exact intended input
-under `wepp/runs/`. A rejected change cannot lose the prior successful
-result or block the project page. Reopen a restored project on a reader
-without the release and prove retained results remain available.
-Production-equivalent worker, group, mount and permission evidence is
-required before rollout. Keep observed PRN, positive burns, other station
-catalogs, modified stations, multi-location and mapped v2 off this path
-until each has a reviewed contract and end-to-end proof.
+Old projects must reproduce their baseline. Require exact prepared inputs
+and repeated output for a frozen release. Compare aligned continuous and
+PRN controls at omission and zero. Explain every positive-burn difference
+by field, including downstream consequences. Record scientific decisions
+before accepting differences. Exercise both routes on matched source days,
+then account for PRN rounding, missingness, humidity, wet days and revisions
+independently. A complete acceptance table must link each active route to
+its job, raw products, final files, report receipt and actual model run.
+
+A rejected change cannot lose prior committed results or block the project
+page. Reopen a restored project on a reader without the release and prove
+retained results remain available. Production-equivalent worker, mount and
+permission evidence is required before rollout.
 
 
 ## Idempotence and Recovery
@@ -245,11 +298,15 @@ Proposed `resolve_cligen_binary` takes a raw config option with a distinct
 absence sentinel and returns a validated release ID. Installation owns the
 mapping from ID to immutable executable and metadata. A worker derives a
 frozen build identity from that mapping. The Rust adapter consumes that
-identity, attempt directory, station basename, years and optional seed and
-returns relative product names and verified hashes. No path or free-form
+identity, attempt directory, station basename, years, resolved seed and
+optional observed input descriptor (PRN or mapped with fixed bindings).
+It returns relative product names and verified hashes. No path or free-form
 arguments cross the request boundary. Preserve the existing Python
 `Cligen.run_multiple_year` filename return and observed Boolean contract.
 
 Revision 2026-12-24 UTC. Scaffolded after independent reviews and a direct
-comparison. Limited the pilot because seed behavior and preset discovery
-differ from the initial assumptions.
+comparison.
+
+Revision 2026-12-24 04:52 UTC. Expanded the first delivery per operator
+direction. Added producer-specific acceptance, field-level seed evidence
+and immutable selection recommendation after independent review.

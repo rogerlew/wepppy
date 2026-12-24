@@ -129,6 +129,33 @@ The JSON hashes provide integrity and connect the binary to claimed source
 bytes. They do not authenticate the publisher. Publisher authentication needs
 a separately governed and verified signature over the sidecar.
 
+### CLIGEN seeds and storm timing
+
+WEPPpy bundles `5.323-k10.1`. Its [Fortran burn loop](https://github.com/rogerlew/jimf-cligen532/blob/f7f337b026dc2eee18e098a3c5de72cd0c601a2e/cligen532/cligen.f#L723-L738)
+discards N draws on streams K1 through K10 for `-rN`. K10 controls
+relative time to peak, the fraction of storm duration before peak intensity.
+The faithful [CLIGEN Rust 6.0.0 loop](https://github.com/rogerlew/cligen-rs/blob/v6.0.0/crates/cligen/src/cbk7.rs#L145-L175)
+advances K1 through K9. With the same positive burn, storm timing can
+therefore differ even when precipitation totals agree. For reproducibility
+retain the generator release and digest, station and weather inputs, mode,
+requested seed and effective burn. The seed alone cannot identify a storm.
+
+**Blank can still mean a positive burn.** WEPPpy’s modified stochastic
+PRISM, E-OBS and AGDC wrappers forward the optional override to
+[`par_mod`](../wepppy/climates/cligen/cligen.py#L2809-L2811), which uses
+12345 when it receives `None`. Explicit zero stays zero. Vanilla and
+ordinary observed generation can omit the argument entirely. Historical
+PRISM 800 m and the Daymet-backed ObservedPRISM follow observed paths.
+Check the actual invocation when reproducing an automatic run.
+
+In a [paired Linux comparison](work-packages/20261223_cligen_rs_integration/artifacts/comparison.md)
+with aligned command headers, omission and zero each matched across
+generators. At 12345 only the time-to-peak field changed on 2,243 generated
+days and 683 observed-input days. These are two fixed station examples.
+They establish neither a universal parity guarantee nor the effect on
+WEPP runoff. The [current seed contract](ui-docs/contracts/climate-cligen-seed-contract.md)
+continues to govern deployed WEPPpy.
+
 ## Vendored WEPP Release Log
 
 On December 10, 2026 both Palouse Agriculture presets adopted `wepp_261210_wqbeta6` and the seven presets previously using `wepp_261207` adopted `wepp_261210`. Each dated alias is byte-identical to its beta 6 counterpart with WQ disabled by its own sidecar. The paired reader comes from wepppyo3 commit `f0677d5a8e283337f14ddcee7d7e2129559afe1b`. [Binary metadata](https://github.com/rogerlew/wepppy/blob/8801193413fe034ec9ee430e3aa456751b39b06b/wepp_runner/bin/wepp_261210_wqbeta6.json) · [Integration evidence](work-packages/20261210_palouse_beta6_integration/tracker.md)

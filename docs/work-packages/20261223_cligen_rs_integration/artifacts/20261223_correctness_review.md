@@ -28,21 +28,29 @@ mode transitions, retries and conflicting edits.
 ## Findings
 
 - **C1 high, open.** Positive burn changes storm timing. Modified PRISM,
-  E-OBS and AGDC use 12345 even on automatic. Prove explicit refusal or
-  approved compatible execution. Never erase the distinction between
+  E-OBS and AGDC use 12345 even on automatic. Verify the approved native stream, effective burn,
+  disclosure and repeatability within each release. Never erase the distinction between
   `_cligen_seed_override` and generated `_cligen_seed`.
 - **C2 high, open.** Preflight precedes router cleanup. A Rust failure
-  must leave the previous working climate and its metadata intact. Exercise
+  before commit must preserve the previous working climate and metadata.
+  After a staged centroid commit preserve its existing failure semantics. Exercise
   real timeout, nonzero exit, partial file, conflicting build and commit failure.
 - **C3 medium, open.** Observed guards differ. Legacy can report
   `failed sn sd test` before the retry cap, even if it recovers. Rust
   `crates/cligen/src/rng.rs` reports exhaustion at 10,000. A successful exit,
   a quality score or `cap_give_ups` alone cannot establish equivalence.
   Qualify strict and silent-pass branches and their aggregate warning
-  before lifting the observed hold. Preserve the [timeout contract](../../../dev-notes/cligen-observed-runtime-contract.md).
+  for PRN and mapped generation. Preserve the [timeout contract](../../../dev-notes/cligen-observed-runtime-contract.md).
 - **C4 medium, open.** Confirm derived text, scaled selection, reports,
   citation and WEPP decks agree. A raw generator receipt cannot attest
   edited weather. Avoid stale sidecars and extra discoverable inputs.
+- **C5 high, open.** Prove [mapped preparation](observed.md), masked
+  calendars, trace storms, humidity and PRISM revision semantics. Exercise
+  the route matrix and missing-input failures. A parent v2 cannot attest
+  scaled or revised active text.
+- **C6 medium, open.** Verify ordinary Builder visibility across identities.
+  Preserve historical omissions through updates, forks and restore.
+  Show effective dataset routes and seed behavior before creation.
 
 ## Generated artifacts and observability
 
@@ -57,6 +65,7 @@ status, hashes, semantic values and recovery through real writers.
 | --- | --- |
 | Preview → saved config → reloaded NoDb → admitted job and worker | Static trace only |
 | Prepared station/PRN → actual command → raw text | Two Linux fixtures only, outside WEPPpy orchestration |
+| Mapped tables → text and v2, verified header and companions | [Released binary fixtures](mapped-probe.md) only |
 | Matching companions → active climate → parsed monthlies, report lineage and CSV | Pending |
 | Selected bytes → hillslope/channel inputs → fresh model results and visible reports | Pending |
 | Failure inspection, denied access, archive member list and byte-identical restore, browser and download | Pending |

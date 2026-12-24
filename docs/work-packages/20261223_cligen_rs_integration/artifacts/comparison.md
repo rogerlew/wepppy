@@ -27,8 +27,18 @@ At 17 the first divergence was relative time to peak on January 11 of
 year 1 (0.04 vs 0.06) and January 1, 1990 (0.04 vs 0.08).
 The [Rust burn loop](https://github.com/rogerlew/cligen-rs/blob/v6.0.0/crates/cligen/src/cbk7.rs#L145-L175)
 advances K1–K9. WEPPpy's variant also advances time-to-peak stream K10.
-The observations are consistent with that difference. This tests raw
-text only. Full project wiring, quality behavior and WEPP remain untested.
+On 2026-12-24 at 04:48 UTC a field-by-field replay found exactly one
+changed token per differing row across all six positive-burn comparisons.
+Every change was field 6, relative time to peak. This is consistent with
+the [documented K10 difference](../../../binary-lifecycle.md#cligen-seeds-and-storm-timing).
+The 12345 row matters even without a user override. The modified PRISM,
+E-OBS and AGDC wrappers pass the override through to `par_mod`, where
+`None` selects 12345. The raw comparison uses unmodified stations.
+It does not exercise those wrappers, observed guard behavior or WEPP.
+Test each wrapper separately with its actual modified station and read
+the generated daily fields, receipt and downstream model inputs.
+
+For a separate native observed test see [mapped readback](mapped-probe.md).
 
 ## Reproduce
 
@@ -99,5 +109,9 @@ with tempfile.TemporaryDirectory() as tmp:
             assert len(aa)==len(bb)
             diff = [i for i,(l,r) in enumerate(zip(aa,bb),1) if l!=r]
             print(mode,seed,len(aa),a==b,len(diff),diff[:1],sha256(a).hexdigest()[:12],sha256(b).hexdigest()[:12])
+            fields = [(aa[i-1].split(),bb[i-1].split()) for i in diff]
+            assert all(len(l)==len(r) for l,r in fields)
+            from collections import Counter
+            print(Counter(j for l,r in fields for j,(x,y) in enumerate(zip(l,r),1) if x!=y))
             if diff and seed==17: print([v[diff[0]-1] for v in (aa,bb)])
 ```

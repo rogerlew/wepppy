@@ -4,33 +4,30 @@ Reviewed at `rogerlew/wepppy@cfa40f838e9cf70d723dc68b3e06d9c8e24dc1b6`.
 Paths start at the repository root unless a section gives a prefix. These
 are change and verification boundaries. A listed caller need not change
 when its shared owner supplies the behavior. This is a static inventory
-plus a [direct Linux probe](comparison.md), with no live project execution.
+plus [paired Linux](comparison.md) and [mapped output](mapped-probe.md) probes, with no live project execution.
 
 ## Who can choose a binary
 
 | Boundary | Current owner and proposed action |
 | --- | --- |
-| Config and presets | `wepppy/nodb/configs/_defaults.cfg` (`_defaults.toml` symlink) selects `cligen_db`. Leave it and old presets alone. Start with an explicitly materialized private test config and Builder. In `wepppy/nodb/project_config_snapshot.py` check `resolve_preset_snapshot`, locale projection, serializer and manifest. Keep the key out of `config_builder/preset_policies.toml` query overrides. |
+| Config and presets | `wepppy/nodb/configs/_defaults.cfg` (`_defaults.toml` symlink) selects `cligen_db`. Leave it and old presets alone. Support project-owned config and all Builder creators. Preserve both generator and observed policy. In `wepppy/nodb/project_config_snapshot.py` check `resolve_preset_snapshot`, locale projection, serializer and manifest. Keep the key out of `config_builder/preset_policies.toml` query overrides. |
 | Overrides and legacy readers | `wepppy/microservices/rq_engine/project_routes.py` merges JSON, query and config tokens. Reserve dotted and colon names as for locales. Cover `wepppy/nodb/project_config_reader.py` (`_legacy_result`, `load_project_config`) and `wepppy/nodb/base.py` (reader disabled, defaults, `set_attrs`). `config_get_str` normalizes empty and null-like values. Read the raw option so only literal absence defaults. Honor existing flattened/parent authority and config-only warning states. |
 | Builder model | Under `wepppy/nodb/config_builder/` extend `schema.py` (`BuilderSelections`), `snapshot.py` (closed payload, review and manifest), `registry.py` (deployed inventory revision, cache), `resolver.py` (allowed combinations, one writer and parent chain), public exports and affected `.pyi`. Keep the generator distinct from `wepp_binary`, `climate` and `climate_station_database`. Include an explicit selection in preview and idempotency identity. Omitted old payloads keep old interpretation. |
 | Builder scope | Check `config_builder/profiles/{locales,climate}/` and `wepppy/nodb/locales/{locale_profiles,climate_catalog,capability_graph}.py`. Intersect with locale, station catalog and supported modes. Avoid a mutable capability axis. Preserve description v2 and stored graph v3 semantics. If the contract requires incompatible shape changes, version them and retain old-client omission behavior. |
-| Builder client and API | `wepppy/microservices/rq_engine/builder_routes.py` (description, `_validated_candidate`, validate and create including replay), `wepppy/weppcloud/templates/config_builder.htm` and `controllers_js/config_builder.js` (under weppcloud). Filter options by entitlement and deployed inventory, independently check writes, handle stale registry and reset review on edits. The current cell-size role check includes PowerUser. Authorize this field explicitly. |
+| Builder client and API | `wepppy/microservices/rq_engine/builder_routes.py` (description, `_validated_candidate`, validate and create including replay), `wepppy/weppcloud/templates/config_builder.htm` and `controllers_js/config_builder.js` (under weppcloud). Expose the same supported IDs and observed routes to all creators. Use ordinary creation permissions, independently check writes, handle stale registry and reset review on edits. No CLIGEN role or group. |
 | Updates | `wepppy/nodb/project_config_update.py` (`_builder_selections`, patch diff, preserved-shape validation, refresh), `project_config_capabilities.py`, `wepppy/microservices/rq_engine/project_config_update_routes.py` (`_PreservedClimateModel`), `wepppy/rq/project_config_update_rq.py` and `project_config_update.js`. Recomposition can offer missing keys as additions. Suppress backfill and switching. Preserve stored presence/value, verify manifest agreement when available and reject drift. Refresh currently permits exactly `cligen_db` in preserved climate. Keep generator outside the patch, asserting equality on both sides, or explicitly version that envelope. |
 | Negative surfaces | No selector in `templates/controls/climate_pure.htm`, `controllers_js/climate.js`, `routes/nodb_api/climate_bp.py`, `routes/run_0/run_0_bp.py` under weppcloud, WEPP Exec, or `rq_engine/{schema_defaults_*,orchestration_read_routes}.py`. Check run updates, uploads, generic writes, recipe/API replay and reserved key aliases. Preserve seed controls and station ranking. |
 
 **Preset discovery matters.** A top-level preset would appear through
 `wepppy/nodb/base.py:get_configs`, `wepppy/weppcloud/routes/run_0/run_0_bp.py`,
 `templates/run_0/create_index.htm`, `rq_engine/setup_discovery_routes.py` and
-`routes/batch_runner/batch_runner_bp.py`. Defer registration. Later registration
-requires an exact `preset_policies.toml` entry, access checks on discovery,
-canonical name and alias admission, and protection when the preset writer
-is off. A named snapshot uses `<preset>.cfg`. Builder writes `config.cfg`.
-Require project-owned flattened config for any pilot. A legacy reader using
-mutable shared defaults cannot freeze an opt-in. See
-`wepppy/microservices/rq_engine/feature_access.py` and
-`wepppy/weppcloud/utils/feature_access_identity.py` for current identity checks.
-Check before idempotent replay. A new Internal interface would require
-group-only governance and an account migration.
+`routes/batch_runner/batch_runner_bp.py`. A separate public preset is
+unnecessary. When exercising configured presets verify `preset_policies.toml`,
+name and alias admission and the writer-disabled path. Named snapshots
+use `<preset>.cfg`. Builder writes `config.cfg`. Require a project-owned
+snapshot to pin an explicit opt-in. A legacy reader using mutable shared
+defaults cannot freeze it. Test existing creation permissions before replay.
+No new group, identity policy or special interface.
 
 ## From project to job
 
@@ -70,12 +67,12 @@ bare filenames refer to `wepppy/nodb/core/` and `climates/` starts at `wepppy/`.
 
 | Path | Actual launch or bypass | Disposition |
 | --- | --- | --- |
-| Vanilla | `climate.py:1653` → `Cligen.run_multiple_year` in `climates/cligen/cligen.py:2212`. Option 5, first year 1, requested years, staged station. | Pilot Single only. Preserve exact station, names, monthlies, text and log semantics. |
-| Modified stochastic | `climate.py:1489`, `climate_build_helpers.py:1195–1346` and `climates/prism/__init__.py`, `wepppy/eu/climates/eobs/eobs.py`, `wepppy/au/climates/agdc/agdc.py` → `par_mod` and `_run_cligen_posix`. | Separate launch. Default burn 12345. Preserve modified station and catalog, process-pool propagation and retry controls. Block Rust pending positive-seed decision. |
-| Observed and ObservedPRISM | `climate_observed_build.py` stages Daymet. `climate_build_helpers.py` builds Daymet and interpolated variants. | Defer PRN. Preserve temperature, dew point, wind, radiation bounds and monthlies. |
-| GridMetPRISM | `climate_observed_build.py` and `climate_gridmet_multiple_build_service.py` → GridMET helpers. | Defer. Cover watershed and per-hill interpolated calls, station staging and observed prefix replacement. |
-| Historic Prism800m | `climate_prism_build.py` → `climates/prism/wepp_adapter.py`. | Defer. Keep native cells, wind and dew point floor, observed bounds, cache receipts and staged publication. |
-| Future and EDDE | `climate.py:1704` → `build_future` (MACA). `climate_edde_build.py` and `climates/edde/cligen.py:89–109` explicitly use 5.3.2 and hash `runner.cligen532`. | Separate strict-quality paths. Defer both. EDDE needs its own identity and replay contract before switching. |
+| Vanilla | `climate.py:1653` → `Cligen.run_multiple_year` in `climates/cligen/cligen.py:2212`. Option 5, first year 1, requested years, staged station. | Test all supported catalogs, years, seeds, scales and spatial derivatives. Preserve exact station, names, monthlies, text and log semantics. |
+| Modified stochastic | `climate.py:1489`, `climate_build_helpers.py:1195–1346` and `climates/prism/__init__.py`, `wepppy/eu/climates/eobs/eobs.py`, `wepppy/au/climates/agdc/agdc.py` → `par_mod` and `_run_cligen_posix`. | Separate launch. Default burn 12345. Preserve modified station and catalog, process-pool propagation and retry controls. Cover automatic, zero and positive seeds. Document [K10](../../../binary-lifecycle.md#cligen-seeds-and-storm-timing). |
+| Observed and ObservedPRISM | `climate_observed_build.py` stages Daymet. `climate_build_helpers.py` builds Daymet and interpolated variants. | Qualify PRN and mapped Daymet. Preserve temperature, dew point, wind, radiation bounds and monthlies. |
+| GridMetPRISM | `climate_observed_build.py` and `climate_gridmet_multiple_build_service.py` → GridMET helpers. | Qualify PRN and mapped GridMET. Cover watershed and per-hill interpolated calls, station staging and observed prefix replacement. |
+| Historic Prism800m | `climate_prism_build.py` → `climates/prism/wepp_adapter.py`. | Qualify both routes. Keep native cells, wind, model dew point floor, observed bounds, cache receipts and staged publication. Review raw mapped TD and trace events. |
+| Future and EDDE | `climate.py:1704` → `build_future` (MACA). `climate_edde_build.py` and `climates/edde/cligen.py:89–109` explicitly use 5.3.2 and hash `runner.cligen532`. | Qualify both via PRN with strict supervision, EDDE identity and replay. Current producers lack directly mappable humidity. |
 | Multiple and MultipleInterpolated | `_prism_revision`, `run_prism_revision`, Daymet and GridMET process pools and separate Prism800m cell loop. | Distinguish deriving children from a master and independently generating each child. Test concurrency, per-child receipts, supersession and partial failure before admission. |
 | SingleStorm and SingleStormBatch | `climate.py` guards deprecated authoring. `climates/cligen/single_storm.py` still launches option 4 with percentage conversion. | Do not enable. Preserve saved-input handling and existing direct helpers. |
 | Independent callers | `StationMeta.build_ghcn_daily_climate` in `climates/cligen/cligen.py:1749`, `build_observed_prism` and `build_observed_snotel` helpers, `climates/validation/{24_us_stations/build_us_climates,build_snotelf2}.py`. | Inventory separately from project routing. Direct legacy Python calls retain defaults. |
@@ -93,6 +90,9 @@ bare filenames refer to `wepppy/nodb/core/` and `climates/` starts at `wepppy/`.
    uses `-t6 -I2`, retries only timeouts, and scans combined stdout/stderr
    for convergence markers. Rust uses YAML `observed.prn` and Fourier interpolation. Compare
    runtime diagnostics, EOF, year caps and quality handling before admission.
+   For [mapped Parquet](observed.md) branch before the PRN writer. Include the
+   GridMET, Daymet and PRISM producer owners, native revision and v2 readback.
+   Keep v2 files, raw text and metadata reachable as a matched set.
 3. Keep raw outputs separate from postprocessing. `wepppy/nodb/_derived_build.py`
    publishes flat regular files. `climate_observed_build.py` copies staged
    entries and `climate_prism_build.py` filters files. Use unique attempt

@@ -1,41 +1,37 @@
-# Select CLIGEN at project creation
+# Integrate CLIGEN Rust 6.0.0 with WEPPpy
 
-Scaffold for operator review • 2026-12-24 04:40 UTC • Pacific start 2026-12-23
+Scaffold for operator review • 2026-12-24 UTC • Pacific start 2026-12-23
 
-[Proposed contract](artifacts/20261223_contract_decision.md) · [Tracker](tracker.md) · [ExecPlan](prompts/active/implementation.md) · [Touch points](artifacts/touchpoints.md) · [Binary comparison](artifacts/comparison.md)
+[Proposed contract](artifacts/20261223_contract_decision.md) · [Tracker](tracker.md) · [ExecPlan](prompts/active/implementation.md) · [Touch points](artifacts/touchpoints.md) · [Observed inputs](artifacts/observed.md) · [Seed comparison](artifacts/comparison.md) · [Mapped readback](artifacts/mapped-probe.md)
 
-## Decision already made
+## Operator direction
 
-Executable selection belongs in project configuration and Config Builder only.
-Keep Climate Options, WEPP Exec, ordinary run APIs, batch parameters and query
-overrides free of generator controls. Keep seed, station database and WEPP
-model selection independent. Read-only build attribution is useful even when
-a user cannot change the generator.
+All Config Builder creators may see and select the executable. Keep normal
+creation and project permissions. Use project config and Builder only.
+Keep Climate Options, WEPP Exec, ordinary run APIs, batch parameters and
+query overrides free of generator controls. Seed, station database and WEPP
+model choice remain independent. Show read-only attribution on results.
 
-## Decisions for the operator
+The **first integration is comprehensive**. Cover every active project
+generator path, applicable catalogs, single and multiple climates, modified
+stations, interpolation, revisions, scaling, retries and downstream use.
+Both existing `.prn` replay and mapped `.parquet` generation with paired
+text and v2 `.cli.parquet` are required for acceptance. Test existing file
+imports and deprecated paths for unchanged behavior. No partial rollout
+satisfies this package.
 
-| Decision | Recommendation | Reason |
-| --- | --- | --- |
-| Authority | Use project-owned config and an Admin/Root-only creation field in Builder. Defer listing a preset. Preserve ordinary project execution permissions. | Builder has a public-facing client and a server API. Granting all creators or PowerUsers access would broaden the pilot. |
-| Selection lifetime | Use `[climate] cligen_binary` with closed IDs `cligen532` and `cligen-rs-6.0.0`. Omission preserves legacy. Freeze at creation, including across updates and forks. | A versioned ID avoids moving a project to a different random stream on upgrade. Recreate to switch during the pilot. |
-| First supported use | Qualify Linux x64, Vanilla, Single, no scaling, an unchanged 2015 US station and omitted/zero seed. Limit the pilot to controlled projects. | The two binaries matched here. The public seed and mode controls permit combinations a hidden selector cannot silently change. |
-| Positive seeds | Require explicit upstream K10 compatibility before offering seed-compatible Rust projects generally. For the pilot reject positive effective burns on 6.0.0. | Both modes diverged at 17, 12345 and 99999. Accepting the Rust stream as a distinct scientific result is a separate option requiring an explicit decision and revised contract. |
-| Observed inputs | Next qualify existing PRN replay after agreeing on quality warnings and derivative provenance. Evaluate mapped Parquet v2 separately. | Today’s PRN padding, wind, dew point and radiation edits affect the consumed text. A3 changes the forcing and artifact contracts. |
+## Remaining decisions
 
-The ID names, roles, pilot limits and release handling above are proposals.
-Only the selection surface is settled. Never silently fall back, drop a seed,
-clamp it to zero or substitute a donor. Before broad use either support all
-combinations exposed to a project or constrain its existing options through
-an approved capability contract. Keep a hidden engine choice from turning
-ordinary edits into unexplained failures.
+| Decision | Recommendation and consequence |
+| --- | --- |
+| Can a saved project switch? | Pin `[climate] cligen_binary` at creation to `cligen532` or `cligen-rs-6.0.0`. Omission keeps existing behavior. Rebuilds, updates, forks and restores keep the original selection. Use a new project to switch. Current config updates cannot replace a selection. In-place switching would need an approved operation with preview, atomic config and manifest changes, stale job rejection and invalidation of dependent outputs. |
+| Which seed guarantee? | Accept each release’s native stream for the full 0–99999 range. Document [K10](../../binary-lifecycle.md#cligen-seeds-and-storm-timing) in Builder review, seed help and receipts. Automatic modified PRISM, E-OBS and AGDC can burn 12345. Require reproducibility within a pinned release. Exact positive-burn equivalence across releases would require upstream support. |
+| How is observed input chosen? | Pin a separate `[climate] cligen_observed_input` policy in config and Builder. Recommend `prn` on omission. Offer `parquet` for Rust with a published dataset matrix. For datasets without supported humidity, declare PRN explicitly in that matrix. Preview the exact routes. Never infer a route from cache contents or retry a failed mapping as PRN. |
+| Which weather reaches WEPP? | Keep text as the model input. Preserve native precision and humidity in immutable v2. For mapped input use supplied TD, distinguish typed and rounded storms, and preserve existing model-specific edits as labeled text derivatives. Retain PRN semantics on PRN routes. Review [scientific choices](artifacts/observed.md#scientific-decisions) and the observed warning policy before wiring. |
 
-**Selection and execution are separate decisions.** Recommend a privileged
-creation field. Existing authorized users can rebuild from the frozen
-selection and forks inherit it. Revoking creation permission prevents new
-selections. If execution must also be restricted, use the
-[feature access contract](../../schemas/feature-access-governance-contract.md)
-and a separately approved group-only rollout. No new Internal interface or
-publicly discoverable named preset for the pilot.
+These recommendations await operator disposition. Never silently replace
+a generator, seed, station or forcing method. Document the affected action
+and recovery while keeping the project and existing results accessible.
 
 ## Objective and scope
 
@@ -43,23 +39,24 @@ Give a project author a reproducible alternative to the installed
 `5.323-k10.1` generator. First prove a project can retain its selection
 through a real queued build, produce a climate, display reports and run WEPP.
 Retain existing projects, CLIGEN station catalogs, weather inputs, WEPP
-executables, production defaults and existing citations. No changes to
-CLIGEN, Forest, downstream readers or deployed hosts in this scaffold.
+executables, production defaults and existing citations. Add attribution
+for Rust results. No changes to CLIGEN, Forest, downstream readers or
+deployed hosts in this scaffold.
 No global default switch, automatic migration, new endpoint, PATH selection,
-new runtime downloads or general user control.
+new runtime downloads or generator controls outside config and Builder.
 
-**Complexity budget.** Use one reviewed Linux distribution, one config
-field, the existing Builder and queue, a small Python adapter with existing
+**Complexity budget.** Use one reviewed Linux distribution, two proposed config
+fields, the existing Builder and queue, a small Python adapter with existing
 PyYAML, and current project files and locks. No new services, tables,
 privileges or Python dependencies. Use the owned Rust port. Before adoption
 record license, dependency and performance evidence on representative runs
 under the [dependency standard](../../standards/dependency-evaluation-standard.md).
-The comparison measures compatibility only.
+The direct probes establish binary behavior only.
 
 ## Fidelity and acceptance
 
 This is scaffold/surrogate discovery. It cannot close implementation.
-The named successor is the **wired pilot** in milestones 1–4 of the
+The named successor is **full project integration** in the
 [ExecPlan](prompts/active/implementation.md). Target faithful extraction
 of the existing workflow for approved cases. Separate adapter implementation,
 project wiring, environment validation, deployment and retirement decisions.
@@ -74,7 +71,7 @@ rebuilds alongside the opt-in case. See [correctness](artifacts/20261223_correct
 and [security](artifacts/20261223_security_review.md). Security impact
 **high** due to worker subprocesses, config authority and file publication.
 Dedicated independent reviews required. Close all medium/high findings before
-implementation closeout. No parameterization changes are proposed. Apply the
+implementation closeout. Record scientific differences explicitly. Apply the
 [ADR gate](../../standards/parameterization-adr-standard.md) before changing
 scientific defaults, formulas, thresholds, conversions or fallback rules.
 
