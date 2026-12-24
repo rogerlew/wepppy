@@ -115,3 +115,32 @@ with tempfile.TemporaryDirectory() as tmp:
             print(Counter(j for l,r in fields for j,(x,y) in enumerate(zip(l,r),1) if x!=y))
             if diff and seed==17: print([v[diff[0]-1] for v in (aa,bb)])
 ```
+
+## WEPP readback
+
+On 2026-12-24 the four cases in
+`tests/nodb/test_cligen_project.py::test_admitted_worker_rechecks_selection`
+used a Builder snapshot, an admitted request and a disposable RQ
+SimpleWorker with a saved override of 17. WEPPpy copied the selected
+weather into both `p1.cli` and `pw0.cli` and ran the two-year hillslope
+using `wepp_260803`. Results below come from the new `H1.loss.dat`.
+Weather acquisition for the last two cases used the same synthetic
+GridMET point for 2019 and 2020. The first two used the Leaburg donor
+in continuous mode. Do not compare continuous and observed as if
+they were two versions of the same forcing.
+
+| Case | Prepared CLI SHA-256 prefix | Loss file SHA-256 prefix | Mean annual rainfall runoff (mm) |
+| --- | --- | --- | ---: |
+| Omitted selection, legacy continuous | `7c8b5bb17d98` | `04d4b89fc4b5` | 296.42 |
+| Rust continuous | `16f4499a89fb` | `d9a2712c5cc2` | 296.42 |
+| Rust PRN | `51c6bedac5e5` | `2b42b0c83379` | 0.05 |
+| Rust mapped | `893afa9a8842` | `9ea06573c149` | 0.06 |
+
+The continuous pair each produced 58 rain runoff events. WEPP reported
+average soil loss over net detachment areas of 0.005 and 0.004 kg/m²,
+respectively. The printed differences show that retaining the same
+burn count does not guarantee identical model results. The observed
+pair tests two forcing policies and includes differences in precision
+and weather handling. It does not isolate humidity as a cause. These
+short fixtures establish behavior only. They cannot rank methods or
+estimate a typical impact.

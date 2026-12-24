@@ -44,8 +44,7 @@ The current Wmesque `prism/ppt`, `prism/tmin` and `prism/tmax` products are the 
 ## CLIGEN-01 project exception
 
 Only projects pinned to Rust under [CLIGEN-01](cligen-executable-selection-contract.md)
-use the released Rust PRN generator in place of 5.3.2. Implementation
-conformance pending. Preserve standalone and legacy defaults. Capture and
+use the released Rust PRN generator in place of 5.3.2. Preserve standalone and legacy defaults. Capture and
 recheck selection with build inputs. Record the actual executable digest,
 command and generated YAML burn in place of Fortran `-r`. Retain source
 checks, calendar, prepared PRN, generated text and strict supervision using

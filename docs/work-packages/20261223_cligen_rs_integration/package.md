@@ -1,8 +1,20 @@
 # Integrate CLIGEN Rust 6.0.0 with WEPPpy
 
-Execution authorized • 2026-12-24 UTC • Pacific start 2026-12-23
+Closed 2026-12-24 UTC • Local implementation • Pacific start 2026-12-23
 
-[Proposed contract](artifacts/20261223_contract_decision.md) · [Tracker](tracker.md) · [ExecPlan](prompts/active/implementation.md) · [Touch points](artifacts/touchpoints.md) · [Observed inputs](artifacts/observed.md) · [Seed comparison](artifacts/comparison.md) · [Mapped readback](artifacts/mapped-probe.md)
+[Approved contract](artifacts/20261223_contract_decision.md) · [Tracker](tracker.md) · [ExecPlan](prompts/completed/implementation.md) · [Touch points](artifacts/touchpoints.md) · [Observed inputs](artifacts/observed.md) · [Seed comparison](artifacts/comparison.md) · [Mapped readback](artifacts/mapped-probe.md)
+
+## Outcome
+
+Commit `68957e003` implements selection, supervised release execution,
+PRN and mapped generation, publication, attribution and regression tests.
+It follows contract checkpoint `6c206371a`. The [test record](artifacts/gates.md)
+covers the focused and broad runs, skipped checks, inherited Compose
+failure and vendored source links. Read the [Builder guide](../../ui-docs/cligen-generator.md)
+and [operator instructions](../../binary-lifecycle.md#cligen-rust-installation).
+The remaining step before any rollout is the separately authorized
+[environment qualification](artifacts/verification.md#deployment-boundary).
+No deployment, default change, migration or WEPP Forest edit.
 
 ## Operator direction
 
@@ -41,11 +53,11 @@ through a real queued build, produce a climate, display reports and run WEPP.
 Retain existing projects, CLIGEN station catalogs, weather inputs, WEPP
 executables, production defaults and existing citations. Add attribution
 for Rust results. No changes to CLIGEN, Forest, downstream readers or
-deployed hosts in this scaffold.
+deployed hosts in this integration.
 No global default switch, automatic migration, new endpoint, PATH selection,
 new runtime downloads or generator controls outside config and Builder.
 
-**Complexity budget.** Use one reviewed Linux distribution, two proposed config
+**Complexity budget.** Use one reviewed Linux distribution, two optional config
 fields, the existing Builder and queue, a small Python adapter with existing
 PyYAML, and current project files and locks. No new services, tables,
 privileges or Python dependencies. Use the owned Rust port. Before adoption
@@ -56,8 +68,7 @@ The direct probes establish binary behavior only.
 ## Fidelity and acceptance
 
 Standalone probes cannot close implementation.
-The named successor is **full project integration** in the
-[ExecPlan](prompts/active/implementation.md). Target faithful extraction
+See the [ExecPlan](prompts/completed/implementation.md) and [local verification](artifacts/verification.md). Target faithful extraction
 of the existing workflow for approved cases. Separate adapter implementation,
 project wiring, environment validation, deployment and retirement decisions.
 The operator owns scientific policy and scope. WEPPpy maintainers own

@@ -280,4 +280,4 @@ Apply to ordinary full and watershed-only preparation, including reuse of hillsl
 
 ## CLIGEN-01
 
-[CLIGEN project selection](cligen-executable-selection-contract.md) governs this extension. Implementation conformance pending. CLIGEN Rust generates paired products for mapped input. WEPP preparation continues to consume the selected text only.
+[CLIGEN project selection](cligen-executable-selection-contract.md) governs this extension. CLIGEN Rust generates paired products for mapped input. WEPP preparation continues to consume the selected text only.

@@ -8,7 +8,7 @@ This approval includes the matrix below, the [selection contract](../../../schem
 and [ADR-0190](../../../adrs/ADR-0190-cligen-observed.md). New interface and
 opt-in numerical differences. No baseline defect, other domain closeout,
 queue topology, authorization, WEPP Forest or production default change.
-Implementation conformance pending. [Boundary inventory](touchpoints.md)
+See [local qualification](verification.md). [Boundary inventory](touchpoints.md)
 and [producer matrix](observed.md) define source scope and regression tests.
 
 | Current authority | Approved delta and regression proof |

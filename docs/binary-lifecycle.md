@@ -142,7 +142,7 @@ requested seed and effective burn. The seed alone cannot identify a storm.
 
 **Blank can still mean a positive burn.** WEPPpy’s modified stochastic
 PRISM, E-OBS and AGDC wrappers forward the optional override to
-[`par_mod`](../wepppy/climates/cligen/cligen.py#L2809-L2811), which uses
+[`par_mod`](../wepppy/climates/cligen/cligen.py), which uses
 12345 when it receives `None`. Explicit zero stays zero. Vanilla and
 ordinary observed generation can omit the argument entirely. Historical
 PRISM 800 m and the Daymet-backed ObservedPRISM follow observed paths.
@@ -217,10 +217,55 @@ not deployment approval. See [ADR-0084](adrs/ADR-0084-chrqin-source-normalizatio
 
 ## CLIGEN Rust installation
 
-[CLIGEN-01](schemas/cligen-executable-selection-contract.md) implementation
-conformance pending. Import the published Linux x86-64 v6.0.0 ZIP offline.
+[CLIGEN-01](schemas/cligen-executable-selection-contract.md) requires the pinned installation below. Import the published Linux x86-64 v6.0.0 ZIP offline.
 Verify the pinned archive, final executable and final JSON digests. Keep
 license and notices with the program in a protected installation. Verify
 version, generator role and capabilities before activation. Reject symlinks,
 tampering or worker-writable installations. Never fetch at runtime or
 substitute a newer release. Preserve historical results on withdrawal.
+
+### Install, qualify and retire
+
+The tracked distribution lives in
+`wepppy/climates/cligen/bin/cligen-rs-6.0.0/`. The owned Rust generator
+adds no Python dependency. Preserve the entire Apache-2.0 distribution,
+including its notices, third-party license material, citation, credits
+and source instructions. Only the generator runs in WEPPpy.
+For a clean import into a checkout without this directory, run
+`python3 tools/vendor_cligen_rs_release.py /path/to/published-linux.zip`.
+It refuses replacement and checks the complete archive before extracting.
+Compare the receipt with the
+[release inventory](https://github.com/rogerlew/cligen-rs/blob/6041eee3f49e4175877747942e11339148afe9ca/release/records/v6.0.0.json).
+Never replace a release in place or discard earlier identities.
+
+The worker image copies the distribution into `/opt/cligen-rs-6.0.0/`.
+With the actual service UID and mounts, run
+`python -c 'from wepppy.climates.cligen.rust_release import verify_release; print(verify_release())'`.
+Expect `/opt/cligen-rs-6.0.0/cligen`. Check every worker pool including batch.
+Only explicit `development` and `test` deployment profiles use the checkout.
+Never enable these profiles to get around a failed production check.
+
+1. Use compatible readers and workers across the fleet before exposing
+   the Builder inventory. Keep existing deployment flags and defaults.
+   Builder creation requires the project reader and Builder writer.
+   Preset creation with explicit selections requires the preset writer.
+2. Check mount ownership and sharing with the normal run, Browse and
+   archive identities. Attempts and receipts are private to their creator
+   by default. Check free space for raw and prepared products and retries.
+3. Rebuild assets and restart registry readers as part of ordinary
+   deployment. Use [the qualification checklist](work-packages/20261223_cligen_rs_integration/artifacts/verification.md#deployment-boundary)
+   before admitting traffic. Local tests do not authorize deployment.
+4. On withdrawal, suspend affected creation and jobs. Keep project configs,
+   manifests, attempts and accepted products intact. Restore compatible
+   application and verified release together. Revalidate worker identity
+   and resubmit from project state. Never use a reader that ignores pins.
+
+### Source links in the upstream archive
+
+The published ZIP places upstream Markdown files at the top level.
+Its relative source links retain their original paths. Read the matching
+[credits](https://github.com/rogerlew/cligen-rs/blob/v6.0.0/CREDITS.md),
+[software management](https://github.com/rogerlew/cligen-rs/blob/v6.0.0/docs/software-management.md)
+and [distribution guide](https://github.com/rogerlew/cligen-rs/blob/v6.0.0/release/source-distribution.md)
+in the tagged source tree to follow those links. Preserve the archive
+members byte for byte when importing the release.

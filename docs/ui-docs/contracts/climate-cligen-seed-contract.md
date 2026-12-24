@@ -112,7 +112,7 @@ containment remain unchanged.
 
 [Project selection](../../schemas/cligen-executable-selection-contract.md)
 introduces a bounded exception to the argv and logging rules above.
-Implementation conformance pending. Fortran keeps the exact argv contract.
+Fortran keeps the exact argv contract.
 For Rust the bounded integer travels in generated YAML `rng.burn`. Record
 actual command, requested and effective burn separately. Preserve zero and
 omission distinctly. Modified PRISM, E-OBS and AGDC resolve automatic to

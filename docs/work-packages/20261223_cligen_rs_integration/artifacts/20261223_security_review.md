@@ -3,18 +3,17 @@
 Design review on 2026-12-24 04:37 UTC at `cfa40f838`. Independent release
 and configuration reviewers inspected the [surfaces](touchpoints.md).
 The integrator recorded these findings. **High impact** from executable
-choice, job replay, subprocess and filesystem boundaries. This is a
-preliminary threat assessment. Implementation sign-off remains open.
+choice, job replay, subprocess and filesystem boundaries. The implementation review below supersedes the initial design findings.
 
 ## Findings and required tests
 
 | ID | Severity | Risk and evidence | Required control and proof | Status |
 | --- | --- | --- | --- | --- |
-| S1 | High | `binary_provenance.py` enforces strict metadata only for `cligen532`. The Rust basename could take the unverified path. | Dedicated fixed inventory and verifier. Tamper binary, final metadata, symlink and alternate target independently. Reject before spawn. Leave legacy verification intact. | Open |
-| S2 | High | Builder UI visibility cannot authorize a request. Config token merging, `set_attrs` and queued replay cross boundaries. | Apply existing auth, scopes, CSRF and project access. Check ordinary creation authorization before reservation. Allow all Builder creators without additional roles. Reject path/URL/argv, unknown IDs, private aliases and direct replay overrides. Test allowed old requests too. | Open |
-| S3 | High | Worker or run-writable binaries, cwd lookup, shared names and stale attempts could execute or publish unexpected bytes. | Fixed absolute program, explicit argument list, safe YAML, bounded process tree, controlled filenames under approved roots and locked publication. Verify workers cannot replace the pin. Test races, timeout, cancellation and partial output. | Open |
-| S4 | Medium | Release metadata, failed artifacts and logs may misattribute results or disclose paths. | No credentials, private roots or unsanitized user content in logs or public receipts. Enforce normal project authorization for Browse, downloads and archives. Exercise restore and permission denial. | Open |
-| S5 | High | Mapped input paths, column names, output aliases and shared cache files can cross project or attempt boundaries. | Build YAML exclusively from reviewed server mappings. Stage only project-owned regular files. Enforce size, date range and location limits at intake. Test substitution, symlinks, path traversal, malformed metadata and mismatched v2 companions before publication. | Open |
+| S1 | High | `binary_provenance.py` enforces strict metadata only for `cligen532`. The Rust basename could take the unverified path. | Dedicated fixed inventory and verifier. Tamper binary, final metadata, symlink and alternate target independently. Reject before spawn. Leave legacy verification intact. | Closed locally |
+| S2 | High | Builder UI visibility cannot authorize a request. Config token merging, `set_attrs` and queued replay cross boundaries. | Apply existing auth, scopes, CSRF and project access. Check ordinary creation authorization before reservation. Allow all Builder creators without additional roles. Reject path/URL/argv, unknown IDs, private aliases and direct replay overrides. Test allowed old requests too. | Closed locally |
+| S3 | High | Worker or run-writable binaries, cwd lookup, shared names and stale attempts could execute or publish unexpected bytes. | Fixed absolute program, explicit argument list, safe YAML, bounded process tree, controlled filenames under approved roots and locked publication. Verify workers cannot replace the pin. Test races, timeout, cancellation and partial output. | Closed locally |
+| S4 | Medium | Release metadata, failed artifacts and logs may misattribute results or disclose paths. | No credentials, private roots or unsanitized user content in logs or public receipts. Enforce normal project authorization for Browse, downloads and archives. Exercise restore and permission denial. | Closed locally |
+| S5 | High | Mapped input paths, column names, output aliases and shared cache files can cross project or attempt boundaries. | Build YAML exclusively from reviewed server mappings. Stage only project-owned regular files. Enforce size, date range and location limits at intake. Test substitution, symlinks, path traversal, malformed metadata and mismatched v2 companions before publication. | Closed locally |
 
 ## Supply chain and runtime
 
@@ -40,9 +39,36 @@ network fetch, new privilege, signing secret, agent tool or CI change.
 
 ## Evidence and disposition
 
-The [probe](comparison.md) verified two binaries and compared outputs.
-It exercised no authorization, worker or project persistence boundary.
-Require the [artifact chain](20261223_correctness_review.md), security
-regressions, identity logs and rollback rehearsal. No exceptions or accepted
-residual risks. Independent implementation reviewer and package owner
-sign-off pending. No open medium/high finding may remain at closeout.
+The release and integration reviewers independently traced the new
+ownership boundaries. The integrator verified corrections. The reviewer
+who did not implement the importer compared the final release record,
+archive and checkout and checked the protected launch path. See
+[worker verification](runtime-check.md), [browser evidence](browser.md)
+and [local tests](verification.md).
+
+* **S1.** The import pins all ten files by archive digest. Worker
+  verification checks both actual identities and the replacement boundary
+  before use. Missing production files failed even with a checkout copy.
+* **S2.** Closed request and config aliases, inherited defaults, permission
+  and stale inventory paths. Job metadata includes the parsed seed and
+  spatial and dataset modes. Missing payload or stale inputs fail before
+  replay. Refresh preserves absence. Browser tests cover no-role creators.
+* **S3.** Fresh directories and direct argv, process-group cleanup, timeout
+  isolation, regular files and managed directory checks. Shared pointers
+  use unique temporary files. A validated Rust projection skips legacy
+  unlink logic. A failed released executable cannot publish partial files.
+* **S4.** A pointer alone cannot attest a climate. The reader requires a
+  matching completed receipt, mode, route, version, filename and active
+  digest. Missing, linked, excessively large and deeply nested invalid receipts
+  suppress optional attribution. Tested archive restoration with a retired
+  release. Existing Browse auth tests cover denied requests.
+* **S5.** Reviewed server-owned mappings, native validation and mapped
+  header and identity checks. The 1–1,000 year project limit applies to
+  all four Rust continuous modes before parsing commits or direct builds
+  start. A missing continuous length is invalid. Other modes compute their
+  own lengths. Test 0 and 1,001 at both boundaries.
+
+No medium or high implementation issue remains from these reviews.
+[Operational checks](verification.md#deployment-boundary) remain mandatory
+before deployment. They include cross-service access under actual worker,
+Browse and archive identities. No production authorization or exception.

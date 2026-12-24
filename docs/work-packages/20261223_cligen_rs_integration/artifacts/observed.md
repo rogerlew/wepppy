@@ -88,12 +88,11 @@ treat PRN sentinels as measured weather.
    [K10](../../../binary-lifecycle.md#cligen-seeds-and-storm-timing).
    Prove deterministic replay for each release separately.
 2. **Station adjustment.** For PRN retain `adjust_mx_pt5` on quantized
-   inches in `climates/cligen/cligen.py`. For mapped input recommend
-   computing the monthly statistic directly from daily mm converted to
+   inches in `climates/cligen/cligen.py`. For mapped input compute the monthly statistic directly from daily mm converted to
    inches, using complete observed months, preserving the current bounds
    and skip logic. Record eligible counts, factors and adjusted station hash.
    Review this numerical change against the existing calculation.
-3. **PRISM and derivatives.** Recommend native mapped TD without a floor
+3. **PRISM and derivatives.** Use native mapped TD without a floor
    in the raw pair. Keep the [historic model rule](../../../schemas/prism-historic-climate-contract.md)
    for active text by applying the floor to the final serialized Tmin,
    recomputing from raw TD after hillslope revision. Approve and test a
@@ -104,12 +103,12 @@ treat PRN sentinels as measured weather.
    Preserve caller overrides. Defaults are 20 seconds with three timeout
    retries. EDDE requires 120 seconds, zero retries, strict quality handling
    and no MX .5 P adjustment. Compare clean, recovered warning, exhausted
-   and timeout cases. Legacy can warn before exhaustion. Recommend a documented Rust-specific rule
+   and timeout cases. Legacy can warn before exhaustion. Use the approved Rust-specific rule
    using exhaustion for strict failure or a visible aggregate warning where
    silent pass is authorized. If identical warning detection is required,
    obtain an upstream signal first. Never count successful exit alone as proof.
 
-Record operator choices, relevant ADRs and amended contracts before wiring.
+[ADR-0190](../../../adrs/ADR-0190-cligen-observed.md) records the choices approved before wiring.
 
 ## Acceptance and artifact ownership
 

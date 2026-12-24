@@ -42,4 +42,4 @@ The operator retired the standalone dew-point CSV and temperature-ordering log o
 
 ## CLIGEN-01
 
-[CLIGEN project selection](cligen-executable-selection-contract.md) governs this extension. Implementation conformance pending. Only the mapped route uses native daily forcing and wet days before text rounding. Retain raw TD in v2 and floor active text against the final serialized Tmin, also after revision. Validate mapped precipitation and temperatures against native inputs at CLI rounding precision. PRN is unchanged.
+[CLIGEN project selection](cligen-executable-selection-contract.md) governs this extension. Only the mapped route uses native daily forcing and wet days before text rounding. Retain raw TD in v2 and floor active text against the final serialized Tmin, also after revision. Validate mapped precipitation and temperatures against native inputs at CLI rounding precision. PRN is unchanged.

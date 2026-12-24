@@ -85,4 +85,4 @@ When the new field is supplied, bind the persisted spatial mode at admission. A 
 
 ## CLIGEN-01
 
-[CLIGEN project selection](cligen-executable-selection-contract.md) governs this extension. Implementation conformance pending. Preserve raw generator pairs unchanged and track scaled text separately. Never advertise raw v2 as scaled.
+[CLIGEN project selection](cligen-executable-selection-contract.md) governs this extension. Preserve raw generator pairs unchanged and track scaled text separately. Never advertise raw v2 as scaled.

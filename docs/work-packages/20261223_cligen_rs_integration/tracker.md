@@ -1,11 +1,12 @@
 # CLIGEN integration tracker
 
-[Brief](package.md) · [Active ExecPlan](prompts/active/implementation.md) · [Proposed checkpoint](artifacts/20261223_contract_decision.md)
+[Brief](package.md) · [Completed ExecPlan](prompts/completed/implementation.md) · [Approved checkpoint](artifacts/20261223_contract_decision.md)
 
 ## Status and task board
 
-2026-12-24 04:58 UTC • Execution authorized. CLIGEN-01 checkpoint underway.
-No implementation, wiring, remote integration, deployment or migration.
+Closed 2026-12-24 UTC • Local implementation and validation.
+[Qualification evidence](artifacts/verification.md) · [Worker image](artifacts/runtime-check.md) · [Browser](artifacts/browser.md).
+Deployment and production data changes remain outside this work.
 
 - [x] Trace project creation through final model inputs and enumerate bypasses.
 - [x] Compare installed and released generators with unchanged station inputs.
@@ -13,9 +14,9 @@ No implementation, wiring, remote integration, deployment or migration.
 - [x] Confirm unrestricted Builder visibility, comprehensive coverage and both observed routes.
 - [x] Document K10 and verify v2 with the released Linux binary.
 - [x] Decide lifetime, input policy, seed guarantee, mapped transformations and warning semantics.
-- [ ] Ratify canonical contracts with two independent reviews and a standalone ancestor commit.
-- [ ] Execute full integration across all active generator paths and retain runtime, recovery, performance and deployment-readiness evidence.
-- [ ] Resolve implementation findings and record separate integration and environment receipts.
+- [x] Ratify canonical contracts with two independent reviews and a standalone ancestor commit.
+- [x] Execute full integration across all active generator paths and retain runtime, recovery, performance and deployment-readiness evidence.
+- [x] Resolve implementation findings and record separate integration and environment receipts.
 
 ## Decisions and progress
 
@@ -44,10 +45,41 @@ No implementation, wiring, remote integration, deployment or migration.
 | Configuration re-review | Additive updates and capability refresh cannot safely switch a stored binary. | Recommend creation-time pinning and new projects to switch. Remove additional access checks. Keep observed routing explicit. |
 | Producer re-review | Point and interpolated inputs differ. MACA and EDDE lack supported humidity. Existing text edits do not update v2. | Require [both input routes](artifacts/observed.md), declare each dataset route, test calendar and field alignment, preserve raw pairs and attribute derivatives. |
 
-These independent read-only reviews concern the scaffold. They do not
-ratify future amendments or accept residual risk. Follow the
+These initial reviews concern the scaffold. See the implementation dispositions below. Follow the
 [correctness findings](artifacts/20261223_correctness_review.md) and
 [security findings](artifacts/20261223_security_review.md) through implementation.
+
+## Implementation review and local outcomes
+
+* 05:00 UTC. Both reviewers passed the standalone amendments to EDDE and
+  MACA. Checked the contract commit as an ancestor before implementation.
+* 05:19 UTC. Configuration review caught inherited defaults, stale
+  registry refresh and a queued seed omission. Rejected refresh drift
+  and verified parsed input binding under the mutation lock.
+* 05:25 UTC. Independent security review requested a completed receipt
+  check, bounded optional reads, unique temporary file names and the
+  continuous-year limit at both ownership boundaries. The reviewer
+  confirmed the corrections. The runtime reviewer independently checked
+  the final release identities.
+* 05:35 UTC. Independent correctness review closed mode and symlink
+  preflight, PRISM revision donor and exhaustion findings. Added actual
+  legacy and Rust job-to-model runs with observed archive restore.
+  Extra model cases uncovered the eager length read on vintage EDDE
+  and historic PRISM state. Verified the correction for both.
+* 05:39 UTC. Local implementation `68957e0031e446f71fe33067a6f3fc3d2595c4f9`.
+  [Gate evidence](artifacts/gates.md) includes clean isolated receipts
+  and separate baseline issues. Read the implementation
+  [correctness](artifacts/20261223_correctness_review.md) and
+  [security](artifacts/20261223_security_review.md) dispositions.
+  [Deployment validation](artifacts/verification.md#deployment-boundary)
+  remains a separate action. No production sign-off is implied.
+
+* 06:28 UTC. The isolated broad run passed with 15,095 passes, 328 skips
+  and 1,154 deselections. Corrected the disposable test environment after
+  reproducing inherited archive settings on the unchanged base. All 163
+  dedicated snapshot, archive and retention tests passed. The independent
+  Compose type mismatch remains a base issue. Preserved upstream document
+  bytes and verified relative links in their tagged source context.
 
 ## Scaffold checks
 
@@ -69,7 +101,9 @@ and [v2 evidence](artifacts/mapped-probe.md) for binary-only results.
 ## Verification and handoff
 
 Use the [inventory](artifacts/touchpoints.md) for change ownership and the
-[ExecPlan](prompts/active/implementation.md) for commands. Test accessible
+[ExecPlan](prompts/completed/implementation.md) for commands. Test accessible
 pages, immutable historical identities, denial before mutation and the
 full artifact chain. Preserve anonymous and ordinary access where already
-authorized. The operator approved the decision table. Contract review in progress. No production tests claimed.
+authorized. The operator approved the decision table. The checkpoint and local verification are separate from production qualification.
+
+2026-12-24 05:00 UTC. Standalone checkpoint `6c206371a449264fb144209873ec084b2bdb1999` verified as ancestor before implementation.

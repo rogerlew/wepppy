@@ -192,4 +192,4 @@ Historic800m PRISM follows [the PRISM integration contract](prism-historic-clima
 
 ## CLIGEN-01
 
-[CLIGEN project selection](cligen-executable-selection-contract.md) governs this extension. Implementation conformance pending. The generator’s immutable v2 climate and companions are distinct project artifacts. Continue to derive wepp_cli.parquet from the active text only.
+[CLIGEN project selection](cligen-executable-selection-contract.md) governs this extension. The generator’s immutable v2 climate and companions are distinct project artifacts. Continue to derive wepp_cli.parquet from the active text only.

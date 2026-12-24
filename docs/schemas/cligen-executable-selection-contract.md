@@ -1,9 +1,11 @@
 # CLIGEN project selection and generation
 
-CLIGEN-01, approved 2026-12-23 Pacific. Implementation conformance pending.
+CLIGEN-01, approved 2026-12-23 Pacific. Local implementation and [verification](../work-packages/20261223_cligen_rs_integration/artifacts/verification.md).
 This is an additive agreement across project creation, climate builds and
 artifact publication. No changes to authorization, queue topology, existing
 defaults, WEPP executable selection or WEPP Forest readers.
+
+[Builder guide](../ui-docs/cligen-generator.md) · [Operator steps](../binary-lifecycle.md#cligen-rust-installation)
 
 ## Creation is the selection boundary
 

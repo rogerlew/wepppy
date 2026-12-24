@@ -1,5 +1,3 @@
-Executing 2026-12-24 UTC — [CLIGEN integration](docs/work-packages/20261223_cligen_rs_integration/package.md). Config and all Builder creators. Comprehensive scope includes PRN and mapped Parquet v2. Creation-time pinning and scientific policy approved.
-
 Closed 2026-12-23 UTC — [More menu readiness](docs/work-packages/20261223_more_menu_readiness/package.md). Forest behavior verified. All 14 themes reviewed. Rollout pending.
 
 Closed 2026-12-23 UTC — [Local terrain](docs/work-packages/20261222_local_terrain/package.md). Both elevation request paths removed locally. Rollout pending.
@@ -2015,6 +2013,12 @@ the remaining-run controller plan has no next controller milestone.
 ---
 
 ## ✅ Done
+
+Closed 2026-12-24 UTC — [CLIGEN Rust 6.0.0 integration](docs/work-packages/20261223_cligen_rs_integration/package.md).
+Local implementation `68957e003` pins config and Builder choices at creation,
+preserves defaults and covers PRN and mapped Parquet v2 through WEPP.
+[Validation and limits](docs/work-packages/20261223_cligen_rs_integration/artifacts/gates.md).
+Deployment remains separate.
 
 - 2026-12-19. [Omni Forest full-suite recovery](docs/work-packages/20261219_suite_recovery/package.md). Default broad suite and opt-in Disturbed matrix passed.
 - 2026-12-19. [Omni scenarios and contrasts with WEPP-Forest](docs/work-packages/20261218_omni_forest/package.md). Verified treatment, selection, browser and worker workflows, including completed-project archive restore.

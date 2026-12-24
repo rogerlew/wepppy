@@ -1,7 +1,11 @@
 # Qualify a config-only CLIGEN generator in WEPPpy
 
 
-This living ExecPlan follows `docs/prompt_templates/codex_exec_plans.md`.
+**Completed locally 2026-12-24 UTC.** Implementation `68957e003` and
+[verification](../../artifacts/gates.md) cover the approved scope.
+The broad gate passed. Separate deployment checks remain open.
+
+This ExecPlan follows `docs/prompt_templates/codex_exec_plans.md`.
 Keep progress, findings, decisions and outcomes current with the tracker.
 
 
@@ -27,11 +31,12 @@ Adapter implementation or a single working mode alone cannot close it.
 - [x] 2026-12-24 04:52 UTC. Incorporated unrestricted Builder visibility, full coverage and both input routes.
 - [x] 2026-12-24 04:54 UTC. Addressed final review of mapped calendars, EDDE overrides and selection visibility. Checked all 12 changed documents.
 - [x] 2026-12-24 04:58 UTC. Operator pinned selection and approved remaining recommendations. Drafted canonical amendments.
-- [ ] Resolve independent contract reviews and commit the checkpoint.
-- [ ] Implement and test release admission and the adapter in isolation.
-- [ ] Wire project creation, job execution and safe publication across all active generators.
-- [ ] Qualify PRN and mapped producers, v2 artifacts, spatial derivatives and failure recovery.
-- [ ] Verify comprehensive coverage through WEPP, browser and archive. Resolve independent review findings.
+- [x] 05:00 UTC. Both reviewers passed the amended contracts. Committed `6c206371a` before wiring.
+- [x] 05:09 UTC. Verified offline import, release identity, negative installation cases and native invocation.
+- [x] 05:19 UTC. Wired project creation, job admission, process workers and staged publication across active generators.
+- [x] 05:25 UTC. Qualified PRN and mapped producers, v2 artifacts, spatial derivatives and failure recovery. Addressed independent review findings.
+- [x] 05:31 UTC. Verified actual model preparation, hillslope execution, Chromium Builder, archive restoration and a disposable production-profile worker.
+- [x] 06:28 UTC. Recorded the broad pass, separate baseline limitations and deployment conditions.
 
 
 ## Surprises & Discoveries
@@ -57,6 +62,13 @@ and VP inputs produce RH endpoints. A matching scalar alone cannot validate
 the humidity fields or storm history.
 
 
+During integration, mixed CRLF and LF records in modified stations
+required Rust-only line normalization. Sixteen Tenerife names required
+ASCII display bytes while preserving fixed numeric columns. Both programs
+refused 49 malformed catalog records. The archive test distinguished
+Parquet footer metadata from the Arrow schema. A retired release did not
+prevent reading an archived result. See [evidence](../../artifacts/verification.md).
+
 ## Decision Log
 
 
@@ -74,12 +86,19 @@ burn behavior with attribution. See the [approved decisions](../../package.md#ap
 and ADR-0190.
 
 
+2026-12-24 UTC, implementation. Refuse Rust regeneration through
+unmanaged parent links to preserve their original targets. Keep managed projection
+mounts. Require the configured project limit for all continuous modes.
+The published 6.0.0 quality validator can reject repeated equal wet
+amounts. Retain the diagnostic and fail closed.
+
 ## Outcomes & Retrospective
 
 
-The standalone probes establish raw differences and paired v2 readback.
-It cannot certify integration. The project lifecycle, real worker, published
-climate, model output, performance and rollback evidence are outstanding.
+See [local qualification](../../artifacts/verification.md), [browser](../../artifacts/browser.md)
+and [worker evidence](../../artifacts/runtime-check.md). A disposable
+Redis queue ran real admitted jobs. WEPP read the selected daily text.
+No deployment, live supplier or production throughput result is implied.
 
 
 ## Context and Orientation
@@ -294,8 +313,8 @@ implementation, integration, validation and deployment.
 ## Interfaces and Dependencies
 
 
-Proposed `resolve_cligen_binary` takes a raw config option with a distinct
-absence sentinel and returns a validated release ID. Installation owns the
+`project_selection` reads explicit, validated options from project-owned
+config. An absent option remains absent. Installation owns the
 mapping from ID to immutable executable and metadata. A worker derives a
 frozen build identity from that mapping. The Rust adapter consumes that
 identity, attempt directory, station basename, years, resolved seed and

@@ -2480,4 +2480,4 @@ The gridded ESDAC soil builder exposes one project-owned fallback profile, indep
 
 ## CLIGEN-01
 
-[CLIGEN project selection](cligen-executable-selection-contract.md) governs this extension. Implementation conformance pending. Pin both optional generator selections at creation. Keep them outside the capability graph and refresh patch. No addition to historical projects or in-place change is permitted.
+[CLIGEN project selection](cligen-executable-selection-contract.md) governs this extension. Pin both optional generator selections at creation. Keep them outside the capability graph and refresh patch. No addition to historical projects or in-place change is permitted.
