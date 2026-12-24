@@ -2175,25 +2175,30 @@ def build_climate_rq(runid: str) -> None:
         def _build_climate() -> None:
             clear_nodb_file_cache(runid, pup_relpath="climate.nodb")
             climate = Climate.getInstance(wd)
-            if payload_for_build is not None:
-                # Re-apply the enqueue-time payload so late state writes cannot
-                # clobber the exact climate configuration this job was created for.
-                climate.parse_inputs(payload_for_build)
-                payload_observed_start_year = payload_for_build.get("observed_start_year")
-                climate_observed_start_year = getattr(climate, "_observed_start_year", None)
-                if payload_observed_start_year not in (None, "") and climate_observed_start_year == "":
-                    _logger.warning(
-                        "build_climate_rq: observed_start_year emptied after payload replay",
-                        extra={
-                            "runid": runid,
-                            "job_id": job.id,
-                            "payload_observed_start_year": payload_observed_start_year,
-                            "climate_observed_start_year": climate_observed_start_year,
-                            "climate_mode": getattr(climate, "_climate_mode", None),
-                        },
-                    )
-            with daymet_job_status(DaymetJobStatus(status_channel, job.id)):
-                climate.build()
+            from wepppy.cligen_selection import admitted_selection, reject_overrides
+
+            meta = getattr(job, "meta", None)
+            with admitted_selection(climate, meta if isinstance(meta, Mapping) else {}, payload_for_build):
+                if payload_for_build is not None:
+                    reject_overrides(payload_for_build)
+                    # Re-apply the enqueue-time payload so late state writes cannot
+                    # clobber the exact climate configuration this job was created for.
+                    climate.parse_inputs(payload_for_build)
+                    payload_observed_start_year = payload_for_build.get("observed_start_year")
+                    climate_observed_start_year = getattr(climate, "_observed_start_year", None)
+                    if payload_observed_start_year not in (None, "") and climate_observed_start_year == "":
+                        _logger.warning(
+                            "build_climate_rq: observed_start_year emptied after payload replay",
+                            extra={
+                                "runid": runid,
+                                "job_id": job.id,
+                                "payload_observed_start_year": payload_observed_start_year,
+                                "climate_observed_start_year": climate_observed_start_year,
+                                "climate_mode": getattr(climate, "_climate_mode", None),
+                            },
+                        )
+                with daymet_job_status(DaymetJobStatus(status_channel, job.id)):
+                    climate.build()
 
         _run_with_directory_root_lock(
             wd,

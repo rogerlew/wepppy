@@ -161,3 +161,49 @@ def test_upload_unknown_binary_has_field_specific_error(binary):
         resolve_builder_candidate(parse_builder_selections(_payload(single_user_defined_uploads=True, wepp_binary=binary)))
     assert error.value.field == "wepp_binary"
     assert error.value.code == "unknown_component"
+
+
+@pytest.mark.parametrize("choices", [
+    {},
+    {"cligen_binary": "cligen532"},
+    {"cligen_observed_input": "prn"},
+    {"cligen_binary": "cligen-rs-6.0.0"},
+    {"cligen_binary": "cligen-rs-6.0.0", "cligen_observed_input": "parquet"},
+])
+def test_cligen_pins_round_trip_without_backfilling_omitted_fields(tmp_path, choices):
+    candidate = resolve_builder_candidate(parse_builder_selections(_payload(**choices)))
+    materialize_preset_snapshot(tmp_path, candidate.artifact)
+    config = parse_config_text((tmp_path / "config.cfg").read_text())
+    manifest = json.loads((tmp_path / "config-manifest.json").read_bytes())
+    for key in ("cligen_binary", "cligen_observed_input"):
+        for source in (config["climate"], manifest["selections"], candidate.review):
+            assert (key in source) == (key in choices)
+            assert source.get(key) == choices.get(key)
+        assert key not in config["capability_defaults"]
+    assert config["climate"]["cligen_db"] == "2015_stations.db"
+
+
+@pytest.mark.parametrize("choices", [
+    {"cligen_binary": None}, {"cligen_observed_input": None},
+    {"cligen_binary": ""}, {"cligen_binary": " cligen532"},
+    {"cligen_binary": "/tmp/cligen"}, {"cligen_binary": ["cligen532"]},
+    {"cligen_observed_input": True}, {"cligen_observed_input": "parquet"},
+    {"cligen_binary": "cligen532", "cligen_observed_input": "parquet"},
+])
+def test_invalid_cligen_values_fail_with_field_error(choices):
+    with pytest.raises(BuilderConstraintError) as exc:
+        resolve_builder_candidate(parse_builder_selections(_payload(**choices)))
+    assert exc.value.field in choices
+
+
+def test_builder_defaults_do_not_pin_omitted_cligen_options(monkeypatch, tmp_path):
+    from wepppy.nodb.config_builder import resolver
+
+    defaults = tmp_path / "_defaults.cfg"
+    text = resolver._DEFAULTS_PATH.read_text()
+    defaults.write_text(text.replace("[climate]", '[climate]\ncligen_binary = "cligen-rs-6.0.0"'))
+    monkeypatch.setattr(resolver, "_DEFAULTS_PATH", defaults)
+    candidate = resolve_builder_candidate(parse_builder_selections(_payload()))
+    config = parse_config_text(candidate.artifact.config_bytes.decode())
+    assert "cligen_binary" not in config["climate"]
+    assert "cligen_binary" not in candidate.review

@@ -573,3 +573,26 @@ def test_pup_relpath_uses_path_containment_not_prefix(tmp_path: Path) -> None:
 
     controller.wd = str(prefix_sibling)
     assert controller.pup_relpath is None
+
+
+@pytest.mark.parametrize("key", ["climate:cligen_binary", "climate:cligen_observed_input"])
+def test_legacy_reader_rejects_cligen_overrides(roots, key):
+    root, shared = roots
+    with pytest.raises(ProjectConfigAuthorityError, match="CLIGEN"):
+        _load(root, shared, token=f"preset?{key}=bad")
+
+
+@pytest.mark.parametrize("project_config", [False, True])
+def test_legacy_projects_ignore_cligen_added_to_shared_sources(roots, project_config):
+    root, shared = roots
+    (shared / "_defaults.cfg").write_text('[DEFAULT]\ncligen_observed_input = "parquet"\n[climate]\n')
+    (shared / "preset.cfg").write_text('[climate]\ncligen_binary = "cligen-rs-6.0.0"\n')
+    if project_config:
+        (root / "preset.cfg").write_text('[climate]\ncligen_binary = "cligen532"\n')
+    result = _load(root, shared)
+    assert result.status.mode == "legacy"
+    assert not result.parser.has_option("climate", "cligen_observed_input")
+    if project_config:
+        assert result.parser.get("climate", "cligen_binary") == '"cligen532"'
+    else:
+        assert not result.parser.has_option("climate", "cligen_binary")

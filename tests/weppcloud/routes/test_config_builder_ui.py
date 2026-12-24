@@ -60,6 +60,7 @@ def test_config_builder_template_has_one_page_accessible_contract(jinja_env: Env
         "locale", "dem", "delineation_backend", "watershed_representation",
         "wepp_binary",
         "soil", "landuse", "climate",
+        "cligen_binary", "cligen_observed_input",
     ):
         assert f'for="builder-{field}"' in rendered
         assert f'name="{field}"' in rendered

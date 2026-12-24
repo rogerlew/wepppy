@@ -21,6 +21,9 @@ class ClimateInputParsingService:
     """Parse and validate incoming climate payloads for the ``Climate`` facade."""
 
     def parse_inputs(self, climate: "Climate", kwds: dict[str, Any]) -> None:
+        from wepppy.cligen_selection import check_parsed_inputs, reject_overrides
+
+        reject_overrides(kwds)
         # Keep parsing and state mutation under one lock scope so NoDb persists
         # once per parse_inputs() call.
         with climate.locked():
@@ -48,6 +51,7 @@ class ClimateInputParsingService:
                 climate_mode = self._parse_core_inputs(climate, kwds)
                 self._parse_mode_specific_inputs(climate, kwds, climate_mode)
                 climate._precip_scale_factor_map = configured_scale_map
+                check_parsed_inputs(climate)
             except (AssertionError, KeyError, TypeError, ValueError):
                 for key in mutable_fields.difference(snapshot):
                     climate.__dict__.pop(key, None)
@@ -117,6 +121,12 @@ class ClimateInputParsingService:
         input_years = kwds.get("input_years", None)
         if isint(input_years):
             input_years = int(input_years)
+
+        if climate_mode in (ClimateMode.Vanilla, ClimateMode.PRISM, ClimateMode.EOBS, ClimateMode.AGDC):
+            from wepppy.cligen_selection import project_selection
+            from .climate_generator import validate_continuous_years
+
+            validate_continuous_years(project_selection(climate), climate_mode, input_years)
 
         if climate_mode in [ClimateMode.Vanilla]:
             assert isint(input_years)

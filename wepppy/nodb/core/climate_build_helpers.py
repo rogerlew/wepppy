@@ -26,6 +26,7 @@ from wepppy.all_your_base import NCPU
 from wepppy.all_your_base.geo import read_raster
 from wepppy.all_your_base.geo.webclients import wmesque_retrieve
 from wepppy.climates.cligen import ClimateFile, Cligen, CligenStationsManager, df_to_prn
+from wepppy.climates.cligen.rust_adapter import current_build, submit_generator
 from wepppy.climates.downscaled_nmme_client import retrieve_timeseries as retrieve_maca_timeseries
 from wepppy.climates.gridmet import (
     retrieve_historical_precip as gridmet_retrieve_historical_precip,
@@ -271,9 +272,71 @@ def _normalize_daymet_radiation_to_toa_bound(
     return DaymetRadiationNormalizationResult(normalized, affected_count, artifact_path)
 
 
+def _mapped_observed() -> bool:
+    build = current_build()
+    return build is not None and build.mapped
+
+
+@dataclass(frozen=True)
+class _MappedForcing:
+    frame: pd.DataFrame
+    source: str
+    columns: dict[str, str | dict[str, str]]
+    humidity: str
+
+
+_WIND_COLUMNS = {
+    "wind_velocity_m_s": "vs(m/s)",
+    "wind_direction_deg": "th(DegreesClockwisefromnorth)",
+}
+
+
+def _require_requested_dates(frame: pd.DataFrame, start_year: int, end_year: int) -> None:
+    # The generator sees only the submitted table. It cannot detect omission
+    # of an entire year from the requested project interval.
+    if (frame.empty or frame.index[0] != pd.Timestamp(start_year, 1, 1)
+            or frame.index[-1] != pd.Timestamp(end_year, 12, 31)):
+        raise ValueError(f"Mapped climate requires complete years for {start_year}–{end_year}")
+
+
+def _mapped_gridmet(
+    frame: pd.DataFrame, start_year: int, end_year: int, *, precipitation: str,
+) -> _MappedForcing:
+    _require_requested_dates(frame, start_year, end_year)
+    return _MappedForcing(frame, "gridmet", {
+        "precip_mm": precipitation, "tmin_c": "tmmn(degc)", "tmax_c": "tmmx(degc)",
+        "rhmin_pct": "rmin(%)", "rhmax_pct": "rmax(%)", "tdew_c": "tdew(degc)",
+        "solar_langley_day": "srad(l/day)", **_WIND_COLUMNS,
+    }, "melodist_h4_v1")
+
+
+def _mapped_daymet(
+    frame: pd.DataFrame, start_year: int, end_year: int, *,
+    latitude: float, cli_dir: str, label: str, include_wind: bool,
+) -> _MappedForcing:
+    _require_requested_dates(frame, start_year, end_year)
+    frame = frame.copy()
+    # Daymet retains Feb 29 and supplies a duplicate of day 365 on Dec 31.
+    frame["source_observed"] = frame.index.dayofyear != 366
+    if not np.isfinite(frame["srad(l/day)"]).all():
+        raise ValueError("Mapped Daymet radiation must be finite before TOA adjustment")
+    radiation = _normalize_daymet_radiation_to_toa_bound(
+        frame, latitude_deg=latitude, cli_dir=cli_dir, artifact_label=label,
+    )
+    frame["srad(l/day)"] = radiation.normalized_values
+    columns: dict[str, str | dict[str, str]] = {
+        "precip_mm": "prcp(mm/day)", "tmin_c": "tmin(degc)", "tmax_c": "tmax(degc)",
+        "tdew_c": "tdew(degc)", "solar_langley_day": "srad(l/day)",
+        "source_observed": "source_observed",
+    }
+    if include_wind:
+        columns.update(_WIND_COLUMNS)
+    return _MappedForcing(frame, "daymet", columns, "daily_tdew_v1")
+
+
 def _run_observed_with_quality_guard_handling(
     cligen: "Cligen",
-    prn_fn: str,
+    forcing: str | _MappedForcing,
     cli_fn: str,
     *,
     adjust_mx_pt5: bool,
@@ -281,15 +344,17 @@ def _run_observed_with_quality_guard_handling(
     randseed: int | None = None,
 ) -> bool:
     try:
-        quality_guard_bypassed = bool(
-            cligen.run_observed(
-                prn_fn,
-                cli_fn=cli_fn,
-                adjust_mx_pt5=adjust_mx_pt5,
-                silently_pass_quality_guard=silent_pass_observed_quality_guard,
-                randseed=randseed,
-            )
-        )
+        if isinstance(forcing, _MappedForcing):
+            quality_guard_bypassed = bool(cligen.run_mapped(
+                forcing.frame, cli_fn, source=forcing.source, columns=forcing.columns,
+                humidity=forcing.humidity, adjust_mx_pt5=adjust_mx_pt5,
+                silently_pass_quality_guard=silent_pass_observed_quality_guard, randseed=randseed,
+            ))
+        else:
+            quality_guard_bypassed = bool(cligen.run_observed(
+                forcing, cli_fn=cli_fn, adjust_mx_pt5=adjust_mx_pt5,
+                silently_pass_quality_guard=silent_pass_observed_quality_guard, randseed=randseed,
+            ))
         setattr(cligen, "_last_observed_quality_guard_bypassed", quality_guard_bypassed)
         return quality_guard_bypassed
     except RuntimeError as exc:
@@ -457,10 +522,22 @@ def build_observed_daymet(
     from wepppy.climates.daymet import retrieve_historical_timeseries as daymet_retrieve_historical_timeseries
 
     admission = GridMetAdmissionConfig.from_env() if gridmet_wind else None
+    mapped = _mapped_observed()
     df = daymet_retrieve_historical_timeseries(
-        lng, lat, start_year, end_year, gridmet_wind=gridmet_wind, admission=admission
+        lng, lat, start_year, end_year, gridmet_wind=gridmet_wind, admission=admission,
+        mapped=mapped,
     )
     df.to_parquet(_join(cli_dir, f"daymet_{start_year}-{end_year}.parquet"))
+    if mapped:
+        forcing = _mapped_daymet(
+            df, start_year, end_year, latitude=cligen.station.latitude, cli_dir=cli_dir,
+            label=Path(cli_fn).stem, include_wind=gridmet_wind,
+        )
+        _run_observed_with_quality_guard_handling(
+            cligen, forcing, cli_fn, adjust_mx_pt5=adjust_mx_pt5,
+            silent_pass_observed_quality_guard=silent_pass_observed_quality_guard, randseed=randseed,
+        )
+        return
     # PRN serialization converts its input in place; keep source units intact.
     df_to_prn(df.copy(), _join(cli_dir, prn_fn), "prcp(mm/day)", "tmax(degc)", "tmin(degc)")
 
@@ -520,6 +597,23 @@ def build_observed_daymet_interpolated(
 ) -> tuple[str, bool]:
     _parquet_fn = f"daymet_observed_{topaz_id}_{start_year}-{end_year}.parquet"
     df = pd.read_parquet(_join(cli_dir, _parquet_fn))
+    if _mapped_observed():
+        if wind_vs is not None or wind_dir is not None:
+            for name, series in (
+                (_WIND_COLUMNS["wind_velocity_m_s"], wind_vs),
+                (_WIND_COLUMNS["wind_direction_deg"], wind_dir),
+            ):
+                if not isinstance(series, pd.Series) or not series.index.equals(df.index):
+                    raise ValueError("GridMET wind must cover every Daymet date in order")
+                df[name] = series
+        forcing = _mapped_daymet(
+            df, start_year, end_year, latitude=cligen.station.latitude, cli_dir=cli_dir,
+            label=topaz_id, include_wind=wind_vs is not None,
+        )
+        return topaz_id, _run_observed_with_quality_guard_handling(
+            cligen, forcing, cli_fn, adjust_mx_pt5=adjust_mx_pt5,
+            silent_pass_observed_quality_guard=silent_pass_observed_quality_guard, randseed=randseed,
+        )
 
     attempts = 3
     quality_guard_bypassed = False
@@ -651,6 +745,13 @@ def build_observed_gridmet(
     admission = GridMetAdmissionConfig.from_env()
     df = gridmet_retrieve_historical_timeseries(lng, lat, start_year, end_year, admission=admission)
     df.to_parquet(_join(cli_dir, f"gridmet_{start_year}-{end_year}.parquet"))
+    if _mapped_observed():
+        forcing = _mapped_gridmet(df, start_year, end_year, precipitation="pr(mm/day)")
+        _run_observed_with_quality_guard_handling(
+            cligen, forcing, cli_fn, adjust_mx_pt5=adjust_mx_pt5,
+            silent_pass_observed_quality_guard=silent_pass_observed_quality_guard, randseed=randseed,
+        )
+        return
     df_to_prn(df, _join(cli_dir, prn_fn), "pr(mm/day)", "tmmx(degc)", "tmmn(degc)")
 
     max_retries = 3
@@ -698,6 +799,12 @@ def build_observed_gridmet_interpolated(
 ) -> tuple[str, bool]:
     _parquet_fn = f"gridmet_observed_{topaz_id}_{start_year}-{end_year}.parquet"
     df = pd.read_parquet(_join(cli_dir, _parquet_fn))
+    if _mapped_observed():
+        forcing = _mapped_gridmet(df, start_year, end_year, precipitation="pr(mm)")
+        return topaz_id, _run_observed_with_quality_guard_handling(
+            cligen, forcing, cli_fn, adjust_mx_pt5=adjust_mx_pt5,
+            silent_pass_observed_quality_guard=silent_pass_observed_quality_guard, randseed=randseed,
+        )
 
     max_retries = 3
     quality_guard_bypassed = False
@@ -1105,7 +1212,8 @@ def _submit_prism_revision_futures(
 
         future = executor.submit(cli_revision, *args, **options)
         future_map[future] = topaz_id
-        sub_par_fns[topaz_id] = ".par"
+        # Revision shares the centroid generator and its station.
+        sub_par_fns[topaz_id] = climate.par_fn if current_build() is not None else ".par"
         sub_cli_fns[topaz_id] = new_cli_fn
 
     return future_map, sub_par_fns, sub_cli_fns
@@ -1188,8 +1296,11 @@ def run_prism_revision(climate: "Climate", verbose: bool = False) -> None:
 
 def _ensure_cligen_seed(climate: "Climate") -> None:
     if climate._cligen_seed is None:
+        from wepppy.climates.cligen.rust_adapter import current_build
+
         climate._cligen_seed = random.randint(0, 99999)
-        climate.dump()
+        if current_build() is None:
+            climate.dump()
 
 
 def _run_mod_single_climate(
@@ -1251,7 +1362,7 @@ def _submit_mod_build_futures(
 
         sub_par_fns[topaz_id] = f"{climatestation}{suffix}.par"
         sub_cli_fns[topaz_id] = f"{climatestation}{suffix}.cli"
-        futures[executor.submit(mod_function, **kwargs)] = topaz_id
+        futures[submit_generator(executor, mod_function, **kwargs)] = topaz_id
 
     return futures, sub_par_fns, sub_cli_fns
 
@@ -1317,12 +1428,14 @@ def run_mod_build(
 ) -> None:
     climate.logger.info("  running _build_climate_mod{}... \n".format(mod_function.__name__))
 
-    with climate.locked():
+    from .climate_generator import generation_directory, generation_transaction
+
+    with generation_transaction(climate):
         climate.set_attrs(attrs)
         _ensure_cligen_seed(climate)
         randseed = climate.cligen_seed
 
-        cli_dir = os.path.abspath(climate.cli_dir)
+        cli_dir = os.path.abspath(generation_directory(climate))
         watershed = climate.watershed_instance
         climatestation, years = _run_mod_single_climate(
             climate, mod_function, cli_dir, watershed, randseed
@@ -1390,12 +1503,14 @@ def _interpolate_daymet_hillslope_series(
     from wepppy.climates.daymet.daymet_singlelocation_client import interpolate_daily_timeseries
 
     with climate.timed("  interpolating daymet grids"):
+        mapped = _mapped_observed()
         interpolate_daily_timeseries(
             hillslope_locations,
             start_year,
             end_year,
             output_dir=cli_dir,
-            output_type="prn parquet",
+            output_type="parquet" if mapped else "prn parquet",
+            mapped=mapped,
             logger=climate.logger,
             admission=admission,
         )
@@ -1459,8 +1574,8 @@ def _submit_daymet_futures(
         climate.logger.info(f"submitting climate build for {topaz_id} ...")
 
         futures.append(
-            executor.submit(
-                build_observed_daymet_interpolated,
+            submit_generator(
+                executor, build_observed_daymet_interpolated,
                 cligen,
                 topaz_id,
                 _lng,
@@ -1477,15 +1592,15 @@ def _submit_daymet_futures(
                 randseed=randseed,
             )
         )
-        sub_par_fns[topaz_id] = prn_fn
+        sub_par_fns[topaz_id] = str(Path(prn_fn).with_suffix(".parquet")) if _mapped_observed() else prn_fn
         sub_cli_fns[topaz_id] = hill_cli_fn
 
     ws_topaz_id = "ws"
     ws_prn_fn = f"daymet_observed_{ws_topaz_id}_{start_year}-{end_year}.prn"
     ws_cli_fn = "wepp.cli"
     futures.append(
-        executor.submit(
-            build_observed_daymet_interpolated,
+        submit_generator(
+            executor, build_observed_daymet_interpolated,
             cligen,
             ws_topaz_id,
             ws_lng,

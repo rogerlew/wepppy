@@ -598,7 +598,10 @@ def report_climate(runid: str, config: str) -> Response:
     climate = Climate.getInstance(wd)
     precip_frequency = _load_precip_frequency(climate.cli_dir)
     atlas14_frequency = _load_atlas14_intensity(climate.cli_dir)
+    from wepppy.nodb.core.climate_generator import report_generation
+
     return render_template('reports/climate.htm', runid=runid, config=config,
+                           generation=report_generation(climate),
                            station_meta=climate.climatestation_meta,
                            climate=climate,
                            precip_frequency=precip_frequency,

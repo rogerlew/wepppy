@@ -192,6 +192,7 @@ def run_prism_revision_build(climate, *, verbose=False) -> None:
     _require_climate_directory(climate)
     # The existing numeric helpers consume a read-only view of captured inputs.
     worker = SimpleNamespace(
+        par_fn=getattr(climate, "par_fn", None),
         logger=climate.logger, wmesque_version=snapshot["wmesque_version"],
         wmesque_endpoint=snapshot["wmesque_endpoint"],
     )

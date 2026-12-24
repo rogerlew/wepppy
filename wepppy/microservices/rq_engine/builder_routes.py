@@ -14,10 +14,12 @@ from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 from sqlalchemy.exc import SQLAlchemyError
 
+from wepppy.cligen_selection import CLIGEN_INVENTORY, KEYS as CLIGEN_KEYS, reserved_selection_key
 from wepppy.nodb.config_builder.registry import RegistryError, load_registry
 from wepppy.nodb.config_builder.resolver import BuilderConstraintError, describe_builder
 from wepppy.nodb.config_builder.snapshot import builder_writer_enabled, parse_builder_selections, resolve_builder_candidate
 from wepppy.nodb.core import Ron
+from wepppy.nodb.project_config_reader import project_config_reader_enabled
 from wepppy.nodb.project_config_snapshot import materialize_preset_snapshot
 from wepppy.weppcloud.routes.readme_md import ensure_readme_on_create
 from wepppy.weppcloud.user_preferences import (
@@ -48,9 +50,15 @@ class _UnsupportedBuilderSchema(ValueError):
 
 def _authorize(request: Request) -> tuple[Mapping[str, Any] | None, JSONResponse | None]:
     try:
-        return require_jwt(request, required_scopes=_SCOPES), None
+        claims = require_jwt(request, required_scopes=_SCOPES)
     except AuthError as exc:
         return None, error_response(exc.message, status_code=exc.status_code, code=exc.code)
+    if any(reserved_selection_key(key) for key in request.query_params):
+        return None, validation_error_response([{
+            "field": "selections", "code": "invalid_selection",
+            "message": "Choose CLIGEN settings through Builder selections only.",
+        }])
+    return claims, None
 
 
 def _can_override(claims: Mapping[str, Any]) -> bool:
@@ -123,6 +131,7 @@ async def builder_description(request: Request) -> JSONResponse:
         "schema_version": description.schema_version,
         "builder_description_schema_version": description.schema_version,
         "registry_revision": description.registry_revision,
+        "cligen_inventory": CLIGEN_INVENTORY,
         "components": [asdict(item) for item in description.components],
         "components_by_locale": {
             locale_id: [asdict(item) for item in components]
@@ -222,6 +231,11 @@ async def create_builder_project(request: Request) -> JSONResponse:
         if failure is not None:
             return failure
         assert candidate is not None and key is not None
+        if any(name in candidate.review for name in CLIGEN_KEYS) and not project_config_reader_enabled():
+            return error_response(
+                "CLIGEN settings require the project configuration reader.",
+                status_code=503, code="project_config_reader_disabled",
+            )
     except BuilderConstraintError as exc:
         return _field_error(exc)
     except _UnsupportedBuilderSchema as exc:

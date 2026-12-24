@@ -8,6 +8,9 @@ from urllib.parse import urlsplit
 
 from wepppy.project_config_serialization import parse_config_text
 
+__all__ = ["OverlayConfigError", "packaged_preset_settings", "preset_reference_overlays",
+           "reserved_key", "resolve_reference_overlays"]
+
 _CONFIG_ROOT = Path(__file__).with_name("configs")
 _FIELDS = ("label", "type", "url", "max_zoom", "opacity", "visible", "credit",
            "credit_url", "legend_labels", "legend_colors")
@@ -85,17 +88,21 @@ def resolve_reference_overlays(config: dict) -> list[dict]:
     return result
 
 
-def preset_reference_overlays(token: str) -> list[dict]:
+def packaged_preset_settings(token: str) -> RawConfigParser:
     """Legacy/direct creation uses packaged presets only, never request overrides or run files."""
-    name = Path(token.partition("?")[0])
-    if name.is_absolute() or ".." in name.parts:
-        return []
-    path = _CONFIG_ROOT / name.with_suffix(".cfg") if not name.suffix else _CONFIG_ROOT / name
-    if not path.is_file():
-        return []
     parser = RawConfigParser(default_section="__no_inheritance__", allow_no_value=True)
     parser.optionxform = str
-    parser.read([_CONFIG_ROOT / "_defaults.cfg", path])
+    name = Path(token.partition("?")[0])
+    if name.is_absolute() or ".." in name.parts:
+        return parser
+    path = _CONFIG_ROOT / name.with_suffix(".cfg") if not name.suffix else _CONFIG_ROOT / name
+    if path.is_file():
+        parser.read([_CONFIG_ROOT / "_defaults.cfg", path])
+    return parser
+
+
+def preset_reference_overlays(token: str | RawConfigParser) -> list[dict]:
+    parser = packaged_preset_settings(token) if isinstance(token, str) else token
     if not parser.has_option("map", "overlays"):
         return []
     sections = {}

@@ -3,13 +3,16 @@ from __future__ import annotations
 import os
 from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
 from os.path import join as _join
+from pathlib import Path
 from typing import TYPE_CHECKING, Any, Callable
 
 import numpy as np
 import pandas as pd
 
 from wepppy.climates.cligen import ClimateFile, Cligen, CligenStationsManager
+from wepppy.climates.cligen.rust_adapter import submit_generator
 from wepppy.climates.gridmet.admission import GridMetAdmissionConfig
+from wepppy.nodb.core.climate_build_helpers import _mapped_observed
 from wepppy.nodb.core.climate_multiple_build import (
     ClimateMultipleBuildInputs,
     ClimateMultipleBuildResult,
@@ -263,12 +266,22 @@ class ClimateGridmetMultipleBuildService:
         raw_data: dict[Any, np.ndarray] = {}
         columns: dict[Any, str] = {}
         sample_nc = ""
+        mapped = _mapped_observed()
+        coordinates = None
 
         for measure in measures:
             for year in range(start_year, end_year + 1):
                 nc_path = _join(cli_dir, f"{measure}_{year}.nc")
                 sample_nc = nc_path
-                ts, abbrv, units = read_nc(nc_path, measure)
+                if mapped:
+                    ts, abbrv, units = read_nc(nc_path, measure, expected_year=year)
+                    grid = read_nc_longlat(nc_path)
+                    if coordinates is None:
+                        coordinates = grid
+                    elif not all(np.array_equal(a, b) for a, b in zip(coordinates, grid, strict=True)):
+                        raise ValueError(f"Mapped GridMET coordinates differ for {measure} in {year}")
+                else:
+                    ts, abbrv, units = read_nc(nc_path, measure)
                 ts = ts.transpose(2, 1, 0)  # reorder to longs, lats, dates
                 ts_len = ts.shape[2]
                 year_start = pd.Timestamp(year=year, month=1, day=1)
@@ -300,7 +313,7 @@ class ClimateGridmetMultipleBuildService:
 
         raw_data_with_columns = {columns[k]: v for k, v in raw_data.items()}
 
-        longitudes, latitudes = read_nc_longlat(sample_nc)
+        longitudes, latitudes = coordinates if coordinates is not None else read_nc_longlat(sample_nc)
         latitudes = latitudes[::-1]
         raw_data_with_columns = {k: v[:, ::-1, :] for k, v in raw_data_with_columns.items()}
         return raw_data_with_columns, longitudes, latitudes
@@ -321,6 +334,9 @@ class ClimateGridmetMultipleBuildService:
         ncpu: int,
     ) -> None:
         workers = self._worker_count(default_workers=28, ncpu=ncpu)
+        from .climate_generator import generation_directory
+
+        options = {"output_type": "parquet"} if _mapped_observed() else {}
         with ProcessPoolExecutor(max_workers=workers) as executor:
             futures = []
             for topaz_id, loc in hillslope_locations.items():
@@ -335,9 +351,10 @@ class ClimateGridmetMultipleBuildService:
                         latitudes,
                         raw_data,
                         interpolation_spec,
-                        climate.cli_dir,
+                        generation_directory(climate),
                         start_year,
                         end_year,
+                        **options,
                     )
                 )
 
@@ -389,8 +406,8 @@ class ClimateGridmetMultipleBuildService:
 
                 climate.logger.info(f"submitting climate build for {topaz_id} ...")
                 futures.append(
-                    executor.submit(
-                        build_observed_gridmet_interpolated_fn,
+                    submit_generator(
+                        executor, build_observed_gridmet_interpolated_fn,
                         cligen,
                         topaz_id,
                         _lng,
@@ -406,14 +423,16 @@ class ClimateGridmetMultipleBuildService:
                     )
                 )
 
-                sub_par_fns[topaz_id] = _prn_fn
+                sub_par_fns[topaz_id] = (
+                    str(Path(_prn_fn).with_suffix(".parquet")) if _mapped_observed() else _prn_fn
+                )
                 sub_cli_fns[topaz_id] = _cli_fn
 
             ws_topaz_id = "ws"
             ws_prn_fn = f"gridmet_observed_{ws_topaz_id}_{start_year}-{end_year}.prn"
             futures.append(
-                executor.submit(
-                    build_observed_gridmet_interpolated_fn,
+                submit_generator(
+                    executor, build_observed_gridmet_interpolated_fn,
                     cligen,
                     ws_topaz_id,
                     ws_lng,

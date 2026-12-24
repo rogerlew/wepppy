@@ -17,6 +17,8 @@ import json
 import warnings
 import logging
 from pathlib import Path
+
+from . import rust_adapter
 from os.path import join as _join
 from os.path import exists as _exists
 from os.path import split as _split
@@ -2260,6 +2262,11 @@ class Cligen:
         assert _exists(par_fn)
         _, par = os.path.split(par_fn)
 
+        if rust_adapter.current_build() is not None:
+            rust_adapter.generate(self.wd, par_fn, cli_fname, burn=randseed,
+                                  years=years, timeout=5, retries=0)
+            return cli_fname
+
         _clinp_path = _make_clinp(self.wd, self.cliver, years, cli_fname, par, clinp_fn=cli_fname[:-4] + '.inp')
 
         if self.cliver == "5.2":
@@ -2298,6 +2305,98 @@ class Cligen:
         assert _exists(cli_path), cli_path
 
         return cli_fname
+
+    def _adjust_observed_mx(self, prcp_inches, par_fn, cli_fn, *, basis):
+        """Return the prepared station and its January–December adjustment evidence.
+
+        Count monthly totals actually used in the mean. PRN totals may contain
+        partial months. Mapped callers have excluded each masked month in full.
+        A null factor means that no adjustment was applied for that month.
+        """
+        monthly_totals = prcp_inches.groupby(
+            [prcp_inches.index.year, prcp_inches.index.month],
+        ).sum(min_count=1)
+        monthly_means = monthly_totals.groupby(level=1).mean()
+        observed_monthlies = np.array(
+            [monthly_means.get(month, np.nan) for month in range(1, 13)],
+            dtype=float,
+        )
+
+        station = Station(par_fn)
+        station_monthlies = station.ppts * station.nwds
+        delta = np.divide(
+            observed_monthlies,
+            station_monthlies,
+            out=np.ones_like(observed_monthlies, dtype=float),
+            where=np.isfinite(observed_monthlies) & (station_monthlies > 0.0),
+        )
+
+        factors: list[float | None] = [None] * 12
+        adjustment = None
+        if rust_adapter.current_build() is not None:
+            counts = monthly_totals.groupby(level=1).count().reindex(range(1, 13), fill_value=0)
+            adjustment = {
+                "source_station_sha256": rust_adapter.digest(Path(par_fn)),
+                "basis": basis,
+                "eligible_month_counts": counts.tolist(),
+                "factors": factors,
+            }
+        if len(station.lines) > 14 and 'MX .5 P' in station.lines[14]:
+            mx_line = station.lines[14]
+            mx_pt5 = np.array(
+                [float(mx_line[-73:][i * 6:i * 6 + 6]) for i in range(12)],
+                dtype=float,
+            )
+            mx_pt5_adjusted = mx_pt5.copy()
+            for i, (scale, obs_p, station_p) in enumerate(zip(delta, observed_monthlies, station_monthlies)):
+                if not np.isfinite(scale) or not np.isfinite(obs_p) or obs_p < 0.05 or station_p < 0.05:
+                    continue
+                factor = min(2.0, max(0.5, float(scale)))
+                factors[i] = factor
+                mx_pt5_adjusted[i] = mx_pt5[i] * factor
+            prefix = mx_line[:8]
+            station.lines[14] = f'{prefix}{_row_formatter(mx_pt5_adjusted)}\r\n'
+            cli_stub = os.path.splitext(_split(cli_fn)[-1])[0]
+            par_stub = os.path.splitext(_split(par_fn)[-1])[0]
+            adjusted_par_fn = _join(
+                self.wd,
+                f"{par_stub}_mxpt5_{cli_stub}.par",
+            )
+            station.write(adjusted_par_fn)
+            return adjusted_par_fn, adjustment
+        return par_fn, adjustment
+
+    def run_mapped(self, frame, cli_fn, *, source, columns, humidity,
+                   adjust_mx_pt5=False, silently_pass_quality_guard=False, randseed=None):
+        """Stage the aligned producer frame without passing it through PRN."""
+        import pandas as pd
+
+        if not isinstance(frame.index, pd.DatetimeIndex) or not len(frame):
+            raise ValueError("Mapped CLIGEN needs a daily time index.")
+        expected = pd.date_range(f"{frame.index[0].year}-01-01", f"{frame.index[-1].year}-12-31")
+        if not frame.index.equals(expected):
+            raise ValueError("Mapped CLIGEN requires complete ordered Gregorian years.")
+        station = self.stage_station_parameter_file()
+        adjustment = None
+        if adjust_mx_pt5:
+            rain = frame[columns["precip_mm"]].astype(float) / 25.4
+            if "source_observed" in columns:
+                measured = frame[columns["source_observed"]]
+                rain = rain.where(measured.groupby(frame.index.to_period("M")).transform("all"))
+            station, adjustment = self._adjust_observed_mx(
+                rain, station, cli_fn, basis="mapped_complete_months",
+            )
+        table = frame[[v["column"] if isinstance(v, dict) else v for v in columns.values()]].copy()
+        table.insert(0, "date", frame.index)
+        mapping = {
+            "source": source, "location": "station", "parquet": "daily.prn.parquet",
+            "humidity": humidity, "columns": {"date": "date", **columns},
+            "calendar": "masked_gregorian_v1" if "source_observed" in columns else "gregorian_v1",
+        }
+        return rust_adapter.generate(
+            self.wd, station, cli_fn, burn=randseed, mapped=(table, mapping),
+            silent=silently_pass_quality_guard, mx_adjustment=adjustment,
+        )
 
     def run_observed(
         self,
@@ -2369,51 +2468,22 @@ class Cligen:
         prn_path = _join(cli_dir, prn_fn)
         assert _exists(prn_path), f'{prn_fn} does not exist, must be specified relative to wd of Cligen'
 
+        adjustment = None
         if adjust_mx_pt5:
             prn = Prn(prn_path)
             prcp_values = prn.df[prn.prcp_key].astype(float)
             prcp_values = prcp_values.where(prcp_values < 9999)
             prcp_inches = prcp_values / 100.0
-            monthly_totals = prcp_inches.groupby(
-                [prn.df.index.year, prn.df.index.month],
-            ).sum(min_count=1)
-            monthly_means = monthly_totals.groupby(level=1).mean()
-            observed_monthlies = np.array(
-                [monthly_means.get(month, np.nan) for month in range(1, 13)],
-                dtype=float,
+            par_fn, adjustment = self._adjust_observed_mx(
+                prcp_inches, par_fn, cli_fn, basis="prn_quantized",
             )
 
-            station = Station(par_fn)
-            station_monthlies = station.ppts * station.nwds
-            delta = np.divide(
-                observed_monthlies,
-                station_monthlies,
-                out=np.ones_like(observed_monthlies, dtype=float),
-                where=np.isfinite(observed_monthlies) & (station_monthlies > 0.0),
+        if rust_adapter.current_build() is not None:
+            return rust_adapter.generate(
+                self.wd, par_fn, cli_fn, burn=randseed, prn=prn_path,
+                timeout=timeout, retries=timeout_retries, silent=silently_pass_quality_guard,
+                mx_adjustment=adjustment,
             )
-
-            if len(station.lines) > 14 and 'MX .5 P' in station.lines[14]:
-                mx_line = station.lines[14]
-                mx_pt5 = np.array(
-                    [float(mx_line[-73:][i * 6:i * 6 + 6]) for i in range(12)],
-                    dtype=float,
-                )
-                mx_pt5_adjusted = mx_pt5.copy()
-                for i, (scale, obs_p, station_p) in enumerate(zip(delta, observed_monthlies, station_monthlies)):
-                    if not np.isfinite(scale) or obs_p < 0.05 or station_p < 0.05:
-                        continue
-                    factor = min(2.0, max(0.5, float(scale)))
-                    mx_pt5_adjusted[i] = mx_pt5[i] * factor
-                prefix = mx_line[:8]
-                station.lines[14] = f'{prefix}{_row_formatter(mx_pt5_adjusted)}\r\n'
-                cli_stub = os.path.splitext(_split(cli_fn)[-1])[0]
-                par_stub = os.path.splitext(_split(par_fn)[-1])[0]
-                adjusted_par_fn = _join(
-                    self.wd,
-                    f"{par_stub}_mxpt5_{cli_stub}.par",
-                )
-                station.write(adjusted_par_fn)
-                par_fn = adjusted_par_fn
 
         _, par = os.path.split(par_fn)
 
@@ -2888,14 +2958,19 @@ def par_mod(
             cmd.append(seed_argument)
 
 
-        stdout_str, stderr_str = _run_cligen_posix(
-            cmd=cmd,
-            clinp_path=_clinp_path,
-            timeout_sec=50,
-            log_fp=fp_log,
-            cwd=wd,
-        )
-        output = stdout_str + stderr_str
+        if rust_adapter.current_build() is not None:
+            rust_adapter.generate(wd, _join(wd, par_fn), cli_fn, burn=randseed,
+                                  years=years, timeout=50, retries=0, log=fp_log)
+            output = ""
+        else:
+            stdout_str, stderr_str = _run_cligen_posix(
+                cmd=cmd,
+                clinp_path=_clinp_path,
+                timeout_sec=50,
+                log_fp=fp_log,
+                cwd=wd,
+            )
+            output = stdout_str + stderr_str
 
         assert _exists(cli_path), (cli_fn, cmd)
 

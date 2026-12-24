@@ -70,7 +70,9 @@
         ('soil', 'Soil dataset', 'The registered soil dataset used to build project inputs.'),
         ('landuse', 'Land-cover dataset', 'The registered land-cover dataset used to build management inputs.'),
         ('climate', 'Climate dataset', 'The registered climate mode used to build weather inputs.'),
-        ('climate_station_database', 'Climate Station Database', 'The CLIGEN station statistics catalog stored independently from climate mode.')
+        ('climate_station_database', 'Climate Station Database', 'The CLIGEN station statistics catalog stored independently from climate mode.'),
+        ('cligen_binary', 'CLIGEN generator', 'This choice stays with the project, including rebuilds and forks. Create a new project to switch generators.'),
+        ('cligen_observed_input', 'Observed weather input', 'PRN rounds daily rain and temperatures. Rust can use Parquet to keep native precision and humidity. This choice also stays with the project.')
       ] %}
       <div class="wc-builder__field" data-builder-field="{{ field }}">
         <label for="builder-{{ field }}">{{ label }}</label>

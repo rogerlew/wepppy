@@ -326,3 +326,14 @@ def test_readonly_report_loads_staged_files_without_catalog(tmp_path):
         refresh_return_period_events(run)
     assert [p.read_bytes() for p in (events, ranks)] == saved
     assert not (run / "_query_engine").exists()
+
+
+def test_return_periods_never_uses_retained_cligen_series(tmp_path):
+    attempt = tmp_path / "climate/cligen-build-123/series-test"
+    attempt.mkdir(parents=True)
+    frame = pd.DataFrame({"year": [2020], "month": [1], "day_of_month": [1]})
+    frame.to_parquet(attempt / "weather.cli.parquet")
+    assert return_periods_module._discover_climate_asset(tmp_path) == (None, {})
+    active = tmp_path / "climate/wepp_cli.parquet"
+    frame.to_parquet(active)
+    assert return_periods_module._discover_climate_asset(tmp_path)[0] == active

@@ -25,6 +25,8 @@
         landuse: "Land-cover dataset",
         climate: "Climate dataset",
         climate_station_database: "Climate Station Database",
+        cligen_binary: "CLIGEN generator",
+        cligen_observed_input: "Observed weather input",
         mods: "Initialized modules",
         single_user_defined_uploads: "Single landuse and soils upload",
         capabilities: "Derived capabilities",
@@ -149,6 +151,44 @@
         if (previous && options.some(function (component) { return component.component_id === previous; })) {
             select.value = previous;
         }
+    };
+
+    ConfigBuilder.prototype._renderCligen = function (prior, changedBinary) {
+        var inventory = this.description.cligen_inventory;
+        var binary = this.form.elements.cligen_binary;
+        var policy = this.form.elements.cligen_observed_input;
+        [binary, policy].forEach(function (select) {
+            var field = select.closest("[data-builder-field]");
+            if (field) { field.hidden = !inventory; }
+        });
+        if (!inventory) { return; }
+
+        function populate(select, ids, value) {
+            select.replaceChildren();
+            ids.forEach(function (id) {
+                var label = {
+                    cligen532: "CLIGEN 5.323-k10.1 (Fortran)",
+                    "cligen-rs-6.0.0": "CLIGEN Rust 6.0.0",
+                    prn: "PRN",
+                    parquet: "Parquet where supported"
+                }[id];
+                select.appendChild(new global.Option(label || id, id));
+            });
+            // A stale inventory must not silently change the proposed release.
+            select.value = value;
+        }
+        if (!changedBinary) {
+            populate(binary, inventory.binaries, (prior && prior.cligen_binary) || "cligen532");
+        }
+        var inputs = inventory.observed_inputs.filter(function (input) {
+            return input === "prn" || binary.value === "cligen-rs-6.0.0";
+        });
+        var proposed = (prior && prior.cligen_observed_input) || "prn";
+        if (changedBinary && inputs.indexOf(proposed) === -1) {
+            proposed = "prn";
+            this.dom.setText(this.changeReason, "The selected generator requires PRN for observed weather.");
+        }
+        populate(policy, inputs, proposed);
     };
 
     ConfigBuilder.prototype._selectionSnapshot = function () {
@@ -343,6 +383,10 @@
             capability_profile: capabilityIds[0] || "",
             single_user_defined_uploads: Boolean(this.form.elements.single_user_defined_uploads && this.form.elements.single_user_defined_uploads.checked)
         };
+        if (this.description.cligen_inventory) {
+            payload.cligen_binary = this.form.elements.cligen_binary.value;
+            payload.cligen_observed_input = this.form.elements.cligen_observed_input.value;
+        }
         var dem = this.components[payload.dem];
         if (this.description.can_override_cellsize && dem && Number(this.overrideSelect.value) !== Number(dem.default_cellsize)) {
             payload.cellsize_override = Number(this.overrideSelect.value);
@@ -401,6 +445,16 @@
             var detail = global.document.createElement("dd");
             term.textContent = REVIEW_LABELS[key];
             detail.textContent = this._displayValue(review[key]);
+            if (key === "cligen_binary") {
+                detail.textContent += ". Positive seeds advance the K10 storm timing stream in Fortran only. "
+                    + "The same seed can produce different storms across releases. "
+                    + "Modified PRISM, E-OBS and AGDC use 12345 when the seed is blank.";
+            }
+            if (key === "cligen_observed_input") {
+                detail.textContent += review[key] === "parquet"
+                    ? ". GridMET, Daymet (including ObservedPRISM) and historic PRISM use Parquet. MACA and EDDE use PRN."
+                    : ". All generated observed and future series use PRN.";
+            }
             this.reviewList.appendChild(term);
             this.reviewList.appendChild(detail);
         }, this);
@@ -518,6 +572,15 @@
         return this._request(this.root.dataset.descriptionUrl).then(function (result) {
             if (descriptionSequence !== this.descriptionSequence) { return undefined; }
             var prior = preserve && this.description ? this._selections() : null;
+            var inventory = result.body.cligen_inventory;
+            if (prior && prior.cligen_binary && (!inventory
+                || !inventory.binaries.includes(prior.cligen_binary)
+                || !inventory.observed_inputs.includes(prior.cligen_observed_input))) {
+                this.descriptionLoading = false;
+                this.busy = false;
+                this._setStatus("Your CLIGEN choices are no longer available. Reload to review supported options before creating a project.", true);
+                return undefined;
+            }
             this.description = result.body;
             if (
                 this.description.builder_description_schema_version !== 2
@@ -589,6 +652,7 @@
                     select.value = value;
                 }
             }, this);
+            this._renderCligen(prior, false);
             this._renderDependencies(false, preserve ? null : "locale");
             if (
                 prior && Object.prototype.hasOwnProperty.call(prior, "cellsize_override")
@@ -623,6 +687,8 @@
             this._clearErrors();
             if (event.target && ["locale", "delineation_backend", "watershed_representation", "wepp_binary", "single_user_defined_uploads"].indexOf(event.target.name) !== -1) {
                 this._renderDependencies(true, event.target.name);
+            } else if (event.target && event.target.name === "cligen_binary") {
+                this._renderCligen(this._selections(), true);
             } else if (event.target && event.target.name === "dem") {
                 this._renderCellsize();
             }

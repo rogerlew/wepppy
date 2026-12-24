@@ -15,6 +15,7 @@ import tomllib
 from types import MappingProxyType
 from typing import Mapping
 
+from wepppy.cligen_selection import KEYS as CLIGEN_KEYS, reserved_selection_key, validate_config_sections, validate_selection
 from wepppy.project_config_sanitization import (
     assert_materialization_safe,
     scan_manifest_text,
@@ -79,6 +80,7 @@ class PresetSnapshotCandidate:
     normalized_overrides: Mapping[str, CanonicalValue]
     source_revision: str
     reference_overlays: list[dict] = field(default_factory=list)
+    cligen_selections: Mapping[str, str] = field(default_factory=dict)
 
 
 def preset_writer_enabled(environ: Mapping[str, str] | None = None) -> bool:
@@ -161,6 +163,8 @@ def _normalized_overrides(
     normalized: dict[str, CanonicalValue] = {}
     for raw_key, raw_value in overrides.items():
         key = str(raw_key).strip().replace(":", ".")
+        if reserved_selection_key(key):
+            raise PresetSnapshotError("CLIGEN settings cannot be overridden")
         if raw_value is None or raw_value == "":
             continue
         if key not in policy.overrides:
@@ -191,6 +195,7 @@ def _manifest_bytes(
     preset_revision: str,
     resolved_at: datetime,
     overrides: Mapping[str, CanonicalValue],
+    cligen_selections: Mapping[str, str],
 ) -> bytes:
     timestamp = resolved_at.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
     payload = {
@@ -205,6 +210,7 @@ def _manifest_bytes(
             {"kind": "preset", "id": preset_id, "revision": preset_revision},
         ],
         "selections": {
+            **cligen_selections,
             "overrides": {
                 key: {"value": value, "source": "query"}
                 for key, value in sorted(overrides.items())
@@ -249,6 +255,19 @@ def resolve_preset_snapshot(
 
     normalized = _normalized_overrides(policy, overrides)
     config = _merge_config(defaults, preset)
+    climate = config.get("climate", {})
+    pins: dict[str, str] = {}
+    for key in CLIGEN_KEYS:
+        if key in climate:
+            value = climate[key]
+            if not isinstance(value, str):
+                raise PresetSnapshotError(f"{key} must be a string")
+            pins[key] = value
+    try:
+        validate_config_sections(config)
+        validate_selection(pins.get("cligen_binary"), pins.get("cligen_observed_input"))
+    except ValueError as exc:
+        raise PresetSnapshotError(str(exc)) from exc
     try:
         overlays = resolve_reference_overlays(config)
     except OverlayConfigError as exc:
@@ -274,6 +293,7 @@ def resolve_preset_snapshot(
         preset_revision=hashlib.sha256(preset_bytes).hexdigest(),
         resolved_at=resolved_at or datetime.now(timezone.utc),
         overrides=normalized,
+        cligen_selections=pins,
     )
     return PresetSnapshotCandidate(
         preset_id,
@@ -283,6 +303,7 @@ def resolve_preset_snapshot(
         MappingProxyType(dict(normalized)),
         source_revision,
         overlays,
+        MappingProxyType(pins),
     )
 
 
@@ -376,7 +397,7 @@ def resolve_preset_locale_projection(
         return None
 
     selections = payload.get("selections")
-    if not isinstance(selections, dict) or set(selections) != {"overrides"}:
+    if not isinstance(selections, dict) or set(selections) - set(CLIGEN_KEYS) != {"overrides"}:
         return None
     recorded = selections.get("overrides")
     if not isinstance(recorded, dict):
@@ -416,6 +437,8 @@ def resolve_preset_locale_projection(
         stored_config = parse_config_text(stored_bytes.decode("utf-8"))
         replay_config = parse_config_text(replay.config_bytes.decode("utf-8"))
     except (PresetSnapshotError, UnicodeError, ValueError):
+        return None
+    if replay.cligen_selections != {key: selections[key] for key in CLIGEN_KEYS if key in selections}:
         return None
     if replay.config_bytes != stored_bytes:
         return None

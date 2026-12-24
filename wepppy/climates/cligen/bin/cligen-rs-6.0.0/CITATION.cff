@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "Cite cligen-rs with the archived version DOI or the exact commit used. Credit the original CLIGEN model separately."
+type: software
+title: "cligen-rs"
+version: "6.0.0"
+authors:
+  - family-names: Lew
+    given-names: Roger
+    affiliation: University of Idaho
+repository-code: "https://github.com/rogerlew/cligen-rs"
+license: Apache-2.0
+abstract: >-
+  Rust weather generator for WEPP. Faithful mode reproduces the pinned
+  CLIGEN 5.32.3 reference fixtures. An opt-in profile accepts mapped daily
+  Parquet weather and writes a versioned climate series with provenance.
+keywords:
+  - CLIGEN
+  - WEPP
+  - weather generation
+  - hydrology
+references:
+  - type: software
+    title: "CLIGEN"
+    version: "5.32.3"
+    authors:
+      - family-names: Nicks
+        given-names: "Arlin D."
+      - family-names: Gander
+        given-names: "Gene A."
+    repository-code: "https://github.com/jfrankenberger/cligen5"

@@ -119,6 +119,9 @@ def test_climate_template_renders_catalog_station_and_build_contract(
     assert 'id="climate_status_panel"' in rendered
     assert 'id="cligen_seed"' in rendered
     assert 'name="cligen_seed"' in rendered
+    assert 'time to peak' in rendered
+    assert 'name="cligen_binary"' not in rendered
+    assert 'name="cligen_observed_input"' not in rendered
     assert 'value="24680"' in rendered
 
     assert 'name="edde_projection"' in rendered
