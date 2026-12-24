@@ -18,6 +18,7 @@ from pathlib import Path
 import tempfile
 from typing import Callable, Iterator, Mapping
 
+from wepppy.cligen_selection import KEYS as CLIGEN_KEYS, validate_config_sections, validate_selection
 from wepppy.nodb.single_input_policy import single_input_capability_graph
 from wepppy.nodb.config_builder.registry import DEFAULT_PROFILES_ROOT, RegistryError, load_registry
 from wepppy.nodb.config_builder.resolver import (
@@ -548,6 +549,8 @@ def _builder_selections(
         soil=str(payload["soil"]), landuse=str(payload["landuse"]),
         climate=str(payload["climate"]), mods=tuple(mods),
         single_user_defined_uploads=uploads,
+        cligen_binary=payload.get("cligen_binary"),
+        cligen_observed_input=payload.get("cligen_observed_input"),
         climate_station_database=(
             str(station_database) if isinstance(station_database, str)
             else "cligen-stations-2015"
@@ -1034,6 +1037,20 @@ def _preview_project_config_update_locked(
     root = Path(working_directory)
     config_path, config_bytes, manifest_bytes, manifest = _read_artifacts(root)
     current = parse_config_text(config_bytes.decode("utf-8"))
+    # Creation-only pins have no update operation, even if a newer source
+    # would now materialize a value for an older, unpinned project.
+    selections = manifest["selections"]
+    climate = current.get("climate", {})
+    for key in CLIGEN_KEYS:
+        if (key in climate) != (key in selections) or (
+            key in climate and (not isinstance(climate[key], str) or climate[key] != selections[key])
+        ):
+            raise ConfigUpdateUnavailableError(f"Project manifest/config mismatch: climate.{key}")
+    try:
+        validate_config_sections(current)
+        validate_selection(climate.get("cligen_binary"), climate.get("cligen_observed_input"))
+    except ValueError as exc:
+        raise ConfigUpdateUnavailableError(str(exc)) from exc
     source_kind = manifest.get("source_kind")
     capability_refresh: Mapping[str, object] | None = None
     try:
@@ -1079,9 +1096,15 @@ def _preview_project_config_update_locked(
             target, provenance = _preset_target(manifest, Path(configs_root))
         else:
             raise ConfigUpdateUnavailableError("Project config source kind is unsupported")
+        try:
+            validate_config_sections(target)
+        except ValueError as exc:
+            raise ConfigUpdateUnavailableError(str(exc)) from exc
         additions: list[ConfigUpdateAddition] = []
         for section in sorted(target):
             for option in sorted(target[section]):
+                if section == "climate" and option in CLIGEN_KEYS:
+                    continue
                 if section in current and option in current[section]:
                     continue
                 source_id, source_revision = provenance[(section, option)]

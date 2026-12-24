@@ -136,7 +136,7 @@ function installDom() {
       <div data-config-builder data-description-url="/describe" data-validation-url="/validate" data-creation-url="/create">
         <button data-focus-sentinel>Focus sentinel</button>
         <div data-builder-error-summary tabindex="-1" hidden><ul data-builder-error-list></ul></div>
-        <form data-builder-form>${["locale", "dem", "delineation_backend", "watershed_representation", "wepp_binary", "soil", "landuse", "climate", "climate_station_database"].map((field) => `
+        <form data-builder-form>${["locale", "dem", "delineation_backend", "watershed_representation", "wepp_binary", "soil", "landuse", "climate", "climate_station_database", "cligen_binary", "cligen_observed_input"].map((field) => `
           <label for="builder-${field}">${field}</label><select id="builder-${field}" name="${field}"></select>
           <p data-builder-field-error="${field}"></p>`).join("")}
           <input type="checkbox" name="single_user_defined_uploads">
@@ -194,6 +194,38 @@ describe("Config Builder controller", () => {
         delete window.WCDom;
         window.eval(source);
         installDom();
+    });
+
+    test("all creators can pin Rust and Parquet and see the routing and seed differences", async () => {
+        const schema = description(false);
+        schema.cligen_inventory = {binaries: ["cligen532", "cligen-rs-6.0.0"], observed_inputs: ["prn", "parquet"]};
+        const http = validatingHttp(schema, Object.assign(review(), {
+            cligen_binary: "cligen-rs-6.0.0", cligen_observed_input: "parquet"
+        }));
+        const root = document.querySelector("[data-config-builder]");
+        const controller = new window.ConfigBuilder(root, dependencies(http));
+        await controller.init();
+        const binary = root.querySelector("[name=cligen_binary]");
+        const policy = root.querySelector("[name=cligen_observed_input]");
+        expect(binary.value).toBe("cligen532");
+        expect([...policy.options].map((option) => option.value)).toEqual(["prn"]);
+        binary.value = "cligen-rs-6.0.0";
+        binary.dispatchEvent(new Event("change", {bubbles: true}));
+        policy.value = "parquet";
+        policy.dispatchEvent(new Event("change", {bubbles: true}));
+        expect(controller.createButton.disabled).toBe(true);
+        await settle();
+        expect(http.request.mock.calls.at(-1)[1].json.selections).toMatchObject({
+            cligen_binary: "cligen-rs-6.0.0", cligen_observed_input: "parquet"
+        });
+        expect(controller.reviewList.textContent).toContain("K10");
+        expect(controller.reviewList.textContent).toContain("EDDE");
+        await controller.loadDescription(true);
+        expect(policy.value).toBe("parquet");
+        binary.value = "cligen532";
+        binary.dispatchEvent(new Event("change", {bubbles: true}));
+        await settle();
+        expect(controller._selections().cligen_observed_input).toBe("prn");
     });
 
     test("loads only server-described stable IDs and validates to the exact server review", async () => {
@@ -641,6 +673,27 @@ describe("Config Builder controller", () => {
         expect(controller.description.registry_revision).toBe("registry-2");
         expect(controller.validatedReview).toEqual(review());
         expect(http.request.mock.calls.at(-1)[1].json.registry_revision).toBe("registry-2");
+    });
+
+    test("a stale create cannot discard the selected generator on a downgraded server", async () => {
+        const initial = description(false);
+        initial.cligen_inventory = {binaries: ["cligen532", "cligen-rs-6.0.0"], observed_inputs: ["prn", "parquet"]};
+        const http = validatingHttp(initial);
+        const root = document.querySelector("[data-config-builder]");
+        const controller = new window.ConfigBuilder(root, dependencies(http));
+        await controller.init();
+        const binary = root.querySelector("[name=cligen_binary]");
+        binary.value = "cligen-rs-6.0.0";
+        binary.dispatchEvent(new Event("change", {bubbles: true}));
+        await settle();
+        http.request.mockRejectedValueOnce({status: 409, body: {error: {code: "stale_builder_schema"}}})
+            .mockResolvedValueOnce({body: description(false)});
+        await controller.create();
+        expect(controller.createButton.disabled).toBe(true);
+        expect(binary.disabled).toBe(true);
+        expect(binary.value).toBe("cligen-rs-6.0.0");
+        expect(root.querySelector("[data-builder-status]").textContent).toContain("CLIGEN");
+        expect(http.request.mock.calls.at(-1)[0]).toBe("/describe");
     });
 
     test("reloads stale schema, applies refreshed defaults, and validates automatically", async () => {

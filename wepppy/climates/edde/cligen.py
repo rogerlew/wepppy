@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 
 from wepppy.climates.cligen import Cligen, ClimateFile, df_to_prn
+from wepppy.climates.cligen.rust_adapter import current_build
 from wepppy.climates.prism.temperature import (
     repair_temperature_ordering, log_temperature_revision,
 )
@@ -104,9 +105,11 @@ def build_climate(table: pd.DataFrame, manifests: list[dict], station, output: s
     wet=parsed.prcp>0
     if (parsed.loc[wet,'dur']<=0).any() or (parsed.loc[wet,'ip']<1).any():
         raise DataQualityError('Wet climate rows lack meaningful storm duration/intensity')
+    build = current_build()
+    executable = build.executable if build is not None else Path(runner.cligen532)
     state.update(status='complete',days=len(parsed),maximum_source_error=differences,
                  source_wet_days=int((frame.prcp_mm>0).sum()),cli_wet_days=int(wet.sum()),
-                 binary_sha256=sha256(Path(runner.cligen532)),
+                 binary_sha256=sha256(executable),
                  files={p.name:sha256(p) for p in root.iterdir() if p.is_file() and p.name!='manifest.json'})
     write_json(root/'manifest.json',state)
     return state

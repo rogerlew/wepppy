@@ -1421,3 +1421,34 @@ def test_creation_reserves_reference_fields_before_allocation(create_client, mon
     assert response.status_code == 400
     assert response.json()["error"]["code"] == "project_config_validation_failed"
     assert "email" not in captured
+
+
+@pytest.mark.parametrize("key", [
+    "climate:cligen_binary", "climate.cligen_observed_input", "_cligen_binary", "cligen_observed_input",
+])
+def test_creation_rejects_cligen_override_before_publication(create_client, monkeypatch, key):
+    client, captured = create_client
+    token = _issue_token(monkeypatch)
+    monkeypatch.setattr(project_routes, "_check_revocation", lambda _jti: None)
+    response = client.post("/create/", data={"config": CONFIG, "rq_token": token, key: "prn"},
+                           follow_redirects=False)
+    assert response.status_code == 400
+    assert response.json()["error"]["code"] == "project_config_validation_failed"
+    assert "cfg" not in captured
+
+
+@pytest.mark.parametrize("section", ["climate", "DEFAULT"])
+def test_creation_with_cligen_preset_requires_project_owned_configuration(create_client, monkeypatch, tmp_path, section):
+    from wepppy.nodb import reference_overlays
+
+    client, captured = create_client
+    token = _issue_token(monkeypatch)
+    monkeypatch.setattr(project_routes, "_check_revocation", lambda _jti: None)
+    monkeypatch.setattr(project_routes, "resolve_creation_actor", lambda _claims: None)
+    monkeypatch.setattr(reference_overlays, "_CONFIG_ROOT", tmp_path)
+    (tmp_path / f"{CONFIG}.cfg").write_text(f'[{section}]\ncligen_binary = "cligen-rs-6.0.0"\n')
+    response = client.post("/create/", data={"config": CONFIG, "rq_token": token},
+                           follow_redirects=False)
+    assert response.status_code == 503
+    assert response.json()["error"]["code"] == "project_config_disabled"
+    assert "email" not in captured

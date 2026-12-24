@@ -42,10 +42,44 @@ def validate_cli(path, dates):
     return frame
 
 
+def _finish_mapped_cell(path, frame, wind, conversion):
+    """Floor only the active text dew point. Keep the raw pair and storm precision."""
+    cli = ClimateFile(str(path))
+    weather = _dated_weather(cli)
+    if not weather.index.equals(frame.index):
+        raise ValueError('PRISM dewpoint calendar mismatch')
+    adjusted = np.maximum(frame.tdmean.to_numpy(), weather.tmin.to_numpy())
+    # Frozen CLIGEN format 2000 ends in 1x,f5.1. ClimateFile.replace_var
+    # would also round duration, time to peak and intensity to one decimal.
+    lines = path.read_text().splitlines(keepends=True)
+    for i, td in enumerate(adjusted, start=cli.data0line):
+        lines[i] = lines[i][:-6] + f'{td:5.1f}\n'
+    path.write_text(''.join(lines))
+    actual = validate_cli(path, frame.index)
+    expected = {'prcp': frame.ppt, 'tmax': frame.tmax, 'tmin': frame.tmin,
+                'rad': frame.soltotal.astype(float) * MJ_TO_LANGLEYS,
+                'w-vl': wind['vs(m/s)'], 'w-dir': wind['th(DegreesClockwisefromnorth)']}
+    for column, values in expected.items():
+        # Native forcing is projected to f32 before CLIGEN formats the text.
+        # Compare each rounded value exactly, including trace wet/dry days.
+        decimals = 0 if column in ('rad', 'w-dir') else 1
+        rounded = [round(float(v), decimals) for v in values.to_numpy(dtype=np.float32)]
+        if not np.array_equal(actual[column], rounded):
+            raise ValueError(f'PRISM CLI {column} differs from expected mapped forcing: {path}')
+    if not np.allclose(actual.tdew, adjusted, atol=0.050001, rtol=0):
+        raise ValueError(f'PRISM CLI dewpoint differs from floored mapped forcing: {path}')
+    pd.DataFrame({'raw_ppt_mm': frame.ppt, 'cli_ppt_mm': actual.prcp,
+                  'trace_rain_rounded_to_zero': (frame.ppt > 0) & (actual.prcp == 0),
+                  'raw_soltotal_MJ_m2_day': frame.soltotal, 'cli_rad_langley_day': actual.rad},
+                 index=frame.index).to_csv(conversion, index_label='date')
+
+
 def build_cell(cligen, frame, wind, directory, stem, *, seed=None,
                adjust_mx_pt5=False, silent_pass_observed_quality_guard=False):
-    """Generate one shared cell climate using existing PRN quantization and seed."""
-    from wepppy.nodb.core.climate_build_helpers import _run_observed_with_quality_guard_handling
+    """Generate one shared cell climate with the project forcing policy and seed."""
+    from wepppy.nodb.core.climate_build_helpers import (
+        _MappedForcing, _WIND_COLUMNS, _mapped_observed, _run_observed_with_quality_guard_handling,
+    )
 
     directory = Path(directory)
     if (not frame.index.equals(wind.index)
@@ -53,6 +87,19 @@ def build_cell(cligen, frame, wind, directory, stem, *, seed=None,
             or (wind['vs(m/s)'] < 0).any()):
         raise ValueError('GridMET wind must cover every PRISM date with finite values')
     prn, cli_name = stem + '.prn', stem + '.cli'
+    if _mapped_observed():
+        aligned = frame.join(wind[list(_WIND_COLUMNS.values())], validate='one_to_one')
+        forcing = _MappedForcing(aligned, 'prism800m', {
+            'precip_mm': 'ppt', 'tmax_c': 'tmax', 'tmin_c': 'tmin', 'tdew_c': 'tdmean',
+            'solar_langley_day': {'column': 'soltotal', 'unit': 'MJ/m2/day'}, **_WIND_COLUMNS,
+        }, 'daily_tdew_v1')
+        _run_observed_with_quality_guard_handling(
+            cligen, forcing, cli_name, adjust_mx_pt5=adjust_mx_pt5,
+            silent_pass_observed_quality_guard=silent_pass_observed_quality_guard, randseed=seed,
+        )
+        _finish_mapped_cell(directory / cli_name, frame, wind, directory / (stem + '-conversion.csv'))
+        # run_prism800m_build owns the published acquisition files for each native cell.
+        return stem.removeprefix('prism800m-') + '-source.parquet', cli_name
     # df_to_prn mutates units; raw/cache/project source data remain unchanged.
     working = frame.rename(columns={'ppt': 'ppt(mm)'}).copy(deep=True)
     df_to_prn(working, str(directory / prn), 'ppt(mm)', 'tmax', 'tmin',

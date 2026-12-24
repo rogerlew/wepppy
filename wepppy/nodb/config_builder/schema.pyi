@@ -94,7 +94,9 @@ class BuilderSelections:
     capability_profile: str
     cellsize_override: int | None
     single_user_defined_uploads: bool
-    def __init__(self, locale: str, dem: str, delineation_backend: str, watershed_representation: str, wepp_binary: str, soil: str, landuse: str, climate: str, climate_station_database: str = ..., mods: tuple[str, ...] = ..., capability_profile: str = ..., cellsize_override: int | None = ..., single_user_defined_uploads: bool = ...) -> None: ...
+    cligen_binary: str | None
+    cligen_observed_input: str | None
+    def __init__(self, locale: str, dem: str, delineation_backend: str, watershed_representation: str, wepp_binary: str, soil: str, landuse: str, climate: str, climate_station_database: str = ..., mods: tuple[str, ...] = ..., capability_profile: str = ..., cellsize_override: int | None = ..., single_user_defined_uploads: bool = ..., cligen_binary: str | None = ..., cligen_observed_input: str | None = ...) -> None: ...
 
 @dataclass(frozen=True, slots=True)
 class ConfigProvenance:

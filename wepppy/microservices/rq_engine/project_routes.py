@@ -24,10 +24,12 @@ from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse, RedirectResponse, Response
 from sqlalchemy.exc import SQLAlchemyError
 
+from wepppy.cligen_selection import reserved_selection_key
 from wepppy.config.creation_policy import allow_anonymous_project_creation
 from wepppy.config.redis_settings import RedisDB, redis_connection_kwargs
 from wepppy.config.secrets import get_secret
 from wepppy.nodb.core import Ron
+from wepppy.nodb.project_config_reader import project_config_reader_enabled
 from wepppy.nodb.project_config_snapshot import (
     PresetPolicyError,
     PresetSnapshotError,
@@ -551,7 +553,9 @@ async def _create(request: Request) -> Response:
             code="anonymous_creation_disabled",
         )
 
-    from wepppy.nodb.reference_overlays import OverlayConfigError, preset_reference_overlays, reserved_key
+    from wepppy.nodb.reference_overlays import (
+        OverlayConfigError, packaged_preset_settings, preset_reference_overlays, reserved_key,
+    )
 
     selected_preset = Path(config.partition("?")[0]).name.removesuffix(".cfg")
     palouse_ag = selected_preset in {"palouse-agriculture", "palouse-agriculture-mofe"}
@@ -571,7 +575,10 @@ async def _create(request: Request) -> Response:
                                   status_code=400, code="project_config_validation_failed")
 
     merged_values = _merge_creation_values(payload, request.query_params)
-    token_keys = (part.partition("=")[0] for part in config.partition("?")[2].split("&"))
+    token_keys = [part.partition("=")[0] for part in config.partition("?")[2].split("&")]
+    if any(reserved_selection_key(key) for key in (*merged_values, *token_keys)):
+        return error_response("Choose CLIGEN settings in Config Builder.", status_code=400,
+                              code="project_config_validation_failed")
     if any(reserved_key(key) for key in (*merged_values, *token_keys)):
         return error_response("Reference overlays are preset-owned.", status_code=400,
                               code="project_config_validation_failed")
@@ -641,6 +648,11 @@ async def _create(request: Request) -> Response:
                     _durable_override_values(creation_values),
                     source_revision=source_revision,
                 )
+                if candidate.cligen_selections and not (writer_enabled and project_config_reader_enabled()):
+                    return error_response(
+                        "CLIGEN settings require the project configuration writer and reader.",
+                        status_code=503, code="project_config_disabled",
+                    )
                 overlays = candidate.reference_overlays
             except PresetPolicyError:
                 return error_response(
@@ -665,7 +677,9 @@ async def _create(request: Request) -> Response:
                 fingerprint = build_creation_fingerprint(
                     mode="preset",
                     preset_id=config,
-                    normalized_overrides=candidate.normalized_overrides,
+                    normalized_overrides={
+                        **candidate.normalized_overrides, **candidate.cligen_selections,
+                    },
                     registry_revision=source_revision,
                 )
                 idempotency_client = _creation_idempotency_client()
@@ -724,12 +738,21 @@ async def _create(request: Request) -> Response:
             if overrides:
                 cfg = f"{cfg}?{overrides}"
 
+        if any(reserved_selection_key(part.partition("=")[0]) for part in cfg.partition("?")[2].split("&")):
+            return error_response("Choose CLIGEN settings in Config Builder.", status_code=400,
+                                  code="project_config_validation_failed")
         if any(reserved_key(part.partition("=")[0]) for part in cfg.partition("?")[2].split("&")):
             return error_response("Reference overlays are preset-owned.", status_code=400,
                                   code="project_config_validation_failed")
         if not (writer_enabled or icrews_preset or palouse_ag):
             try:
-                overlays = preset_reference_overlays(cfg)
+                settings = packaged_preset_settings(cfg)
+                if any(reserved_selection_key(key) for section in settings.values() for key in section):
+                    return error_response(
+                        "CLIGEN settings require the project configuration writer and reader.",
+                        status_code=503, code="project_config_disabled",
+                    )
+                overlays = preset_reference_overlays(settings)
             except OverlayConfigError as exc:
                 return error_response(str(exc), status_code=400, code="project_config_validation_failed")
 

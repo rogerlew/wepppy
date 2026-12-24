@@ -7,6 +7,7 @@ from wepppy.wepp.interchange._roads_lifecycle import report_read
 import json
 import logging
 from dataclasses import dataclass
+import os
 from pathlib import Path
 from typing import Any, Dict, Iterable, Mapping, Optional, Sequence, Tuple
 
@@ -223,7 +224,12 @@ def _discover_climate_asset(base: Path) -> tuple[Path, Dict[str, str]] | tuple[N
     climate_dir = base / "climate"
     candidates: list[Path] = []
     if climate_dir.exists():
-        candidates.extend(sorted(climate_dir.rglob("*.parquet")))
+        # Raw and failed CLIGEN attempts can contain date-compatible v2 weather.
+        # Prune them before discovery so they cannot displace the active report.
+        for root, directories, files in os.walk(climate_dir):
+            directories[:] = [d for d in directories if not d.startswith("cligen-build-")]
+            candidates.extend(Path(root) / name for name in files if name.endswith(".parquet"))
+        candidates.sort()
 
     for candidate in candidates:
         try:

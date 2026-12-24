@@ -95,6 +95,9 @@ def _parse_observed_year(raw_value: Any, field_name: str) -> int:
 def capture_multiple_build_inputs(climate: "Climate") -> ClimateMultipleBuildInputs:
     """Capture and validate the persisted inputs used by both builders."""
 
+    from .climate_generator import check_selection, generation_directory
+
+    check_selection(climate)
     start_year = _parse_observed_year(
         getattr(climate, "_observed_start_year", None),
         "observed_start_year",
@@ -114,7 +117,7 @@ def capture_multiple_build_inputs(climate: "Climate") -> ClimateMultipleBuildInp
         observed_end_year=end_year,
         climatestation=getattr(climate, "climatestation", None),
         cligen_db=getattr(climate, "cligen_db", None),
-        cli_dir=abspath(str(getattr(climate, "cli_dir"))),
+        cli_dir=abspath(str(generation_directory(climate))),
         adjust_mx_pt5=bool(getattr(climate, "adjust_mx_pt5", False)),
         silent_pass_observed_quality_guard=bool(
             getattr(climate, "silent_pass_observed_quality_guard", True)
@@ -135,7 +138,9 @@ def finalize_multiple_build(
 ) -> None:
     """Refresh durable state and publish collected fields in one short lock."""
 
-    with climate.locked():
+    from .climate_generator import generation_transaction
+
+    with generation_transaction(climate):
         refreshed = climate._refresh_multiple_build_state()
 
         try:

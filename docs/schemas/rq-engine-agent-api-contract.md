@@ -724,3 +724,7 @@ exposed inherited references to already-released leases.
 ## EDDE v2 climate amendment
 
 The current US and Canada climate envelopes additionally offer `future_edde_v2`, subject to the additive capability reader-floor rules in project-owned-config-contract.md. Existing stored graphs are not expanded silently. Build-climate reuses its existing authentication, response/errors, queue and replay rules; EDDE requires `edde_projection`, `future_start_year`, `future_end_year` and Single/Multiple selection per [the EDDE application contract](edde-v2-weppcloud-contract.md). Worker grid/source/PRISM preflight precedes daily acquisition. No new endpoint or queue topology. Implementation conformance pending.
+
+## CLIGEN-01
+
+[CLIGEN project selection](cligen-executable-selection-contract.md) governs this extension. Builder description v2 can include CLIGEN inventory. Only Builder validation and creation accept optional cligen_binary and cligen_observed_input selections. Preserve standard authorization, replay identity and validation errors. Reject run-time overrides.

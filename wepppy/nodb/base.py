@@ -2443,6 +2443,9 @@ class NoDbBase(object):
         return val
 
     def set_attrs(self, attrs):
+        from wepppy.cligen_selection import reject_overrides
+
+        reject_overrides(attrs)
         if attrs is None:
             return
 
@@ -2821,11 +2824,8 @@ class NoDbBase(object):
         cfg = self._resolve_config_path(_config[0])
 
         parser = CaseSensitiveRawConfigParser(allow_no_value=True)
-        with open(self._resolve_defaults_path()) as fp:
-            parser.read_file(fp)
-
-        with open(cfg) as fp:
-            parser.read_file(fp)
+        from wepppy.nodb.project_config_reader import read_legacy_config_files
+        read_legacy_config_files(parser, self._resolve_defaults_path(), cfg, wd=self.wd)
 
         if len(_config) == 2:
             overrides = _config[1].split('&')
@@ -2833,6 +2833,8 @@ class NoDbBase(object):
             for override in overrides:
                 key, value = override.split('=')
                 section, name = key.split(':')
+                from wepppy.cligen_selection import reject_overrides
+                reject_overrides((key,))
 
                 if section not in overrides_d:
                     overrides_d[section] = {}

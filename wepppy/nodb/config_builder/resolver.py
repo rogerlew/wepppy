@@ -8,6 +8,7 @@ from pathlib import Path
 from types import MappingProxyType
 from typing import Mapping
 
+from wepppy.cligen_selection import CLIGEN_INVENTORY, KEYS as CLIGEN_KEYS, validate_config_sections, validate_selection
 from wepppy.nodb.single_input_policy import EXCLUDED_FEATURES, single_input_capability_graph
 from wepppy.nodb.config_builder.registry import DEFAULT_PROFILES_ROOT, load_registry
 from wepppy.nodb.config_builder.schema import (
@@ -442,6 +443,13 @@ def resolve_builder_config(
         for section, options in config.items()
         for option in options
     }
+    try:
+        validate_selection(selections.cligen_binary, selections.cligen_observed_input)
+    except ValueError as exc:
+        field = "cligen_observed_input"
+        if selections.cligen_binary is not None and selections.cligen_binary not in CLIGEN_INVENTORY["binaries"]:
+            field = "cligen_binary"
+        raise BuilderConstraintError(field, "invalid_selection", str(exc)) from exc
     if type(selections.single_user_defined_uploads) is not bool:
         raise BuilderConstraintError("single_user_defined_uploads", "invalid_type", "single_user_defined_uploads must be a boolean")
     if selections.single_user_defined_uploads:
@@ -542,10 +550,22 @@ def resolve_builder_config(
             selections.climate_station_database,
             "selection:climate_station_database",
         ),)
+    for key in CLIGEN_KEYS:
+        value = getattr(selections, key)
+        if value is not None:
+            explicit_writes += ((("climate", key), value, f"selection:{key}"),)
+        else:
+            # A live defaults or component change cannot select a generator for an old client.
+            config.get("climate", {}).pop(key, None)
+            effective_writers.pop(("climate", key), None)
     for (section_name, option_name), value, writer in explicit_writes:
         config.setdefault(section_name, {})[option_name] = deepcopy(value)
         effective_writers[(section_name, option_name)] = writer
 
+    try:
+        validate_config_sections(config)
+    except ValueError as exc:
+        raise BuilderConstraintError("climate", "invalid_selection", str(exc)) from exc
     config_bytes = serialize_config(config)
     parent_chain = (
         ConfigProvenance("defaults", "shared-defaults", resolved_base_revision),

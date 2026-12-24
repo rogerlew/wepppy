@@ -277,3 +277,7 @@ Accept the single field `snow_opts_albedo` under the [request rules](request-pay
 TRACE-01, approved 2026-12-22 UTC. Implemented and verified locally. Persist supplied `trace_hillslope_sediment` and `hillslope_event_threshold_kg` on Wepp in the ordinary locked input update. Legacy or absent fields default to false and 0 kg. Omission preserves saved values. A false checkbox disables tracing and retains an omitted cutoff. A cutoff alone never enables it. Keep saved preferences dormant on other executables. Reject a request for tracing or a cutoff on an unsupported executable. Use the proposed selection, or the saved one when omitted. Validate supplied and effective active settings before applying changes or submitting work. Reject malformed active state with an actionable error and allow disabling or correction.
 
 Apply to ordinary full and watershed-only preparation, including reuse of hillslope passes. Checked-out no-prep runs retain their own control authority. Reject explicit overrides on both no-prep endpoints and ignore saved tracing preferences there. No additional hillslope pass restrictions. See [input types](request-payload-contract.md) and [native control](forest-native-contract.md#routed-sediment-files).
+
+## CLIGEN-01
+
+[CLIGEN project selection](cligen-executable-selection-contract.md) governs this extension. CLIGEN Rust generates paired products for mapped input. WEPP preparation continues to consume the selected text only.

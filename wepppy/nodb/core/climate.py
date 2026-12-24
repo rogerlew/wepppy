@@ -1489,19 +1489,24 @@ class Climate(NoDbBase):
     def _build_climate_prism(self, verbose: bool = False, attrs: Optional[Dict[str, Any]] = None) -> None:
         self.logger.info('  running _build_climate_prism... ')
 
-        with self.locked():
+        from .climate_generator import generation_directory, generation_transaction
+
+        with generation_transaction(self):
             self.set_attrs(attrs)
+
+            from wepppy.climates.cligen.rust_adapter import current_build
 
             # cligen can accept a 5 digit random number seed
             # we want to specify this to ensure that the precipitation
             # events are synchronized across the subcatchments
             if self._cligen_seed is None:
                 self._cligen_seed = random.randint(0, 99999)
-                self.dump()
+                if current_build() is None:
+                    self.dump()
 
             randseed = self.cligen_seed
 
-            cli_dir = os.path.abspath(self.cli_dir)
+            cli_dir = os.path.abspath(generation_directory(self))
             watershed = self.watershed_instance
 
             climatestation = self.climatestation
@@ -1651,7 +1656,9 @@ class Climate(NoDbBase):
                 pass
 
     def _build_climate_vanilla(self, verbose: bool = False, attrs: Optional[Dict[str, Any]] = None) -> None:
-        with self.locked():
+        from .climate_generator import generation_directory, generation_transaction
+
+        with generation_transaction(self):
             self.set_attrs(attrs)
 
             self.logger.info('  running _build_climate_vanilla... ')
@@ -1661,7 +1668,7 @@ class Climate(NoDbBase):
             climatestation = self.climatestation
             stationMeta = stationManager.get_station_fromid(climatestation)
 
-            cli_dir = self.cli_dir
+            cli_dir = generation_directory(self)
 
             par_fn = stationMeta.par
             cligen = Cligen(stationMeta, wd=cli_dir)
@@ -1702,7 +1709,9 @@ class Climate(NoDbBase):
         run_observed_gridmet_build(self, verbose=verbose, attrs=attrs)
 
     def _build_climate_future(self, verbose: bool = False, attrs: Optional[Dict[str, Any]] = None) -> None:
-        with self.locked():
+        from .climate_generator import generation_directory, generation_transaction
+
+        with generation_transaction(self):
             self.set_attrs(attrs)
             model, scenario = parse_projection(self.maca_projection)
             self.logger.info('  running _build_climate_future')
@@ -1711,7 +1720,7 @@ class Climate(NoDbBase):
             ws_lng, ws_lat = watershed.require_centroid()
             self.logger.info(f'    watershed centroid: ({ws_lng:.4f}, {ws_lat:.4f})')
 
-            cli_dir = self.cli_dir
+            cli_dir = generation_directory(self)
             start_year, end_year = self._future_start_year, self._future_end_year
 
             self._input_years = end_year - start_year + 1

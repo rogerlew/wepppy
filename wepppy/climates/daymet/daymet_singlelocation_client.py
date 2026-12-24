@@ -111,6 +111,7 @@ def retrieve_historical_timeseries(
     gridmet_wind: bool = False,
     *,
     admission: GridMetAdmissionConfig | None = None,
+    mapped: bool = False,
 ) -> pd.DataFrame:
     """Download Daymet data for a single coordinate from the ORNL API.
 
@@ -119,8 +120,9 @@ def retrieve_historical_timeseries(
         lat: Latitude in decimal degrees (WGS84).
         start_year: First year to request (inclusive).
         end_year: Final year to request (inclusive).
-        fill_leap_years: Whether to duplicate Dec 31 in leap years so WEPP
+        fill_leap_years: Whether to copy day 365 to Dec 31 in leap years so WEPP
             receives 366 rows.
+        mapped: Validate native dates before padding and aligning wind.
         gridmet_wind: When ``True`` augment the result with GridMET wind data.
         admission: Explicit GridMET admission configuration; None disables it.
 
@@ -161,6 +163,12 @@ def retrieve_historical_timeseries(
 
     # create dataframe
     df = pd.read_csv(fp, header=skip)
+    if mapped:
+        # Check before sorting or adding day 366. Missing or shifted pixels
+        # cannot be assigned a new calendar by the interpolation worker.
+        native = pd.MultiIndex.from_product([range(start_year, end_year + 1), range(1, 366)])
+        if not pd.MultiIndex.from_frame(df[['year', 'yday']]).equals(native):
+            raise ValueError('Mapped Daymet requires ordered days 1 through 365 for every requested year')
 
     if fill_leap_years:
         years = sorted(list(set(df.year)))
@@ -191,6 +199,8 @@ def retrieve_historical_timeseries(
         from wepppy.climates.gridmet import retrieve_historical_wind as gridmet_retrieve_historical_wind
 
         wind_df = gridmet_retrieve_historical_wind(lon, lat, start_year, end_year, admission=admission)
+        if mapped and not wind_df.index.equals(df.index):
+            raise ValueError('GridMET wind must cover every Daymet date in order')
 
         df['vs(m/s)'] = wind_df['vs(m/s)']
         df['th(DegreesClockwisefromnorth)'] = wind_df['th(DegreesClockwisefromnorth)']
@@ -223,6 +233,7 @@ def _retrieve_historical_timeseries_wrapper(
     *,
     admission: GridMetAdmissionConfig | None = None,
     status_target: DaymetJobStatus | None = None,
+    mapped: bool = False,
 ) -> tuple[tuple[int, int] | None, pd.DataFrame]:
     """Adapter that keeps track of pixel coordinates for executor futures."""
 
@@ -235,6 +246,7 @@ def _retrieve_historical_timeseries_wrapper(
             fill_leap_years=fill_leap_years,
             gridmet_wind=gridmet_wind,
             admission=admission,
+            mapped=mapped,
         )
     return attrs, df
 
@@ -250,6 +262,7 @@ def interpolate_daily_timeseries(
     max_workers: int = 12,
     *,
     admission: GridMetAdmissionConfig | None = None,
+    mapped: bool = False,
 ) -> None:
     """Interpolate Daymet single-pixel downloads onto WEPP hillslopes.
 
@@ -262,6 +275,7 @@ def interpolate_daily_timeseries(
         logger: Optional logger used for progress reporting.
         max_workers: Maximum size of the executor pools used for downloads.
         admission: Explicit GridMET configuration forwarded to child clients.
+        mapped: Verify the native calendar of each pixel before interpolation.
     """
 
     if max_workers < 1:
@@ -387,6 +401,7 @@ def interpolate_daily_timeseries(
                     _retrieve_historical_timeseries_wrapper, 
                     lng, lat, start_year, end_year, gridmet_wind=gridmet_wind,
                     attrs=(col, row), admission=admission,
+                    mapped=mapped,
                     status_target=replace(target, pixel=pixel) if target else None))
 
         futures_n = len(futures)
@@ -436,7 +451,7 @@ def interpolate_daily_timeseries(
                 executor.submit(interpolate_daily_timeseries_for_location, 
                                 topaz_id, loc, dates, 
                                 eastings, northings, raw_data, interpolation_spec, 
-                                output_dir, start_year, end_year))
+                                output_dir, start_year, end_year, output_type))
         futures_n = len(futures)
         count = 0
         pending = set(futures)

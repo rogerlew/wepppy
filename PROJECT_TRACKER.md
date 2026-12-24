@@ -2014,6 +2014,12 @@ the remaining-run controller plan has no next controller milestone.
 
 ## ✅ Done
 
+Closed 2026-12-24 UTC — [CLIGEN Rust 6.0.0 integration](docs/work-packages/20261223_cligen_rs_integration/package.md).
+Local implementation `68957e003` pins config and Builder choices at creation,
+preserves defaults and covers PRN and mapped Parquet v2 through WEPP.
+[Validation and limits](docs/work-packages/20261223_cligen_rs_integration/artifacts/gates.md).
+Deployment remains separate.
+
 - 2026-12-19. [Omni Forest full-suite recovery](docs/work-packages/20261219_suite_recovery/package.md). Default broad suite and opt-in Disturbed matrix passed.
 - 2026-12-19. [Omni scenarios and contrasts with WEPP-Forest](docs/work-packages/20261218_omni_forest/package.md). Verified treatment, selection, browser and worker workflows, including completed-project archive restore.
 

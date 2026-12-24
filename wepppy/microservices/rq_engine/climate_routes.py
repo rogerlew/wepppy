@@ -704,7 +704,11 @@ async def build_climate(runid: str, config: str, request: Request) -> JSONRespon
             if capability_response is not None:
                 return capability_response
         try:
-            climate.parse_inputs(payload)
+            from wepppy.cligen_selection import parse_for_admission, reject_overrides
+
+            reject_overrides(request.query_params)
+            reject_overrides(payload)
+            admission = parse_for_admission(climate, payload)
             _validate_observed_year_bounds_before_enqueue(climate)
         except (AssertionError, KeyError, ValueError) as exc:
             return validation_error_response(
@@ -737,7 +741,7 @@ async def build_climate(runid: str, config: str, request: Request) -> JSONRespon
                 runid=runid,
                 args=(runid,),
                 timeout=RQ_TIMEOUT,
-                meta={"build_payload": copy.deepcopy(payload)},
+                meta={"build_payload": copy.deepcopy(payload), **admission},
                 conflict_keys=("build_climate_rq", "upload_cli_rq"),
                 allowed_root_funcs=(build_climate_rq, upload_cli_rq),
             )

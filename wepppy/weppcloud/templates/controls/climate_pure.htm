@@ -491,7 +491,7 @@
            "cligen_seed",
            "CLIGEN random seed",
            value=explicit_cligen_seed if explicit_cligen_seed is not none else '',
-           help="Optional integer from 0 through 99999. Leave blank to preserve the current automatic behavior; use an explicit value to reproduce otherwise-identical CLIGEN runs.",
+           help="Optional integer from 0 through 99999. Leave blank for automatic behavior. Modified PRISM, E-OBS and AGDC use 12345 on automatic. Reuse the same generator and seed to reproduce a run. Positive seeds can change storm time to peak between Fortran and Rust.",
            attrs={
              "class": "disable-readonly",
              "type": "number",

@@ -53,3 +53,13 @@ The decision and rationale are authoritative in ADR-0091, section **Amendment: a
 ## WEPPcloud integration boundary
 
 The [EDDE application contract](edde-v2-weppcloud-contract.md) governs the additive application method, capabilities, state, per-project preflight, bounded yearly acquisition, artifact retention and reporting. Application conformance is pending; this standalone client remains reusable and its source/error contracts unchanged. Optional application seeds follow the existing climate seed contract, including automatic blank behavior; actual explicit seeds remain preserved in provenance.
+
+## CLIGEN-01 project exception
+
+Only projects pinned to Rust under [CLIGEN-01](cligen-executable-selection-contract.md)
+use the released Rust PRN generator in place of 5.3.2. Preserve standalone and legacy defaults. Capture and
+recheck selection with build inputs. Record the actual executable digest,
+command and generated YAML burn in place of Fortran `-r`. Retain source
+checks, calendar, prepared PRN, generated text and strict supervision using
+Rust exhaustion. Keep in-transaction scaling, manifest and log files, 120 seconds, zero
+retries, strict failure and no MX .5 P adjustment or quality bypass.

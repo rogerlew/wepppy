@@ -39,3 +39,7 @@ For an enabled revision, require a finite source value for every CLI date in exa
 The cell builder applies the same floor while preparing its radiation and wind edits and validates the final file. Remove the single-use adapter export `floor_dewpoint`; its only repository production caller was the cell builder after hillslope migration. External Python imports of that helper must migrate. The supported cell build operation and weather outputs retain their contract.
 
 The operator retired the standalone dew-point CSV and temperature-ordering log on 2026-11-21. Raw PRISM forcing and final CLI weather retain the values used for analysis.
+
+## CLIGEN-01
+
+[CLIGEN project selection](cligen-executable-selection-contract.md) governs this extension. Only the mapped route uses native daily forcing and wet days before text rounding. Retain raw TD in v2 and floor active text against the final serialized Tmin, also after revision. Validate mapped precipitation and temperatures against native inputs at CLI rounding precision. PRN is unchanged.

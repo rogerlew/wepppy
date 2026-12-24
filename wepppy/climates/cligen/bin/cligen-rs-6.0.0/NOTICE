@@ -1,0 +1,19 @@
+cligen-rs
+
+The Rust port is distributed under Apache-2.0. Preserve LICENSE and the
+credits in CREDITS.md. The USDA-ARS CLIGEN 5.32.3 reference is public
+domain. Its provenance is in reference/cligen532/PROVENANCE.md.
+
+The adopted Arm and SunPro mathematical routines retain their notices
+in crates/cligen/src/libm_pinned.rs. The full license texts are under
+docs/work-packages/20260709-rng-deviates-port/artifacts/arm-optimized-routines-LICENSE.txt
+and docs/work-packages/20260709-par-monthlies-port/artifacts/fdlibm-sunpro-LICENSE.txt.
+Vendored dependencies retain their individual terms. Station and observed
+fixtures retain their source attribution. See CREDITS.md and fixtures/README.md.
+
+Funding acknowledgment for I-CREWS (https://idahocrews.org/)
+
+This project, "RII Track-1: Idaho Community-engaged Resilience for Energy-Water Systems (I-CREWS)," was funded under National Science Foundation grant No. OIA-2242769. The total amount of federal funds for the project is $20 million, while the total amount of non-federal funds for the project is $4 million.
+
+These totals cover I-CREWS as a whole. See docs/software-management.md
+for scope and the proposed NASA SMD award 80NSSC26K0800 deliverable.

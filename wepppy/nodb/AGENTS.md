@@ -5,6 +5,11 @@ harnesses) stay consistent across agents.
 
 Canonical behavioral contract:
 
+* Follow [CLIGEN-01](../../docs/schemas/cligen-executable-selection-contract.md)
+  for project generator selection. Preserve omission and pinning at creation.
+  Bind the build before cleanup and propagate it to process workers.
+  Keep raw generator outputs separate from active WEPP climate inputs.
+
 * The shipped Builder registry is a process-lifetime snapshot. Restart consuming processes after changing its deployment inputs. See [project-owned config section 7.2](../../docs/schemas/project-owned-config-contract.md#72-builder-creation).
 
 * TOPAZ and WBT edge ID readiness follows “Subcatchment build completion” in
