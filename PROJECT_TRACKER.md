@@ -1,5 +1,7 @@
 Closed 2026-12-24 UTC — [Delineation and Hillslope Statistics](docs/work-packages/20261224_delineation_and_hillslope_statistics/package.md). Forest checks passed. [PR #890](https://github.com/rogerlew/wepppy/pull/890) open. Rollout pending.
 
+Closed 2026-12-24 UTC — [gridMET dew point and Jimf clipping](docs/work-packages/20261224_gridmet_dewpoint/package.md). Verified acquisition, mapped v2 and default-on Jimf option. [PR #889](https://github.com/rogerlew/wepppy/pull/889). No deployment.
+
 Closed 2026-12-23 UTC — [More menu readiness](docs/work-packages/20261223_more_menu_readiness/package.md). Forest behavior verified. All 14 themes reviewed. Rollout pending.
 
 Closed 2026-12-23 UTC — [Local terrain](docs/work-packages/20261222_local_terrain/package.md). Both elevation request paths removed locally. Rollout pending.

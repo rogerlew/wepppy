@@ -295,7 +295,8 @@ def test_gridmet_interpolation_propagates_unpublished_suffix_to_parquet_and_prn(
     )
 
     parquet = pd.read_parquet(tmp_path / "gridmet_observed_p1_2026-2026.parquet")
-    assert parquet.iloc[0]["tdew(degc)"] == pytest.approx(10.0)
+    # Mean temperature 15 °C and 50% RH give a dew point below Tmin.
+    assert parquet.iloc[0]["tdew(degc)"] == pytest.approx(4.665, abs=0.001)
     assert parquet.iloc[1:].isna().all().all()
 
     prn_lines = (

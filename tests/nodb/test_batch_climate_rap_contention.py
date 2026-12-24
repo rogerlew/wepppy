@@ -218,6 +218,7 @@ def test_observed_gridmet_unrelated_rewrite_survives(controllers, monkeypatch):
         assert args[1:5] == (-116.5, 45.5, 2001, 2001)
         assert args[6:8] == ("ws.prn", "wepp.cli")
         assert kwargs == {
+            "clip_dewpoint_to_tmin": True,
             "adjust_mx_pt5": False,
             "silent_pass_observed_quality_guard": True,
             "randseed": None,
@@ -553,7 +554,7 @@ def test_rap_spatial_rewrite_rejects_publication(controllers, monkeypatch, chang
     assert not Path(rap.rap_dir, "rap_ts.parquet").exists()
 
 
-@pytest.mark.parametrize("failure", ["collection", "relevant", "malformed"])
+@pytest.mark.parametrize("failure", ["collection", "relevant", "malformed", "dewpoint"])
 def test_gridmet_failure_preserves_previous_results(controllers, monkeypatch, failure):
     from wepppy.nodb.core import climate as module
 
@@ -569,6 +570,9 @@ def test_gridmet_failure_preserves_previous_results(controllers, monkeypatch, fa
         Path(args[5], "wepp.cli").write_text("collected")
         if failure == "collection":
             raise ValueError("injected collection failure")
+        if failure == "dewpoint":
+            climate.clip_dewpoint_to_tmin = False
+            return
         value = None if failure == "malformed" else 2002
         _same_size_rewrite(climate, "_observed_end_year", value)
 
@@ -579,6 +583,11 @@ def test_gridmet_failure_preserves_previous_results(controllers, monkeypatch, fa
     assert current.cli_fn == "old.cli"
     assert Path(climate.cli_dir, "old.cli").read_bytes() == old_cli
     assert not Path(climate.cli_dir, "wepp.cli").exists()
+    attempt, = Path(climate.cli_dir).glob("gridmet-build-*")
+    assert json.loads((attempt / "build-status.json").read_bytes())["state"] == "failed"
+    assert (attempt / "wepp.cli").read_text() == "collected"
+    if failure == "dewpoint":
+        assert current.clip_dewpoint_to_tmin is False
     if failure == "collection":
         assert Path(climate._nodb).read_bytes() == before
 

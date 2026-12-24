@@ -15,6 +15,8 @@ import pandas as pd
 import pyarrow.parquet as pq
 import pytest
 import yaml
+from metpy.calc import dewpoint_from_relative_humidity
+from metpy.units import units
 
 from tests.climates.test_edde_cligen import source as edde_source
 from tests.nodb.test_climate_prism_build import prepared
@@ -172,9 +174,10 @@ def test_mx_adjustment_records_eligible_months_factors_and_station_bytes(
 
 
 @pytest.mark.parametrize("interpolated", [False, True])
-@pytest.mark.parametrize("mapped", [True, False])
-def test_gridmet_precision(tmp_path, monkeypatch, generator, release, interpolated, mapped):
-    release = replace(release, mapped=mapped)
+@pytest.mark.parametrize("route", ["mapped", "rust_prn", "fortran_prn"])
+def test_gridmet_precision(tmp_path, monkeypatch, generator, release, interpolated, route):
+    mapped = route == "mapped"
+    release = None if route == "fortran_prn" else replace(release, mapped=mapped)
     prn = "gridmet_observed_ws_2020-2020.prn" if interpolated else "ws.prn"
     dates = pd.date_range("2020-01-01", "2020-12-31")
     data = pd.DataFrame({
@@ -183,13 +186,20 @@ def test_gridmet_precision(tmp_path, monkeypatch, generator, release, interpolat
         "rmin(%)": 30.13, "rmax(%)": 86.9, "vs(m/s)": 3.27,
         "th(DegreesClockwisefromnorth)": 122.58,
     }, index=dates)
+    data.loc["2020-02-29", ["rmin(%)", "rmax(%)"]] = [85.0, 99.0]
+    dew = dewpoint_from_relative_humidity(
+        data[["tmmn(degc)", "tmmx(degc)"]].mean(axis=1).to_numpy() * units.degC,
+        data[["rmin(%)", "rmax(%)"]].mean(axis=1).to_numpy() * units.percent,
+    ).magnitude
+    assert dew[0] < 3.729 < dew[59]
     with build_scope(release):
         if interpolated:
-            monkeypatch.setattr(grids, "interpolate_geospatial", lambda *args, **kwargs: args[4])
+            # Exercise the production interpolator on a uniform grid at its center.
+            offset = np.arange(-2.0, 3.0)
             grids.interpolate_daily_timeseries_for_location(
-                "ws", {"longitude": -116, "latitude": 46}, dates, None, None,
-                {name: values.to_numpy() for name, values in data.items()},
-                {key: {"method": "nearest"} for key in data}, str(tmp_path), 2020, 2020,
+                "ws", {"longitude": -116, "latitude": 46}, dates, offset - 116, offset + 46,
+                {name: np.tile(values.to_numpy(), (5, 5, 1)) for name, values in data.items()},
+                ClimateGridmetMultipleBuildService._build_interpolation_spec(), str(tmp_path), 2020, 2020,
                 "parquet" if mapped else "prn parquet",
             )
             helpers.build_observed_gridmet_interpolated(
@@ -205,10 +215,16 @@ def test_gridmet_precision(tmp_path, monkeypatch, generator, release, interpolat
             args = (generator, -116, 46, 2020, 2020, str(tmp_path), "ws.prn", "wepp.cli")
             helpers.build_observed_gridmet(*args, randseed=43, silent_pass_observed_quality_guard=True)
     acquired = pd.read_parquet(next(tmp_path.glob("gridmet*.parquet")))
+    np.testing.assert_allclose(acquired["tdew(degc)"], dew, rtol=0, atol=1e-12)
+    humidity = ["rmin(%)", "rmax(%)"]
+    np.testing.assert_array_equal(acquired[humidity], data[humidity])
     expected = 100 * (2.06362996638 if interpolated else 2.0645)
     if not mapped:
-        actual = _assert_prn_route(release, tmp_path, prn, 366)
-        np.testing.assert_allclose(actual.tdew, acquired["tdew(degc)"], atol=0.051)
+        if release is None:
+            actual = read_cli(tmp_path / "wepp.cli")
+        else:
+            actual = _assert_prn_route(release, tmp_path, prn, 366)
+        np.testing.assert_allclose(actual.tdew, np.maximum(dew, 3.729), atol=0.051)
         assert (actual.rad == round(expected)).all()
         assert (actual["w-vl"] == 3.3).all() and (actual["w-dir"] == 123).all()
         return
@@ -218,7 +234,11 @@ def test_gridmet_precision(tmp_path, monkeypatch, generator, release, interpolat
     assert observed["humidity"] == "melodist_h4_v1"
     assert observed["columns"]["precip_mm"] == ("pr(mm)" if interpolated else "pr(mm/day)")
     assert weather.source_observed.all() and len(weather) == 366
-    assert (weather.rhmin_pct == 30.13).all() and (weather.rhmax_pct == 86.9).all()
+    staged = pd.read_parquet(directory / observed["parquet"])
+    fields = [*humidity, "tdew(degc)", "tmmn(degc)", "tmmx(degc)"]
+    np.testing.assert_array_equal(staged[fields], acquired[fields])
+    np.testing.assert_array_equal(weather.rhmin_pct, data["rmin(%)"])
+    np.testing.assert_array_equal(weather.rhmax_pct, data["rmax(%)"])
     np.testing.assert_array_equal(weather.tdew_c, acquired["tdew(degc)"])
     np.testing.assert_array_equal(weather.precip_mm, data["pr(mm)"])
     np.testing.assert_allclose(weather.solar_langley_day, expected, rtol=0, atol=1e-10)
