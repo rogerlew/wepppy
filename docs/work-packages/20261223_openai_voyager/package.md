@@ -2,6 +2,8 @@
 
 **Public research proposal for [OpenAI Voyager](https://openai.com/index/voyager/)** · Roger Lew, University of Idaho · December 2026 · Discussion draft
 
+**Preparation closed 2026-12-24 UTC** · [Public proposal PR #883](https://github.com/rogerlew/wepppy/pull/883). The reviewed form answer, study design, evidence and reproducible checks are ready. No application has been submitted. The rehearsal and any full study require a separate decision.
+
 Which burned slopes should a city treat first to protect drinking water? Two models could agree on total sediment and still send a crew to the wrong place if both assign it to the wrong tributary.
 
 We have seen a related failure. In the [Grand Lake comparison](https://github.com/wepp-in-the-woods/wepp-forest-rs/blob/46a71e61447d2da7e3290ef2eb051d0a99aeaf71/docs/work-packages/20261216_grand_lake_balance/package.md#L33-L198), two channel solvers agreed on every daily water balance under identical inputs. Both introduced about 279 cubic meters of excess water on day one. The **annual peak was unchanged** after correction. That result involved a synthetic storm. It proves nothing about a city's past decisions.
@@ -36,4 +38,4 @@ The first command uses no network. It independently predicts the Grand Lake resi
 
 ## Scope and responsibility
 
-Roger Lew directed the preparation. Codex assisted with research, drafting, measurements, scripts and review. Three separate model contexts assessed the text. Readers should examine the evidence independently. This package concerns the design of a study. It changes no model, user permission, service or documentation navigation. Security impact is **none** for the deployed system. No dedicated runtime security review applies. Publication requires a separate disclosure check. The [tracker](tracker.md) records verification, open questions and the [execution plan](prompts/active/application.md).
+Roger Lew directed the preparation. Codex assisted with research, drafting, measurements, scripts and review. Three separate model contexts assessed the text. Readers should examine the evidence independently. This package concerns the design of a study. It changes no model, user permission, service or documentation navigation. Security impact is **none** for the deployed system. No dedicated runtime security review applies. The public files passed a separate disclosure check. The [tracker](tracker.md) records verification, open questions and the [execution plan](prompts/completed/application.md).

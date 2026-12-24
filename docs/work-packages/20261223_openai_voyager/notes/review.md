@@ -21,6 +21,7 @@ Three GPT-6.3 Astra agents at xhigh effort worked in separate contexts with no p
 | First complete pitch | 90 | 90 | 91.5 | Each recommended a scoping call. All three found an implicit decision, unclear agent roles and a control-scoring loophole. |
 | Revised pitch and protocol | 97.5 | 96.5 | 99 | The 40-point form portion received full credit from all three. Every reviewer found an unfunded expert trial. |
 | Amended protocol | 100 | 100 | 100 | No remaining deduction under this rubric. All recommended a scoping call only. |
+| Public draft | 100 | 100 | 100 | The form now names the expert comparison and links directly to the public dossier. No veto. All three recommended a scoping call. |
 
 ### Deductions by rubric row
 
@@ -32,7 +33,13 @@ Three GPT-6.3 Astra agents at xhigh effort worked in separate contexts with no p
 | Revised A | 10 | 15 | 15 | 13.5 | 15 | 9 | 10 | 10 |
 | Revised B | 10 | 15 | 15 | 13.5 | 15 | 9 | 10 | 9 |
 | Revised C | 10 | 15 | 15 | 15 | 15 | 9 | 10 | 10 |
-| Amended A, B and C individually | 10 | 15 | 15 | 15 | 15 | 10 | 10 | 10 |
+| Amended and public, A, B and C individually | 10 | 15 | 15 | 15 | 15 | 10 | 10 | 10 |
+
+## Public candidate
+
+The three reviewers scored [the 1,962-character answer](../artifacts/answer.txt) before examining its support. Each passed all four reasoning checks. One requested a more direct citation to the May 2011 pyvttbl release. All three then verified the corrected link without changing their assessments. Their shared model and repeated exposure to this proposal limit what we can infer from agreement. The scores apply only to the invitation decision under this rubric.
+
+The [file manifest](candidate.sha256) identifies the final answer and accompanying evidence. To verify an unmodified checkout with LF endings, run `sha256sum -c ../notes/candidate.sha256` in the artifacts directory. The review notes sit outside the scored evidence.
 
 ## What the objections changed
 

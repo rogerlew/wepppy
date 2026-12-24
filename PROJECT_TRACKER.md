@@ -1,4 +1,4 @@
-Active 2026-12-24 UTC — [OpenAI Voyager and WEPPcloud](docs/work-packages/20261223_openai_voyager/package.md). Public research proposal, evidence and independent review.
+Closed 2026-12-24 UTC — [OpenAI Voyager and WEPPcloud](docs/work-packages/20261223_openai_voyager/package.md). Prepared the public proposal, evidence and three reviews. Pilot proposed.
 
 Closed 2026-12-23 UTC — [More menu readiness](docs/work-packages/20261223_more_menu_readiness/package.md). Forest behavior verified. All 14 themes reviewed. Rollout pending.
 
