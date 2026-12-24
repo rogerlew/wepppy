@@ -3,8 +3,15 @@
 Started 2026-12-24 16:37 UTC at `410ae98791823db379b3bd5c055556aa51138202`. Active work follows the [plan](prompts/active/implementation.md).
 
 - Done. Reconstructed the sequence on wepp2 and wepp1 and read the GeoJSON in the web container. The nine existing outlet tests passed. The outlet snapshot was populated. No production project writes.
-- In progress. The operator requested implementation, tests, reviews, commits and a PR. [DHS-1](artifacts/20261224_contract_decision.md) records the approved scope.
-- Pending. Record the contract ancestor, regressions, implementation, [correctness review](artifacts/20261224_correctness_review.md), rendered evidence and PR. No deployment requested.
+- Done. Reviewed [DHS-1](artifacts/20261224_contract_decision.md) and committed the checkpoint at 16:39 UTC as `bd1cbcad745e4bda47a58eaeef0c90cbf956332e` before the regression tests or implementation.
+- Done. Implemented both controller variants, route handling and statistics in `4a17b25ff`. See [correctness review and browser evidence](artifacts/20261224_correctness_review.md).
+- In progress. Complete validation and submit for PR review. No merge or deployment requested.
+
+## Validation
+
+2026-12-24 16:59 UTC. Six new route cases and seven controller tests failed before implementation. After changes, 435 focused Python tests passed across the project, watershed, outlet, delineation and Pure control suites. Frontend lint, 1,215 Jest tests in 133 suites and 12 Node tests passed. No added broad exceptions. Code quality reporting showed unchanged peak complexity for both channel controllers and the shared utilities, and lower peaks for both subcatchment controllers. The shared reader adds 81 source lines to utils.js to keep the retry and supersession rules consistent. Radon was unavailable for Python complexity.
+
+The initial broad preflight lacked the pinned comrak and joserfc packages, native parser artifacts and Chromium. Installed dependencies only under the disposable checkout using the pinned versions from docker/requirements-uv.txt. Used candidate Node dependencies, matching Playwright Chromium, the validated local shape parser and a locked GeoParquet parser build with provenance. All five preflight checks passed.
 
 ## Signals and decisions
 

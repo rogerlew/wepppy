@@ -12,20 +12,24 @@ A worker can finish before a map file can be opened on the web host. The user sh
 
 
 - [x] 2026-12-24 16:37 UTC. Traced the incident and the channel, subcatchment and outlet readers. Documented the requested scope.
-- [ ] Review and commit the contract ancestor.
-- [ ] Verify the resource and browser regressions and implement bounded retries.
-- [ ] Verify the rendered report, statistics and optional states.
+- [x] 2026-12-24 16:39 UTC. Review and commit the contract ancestor.
+- [x] 2026-12-24 16:48 UTC. Reproduced the map gaps and implemented bounded reads in both variants.
+- [x] 2026-12-24 16:58 UTC. Rendered the report and checked real hillslope data and optional states.
 - [ ] Validate the rebuilt application, review and open the PR.
 
 ## Surprises & Discoveries
 
 
-The pass number comes from rasters. A successful pass can still precede a readable vector. The GL controller currently repeats the whole map refresh once only when the build event was missed. The existing greater300_n accessor can return zero for a Parquet-only summary.
+The pass number comes from rasters. A successful pass can still precede a readable vector. The previous GL controller repeated the whole map refresh once only when the build event was missed. The existing greater300_n accessor can return zero for a Parquet-only summary.
+
+On Forest 89 polygon features represented 71 hillslopes. Count summary rows, never map polygons. The initial test image lacked two pinned packages and both parsers. A disposable installation, matching parser binaries with provenance and candidate browser dependencies restored preflight.
 
 ## Decision Log
 
 
 2026-12-24 16:37 UTC. Match the channel delay schedule. Retry only the unavailable resource under the current completion. Derive report values from the saved hillslopes, keyed by topaz_id, and their actual segments. This avoids repeated individual file lookups and preserves project settings.
+
+2026-12-24 16:58 UTC. Keep map notices separate from job status and report HTML. Compare retained poll completions at the precision of RQ timestamps. See the correctness review for evidence.
 
 ## Plan of work and concrete steps
 
@@ -59,4 +63,4 @@ Repeat tests with fresh temporary files. Revert the application changes and rebu
 ## Outcomes & Retrospective
 
 
-Planning complete. Implementation, integration and deployment remain unverified.
+Implementation and focused Forest checks passed. Wider validation and PR submission are in progress. Integration and deployment are outside the request.
