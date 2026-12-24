@@ -1,0 +1,124 @@
+# Preserve gridMET humidity and wire the Jimf clipping preference
+
+Maintain this living plan per `docs/prompt_templates/codex_exec_plans.md`.
+
+## Purpose
+
+Users should see the unadjusted derived dew point (TD) in acquired
+gridMET Parquet and mapped cligen-rs v2. Jimf CLIGEN users should be
+able to preserve the historical daily minimum temperature (Tmin) floor
+or turn it off for the next build. The deliverable is a working control
+with verified files. This scaffold alone cannot close implementation.
+
+## Progress
+
+- [x] 2026-12-24 UTC. Traced both writers, the PRN converter and text consumers. Prepared ADR-0192 and the contract amendment.
+- [ ] Complete both independent contract reviews and record the checkpoint.
+- [ ] Implement and test acquisition, state, UI and text replacement.
+- [ ] Verify generated artifacts and run focused gates.
+- [ ] Run the broader WEPPpy suite and record the receipt before closeout.
+
+## Surprises & Discoveries
+
+The PRN serializer `df_to_prn` in `wepppy/climates/cligen/cligen.py`
+changes temperatures to rounded Fahrenheit in place. PRN has no humidity
+column. Comparing acquired data only with generated v2 misses an upstream
+floor because both can contain the same incorrect value.
+
+## Decision Log
+
+On 2026-12-24 UTC the operator requested a checked Jimf option with a
+seasonal ET hint. Use the original gridMET °C minimum for compatibility.
+The operator assigned broader testing to implementation. Earlier experiments
+predating the checkbox cannot satisfy the verification gates.
+
+## Context and Orientation
+
+Work in rogerlew/wepppy from current `origin/master` including the approved
+checkpoint. Use a separate task branch and PR. Read `AGENTS.md` and local
+instructions for each touched area. Follow ADR-0192, the gridMET section of
+`docs/schemas/cligen-executable-selection-contract.md` and this package's
+`artifacts/20261224_contract_decision.md`. Jimf means the Fortran cligen532
+binary. The mapped route supplies a table directly to cligen-rs. PRN is
+a text input containing precipitation and daily temperatures.
+
+## Plan of Work
+
+First finish the contract checkpoint. Add failing tests before changing
+behavior. Use `tests/nodb/test_cligen_observed_producers.py` to compute TD
+from original temperature and RH extrema before either client runs.
+Verify both point and spatial writers under `wepppy/climates/gridmet/`
+in `gridmet_singlelocation_client.py` and `client.py`. Remove the acquisition
+floor. Preserve timestamps, missing suffixes, RH and the existing formula.
+
+In `wepppy/weppcloud/templates/controls/climate_pure.htm`, use the Advanced
+options checkbox pattern. Wire `controllers_js/climate.js` and
+`routes/nodb_api/climate_bp.py` under the same root. Store the Boolean
+in `wepppy/nodb/core/climate.py` and update stubs. Use existing locked
+persistence. Check the actual rendered label, associated hint, keyboard
+operation, hidden states, failed saves and reload with explicit false.
+
+In `wepppy/nodb/core/`, propagate the effective preference through
+`climate_multiple_build.py`, `climate_observed_build.py` and
+`climate_gridmet_multiple_build_service.py`. Keep acquisition values
+separate from PRN conversion. In `climate_build_helpers.py`, apply the
+floor only at eligible text replacements. Preserve Rust PRN and the
+SNOTEL and DEP NEXRAD supplemental text behavior. Verify the mapped
+branch bypasses the adjustment. Check the accepted text after revisions
+and precipitation scaling, then update `docs/ui-docs/cligen-generator.md`.
+
+## Concrete Steps
+
+Use a leap year with dry, equal and above-Tmin cases. One useful input
+has Tmin 3.729 °C, Tmax 12.89 °C, RHmin 30.13% and RHmax 86.9%. With
+MetPy 1.6.2 this yields TD near 0.6523 °C. Expect Jimf text 3.7 °C when
+checked and 0.7 °C when unchecked. Use RH 85% and 99% on February 29 to
+check a value above Tmin. Include an unpublished suffix and an internal
+gap. Never infer a past adjustment from equality alone.
+
+## Validation and Acceptance
+
+Run from the implementation checkout. Start with rendered UI, controller,
+persistence and full climate domain checks. Rebuild the controller bundle
+as documented in the controller instructions. Include the new cases in
+the targeted suites.
+
+    wctl run-npm lint
+    wctl run-npm test
+    wctl check-test-stubs
+    wctl run-stubtest wepppy.nodb.core.climate
+    wctl run-pytest --profile python -- tests/weppcloud/routes/test_pure_controls_render.py tests/weppcloud/routes/test_climate_bp.py tests/weppcloud/routes/test_climate_report_template.py tests/nodb/test_cligen*.py tests/nodb/test_climate*.py tests/climate/test_cligen_*.py tests/climates/gridmet tests/climates/test_gridmet_propagation.py -q -rs
+
+Use real writers, the actual Fortran and Rust executables and a disposable
+project. Compare input-derived TD against point and spatial acquisition
+Parquet, staged mapped forcing and `weather.cli.parquet` v2. Assert exact
+RH preservation. Compare Jimf text with the default, enabled and disabled
+settings. Verify unchanged PRN bytes and non-TD fields with identical seed
+and weather. Check the active report, prepared `wepp/runs` hillslope and
+channel files, a WEPP run and archive restoration. Check a stale build,
+failed save and unauthorized write alongside successful cases.
+
+**Required broader test after focused checks.** Use the isolated worktree
+instructions in `tools/wctl2/docs/worktree-tests.md` and run the repository
+suite against the final implementation revision.
+
+    wctl run-pytest --preflight-only -- tests
+    wctl run-pytest -- tests --maxfail=1
+
+Supply matching runtime assets if needed. Record the command, revision,
+receipt, exit status, counts and skips. Resolve regressions and repeat
+on the final candidate. A preflight, changed-source run, interruption or
+earlier prototype result cannot substitute for the broader test. Follow
+repository gates for changed files, document any verified baseline issues,
+and complete correctness review before marking the package complete.
+
+## Idempotence and Recovery
+
+Keep fixtures in disposable directories. Retry from original metric inputs.
+Never repair old acquisitions in place. Revert the preference and its
+producers and consumers together if legacy behavior or raw data regress.
+
+## Outcomes & Retrospective
+
+Only the design is prepared. Record the implementation revision, UI and
+file evidence, broader run and remaining limitations here and in the tracker.

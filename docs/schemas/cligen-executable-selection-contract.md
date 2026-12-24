@@ -91,3 +91,52 @@ active products, with separate raw and derivative identities. Verify existing
 [report lineage](climate-parquet-lineage-contract.md) and WEPP inputs against
 the selected text. Test restoration with the program absent, stale jobs,
 bad metadata, timeouts, partial output, access denial and conflicting edits.
+
+## gridMET dew point
+
+**Approved design, implementation pending.** [ADR-0192](../adrs/ADR-0192-gridmet-dewpoint.md)
+keeps dry-day humidity available for comparison while preserving the
+default Jimf text treatment. This preference cannot select an executable
+or change the observed input policy.
+
+For point and interpolated gridMET, retain RHmin and RHmax after ordinary
+spatial selection. Keep the MetPy dew point (TD) derived from arithmetic
+mean temperature and mean RH without flooring it at the daily minimum
+temperature (Tmin). Preserve existing columns, units, timestamps, missing
+values and precision. Keep PRN conversions off the acquisition table.
+Older files may already be floored. Prepare fresh inputs for comparisons.
+
+| Route | Required behavior |
+| --- | --- |
+| Jimf `cligen532`, including legacy omission resolving to Jimf, observed gridMET | Checked writes max(TD, original gridMET Tmin) in °C during text replacement. Unchecked writes TD. Preserve text precision and generated suffixes. |
+| Rust mapped gridMET | Send unfloored TD and both RH extrema through mapped forcing and v2. Preserve the generated text without this adjustment. |
+| Rust PRN | Keep existing PRN text edits, including the historical gridMET floor. The Jimf checkbox has no effect. |
+| GridMET supplements for SNOTEL and DEP NEXRAD | Keep historical text replacement behavior independent of the checkbox. |
+| Other sources and modes | No change to Daymet, PRISM, wind-only use, stochastic generation or imported climates. |
+
+### Jimf advanced option
+
+In **Climate → Advanced options**, show **Clip dew point to Tmin** only
+when the resolved executable is Jimf and the active mode is observed
+gridMET (`GridMetPRISM`, mode 11). Cover single and multiple builds,
+including watershed and hillslope series. Use the standard accessible
+checkbox and associate this hint with it programmatically.
+
+> Clipping dew point to the daily minimum temperature generally improves seasonal evapotranspiration (ET). Clear this option to keep lower gridMET dew points.
+
+A checked box raises only values below Tmin. It never lowers a higher
+value. Use the original °C minimum before PRN rounding. Apply the setting
+once at text replacement, after generation. Leave PRN encoding unchanged.
+
+Persist the run-scoped Boolean `clip_dewpoint_to_tmin` on Climate.
+Absent state means true for new and existing projects. Preserve explicit
+false across reload and rebuild. Hiding the option does not reset it.
+Respect read-only access. Saving affects the next build and leaves
+previous outputs intact. On a failed save, show the error and restore
+the last confirmed state. Preserve unrelated controls and reject invalid
+writes without changing the saved preference.
+
+Capture one effective value for the build and propagate it to all workers
+and retries. Recheck it before publishing Jimf outputs so a concurrent edit
+cannot produce mixed or stale results. A hidden or forged preference cannot
+alter a different generator's behavior.
