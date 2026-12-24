@@ -337,7 +337,11 @@ describe("Subcatchment Delineation controller", () => {
         jest.spyOn(subcatchment, "report").mockImplementation(jest.fn());
         jest.spyOn(subcatchment, "enableColorMap").mockImplementation(jest.fn());
 
+        subcatchment.show = jest.fn();
         subcatchment.triggerEvent("WATERSHED_ABSTRACTION_TASK_COMPLETED", {});
+        expect(subcatchment.show).toHaveBeenCalledTimes(1);
+        subcatchment.triggerEvent("BUILD_SUBCATCHMENTS_TASK_COMPLETED", {});
+        expect(subcatchment.show).toHaveBeenCalledTimes(1);
         subcatchment.triggerEvent("WATERSHED_ABSTRACTION_TASK_COMPLETED", {});
 
         expect(subcatchment.report).toHaveBeenCalledTimes(1);

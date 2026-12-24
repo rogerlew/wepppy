@@ -23,6 +23,7 @@ from wepppy.config.redis_settings import (
 )
 
 from .._common import *  # noqa: F401,F403
+from .delineation import map_geojson
 
 from sqlalchemy import func
 
@@ -569,8 +570,7 @@ def resources_netful_geojson(runid, config):
     ctx = load_run_context(runid, config)
     wd = str(ctx.active_root)
     watershed = Watershed.getInstance(wd)
-    fn = watershed.netful_shp
-    return send_file(fn, mimetype='application/json')
+    return map_geojson(watershed.netful_shp, wd=wd, runid=runid, stream=True)
 
 
 # noinspection PyBroadException
@@ -580,18 +580,8 @@ def resources_subcatchments_geojson(runid, config):
     ctx = load_run_context(runid, config)
     wd = str(ctx.active_root)
     watershed = Watershed.getInstance(wd)
-    fn = watershed.subwta_shp
+    return map_geojson(watershed.subwta_shp, wd=wd, runid=runid)
 
-    js = json.load(open(fn))
-    ron = Ron.getInstance(wd)
-    name = ron.name
-
-    if name.strip() == '':
-        js['name'] = runid
-    else:
-        js['name'] = name
-
-    return jsonify(js)
 
 @project_bp.route('/runs/<string:runid>/<config>/resources/bound.json')
 @authorize_and_handle_with_exception_factory

@@ -886,6 +886,7 @@ var SubcatchmentDelineation = (function () {
         var stacktracePanelElement = dom.qs("#subcatchments_stacktrace_panel");
         var rqJobElement = dom.qs("#build_subcatchments_form #rq_job");
         var hintElement = dom.qs("#hint_build_subcatchments");
+        var beginMapRead = window.createDelineationMapReader(sub, dom.qs("#subcatchment_map_status"), "subcatchment");
         var spinnerElement = dom.qs("#build_subcatchments_form #braille");
 
         var infoAdapter = createLegacyAdapter(infoElement);
@@ -913,6 +914,7 @@ var SubcatchmentDelineation = (function () {
         sub.poll_completion_event = "WATERSHED_ABSTRACTION_TASK_COMPLETED";
 
         function resetCompletionSeen() {
+            beginMapRead();
             sub._completion_seen = {
                 BUILD_SUBCATCHMENTS_TASK_COMPLETED: false,
                 WATERSHED_ABSTRACTION_TASK_COMPLETED: false
@@ -935,8 +937,7 @@ var SubcatchmentDelineation = (function () {
             colorMappers: {
                 slopeAspect: typeof window.createColormap === "function" ? window.createColormap({ colormap: "viridis", nshades: 64 }) : null,
                 cover: typeof window.createColormap === "function" ? window.createColormap({ colormap: "viridis", nshades: 64 }) : null
-            },
-            postBuildRefreshTimer: null
+            }
         };
 
         sub.state = state;
@@ -1478,11 +1479,14 @@ var SubcatchmentDelineation = (function () {
             }).catch(handleError);
         };
 
-        sub.show = function () {
+        sub.show = function (options) {
             state.cmapMode = "default";
-            return requestJson(resolveRunScopedUrl(SUBCATCHMENT_ENDPOINT), { params: { _: Date.now() } })
+            var layerRead = beginMapRead(options && options.isCurrentBuild);
+            return layerRead.read(function () {
+                return requestJson(resolveRunScopedUrl(SUBCATCHMENT_ENDPOINT), { params: { _: Date.now() } });
+            })
                 .then(function (geojson) {
-                    if (!geojson) {
+                    if (!geojson || !layerRead.isCurrent()) {
                         return null;
                     }
                     state.data = geojson;
@@ -1494,7 +1498,7 @@ var SubcatchmentDelineation = (function () {
                     refreshGlLayer();
                     return state.glLayer;
                 })
-                .catch(handleError);
+                .catch(layerRead.fail);
         };
 
         sub.render = function () {
@@ -1517,18 +1521,8 @@ var SubcatchmentDelineation = (function () {
                 if (sub._completion_seen) {
                     sub._completion_seen[normalized] = true;
                 }
-                if (typeof sub.show === "function") {
-                    sub.show();
-                }
-                try {
-                    if (typeof ChannelDelineation !== "undefined" && ChannelDelineation !== null) {
-                        var channel = ChannelDelineation.getInstance();
-                        if (channel && typeof channel.show === "function") {
-                            channel.show();
-                        }
-                    }
-                } catch (err) {
-                    console.warn("[Subcatchment GL] Unable to show channel delineation", err);
+                if (!window.isHistoricalDelineation(bootstrapState.jobId, payload)) {
+                    window.refreshSubcatchmentMaps(sub);
                 }
                 emit("subcatchment:build:completed", payload || {});
             } else if (normalized === "WATERSHED_ABSTRACTION_TASK_COMPLETED") {
@@ -1538,38 +1532,8 @@ var SubcatchmentDelineation = (function () {
                 if (sub._completion_seen) {
                     sub._completion_seen[normalized] = true;
                 }
-                var buildSeen = sub._completion_seen && sub._completion_seen.BUILD_SUBCATCHMENTS_TASK_COMPLETED;
-                if (!buildSeen && typeof sub.show === "function") {
-                    sub.show();
-                    try {
-                        if (typeof ChannelDelineation !== "undefined" && ChannelDelineation !== null) {
-                            var delayedChannel = ChannelDelineation.getInstance();
-                            if (delayedChannel && typeof delayedChannel.show === "function") {
-                                delayedChannel.show();
-                            }
-                        }
-                    } catch (err) {
-                        console.warn("[Subcatchment GL] Unable to show channel delineation", err);
-                    }
-                    if (state.postBuildRefreshTimer) {
-                        clearTimeout(state.postBuildRefreshTimer);
-                    }
-                    state.postBuildRefreshTimer = setTimeout(function () {
-                        state.postBuildRefreshTimer = null;
-                        if (typeof sub.show === "function") {
-                            sub.show();
-                        }
-                        try {
-                            if (typeof ChannelDelineation !== "undefined" && ChannelDelineation !== null) {
-                                var followupChannel = ChannelDelineation.getInstance();
-                                if (followupChannel && typeof followupChannel.show === "function") {
-                                    followupChannel.show();
-                                }
-                            }
-                        } catch (err) {
-                            console.warn("[Subcatchment GL] Unable to show channel delineation", err);
-                        }
-                    }, 1500);
+                if (!window.isHistoricalDelineation(bootstrapState.jobId, payload)) {
+                    window.refreshSubcatchmentMaps(sub);
                 }
                 if (typeof sub.report === "function") {
                     sub.report();
@@ -1662,6 +1626,7 @@ var SubcatchmentDelineation = (function () {
                 }
             }
 
+            bootstrapState.jobId = jobId;
             if (typeof sub.set_rq_job_id === "function") {
                 sub.set_rq_job_id(sub, jobId);
             }

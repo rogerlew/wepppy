@@ -144,8 +144,8 @@ function url_for_run(url, options) {
 }
 
 // A worker can finish before the web host sees the channel files on shared storage.
+const delineationDelays = [1000, 2000, 4000, 8000, 16000];
 window.readChannelDelineationPass = async function (requestPass, isCurrentBuild, onWaiting) {
-    const retryDelays = [1000, 2000, 4000, 8000, 16000];
     for (let attempt = 0; ; attempt += 1) {
         if (isCurrentBuild && !isCurrentBuild()) {
             return null;
@@ -156,13 +156,103 @@ window.readChannelDelineationPass = async function (requestPass, isCurrentBuild,
         }
         const body = result && Object.prototype.hasOwnProperty.call(result, "body") ? result.body : result;
         const pass = parseInt(body, 10);
-        if (pass !== 0 || !isCurrentBuild || attempt === retryDelays.length) {
+        if (pass !== 0 || !isCurrentBuild || attempt === delineationDelays.length) {
             return pass;
         }
         if (attempt === 0) {
             onWaiting();
         }
-        await new Promise(resolve => setTimeout(resolve, retryDelays[attempt]));
+        await new Promise(resolve => setTimeout(resolve, delineationDelays[attempt]));
+    }
+};
+
+// Each layer owns its pending request and notice. A newer show supersedes even
+// a response already in flight, including a pass-one read during abstraction.
+window.createDelineationMapReader = function (control, notice, label, onUnavailable) {
+    let generation = 0;
+    function display(message) {
+        if (notice) {
+            notice.textContent = message;
+            notice.hidden = !message;
+        }
+    }
+    return function begin(isCurrentBuild) {
+        const id = ++generation;
+        display("");
+        function isCurrent() {
+            return id === generation && (!isCurrentBuild || isCurrentBuild());
+        }
+        function fail(error) {
+            if (!isCurrent()) {
+                return;
+            }
+            const status = error.status ? " (HTTP " + error.status + ")" : "";
+            const message = status || !error.message
+                ? "Unable to load the " + label + " map" + status + "."
+                : error.message;
+            display(message);
+            onUnavailable?.();
+            control.pushResponseStacktrace(control, error.body || { error: { message } }, { preserveSummary: true });
+        }
+        async function read(request) {
+            for (let attempt = 0; isCurrent(); attempt += 1) {
+                try {
+                    const data = await request();
+                    if (isCurrent()) {
+                        display("");
+                        return data;
+                    }
+                } catch (error) {
+                    if (!isCurrent()) {
+                        break;
+                    }
+                    if (!isCurrentBuild || error.status !== 404 ||
+                        error.body?.error?.code !== "delineation_map_unavailable") {
+                        throw error;
+                    }
+                    if (attempt === delineationDelays.length) {
+                        onUnavailable?.();
+                        display("The " + label + " map file is still unavailable. Reload the page to check again.");
+                        return null;
+                    }
+                    if (attempt === 0) {
+                        display("Waiting for the " + label + " map file…");
+                    }
+                    await new Promise(resolve => setTimeout(resolve, delineationDelays[attempt]));
+                }
+            }
+            if (id === generation) {
+                display("");
+            }
+            return null;
+        }
+        return { read, isCurrent, fail };
+    };
+};
+
+// Polling restores retained job IDs even if the run now has different layers.
+// As in climate.js, the initial read already covers work finished before navigation.
+window.isHistoricalDelineation = function (jobId, payload) {
+    // RQ truncates the end time to seconds. A job in the navigation second
+    // may still have finished after the page opened.
+    const navigationSecond = Math.floor(window.performance.timeOrigin / 1000) * 1000;
+    return jobId && payload?.source === "poll" && payload.job_id === jobId &&
+        Date.parse(payload.status?.ended_at) < navigationSecond;
+};
+
+window.refreshSubcatchmentMaps = function (sub) {
+    const build = sub._completion_seen;
+    if (build.mapsRequested) {
+        return;
+    }
+    build.mapsRequested = true;
+    const jobId = sub.rq_job_id;
+    const isCurrentBuild = () => sub._completion_seen === build && sub.rq_job_id === jobId;
+    sub.show({ isCurrentBuild });
+    try {
+        window.ChannelDelineation?.getInstance()?.show?.({ subcatchmentBuild: isCurrentBuild });
+    } catch (error) {
+        console.warn("[Subcatchment] Unable to show channel delineation", error);
     }
 };
 

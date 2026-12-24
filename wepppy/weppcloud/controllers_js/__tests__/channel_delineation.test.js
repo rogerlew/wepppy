@@ -66,7 +66,7 @@ describe("Channel Delineation controller", () => {
 
                 <button type="button" id="btn_build_channels_en" data-channel-action="build">Build Channels</button>
             </form>
-            <small id="hint_build_channels_en"></small>
+            <small id="hint_build_channels_en"></small><p id="channel_map_status"></p>
             <small id="hint_upload_dem"></small>
         `;
 
@@ -199,6 +199,56 @@ describe("Channel Delineation controller", () => {
         delete window.config;
         window.history.replaceState({}, "", "/");
         document.body.innerHTML = "";
+    });
+
+    test("bootstrap and historical finished poll share a single ordinary channel read", () => {
+        const channel = window.ChannelDelineation.getInstance();
+        channel.show = jest.fn();
+        channel.report = jest.fn();
+        channel.onMapChange = jest.fn();
+        document.getElementById("input_wbt_fill_or_breach").value = "";
+        channel.bootstrap({
+            jobIds: { fetch_dem_and_build_channels_rq: "tracked" },
+            data: { watershed: { hasChannels: true } }
+        });
+        channel.triggerEvent("BUILD_CHANNELS_TASK_COMPLETED", {
+            source: "poll", job_id: "tracked", status: { status: "finished", ended_at: "2010-01-01T00:00:00Z" }
+        });
+        expect(channel.show).toHaveBeenCalledTimes(1);
+        expect(channel.show).toHaveBeenCalledWith();
+    });
+
+    test("channel vector visibility has its own wait after pass detection", async () => {
+        const channel = window.ChannelDelineation.getInstance();
+        channel._completion_seen = true;
+        requestMock.mockResolvedValueOnce({ body: 0 }).mockResolvedValueOnce({ body: 1 });
+        getJsonMock.mockRejectedValueOnce({ status: 404, body: { error: { code: "delineation_map_unavailable" } } });
+        jest.useFakeTimers();
+        try {
+            const loading = channel.show({ afterBuild: true });
+            await jest.advanceTimersByTimeAsync(1000);
+            expect(document.getElementById("channel_map_status").textContent).toContain("Waiting");
+            await jest.runAllTimersAsync();
+            await loading;
+            expect(requestMock).toHaveBeenCalledTimes(2);
+            expect(getJsonMock).toHaveBeenCalledTimes(2);
+            expect(document.getElementById("channel_map_status").textContent).toBe("");
+        } finally {
+            jest.useRealTimers();
+        }
+    });
+
+    test("subcatchment completion supersedes late pass one and requests pass two directly", async () => {
+        const channel = window.ChannelDelineation.getInstance();
+        let resolvePass;
+        requestMock.mockReturnValueOnce(new Promise(resolve => { resolvePass = resolve; }));
+        const pending = channel.show();
+        await channel.show({ subcatchmentBuild: () => true });
+        resolvePass({ body: 1 });
+        await pending;
+        expect(requestMock).toHaveBeenCalledTimes(1);
+        expect(getJsonMock).toHaveBeenCalledTimes(1);
+        expect(getJsonMock.mock.calls[0][0]).toContain("resources/channels.json");
     });
 
     test("completion waits for the channel map to become visible", async () => {
