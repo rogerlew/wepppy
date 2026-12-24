@@ -134,3 +134,8 @@ producers and consumers together if legacy behavior or raw data regress.
 The first six producer regressions reproduced the floor. Real project
 tests now cover Jimf rebuilds, revision and stale workers. Chromium exercised
 the actual rendered checkbox. Focused and broader suites remain open.
+
+2026-12-24 UTC validation update. Added
+`tests/nodb/test_batch_climate_rap_contention.py` to focused tests after
+the broad gate exposed a stale argument assertion. Rerun on the final
+candidate. Production sources are unchanged by this test correction.
