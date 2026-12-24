@@ -373,6 +373,7 @@ Verified locally on Forest. Deployment pending. Deck hover updates longitude and
 - Tests: Jest for color mapping; Playwright toggle subcatchment layers + legend range.
 
 ### Phase 9 handoff summary
+- Follow [Delineation results](contracts/delineation-results.md) for bounded post-build vector reads and Hillslope Statistics. The pass number alone cannot establish vector availability.
 - Subcatchments: GL GeoJsonLayer loads `resources/subcatchments.json`, registers `Subcatchments` overlay, and renders default fill/outline styling.
 - Labels: `Subcatchment Labels` TextLayer built from unique TopazID (polylabel if available), SDF outline styling (orange text + white stroke), registered but hidden by default.
 - Color maps: `setColorMap` supports slope/aspect, landuse, soils, cover, WEPP loss/runoff metrics (query-engine), phosphorus, ash, and RHEM modes with legend label updates.

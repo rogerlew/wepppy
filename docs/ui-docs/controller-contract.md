@@ -359,3 +359,7 @@ The [Forest Service basemap contract](contracts/forest-service-basemap-contract.
 governs the additive run-map/dashboard choice, retained Google Terrain default,
 provider credit, and failure behavior. Implementation is locally validated;
 production deployment is not claimed.
+
+## Delineation results
+
+The [delineation results contract](contracts/delineation-results.md) governs current-build retries for missing map files and the supplementary subcatchments report. The existing outlet behavior stays in force. Implementation conformance pending.
