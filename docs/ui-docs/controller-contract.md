@@ -362,4 +362,4 @@ production deployment is not claimed.
 
 ## Delineation results
 
-The [delineation results contract](contracts/delineation-results.md) governs current-build retries for missing map files and the supplementary subcatchments report. The existing outlet behavior stays in force. Implementation conformance pending.
+The [delineation results contract](contracts/delineation-results.md) governs current-build retries for missing map files and the supplementary subcatchments report. The existing outlet behavior stays in force.

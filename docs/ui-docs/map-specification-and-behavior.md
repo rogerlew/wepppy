@@ -373,6 +373,8 @@ Verified locally on Forest. Deployment pending. Deck hover updates longitude and
 - Tests: Jest for color mapping; Playwright toggle subcatchment layers + legend range.
 
 ### Phase 9 handoff summary
+After building subcatchments, you can read the report while a missing layer loads. If a map file is still unavailable after the automatic checks, reload the page to check again. Hillslope Statistics shows mean and median length and how many hillslopes exceed 300 m. The slope table groups hillslopes by rise divided by run. A slope of 0.1 (10%) belongs in the 0.1 to less than 0.2 row. Multi-OFE projects also show how many hillslopes have each number of overland flow elements. Percentages count each hillslope once regardless of its area.
+
 - Follow [Delineation results](contracts/delineation-results.md) for bounded post-build vector reads and Hillslope Statistics. The pass number alone cannot establish vector availability.
 - Subcatchments: GL GeoJsonLayer loads `resources/subcatchments.json`, registers `Subcatchments` overlay, and renders default fill/outline styling.
 - Labels: `Subcatchment Labels` TextLayer built from unique TopazID (polylabel if available), SDF outline styling (orange text + white stroke), registered but hidden by default.

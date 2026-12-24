@@ -1,6 +1,6 @@
 # Delineation results
 
-Approved scope 2026-12-24 UTC. Implementation conformance pending.
+Approved scope 2026-12-24 UTC. Verified in the candidate checkout. Release pending.
 
 ## Map files after completion
 

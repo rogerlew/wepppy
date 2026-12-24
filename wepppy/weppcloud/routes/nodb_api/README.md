@@ -25,6 +25,12 @@ The NoDb API blueprints expose server-side endpoints for interacting with NoDb s
 
 ## Route Organization
 
+### Delineation maps and subcatchments report
+
+The authorized netful, channel and subcatchment readers return a non-cacheable 404 with `delineation_map_unavailable` for an absent vector. After a build the browser waits up to 31 seconds per missing file. If a reload still fails, check the selected project's GeoJSON from the web container and compare worker and web visibility. Record the job ID, event time and failing resource. A finished job and the raster pass alone cannot confirm that the web host can open the vector.
+
+The subcatchments report reads length and scalar slope from the hillslope summary. In multi-OFE projects it uses the saved segment count for each hillslope. Missing optional data leave the original summary available. For incomplete OFE counts compare the active hillslope IDs with `Watershed.mofe_nsegments`. See [Delineation results](../../../../docs/ui-docs/contracts/delineation-results.md).
+
 ### Saved post-fire likelihood report
 
 `postfire_report_bp.py` serves GET-only report, bounded event-query/detail and

@@ -862,6 +862,9 @@ var ChannelDelineation = (function () {
         var stacktraceElement = dom.qs("#build_channels_form #stacktrace");
         var rqJobElement = dom.qs("#build_channels_form #rq_job");
         var hintElement = dom.qs("#hint_build_channels_en");
+        var beginMapRead = window.createDelineationMapReader(channel, dom.qs("#channel_map_status"), "channel", function () {
+            showErrorStatus("Channel map unavailable.");
+        });
         var spinnerElement = dom.qs("#build_channels_form #braille");
         var manualExtentGroup = dom.qs("#map_bounds_text_group");
         var manualExtentInput = dom.qs("#map_bounds_text");
@@ -1489,7 +1492,9 @@ var ChannelDelineation = (function () {
                     }
                     channel._completion_seen = true;
                     channel.disconnect_status_stream(channel);
-                    channel.show({ afterBuild: true });
+                    if (!window.isHistoricalDelineation(bootstrapState.jobId, payload)) {
+                        channel.show({ afterBuild: true });
+                    }
                     channel.report();
                     if (getExtentMode() === 3) {
                         flyToUploadedDemExtent();
@@ -1659,6 +1664,7 @@ var ChannelDelineation = (function () {
 
             channel.remove();
             channel._completion_seen = false;
+            beginMapRead();
             channel._conditioning_diagnostics_token_seen = false;
             try {
                 if (window.Outlet && typeof window.Outlet.getInstance === "function") {
@@ -1760,7 +1766,7 @@ var ChannelDelineation = (function () {
                 });
         };
 
-        channel.show_1 = function () {
+        channel.show_1 = function (layerRead = beginMapRead()) {
             var map = ensureMap();
             var deckApi = ensureDeck();
             var url = buildNetfulUrl();
@@ -1776,8 +1782,13 @@ var ChannelDelineation = (function () {
             removeLayer(channel, map);
             setChannelLegend("");
 
-            return http.getJson(url, { params: { _: Date.now() } })
+            return layerRead.read(function () {
+                return http.getJson(url, { params: { _: Date.now() } });
+            })
                 .then(function (data) {
+                    if (data === null || !layerRead.isCurrent()) {
+                        return null;
+                    }
                     channel.glData = data || EMPTY_GEOJSON;
                     if (map && typeof map.clearFindFlashCache === "function") {
                         map.clearFindFlashCache("channels");
@@ -1812,14 +1823,14 @@ var ChannelDelineation = (function () {
                     return channel.glLayer;
                 })
                 .catch(function (error) {
-                    channel.pushErrorStacktrace(channel, error);
-                    showErrorStatus("Unable to load channel map.");
-                    emit("channel:build:error", { reason: "load", error: error });
-                    throw error;
+                    if (layerRead.isCurrent()) {
+                        layerRead.fail(error);
+                        emit("channel:build:error", { reason: "load", error: error });
+                    }
                 });
         };
 
-        channel.show_2 = function () {
+        channel.show_2 = function (layerRead = beginMapRead()) {
             var map = ensureMap();
             var deckApi = ensureDeck();
             var url = buildChannelsUrl();
@@ -1835,8 +1846,13 @@ var ChannelDelineation = (function () {
             removeLayer(channel, map);
             setChannelLegend("");
 
-            return http.getJson(url, { params: { _: Date.now() } })
+            return layerRead.read(function () {
+                return http.getJson(url, { params: { _: Date.now() } });
+            })
                 .then(function (data) {
+                    if (data === null || !layerRead.isCurrent()) {
+                        return null;
+                    }
                     var features = data && data.features ? data.features : [];
                     var onHoverHandler = function (info) {
                         updateHoverLabel(channel, map, deckApi, info);
@@ -1905,10 +1921,10 @@ var ChannelDelineation = (function () {
                     return channel.glLayer;
                 })
                 .catch(function (error) {
-                    channel.pushErrorStacktrace(channel, error);
-                    showErrorStatus("Unable to load channel map.");
-                    emit("channel:build:error", { reason: "load", error: error });
-                    throw error;
+                    if (layerRead.isCurrent()) {
+                        layerRead.fail(error);
+                        emit("channel:build:error", { reason: "load", error: error });
+                    }
                 });
         };
 
@@ -1923,19 +1939,24 @@ var ChannelDelineation = (function () {
             var isCurrentBuild = afterBuild ? function () {
                 return channel._completion_seen && channel.rq_job_id === jobId;
             } : null;
+            var subcatchmentBuild = options && options.subcatchmentBuild;
+            var layerRead = beginMapRead(subcatchmentBuild || isCurrentBuild);
+            if (subcatchmentBuild) {
+                return channel.show_2(layerRead);
+            }
             return window.readChannelDelineationPass(function () {
                 return http.request(window.url_for_run("query/delineation_pass/"), { params: { _: Date.now() } });
-            }, isCurrentBuild, function () {
+            }, afterBuild ? layerRead.isCurrent : null, function () {
                 if (statusAdapter) {
                     statusAdapter.text("Channel build finished. Waiting for the map files…");
                 }
             })
                 .then(function (pass) {
-                    if (pass === null) {
+                    if (pass === null || !layerRead.isCurrent()) {
                         return;
                     }
                     if ([0, 1, 2].indexOf(pass) === -1) {
-                        channel.pushResponseStacktrace(channel, { error: { message: "Error Determining Delineation Pass" } });
+                        layerRead.fail(new Error("Error determining delineation pass."));
                         showErrorStatus("Error determining delineation pass.");
                         setChannelLegend("");
                         return null;
@@ -1944,16 +1965,13 @@ var ChannelDelineation = (function () {
                         var message = afterBuild
                             ? "Channel build finished, but the map files are still unavailable. Reload the page to check again."
                             : "Channels have not been delineated yet.";
-                        channel.pushResponseStacktrace(channel, { error: { message: message } });
+                        layerRead.fail(new Error(message));
                         showErrorStatus(message);
                         setChannelLegend("");
                         return null;
                     }
 
-                    if (pass === 1) {
-                        return channel.show_1();
-                    }
-                    return channel.show_2();
+                    return pass === 1 ? channel.show_1(layerRead) : channel.show_2(layerRead);
                 })
                 .then(function (layer) {
                     if (layer && statusAdapter && typeof statusAdapter.html === "function") {
@@ -1961,9 +1979,7 @@ var ChannelDelineation = (function () {
                     }
                     return layer;
                 })
-                .catch(function (error) {
-                    channel.pushErrorStacktrace(channel, error);
-                });
+                .catch(layerRead.fail);
         };
 
         channel.refreshLayers = function () {
@@ -2010,6 +2026,7 @@ var ChannelDelineation = (function () {
                 }
             }
 
+            bootstrapState.jobId = jobId;
             if (typeof channel.set_rq_job_id === "function") {
                 channel.set_rq_job_id(channel, jobId);
             }
