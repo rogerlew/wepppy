@@ -13,7 +13,7 @@ with verified files. This scaffold alone cannot close implementation.
 ## Progress
 
 - [x] 2026-12-24 UTC. Traced both writers, the PRN converter and text consumers. Prepared ADR-0192 and the contract amendment.
-- [ ] Complete both independent contract reviews and record the checkpoint.
+- [x] 2026-12-24 UTC. Both reviewers approved PR #887. Recorded the checkpoint and accepted all recommendations.
 - [ ] Implement and test acquisition, state, UI and text replacement.
 - [ ] Verify generated artifacts and run focused gates.
 - [ ] Run the broader WEPPpy suite and record the receipt before closeout.

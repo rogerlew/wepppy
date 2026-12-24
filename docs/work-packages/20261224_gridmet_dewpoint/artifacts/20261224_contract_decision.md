@@ -1,6 +1,6 @@
 # Contract decision for gridMET dew point
 
-**Prepared 2026-12-24 UTC. Implementation and independent reviews pending.**
+**Prepared 2026-12-24 UTC. Reviewed and approved for implementation.**
 
 The WEPPpy starting revision is `5cadfcc7e043dbe95c93381aa0b4c00e4d65f077`.
 This is a change in intended behavior. The operator requested unclipped
@@ -60,10 +60,27 @@ mode, CSRF failure and stale edits during a build. Reject prohibited writes
 and surface failed saves. Unrelated controls remain usable. The security
 impact is low because the new edit uses the existing authorized run boundary.
 
-## Review status
+## Review and disposition
 
-Two independent read-only contract reviews and their dispositions remain
-open under the [contract-first standard](../../../standards/contract-first-change-standard.md#required-pre-implementation-checkpoint).
-Record the reviewed revision, findings, dispositions and standalone
-checkpoint commit in the tracker before implementation. The scaffold is
-not evidence of implementation conformance.
+The operator explicitly authorized execution of this package, ADR-0192
+and the matrix above on 2026-12-24, superseding the documentation-only
+stage. Preserve the [CSRF](../../../schemas/weppcloud-csrf-contract.md)
+and [RQ response](../../../schemas/rq-response-contract.md) boundaries.
+There is no change to queue topology, privileges, release or calibration.
+The only additional state is the optional Boolean. No migration, column,
+type or unit changes are required. Compare source-derived TD and exact RH
+through both writers, mapped input and v2, then check published text,
+report, prepared WEPP files, model execution and restoration.
+
+Two independent read-only reviews of PR #887 at
+`7f34ec0cc0328b0853c35ecec3debb744000da64` approved the change with
+no blocking findings. All recommendations are accepted.
+
+- 15:14:18 UTC, contract_ui (QA). Added the authority references above.
+  Require strict JSON Booleans on the dedicated save. Test immediate build
+  during a pending save, failures, forged build fields and correction of
+  invalid saved state. Ordinary builds do not persist this option.
+- 15:14:22 UTC, contract_science (correctness). Exercise Rust PRN,
+  SNOTEL and DEP NEXRAD against gridMET Tmin, stale multiple builds and
+  unrelated modes. Preserve spatial PRN suffixes and existing rejection
+  of incomplete mapped forcing. Isolate Celsius inputs from PRN rounding.
