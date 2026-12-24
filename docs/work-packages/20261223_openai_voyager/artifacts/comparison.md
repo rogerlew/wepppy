@@ -1,6 +1,6 @@
 # How far does the platform claim hold?
 
-**WEPPcloud is a credible contender among sophisticated platforms for post-fire watershed experimentation.** The combination worth testing is a path from a mapped burn through process-based erosion and routing to a reproducible challenge to the underlying model. A world ranking would require a common task, comparably skilled operators and independent results. This review of documented capabilities establishes a reason to run that comparison.
+**WEPPcloud is a credible contender among sophisticated platforms for post-fire watershed experimentation.** The combination worth testing is a path from a mapped burn through process-based erosion and routing to a reproducible challenge to the underlying model. A world ranking would require a common task, comparably skilled operators and independent results. This comparison is limited to documented capabilities.
 
 ## A decision that exercises the whole stack
 
@@ -29,14 +29,6 @@ The sample deliberately includes an online watershed service, engineering and op
 | [USGS post-fire hazard assessments](https://www.usgs.gov/programs/landslide-hazards/hazard-assessment-faq-frequently-asked-questions) | Storm-dependent debris-flow likelihood and volume assessments for specific fires | A relevant operational standard. Debris-flow hazard and modeled sediment yield are different quantities. |
 | [CUAHSI HydroShare](https://help.hydroshare.org/modeling/) | Sharing hydrologic model resources and metadata for collaboration | Test whether an independent team can reuse the artifacts. Open hosting alone is insufficient. |
 
-## The strongest low-cost alternative
+## Where WEPPcloud is distinctive
 
-EPA describes SWAT Check integration in HAWQS. [Texas A&M explains how the checker flags unusual output](https://swat.tamu.edu/software/swat/swat-check/). An experienced investigator with such a tool could beat an agent. Use a WEPP-specific checker with an experienced reviewer for an additional diagnostic baseline, using the same public observations, time ceiling and hidden evaluation. Track which faults the reviewer finds, which controls they would change and how long they take. SWAT Check itself reads SWAT outputs. No cross-model compatibility is implied.
-
-A national forecast service with committed reviewers and a ready blind corpus would have a stronger case for immediate execution. WEPPcloud offers a different reason to start a trial. We can show the exact inputs that made an inherited error invisible to a passing software comparison and construct a test with a physically determined answer. If the practice cases cannot demonstrate that advantage, favor the better prepared partner.
-
-## How another platform could win
-
-Invite teams with comparable post-fire capabilities, including a HAWQS or SWAT workflow, to nominate a fair common endpoint. Preselect two contrasting basins with independent event loads and a third held out for transfer. Give each the same boundary, data rights, forcing, treatment specification and labor ceiling. Freeze versions. Let a second operator repeat the analysis. Record data substitutions, unsupported tasks, person-hours, elapsed compute, closure errors, changes of treatment ranking under storm perturbations, held-out event-load error and successful replay without the author. Publish separate outcomes for native and custom extensions. Reject the comparative claim if peers equal or improve the full workflow with comparable or better evidence at lower cost. If the endpoint cannot be harmonized, leave the ranking unresolved.
-
-For the Voyager form, use the concrete discovery challenge. Worldwide status adds no information a reviewer can verify from the form.
+The strongest case for WEPPcloud rests on being able to follow a result from terrain preparation into a specific equation, inspect a correction and revisit the published interpretation. The proposed partnership would make this capability easier for people outside the original team to use and sustain. No comparative performance ranking is established.

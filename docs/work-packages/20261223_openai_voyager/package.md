@@ -1,41 +1,33 @@
-# Can an AI agent discover the test a watershed model is missing?
+# WEPPcloud and the Open Source Science Initiative
 
-**Public research proposal for [OpenAI Voyager](https://openai.com/index/voyager/)** · Roger Lew, University of Idaho · December 2026 · Discussion draft
+**Roger Lew · University of Idaho** · [Voyager interest statement](artifacts/answer.txt) · [OSSI charter and foundations](https://github.com/rogerlew/wepppy/pull/882) · [Public discussion](https://github.com/rogerlew/wepppy/pull/883)
 
-**Preparation closed 2026-12-24 UTC** · [Public proposal PR #883](https://github.com/rogerlew/wepppy/pull/883). The reviewed form answer, study design, evidence and reproducible checks are ready. No application has been submitted. The rehearsal and any full study require a separate decision.
+**I am asking for early access to frontier models through Voyager.** I want a long-term research relationship with OpenAI grounded in the work of building and sustaining WEPPcloud. As the models evolve, I can offer a record of which scientific and engineering problems agents help solve, how mistakes survive apparently successful work and what another investigator needs to question a result.
 
-Which burned slopes should a city treat first to protect drinking water? Two models could agree on total sediment and still send a crew to the wrong place if both assign it to the wrong tributary.
+## The purpose
 
-We have seen a related failure. In the [Grand Lake comparison](https://github.com/wepp-in-the-woods/wepp-forest-rs/blob/46a71e61447d2da7e3290ef2eb051d0a99aeaf71/docs/work-packages/20261216_grand_lake_balance/package.md#L33-L198), two channel solvers agreed on every daily water balance under identical inputs. Both introduced about 279 cubic meters of excess water on day one. The **annual peak was unchanged** after correction. That result involved a synthetic storm. It proves nothing about a city's past decisions.
+Discovery gives us a reason to build scientific software. We owe the person who disagrees with us the same freedom to use, inspect, change and share that software that we claim for ourselves. In the [University of Idaho’s land-grant tradition](https://www.uidaho.edu/policies/fsh/1/1320), the proposed Open Source Science Initiative extends that obligation to the means of inquiry. Someone outside our group should be able to ask a question we never anticipated and publish a competing explanation.
 
-A simple water budget detects that error. We want to learn whether a frontier agent can **design an experiment that exposes a shared fault surviving even local checks**, repair it and leave enough evidence for a second scientist to challenge the result.
+WEPPcloud is the scientific instrument I can bring to that collaboration. Researchers at Idaho have [worked with Walla Walla on wildfire threats to drinking water](https://www.uidaho.edu/newsroom/watershed-erosion-model). A decision about where sediment originated can depend on weather generation, terrain processing, infiltration, erosion, channel storage and the way results are aggregated. I work across those boundaries, including the operation of the public service.
 
-## A two-case invitation
+## Why the record matters
 
-Give an OpenAI evaluator and the investigator two practice bundles. Time the work needed to build an independent physical reference. If the rehearsal succeeds, compare fixed diagnostics, an expert using those diagnostics, current Codex and a Voyager model across 12 new faults and 12 clean controls. Give the cheaper methods every chance to win.
+At Kamloops, a simulation put almost all the soil it detached back on the same hillslope. Refining the mesh reproduced the same gross detachment. An investigation into the meaning of runoff at the boundary between two calculations changed that estimate from **167.464 to 0.877 kg**. The total load leaving the watershed changed by **0.007%**. [Follow the discrepancy from the initial result through the correction](artifacts/evidence.md).
 
-The proposed six-week ceiling is 51 million metered model tokens across both model arms, 554 CPU-hours and 232.75 person-hours. Independent staffing and access are open dependencies. No blind outcomes or partnership are claimed. The [study](artifacts/study.md) specifies the stop conditions and what would warrant expansion.
+An agent can read the final code without learning what made the original result worth pursuing. My work packages preserve the alternatives, reversals and evidence that informed the change. Making that record usable by another scientist or agent is central to the partnership I want.
 
-## Read or reproduce
+## What I bring and where the work is going
 
-| Question | Evidence |
+| Decision for a prospective collaborator | Evidence |
 | --- | --- |
-| What would go in the registration? | [Plain-text answer](artifacts/answer.txt) · [Program research and resource request](artifacts/voyager.md) |
-| What is already working? | [Technical history, failed approaches and next steps](artifacts/record.md) · [Source and activity measurements](artifacts/scale.md) |
-| How strong is the platform claim? | [Comparison with six alternatives](artifacts/comparison.md) |
-| Can a second person check the work? | [Trial protocol](artifacts/study.md) · [Individual and joint reasoning](artifacts/reasoning.md) |
-| What informs the research? | [OSSI charter and companion drafts](https://github.com/rogerlew/wepppy/pull/882) · [University of Idaho mission](https://www.uidaho.edu/policies/fsh/1/1320) |
-| How was this proposal challenged? | [Rubric](artifacts/rubric.md) · [Revision record](notes/review.md) · [GPT-6.3 Astra perspective](notes/astra-perspective.md) |
+| Can this investigator carry a project from science through delivery? | [Two stalled attempts, the Rust release and attribution](artifacts/record.md) · [Source inventory, GitHub history and operating scale](artifacts/scale.md) |
+| What experience predates coding agents? | [Statistical and simulation software](artifacts/record.md#before-coding-agents) · [Neuroscience, machine learning and control-room research](artifacts/oversight.md) |
+| What can a third party verify directly? | [Case records and arithmetic](artifacts/evidence.md) · [Machine-readable source index](artifacts/sources.csv) · [Verification instructions](tracker.md) |
+| What distinguishes the platform? | [Comparison with six alternatives and limits of the evidence](artifacts/comparison.md) |
+| What would access make possible? | [Long-term collaboration, feedback to OpenAI and public stewardship](artifacts/voyager.md) |
 
-From this package's **artifacts** directory with Python 3.11 or later, run the following.
+The [charter](https://github.com/rogerlew/wepppy/blob/f5bcd0323ab834c809a4fc97e3ab02b96e821439/wepppy/weppcloud/routes/usersum/weppcloud/open-source-science-initiative-charter.md) is a discussion draft. This application expresses my interest. It does not commit either institution. I retain responsibility for scientific conclusions and release decisions.
 
-```sh
-python3 -B check.py
-python3 -B check.py --public
-```
+**Correction.** Codex invented a six-week pilot and attributed it to me in the first draft. I rejected that design. The [editorial record](notes/review.md#correction-of-authorship-and-scope) documents the error, why three reviews reinforced it and the withdrawal of all scores for that draft.
 
-The first command uses no network. It independently predicts the Grand Lake residual from published inflows, demonstrates a release of stored water and a hidden source swap, checks form length and reconciles the tables. The second also checks the [source index](artifacts/sources.csv) against fixed public revisions. A marker match establishes that text is present. Read the linked lines to judge the claim. The original Fortran replay requires separately available source. The proposals, study design, checker and demonstrations are open for criticism.
-
-## Scope and responsibility
-
-Roger Lew directed the preparation. Codex assisted with research, drafting, measurements, scripts and review. Three separate model contexts assessed the text. Readers should examine the evidence independently. This package concerns the design of a study. It changes no model, user permission, service or documentation navigation. Security impact is **none** for the deployed system. No dedicated runtime security review applies. The public files passed a separate disclosure check. The [tracker](tracker.md) records verification, open questions and the [execution plan](prompts/completed/application.md).
+**Preparation closed 2026-12-24 UTC.** Application materials only. No form submission, service change or deployment. Security impact is **none** for the deployed system. No dedicated runtime security review is required.

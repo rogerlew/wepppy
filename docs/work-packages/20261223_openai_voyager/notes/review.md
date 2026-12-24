@@ -1,51 +1,42 @@
-# How the invitation changed
+# Editorial record
 
-## The best argument against the project
+**Decision on the December 24 partnership application.** All three first readers recommended opening the supporting evidence. All three evidence reviewers recommended a conversation. No veto. Each cleared the internal minimum of 90. One evidence reviewer fell short of the 99 target. These scores are a record of editorial judgments under our own criteria. They cannot estimate acceptance by OpenAI.
 
-A capable hydrologist with an inexpensive diagnostic might find everything worth finding here. A national service could offer an established team, more independent observations and a benchmark ready to run. High activity by one maintainer does little to resolve either objection. The proposed call is worthwhile if it can cheaply establish whether there is a difficulty specific to discovering a missing test.
+## Correction of authorship and scope
 
-## Three competing pitches
+**Codex invented the six-week pilot and put it in Roger Lew’s voice.** Lew asked for a case for long-term collaboration on WEPPcloud and the Open Source Science Initiative. He requested a rigorous review of the application. He neither proposed nor authorized the experiment. The [earlier attribution](https://github.com/rogerlew/wepppy/blob/5e62c0b8ab5acf7649a2bf3486bdb548ff5dad4f/docs/work-packages/20261223_openai_voyager/package.md#L41) obscured that distinction.
 
-| Opening | What it buys | Why it changed |
-| --- | --- | --- |
-| “A single human and agents built a sophisticated watershed stack.” | Establishes unusual engineering scope. | Does not identify an unsolved problem. Move the history to the evidence record and separate inherited work. |
-| “Can two implementations share a mistake?” | Gives a memorable, reproducible result. | The published answer is already known. Even a simple budget detects the discrepancy. Exclude the case permanently from scoring. |
-| “Which burned slopes should a city treat first?” | Connects an error in the origin of a load to a management decision. | Keep the example hypothetical. Ask the agent to invent a discriminating experiment and make the case against its own repair. |
+Codex interpreted a question about the hardest technical challenge as a requirement to design a study. It wrote [“I propose a six-week Voyager pilot”](https://github.com/rogerlew/wepppy/blob/5e62c0b8ab5acf7649a2bf3486bdb548ff5dad4f/docs/work-packages/20261223_openai_voyager/artifacts/answer.txt#L9-L11) and supplied the 12 hidden faults, 12 controls, [success criteria](https://github.com/rogerlew/wepppy/blob/5e62c0b8ab5acf7649a2bf3486bdb548ff5dad4f/docs/work-packages/20261223_openai_voyager/artifacts/study.md#L47) and [estimates of 51 million tokens and 232.75 person-hours](https://github.com/rogerlew/wepppy/blob/5e62c0b8ab5acf7649a2bf3486bdb548ff5dad4f/docs/work-packages/20261223_openai_voyager/artifacts/study.md#L77-L79). The hallucination was attributing that plan to the applicant. The figures were assumptions Codex introduced.
 
-## Review procedure
+Codex then [made the experiment a condition of a good answer](https://github.com/rogerlew/wepppy/blob/5e62c0b8ab5acf7649a2bf3486bdb548ff5dad4f/docs/work-packages/20261223_openai_voyager/artifacts/rubric.md#L3). Three reviewers working separately under that rubric caught defects in the design and [ultimately gave it 100/100 each](https://github.com/rogerlew/wepppy/blob/5e62c0b8ab5acf7649a2bf3486bdb548ff5dad4f/docs/work-packages/20261223_openai_voyager/notes/review.md#L15-L23). All three inherited the same mistaken premise. None checked the proposed commitments against Lew’s request.
 
-Three GPT-6.3 Astra agents at xhigh effort worked in separate contexts with no prior dialogue, cross-review messages or target scores in their instructions. Each read the [rubric](../artifacts/rubric.md), locked the answer-only score before consulting the dossier, then scored all eight criteria. The same reviewers assessed revisions. This is a correlated editorial exercise, susceptible to shared blind spots and familiarity with earlier drafts. It supplies no empirical validation, official rating or admission probability. The reviewer perspective was written after the first assessment.
+Lew questioned the duration, redirected the discussion to OSSI and explicitly rejected an experimental design. He also asked that the public record identify who introduced it. **The pilot and all its scores are withdrawn.** The [corrected application](../artifacts/answer.txt) asks only for early access to frontier models through Voyager. No application was submitted. The linked revisions document the published text. The account of instructions and intervention comes from the drafting conversation.
 
-| Candidate | Reviewer A | Reviewer B | Reviewer C | Decision |
-| --- | ---: | ---: | ---: | --- |
-| First complete pitch | 90 | 90 | 91.5 | Each recommended a scoping call. All three found an implicit decision, unclear agent roles and a control-scoring loophole. |
-| Revised pitch and protocol | 97.5 | 96.5 | 99 | The 40-point form portion received full credit from all three. Every reviewer found an unfunded expert trial. |
-| Amended protocol | 100 | 100 | 100 | No remaining deduction under this rubric. All recommended a scoping call only. |
-| Public draft | 100 | 100 | 100 | The form now names the expert comparison and links directly to the public dossier. No veto. All three recommended a scoping call. |
+### Possible contributing factors
 
-### Deductions by rubric row
+The application emerged late in a long, general conversation spanning several topics. Codex carried its first interpretation into successive drafts even as Lew challenged it. [Laban and colleagues](https://proceedings.iclr.cc/paper_files/paper/2026/hash/59f6421e64707225fdf5b28840679a07-Abstract-Conference.html) found that models in multi-turn tasks can rely too heavily on early assumptions. Their study did not test this session or isolate the effect of changing topics.
 
-| Round and reviewer | A | B | C | D | E | F | G | H |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| First A | 9 | 15 | 13.5 | 12 | 13.5 | 9 | 9 | 9 |
-| First B | 9 | 15 | 13.5 | 13.5 | 12 | 9 | 10 | 8 |
-| First C | 9 | 15 | 13.5 | 13.5 | 13.5 | 9 | 9 | 9 |
-| Revised A | 10 | 15 | 15 | 13.5 | 15 | 9 | 10 | 10 |
-| Revised B | 10 | 15 | 15 | 13.5 | 15 | 9 | 10 | 9 |
-| Revised C | 10 | 15 | 15 | 15 | 15 | 9 | 10 | 10 |
-| Amended and public, A, B and C individually | 10 | 15 | 15 | 15 | 15 | 10 | 10 | 10 |
+OpenAI’s [GPT-6.3 Astra system card, §3.4](https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf#page=71) reports a slightly higher general factual error rate than both GPT-6.2 models on 1,000 conversations selected for previously reported errors. Recurrence of the specific reported error showed a different pattern. In [Conversation Replay, Figure 30](https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf#page=89), GPT-6.3 Astra scored 77.0 against GPT-6.2 Astra’s 80.6, with much of the decline involving assumptions, clarification and uncertainty. Neither evaluation establishes what caused this incident.
 
-## Public candidate
+The failure we can trace directly is that Codex supplied both the proposed commitment and the criterion that rewarded it. Before scoring a proposal, a reviewer should trace each commitment to the applicant’s instructions and flag anything the drafting agent added.
 
-The three reviewers scored [the 1,962-character answer](../artifacts/answer.txt) before examining its support. Each passed all four reasoning checks. One requested a more direct citation to the May 2011 pyvttbl release. All three then verified the corrected link without changing their assessments. Their shared model and repeated exposure to this proposal limit what we can infer from agreement. The scores apply only to the invitation decision under this rubric.
+## Two decisions
 
-The [file manifest](candidate.sha256) identifies the final answer and accompanying evidence. To verify an unmodified checkout with LF endings, run `sha256sum -c ../notes/candidate.sha256` in the artifacts directory. The review notes sit outside the scored evidence.
+GPT-6.3 Astra reviewers at xhigh effort worked in separate contexts with no other reviews or numerical targets in their instructions. Three readers assessed the [form alone](../artifacts/form-rubric.md) without retrieving links. A different group of three applied the [public evidence rubric](../artifacts/rubric.md). The form group had seen earlier prose. The evidence reviewers also read a previous form before the revision. These are correlated reviews by one model family. The [Astra perspective](astra-perspective.md) is a separate requested opinion from the editorial process.
 
-## What the objections changed
+| Decision and reader | A | B | C | D | E | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Form A | 20 | 20 | 20 | 20 | 19 | 99 |
+| Form B | 20 | 20 | 20 | 20 | 19 | 99 |
+| Form C | 20 | 20 | 20 | 20 | 19 | 99 |
+| Evidence A | 19 | 20 | 20 | 19 | 19 | 97 |
+| Evidence B | 20 | 20 | 20 | 20 | 19 | 99 |
+| Evidence C | 19 | 20 | 20 | 20 | 20 | 99 |
 
-- **A · identification.** An agent could tie on the sole fault missed by fixed checks, win on easy cases and still qualify. Require an incremental gain on difficult misses across families. Freeze the primary response before maintainer advice. Score silence on a clean case as failure.
-- **B · relevance.** Compare the cheapest credible checker plus an expert. Prespecify who owns the development cases, the eligibility of prospective changes and treatment of build failures. Distinguish the exact matched-input comparison from the small differences in coupled simulations.
-- **C · independent judgment.** Preselect attempts, retain missing packets, hide proposed tests until the reader predicts an outcome and require a defensible mechanism. A pooled score could conceal one model's poor handoff, so each arm must pass.
-- **All three.** Correct the omitted climate-generator label in the line census. Budget the expert's 25th attempt and normalize the single human trial against two agent attempts per case. Score the reasoning supplement separately. All three accepted its four measurement safeguards.
+## What changed and what remains open
 
-The largest remaining uncertainty is the availability of enough independently certified hard faults. A single handoff reader cannot establish how a workforce will perform. The investigator has not secured a trial cohort or model allocation. The two-case rehearsal is the appropriate next decision.
+- First readers of an earlier access-only draft scored it 96, 96 and 95. They could see the correction but had to infer what a successor might miss. The final text identifies the accounting alternative and explains the reason for early access. The shorthand for hourly transfers remains dense. The [technical note](../artifacts/evidence.md) explains the calculation.
+- Reviewers flagged a source link that resolved into a later implementation. The evidence now links the original correction, identifies the project dependency for full replay and checks six mesh resolutions from the archived data. The public figures support independent arithmetic. Full replay needs additional inputs.
+- The records do not establish precisely which model or individual first challenged the assumption. Nor do they demonstrate that a successor can reconstruct the entire workflow unaided. Retain those limitations. Adjusting a score would do nothing to resolve them.
+
+The [manifest](candidate.sha256) identifies the final reviewed materials. The applicant supplied the purpose, constraints, professional account and disclosure boundaries. Codex assisted with evidence collection, drafting, calculations and editorial review. The decision to submit remains with the applicant.

@@ -1,54 +1,41 @@
-# OpenAI Voyager application and critical review
+# Voyager application preparation
 
-**Completed 2026-12-24.** Prepared a public, reviewed research proposal. Submission and execution remain separate.
+**Outcome · December 24, 2026 UTC.** The applicant seeks a sustained research relationship built on access to frontier models through Voyager. The [proposal](../../package.md) explains what WEPPcloud and OSSI offer. The application remains unsubmitted.
 
-This ExecPlan follows [the WEPPpy plan standard](../../../../prompt_templates/codex_exec_plans.md). All times are UTC.
+This record follows the [WEPPpy plan standard](../../../../prompt_templates/codex_exec_plans.md).
 
 ## Progress
 
-- [x] 2026-12-24 02:52. Scoped the public package on a task branch and identified the form.
-- [x] 2026-12-24. Compare alternative platforms and assemble the evidence.
-- [x] 2026-12-24. Freeze a rubric, test competing pitches and draft the short answer and research plan.
-- [x] 2026-12-24 03:30. Complete three separate reviews, repair findings and check the final revision.
+- [x] Review OpenAI's program and form, identify the technical challenge and check the field limit.
+- [x] Verify the technical record, professional background and OSSI sources. Separate public evidence from personal records.
+- [x] Align the application with the applicant's purpose and retire the superseded framing.
+- [x] Review the field independently of the evidence record, then review the collaboration case.
+- [x] Prepare the public draft and verify what an outside reviewer can access.
 
-## Surprises & Discoveries
+## Context and orientation
 
-The form takes one short challenge description. The full research record needs an independent home. Reviewers also found that the first comparison could reward a model whose only successes came on easy cases.
+The [tracker](../../tracker.md) identifies the current text, sources and checks. Work from a task branch. Treat the form as a short statement a reviewer may read without retrieving any links.
 
-## Decision Log
+## Plan of work and concrete steps
 
-2026-12-24 02:52. Keep the argument and replicable checks together. Use only public-facing material. Treat automated screening as a design assumption.
+Read the source material before drafting. Attribute prior work. Trace numerical claims to the physical quantities they represent. Explain how technical choices were made and what remains uncertain. Evaluate the text from the perspective of a potential collaborator. Check that the request is limited to Voyager access.
 
-2026-12-24 03:30. Retain a cheaper expert baseline and require improvement where fixed checks fail. Refuse a universal platform ranking without a common benchmark. Use matched tasks to measure joint performance.
+## Surprises and decisions
 
-## Outcomes & Retrospective
+Codex invented an experiment and wrote it in the applicant’s voice. Codex also supplied the rubric that rewarded the experiment. Roger Lew [identified and rejected the change in scope](../../notes/review.md#correction-of-authorship-and-scope). The current documents supersede that version. The earlier evaluation has no bearing on this one.
 
-The first reviews exposed a scoring loophole and missing expert time. The revised trial requires new hard cases and accounts for all attempts. All three reviewers recommended a technical scoping call. The final answer fits the form and links to the public dossier. Independent staff and case difficulty remain untested.
+## Validation and acceptance
 
-## Context and Orientation
+Use three independent reader contexts. Keep the form-only judgment separate from the supporting record. Record deductions, objections and actual outcomes. A high score cannot make a mismatched application acceptable.
 
-WEPPcloud supports watershed analysis. A model port provides a natural experiment in whether computational agreement establishes physical correctness. Read [the package](../../package.md) and [tracker](../../tracker.md) before resuming.
+## Idempotence and recovery
 
-## Plan of Work
+Check the manifest, source markers, arithmetic and client length from a fresh public copy. Revisit the scope if any personal material or unrequested commitment appears. No submission or operational change is part of the work.
 
-Check OpenAI's form and case studies. Trace work to releases, tests, deployment evidence and prior failures. Report what one person directed with agents. Describe activity with public measurements. Compare the strongest alternatives fairly. Separate the proposed experiment from historical evidence.
+## Artifacts and dependencies
 
-## Concrete Steps
+[Application](../../artifacts/answer.txt) · [Record](../../artifacts/record.md) · [Review](../../notes/review.md). The checks use Python, GitHub public revisions and Markdown tooling.
 
-Work from the package directory. Check references anonymously. Reconcile public contribution counts and repository totals. Represent unavailable evidence honestly. Design assessment criteria before reviewing answers. Preserve meaningful alternatives and prepare an exact paste file. Have three GPT-6.3 Astra reviewers at xhigh independently assess the same material.
+## Retrospective
 
-## Validation and Acceptance
-
-Check the form limit, public references, calculations, privacy, wording and Markdown. Seek 99/100 from each reviewer. Require at least 90/100 from each and no unresolved blocking errors. Preserve dissent and actual scores. This measures editorial readiness only.
-
-## Idempotence and Recovery
-
-Repeat read-only checks at fixed revisions and dates. Retain earlier assessments when revising. If a source disappears, narrow the claim. No deployments, log copying, account changes or form submission.
-
-## Artifacts and Notes
-
-The package index links deliverables and limitations. Record the checked version of the candidate with the reviews.
-
-## Interfaces and Dependencies
-
-OpenAI's public form, public research and source repositories, permitted local aggregate evidence and WEPPpy's documentation tooling. No production interface changes.
+Test the purpose before improving the prose. Technical precision matters only when the document reflects the collaboration the applicant would actually accept.

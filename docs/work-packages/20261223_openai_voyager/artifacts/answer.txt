@@ -1,12 +1,12 @@
-Which burned slopes should a city treat first to protect drinking water? Can an AI agent expose a model error that reverses that choice even when two simulators agree? University of Idaho researchers use WEPPcloud to help cities assess wildfire risk.
-https://www.uidaho.edu/newsroom/watershed-erosion-model
+I seek a long-term research partnership with OpenAI to sustain WEPPcloud and advance the Open Source Science Initiative (OSSI). A successor can inherit every line of code and still lose the scientific judgment behind it. Preserving that judgment is the hardest technical challenge.
 
-In a synthetic Grand Lake storm, Fortran and Rust agreed on all 365 daily water balances given identical routing inputs. Both showed 279.35 cubic meters of excess water on day one. The solver treated interval averages as endpoints. The inflow record independently predicts the error. The correction left under 0.001 cubic meter of imbalance. The annual peak was unchanged.
-https://github.com/wepp-in-the-woods/wepp-forest-rs/blob/46a71e61447d2da7e3290ef2eb051d0a99aeaf71/docs/work-packages/20261216_grand_lake_balance/package.md#L33-L198
+I lead WEPPcloud development at the University of Idaho. Researchers use it to assess post-fire risks to drinking water. I can build a watershed model from site data in minutes. I maintain the scientific software and the public service that runs it.
 
-After two stalled attempts, I was the sole human directing the port. AI agents translated and tested decades of shared model code. I set the tests and approved the WEPP-Forest Rust release. My neuroscience PhD and human factors work with Idaho National Laboratory inform how I test oversight.
+After two stalled attempts, I was the sole human directing the Fortran-to-Rust reimplementation of WEPP-Forest. Agents translated code, ran comparisons across 1,672 hillslope histories and traced discrepancies. I chose the questions and approved the release.
 
-I propose a six-week Voyager pilot. A water budget catches the Grand Lake error. Can GPT-Ada design a storm to expose a shared fault that survives local checks, then repair the cause? Compare GPT-Ada, current Codex, fixed checks and an expert on 12 new hidden faults and 12 clean controls. Give agents equal time and tools. Require more verified repairs on faults the checkers miss. Measure false alarms, review minutes and whether a second scientist can reject a plausible wrong fix from the record alone.
+At Kamloops, 99.68% of detached soil settled on the same simulated slope. Annual detachment held at 167.464 kg across six mesh resolutions. Counting hourly transfers between stations brought it down to 2.291 kg without changing the physics. Our notebooks explain why we kept looking. The model counted reinfiltrated water as runoff in the erosion calculation. Correcting that input cut gross detachment to 0.877 kg. Watershed sediment yield shifted only 0.007%.
 
-We offer open code and local compute. Could we scope two practice cases with an OpenAI evaluator via limited access or OpenAI-run trials? Even if fixed checks win, we will publish the permitted tests and failures for other scientific software teams.
-Study and evidence https://github.com/rogerlew/wepppy/pull/883
+Under our proposed OSSI charter we owe critics the same freedom of inquiry we claim for ourselves. We're building an open modeling stack and public knowledge repository linking releases to equations, inputs, decisions, failures and executable evidence. Anyone should be able to change the model and pursue questions we never anticipated, independent of me or any one AI provider.
+
+I ask for early access to frontier models through Voyager so I can put those notebooks to work for new investigators. I can give OpenAI feedback during development on where agents recover a discarded explanation, repeat our mistakes or challenge a decision I got wrong.
+Software, evidence and charter https://github.com/rogerlew/wepppy/pull/883
