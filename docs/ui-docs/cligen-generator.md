@@ -25,6 +25,23 @@ of an inch and temperatures to whole degrees Fahrenheit.
 | Future MACA and EDDE | Uses PRN because these sources lack the required humidity inputs. |
 | Continuous station generation, including modified stations | Uses station parameters without an observed weather file. |
 
+## How does gridMET dew point affect my build?
+
+For **Observed GRIDMET** with Jimf CLIGEN 5.3.2, open **Climate → Advanced
+options**. **Clip dew point to Tmin** starts checked, including on older
+projects. It raises lower dew points to the original daily minimum
+temperature. Clear it to keep lower values. Wait for the save to finish,
+then rebuild climate. Changing the checkbox leaves your current files alone.
+
+New gridMET Parquet files keep the derived dew point and both relative
+humidity values. Reacquire older data for comparisons because the dry-day
+values may already have been raised. Rust mapped input uses those new values
+directly. Rust PRN continues to apply the historical minimum in text.
+
+If a build fails, inspect the attempt's `build-status.json` and available
+weather files under `climate/gridmet-build-…` in Browse. If someone changed
+the setting during the build, confirm the saved choice and build again.
+
 ## Will my seed reproduce a previous climate?
 
 Use the same generator release, station, weather inputs, settings and seed.

@@ -12,6 +12,7 @@ import pytest
 pytest.importorskip("flask")
 from flask import Flask
 
+from tests.nodb.test_climate_catalog import climate_factory
 from wepppy.nodb.project_config_capabilities import resolve_run_capability_authority
 from wepppy.nodb.project_config_reader import ProjectConfigStatus
 from wepppy.nodb.project_config_snapshot import (
@@ -1218,3 +1219,64 @@ def test_station_search_reuses_only_successful_same_point_observations(tmp_path,
         read("heuristic")
         assert state()["_climatestation"] == saved
         assert len(calls) == 8
+
+
+def test_dewpoint_save_only_accepts_json_boolean(climate_client):
+    client, cls, directory = climate_client
+    climate = cls.getInstance(str(directory))
+    url = f"/runs/{RUN_ID}/{CONFIG}/tasks/set_clip_dewpoint_to_tmin/"
+    climate.uses_jimf_cligen = True
+    climate.clip_dewpoint_to_tmin = True
+    for bad in [{}, {"state": None}, {"state": "false"}, {"state": 0}, {"state": [False]}]:
+        assert client.post(url, json=bad).status_code == 400
+        assert climate.clip_dewpoint_to_tmin is True
+    assert client.post(url, data={"state": "false"}).status_code == 400
+    assert client.post(url, json={"state": False}).get_json() == {}
+    assert climate.clip_dewpoint_to_tmin is False
+    climate.uses_jimf_cligen = False
+    assert client.post(url, json={"state": True}).status_code == 400
+    assert climate.clip_dewpoint_to_tmin is False
+    climate.uses_jimf_cligen = True
+    climate.readonly = True
+    assert client.post(url, json={"state": True}).status_code == 403
+    assert climate.clip_dewpoint_to_tmin is False
+
+
+def test_dewpoint_authorization_csrf_and_persistence(climate_factory, monkeypatch):
+    import importlib
+    from flask_login import LoginManager
+    from flask_wtf.csrf import CSRFProtect, CSRFError, generate_csrf
+    from werkzeug.exceptions import Forbidden
+    from wepppy.weppcloud.utils import helpers
+
+    climate = climate_factory()
+    app = Flask(__name__)
+    app.config.update(TESTING=True, SECRET_KEY="test-only")
+    app.register_blueprint(climate_module.climate_bp)
+    CSRFProtect(app)
+    app.register_error_handler(Forbidden, lambda exc: ({"error": str(exc)}, 403))
+    app.register_error_handler(CSRFError, lambda exc: ({"error": str(exc)}, 400))
+    user = SimpleNamespace(is_authenticated=True, id=12, has_role=lambda _: False)
+    LoginManager(app).request_loader(lambda request: user)
+    owners = [object()]
+    monkeypatch.setattr(importlib.import_module("wepppy.weppcloud.app"), "get_run_owners", lambda _: owners)
+    for module in (helpers, climate_module):
+        monkeypatch.setattr(module, "get_wd", lambda *a, **kw: climate.wd)
+
+    @app.get("/token")
+    def token():
+        return {"token": generate_csrf()}
+
+    client = app.test_client()
+    headers = {"X-CSRFToken": client.get("/token").json["token"]}
+    url = "/runs/private-gridmet/cfg/tasks/set_clip_dewpoint_to_tmin/"
+    saved = Path(climate._nodb).read_bytes()
+    assert client.post(url, json={"state": False}, headers=headers).status_code == 403
+    owners[:] = [user]
+    assert client.post(url, json={"state": False}).status_code == 400
+    climate.readonly = True
+    assert client.post(url, json={"state": False}, headers=headers).status_code == 403
+    climate.readonly = False
+    assert Path(climate._nodb).read_bytes() == saved
+    assert client.post(url, json={"state": False}, headers=headers).status_code == 200
+    assert climate_module.Climate.load_detached(climate.wd).clip_dewpoint_to_tmin is False

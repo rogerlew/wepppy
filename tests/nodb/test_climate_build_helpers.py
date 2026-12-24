@@ -547,7 +547,8 @@ def test_build_observed_gridmet_interpolated_retains_full_generated_suffix(
     df = pd.DataFrame(
         {
             "srad(l/day)": [300.0, 301.0, *missing_suffix],
-            "tdew(degc)": [5.0, 6.0, 7.0, *tdew_suffix],
+            "tmmn(degc)": [5.0, 4.0, 3.0, *tdew_suffix],
+            "tdew(degc)": [-2.0, 6.0, 7.0, *tdew_suffix],
             "vs(m/s)": [1.0, 2.0, 2.5, 2.75, *wind_speed_suffix],
             "th(DegreesClockwisefromnorth)": [
                 90.0,
@@ -1129,3 +1130,36 @@ def test_daymet_wind_forwards_operation_policy(tmp_path: Path, monkeypatch: pyte
         climate, -116.0, 46.0, 2001, 2001, True, admission=config
     ) == ("velocity", "direction")
     assert received == [config]
+
+
+def test_gridmet_supplements_keep_original_celsius_floor(tmp_path, monkeypatch):
+    dates = pd.date_range("1990-01-01", periods=3)
+    frame = pd.DataFrame({
+        "tmmn(degc)": 3.7, "tmmx(degc)": 12., "tdew(degc)": [-1., 3.7, 5.],
+        "srad(l/day)": 200., "vs(m/s)": 3., "th(DegreesClockwisefromnorth)": 180.,
+    }, index=dates)
+    monkeypatch.setattr(helper_module, "gridmet_retrieve_historical_timeseries", lambda *a, **k: frame)
+    station = pd.DataFrame({"Date": dates, "Precipitation Increment (in)": 0.,
+                            "Air Temperature Maximum (degF)": 55., "Air Temperature Minimum (degF)": 32.})
+    supplied = []
+    replace = helper_module.ClimateFile.replace_var
+
+    def record(self, name, dates, values):
+        if name == "tdew":
+            supplied.extend(values)
+        return replace(self, name, dates, values)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(helper_module.ClimateFile, "replace_var", record)
+        patch.setattr(pd, "read_csv", lambda *a, **k: station)
+        helper_module.build_observed_snotel(_FullYearObservedCligenStub(tmp_path, 1990),
+                                            0, 0, "test", 1990, 1990, str(tmp_path), "ws.prn", "wepp.cli")
+    cli = helper_module.ClimateFile(str(tmp_path / "wepp.cli"))
+    assert supplied == [3.7, 3.7, 5.]
+    # SNOTEL passes a CSV RangeIndex. Preserve the existing unmatched dates.
+    assert cli.as_dataframe().tdew.iloc[:3].tolist() == [1., 1., 1.]
+    frame["tmmn(degc)"] = 4.0
+    cli, _ = helper_module._apply_depnexrad_daily_temp_overrides(
+        SimpleNamespace(climate_daily_temp_ds="gridmet"), cli, str(tmp_path), "wepp.cli", 0, 0, 1990, 1990
+    )
+    assert cli.as_dataframe().tdew.iloc[:3].tolist() == [4., 4., 5.]

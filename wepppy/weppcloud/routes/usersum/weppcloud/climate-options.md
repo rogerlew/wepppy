@@ -499,6 +499,15 @@ The climate report shows the range of precipitation factors and links to monthly
 **Recommended use cases**
 - Enable when observed mode requires wind forcing and GRIDMET wind is appropriate.
 
+## Clip dew point to Tmin
+
+For **Observed GRIDMET** with Jimf CLIGEN 5.3.2, open **Advanced options**.
+The box starts checked. It raises dew points below the daily minimum
+temperature (Tmin) to that minimum. Clipping generally improves seasonal
+evapotranspiration (ET). Clear the box to keep lower gridMET dew points.
+Wait for the setting to save, then rebuild to apply it to the watershed
+and hillslopes. Your existing climate files stay unchanged until you rebuild.
+
 ## Adjust MX .5 P Values
 
 **Function**

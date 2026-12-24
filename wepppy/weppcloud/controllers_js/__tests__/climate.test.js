@@ -141,6 +141,9 @@ describe("Climate controller", () => {
                 </label>
 
                 <input id="checkbox_use_gridmet_wind_when_applicable" type="checkbox" data-climate-action="gridmet-wind">
+                <section id="climate_dewpoint_section">
+                    <input id="checkbox_clip_dewpoint_to_tmin" type="checkbox" checked data-climate-action="clip-dewpoint-to-tmin">
+                </section>
                 <input id="checkbox_adjust_mx_pt5" type="checkbox" data-climate-action="adjust-mx-pt5">
                 <input id="checkbox_silent_pass_observed_quality_guard" type="checkbox" data-climate-action="silent-pass-observed-quality-guard">
                 <input id="observed_start_year" name="observed_start_year" type="text" value="">
@@ -595,6 +598,32 @@ describe("Climate controller", () => {
 
         const buildButton = document.getElementById("btn_build_climate");
         expect(buildButton.hidden).toBe(true);
+    });
+
+    test("Jimf dew point follows gridMET and restores the last confirmed save", async () => {
+        const box = document.getElementById("checkbox_clip_dewpoint_to_tmin");
+        const section = box.closest("section");
+        expect(section.hidden).toBe(true);
+        climate.datasetMap.grid = { catalog_id: "grid", climate_mode: 11, inputs: ["observed_years"] };
+        climate.handleDatasetChange("grid");
+        expect(section.hidden).toBe(false);
+        box.click();
+        expect(postJsonMock).toHaveBeenCalledWith("tasks/set_clip_dewpoint_to_tmin/",
+            { state: false }, { form: expect.any(HTMLFormElement) });
+        expect(box.disabled).toBe(true);
+        climate.build();
+        expect(postJsonMock.mock.calls.some(([url]) => url.endsWith("build-climate"))).toBe(false);
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        expect(box.disabled).toBe(false);
+        postJsonMock.mockRejectedValueOnce(new Error("Save failed"));
+        box.click();
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        expect(box.checked).toBe(false);
+        expect(box.disabled).toBe(false);
+        climate.handleDatasetChange("dataset_a");
+        expect(section.hidden).toBe(true);
+        climate.handleDatasetChange("grid");
+        expect(box.checked).toBe(false);
     });
 
     test("gridmet checkbox posts JSON and emits event", async () => {

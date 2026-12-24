@@ -984,6 +984,22 @@ def task_set_use_gridmet_wind_when_applicable(runid: str, config: str) -> Respon
     return success_factory()
 
 
+@climate_bp.route('/runs/<string:runid>/<config>/tasks/set_clip_dewpoint_to_tmin/', methods=['POST'])
+@authorize_and_handle_with_exception_factory
+def task_set_clip_dewpoint_to_tmin(runid: str, config: str) -> Response:
+    """Save the Jimf preference separately from climate build submissions."""
+    state = parse_json_payload(request).get("state")
+    if not isinstance(state, bool):
+        return error_factory("Choose whether to clip dew point to Tmin.", status_code=400)
+    climate = Climate.getInstance(get_wd(runid))
+    if climate.readonly:
+        return error_factory("This project is read-only.", status_code=403)
+    if not climate.uses_jimf_cligen:
+        return error_factory("Dew point clipping requires Jimf CLIGEN.", status_code=400)
+    climate.clip_dewpoint_to_tmin = state
+    return success_factory()
+
+
 @climate_bp.route('/runs/<string:runid>/<config>/tasks/set_adjust_mx_pt5', methods=['POST'])
 @climate_bp.route('/runs/<string:runid>/<config>/tasks/set_adjust_mx_pt5/', methods=['POST'])
 @authorize_and_handle_with_exception_factory

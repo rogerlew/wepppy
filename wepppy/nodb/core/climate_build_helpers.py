@@ -656,6 +656,12 @@ def build_observed_daymet_interpolated(
     return topaz_id, bool(quality_guard_bypassed)
 
 
+def _gridmet_text_dewpoint(frame: pd.DataFrame, clip: bool = True) -> pd.Series:
+    """Preserve the legacy text floor using original gridMET Celsius values (ADR-0192)."""
+    dewpoint = frame["tdew(degc)"]
+    return np.maximum(dewpoint, frame["tmmn(degc)"]) if clip else dewpoint
+
+
 def build_observed_snotel(
     cligen: "Cligen",
     lng: float,
@@ -705,7 +711,7 @@ def build_observed_snotel(
         wind_df = gridmet_retrieve_historical_timeseries(lng, lat, start_year, end_year, admission=admission)
         dates = df.index
         climate.replace_var("rad", dates, wind_df["srad(l/day)"])
-        climate.replace_var("tdew", dates, wind_df["tdew(degc)"])
+        climate.replace_var("tdew", dates, _gridmet_text_dewpoint(wind_df))
 
         wind_dates = wind_df.index
         climate.replace_var("w-vl", wind_dates, wind_df["vs(m/s)"])
@@ -741,6 +747,7 @@ def build_observed_gridmet(
     adjust_mx_pt5: bool = False,
     silent_pass_observed_quality_guard: bool = False,
     randseed: int | None = None,
+    *, clip_dewpoint_to_tmin: bool = True,
 ) -> None:
     admission = GridMetAdmissionConfig.from_env()
     df = gridmet_retrieve_historical_timeseries(lng, lat, start_year, end_year, admission=admission)
@@ -752,7 +759,9 @@ def build_observed_gridmet(
             silent_pass_observed_quality_guard=silent_pass_observed_quality_guard, randseed=randseed,
         )
         return
-    df_to_prn(df, _join(cli_dir, prn_fn), "pr(mm/day)", "tmmx(degc)", "tmmn(degc)")
+    # df_to_prn converts the three input columns in place.
+    columns = ["pr(mm/day)", "tmmx(degc)", "tmmn(degc)"]
+    df_to_prn(df[columns].copy(), _join(cli_dir, prn_fn), *columns)
 
     max_retries = 3
     for retry in range(max_retries):
@@ -776,7 +785,7 @@ def build_observed_gridmet(
     climate = ClimateFile(cli_path)
 
     climate.replace_var("rad", dates, df["srad(l/day)"])
-    climate.replace_var("tdew", dates, df["tdew(degc)"])
+    climate.replace_var("tdew", dates, _gridmet_text_dewpoint(df, clip_dewpoint_to_tmin))
     climate.replace_var("w-vl", dates, df["vs(m/s)"])
     climate.replace_var("w-dir", dates, df["th(DegreesClockwisefromnorth)"])
 
@@ -796,6 +805,7 @@ def build_observed_gridmet_interpolated(
     adjust_mx_pt5: bool = False,
     silent_pass_observed_quality_guard: bool = False,
     randseed: int | None = None,
+    *, clip_dewpoint_to_tmin: bool = True,
 ) -> tuple[str, bool]:
     _parquet_fn = f"gridmet_observed_{topaz_id}_{start_year}-{end_year}.parquet"
     df = pd.read_parquet(_join(cli_dir, _parquet_fn))
@@ -829,7 +839,9 @@ def build_observed_gridmet_interpolated(
     climate = ClimateFile(cli_path)
 
     _replace_finite_observed_prefix(climate, "rad", dates, df["srad(l/day)"])
-    _replace_finite_observed_prefix(climate, "tdew", dates, df["tdew(degc)"])
+    _replace_finite_observed_prefix(
+        climate, "tdew", dates, _gridmet_text_dewpoint(df, clip_dewpoint_to_tmin)
+    )
     _replace_finite_observed_prefix(climate, "w-vl", dates, df["vs(m/s)"])
     _replace_finite_observed_prefix(
         climate,
@@ -1008,7 +1020,7 @@ def _apply_depnexrad_daily_temp_overrides(
         cli.replace_var("tmax", dates, df["tmmx(degc)"])
         cli.replace_var("tmin", dates, df["tmmn(degc)"])
         cli.replace_var("rad", dates, df["srad(l/day)"])
-        cli.replace_var("tdew", dates, df["tdew(degc)"])
+        cli.replace_var("tdew", dates, _gridmet_text_dewpoint(df))
         cli.replace_var("w-vl", dates, df["vs(m/s)"])
         cli.replace_var("w-dir", dates, df["th(DegreesClockwisefromnorth)"])
         cli_fn = cli_fn[:-4] + ".gridmet.cli"

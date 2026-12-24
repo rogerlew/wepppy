@@ -572,3 +572,49 @@ def test_climate_summary_warning_follows_the_active_upload(jinja_env, stored, ef
     )
     html = jinja_env.get_template('reports/climate.htm').render(climate=climate, station_meta=None)
     assert ('Single-storm climates are deprecated.' in html) is warning
+
+
+def test_climate_dewpoint_control(jinja_env, climate_factory):
+    from wepppy.nodb.core.climate import Climate, ClimateMode
+
+    project = climate_factory(cligen_db="2015")
+    template = jinja_env.get_template("controls/climate_pure.htm")
+    catalog = [dict(catalog_id="observed_gridmet", climate_mode=11, label="Observed gridMET",
+                    description="", help_text="", group="Observed", group_hint="", ui_exposed=True)]
+    with project.locked():
+        project._catalog_id = "observed_gridmet"
+        project._climate_mode = ClimateMode.GridMetPRISM
+
+    def render():
+        return template.render(climate=Climate.load_detached(project.wd), climate_catalog=catalog)
+
+    def checkbox(html):
+        return re.search(r'<input[^>]*id="checkbox_clip_dewpoint_to_tmin"[^>]*>', html).group(0)
+
+    html = render()
+    assert 'id="climate_dewpoint_section">' in html
+    assert "Clip dew point to Tmin" in html
+    assert 'aria-describedby="checkbox_clip_dewpoint_to_tmin_help"' in checkbox(html)
+    assert 'id="checkbox_clip_dewpoint_to_tmin_help"' in html
+    assert ("Clipping dew point to the daily minimum temperature generally improves seasonal "
+            "evapotranspiration (ET). Clear this option to keep lower gridMET dew points.") in html
+    assert "checked" in checkbox(html)
+    with project.locked():
+        project._clip_dewpoint_to_tmin = "invalid"
+    html = render()
+    assert 'aria-invalid="true"' in checkbox(html) and "checkbox_adjust_mx_pt5" in html
+    project.clip_dewpoint_to_tmin = False
+    assert "checked" not in checkbox(render())
+    project.readonly = True
+    assert "disabled" in checkbox(render())
+
+
+@pytest.mark.parametrize("policy", ["prn", "parquet"])
+def test_climate_dewpoint_hidden_for_rust(jinja_env, climate_factory, monkeypatch, policy):
+    from tests.nodb.test_cligen_project import _project
+    from wepppy.nodb.core.climate import ClimateMode
+
+    project = _project(climate_factory, monkeypatch, policy, ClimateMode.GridMetPRISM)
+    html = jinja_env.get_template("controls/climate_pure.htm").render(climate=project)
+    assert "checkbox_clip_dewpoint_to_tmin" not in html
+    assert "checkbox_adjust_mx_pt5" in html

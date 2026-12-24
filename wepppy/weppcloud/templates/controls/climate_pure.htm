@@ -512,6 +512,23 @@
            help="Applies GRIDMET wind fields for observed datasets that require wind data.",
            attrs={"class": "disable-readonly", "data-climate-action": "gridmet-wind"}
          ) }}
+      {% if climate.uses_jimf_cligen | default(false) %}
+      {% set clip = climate.clip_dewpoint_to_tmin %}
+      {% set clip_attrs = {"class": "disable-readonly", "data-climate-action": "clip-dewpoint-to-tmin"} %}
+      {% if selected_mode != 11 or climate.readonly %}
+        {% set _ = clip_attrs.update({"disabled": "disabled"}) %}
+      {% endif %}
+      <div id="climate_dewpoint_section"{% if selected_mode != 11 %} hidden{% endif %}>
+        {{ ui.checkbox_field(
+             "checkbox_clip_dewpoint_to_tmin",
+             "Clip dew point to Tmin",
+             checked=clip,
+             help="Clipping dew point to the daily minimum temperature generally improves seasonal evapotranspiration (ET). Clear this option to keep lower gridMET dew points.",
+             error="The saved setting is invalid. Choose whether to clip dew point before building." if clip is none else none,
+             attrs=clip_attrs
+           ) }}
+      </div>
+      {% endif %}
       {{ ui.checkbox_field(
            "checkbox_adjust_mx_pt5",
            "Adjust MX .5 P Values",

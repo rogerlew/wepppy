@@ -50,7 +50,7 @@ def _clear_directory_preserving_symlink_mount(path: str, *, preserve_contents: b
 
         for name in os.listdir(resolved):
             candidate = os.path.join(resolved, name)
-            if name.startswith(("prism800m-build-", "edde-build-", "cligen-build-")) and os.path.isdir(candidate) and not os.path.islink(candidate):
+            if name.startswith(("prism800m-build-", "edde-build-", "cligen-build-", "gridmet-build-")) and os.path.isdir(candidate) and not os.path.islink(candidate):
                 continue
             if os.path.isdir(candidate) and not os.path.islink(candidate):
                 shutil.rmtree(candidate)
@@ -61,10 +61,10 @@ def _clear_directory_preserving_symlink_mount(path: str, *, preserve_contents: b
     if preserve_contents and os.path.isdir(path):
         return
     if os.path.isdir(path):
-        if any(name.startswith(("prism800m-build-", "edde-build-", "cligen-build-")) for name in os.listdir(path)):
+        if any(name.startswith(("prism800m-build-", "edde-build-", "cligen-build-", "gridmet-build-")) for name in os.listdir(path)):
             for name in os.listdir(path):
                 candidate = os.path.join(path, name)
-                if name.startswith(("prism800m-build-", "edde-build-", "cligen-build-")) and os.path.isdir(candidate) and not os.path.islink(candidate):
+                if name.startswith(("prism800m-build-", "edde-build-", "cligen-build-", "gridmet-build-")) and os.path.isdir(candidate) and not os.path.islink(candidate):
                     continue
                 if os.path.isdir(candidate) and not os.path.islink(candidate):
                     shutil.rmtree(candidate)
@@ -132,7 +132,7 @@ class ClimateBuildRouter:
             _require_climate_directory(climate)
             self._scaling_service.validate_scaling_inputs(climate)
             self._mode_build_services.validate_mode_spatial_compatibility(climate)
-        preserve = staged_observed or executable is not None
+        preserve = staged_observed or executable is not None or climate_mode == ClimateMode.GridMetPRISM
         if not preserve:
             with climate.locked():
                 climate.cli_fn = None

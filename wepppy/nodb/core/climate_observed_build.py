@@ -1,6 +1,7 @@
 """Bounded finalization for observed Daymet, GridMET, and PRISM revision."""
 
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 import json
 import shutil
 from datetime import datetime, timezone
@@ -141,6 +142,29 @@ def run_observed_daymet_build(climate, *, verbose=False, attrs=None, replace_exi
                 climate.logger.error("Daymet build failed; artifacts retained at %s", stage)
 
 
+@contextmanager
+def gridmet_attempt(climate, snapshot=None):
+    """Retain working and failed acquisition files like the Daymet producer."""
+    if snapshot is None:
+        snapshot = SimpleNamespace(cli_dir=climate.cli_dir, observed_start_year=climate.observed_start_year,
+                                   observed_end_year=climate.observed_end_year)
+    with TemporaryDirectory(prefix="gridmet-build-", dir=snapshot.cli_dir, delete=False) as stage:
+        completed = False
+        try:
+            _write_attempt_status(stage, "gridmet", snapshot, "working")
+            yield stage
+            completed = True
+        finally:
+            if completed:
+                shutil.rmtree(stage)
+            else:
+                try:
+                    _write_attempt_status(stage, "gridmet", snapshot, "failed")
+                except OSError:
+                    climate.logger.exception("Unable to update gridMET attempt status at %s", stage)
+                climate.logger.error("gridMET build failed. Files retained at %s", stage)
+
+
 def run_observed_gridmet_build(climate, *, verbose=False, attrs=None) -> None:
     from wepppy.nodb.core import climate as module
 
@@ -149,7 +173,7 @@ def run_observed_gridmet_build(climate, *, verbose=False, attrs=None) -> None:
     spatial = _spatial_inputs(climate)
     _require_climate_directory(climate)
     Path(snapshot.cli_dir).mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(prefix=".gridmet-build-", dir=snapshot.cli_dir) as stage:
+    with gridmet_attempt(climate, snapshot) as stage:
         station = module.CligenStationsManager(version=snapshot.cligen_db).get_station_fromid(
             snapshot.climatestation
         )
@@ -158,6 +182,7 @@ def run_observed_gridmet_build(climate, *, verbose=False, attrs=None) -> None:
         module.build_observed_gridmet(
             cligen, lng, lat, snapshot.observed_start_year, snapshot.observed_end_year,
             stage, "ws.prn", "wepp.cli", adjust_mx_pt5=snapshot.adjust_mx_pt5,
+            clip_dewpoint_to_tmin=snapshot.clip_dewpoint_to_tmin,
             silent_pass_observed_quality_guard=snapshot.silent_pass_observed_quality_guard,
             randseed=snapshot.cligen_seed,
         )
@@ -167,7 +192,7 @@ def run_observed_gridmet_build(climate, *, verbose=False, attrs=None) -> None:
             _check_inputs(climate, snapshot, spatial)
             obsolete = [path.name for path in Path(snapshot.cli_dir).iterdir()
                         if path.is_file() and not path.name.startswith(".")]
-            publications.enter_context(publish_files(stage, snapshot.cli_dir, climate, remove=obsolete))
+            _publish_retained_attempt(publications, stage, snapshot.cli_dir, climate, remove=obsolete)
             climate._observed_start_year = snapshot.observed_start_year
             climate._observed_end_year = snapshot.observed_end_year
             climate._input_years = snapshot.observed_end_year - snapshot.observed_start_year + 1
@@ -184,7 +209,9 @@ def run_prism_revision_build(climate, *, verbose=False) -> None:
     from wepppy.nodb.core import climate_build_helpers as helpers
     from wepppy.nodb.core.climate import ClimateMode
 
-    retain_attempt = climate.climate_mode in (ClimateMode.Observed, ClimateMode.ObservedPRISM, ClimateMode.Prism800m)
+    retain_attempt = climate.climate_mode in (
+        ClimateMode.Observed, ClimateMode.ObservedPRISM, ClimateMode.Prism800m, ClimateMode.GridMetPRISM
+    )
 
     snapshot = _spatial_inputs(climate, prism=True)
     climate_inputs = capture_multiple_build_inputs(climate)
@@ -205,6 +232,7 @@ def run_prism_revision_build(climate, *, verbose=False) -> None:
     map_obj = SimpleNamespace(extent=snapshot["extent"], cellsize=snapshot["cellsize"])
     with TemporaryDirectory(
         prefix=("prism800m-build-revision-" if climate.climate_mode == ClimateMode.Prism800m
+                else "gridmet-build-revision-" if climate.climate_mode == ClimateMode.GridMetPRISM
                 else "prism-build-" if retain_attempt else ".prism-build-"),
         dir=cli_dir, delete=not retain_attempt,
     ) as stage:
