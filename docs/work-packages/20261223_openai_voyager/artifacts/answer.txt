@@ -1,0 +1,11 @@
+Which burned slopes should a city treat first to protect drinking water? Can an AI agent expose a modeling error that could reverse that choice even when two simulators agree? University of Idaho researchers use WEPPcloud to help cities assess wildfire risk.
+https://www.uidaho.edu/newsroom/watershed-erosion-model
+
+In our synthetic Grand Lake storm, given identical routing inputs, Fortran and Rust agreed on 365 daily water balances. Both showed 279.35 cubic meters of excess water on day one. The solver treated interval averages as endpoints. The inflow record independently predicts the error. The correction left under 0.001 cubic meter of imbalance. The annual peak was unchanged.
+https://github.com/wepp-in-the-woods/wepp-forest-rs/blob/46a71e61447d2da7e3290ef2eb051d0a99aeaf71/docs/work-packages/20261216_grand_lake_balance/package.md#L33-L198
+
+After two stalled attempts, I was the sole human directing the port. AI agents translated and tested decades of shared model code. I chose the experiments and release criteria. I approved the Rust release of WEPP-Forest. My neuroscience PhD and human factors work with Idaho National Laboratory inform how I test oversight.
+
+I propose a six-week Voyager pilot. A water budget catches the Grand Lake error. Can GPT-Ada design a storm to expose a shared fault that survives local checks, then repair the cause? Compare GPT-Ada, current Codex and fixed checks on 12 new hidden faults and 12 clean controls. Give agents equal time and tools. Require more verified repairs on faults the checkers miss. Measure false alarms, review minutes and whether a second scientist can reject a plausible wrong fix from the record alone.
+
+We offer open code, a local compute lab and reproducible experiments. Could an OpenAI evaluator scope two practice cases with us using limited access or OpenAI-run trials? Even if fixed checks win, we will publish the permitted tests and failures for other scientific software teams.
