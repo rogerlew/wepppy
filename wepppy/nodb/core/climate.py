@@ -554,6 +554,30 @@ class Climate(NoDbBase):
         return DAYMET_LAST_AVAILABLE_YEAR
 
     @property
+    def uses_jimf_cligen(self) -> bool:
+        """Resolve the optional control without blocking the page on invalid config."""
+        from wepppy.cligen_selection import project_selection
+
+        try:
+            return project_selection(self).get("cligen_binary", "cligen532") == "cligen532"
+        except ValueError:
+            self.logger.warning("Cannot resolve CLIGEN for the dew point control", exc_info=True)
+            return False
+
+    @property
+    def clip_dewpoint_to_tmin(self) -> bool | None:
+        """None flags invalid stored state for correction without changing it."""
+        value = getattr(self, "_clip_dewpoint_to_tmin", True)
+        return value if isinstance(value, bool) else None
+
+    @clip_dewpoint_to_tmin.setter
+    @nodb_setter
+    def clip_dewpoint_to_tmin(self, value: bool) -> None:
+        if not isinstance(value, bool):
+            raise ValueError("Choose whether to clip dew point to Tmin.")
+        self._clip_dewpoint_to_tmin = value
+
+    @property
     def use_gridmet_wind_when_applicable(self) -> bool:
         return getattr(self, '_use_gridmet_wind_when_applicable', True)
 

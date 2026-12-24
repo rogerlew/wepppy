@@ -130,6 +130,7 @@ class ClimateGridmetMultipleBuildService:
             adjust_mx_pt5=adjust_mx_pt5,
             silent_pass_observed_quality_guard=silent_pass_observed_quality_guard,
             randseed=randseed,
+            clip_dewpoint_to_tmin=inputs.clip_dewpoint_to_tmin if inputs else True,
         )
 
         climate_file = ClimateFile(_join(cli_dir, cli_fn))
@@ -386,6 +387,7 @@ class ClimateGridmetMultipleBuildService:
         adjust_mx_pt5: bool | None = None,
         silent_pass_observed_quality_guard: bool | None = None,
         randseed: int | None = None,
+        clip_dewpoint_to_tmin: bool = True,
     ) -> tuple[dict[Any, str], dict[Any, str], str, bool]:
         if adjust_mx_pt5 is None:
             adjust_mx_pt5 = climate.adjust_mx_pt5
@@ -420,6 +422,7 @@ class ClimateGridmetMultipleBuildService:
                         adjust_mx_pt5=adjust_mx_pt5,
                         silent_pass_observed_quality_guard=silent_pass_observed_quality_guard,
                         randseed=randseed,
+                        clip_dewpoint_to_tmin=clip_dewpoint_to_tmin,
                     )
                 )
 
@@ -445,6 +448,7 @@ class ClimateGridmetMultipleBuildService:
                     adjust_mx_pt5=adjust_mx_pt5,
                     silent_pass_observed_quality_guard=silent_pass_observed_quality_guard,
                     randseed=randseed,
+                    clip_dewpoint_to_tmin=clip_dewpoint_to_tmin,
                 )
             )
 

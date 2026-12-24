@@ -30,8 +30,11 @@ from tests.weppcloud.routes.pure_controls.shared_ui import (
     test_placeholder_only_controls_have_explicit_accessible_names,
     test_standalone_templates_include_lang_and_iframe_titles,
 )
+from tests.nodb.test_climate_catalog import climate_factory
 from tests.weppcloud.routes.pure_controls.climate import (
     climate,
+    test_climate_dewpoint_control,
+    test_climate_dewpoint_hidden_for_rust,
     test_climate_template_renders_catalog_station_and_build_contract,
     test_climate_template_keeps_spatial_options_for_dataset_switching,
     test_schema_v1_europe_preset_renders_exact_climate_radios,

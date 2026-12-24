@@ -140,3 +140,21 @@ Capture one effective value for the build and propagate it to all workers
 and retries. Recheck it before publishing Jimf outputs so a concurrent edit
 cannot produce mixed or stale results. A hidden or forged preference cannot
 alter a different generator's behavior.
+
+### gridMET build files
+
+Use the existing climate Browse and archive boundary. Point acquisition
+writes `climate/gridmet_<start>-<end>.parquet`. Interpolation writes
+`gridmet_observed_<series>_<start>-<end>.parquet` alongside NetCDF inputs
+and, on PRN routes, the matching PRN files. Keep the accepted watershed
+and hillslope text, scaling derivatives and `wepp_cli.parquet` in
+`climate/`. Rust generation records remain in `cligen-build-*/`.
+
+Like Daymet, retain working and failed point and Jimf interpolated
+attempts under `climate/gridmet-build-*/`, including available acquisition,
+PRN, CLI and diagnostic files. Revision attempts use
+`gridmet-build-revision-*/`. Inspect `build-status.json` for working or
+failed state. A successful publication removes the redundant staging copy.
+Preserve the existing centroid publication before a separate hillslope
+revision. A failed stage must leave the last accepted files at that
+stage intact. Include attempts and accepted files in project archives.

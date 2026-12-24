@@ -14,7 +14,7 @@ with verified files. This scaffold alone cannot close implementation.
 
 - [x] 2026-12-24 UTC. Traced both writers, the PRN converter and text consumers. Prepared ADR-0192 and the contract amendment.
 - [x] 2026-12-24 UTC. Both reviewers approved PR #887. Recorded the checkpoint and accepted all recommendations.
-- [ ] Implement and test acquisition, state, UI and text replacement.
+- [x] 2026-12-24 UTC. Implemented and exercised both writers, clipping, persistence and UI.
 - [ ] Verify generated artifacts and run focused gates.
 - [ ] Run the broader WEPPpy suite and record the receipt before closeout.
 
@@ -25,12 +25,23 @@ changes temperatures to rounded Fahrenheit in place. PRN has no humidity
 column. Comparing acquired data only with generated v2 misses an upstream
 floor because both can contain the same incorrect value.
 
+Jimf interpolated workers previously wrote directly into the active directory.
+The metadata comparison alone could not protect the files. SNOTEL supplies
+row numbers for its gridMET radiation and dew point overlays, so the current
+date matcher ignores them. Preserve that behavior under ADR-0192.
+
 ## Decision Log
 
 On 2026-12-24 UTC the operator requested a checked Jimf option with a
 seasonal ET hint. Use the original gridMET °C minimum for compatibility.
 The operator assigned broader testing to implementation. Earlier experiments
 predating the checkbox cannot satisfy the verification gates.
+
+Use the existing Daymet pattern to retain failed attempts and publish
+copies only after the locked snapshot comparison. Keep the separate
+centroid and revision commit boundaries. The two reviewers confirmed the
+checkpoint ancestry and the producer reviewer cleared the added retention
+and readback coverage at 15:25 UTC.
 
 ## Context and Orientation
 
@@ -120,5 +131,6 @@ producers and consumers together if legacy behavior or raw data regress.
 
 ## Outcomes & Retrospective
 
-Only the design is prepared. Record the implementation revision, UI and
-file evidence, broader run and remaining limitations here and in the tracker.
+The first six producer regressions reproduced the floor. Real project
+tests now cover Jimf rebuilds, revision and stale workers. Chromium exercised
+the actual rendered checkbox. Focused and broader suites remain open.

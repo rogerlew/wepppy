@@ -348,6 +348,43 @@ var Climate = (function () {
             climate.pushResponseStacktrace(climate, toResponsePayload(http, error));
         }
 
+        var dewpoint = formElement.querySelector("#checkbox_clip_dewpoint_to_tmin");
+        var savingDewpoint = false;
+
+        function updateDewpoint(mode) {
+            if (!dewpoint) { return; }
+            var eligible = Number(mode) === 11;
+            formElement.querySelector("#climate_dewpoint_section").hidden = !eligible;
+            dewpoint.disabled = !eligible || savingDewpoint || window.readonly === true;
+        }
+
+        function saveDewpoint() {
+            if (dewpoint.disabled || savingDewpoint) { return; }
+            var state = dewpoint.checked;
+            savingDewpoint = true;
+            dewpoint.disabled = true;
+            http.postJson(url_for_run("tasks/set_clip_dewpoint_to_tmin/"), { state: state }, { form: formElement })
+                .then(function () {
+                    dewpoint.defaultChecked = state;
+                    dewpoint.removeAttribute("aria-invalid");
+                    var error = formElement.querySelector("#checkbox_clip_dewpoint_to_tmin_error");
+                    if (error) {
+                        error.hidden = true;
+                        dewpoint.setAttribute("aria-describedby", "checkbox_clip_dewpoint_to_tmin_help");
+                    }
+                    statusAdapter.text("Dew point setting saved for the next climate build.");
+                })
+                .catch(function (error) {
+                    dewpoint.checked = dewpoint.defaultChecked;
+                    statusAdapter.text("Could not save the dew point setting. Try again.");
+                    handleError(error);
+                })
+                .finally(function () {
+                    savingDewpoint = false;
+                    updateDewpoint(climate.modeHiddenInput.value);
+                });
+        }
+
         function resetCompletionSeen() {
             climate._completion_seen = false;
         }
@@ -807,6 +844,7 @@ var Climate = (function () {
             if (climate.datasetRadios && climate.datasetRadios.length > 0) {
                 setRadioValue(climate.datasetRadios, dataset.catalog_id);
             }
+            updateDewpoint(dataset.climate_mode);
             climate.updateDatasetMessage(dataset);
             climate.updateSectionVisibility(dataset);
             climate.updateBuildButtonVisibility(dataset);
@@ -1233,6 +1271,10 @@ var Climate = (function () {
         };
 
         climate.build = function () {
+            if (savingDewpoint && Number(climate.modeHiddenInput.value) === 11) {
+                statusAdapter.text("Wait for the dew point setting to save, then build climate.");
+                return;
+            }
             if (!climate._statusStreamHandle) {
                 climate.attachStatusStream({ autoConnect: false });
             }
@@ -1243,6 +1285,7 @@ var Climate = (function () {
             climate.reset_panel_state(climate, { taskMessage: taskMsg });
 
             var payload = climate.mergeYearBoundsPayload(forms.serializeForm(formElement, { format: "json" }));
+            delete payload.checkbox_clip_dewpoint_to_tmin;
             climate.events.emit("climate:build:started", { payload: payload });
 
             http.postJsonWithSessionToken(
@@ -1414,6 +1457,7 @@ var Climate = (function () {
             if (climate.modeHiddenInput) {
                 climate.modeHiddenInput.value = parsedMode !== null && !Number.isNaN(parsedMode) ? String(parsedMode) : "";
             }
+            updateDewpoint(parsedMode);
             climate.setCatalogMode(climate.datasetId, parsedMode)
                 .then(function () {
                     climate.viewStationMonthlies();
@@ -1497,6 +1541,8 @@ var Climate = (function () {
                 var checked = matched ? matched.checked : false;
                 climate.set_use_gridmet_wind_when_applicable(checked);
             }));
+
+            climate._delegates.push(dom.delegate(formElement, "change", '[data-climate-action="clip-dewpoint-to-tmin"]', saveDewpoint));
 
             climate._delegates.push(dom.delegate(formElement, "change", "[data-climate-action=\"adjust-mx-pt5\"]", function (event, matched) {
                 event.preventDefault();

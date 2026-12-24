@@ -18,7 +18,7 @@ from tests.rq.test_project_rq_archive import archive_rq_environment
 from tests.nodb.test_climate_catalog import climate_factory
 from tests.nodb.test_single_input_artifacts import _prepare_independent_sources
 from wepppy.cligen_selection import project_selection
-from wepppy.climates.cligen import rust_adapter
+from wepppy.climates.cligen import ClimateFile, rust_adapter
 from wepppy.climates.cligen.rust_release import RELEASE_ID
 from wepppy.climates.gridmet import gridmet_singlelocation_client
 from wepppy.nodb.core.climate import Climate, ClimateMode
@@ -34,9 +34,11 @@ def _project(climate_factory, monkeypatch, policy, mode):
     monkeypatch.setenv("WEPPCLOUD_DEPLOYMENT_PROFILE", "test")
     climate = climate_factory(cligen_db="2015")
     path = Path(climate.wd) / "0.cfg"
-    with path.open("a") as config:
-        config.write(f'cligen_binary = "{RELEASE_ID}"\ncligen_observed_input = "{policy}"\n'
-                     '[config]\nflattened = true\nschema_version = 1\nresolver_version = 1\n')
+    if policy is not None:
+        selection = ('cligen_binary = "cligen532"\n' if policy == "jimf" else
+                     f'cligen_binary = "{RELEASE_ID}"\ncligen_observed_input = "{policy}"\n')
+        with path.open("a") as config:
+            config.write(selection + '[config]\nflattened = true\nschema_version = 1\nresolver_version = 1\n')
     with climate.locked():
         climate._climatestation = "or354811"
         climate._climate_mode = mode
@@ -75,7 +77,11 @@ def _gridmet():
 ])
 def test_project_to_model(climate_factory, monkeypatch, mode, policy, route):
     climate = _project(climate_factory, monkeypatch, policy, mode)
-    monkeypatch.setattr(gridmet_singlelocation_client, "_request_point", lambda *a, **k: _gridmet())
+    climate.clip_dewpoint_to_tmin = False
+    assert not climate.uses_jimf_cligen
+    source = _gridmet()
+    source["rmax(%)"][0] = 60.0  # Dry day with TD below Tmin.
+    monkeypatch.setattr(gridmet_singlelocation_client, "_request_point", lambda *a, **k: source)
     if route == "scaled":
         from wepppy.nodb.core.climate import ClimatePrecipScalingMode
 
@@ -98,6 +104,7 @@ def test_project_to_model(climate_factory, monkeypatch, mode, policy, route):
     assert receipt["active_sha256"][active.name] == rust_adapter.digest(active)
     report = pq.read_table(directory / "wepp_cli.parquet")
     assert b"wepppy_cli_source" in report.schema.metadata
+    np.testing.assert_array_equal(report["tdew"], ClimateFile(str(active)).as_dataframe().tdew)
     if route == "scaled":
         assert active.name.startswith("scale_") and active.read_bytes() != (series / "weather.cli").read_bytes()
     if route in ("scaled", "parquet"):
@@ -105,8 +112,14 @@ def test_project_to_model(climate_factory, monkeypatch, mode, policy, route):
         assert v2.num_rows == report.num_rows == 731
         assert v2["precip_mm"][0].as_py() == 2.015
         assert v2["rhmin_pct"][0].as_py() == 35.1
+        assert v2["rhmax_pct"][0].as_py() == 60.0
+        td = v2["tdew_c"][0].as_py()
+        assert td < v2["tmin_c"][0].as_py()
+        assert ClimateFile(str(active)).as_dataframe().iloc[0].tdew == pytest.approx(td, abs=0.051)
     elif route == "prn":
         assert (series / "daily.prn").is_file()
+        original_min = source["tmmn(K)"][0] - 273.15
+        assert ClimateFile(str(active)).as_dataframe().iloc[0].tdew == pytest.approx(original_min, abs=0.051)
     _run_wepp(climate, monkeypatch)
 
 
@@ -437,12 +450,16 @@ def test_exhaustion_project_policy(climate_factory, monkeypatch, policy):
     assert Climate.load_detached(climate.wd).observed_quality_guard_summary_warning
 
 
-def test_revised_hill_uses_parent_station(climate_factory, monkeypatch):
+@pytest.mark.parametrize("policy,clip", [("parquet", True), ("jimf", True), ("jimf", False)])
+def test_revised_hill_uses_parent_station(climate_factory, monkeypatch, policy, clip):
     from wepppy.nodb.core import climate_build_helpers as helpers
     from wepppy.nodb.core.climate import ClimateSpatialMode
 
-    climate = _project(climate_factory, monkeypatch, "parquet", ClimateMode.GridMetPRISM)
-    monkeypatch.setattr(gridmet_singlelocation_client, "_request_point", lambda *a, **k: _gridmet())
+    climate = _project(climate_factory, monkeypatch, policy, ClimateMode.GridMetPRISM)
+    climate.clip_dewpoint_to_tmin = clip
+    source = _gridmet()
+    source["rmax(%)"][0] = 60.
+    monkeypatch.setattr(gridmet_singlelocation_client, "_request_point", lambda *a, **k: source)
     with climate.locked():
         climate._climate_spatialmode = ClimateSpatialMode.Multiple
     climate.watershed_instance.centroid_hillslope_iter = lambda: iter([("101", (-116, 46))])
@@ -457,12 +474,20 @@ def test_revised_hill_uses_parent_station(climate_factory, monkeypatch):
     monkeypatch.setattr(helpers, "request_catalog_refresh", lambda *a: None)
     climate.build()
     root = Path(climate.cli_dir)
-    assert climate.sub_par_fns == {"101": climate.par_fn}
+    if policy == "parquet":
+        assert climate.sub_par_fns == {"101": climate.par_fn}
     assert (root / climate.par_fn).is_file()
     hill = root / climate.sub_cli_fns["101"]
     assert hill.read_bytes() != Path(climate.cli_path).read_bytes()
-    receipt, = root.glob("cligen-build-*/build-status.json")
-    assert json.loads(receipt.read_bytes())["active_sha256"][hill.name] == rust_adapter.digest(hill)
+    centroid_td = ClimateFile(climate.cli_path).as_dataframe().tdew
+    np.testing.assert_array_equal(ClimateFile(str(hill)).as_dataframe().tdew, centroid_td)
+    if policy == "parquet":
+        receipt, = root.glob("cligen-build-*/build-status.json")
+        assert json.loads(receipt.read_bytes())["active_sha256"][hill.name] == rust_adapter.digest(hill)
+    elif clip:
+        assert centroid_td.iloc[0] == pytest.approx(2.35, abs=0.051)
+    else:
+        assert centroid_td.iloc[0] < 2.
 
 
 def test_rust_managed_mount_skips_legacy_detach(climate_factory, monkeypatch):
@@ -556,3 +581,128 @@ def test_prism800m_reaches_wepp(prism_project, monkeypatch):
         climate._climate_spatialmode = ClimateSpatialMode.Single
     climate.build()
     _assert_model_route(climate, monkeypatch, "parquet")
+
+
+@pytest.mark.parametrize("policy", [None, "jimf"])
+def test_jimf_dewpoint_rebuild(climate_factory, monkeypatch, policy, archive_rq_environment):
+    from wepppy.nodb.core.climate import ClimatePrecipScalingMode
+
+    climate = _project(climate_factory, monkeypatch, policy, ClimateMode.GridMetPRISM)
+    assert climate.uses_jimf_cligen
+    data = _gridmet()
+    for key, value in [("tmmn(K)", 276.879), ("tmmx(K)", 286.04), ("rmin(%)", 30.13), ("rmax(%)", 86.9)]:
+        data[key][0] = value
+    monkeypatch.setattr(gridmet_singlelocation_client, "_request_point", lambda *a, **k: data)
+    with climate.locked():
+        climate._precip_scaling_mode = ClimatePrecipScalingMode.Scalar
+        climate._precip_scale_factor = 1.3
+    climate.build()
+    directory = Path(climate.cli_dir)
+    active = Path(climate.cli_path)
+    assert active.name.startswith("scale_")
+    previous = active.read_bytes()
+    prn = (directory / "ws.prn").read_bytes()
+    clipped = ClimateFile(str(active)).as_dataframe()
+    assert clipped.iloc[0].tdew == 3.7
+    climate.clip_dewpoint_to_tmin = True
+    climate.build()
+    assert active.read_bytes() == previous
+    climate.clip_dewpoint_to_tmin = False
+    assert active.read_bytes() == previous
+    assert Climate.load_detached(climate.wd).clip_dewpoint_to_tmin is False
+    climate.build()
+    assert (directory / "ws.prn").read_bytes() == prn
+    raw = ClimateFile(str(active)).as_dataframe()
+    assert raw.iloc[0].tdew == 0.7
+    pd.testing.assert_frame_equal(raw.drop(columns="tdew"), clipped.drop(columns="tdew"))
+    np.testing.assert_array_equal(pq.read_table(directory / "wepp_cli.parquet")["tdew"], raw.tdew)
+    _run_wepp(climate, monkeypatch)
+
+    project, _, _, _ = archive_rq_environment
+    monkeypatch.setattr(project, "get_wd", lambda _: climate.wd)
+    project.archive_rq("demo", comment="Jimf gridMET")
+    archive, = Path(climate.wd, "archives").glob("*.zip")
+    accepted = active.read_bytes()
+    active.write_bytes(b"edited")
+    climate.clip_dewpoint_to_tmin = True
+    project.restore_archive_rq("demo", archive.name)
+    assert active.read_bytes() == accepted
+    assert Climate.load_detached(climate.wd).clip_dewpoint_to_tmin is False
+
+
+def test_jimf_dewpoint_interpolated_workers_and_stale_edit(
+    climate_factory, monkeypatch, load_run_browse, archive_rq_environment,
+):
+    import zipfile
+
+    from wepppy.nodb.core.climate import ClimateSpatialMode
+    from wepppy.nodb.core.climate_gridmet_multiple_build_service import ClimateGridmetMultipleBuildService as Service
+
+    climate = _project(climate_factory, monkeypatch, None, ClimateMode.GridMetPRISM)
+    with climate.locked():
+        climate._climate_spatialmode = ClimateSpatialMode.MultipleInterpolated
+    climate.clip_dewpoint_to_tmin = False
+    climate = Climate.getInstance(climate.wd)
+    climate.ron_instance.extent = [-116.1, 45.9, -115.9, 46.1]
+    watershed = climate.watershed_instance
+    watershed.centroid = (-116, 46)
+    watershed.centroid_hillslope_iter = lambda: iter([("101", watershed.centroid)])
+    watershed.hillslope_centroid_lnglat = lambda _: watershed.centroid
+    monkeypatch.setenv("WEPPPY_NCPU", "2")
+    monkeypatch.setattr("wepppy.nodb.core.climate.NCPU", 2)
+    monkeypatch.setattr(Service, "_retrieve_gridmet_netcdfs", lambda *a, **k: None)
+    data = _gridmet()
+    del data["yyyy-mm-dd"]
+    data["tmmn(degc)"] = np.asarray(data.pop("tmmn(K)")) - 273.15
+    data["tmmx(degc)"] = np.asarray(data.pop("tmmx(K)")) - 273.15
+    data["rmax(%)"][0] = 60.0
+    grid = {name: np.tile(values, (5, 5, 1)) for name, values in data.items()}
+    offset = np.arange(-2., 3.)
+    monkeypatch.setattr(Service, "_load_raw_gridmet_data", lambda *a, **k: (grid, offset - 116, offset + 46))
+    climate.build()
+    root = Path(climate.cli_dir)
+    files = [Path(climate.cli_path), root / climate.sub_cli_fns["101"]]
+    for path in files:
+        assert ClimateFile(str(path)).as_dataframe().iloc[0].tdew < 2.0
+    files.append(root / "wepp_cli.parquet")
+    accepted = [path.read_bytes() for path in files]
+    climate.clip_dewpoint_to_tmin = True
+    build = Service.build
+
+    def edit_after_collection(self, controller, **kwargs):
+        result = build(self, controller, **kwargs)
+        stage = Path(kwargs["inputs"].cli_dir)
+        assert json.loads((stage / "build-status.json").read_bytes())["state"] == "working"
+        for path in files[:2]:
+            assert ClimateFile(str(stage / path.name)).as_dataframe().iloc[0].tdew == pytest.approx(2.35, abs=0.051)
+        controller.clip_dewpoint_to_tmin = False
+        return result
+
+    monkeypatch.setattr(Service, "build", edit_after_collection)
+    with pytest.raises(RuntimeError, match="superseded"):
+        climate.build()
+    assert [path.read_bytes() for path in files] == accepted
+
+    failed, = root.glob("gridmet-build-*")
+    status = failed / "build-status.json"
+    assert json.loads(status.read_bytes())["state"] == "failed"
+    acquisition = failed / "gridmet_observed_101_2019-2020.parquet"
+    assert pd.read_parquet(acquisition)["tdew(degc)"].iloc[0] < 2.
+    records = {path: path.read_bytes() for path in [status, acquisition, failed / files[1].name, *files]}
+    browse = load_run_browse({"demo": Path(climate.wd)}, SITE_PREFIX="/weppcloud")
+    with TestClient(browse.create_app()) as client:
+        for path, expected in records.items():
+            relative = path.relative_to(climate.wd)
+            response = client.get(f"/weppcloud/runs/demo/cfg/browse/{relative}?download")
+            assert response.status_code == 200 and response.content == expected
+    project, _, _, _ = archive_rq_environment
+    monkeypatch.setattr(project, "get_wd", lambda _: climate.wd)
+    project.archive_rq("demo", comment="Failed gridMET attempt")
+    archive, = Path(climate.wd, "archives").glob("*.zip")
+    with zipfile.ZipFile(archive) as content:
+        for path, expected in records.items():
+            assert content.read(path.relative_to(climate.wd).as_posix()) == expected
+            path.unlink()
+    project.restore_archive_rq("demo", archive.name)
+    for path, expected in records.items():
+        assert path.read_bytes() == expected
