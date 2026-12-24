@@ -1,4 +1,4 @@
-Active 2026-12-24 UTC — [Delineation and Hillslope Statistics](docs/work-packages/20261224_delineation_and_hillslope_statistics/package.md). Retry missing map files after completion and summarize hillslopes and OFEs.
+Closed 2026-12-24 UTC — [Delineation and Hillslope Statistics](docs/work-packages/20261224_delineation_and_hillslope_statistics/package.md). Forest checks passed. [PR #890](https://github.com/rogerlew/wepppy/pull/890) open. Rollout pending.
 
 Closed 2026-12-23 UTC — [More menu readiness](docs/work-packages/20261223_more_menu_readiness/package.md). Forest behavior verified. All 14 themes reviewed. Rollout pending.
 

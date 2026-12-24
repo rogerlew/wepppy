@@ -1,6 +1,10 @@
 # Delineation map recovery and Hillslope Statistics
 
-Opened 2026-12-24 16:37 UTC. WEPPcloud project users need to see the finished map without a manual reload and understand the hillslopes produced by watershed abstraction. The controller and watershed report maintainers own this work. See the [tracker](tracker.md), [ExecPlan](prompts/active/implementation.md) and [decision](artifacts/20261224_contract_decision.md).
+Closed 2026-12-24 18:01 UTC. Opened 2026-12-24 16:37 UTC. WEPPcloud project users need to see the finished map without a manual reload and understand the hillslopes produced by watershed abstraction. The controller and watershed report maintainers own this work. See the [tracker](tracker.md), [ExecPlan](prompts/completed/implementation.md) and [decision](artifacts/20261224_contract_decision.md).
+
+## Outcome
+
+[PR #890](https://github.com/rogerlew/wepppy/pull/890) includes bounded map recovery and Hillslope Statistics. Forest validation passed on the candidate branch. See the [review and screenshot](artifacts/20261224_correctness_review.md) and the [validation record](tracker.md#validation). No production change was made.
 
 ## Evidence and scope
 
