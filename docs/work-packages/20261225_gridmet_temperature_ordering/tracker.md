@@ -4,7 +4,7 @@ All times UTC on 2026-12-26.
 
 - 06:05 — Started from master 00d3f8760 after confirming both failure modes.
 - 06:07 — Documented the [forcing contract](../../schemas/cligen-executable-selection-contract.md#gridmet-temperature-ordering)
-  and the [execution plan](prompts/active/implementation.md).
+  and the [execution plan](prompts/completed/implementation.md).
 - 06:08 — Two independent approvals. Contract ancestor `3f06615f2defd8e32f20745e93f26fcfb2c43e5c`.
 - 06:09 — Reproduced eight failures. Wired the same helper into PRN,
   mapped and DEP replacement. The first focused run passed all 31 cases.
@@ -23,7 +23,10 @@ All times UTC on 2026-12-26.
 - 06:23 — All 81 producer, helper, interpolation and replay tests passed
   with the stronger original Tmin test, receipt `964833cfff574927867f561e9c4a21e5`.
   Docs lint, ADR metadata and broad exception gates passed.
-- Pending — Finish regression gates, publish branch, merge and verify ancestry.
+- 06:24 — Pushed 2c91d4e08 and opened [PR 894](https://github.com/rogerlew/wepppy/pull/894).
+- 06:43 — Repeated all affected suites together. 1,041 passed and 26 skipped. Receipt `650ed797011b4eb28de208caf8c64b35`.
+- 07:22 — Sampled broad suite passed with 15,136 passed, 328 skipped and 1,154 deselected. Receipt `41c8d5b9401e41439bc893125e7d067e`.
+- 07:22 — All nine PR checks passed. The [verified merge](artifacts/wepppy-receipt.json) at 59190f22e has the same tree as the tested candidate.
 
 ## Validation environment
 
