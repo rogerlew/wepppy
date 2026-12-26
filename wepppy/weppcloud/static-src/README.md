@@ -27,6 +27,10 @@ Common host-side commands (from repo root):
 - `wctl run-npm test`
 - `wctl run-npm smoke`
 
+## MD to HTML
+
+Ship the pinned comrak-wasm loader, adjacent binary and license together under `vendor/comrak-wasm/`. Serve the binary as `application/wasm`. After changing the pin, refresh dependencies before building. If the converter cannot load, check both static responses and restore the matching bundle. The page has no server fallback. See the [processing contract](../../../docs/ui-docs/contracts/interfaces-utilities.md#md-to-html).
+
 ## Local Development
 1. Install Node 20 or newer.
 2. From `wepppy/weppcloud/static-src` run `npm install --legacy-peer-deps` (only needed after dependency changes).

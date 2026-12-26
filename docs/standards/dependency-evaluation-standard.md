@@ -42,6 +42,7 @@ When a dependency is promoted with performance or capability claims: treat marke
 
 | Date | Dependency | Outcome | Evidence |
 |------|------------|---------|----------|
+| 2026-12 | comrak-wasm 0.0.13 | Accept for local MD to HTML rendering with fixed safe options | [Dependency and build evidence](../work-packages/20261226_local_md_html/artifacts/dependency.md) |
 | 2026-12 | Auth0 jwt-decode 4.0.0 | Accept for offline public inspection of JWT header and payload | [Dependency and build evidence](../work-packages/20261204_interfaces_utilities/artifacts/jwt-dependency.md) |
 | 2026-11 | Comrak via comrak-ext 0.2.8 | accept compatibility candidate for shared Markdown rendering and reviewed Python extensions | `docs/work-packages/20261120_comrak_markdown_migration/artifacts/20261120_dependency_evaluation.md` |
 | 2026-11 | MapLibre GL JS 5.24.1 (existing landing dependency) | reuse local lazy underlay; browser/security gates recorded in completed package | `docs/work-packages/20261116_weppcloud_forest_service_basemap/artifacts/renderer_evaluation.md` |

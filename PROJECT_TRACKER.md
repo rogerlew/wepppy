@@ -1,3 +1,5 @@
+Verified locally — [Private Markdown conversion](docs/work-packages/20261226_local_md_html/package.md).
+
 Closed 2026-12-26 UTC — [gridMET temperature ordering](docs/work-packages/20261225_gridmet_temperature_ordering/package.md). [PR #894](https://github.com/rogerlew/wepppy/pull/894) merged. Verified both CLIGEN routes and 6,210 days of WEPP output. No deployment.
 
 Closed 2026-12-26 UTC — [PRISM hillslope 25](docs/work-packages/20261225_prism_p25/package.md). [PR #892](https://github.com/rogerlew/wepppy/pull/892) merged. Verified 61 prepared climates and a fresh WEPP run. No deployment or archive rewrite.
