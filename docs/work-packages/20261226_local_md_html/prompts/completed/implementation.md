@@ -2,14 +2,14 @@
 
 ## Purpose and context
 
-A visitor to /weppcloud/utilities/md-to-html/ should be able to disconnect after the converter is ready, convert Markdown and copy HTML. The current page posts to Flask. Keep direct API clients working and remove the page's connection to the endpoint.
+A visitor to /weppcloud/utilities/md-to-html/ should be able to disconnect after the converter is ready, convert Markdown and copy HTML. The starting page posted to Flask. Keep direct API clients working and remove the page's connection to the endpoint.
 
 ## Progress
 
 - [x] 2026-12-26 17:00 UTC. Scoped the change and prepared the contract.
 - [x] 2026-12-26 17:01 UTC. Committed the independent reviews and contract.
 - [x] 2026-12-26 17:06 UTC. Wired the browser and validated the built distribution.
-- [ ] Record independent final reviews and local results.
+- [x] 2026-12-26 17:08 UTC. Recorded passing independent reviews and local results.
 
 ## Surprises & Discoveries
 
@@ -33,6 +33,8 @@ WebAssembly runs compiled Rust in the browser. Initialize comrak-wasm 0.0.13 wit
 
 ## Outcomes & Retrospective
 
-Pending local execution.
+The implementation at 43f19f4d0 passed four browser cases in each local session, six exact comparisons against Python at both widths, the frontend suite and 13 API cases. The shared test image lacked prerequisites for broad pytest. See the [tracker](../../tracker.md) for evidence and limitations. No deployment.
 
 Created 2026-12-26 UTC to separate browser processing from API compatibility.
+
+Updated 2026-12-26 17:08 UTC to record local outcomes and close the plan.
