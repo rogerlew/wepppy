@@ -1,4 +1,4 @@
-Active 2026-12-26 UTC — [PRISM hillslope 25](docs/work-packages/20261225_prism_p25/package.md). Verified all 61 prepared files and the hillslope 25 WEPP run. Regression gates in progress.
+Closed 2026-12-26 UTC — [PRISM hillslope 25](docs/work-packages/20261225_prism_p25/package.md). [PR #892](https://github.com/rogerlew/wepppy/pull/892) merged. Verified 61 prepared climates and a fresh WEPP run. No deployment or archive rewrite.
 
 Closed 2026-12-24 UTC — [Delineation and Hillslope Statistics](docs/work-packages/20261224_delineation_and_hillslope_statistics/package.md). Forest checks passed. [PR #890](https://github.com/rogerlew/wepppy/pull/890) open. Rollout pending.
 
