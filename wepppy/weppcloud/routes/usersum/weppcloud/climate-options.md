@@ -80,7 +80,8 @@ If you want the shortest defensible answer instead of a full option review:
 
 **Notes**
 - Marked RAP-compatible in the current catalog.
-- In **Multiple** mode, PRISM revision generates per-hillslope climate files.
+- In **Multiple** mode, WEPP uses a separate climate file for each hillslope. If the PRISM adjustment would put a daily low above the high, WEPPcloud sets both to their average before rounding.
+- If an older climate file has a daily low above the high, save a copy of the project before rebuilding the climate and rerunning WEPP. Rebuilding a stochastic climate can change the weather sequence.
 
 ## Observed DAYMET (GRIDMET wind)
 

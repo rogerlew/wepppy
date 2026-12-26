@@ -22,6 +22,19 @@ The `wepppy.climates` package integrates diverse climate data sources into a uni
 - **Climate revisions** adjusting stochastic climates with PRISM monthly normals or observed data
 - **Unified output** to WEPP `.cli` (Climate) and `.prn` (PRiNted input) formats, plus Parquet archives for analysis
 
+## Hillslope climate files
+
+Use string TOPAZ IDs for both `sub_cli_fns` and `sub_par_fns` when building
+the maps. Parquet can supply integer IDs. Climate lookups use the same string
+keys before and after NoDb serialization. An integer key can silently select
+the watershed file during immediate WEPP preparation.
+
+To check a Multiple build, translate the TOPAZ ID to the WEPP hillslope ID
+and compare the mapped file in `climate/` with `wepp/runs/p<ID>.cli` after
+preparation. Check daily extrema against the [PRISM temperature contract](../../docs/schemas/prism-spatialization-temperature-contract.md).
+The native writer counts corrections before rounding, so the count can
+exceed the number of visibly inverted pairs in a legacy file.
+
 ## GridMET queue behavior
 
 Point requests for daily precipitation, supplemental wind and full weather histories automatically try public THREDDS when the primary point service exhausts its retries. Both paths return the same daily columns and units.

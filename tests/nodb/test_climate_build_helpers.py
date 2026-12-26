@@ -1163,3 +1163,39 @@ def test_gridmet_supplements_keep_original_celsius_floor(tmp_path, monkeypatch):
         SimpleNamespace(climate_daily_temp_ds="gridmet"), cli, str(tmp_path), "wepp.cli", 0, 0, 1990, 1990
     )
     assert cli.as_dataframe().tdew.iloc[:3].tolist() == [4., 4., 5.]
+
+
+def test_multiple_climate_file_maps_use_persisted_ids_before_reload(tmp_path, monkeypatch):
+    """Keep integer IDs for worker calls, but publish file maps keyed like Climate.sub_summary."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    from wepppy.nodb.core import climate_gridmet_multiple_build_service as gridmet
+
+    climate = _ClimateStub(tmp_path)
+    watershed = climate.watershed_instance
+    watershed._coords = {143: (-115.59, 44.78)}
+    directory = str(tmp_path)
+    (tmp_path / "-115.59x44.78.cli").touch()
+    dep = helper_module._build_depnexrad_hillslope_files(climate, watershed, directory, 2001, 2002)
+
+    def generate(*args, **kwargs):
+        return args[1] if args else None
+
+    with ThreadPoolExecutor(max_workers=1) as executor:
+        _, mod_par, mod_cli = helper_module._submit_mod_build_futures(
+            climate, executor, generate, watershed, "station", 2, directory, None,
+        )
+        monkeypatch.setattr(helper_module, "build_observed_daymet_interpolated", generate)
+        futures, day_par, day_cli, _ = helper_module._submit_daymet_futures(
+            climate, executor, watershed, None, *watershed.centroid, 2001, 2002, directory, None, None,
+        )
+        assert [future.result() for future in futures] == [143, "ws"]
+
+    monkeypatch.setattr(gridmet, "ProcessPoolExecutor", ThreadPoolExecutor)
+    grid_par, grid_cli, _, _ = gridmet.ClimateGridmetMultipleBuildService()._build_interpolated_cli_files(
+        climate=climate, watershed=watershed, cligen=None, ws_lng=-120.5, ws_lat=45.5,
+        start_year=2001, end_year=2002, cli_dir=directory,
+        build_observed_gridmet_interpolated_fn=generate, ncpu=1,
+    )
+    for parameters, files in (dep, (mod_par, mod_cli), (day_par, day_cli), (grid_par, grid_cli)):
+        assert parameters.keys() == files.keys() == {"143"}
