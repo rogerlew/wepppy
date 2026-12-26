@@ -92,6 +92,23 @@ active products, with separate raw and derivative identities. Verify existing
 the selected text. Test restoration with the program absent, stale jobs,
 bad metadata, timeouts, partial output, access denial and conflicting edits.
 
+## gridMET temperature ordering
+
+[ADR-0193](../adrs/ADR-0193-gridmet-temperature-ordering.md) accepted.
+Implementation pending.
+
+For point and interpolated gridMET, correct derived daily temperatures
+before whole-Fahrenheit PRN conversion or mapped forcing submission.
+Apply the same rule when replacing both temperatures from gridMET in
+DEP NEXRAD text. For each finite pair with Tmax < Tmin, set both to
+Tmax/2 + Tmin/2 in °C. Log the series and corrected day count for each
+affected output. Leave ordered and equal pairs unchanged. Preserve
+existing nonfinite and missing-data handling.
+
+Keep original acquisition and interpolated Parquet values, including
+the original Tmin used by the dew point rules below. Keep NetCDF,
+other fields, generator selection, rounding and PRISM validation unchanged.
+
 ## gridMET dew point
 
 [Locally verified](../work-packages/20261224_gridmet_dewpoint/artifacts/verification.md). [ADR-0192](../adrs/ADR-0192-gridmet-dewpoint.md)
