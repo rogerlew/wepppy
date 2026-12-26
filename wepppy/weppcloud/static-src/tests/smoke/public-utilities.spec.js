@@ -98,6 +98,93 @@ for (const viewport of [{width: 1440, height: 900}, {width: 390, height: 844}, {
   });
 }
 
+test("Markdown stays local and renders safe HTML online and offline", async ({page, context}) => {
+  const requests = [];
+  const logs = [];
+  page.on("console", message => logs.push(message.text()));
+  await page.goto(root + "md-to-html/");
+  const convert = page.getByRole("button", {name:"Convert", exact:true});
+  await expect(convert).toBeEnabled();
+  const credit = page.getByRole("link", {name:"comrak-wasm"});
+  await expect(credit).toHaveAttribute("href", "https://github.com/jeremy-code/comrak-wasm");
+  await expect(credit).toHaveAttribute("rel", /noreferrer/);
+  await expect(page.locator("#input")).toHaveAttribute("spellcheck", "false");
+  await expect(page.locator("#copy-source")).toBeDisabled();
+  await expect(page.locator("#preview")).toBeEmpty();
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  const sentinel = "private-🌿-notes";
+  const text = sentinel + " {{ runid }}\n\n- [x] ~~done~~\n\nwww.example.org\n\n" +
+    "![Remote](https://example.invalid/pixel.png) ![Local](relative-image.png)\n\n" +
+    "<script>document.title = 'unexpected'</script>";
+  context.on("request", request => requests.push(request.url()));
+  for (const offline of [false, true]) {
+    await context.setOffline(offline);
+    await page.locator("#input").fill(text);
+    await convert.click();
+    await expect(page.locator("#preview")).toContainText(sentinel + " {{ runid }}");
+    await expect(page.locator("#preview")).toContainText("Remote Local");
+    await expect(page.locator("#preview img, #preview script")).toHaveCount(0);
+    await expect(page.locator("#preview del")).toHaveText("done");
+    await expect(page.locator("#preview input")).toBeChecked();
+    await expect(page.locator("#preview a")).toHaveAttribute("href", "http://www.example.org");
+    await expect(page.locator("#source")).toContainText("<!-- raw HTML omitted -->");
+    await expect(page.locator("#source")).toContainText('src="https://example.invalid/pixel.png"');
+    await page.locator("#copy-formatted").click();
+    await expect(page.locator("#status")).toHaveText("Copied to clipboard.");
+    await page.getByRole("tab", {name:"HTML source"}).click();
+    await page.locator("#copy-source").click();
+    const html = await page.locator("#source").textContent();
+    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(html);
+    await page.getByRole("tab", {name:"Preview"}).click();
+    await page.locator("#input").fill("Revised notes");
+    await expect(page.locator("#preview")).toBeEmpty();
+    await expect(page.locator("#source")).toBeEmpty();
+    await expect(page.locator("#copy-formatted")).toBeDisabled();
+    await expect(page.locator("#copy-source")).toBeDisabled();
+  }
+  expect(requests).toEqual([]);
+  expect(page.url()).toMatch(/\/utilities\/md-to-html\/$/);
+  expect(logs.join(" ")).not.toContain(sentinel);
+  expect(await page.evaluate(() => JSON.stringify([localStorage, sessionStorage]))).not.toContain(sentinel);
+});
+
+test("Markdown limits count UTF-8 bytes and allow recovery", async ({page}) => {
+  await page.goto(root + "md-to-html/");
+  const convert = page.getByRole("button", {name:"Convert",exact:true});
+  await convert.click();
+  await expect(page.locator("#status")).toHaveText("HTML ready.");
+  await expect(page.locator("#source")).toBeEmpty();
+  await page.locator("#input").fill("🌿".repeat(262145));
+  await convert.click();
+  await expect(page.locator("#status")).toContainText("Markdown exceeds 1 MiB");
+  await page.locator("#input").fill("&".repeat(210000));
+  await convert.click();
+  await expect(page.locator("#status")).toContainText("Rendered HTML exceeds 1 MiB");
+  await expect(page.locator("#copy-formatted")).toBeDisabled();
+  await page.locator("#input").fill("**Ready**");
+  await convert.click();
+  expect(await page.locator("#source").textContent()).toBe("<p><strong>Ready</strong></p>\n");
+});
+
+test("Markdown load failure keeps the editor available without upload", async ({page}) => {
+  const posts = [];
+  page.on("request", request => {
+    if (request.method() !== "POST") return;
+    if (request.url().endsWith("/api/auth/session-heartbeat") && !request.postData()) return;
+    posts.push(request.url());
+  });
+  await page.route("**/comrak_wasm_bg.wasm", route => route.abort());
+  await page.goto(root + "md-to-html/");
+  await expect(page.locator("#status")).toContainText("could not load");
+  await page.locator("#input").fill("Still editable");
+  await expect(page.locator("#status")).toContainText("could not load");
+  await expect(page.locator("#input")).toHaveValue("Still editable");
+  await expect(page.getByRole("button", {name:"Convert",exact:true})).toBeDisabled();
+  await expect(page.locator("#copy-source")).toBeDisabled();
+  await expect(page.getByRole("link", {name:"Interfaces",exact:true})).toBeVisible();
+  expect(posts).toEqual([]);
+});
+
 test("Public Utilities copies the same conversion into rich and plain editors", async ({page, context}) => {
   await context.grantPermissions(["clipboard-read","clipboard-write"]);
   let posts = 0;
@@ -108,12 +195,10 @@ test("Public Utilities copies the same conversion into rich and plain editors", 
   });
   await page.goto(root + "md-to-html/");
   await page.locator("#input").fill(markdown);
-  await page.waitForTimeout(300);
-  expect(posts).toBe(0);
-  const response = page.waitForResponse(r => r.url().endsWith("/convert"));
   await page.getByRole("button", {name:"Convert",exact:true}).click();
-  const {html} = await (await response).json();
-  await expect(page.locator("#source")).toHaveText(html, {useInnerText:false});
+  await expect(page.locator("#preview td").first()).toHaveText("Upper");
+  const html = await page.locator("#source").textContent();
+  expect(html).toContain("<p><strong>Field notes</strong></p>");
   await page.locator("#copy-formatted").click();
   await expect(page.locator("#status")).toHaveText("Copied to clipboard.");
   const item = await page.evaluate(async () => {
@@ -148,7 +233,7 @@ test("Public Utilities copies the same conversion into rich and plain editors", 
   await page.locator("#copy-source").click();
   await expect(page.locator("#status")).toContainText("copy it manually");
   await expect(page.locator("#source")).toHaveText(html);
-  expect(posts).toBe(1);
+  expect(posts).toBe(0);
   expect(images).toBe(0);
 });
 
@@ -172,25 +257,6 @@ test("Public Utilities discard superseded work and recover after invalid inputs"
   await expect(page.locator("#header")).toContainText("typ");
   await page.locator("#input").fill("");
   await expect(page.locator("#header")).toBeEmpty();
-
-  await page.goto(root + "md-to-html/");
-  let release;
-  const gate = new Promise(resolve => { release = resolve; });
-  await page.route("**/md-to-html/convert", async route => {
-    const result = await route.fetch();
-    await gate;
-    await route.fulfill({response:result});
-  });
-  await page.locator("#input").fill(markdown);
-  const sent = page.waitForRequest("**/md-to-html/convert");
-  await page.getByRole("button", {name:"Convert",exact:true}).click();
-  await sent;
-  await page.locator("#input").fill("Revised notes");
-  const delivered = page.waitForResponse("**/md-to-html/convert");
-  release();
-  await delivered;
-  await expect(page.locator("#source")).toBeEmpty();
-  await expect(page.locator("#copy-formatted")).toBeDisabled();
 
   await page.goto(root + "shapefile-converter/");
   await page.locator("#archive").setInputFiles(path.join(artifacts, "shape/known.zip"));

@@ -60,7 +60,7 @@ Use a single file picker for a zipped shapefile (`.zip`) or one GeoParquet file 
 
 ## MD to HTML
 
-Operator approved 2026-12-26. Implementation pending.
+Operator approved 2026-12-26. Implemented and [verified locally](../../work-packages/20261226_local_md_html/tracker.md) after checkpoint `ce2cfc6ce`. Deployment remains separate.
 
 Use the same Pure tab control as the JWT Decoder for **Preview** and **HTML source**. An underline and distinct surface identify the active tab. Left/Right, Home and End move focus and select a view. Switching views operates on the current result entirely in the browser.
 

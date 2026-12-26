@@ -1,13 +1,19 @@
 {% extends "utilities/layout.htm" %}
 {% from "controls/_pure_macros.html" import tabset %}
 {% block head_extras %}{{ super() }}<link rel="stylesheet" href="{{ static_url('css/markdown-theme.css') }}">{% endblock %}
-{% block notice %}When you choose <strong>Convert</strong>, WEPPcloud renders your Markdown on the server and keeps your source text out of application logs and response caches.{% endblock %}
+{% block notice %}
+  Your browser converts Markdown with
+  <a href="https://github.com/jeremy-code/comrak-wasm" target="_blank" rel="noopener noreferrer">comrak-wasm</a>.
+  WEPPcloud receives neither your Markdown nor the generated HTML.
+{% endblock %}
 {% block input %}
-<form method="post" action="{{ url_for('utilities.convert') }}" class="pure-form pure-form-stacked" id="convert-form">
+<div class="pure-form pure-form-stacked">
   <label for="input">Markdown</label>
-  <textarea id="input" class="wc-editor-textarea"></textarea>
-  <button class="pure-button">Convert</button>
-</form>
+  <textarea id="input" class="wc-editor-textarea" spellcheck="false" autocomplete="off"
+            autocorrect="off" autocapitalize="off"></textarea>
+  <button type="button" id="convert" class="pure-button" disabled>Convert</button>
+  <noscript>Enable JavaScript to convert Markdown in your browser.</noscript>
+</div>
 {% endblock %}
 {% block result %}
 {% set preview %}

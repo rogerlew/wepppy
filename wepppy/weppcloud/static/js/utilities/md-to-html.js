@@ -5,6 +5,9 @@ const input = get("input");
 const preview = get("preview");
 const source = get("source");
 const status = get("status");
+const convert = get("convert");
+const MAX_BYTES = 1_048_576;
+const encoder = new TextEncoder();
 let revision = 0;
 
 function invalidate() {
@@ -13,37 +16,58 @@ function invalidate() {
   source.textContent = "";
   get("copy-formatted").disabled = true;
   get("copy-source").disabled = true;
-  status.textContent = "";
+  if (!convert.disabled) status.textContent = "";
 }
 input.addEventListener("input", invalidate);
-get("convert-form").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  invalidate();
-  const submission = revision;
-  status.textContent = "Converting…";
+
+async function loadConverter() {
+  status.textContent = "Loading the converter…";
   try {
-    const response = await fetch(event.currentTarget.action, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({markdown: input.value}),
-      redirect: "error",
-    });
-    const result = await response.json();
-    if (submission !== revision) return;
-    if (!response.ok) throw new Error(result.error?.message || "Conversion failed.");
-    // A template is inert. Remove image elements before attaching the preview.
-    const template = document.createElement("template");
-    template.innerHTML = result.html;
-    for (const image of template.content.querySelectorAll("img")) image.replaceWith(image.alt);
-    preview.replaceChildren(template.content);
-    source.textContent = result.html;
-    get("copy-formatted").disabled = false;
-    get("copy-source").disabled = false;
-    status.textContent = "HTML ready.";
-  } catch (error) {
-    if (submission === revision) status.textContent = error.message || "Conversion failed. Try again.";
+    const {default: init, markdownToHtml} = await import("../../vendor/comrak-wasm/comrak_wasm.js");
+    await init();
+    convert.addEventListener("click", () => render(markdownToHtml));
+    convert.disabled = false;
+    status.textContent = "Ready to convert offline.";
+  } catch {
+    status.textContent = "Your browser could not load the converter. Copy your Markdown before reloading the page.";
   }
-});
+}
+
+function render(markdownToHtml) {
+  invalidate();
+  const markdown = input.value;
+  if (encoder.encode(markdown).length > MAX_BYTES) {
+    status.textContent = "Markdown exceeds 1 MiB. Shorten the input.";
+    return;
+  }
+  let html;
+  try {
+    // Match wepppy.markdown_render.render_markdown's safe defaults.
+    html = markdownToHtml(markdown, {
+      extension: {table: true, tasklist: true, strikethrough: true, autolink: true},
+      render: {githubPreLang: true, unsafe: false},
+    });
+  } catch {
+    status.textContent = "Your browser could not convert this Markdown. Try a shorter section.";
+    return;
+  }
+  if (encoder.encode(html).length > MAX_BYTES) {
+    status.textContent = "Rendered HTML exceeds 1 MiB. Shorten the input.";
+    return;
+  }
+
+  // Strip images while the fragment is inert so previewing never loads their URLs.
+  const template = document.createElement("template");
+  template.innerHTML = html;
+  for (const image of template.content.querySelectorAll("img")) image.replaceWith(image.alt);
+  preview.replaceChildren(template.content);
+  source.textContent = html;
+  get("copy-formatted").disabled = false;
+  get("copy-source").disabled = false;
+  status.textContent = "HTML ready.";
+}
+
+loadConverter();
 
 for (const type of ["formatted", "source"]) {
   get("copy-" + type).addEventListener("click", async () => {

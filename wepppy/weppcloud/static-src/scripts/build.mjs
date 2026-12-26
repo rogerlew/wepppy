@@ -47,6 +47,12 @@ const targets = [
     source: path.join(nodeModules, 'jwt-decode', source),
     outfile: path.join(distDir, 'vendor', 'jwt-decode', name),
   })),
+  // The loader resolves its WebAssembly binary relative to its own URL.
+  ...['comrak_wasm.js', 'comrak_wasm_bg.wasm', 'LICENSE'].map(name => ({
+    kind: 'copyFile',
+    source: path.join(nodeModules, 'comrak-wasm', name),
+    outfile: path.join(distDir, 'vendor', 'comrak-wasm', name),
+  })),
   // Leaflet core
   {
     kind: 'copyFile',

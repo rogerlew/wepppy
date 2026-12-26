@@ -7,8 +7,8 @@ A visitor to /weppcloud/utilities/md-to-html/ should be able to disconnect after
 ## Progress
 
 - [x] 2026-12-26 17:00 UTC. Scoped the change and prepared the contract.
-- [ ] Commit independent reviews and contract.
-- [ ] Wire the browser and validate the built distribution.
+- [x] 2026-12-26 17:01 UTC. Committed the independent reviews and contract.
+- [x] 2026-12-26 17:06 UTC. Wired the browser and validated the built distribution.
 - [ ] Record independent final reviews and local results.
 
 ## Surprises & Discoveries
