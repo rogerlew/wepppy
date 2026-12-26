@@ -1159,10 +1159,14 @@ def test_gridmet_supplements_keep_original_celsius_floor(tmp_path, monkeypatch):
     # SNOTEL passes a CSV RangeIndex. Preserve the existing unmatched dates.
     assert cli.as_dataframe().tdew.iloc[:3].tolist() == [1., 1., 1.]
     frame["tmmn(degc)"] = 4.0
+    frame.loc[dates[0], "tmmx(degc)"] = 2.0
     cli, _ = helper_module._apply_depnexrad_daily_temp_overrides(
         SimpleNamespace(climate_daily_temp_ds="gridmet"), cli, str(tmp_path), "wepp.cli", 0, 0, 1990, 1990
     )
     assert cli.as_dataframe().tdew.iloc[:3].tolist() == [4., 4., 5.]
+    assert cli.as_dataframe().tmax.iloc[:3].tolist() == [3., 12., 12.]
+    assert cli.as_dataframe().tmin.iloc[:3].tolist() == [3., 4., 4.]
+    assert frame.loc[dates[0], "tmmn(degc)"] == 4.
 
 
 def test_multiple_climate_file_maps_use_persisted_ids_before_reload(tmp_path, monkeypatch):
