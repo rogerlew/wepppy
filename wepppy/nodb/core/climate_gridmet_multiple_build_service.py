@@ -426,10 +426,11 @@ class ClimateGridmetMultipleBuildService:
                     )
                 )
 
-                sub_par_fns[topaz_id] = (
+                key = str(topaz_id)
+                sub_par_fns[key] = (
                     str(Path(_prn_fn).with_suffix(".parquet")) if _mapped_observed() else _prn_fn
                 )
-                sub_cli_fns[topaz_id] = _cli_fn
+                sub_cli_fns[key] = _cli_fn
 
             ws_topaz_id = "ws"
             ws_prn_fn = f"gridmet_observed_{ws_topaz_id}_{start_year}-{end_year}.prn"

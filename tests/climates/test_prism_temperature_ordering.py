@@ -211,3 +211,41 @@ def test_native_dewpoint_signed_zero_matches_serialized_minimum(tmp_path):
     cli_revision(str(source), str(output), *([[0.] * 12] * 6),
                  raw_tdmean_c=(days, np.full(4, -0.0)))
     assert all(row.split()[-1] == '0.0' for row in output.read_text().splitlines()[15:])
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("topaz_id", [143, "143"])
+def test_stochastic_prism_selects_revised_file_before_reload(tmp_path, monkeypatch, topaz_id):
+    """Parquet and legacy watersheds must both supply the revised hillslope climate."""
+    from concurrent.futures import ThreadPoolExecutor
+    import logging
+    from types import SimpleNamespace
+
+    from wepppy.nodb.core import Climate, climate_build_helpers as helpers
+
+    source = write_source(tmp_path / "id105708.cli")
+    header = source.read_text().splitlines()[:15]
+    # MC CALL ID, year 8, December 15. Equal source extrema cross under PRISM offsets.
+    source.write_text("\n".join(header + ["15 12 8 2.9 7.87 0.05 1.98 1.9 1.9 137. 0.0 0. -7.3"]) + "\n")
+    target = {"ppt": 244.72113, "tmax": -2.49636, "tmin": -10.36326}
+    monkeypatch.setattr(helpers, "get_monthlies", lambda name, *_: [target[name]] * 12)
+    hills = {topaz_id: (-115.593364, 44.78363)}
+    watershed = SimpleNamespace(
+        centroid_hillslope_iter=hills.items, hillslope_centroid_lnglat=hills.__getitem__,
+    )
+    climate = SimpleNamespace(
+        logger=logging.getLogger(__name__), has_climate=True, cli_fn=source.name, par_fn="id105708.par",
+    )
+    with ThreadPoolExecutor(max_workers=1) as executor:
+        futures, climate.sub_par_fns, climate.sub_cli_fns = helpers._submit_prism_revision_futures(
+            climate, executor, watershed, SimpleNamespace(cli_fn=str(source), breakpoint=False),
+            str(tmp_path), [239.90938] * 12, [-2.53990] * 12, [-10.59592] * 12, "ppt", "tmin", "tmax",
+        )
+        for future in futures:
+            future.result()
+
+    summary = Climate.sub_summary(climate, "143")
+    assert summary["cli_fn"] == "_143.cli"
+    assert summary["par_fn"] == climate.sub_par_fns["143"]
+    record = (tmp_path / summary["cli_fn"]).read_text().splitlines()[15].split()
+    assert record == "15 12 8 3.0 7.87 0.05 1.98 2.0 2.0 137. 0.0 0. -7.3".split()

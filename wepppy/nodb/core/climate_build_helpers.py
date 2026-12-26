@@ -1066,8 +1066,9 @@ def _build_depnexrad_hillslope_files(
             download_file(url, _join(cli_dir, hill_cli_fn))
             _clip_cli_to_observed_years(cli_dir, hill_cli_fn, start_year, end_year)
 
-        sub_par_fns[topaz_id] = ".par"
-        sub_cli_fns[topaz_id] = hill_cli_fn
+        key = str(topaz_id)
+        sub_par_fns[key] = ".par"
+        sub_cli_fns[key] = hill_cli_fn
 
     return sub_par_fns, sub_cli_fns
 
@@ -1225,8 +1226,9 @@ def _submit_prism_revision_futures(
         future = executor.submit(cli_revision, *args, **options)
         future_map[future] = topaz_id
         # Revision shares the centroid generator and its station.
-        sub_par_fns[topaz_id] = climate.par_fn if current_build() is not None else ".par"
-        sub_cli_fns[topaz_id] = new_cli_fn
+        key = str(topaz_id)
+        sub_par_fns[key] = climate.par_fn if current_build() is not None else ".par"
+        sub_cli_fns[key] = new_cli_fn
 
     return future_map, sub_par_fns, sub_cli_fns
 
@@ -1372,8 +1374,9 @@ def _submit_mod_build_futures(
             randseed=randseed,
         )
 
-        sub_par_fns[topaz_id] = f"{climatestation}{suffix}.par"
-        sub_cli_fns[topaz_id] = f"{climatestation}{suffix}.cli"
+        key = str(topaz_id)
+        sub_par_fns[key] = f"{climatestation}{suffix}.par"
+        sub_cli_fns[key] = f"{climatestation}{suffix}.cli"
         futures[submit_generator(executor, mod_function, **kwargs)] = topaz_id
 
     return futures, sub_par_fns, sub_cli_fns
@@ -1604,8 +1607,9 @@ def _submit_daymet_futures(
                 randseed=randseed,
             )
         )
-        sub_par_fns[topaz_id] = str(Path(prn_fn).with_suffix(".parquet")) if _mapped_observed() else prn_fn
-        sub_cli_fns[topaz_id] = hill_cli_fn
+        key = str(topaz_id)
+        sub_par_fns[key] = str(Path(prn_fn).with_suffix(".parquet")) if _mapped_observed() else prn_fn
+        sub_cli_fns[key] = hill_cli_fn
 
     ws_topaz_id = "ws"
     ws_prn_fn = f"daymet_observed_{ws_topaz_id}_{start_year}-{end_year}.prn"
