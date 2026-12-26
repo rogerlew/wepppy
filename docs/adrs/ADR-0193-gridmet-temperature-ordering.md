@@ -1,6 +1,6 @@
 # ADR-0193: Preserve the midpoint for inverted gridMET temperatures
 
-Status: Accepted for implementation
+Status: Accepted, verified locally
 Date: 2026-12-25
 
 ## Context and evidence
@@ -16,8 +16,8 @@ inverted. These counts describe the sample only. See the
 Previously gridMET extrema passed straight through to PRN conversion,
 mapped forcing and DEP NEXRAD temperature replacement. For finite
 Tmax < Tmin, set both derived values to Tmax/2 + Tmin/2 in °C before
-conversion. This keeps the arithmetic mean of the extrema and minimizes the sum of squared
-changes subject to an ordered pair. Follow the
+conversion. This keeps the arithmetic mean of the extrema and minimizes
+the sum of squared changes subject to an ordered pair. Follow the
 [forcing contract](../schemas/cligen-executable-selection-contract.md#gridmet-temperature-ordering).
 Preserve the [dew point decision](ADR-0192-gridmet-dewpoint.md).
 

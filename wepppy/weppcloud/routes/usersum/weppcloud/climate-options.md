@@ -140,6 +140,7 @@ During a build, the climate status panel shows each Daymet download attempt and 
 - Single (`0`), Multiple (`1`), Multiple Interpolated (`2`).
 
 **Notes**
+- If the daily high falls below the low, WEPPcloud uses their average for both temperatures before rounding. The original values stay in the downloaded or interpolated data. Rebuild the climate to apply this correction to an existing project.
 - In **Multiple** mode (`1`), PRISM revision is applied after base build.
 - In **Multiple Interpolated** mode (`2`), build uses the GRIDMET interpolated hillslope workflow.
 - Marked RAP-compatible in the current catalog.
@@ -185,7 +186,7 @@ for source inspection and recovery details.
 - DEP Mesonet breakpoint climate retrieval by centroid/hillslope coordinates.
 - Optional daily-variable overrides:
   - PRISM (`tmax`, `tmin`, `tdew`)
-  - GRIDMET (`tmax`, `tmin`, `rad`, `tdew`, `w-vl`, `w-dir`)
+  - GRIDMET (`tmax`, `tmin`, `rad`, `tdew`, `w-vl`, `w-dir`) uses the same temperature correction as Observed GRIDMET.
   - DAYMET (`tmax`, `tmin`, `rad`, `tdew`)
 
 **Where available**

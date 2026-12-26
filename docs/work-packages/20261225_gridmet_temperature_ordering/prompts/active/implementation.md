@@ -11,9 +11,10 @@ a full precision table. Both feed WEPP climate text.
 ## Progress
 
 - [x] 2026-12-26 06:05 UTC — Confirmed point and interpolation failures.
-- [ ] Review and commit the contract.
-- [ ] Wire forcing preparation, document and test consumers.
-- [ ] Verify generated artifacts and integrate.
+- [x] 2026-12-26 06:08 UTC — Reviewed and committed the contract in 3f06615f2.
+- [x] 2026-12-26 06:10 UTC — Wired forcing preparation, documented and tested consumers.
+- [x] 2026-12-26 06:14 UTC — Verified generated and prepared artifacts.
+- [ ] Complete domain and broad tests and integrate.
 
 ## Surprises & Discoveries
 
@@ -46,4 +47,4 @@ Leave shared projects untouched.
 
 ## Outcomes & Retrospective
 
-Investigation complete. Delivery pending.
+Three archive replays passed, including a fresh WEPP hillslope simulation. Integration pending.

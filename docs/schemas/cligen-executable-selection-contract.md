@@ -95,7 +95,7 @@ bad metadata, timeouts, partial output, access denial and conflicting edits.
 ## gridMET temperature ordering
 
 [ADR-0193](../adrs/ADR-0193-gridmet-temperature-ordering.md) accepted.
-Implementation pending.
+[Verified locally](../work-packages/20261225_gridmet_temperature_ordering/artifacts/20261226_correctness_review.md).
 
 For point and interpolated gridMET, correct derived daily temperatures
 before whole-Fahrenheit PRN conversion or mapped forcing submission.

@@ -9,6 +9,8 @@ Canonical behavioral contract:
   for project generator selection. Preserve omission and pinning at creation.
   Bind the build before cleanup and propagate it to process workers.
   Keep raw generator outputs separate from active WEPP climate inputs.
+  Apply [gridMET ordering](../../docs/schemas/cligen-executable-selection-contract.md#gridmet-temperature-ordering)
+  to derived forcing only. Keep original Tmin for dew point clipping.
 
 * The shipped Builder registry is a process-lifetime snapshot. Restart consuming processes after changing its deployment inputs. See [project-owned config section 7.2](../../docs/schemas/project-owned-config-contract.md#72-builder-creation).
 

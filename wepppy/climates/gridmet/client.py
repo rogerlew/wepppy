@@ -38,6 +38,7 @@ from metpy.units import units
 from wepppyo3.climate import interpolate_geospatial
 
 from wepppy.climates.cligen import df_to_prn
+from wepppy.climates.gridmet.temperature import ordered_forcing
 
 from wepppy.nodb.status_messenger import StatusMessenger
 from wepppy.climates.gridmet.acquisition import (
@@ -503,7 +504,8 @@ def interpolate_daily_timeseries_for_location(topaz_id, loc, dates,
     if 'prn' in output_type:
         columns = ['pr(mm)', 'tmmx(degc)', 'tmmn(degc)']
         prn = _join(output_dir, f'gridmet_observed_{topaz_id}_{start_year}-{end_year}.prn')
-        df_to_prn(df[columns].copy(), prn, *columns, reject_internal_missing=True)
+        forcing = ordered_forcing(df[columns].copy(), prn)
+        df_to_prn(forcing, prn, *columns, reject_internal_missing=True)
 
     return topaz_id
 

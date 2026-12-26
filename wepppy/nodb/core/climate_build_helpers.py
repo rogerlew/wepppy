@@ -38,6 +38,7 @@ from wepppy.climates.gridmet import (
     retrieve_historical_wind as gridmet_retrieve_historical_wind,
 )
 from wepppy.climates.gridmet.admission import GridMetAdmissionConfig
+from wepppy.climates.gridmet.temperature import ordered_forcing as ordered_gridmet_forcing
 from wepppy.climates.prism.daily_client import (
     retrieve_historical_timeseries as prism_retrieve_historical_timeseries,
 )
@@ -300,10 +301,10 @@ def _require_requested_dates(frame: pd.DataFrame, start_year: int, end_year: int
 
 
 def _mapped_gridmet(
-    frame: pd.DataFrame, start_year: int, end_year: int, *, precipitation: str,
+    frame: pd.DataFrame, start_year: int, end_year: int, *, precipitation: str, output: str,
 ) -> _MappedForcing:
     _require_requested_dates(frame, start_year, end_year)
-    return _MappedForcing(frame, "gridmet", {
+    return _MappedForcing(ordered_gridmet_forcing(frame, output), "gridmet", {
         "precip_mm": precipitation, "tmin_c": "tmmn(degc)", "tmax_c": "tmmx(degc)",
         "rhmin_pct": "rmin(%)", "rhmax_pct": "rmax(%)", "tdew_c": "tdew(degc)",
         "solar_langley_day": "srad(l/day)", **_WIND_COLUMNS,
@@ -753,7 +754,9 @@ def build_observed_gridmet(
     df = gridmet_retrieve_historical_timeseries(lng, lat, start_year, end_year, admission=admission)
     df.to_parquet(_join(cli_dir, f"gridmet_{start_year}-{end_year}.parquet"))
     if _mapped_observed():
-        forcing = _mapped_gridmet(df, start_year, end_year, precipitation="pr(mm/day)")
+        forcing = _mapped_gridmet(
+            df, start_year, end_year, precipitation="pr(mm/day)", output=_join(cli_dir, cli_fn),
+        )
         _run_observed_with_quality_guard_handling(
             cligen, forcing, cli_fn, adjust_mx_pt5=adjust_mx_pt5,
             silent_pass_observed_quality_guard=silent_pass_observed_quality_guard, randseed=randseed,
@@ -761,7 +764,8 @@ def build_observed_gridmet(
         return
     # df_to_prn converts the three input columns in place.
     columns = ["pr(mm/day)", "tmmx(degc)", "tmmn(degc)"]
-    df_to_prn(df[columns].copy(), _join(cli_dir, prn_fn), *columns)
+    prn_path = _join(cli_dir, prn_fn)
+    df_to_prn(ordered_gridmet_forcing(df[columns].copy(), prn_path), prn_path, *columns)
 
     max_retries = 3
     for retry in range(max_retries):
@@ -810,7 +814,9 @@ def build_observed_gridmet_interpolated(
     _parquet_fn = f"gridmet_observed_{topaz_id}_{start_year}-{end_year}.parquet"
     df = pd.read_parquet(_join(cli_dir, _parquet_fn))
     if _mapped_observed():
-        forcing = _mapped_gridmet(df, start_year, end_year, precipitation="pr(mm)")
+        forcing = _mapped_gridmet(
+            df, start_year, end_year, precipitation="pr(mm)", output=_join(cli_dir, cli_fn),
+        )
         return topaz_id, _run_observed_with_quality_guard_handling(
             cligen, forcing, cli_fn, adjust_mx_pt5=adjust_mx_pt5,
             silent_pass_observed_quality_guard=silent_pass_observed_quality_guard, randseed=randseed,
@@ -1017,13 +1023,14 @@ def _apply_depnexrad_daily_temp_overrides(
         admission = GridMetAdmissionConfig.from_env()
         df = gridmet_retrieve_historical_timeseries(lng, lat, start_year, end_year, admission=admission)
         dates = df.index
-        cli.replace_var("tmax", dates, df["tmmx(degc)"])
-        cli.replace_var("tmin", dates, df["tmmn(degc)"])
+        cli_fn = cli_fn[:-4] + ".gridmet.cli"
+        forcing = ordered_gridmet_forcing(df, _join(cli_dir, cli_fn))
+        cli.replace_var("tmax", dates, forcing["tmmx(degc)"])
+        cli.replace_var("tmin", dates, forcing["tmmn(degc)"])
         cli.replace_var("rad", dates, df["srad(l/day)"])
         cli.replace_var("tdew", dates, _gridmet_text_dewpoint(df))
         cli.replace_var("w-vl", dates, df["vs(m/s)"])
         cli.replace_var("w-dir", dates, df["th(DegreesClockwisefromnorth)"])
-        cli_fn = cli_fn[:-4] + ".gridmet.cli"
         climate.cli_fn = cli_fn
         cli.write(_join(cli_dir, cli_fn))
         return ClimateFile(_join(cli_dir, cli_fn)), cli_fn

@@ -35,6 +35,21 @@ preparation. Check daily extrema against the [PRISM temperature contract](../../
 The native writer counts corrections before rounding, so the count can
 exceed the number of visibly inverted pairs in a legacy file.
 
+## GridMET temperature checks
+
+A point observation or cubic interpolation can produce a daily maximum
+below the minimum. Keep the source NetCDF and acquisition Parquet for
+comparison. Before PRN conversion, mapped submission or DEP NEXRAD text
+replacement, WEPPpy sets both crossed values to their midpoint in °C.
+Search the worker log for `method=midpoint_if_inverted` with `gridMET`
+and the output path. The count covers corrected days before rounding.
+
+Compare the generated file with the source by date. The source may still
+show crossings. For mapped runs, inspect the staged Parquet and v2 extrema.
+For PRN runs, inspect whole °F first, then the rounded °C text. Check the
+prepared WEPP input after rebuilding. The [forcing contract](../../docs/schemas/cligen-executable-selection-contract.md#gridmet-temperature-ordering)
+retains original Tmin for dew point clipping.
+
 ## GridMET queue behavior
 
 Point requests for daily precipitation, supplemental wind and full weather histories automatically try public THREDDS when the primary point service exhausts its retries. Both paths return the same daily columns and units.

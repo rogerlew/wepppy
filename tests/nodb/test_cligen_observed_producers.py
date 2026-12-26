@@ -175,7 +175,7 @@ def test_mx_adjustment_records_eligible_months_factors_and_station_bytes(
 
 @pytest.mark.parametrize("interpolated", [False, True])
 @pytest.mark.parametrize("route", ["mapped", "rust_prn", "fortran_prn"])
-def test_gridmet_precision(tmp_path, monkeypatch, generator, release, interpolated, route):
+def test_gridmet_precision(tmp_path, monkeypatch, generator, release, interpolated, route, caplog):
     mapped = route == "mapped"
     release = None if route == "fortran_prn" else replace(release, mapped=mapped)
     prn = "gridmet_observed_ws_2020-2020.prn" if interpolated else "ws.prn"
@@ -186,6 +186,10 @@ def test_gridmet_precision(tmp_path, monkeypatch, generator, release, interpolat
         "rmin(%)": 30.13, "rmax(%)": 86.9, "vs(m/s)": 3.27,
         "th(DegreesClockwisefromnorth)": 122.58,
     }, index=dates)
+    # PRN rounding hides the second inversion. The dry third one distinguishes
+    # the original Tmin dew point floor from the repaired midpoint.
+    extrema = ["tmmx(degc)", "tmmn(degc)"]
+    data.loc[dates[1:5], extrema] = [[-0.35, -0.25], [5.46, 5.50], [2., 4.], [6., 6.]]
     data.loc["2020-02-29", ["rmin(%)", "rmax(%)"]] = [85.0, 99.0]
     dew = dewpoint_from_relative_humidity(
         data[["tmmn(degc)", "tmmx(degc)"]].mean(axis=1).to_numpy() * units.degC,
@@ -216,6 +220,8 @@ def test_gridmet_precision(tmp_path, monkeypatch, generator, release, interpolat
             helpers.build_observed_gridmet(*args, randseed=43, silent_pass_observed_quality_guard=True)
     acquired = pd.read_parquet(next(tmp_path.glob("gridmet*.parquet")))
     np.testing.assert_allclose(acquired["tdew(degc)"], dew, rtol=0, atol=1e-12)
+    assert caplog.text.count("corrected_days=3") == 1
+    np.testing.assert_allclose(acquired[extrema], data[extrema], atol=1e-12, rtol=0)
     humidity = ["rmin(%)", "rmax(%)"]
     np.testing.assert_array_equal(acquired[humidity], data[humidity])
     expected = 100 * (2.06362996638 if interpolated else 2.0645)
@@ -224,7 +230,11 @@ def test_gridmet_precision(tmp_path, monkeypatch, generator, release, interpolat
             actual = read_cli(tmp_path / "wepp.cli")
         else:
             actual = _assert_prn_route(release, tmp_path, prn, 366)
-        np.testing.assert_allclose(actual.tdew, np.maximum(dew, 3.729), atol=0.051)
+        np.testing.assert_allclose(actual.tdew, np.maximum(dew, data["tmmn(degc)"]), atol=0.051)
+        assert (actual.tmax >= actual.tmin).all()
+        assert actual.tmax.iloc[1] == actual.tmin.iloc[1] == -0.6
+        assert actual.tmax.iloc[2] == actual.tmin.iloc[2] == 5.6
+        assert actual.tdew.iloc[3] == 4.0
         assert (actual.rad == round(expected)).all()
         assert (actual["w-vl"] == 3.3).all() and (actual["w-dir"] == 123).all()
         return
@@ -236,7 +246,13 @@ def test_gridmet_precision(tmp_path, monkeypatch, generator, release, interpolat
     assert weather.source_observed.all() and len(weather) == 366
     staged = pd.read_parquet(directory / observed["parquet"])
     fields = [*humidity, "tdew(degc)", "tmmn(degc)", "tmmx(degc)"]
-    np.testing.assert_array_equal(staged[fields], acquired[fields])
+    expected_forcing = acquired[fields].copy()
+    midpoints = acquired.loc[dates[1:4], extrema].mean(axis=1)
+    np.testing.assert_allclose(midpoints, [-0.30, 5.48, 3.0], rtol=0, atol=1e-12)
+    for column in extrema:
+        expected_forcing.loc[dates[1:4], column] = midpoints
+    np.testing.assert_array_equal(staged[fields], expected_forcing)
+    np.testing.assert_array_equal(staged[extrema], weather[["tmax_c", "tmin_c"]])
     np.testing.assert_array_equal(weather.rhmin_pct, data["rmin(%)"])
     np.testing.assert_array_equal(weather.rhmax_pct, data["rmax(%)"])
     np.testing.assert_array_equal(weather.tdew_c, acquired["tdew(degc)"])
