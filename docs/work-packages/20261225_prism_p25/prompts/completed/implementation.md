@@ -12,7 +12,7 @@ A daily CLIGEN file contains a maximum and minimum temperature in columns 8 and 
 - [x] 2026-12-26 03:30 UTC. Replayed the original 3,652 days. Found six crossings before rounding and four in the archive.
 - [x] 2026-12-26 03:32 UTC. Merged the native binding regression and verified the installed release.
 - [x] 2026-12-26 03:34 UTC. Repaired map construction. Verified every prepared climate, detached state and a fresh WEPP run.
-- [ ] Finish regression gates and integrate the WEPPpy candidate.
+- [x] 2026-12-26 04:23 UTC. Recorded the timing failure and passing rerun. Verified merged commits in both repositories.
 
 ## Surprises & Discoveries
 
@@ -36,7 +36,7 @@ Require four archived inversions, no source or regenerated inversions and preser
 
 ## Idempotence and recovery
 
-Use fresh scratch for each replay. Never revise an already adjusted input. Leave the archive and diagnostic fixture untouched. Revert a faulty test commit through review without changing project state.
+Use fresh scratch for each replay. Never revise an already adjusted input. Leave the archive and diagnostic fixture untouched. Revert a faulty change through review without changing project state.
 
 ## Interfaces and dependencies
 
@@ -49,3 +49,5 @@ The native repair removed all visible inversions. Preparing files immediately ex
 Revision 2026-12-26 03:28 UTC. Created for the reported archived case.
 
 Revision 2026-12-26 03:32 UTC. The first real preparation selected the centroid on all 61 hillslopes before reload. Add a conformance milestone for string TOPAZ keys in climate_build_helpers.py and climate_gridmet_multiple_build_service.py. Exercise both identifier types and verify the prepared bytes and persisted mapping. See the tracker for peer scope.
+
+Revision 2026-12-26 04:23 UTC. Closed after [validation and integration](../../tracker.md#results). The first broad run stopped on catalog latency. Its remaining cases passed on rerun. Production rollout and archive recovery were outside this work.

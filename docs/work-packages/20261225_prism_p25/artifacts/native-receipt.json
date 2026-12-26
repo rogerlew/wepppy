@@ -1,0 +1,12 @@
+{
+  "accepted_sha": "8d716ba3dba21c89f25d1084cc75fbd9a830be0e",
+  "branch": "main",
+  "claim": "remote_integration_snapshot",
+  "integration_mode": "merge-preserving",
+  "observed_at": "2026-12-26T03:34:18.272171+00:00",
+  "observed_remote_sha": "8ed310b13b760da7fd1acdd5850c80e0c2198d61",
+  "remote": "origin",
+  "repository": "https://github.com/wepp-in-the-woods/wepppyo3",
+  "schema_version": 1,
+  "validation_scope": "ancestry-only; not behavioral acceptance or release approval"
+}
