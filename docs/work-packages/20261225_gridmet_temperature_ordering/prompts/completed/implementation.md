@@ -14,7 +14,7 @@ a full precision table. Both feed WEPP climate text.
 - [x] 2026-12-26 06:08 UTC — Reviewed and committed the contract in 3f06615f2.
 - [x] 2026-12-26 06:10 UTC — Wired forcing preparation, documented and tested consumers.
 - [x] 2026-12-26 06:14 UTC — Verified generated and prepared artifacts.
-- [ ] Complete domain and broad tests and integrate.
+- [x] 2026-12-26 07:22 UTC — Completed domain and broad tests and verified the PR 894 merge.
 
 ## Surprises & Discoveries
 
@@ -47,4 +47,4 @@ Leave shared projects untouched.
 
 ## Outcomes & Retrospective
 
-Three archive replays passed, including a fresh WEPP hillslope simulation. Integration pending.
+Three archive replays passed, including a fresh WEPP hillslope simulation. All nine PR checks passed and the merge preserved the tested tree. The combined tests exposed a test double leaking into the stale-build check. Replacing the temporary service as a unit restored test isolation.
