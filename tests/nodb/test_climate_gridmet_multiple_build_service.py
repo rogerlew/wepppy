@@ -256,15 +256,17 @@ def test_read_nc_preserves_masked_gridmet_values_as_nan(
     assert units == "mm"
 
 
+@pytest.mark.parametrize("maximum, minimum", [(20., 10.), (10., 20.)])
 def test_gridmet_interpolation_propagates_unpublished_suffix_to_parquet_and_prn(
+    maximum: float, minimum: float,
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     dates = pd.date_range("2026-07-23", periods=3)
     columns = {
         "pr(mm)": [1.0, np.nan, np.nan],
-        "tmmx(degc)": [20.0, np.nan, np.nan],
-        "tmmn(degc)": [10.0, np.nan, np.nan],
+        "tmmx(degc)": [maximum, np.nan, np.nan],
+        "tmmn(degc)": [minimum, np.nan, np.nan],
         "rmin(%)": [40.0, np.nan, np.nan],
         "rmax(%)": [60.0, np.nan, np.nan],
         "srad(Wm-2)": [200.0, np.nan, np.nan],
@@ -295,13 +297,16 @@ def test_gridmet_interpolation_propagates_unpublished_suffix_to_parquet_and_prn(
     )
 
     parquet = pd.read_parquet(tmp_path / "gridmet_observed_p1_2026-2026.parquet")
-    assert parquet.iloc[0]["tdew(degc)"] == pytest.approx(10.0)
+    # Mean temperature 15 °C and 50% RH give a dew point below Tmin.
+    assert parquet.iloc[0]["tdew(degc)"] == pytest.approx(4.665, abs=0.001)
+    assert parquet.iloc[0][["tmmx(degc)", "tmmn(degc)"]].tolist() == [maximum, minimum]
     assert parquet.iloc[1:].isna().all().all()
 
     prn_lines = (
         tmp_path / "gridmet_observed_p1_2026-2026.prn"
     ).read_text(encoding="ascii").splitlines()
-    assert prn_lines[0].split()[3:] != ["9999", "9999", "9999"]
+    assert prn_lines[0].split()[3] != "9999"
+    assert prn_lines[0].split()[4:] == (["59", "59"] if maximum < minimum else ["68", "50"])
     assert prn_lines[1].split()[3:] == ["9999", "9999", "9999"]
     assert prn_lines[2].split()[3:] == ["9999", "9999", "9999"]
 

@@ -166,10 +166,10 @@
               </a>
             </div>
           </details>
-          <details class="wc-run-header__menu">
-            <summary class="wc-run-header__menu-button pure-button pure-button-secondary">
-              More
-            </summary>
+          {% import "header/_more_menu.htm" as more %}
+          {{ more.loading() }}
+          <details class="wc-run-header__menu" data-project-more hidden>
+            {{ more.summary() }}
             <div class="wc-run-header__menu-content">
               <label class="wc-run-header__toggle">
                 <input id="checkbox_open_links_new_tab"
@@ -443,9 +443,7 @@
         url.indexOf("pup=") !== -1 ||
         // Composite runids encode child context in the run slug (no `pup=` needed).
         url.indexOf(";;") !== -1 ||
-        url.toLowerCase().indexOf("%3b%3b") !== -1 ||
-        // `elevationquery` no longer honors `?pup=`; use composite runids for child runs.
-        url.indexOf("elevationquery") !== -1
+        url.toLowerCase().indexOf("%3b%3b") !== -1
       );
     }
 

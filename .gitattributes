@@ -19,3 +19,5 @@ tests/nodb/mods/fixtures/ag_fields_management_corpus/*.man -text whitespace=-tra
 tests/wepp/fixtures/deductive_futurist_inputs/runs/* -text whitespace=-trailing-space
 wepppy/nodb/mods/palouse_ag/data/dynamicAec_20180307.tif filter=lfs diff=lfs merge=lfs -text
 wepp_runner/bin/notices/wepp_forest_rs_261222/DEPENDENCIES.txt -text whitespace=-trailing-space
+wepppy/climates/cligen/bin/cligen-rs-6.0.0/* -text
+wepppy/climates/cligen/bin/cligen-rs-6.0.0/THIRD_PARTY.txt whitespace=-trailing-space

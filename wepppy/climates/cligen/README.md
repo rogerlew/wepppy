@@ -7,6 +7,16 @@
 - The package ships the 2015 CONUS catalog plus optional Australian (`au_*`), Chilean, Tenerife, and GHCN-backed station sets. Heavy assets (SQLite DBs, `.par` bundles, CLIGEN binaries) live next to the Python entry points so Git LFS keeps them versioned.
 - Higher-level controllers call into this package to (a) pick the “best” station for a lat/lon, (b) align precipitation/temperature distributions with PRISM, EOBS, AGDC, or Daymet, (c) generate multi-year or observed runs, and (d) provide APIs for downstream services (gridMET/MACA, wildfire support, outreach tooling).
 
+## US 2015 station locations
+
+The December 2026 US 2015 location review uses NOAA GHCN-Daily
+station metadata (3.35-upd-2026122318). The catalog and parameter files
+store elevation in whole feet and coordinates in hundredths of a degree.
+The [79-station audit](https://github.com/rogerlew/cligen-rs/blob/54bb239/docs/work-packages/20261225-us-2015-elevations/artifacts/offset-review.csv)
+changed 68 elevations and 65 coordinate pairs. The inventory point can
+differ from earlier gauge locations. Search rankings and generated
+solar radiation can change even though monthly parameters are unchanged.
+
 ## Layout At A Glance
 | Path | Role |
 | --- | --- |
@@ -27,8 +37,9 @@
   - `Station` parses a `.par` file into numpy arrays (`ppts`, `pwws`, `pwds`, `tmaxs`, `tmins`) and exposes `localize()` to rewrite monthly means using PRISM/Daymet/EOBS/AGDC surfaces.
   - `StationMeta` holds catalog metadata (state, description, `tp5/tp6` thunderstorm params, annual precip) and can emit dictionaries (optionally embedding monthlies) or build ad‑hoc GHCN-based observed climates via `build_ghcn_daily_climate`.
 - **CligenStationsManager**
+  - Pass `nearest=(point, count)` for a distance-based shortlist. The manager caches immutable rows by catalog revision and exact query, then creates fresh station objects. Omit this keyword for catalog-wide and regional queries. Direct US searches use PRISM and treat height as unavailable unless given an observation with a local elevation in meters. The [Climate service](../../../docs/ui-docs/contracts/climate-station-ranking-contract.md#server-side-search) owns project DEM sampling, reuse and selection.
   - Loads the requested SQLite catalog (`2015`, `legacy`, `au`, `ghcn`, `chile`, `tenerife`) and exposes distance-first searches (`get_closest_station(s)`), heuristic searches that combine distance, elevation, and climatology, plus specialized heuristics for Europe (`get_stations_eu_heuristic_search`) and Australia (`get_stations_au_heuristic_search`).
-  - `StationMeta.elevation` and the SQLite catalogs retain PAR feet. US, EU and Australian rankings convert to meters once before comparing with the centroid. Elevation-service fallback values, terrain rasters and generated CLI headers are already metric. See [ADR-0182](../../../docs/adrs/ADR-0182-cligen-station-elevation.md).
+  - `StationMeta.elevation` and the SQLite catalogs retain PAR feet. US, EU and Australian rankings convert to meters once before comparing with the centroid. Terrain rasters and generated CLI headers are already metric. [ADR-0189](../../../docs/adrs/ADR-0189-local-station-terrain.md) covers missing heights. See [ADR-0182](../../../docs/adrs/ADR-0182-cligen-station-elevation.md).
   - Resolves the SQLite file and matching PAR root per manager instance. Concurrent managers for Legacy, 2015, and GHCN therefore cannot mix metadata rows with another catalog's files.
   - `export_to_geojson`/`to_geojson` serialize the currently loaded stations, falling back to a temp dir when the requested destination is unwritable; the geojson test covers this path.
   - When an LFS asset is unavailable the manager falls back to `tests/neverland_.par` so developers still have something to interact with.

@@ -45,7 +45,7 @@ var MapController = (function () {
             typeof dom.show !== "function" || typeof dom.hide !== "function" || typeof dom.setText !== "function") {
             throw new Error("Map GL controller requires WCDom helpers.");
         }
-        if (!http || typeof http.postJson !== "function" || typeof http.getJson !== "function" || typeof http.request !== "function") {
+        if (!http || typeof http.getJson !== "function" || typeof http.request !== "function") {
             throw new Error("Map GL controller requires WCHttp helpers.");
         }
         if (!events || typeof events.createEmitter !== "function") {
@@ -97,8 +97,7 @@ var MapController = (function () {
         var SBS_COLOR_MODES = shared.SBS_COLOR_MODES;
         var LEGEND_OPACITY_CONTAINER_ID = shared.LEGEND_OPACITY_CONTAINER_ID;
         var LEGEND_OPACITY_INPUT_ID = shared.LEGEND_OPACITY_INPUT_ID;
-        var DEFAULT_ELEVATION_COOLDOWN_MS = shared.DEFAULT_ELEVATION_COOLDOWN_MS;
-        var MOUSE_ELEVATION_HIDE_DELAY_MS = shared.MOUSE_ELEVATION_HIDE_DELAY_MS;
+        var CURSOR_HIDE_DELAY_MS = shared.CURSOR_HIDE_DELAY_MS;
         var FIND_FLASH_LAYER_PREFIX = shared.FIND_FLASH_LAYER_PREFIX;
         var FIND_FLASH_DURATION_MS = shared.FIND_FLASH_DURATION_MS;
         var FIND_FLASH_PULSE_INTERVAL_MS = shared.FIND_FLASH_PULSE_INTERVAL_MS;
@@ -183,12 +182,8 @@ var MapController = (function () {
         var mapStatusZoomElement = dom.qs("#mapstatus-zoom");
         var mapStatusWidthElement = dom.qs("#mapstatus-width");
         var mapStatusCursorElement = dom.qs("#mapstatus-cursor");
-        var mouseElevationElement = dom.qs("#mouseelev");
         var mapStatusCursorItem = mapStatusCursorElement
             ? mapStatusCursorElement.closest(".wc-summary-pane__item")
-            : null;
-        var mouseElevationItem = mouseElevationElement
-            ? mouseElevationElement.closest(".wc-summary-pane__item")
             : null;
         var tabsetRoot = dom.qs("#setloc_form [data-tabset]");
 
@@ -207,10 +202,7 @@ var MapController = (function () {
         var layerControl = null;
         var sbsLayerController = null;
         var sbsOverlayAvailable = null;
-        var elevationCooldownTimer = null;
-        var mouseElevationHideTimer = null;
-        var isFetchingElevation = false;
-        var lastElevationAbort = null;
+        var cursorHideTimer = null;
         var flashState = {
             layer: null,
             timer: null,
@@ -581,50 +573,13 @@ var MapController = (function () {
             }
         }
 
-        function showMouseElevation(payload) {
-            if (!mouseElevationElement && !mapStatusCursorElement) {
-                return;
-            }
-            if (mouseElevationHideTimer) {
-                clearTimeout(mouseElevationHideTimer);
-                mouseElevationHideTimer = null;
-            }
-            var elevationText = payload && payload.elevation ? payload.elevation : "-";
-            var cursorText = payload && payload.cursor ? payload.cursor : "-";
-            if (mouseElevationElement) {
-                dom.setText(mouseElevationElement, elevationText);
-            }
-            if (mapStatusCursorElement) {
-                dom.setText(mapStatusCursorElement, cursorText);
-            }
-            if (mouseElevationItem) {
-                dom.show(mouseElevationItem);
-            }
-            if (mapStatusCursorItem) {
-                dom.show(mapStatusCursorItem);
-            }
-        }
-
-        function hideMouseElevation(delayMs) {
-            if (!mouseElevationElement && !mapStatusCursorElement) {
-                return;
-            }
-            if (mouseElevationHideTimer) {
-                clearTimeout(mouseElevationHideTimer);
-            }
-            mouseElevationHideTimer = window.setTimeout(function () {
-                if (mouseElevationElement) {
-                    dom.setText(mouseElevationElement, "-");
-                }
-                if (mapStatusCursorElement) {
-                    dom.setText(mapStatusCursorElement, "-");
-                }
-            }, typeof delayMs === "number" ? delayMs : 0);
-        }
-
         function updateCursorStatus(latlng) {
             if (!mapStatusCursorElement || !latlng) {
                 return;
+            }
+            if (cursorHideTimer !== null) {
+                clearTimeout(cursorHideTimer);
+                cursorHideTimer = null;
             }
             var cursorLng = coordRound(latlng.lng);
             var cursorLat = coordRound(latlng.lat);
@@ -632,32 +587,6 @@ var MapController = (function () {
             if (mapStatusCursorItem) {
                 dom.show(mapStatusCursorItem);
             }
-        }
-
-        function scheduleElevationCooldown() {
-            if (elevationCooldownTimer) {
-                clearTimeout(elevationCooldownTimer);
-            }
-            elevationCooldownTimer = window.setTimeout(function () {
-                isFetchingElevation = false;
-            }, DEFAULT_ELEVATION_COOLDOWN_MS);
-            map.fetchTimer = elevationCooldownTimer;
-        }
-
-        function resolveElevationEndpoint() {
-            if (typeof url_for_run === "function") {
-                try {
-                    return url_for_run("elevationquery/");
-                } catch (error) {
-                    // Fallback to manual path construction below.
-                }
-            }
-            var encodedRunId = (typeof runid !== "undefined" && runid !== null) ? encodeURIComponent(runid) : null;
-            var encodedConfig = (typeof config !== "undefined" && config !== null) ? encodeURIComponent(config) : null;
-            if (encodedRunId && encodedConfig) {
-                return "/runs/" + encodedRunId + "/" + encodedConfig + "/elevationquery/";
-            }
-            return null;
         }
 
         function handleDeckHover(info) {
@@ -670,88 +599,6 @@ var MapController = (function () {
                 return;
             }
             updateCursorStatus({ lat: lat, lng: lng });
-            if (!isFetchingElevation) {
-                fetchElevation({ lat: lat, lng: lng });
-            }
-        }
-
-        function fetchElevation(latlng) {
-            var endpoint = resolveElevationEndpoint();
-            if (!endpoint) {
-                return Promise.resolve();
-            }
-            if (isFetchingElevation) {
-                return Promise.resolve();
-            }
-            isFetchingElevation = true;
-
-            if (lastElevationAbort && typeof lastElevationAbort.abort === "function") {
-                lastElevationAbort.abort();
-            }
-            var abortController = typeof AbortController === "function" ? new AbortController() : null;
-            lastElevationAbort = abortController;
-
-            emit("map:elevation:requested", { lat: latlng.lat, lng: latlng.lng });
-
-            return http.postJson(endpoint, { lat: latlng.lat, lng: latlng.lng }, {
-                signal: abortController ? abortController.signal : undefined
-            }).then(function (result) {
-                var response = result ? result.body : null;
-                var cursorLng = coordRound(latlng.lng);
-                var cursorLat = coordRound(latlng.lat);
-
-                var elevationValue = response && typeof response.elevation === "number"
-                    ? response.elevation
-                    : response ? response.Elevation : undefined;
-                if (!response || typeof elevationValue !== "number" || !isFinite(elevationValue)) {
-                    var errorText = resolveErrorMessage(response, "Elevation unavailable");
-                    var suppressElevationMessage = typeof errorText === "string"
-                        && errorText.toLowerCase().indexOf("dem not found under run directory") !== -1;
-
-                    if (suppressElevationMessage) {
-                        showMouseElevation({
-                            elevation: "-",
-                            cursor: cursorLng + ", " + cursorLat
-                        });
-                    } else {
-                        var message = errorText || "Elevation unavailable";
-                        showMouseElevation({
-                            elevation: message,
-                            cursor: cursorLng + ", " + cursorLat
-                        });
-                    }
-
-                    emit("map:elevation:error", {
-                        message: errorText || "Elevation unavailable",
-                        lat: latlng.lat,
-                        lng: latlng.lng
-                    });
-                    return;
-                }
-
-                var elev = elevationValue.toFixed(1);
-                showMouseElevation({
-                    elevation: elev + " m",
-                    cursor: cursorLng + ", " + cursorLat
-                });
-                emit("map:elevation:loaded", {
-                    elevation: elevationValue,
-                    lat: latlng.lat,
-                    lng: latlng.lng
-                });
-            }).catch(function (error) {
-                if (http.isHttpError && http.isHttpError(error) && error.cause && error.cause.name === "AbortError") {
-                    return;
-                }
-                console.warn("[Map GL] Elevation request failed", error);
-                emit("map:elevation:error", {
-                    error: error,
-                    lat: latlng.lat,
-                    lng: latlng.lng
-                });
-            }).then(function () {
-                scheduleElevationCooldown();
-            });
         }
 
         function buildBounds() {
@@ -1171,7 +1018,6 @@ var MapController = (function () {
             drilldown: createLegacyAdapter(drilldownElement),
             sub_legend: createLegacyAdapter(subLegendElement),
             sbs_legend: createLegacyAdapter(sbsLegendElement),
-            mouseelev: createLegacyAdapter(mouseElevationElement),
             centerInput: centerInput || null,
             tabset: createTabset(tabsetRoot),
             ctrls: {
@@ -1645,12 +1491,6 @@ var MapController = (function () {
             },
             onMapChange: function () {
                 updateMapStatus();
-            },
-            fetchElevation: function (ev) {
-                if (!ev || !ev.latlng) {
-                    return;
-                }
-                fetchElevation(ev.latlng);
             },
             bootstrap: function (context) {
                 var mapContext = context && context.map ? context.map : context || {};
@@ -2548,12 +2388,13 @@ var MapController = (function () {
                 if (related && mapCanvasElement.contains && mapCanvasElement.contains(related)) {
                     return;
                 }
-                hideMouseElevation(MOUSE_ELEVATION_HIDE_DELAY_MS);
-                if (lastElevationAbort && typeof lastElevationAbort.abort === "function") {
-                    lastElevationAbort.abort();
+                if (mapStatusCursorElement) {
+                    clearTimeout(cursorHideTimer);
+                    cursorHideTimer = window.setTimeout(function () {
+                        dom.setText(mapStatusCursorElement, "-");
+                        cursorHideTimer = null;
+                    }, CURSOR_HIDE_DELAY_MS);
                 }
-                lastElevationAbort = null;
-                isFetchingElevation = false;
             });
         }
 

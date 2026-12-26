@@ -17,7 +17,7 @@
 | `#mapid` | MapController | Map container (`L.map`). |
 | `.wc-map [data-map-resize-handle]` | Map resize script | Resize handle, calls `map.invalidateSize()`. |
 | `#mapstatus` | MapController | Center/zoom/status line. |
-| `#mouseelev` | MapController | Cursor elevation output (aria-live). |
+| `#mapstatus-cursor` | MapController | Longitude and latitude. |
 | `#drilldown` | MapController | Drilldown HTML injection target. |
 | `#sub_legend` | SubcatchmentDelineation | Subcatchment legend HTML target. |
 | `#sbs_legend` | Baer/Disturbed | Burn severity legend HTML target. |
@@ -42,7 +42,7 @@ Legacy reference only; the active deck.gl controller lives in `wepppy/weppcloud/
 - `map.ctrls = L.control.layers(baseMaps, overlayMaps)` added to map.
 - Theme: toggles `wc-map--invert-base` on map container when `data-theme` or `wc-theme:change` indicates dark mode.
 - Exposes adapters on the map instance for legacy DOM access:
-  - `map.drilldown`, `map.sub_legend`, `map.sbs_legend`, `map.mouseelev`.
+  - `map.drilldown`, `map.sub_legend`, `map.sbs_legend`.
 - Exposes helper methods:
   - `goToEnteredLocation`, `findByTopazId`, `findByWeppId`
   - `subQuery`, `chnQuery`, `hillQuery`
@@ -66,9 +66,6 @@ Emitted via `WCEvents.useEventMap`:
 - `map:center:requested`
 - `map:center:changed`
 - `map:search:requested`
-- `map:elevation:requested`
-- `map:elevation:loaded`
-- `map:elevation:error`
 - `map:drilldown:requested`
 - `map:drilldown:loaded`
 - `map:drilldown:error`
@@ -97,7 +94,6 @@ Emitted via `WCEvents.useEventMap`:
 | Selection overlays | GeoJSON + Rectangle | `/resources/subcatchments.json` | LanduseModify/RangelandCoverModify | For box and click selection. |
 | Boundary overlay | GeoJSON | `context.map.boundary.url` | MapController | Enabled on the run map for the [I-CREWS presets](contracts/i-crews-interface-contract.md). |
 ## Run-scoped endpoints used by the map panel
-- Elevation: `/runs/<runid>/<config>/elevationquery/` (POST `{ lat, lng }`).
 - Drilldown: `report/sub_summary/<TopazID>/`, `report/chn_summary/<TopazID>/`.
 - Subcatchments and channels: `resources/subcatchments.json`, `resources/netful.json`, `resources/channels.json`.
 - Hillslope slope/aspect: `query/watershed/subcatchments/`.
@@ -155,7 +151,7 @@ Maintain or replace with compatible shims:
 - Zoom handlers: `map.boxZoom.disable()` and `map.boxZoom.enable()`.
 - Custom panes: `createPane`, `getPane` (for z-index ordering).
 - MapController helpers: `registerOverlay`, `unregisterOverlay`, `subQuery`, `chnQuery`, `suppressDrilldown`, `releaseDrilldown`, `isDrilldownSuppressed`.
-- Adapters: `map.drilldown`, `map.sub_legend`, `map.sbs_legend`, `map.mouseelev`, `map.centerInput`.
+- Adapters: `map.drilldown`, `map.sub_legend`, `map.sbs_legend`, `map.centerInput`.
 - Event emitter: `MapController.getInstance().events`.
 
 ## Deck.gl swap: non-negotiables
@@ -316,16 +312,9 @@ Assumptions (historical; Phase 13 flips defaults):
 - Events: `channel:layers:loaded` emitted on successful load; `channel:build:error` emitted on fetch errors.
 - Tests: Jest validates overlay registration, palette mapping, and rebuild hook; Playwright smoke stubs netful data and verifies toggle on/off without console errors.
 
-### Phase 6: elevation hover
-- Scope: GL hover -> elevation query (`/elevationquery/`), `#mouseelev` updates, cooldown + abort behavior on mouseleave.
-- Events: `map:elevation:requested`, `map:elevation:loaded`, `map:elevation:error`.
-- Tests: Jest covers hover cooldown and mouseout abort; Playwright hover check (mock response) optional.
+### Phase 6: cursor coordinates
 
-### Phase 6 handoff summary
-- Behavior: GL map uses deck `onHover` for elevation queries plus `mouseleave` on the map container, posts to `/elevationquery/`, and updates `#mouseelev` with elevation + cursor coords.
-- Throttle: cooldown uses 200ms; `mouseleave` hides the elevation after 2s and aborts in-flight requests.
-- Events: `map:elevation:requested` emitted before the request; `map:elevation:loaded`/`map:elevation:error` emitted on completion.
-- Tests: Jest in `map_gl.test.js` asserts single request per cooldown and abort/hide on mouseout.
+Verified locally on Forest. Deployment pending. Deck hover updates longitude and latitude locally in `#mapstatus-cursor` without network requests. Clear the coordinates two seconds after leaving the map unless the cursor returns. Preserve layer labels, click handling and drilldown.
 
 ### Phase 7: outlet selection
 - Scope: deck `onClick` dispatches `{ latlng }` to map click handlers; outlet cursor mode submits `rq-engine/api/runs/<runid>/<config>/set-outlet`, shows temp feedback, and renders the final outlet marker from `query/outlet/`.
@@ -384,6 +373,9 @@ Assumptions (historical; Phase 13 flips defaults):
 - Tests: Jest for color mapping; Playwright toggle subcatchment layers + legend range.
 
 ### Phase 9 handoff summary
+After building subcatchments, you can read the report while a missing layer loads. If a map file is still unavailable after the automatic checks, reload the page to check again. Hillslope Statistics shows mean and median length and how many hillslopes exceed 300 m. The slope table groups hillslopes by rise divided by run. A slope of 0.1 (10%) belongs in the 0.1 to less than 0.2 row. Multi-OFE projects also show how many hillslopes have each number of overland flow elements. Percentages count each hillslope once regardless of its area.
+
+- Follow [Delineation results](contracts/delineation-results.md) for bounded post-build vector reads and Hillslope Statistics. The pass number alone cannot establish vector availability.
 - Subcatchments: GL GeoJsonLayer loads `resources/subcatchments.json`, registers `Subcatchments` overlay, and renders default fill/outline styling.
 - Labels: `Subcatchment Labels` TextLayer built from unique TopazID (polylabel if available), SDF outline styling (orange text + white stroke), registered but hidden by default.
 - Color maps: `setColorMap` supports slope/aspect, landuse, soils, cover, WEPP loss/runoff metrics (query-engine), phosphorus, ash, and RHEM modes with legend label updates.
@@ -592,7 +584,7 @@ Forest uses Tailscale Serve for HTTPS in front of Caddy. Verify that `curl -fsS 
 
 ## Additional concerns and risk reducers
 - Compatibility: provide a `MapController` adapter that preserves event names and method signatures; avoid touching legacy controllers until deck equivalents exist.
-- Adapter responsibilities: implement the "Map API surface expected by other controllers" in this doc (map methods, `ctrls.addOverlay/removeLayer`, `map.drilldown`/`sub_legend`/`sbs_legend`/`mouseelev` adapters) and keep `MapController.events` emission identical so existing subscriptions do not break. Keep the `window.WeppMap` alias in GL mode.
+- Adapter responsibilities: implement the "Map API surface expected by other controllers" in this doc (map methods, `ctrls.addOverlay/removeLayer`, `map.drilldown`/`sub_legend`/`sbs_legend` adapters) and preserve events listed above so existing subscriptions do not break. Keep the `window.WeppMap` alias in GL mode.
 - Legacy controller strategy: when deck.gl is active, swap to `_gl` controller equivalents (even if stubs). Avoid partial refactors that leave a mixed Leaflet/deck state. Stubs should be intentionally safe: emit events, guard UI, and log a clear warning for unimplemented behaviors so tests can proceed without Leaflet.
 - Overlay control UI: Leaflet control must be replaced with a deterministic, tested UI (consider reusing gl-dashboard layer list patterns).
 - Selection tools: implement a deck-based box select layer; do not rely on Leaflet-specific `boxZoom` or `.leaflet-container` class.

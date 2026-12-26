@@ -210,7 +210,7 @@ def _enqueue_no_prep_job(
             if payload:
                 # Only controller metadata changes; checked-out prepared inputs stay intact.
                 try:
-                    apply_wepp_run_payload(resolved_wd, payload)
+                    apply_wepp_run_payload(resolved_wd, payload, prepared=True)
                 except WeppRunPayloadValidationError as exc:
                     return error_response(str(exc), status_code=400, code=exc.code, details=exc.details)
                 except ValueError as exc:
@@ -493,9 +493,11 @@ async def run_wepp_npprep(runid: str, config: str, request: Request) -> JSONResp
     try:
         payload = await parse_request_payload(request, boolean_fields=WEPP_BOOLEAN_FIELDS,
                                               blank_false_fields={field for field in WEPP_BOOLEAN_FIELDS if not field.startswith("checkbox_") and field != "delete_after_interchange"})
+        if "trace_hillslope_sediment" in payload or "hillslope_event_threshold_kg" in payload:
+            return error_response("The prepared watershed file controls sediment tracing.", status_code=400)
         if "pollutants" in payload or "replace_pollutant_spatial" in payload:
             return error_response("Prepared pollutant files control runs without preparation.", status_code=400)
-        validate_wepp_payload(payload)
+        validate_wepp_payload(payload, raw_json=getattr(request, "_json", None))
     except WeppRunPayloadValidationError as exc:
         return error_response(str(exc), status_code=400, code=exc.code, details=exc.details)
     except ValueError as exc:
@@ -582,9 +584,11 @@ async def run_wepp_watershed_noprep(runid: str, config: str, request: Request) -
     try:
         payload = await parse_request_payload(request, boolean_fields=WEPP_BOOLEAN_FIELDS,
                                               blank_false_fields={field for field in WEPP_BOOLEAN_FIELDS if not field.startswith("checkbox_") and field != "delete_after_interchange"})
+        if "trace_hillslope_sediment" in payload or "hillslope_event_threshold_kg" in payload:
+            return error_response("The prepared watershed file controls sediment tracing.", status_code=400)
         if "pollutants" in payload or "replace_pollutant_spatial" in payload:
             return error_response("Prepared pollutant files control runs without preparation.", status_code=400)
-        validate_wepp_payload(payload)
+        validate_wepp_payload(payload, raw_json=getattr(request, "_json", None))
     except WeppRunPayloadValidationError as exc:
         return error_response(str(exc), status_code=400, code=exc.code, details=exc.details)
     except ValueError as exc:

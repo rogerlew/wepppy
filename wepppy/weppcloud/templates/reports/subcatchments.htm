@@ -38,4 +38,52 @@
         </dl>
     </div>
     {% endif %}
+    {% if statistics is defined and statistics %}
+    <div class="wc-summary-pane wc-stack">
+      <h4 class="wc-heading wc-heading--sm">Hillslope Statistics</h4>
+      {% if statistics.get('lengths') %}
+      {% set mean_length, median_length, over_300 = statistics.lengths %}
+      <dl class="wc-summary-pane__list">
+        {% for label, value in [('Mean length', mean_length), ('Median length', median_length)] %}
+        <div class="wc-summary-pane__item">
+          <dt class="wc-summary-pane__term">{{ label }}</dt>
+          <dd class="wc-summary-pane__definition">{{ unitizer_with_units(value, 'm') | safe }}</dd>
+        </div>
+        {% endfor %}
+        <div class="wc-summary-pane__item">
+          <dt class="wc-summary-pane__term">Hillslopes longer than 300 m</dt>
+          <dd class="wc-summary-pane__definition">{{ over_300 }}</dd>
+        </div>
+      </dl>
+      {% else %}
+      <p>Hillslope lengths are unavailable.</p>
+      {% endif %}
+      {% for metric, caption, heading in [
+          ('slopes', 'Hillslope slope (rise/run)', 'Slope interval'),
+          ('ofes', 'Overland flow elements (OFEs) per hillslope', 'OFE count')
+      ] %}
+        {% if statistics.get(metric) %}
+        <div class="wc-table-wrapper">
+          <table class="wc-table wc-table--dense">
+            <caption>{{ caption }}</caption>
+            <thead>
+              <tr><th scope="col">{{ heading }}</th><th scope="col">Hillslopes</th><th scope="col">Percent</th></tr>
+            </thead>
+            <tbody>
+              {% for bin, count, percent in statistics[metric] %}
+              <tr>
+                <th scope="row">{% if metric == 'slopes' %}{{ "%.1f"|format(bin / 10) }} – &lt;{{ "%.1f"|format((bin + 1) / 10) }}{% else %}{{ bin }}{% endif %}</th>
+                <td>{{ count }}</td>
+                <td>{{ percent }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% elif metric == 'slopes' or metric in statistics %}
+        <p>{{ heading }} data are unavailable.</p>
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% endif %}
 </div>

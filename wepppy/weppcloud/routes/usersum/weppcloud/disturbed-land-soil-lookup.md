@@ -8,9 +8,19 @@ This page is the parameter reference. For the recommended calibration order, wha
 
 ## Armored Bare
 
-Armored Bare is an experimental management for exposed rock. For each of the four textures, its standard rill erodibility is 10% of the Bare value. Initial cover in rills and between rills is 90%. The maximum leaf area index is 0.1 to limit plant water use. Conductivity and the basal crop coefficient retain the standard Bare values.
+Use the experimental Armored Bare management for exposed rock outcrops where little soil is available for erosion. In projects that offer **Soils → Advanced options → Use Armored Bare on exposed rock**, automatic assignment requires natural Bare as the selected land use and verified outcrop soil on more than half the hillslope or flow element. Forest and shrub selections stay in place. Check mixed areas because the whole unit receives the management.
 
-Where the project offers **Soils → Advanced options → Use Armored Bare on exposed rock**, rebuild soils and WEPP inputs after changing the option. Only units with natural Bare selected and verified outcrop soil on more than half the hillslope or flow element can change automatically. Check mixed areas closely. The entire unit receives the selected management even if Bare covers less than half the map cells. Forest and shrub selections stay in place. A user-supplied lookup needs an Armored Bare row for the texture in use. Check sediment delivery and runoff together.
+The default surface hydraulic conductivity (`avke`) is **1 mm/h** for all four textures. This is an estimate for exposed rock. In 100-year simulations at 38 outcrop sites, reducing the surface input from 10 to 1 mm/h increased runoff at every site. Mean sediment delivery increased from 0.116 to 0.159 t/ha/year and remained 89% below ordinary Bare. All modeled outcrops in this comparison had sand loam as their assigned texture. Fractured rock may admit more water.
+
+Initial rill and interrill cover is 90%. Rill erodibility is 10% of the corresponding Bare value. Maximum leaf area index is 0.1 to limit plant water use. The basal crop coefficient remains 0.95.
+
+### Adjust conductivity for your project
+
+1. Open the **Disturbed Panel**. Choose **Modify Base Table** or **Modify Extended Table** to match the active table.
+2. Find `armored bare` for the texture you need. Check `avke` in mm/h. Older projects can retain 6 or 10 mm/h. Edit only the rows you intend to change. Resetting the Base table replaces other edits too.
+3. Save, rebuild gridded soils and prepare WEPP inputs again. Rerun the model and compare runoff and sediment delivery.
+
+Rebuild soils and WEPP inputs after changing the Soils checkbox as well. Custom and extended tables need an Armored Bare row for each texture in use. Surface conductivity can vary during the simulation with soil moisture. The bedrock conductivity setting controls a different part of the soil profile.
 
 ## Making the extended table available
 
@@ -83,11 +93,11 @@ Historical runs may have older extended files with fewer passthrough fields. Use
 
 ### Effective Hydraulic Conductivity (avke)
 
-Determined from field data. Do not change unless you have a good reason.
+Use field data where available. The [Armored Bare default](#armored-bare) is a modeling estimate.
 
 - **Units**: mm/h
 - **Guidelines**:
-  - Treat this as a field-based parameter, not a general-purpose calibration knob.
+  - Use local infiltration or runoff evidence to guide adjustments.
   - In some west-of-Cascades settings, the disturbed-versus-undisturbed difference in this parameter may matter less than it does in drier inland settings.
 
 ### Interrill Erodibility (ki)
@@ -142,6 +152,18 @@ Found under WEPP Advanced Options - Snow.
 - Use `0` for `CLIGEN`.
 - Use `0` for `Daymet`.
 - Use `-2` for `GridMET`.
+
+### Snow Albedo
+
+Under **WEPP → Advanced Options → Snow**, enable **Write snow inputs** to adjust **Snow albedo**. This setting applies across the run. The Disturbed lookup table has no separate albedo for each burn severity.
+
+Snow albedo is the fraction of sunlight that snow reflects, from 0 to 1. The default is **0.50**. Increasing it reduces the energy available for melt from sunlight and can delay spring runoff. Lowering it can advance melt.
+
+- Check the undisturbed run against observed snow water equivalent (SWE) over several winters. If peak SWE is too low, check precipitation and the rain/snow threshold first.
+- If peak SWE is reasonable but the snowpack consistently melts too early, compare 0.50 with 0.60 on a supported WEPP-Forest build. Check both snow disappearance and streamflow timing. Fortran and WEPP-Forest 261222 use 0.50.
+- Keep the same albedo in burned and unburned runs unless local snow observations justify a difference. Rerun hillslopes and the watershed to test the full effect. A watershed-only run changes channel snow and reuses the existing hillslope passes.
+
+See [Spring snowmelt timing](./weppcloud-calibration-guidance.md#spring-snowmelt-timing) for the calibration steps.
 
 ### Underlying Bedrock Conductivity (ksat for restrictive layer - kslast)
 

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from types import SimpleNamespace
 
 import pytest
@@ -86,11 +87,12 @@ def test_recorder_events_rejects_invalid_form_events_json(
     assert recorder.events == []
 
 
+@pytest.mark.parametrize("automatic", [True, False])
 def test_recorder_events_requires_and_accepts_session_bound_csrf_token(
-    monkeypatch: pytest.MonkeyPatch,
+    monkeypatch: pytest.MonkeyPatch, automatic: bool,
 ) -> None:
     app = Flask(__name__)
-    app.config.update(SECRET_KEY="recorder-csrf-test", TESTING=True)
+    app.config.update(SECRET_KEY="recorder-csrf-test", TESTING=True, PROFILE_RECORDER_ENABLED=automatic)
     CSRFProtect(app)
     recorder = _RecorderStub()
 
@@ -135,7 +137,7 @@ def test_recorder_events_requires_and_accepts_session_bound_csrf_token(
     )
 
     assert accepted.status_code == 204, accepted.get_data(as_text=True)
-    assert len(recorder.events) == 1
+    assert len(recorder.events) == int(automatic)
 
 
 @pytest.mark.parametrize('operation', ['events', 'promote'])
@@ -143,7 +145,7 @@ def test_malformed_body_before_recorder_mutation(monkeypatch, operation):
     from flask_login import LoginManager
     from wepppy.weppcloud.utils import helpers
     app = Flask(__name__)
-    app.config.update(TESTING=True, SECRET_KEY='test')
+    app.config.update(TESTING=True, SECRET_KEY='test', PROFILE_RECORDER_ENABLED=False)
     app.register_blueprint(recorder_module.recorder_bp)
     login = LoginManager(app)
     login.request_loader(lambda req: SimpleNamespace(is_authenticated=True,
@@ -156,3 +158,31 @@ def test_malformed_body_before_recorder_mutation(monkeypatch, operation):
                                       data='{', content_type='application/json')
     assert response.status_code == 400
     assert response.json['error']['code'] == 'invalid_request'
+
+
+@pytest.mark.parametrize("flag", [None, False, "", "true", 1, True])
+def test_opt_in_capture_uses_the_authorized_run(tmp_path, monkeypatch, flag):
+    app = Flask(__name__)
+    app.config.update(PROFILE_RECORDER_ENABLED=False, PROFILE_DATA_ROOT=str(tmp_path / "data"))
+    ron = SimpleNamespace(profile_recorder_assembler_enabled=flag)
+    monkeypatch.setattr(recorder_module.Ron, "getInstanceFromRunID", lambda *a, **kw: ron)
+    monkeypatch.setattr(recorder_module, "current_user", SimpleNamespace(is_authenticated=False))
+    monkeypatch.setattr("wepppy.profile_recorder.profile_recorder.get_wd", lambda runid: tmp_path / runid)
+    audit = tmp_path / "demo" / "_logs" / "profile.events.jsonl"
+    audit.parent.mkdir(parents=True)
+    audit.write_text("{}\n")
+    event = {"id": "evt", "stage": "request", "method": "GET", "endpoint": "report/landuse/",
+             "runId": "other", "run_id": "other"}
+    with app.test_request_context("/runs/demo/cfg/recorder/events", method="POST", json={"events": [event]}):
+        response = recorder_module.recorder_events.__wrapped__("demo", "cfg")
+    assert response.status_code == 204
+    assert not (tmp_path / "other").exists()
+    if flag is True:
+        record = json.loads(audit.read_text().splitlines()[1])
+        assert record["runId"] == "demo"
+        assert record.get("run_id", "demo") == "demo"
+        assert (tmp_path / "data/profiles/_drafts/demo/stream/events.jsonl").is_file()
+    else:
+        assert audit.read_text() == "{}\n"
+        assert "profile_recorder" not in app.extensions
+        assert not (tmp_path / "data").exists()

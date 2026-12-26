@@ -442,7 +442,7 @@ def test_map_template_renders_orchestration_actions_and_targets(jinja_env: Envir
         'data-map-action="find-wepp"',
         'id="mapid" class="wc-map__canvas" aria-label="Watershed map viewport"',
         'id="drilldown"',
-        'id="mouseelev"',
+        'id="mapstatus-cursor"',
     ):
         assert token in rendered
 

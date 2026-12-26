@@ -15,7 +15,16 @@ The stack favors append-only JSONL streams and direct filesystem snapshots over 
 - Draft profiles and promoted captures live under `PROFILE_DATA_ROOT/profiles/**`.
 - Playback workspaces default to `/workdir/wepppy-test-engine-data/playback/runs/<sandbox_uuid>` and may be overridden via `PROFILE_PLAYBACK_BASE` / `PROFILE_PLAYBACK_RUN_ROOT`.
 
+## Recording policy
+
+The wepp1 web service sets `PROFILE_RECORDER_ENABLED=false` to disable automatic capture. Other deployments retain the enabled default. On an opted-out deployment only the server-side run setting `Ron.profile_recorder_assembler_enabled is True` selects deliberate capture. Missing, empty, invalid and legacy settings without that boolean leave capture off. Pages without a run have no opt-in. This avoids sending routine polling traffic back to Flask for per-event filesystem writes. It also removes retrospective browser timing for ordinary runs.
+
+When capture is off, skip browser interception. For stale clients preserve run authorization, CSRF and request validation. A valid event batch returns 204 without creating a recorder, appending logs or assembling drafts. On this deployment use the authorized URL run for capture. An event’s runId or run_id cannot opt in or redirect a write to a different project. If run settings are unavailable, leave capture off. Keep existing artifacts, promotion permissions and playback unchanged.
+
 ## Recorder Pipeline
+
+When capture is enabled, the following steps apply.
+
 1. `ProfileRecorder.append_event` accepts JSON events emitted by WEPPcloud middleware.
 2. Events are normalized with UTC timestamps and optional non-PII user metadata.
 3. The recorder resolves the run working directory (when possible) and appends the event to `_logs/profile.events.jsonl`.
@@ -135,7 +144,7 @@ Playback also looks for `capture/seed/uploads/<type>` when rebuilding multipart 
   - Only 2xx response events with matching request metadata are executed.
   - Supports GET and POST (JSON or known form-data). Unsupported payloads are logged and recorded as failures.
   - Paths are remapped from `/runs/<original>/...` to `/runs/{playback_run_id}/...`, ensuring NoDb resolves the sandbox workspace.
-  - Elevation queries and recorded `rq-engine/api/jobstatus/` polls are skipped; playback polls real jobs instead.
+  - Recorded `rq-engine/api/jobstatus/` polls are skipped. Playback polls real jobs instead. Cursor movement is local and needs no special replay handling.
   - After each POST, the runner inspects the JSON response for `job_id` and waits for completion via `/rq-engine/api/jobinfo/<id>` before proceeding.
   - Additional polling is performed for GETs ending with known work-complete suffixes (`_WAIT_SUFFIXES`).
   - Responses are summarized in `PlaybackSession.results`, exposed through the streamed log and persisted run report.

@@ -598,7 +598,10 @@ def report_climate(runid: str, config: str) -> Response:
     climate = Climate.getInstance(wd)
     precip_frequency = _load_precip_frequency(climate.cli_dir)
     atlas14_frequency = _load_atlas14_intensity(climate.cli_dir)
+    from wepppy.nodb.core.climate_generator import report_generation
+
     return render_template('reports/climate.htm', runid=runid, config=config,
+                           generation=report_generation(climate),
                            station_meta=climate.climatestation_meta,
                            climate=climate,
                            precip_frequency=precip_frequency,
@@ -978,6 +981,22 @@ def task_set_use_gridmet_wind_when_applicable(runid: str, config: str) -> Respon
         __import__("logging").getLogger(__name__).exception("Boundary exception at wepppy/weppcloud/routes/nodb_api/climate_bp.py:578", extra={"runid": locals().get("runid"), "config": locals().get("config"), "job_id": locals().get("job_id")})
         return exception_factory('Error setting state', runid=runid)
 
+    return success_factory()
+
+
+@climate_bp.route('/runs/<string:runid>/<config>/tasks/set_clip_dewpoint_to_tmin/', methods=['POST'])
+@authorize_and_handle_with_exception_factory
+def task_set_clip_dewpoint_to_tmin(runid: str, config: str) -> Response:
+    """Save the Jimf preference separately from climate build submissions."""
+    state = parse_json_payload(request).get("state")
+    if not isinstance(state, bool):
+        return error_factory("Choose whether to clip dew point to Tmin.", status_code=400)
+    climate = Climate.getInstance(get_wd(runid))
+    if climate.readonly:
+        return error_factory("This project is read-only.", status_code=403)
+    if not climate.uses_jimf_cligen:
+        return error_factory("Dew point clipping requires Jimf CLIGEN.", status_code=400)
+    climate.clip_dewpoint_to_tmin = state
     return success_factory()
 
 

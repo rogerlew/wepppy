@@ -6,6 +6,8 @@ Readers need a cited history of WEPP source variants and feature transfers, cent
 
 ## Progress
 
+- [x] (2026-12-22 Pacific) Added RILL1D to the inventory, lab grouping, bibliography, ledger and rendered timeline.
+
 - [x] (December 7, 2026 Pacific) Added cited Elliot–Wu Ohio State collaboration and Wu–Papanicolaou WSU overlap to report section 6.
 
 - [x] (December 7, 2026 Pacific) Added Papanicolaou collaboration coupling histories, six references, E25–E26, contributor/funding records and two diagram lanes.
@@ -37,6 +39,8 @@ Acceptance for this milestone is a reader-accessible detailed summary, full refe
 
 ## Surprises & Discoveries
 
+The 2017 observatory inventory groups WEPP-Rill1D(3ST1D) together. The 2010 paper separates hydraulic design from sediment equations, and Tennessee project 2019TN248B cites the work for gully incision.
+
 WEPP–3ST1D has a 2009 proposal and 2011 preliminary application; WEPP–CENTURY has explicit off-the-shelf/loose-coupling descriptions. These support additional coupled variants without proving separate WEPP-core forks.
 
 Direct audit found identical normalized `grna.for` content across DEP’s 2010.1, 2012.8, 2023, and 2024 imports. UI activation is already present in the release-labeled 2012.8 import; CO₂ and daily channel erodibility in verbatim 2023.017. The 2024 directory name differs from its internal 2024.204 banner. Forest consumes a separately modified Lew WQ source pin descended from McGehee HEAD, then applies three host patches.
@@ -47,6 +51,8 @@ The filesystem has a pre-existing case-collision artifact unrelated to this task
 
 ## Decision Log
 
+December 22, 2026 Pacific. Represent both RILL1D inputs as specification links under E37. A public source package or documented file transfer would be needed to establish code ancestry.
+
 December 7, 2026 Pacific: extend the accepted diagram to twelve lanes, preserving Forest geometry. Use schematic dashed WEPP-family departures for the two new couplings and label unknown parent versions; no upstream-return or flow-resistance ancestry claim.
 
 On 2026-12-08 UTC, incorporated user corrections: NSERL source authority is DEP’s verbatim imports; groundwater/baseflow is absent from NSERL; local Forest source and `docs/nserl-model-change-history.md` are the Forest references. The report names both authorities prominently. Publication research and source integration have separate milestones because the 2016 Tahoe study explicitly used post-processing. WEPP_CE denotes channel erosion and is distinct from CO₂.
@@ -56,6 +62,8 @@ On 2026-12-08 UTC, added the requested policy context using dated original autho
 On 2026-12-08 UTC, archive the user-provided dissertation unchanged with its existing notices and bibliographic provenance. Record funding only at the scope supported by its acknowledgment. Separate original-model evaluation, WEPP-WTM evaluation, and DRAINMOD modifications. This avoids transferring results or credit between distinct implementations.
 
 ## Outcomes & Retrospective
+
+The December 22 update adds a sixteenth lane. All 104 report and ledger links into the bibliography resolve. Repeated rendering produced identical DOT, SVG and PNG files. Whether the lab transferred code to NSERL remains an open question.
 
 Papanicolaou coupling extension: Validated twelve inventory lanes against the diagram, evidence IDs, preserved Forest branch/geometry, generated SVG labels/XML, and 129 local Markdown links/anchors. Render visually reviewed; Graphviz completed without warnings. Documentation lint remains unavailable because local Python lacks typer. No model runtime tests apply.
 

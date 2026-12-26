@@ -357,3 +357,30 @@ def test_materializer_refuses_overwrite_and_cleans_partial_pair(tmp_path: Path, 
     (tmp_path / "disturbed9002.cfg").write_text("existing", encoding="utf-8")
     with pytest.raises(snapshot.PresetSnapshotError, match="already exist"):
         snapshot.materialize_preset_snapshot(tmp_path, candidate)
+
+
+def test_preset_keeps_cligen_policy_separate_from_query_overrides(tmp_path):
+    preset = "disturbed9002_wbt"
+    shutil.copy(snapshot.CONFIGS_ROOT / "_defaults.cfg", tmp_path)
+    path = tmp_path / f"{preset}.cfg"
+    source = (snapshot.CONFIGS_ROOT / path.name).read_text()
+    section = "[climate]"
+    if section not in source:
+        source += "\n[climate]\n"
+    policy = 'cligen_binary = "cligen-rs-6.0.0"\ncligen_observed_input = "parquet"'
+    path.write_text(source.replace(section, f"{section}\n{policy}"))
+    options = dict(source_revision="test", configs_root=tmp_path, policies=snapshot.load_preset_policies())
+    candidate = snapshot.resolve_preset_snapshot(preset, {}, **options)
+    assert json.loads(candidate.manifest_bytes)["selections"] == {
+        "overrides": {}, "cligen_binary": "cligen-rs-6.0.0", "cligen_observed_input": "parquet",
+    }
+    assert not candidate.normalized_overrides
+    with pytest.raises(snapshot.PresetSnapshotError):
+        snapshot.resolve_preset_snapshot(preset, {"climate:cligen_binary": "cligen532"}, **options)
+    for invalid in ("DEFAULT", "misplaced"):
+        path.write_text(source + f"\n[{invalid}]\n{policy}\n")
+        with pytest.raises(snapshot.PresetSnapshotError, match="climate"):
+            snapshot.resolve_preset_snapshot(preset, {}, **options)
+    path.write_text(source.replace(section, f'{section}\ncligen_observed_input = "parquet"'))
+    with pytest.raises(snapshot.PresetSnapshotError):
+        snapshot.resolve_preset_snapshot(preset, {}, **options)

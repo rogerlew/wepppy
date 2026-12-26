@@ -262,7 +262,6 @@ use `--write` only when intentionally normalizing those tracked sources.
 | `BROWSE_REDIS_URL` | `compose(prod): redis://redis:6379/0` | compose(prod): `browse` | Browse service `REDIS_URL` override. |
 | `STATUS_PORT` | `compose(prod): 9002` | compose(prod): `status` | Host port mapping for status service. |
 | `PREFLIGHT_PORT` | `compose(prod): 9001` | compose(prod): `preflight` | Host port mapping for preflight service. |
-| `ELEVATIONQUERY_PORT` | `compose(prod): 8002` | compose(prod): `elevationquery` | Host port mapping for elevationquery service. |
 | `METQUERY_PORT` | `compose(prod): 8004` | compose(prod): `metquery` | Host port mapping for metquery service. |
 | `WMESQUE_PORT` | `compose(prod): 8003` | compose(prod): `wmesque` | Host port mapping for wmesque service. |
 | `WMESQUE2_PORT` | `compose(prod): 8030` | compose(prod): `wmesque2` | Host port mapping for wmesque2 service. |

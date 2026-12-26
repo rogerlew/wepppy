@@ -296,7 +296,7 @@ Click the **Mods** dropdown in the header and toggle a module on. A new section 
 
 ## The "More" Menu
 
-The **More** dropdown in the header provides access to project settings, utilities, and navigation. Here is what you will find:
+The **More** menu in the header contains project settings, utilities, and links. An hourglass and **Loading…** mean the menu is disabled. When the arrow appears, select **More** to open it.
 
 ### Browse
 
@@ -312,7 +312,11 @@ Invite collaborators to your project by email address. Shared team members can v
 
 ### Readonly Toggle
 
-Lock your project to prevent accidental modifications. When Readonly is enabled, all Build and Run buttons are disabled. Readonly also disables automatic deletion due to inactivity while the project remains readonly. See [How to keep your project](run-ttl-deletion.md) for details.
+Select **More → Readonly** to prevent accidental changes. While the project is read-only, Build and Run buttons are disabled and automatic deletion due to inactivity is paused.
+
+To edit again, clear **Readonly** once. Wait for confirmation that you can edit the project. If WEPPcloud can’t confirm the change, reload the page to check the setting.
+
+See [How to keep your project](run-ttl-deletion.md) for details.
 
 ### Public Toggle
 

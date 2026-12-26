@@ -10,6 +10,7 @@ import os
 from types import MappingProxyType
 from typing import Mapping
 
+from wepppy.cligen_selection import KEYS as CLIGEN_KEYS
 from wepppy.nodb.config_builder.registry import load_registry
 from wepppy.nodb.config_builder.resolver import BuilderConstraintError, resolve_builder_config
 from wepppy.nodb.config_builder.schema import BuilderSelections, Registry, ResolvedBuilderConfig
@@ -32,7 +33,7 @@ _REQUIRED = frozenset({
     "climate",
     "climate_station_database",
 })
-_OPTIONAL = frozenset({"mods", "capability_profile", "cellsize_override", "single_user_defined_uploads"})
+_OPTIONAL = frozenset({"mods", "capability_profile", "cellsize_override", "single_user_defined_uploads", *CLIGEN_KEYS})
 
 
 @dataclass(frozen=True, slots=True)
@@ -62,7 +63,7 @@ def parse_builder_selections(payload: object) -> BuilderSelections:
     if missing:
         field = sorted(missing)[0]
         raise BuilderConstraintError(field, "missing_required_field", f"{field} is required")
-    for field in _REQUIRED:
+    for field in _REQUIRED.union(payload.keys() & set(CLIGEN_KEYS)):
         if not isinstance(payload[field], str) or not payload[field].strip():
             raise BuilderConstraintError(field, "invalid_type", f"{field} must be a stable ID")
     mods = payload.get("mods", [])
@@ -84,6 +85,8 @@ def parse_builder_selections(payload: object) -> BuilderSelections:
         climate_station_database=payload["climate_station_database"], mods=tuple(mods),
         capability_profile=profile, cellsize_override=override,
         single_user_defined_uploads=uploads,
+        cligen_binary=payload.get("cligen_binary"),
+        cligen_observed_input=payload.get("cligen_observed_input"),
     )
 
 
@@ -110,6 +113,7 @@ def resolve_builder_candidate(
         "single_user_defined_uploads": selections.single_user_defined_uploads,
         "capabilities": dict(resolved.config.get("capabilities", {})),
         "config_filename": "config.cfg",
+        **{key: getattr(selections, key) for key in CLIGEN_KEYS if getattr(selections, key) is not None},
     }
     timestamp = (resolved_at or datetime.now(timezone.utc)).astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
     manifest = {

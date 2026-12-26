@@ -51,6 +51,7 @@ class ClimateMultipleBuildInputs:
     cligen_seed: int | None
     climate_mode: Any
     climate_spatialmode: Any
+    clip_dewpoint_to_tmin: bool = True
 
     def changed_fields(self, current: "ClimateMultipleBuildInputs") -> tuple[str, ...]:
         changed = []
@@ -95,6 +96,9 @@ def _parse_observed_year(raw_value: Any, field_name: str) -> int:
 def capture_multiple_build_inputs(climate: "Climate") -> ClimateMultipleBuildInputs:
     """Capture and validate the persisted inputs used by both builders."""
 
+    from .climate_generator import check_selection, generation_directory, gridmet_text_clipping
+
+    check_selection(climate)
     start_year = _parse_observed_year(
         getattr(climate, "_observed_start_year", None),
         "observed_start_year",
@@ -114,7 +118,7 @@ def capture_multiple_build_inputs(climate: "Climate") -> ClimateMultipleBuildInp
         observed_end_year=end_year,
         climatestation=getattr(climate, "climatestation", None),
         cligen_db=getattr(climate, "cligen_db", None),
-        cli_dir=abspath(str(getattr(climate, "cli_dir"))),
+        cli_dir=abspath(str(generation_directory(climate))),
         adjust_mx_pt5=bool(getattr(climate, "adjust_mx_pt5", False)),
         silent_pass_observed_quality_guard=bool(
             getattr(climate, "silent_pass_observed_quality_guard", True)
@@ -122,6 +126,7 @@ def capture_multiple_build_inputs(climate: "Climate") -> ClimateMultipleBuildInp
         use_gridmet_wind_when_applicable=bool(
             getattr(climate, "use_gridmet_wind_when_applicable", True)
         ),
+        clip_dewpoint_to_tmin=gridmet_text_clipping(climate),
         cligen_seed=climate.cligen_seed,
         climate_mode=getattr(climate, "_climate_mode", None),
         climate_spatialmode=getattr(climate, "_climate_spatialmode", None),
@@ -135,7 +140,9 @@ def finalize_multiple_build(
 ) -> None:
     """Refresh durable state and publish collected fields in one short lock."""
 
-    with climate.locked():
+    from .climate_generator import generation_transaction
+
+    with generation_transaction(climate):
         refreshed = climate._refresh_multiple_build_state()
 
         try:

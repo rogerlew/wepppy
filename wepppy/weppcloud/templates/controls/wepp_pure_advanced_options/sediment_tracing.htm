@@ -1,0 +1,22 @@
+{% import "controls/_pure_macros.html" as ui %}
+{% set card_attrs = {"data-tracing-binary": tracing_binary} %}
+{% if wepp.wepp_bin != tracing_binary %}{% set _ = card_attrs.update({"hidden": "hidden"}) %}{% endif %}
+{% set enabled = wepp.trace_hillslope_sediment | default(false) %}
+{% set cutoff = wepp.hillslope_event_threshold_kg | default(0) %}
+{% set valid_cutoff = cutoff is number and cutoff is not boolean and 0 <= cutoff <= 1.7976931348623157e308 %}
+{% call ui.collapsible_card("Hillslope Sediment Tracing", card_id="wepp_sediment_tracing", attrs=card_attrs) %}
+  <p>Report how much sediment from each hillslope reaches the outlet each year, including sediment stored in channels and released later.</p>
+  <p class="wc-text-muted">Tracing can substantially increase routing time and memory use on large watersheds or long runs.</p>
+  {% if enabled is not boolean or not valid_cutoff %}
+    <p class="wc-alert wc-alert--warning">Check the saved tracing settings. To trace sediment, enter a valid minimum daily export.</p>
+  {% endif %}
+  {{ ui.checkbox_field("trace_hillslope_sediment", "Trace hillslope sediment",
+                      checked=enabled is sameas true, attrs={"class": "disable-readonly"}) }}
+  <div data-trace-cutoff {% if enabled is not sameas true %}hidden{% endif %}>
+    {{ ui.numeric_field("hillslope_event_threshold_kg", "Minimum daily export per hillslope",
+                        value=cutoff if valid_cutoff else "", min=0, precision="any", unit_label="kg",
+                        extra_control_class="disable-readonly",
+                        help="Use 0 to trace all exports. Higher values skip smaller daily exports, so reported delivery is a lower bound.") }}
+  </div>
+  {{ advanced_options_doc_hint("Hillslope Sediment Tracing", "16) Hillslope Sediment Tracing") }}
+{% endcall %}

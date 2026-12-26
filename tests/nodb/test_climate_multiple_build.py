@@ -171,3 +171,41 @@ def test_malformed_relevant_rewrite_is_superseded_without_mutation(
     current = Climate.load_detached(climate_controller.wd)
     assert current._observed_start_year is malformed_value
     assert current.cli_fn == "old.cli"
+
+
+def test_dewpoint_preference_round_trip_and_stale_build(climate_controller):
+    climate = climate_controller
+    with climate.locked():
+        climate._climate_mode = 11
+    assert climate.clip_dewpoint_to_tmin is True
+    assert "_clip_dewpoint_to_tmin" not in vars(climate)
+    snapshot = capture_multiple_build_inputs(climate)
+    climate.clip_dewpoint_to_tmin = False
+    assert Climate.load_detached(climate.wd).clip_dewpoint_to_tmin is False
+    with pytest.raises(ClimateMultipleBuildSupersededError, match="clip_dewpoint_to_tmin"):
+        finalize_multiple_build(climate, snapshot, _result())
+    assert Climate.load_detached(climate.wd).cli_fn == "old.cli"
+
+
+@pytest.mark.parametrize("invalid", [None, "", "false", 0, [], {}])
+def test_bad_dewpoint_state_is_local_and_repairable(climate_controller, invalid):
+    climate = climate_controller
+    with climate.locked():
+        climate._clip_dewpoint_to_tmin = invalid
+    assert capture_multiple_build_inputs(climate).climate_mode == 9
+    with climate.locked():
+        climate._climate_mode = 11
+    with pytest.raises(ValueError, match="dew point"):
+        capture_multiple_build_inputs(climate)
+    climate.clip_dewpoint_to_tmin = True
+    assert capture_multiple_build_inputs(climate).clip_dewpoint_to_tmin is True
+
+
+def test_dewpoint_build_payload_cannot_change_preference(climate_controller):
+    from tests.nodb.test_climate_catalog import _baseline_form
+
+    climate_controller.clip_dewpoint_to_tmin = False
+    for overrides in ({}, dict(clip_dewpoint_to_tmin=True, _clip_dewpoint_to_tmin=True,
+                                checkbox_clip_dewpoint_to_tmin=True)):
+        climate_controller.parse_inputs(dict(_baseline_form(), climate_mode=11, **overrides))
+        assert Climate.load_detached(climate_controller.wd).clip_dewpoint_to_tmin is False

@@ -5,6 +5,13 @@ harnesses) stay consistent across agents.
 
 Canonical behavioral contract:
 
+* Follow [CLIGEN-01](../../docs/schemas/cligen-executable-selection-contract.md)
+  for project generator selection. Preserve omission and pinning at creation.
+  Bind the build before cleanup and propagate it to process workers.
+  Keep raw generator outputs separate from active WEPP climate inputs.
+  Apply [gridMET ordering](../../docs/schemas/cligen-executable-selection-contract.md#gridmet-temperature-ordering)
+  to derived forcing only. Keep original Tmin for dew point clipping.
+
 * The shipped Builder registry is a process-lifetime snapshot. Restart consuming processes after changing its deployment inputs. See [project-owned config section 7.2](../../docs/schemas/project-owned-config-contract.md#72-builder-creation).
 
 * TOPAZ and WBT edge ID readiness follows “Subcatchment build completion” in
@@ -78,7 +85,8 @@ For AgFields execution and native aggregation follow the [HBP routing contract](
   preserving facade contracts.
 * Keep the extraction order consistent: input parser -> build
   router/orchestrator -> mode-specific builders -> scaling -> artifact export ->
-  station/catalog resolution.
+  station/catalog resolution. For ranked lists and observation reuse follow
+  [the station contract](../../docs/ui-docs/contracts/climate-station-ranking-contract.md#server-side-search).
 
 ## Task Start: `nodb/core` Bugfixes
 

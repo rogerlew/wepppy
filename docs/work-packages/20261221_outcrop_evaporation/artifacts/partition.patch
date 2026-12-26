@@ -1,0 +1,14 @@
+--- a/src/continuous/mod.rs
++++ b/src/continuous/mod.rs
+@@ -2122,6 +2122,11 @@
+             annual_state.carry = water.carry;
+             annual_state.water_stress = water.stress;
+             ep = water.et;
++            // Single-plane PMET study. Terms in metres per day before reporting.
++            println!("PART,{},{},{},{},{},{},{},{},{}", d.year, julian,
++                storm_volume / total_length, returnflow * length / total_length,
++                ep - (plant_int - water.carry), plant_int - water.carry,
++                (es - residue_int).max(0.), es.min(residue_int), er);
+             let surface_stock = state.event.surface.mean();
+             let closing = f64::from(column.total())
+                 + surface_stock.retained_m

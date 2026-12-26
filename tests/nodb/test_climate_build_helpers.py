@@ -547,7 +547,8 @@ def test_build_observed_gridmet_interpolated_retains_full_generated_suffix(
     df = pd.DataFrame(
         {
             "srad(l/day)": [300.0, 301.0, *missing_suffix],
-            "tdew(degc)": [5.0, 6.0, 7.0, *tdew_suffix],
+            "tmmn(degc)": [5.0, 4.0, 3.0, *tdew_suffix],
+            "tdew(degc)": [-2.0, 6.0, 7.0, *tdew_suffix],
             "vs(m/s)": [1.0, 2.0, 2.5, 2.75, *wind_speed_suffix],
             "th(DegreesClockwisefromnorth)": [
                 90.0,
@@ -1129,3 +1130,76 @@ def test_daymet_wind_forwards_operation_policy(tmp_path: Path, monkeypatch: pyte
         climate, -116.0, 46.0, 2001, 2001, True, admission=config
     ) == ("velocity", "direction")
     assert received == [config]
+
+
+def test_gridmet_supplements_keep_original_celsius_floor(tmp_path, monkeypatch):
+    dates = pd.date_range("1990-01-01", periods=3)
+    frame = pd.DataFrame({
+        "tmmn(degc)": 3.7, "tmmx(degc)": 12., "tdew(degc)": [-1., 3.7, 5.],
+        "srad(l/day)": 200., "vs(m/s)": 3., "th(DegreesClockwisefromnorth)": 180.,
+    }, index=dates)
+    monkeypatch.setattr(helper_module, "gridmet_retrieve_historical_timeseries", lambda *a, **k: frame)
+    station = pd.DataFrame({"Date": dates, "Precipitation Increment (in)": 0.,
+                            "Air Temperature Maximum (degF)": 55., "Air Temperature Minimum (degF)": 32.})
+    supplied = []
+    replace = helper_module.ClimateFile.replace_var
+
+    def record(self, name, dates, values):
+        if name == "tdew":
+            supplied.extend(values)
+        return replace(self, name, dates, values)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(helper_module.ClimateFile, "replace_var", record)
+        patch.setattr(pd, "read_csv", lambda *a, **k: station)
+        helper_module.build_observed_snotel(_FullYearObservedCligenStub(tmp_path, 1990),
+                                            0, 0, "test", 1990, 1990, str(tmp_path), "ws.prn", "wepp.cli")
+    cli = helper_module.ClimateFile(str(tmp_path / "wepp.cli"))
+    assert supplied == [3.7, 3.7, 5.]
+    # SNOTEL passes a CSV RangeIndex. Preserve the existing unmatched dates.
+    assert cli.as_dataframe().tdew.iloc[:3].tolist() == [1., 1., 1.]
+    frame["tmmn(degc)"] = 4.0
+    frame.loc[dates[0], "tmmx(degc)"] = 2.0
+    cli, _ = helper_module._apply_depnexrad_daily_temp_overrides(
+        SimpleNamespace(climate_daily_temp_ds="gridmet"), cli, str(tmp_path), "wepp.cli", 0, 0, 1990, 1990
+    )
+    assert cli.as_dataframe().tdew.iloc[:3].tolist() == [4., 4., 5.]
+    assert cli.as_dataframe().tmax.iloc[:3].tolist() == [3., 12., 12.]
+    assert cli.as_dataframe().tmin.iloc[:3].tolist() == [3., 4., 4.]
+    assert frame.loc[dates[0], "tmmn(degc)"] == 4.
+
+
+def test_multiple_climate_file_maps_use_persisted_ids_before_reload(tmp_path, monkeypatch):
+    """Keep integer IDs for worker calls, but publish file maps keyed like Climate.sub_summary."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    from wepppy.nodb.core import climate_gridmet_multiple_build_service as gridmet
+
+    climate = _ClimateStub(tmp_path)
+    watershed = climate.watershed_instance
+    watershed._coords = {143: (-115.59, 44.78)}
+    directory = str(tmp_path)
+    (tmp_path / "-115.59x44.78.cli").touch()
+    dep = helper_module._build_depnexrad_hillslope_files(climate, watershed, directory, 2001, 2002)
+
+    def generate(*args, **kwargs):
+        return args[1] if args else None
+
+    with ThreadPoolExecutor(max_workers=1) as executor:
+        _, mod_par, mod_cli = helper_module._submit_mod_build_futures(
+            climate, executor, generate, watershed, "station", 2, directory, None,
+        )
+        monkeypatch.setattr(helper_module, "build_observed_daymet_interpolated", generate)
+        futures, day_par, day_cli, _ = helper_module._submit_daymet_futures(
+            climate, executor, watershed, None, *watershed.centroid, 2001, 2002, directory, None, None,
+        )
+        assert [future.result() for future in futures] == [143, "ws"]
+
+    monkeypatch.setattr(gridmet, "ProcessPoolExecutor", ThreadPoolExecutor)
+    grid_par, grid_cli, _, _ = gridmet.ClimateGridmetMultipleBuildService()._build_interpolated_cli_files(
+        climate=climate, watershed=watershed, cligen=None, ws_lng=-120.5, ws_lat=45.5,
+        start_year=2001, end_year=2002, cli_dir=directory,
+        build_observed_gridmet_interpolated_fn=generate, ncpu=1,
+    )
+    for parameters, files in (dep, (mod_par, mod_cli), (day_par, day_cli), (grid_par, grid_cli)):
+        assert parameters.keys() == files.keys() == {"143"}

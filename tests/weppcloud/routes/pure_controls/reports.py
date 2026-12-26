@@ -260,7 +260,6 @@ def test_base_report_pup_context_hides_parent_actions_and_scopes_requests(
     assert 'const pupRelPath = "children/child"' in rendered
     assert "url.includes(';;')" in rendered
     assert "url.toLowerCase().includes('%3b%3b')" in rendered
-    assert "url.includes('elevationquery')" in rendered
     assert "window.fetch = function(input, init)" in rendered
     assert "XMLHttpRequest.prototype.open = function" in rendered
 

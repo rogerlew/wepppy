@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any, Mapping
 
 from .._common import *  # noqa: F401,F403
+from .delineation import hillslope_statistics, map_geojson
 
 from wepppy.nodb.core import Ron, Watershed
 from wepppy.topo.wbt import TerrainConfig, TerrainProcessor, TerrainProcessorRuntimeError
@@ -235,18 +236,8 @@ def resources_channels_geojson(runid, config):
     ctx = load_run_context(runid, config)
     wd = str(ctx.active_root)
     watershed = Watershed.getInstance(wd)
-    fn = watershed.channels_shp
+    return map_geojson(watershed.channels_shp, wd=wd, runid=runid)
 
-    js = json.load(open(fn))
-    ron = Ron.getInstance(wd)
-    name = ron.name
-
-    if name.strip() == '':
-        js['name'] = runid
-    else:
-        js['name'] = name
-
-    return jsonify(js)
 
 @watershed_bp.route('/runs/<string:runid>/<config>/query/extent')
 @watershed_bp.route('/runs/<string:runid>/<config>/query/extent/')
@@ -344,9 +335,11 @@ def query_watershed_summary_channels(runid, config):
 def query_watershed_summary(runid, config):
     ctx = load_run_context(runid, config)
     wd = str(ctx.active_root)
-    return render_template('reports/subcatchments.htm', runid=runid, config=config,
-                            user=current_user,
-                            watershed=Watershed.getInstance(wd))
+    watershed = Watershed.getInstance(wd)
+    return render_template(
+        'reports/subcatchments.htm', runid=runid, config=config, user=current_user,
+        watershed=watershed, statistics=hillslope_statistics(wd, watershed),
+    )
 
 @watershed_bp.route('/runs/<string:runid>/<config>/tasks/abstract_watershed/', methods=['GET', 'POST'])
 @authorize_and_handle_with_exception_factory

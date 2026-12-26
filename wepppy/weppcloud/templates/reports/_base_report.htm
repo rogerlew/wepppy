@@ -98,8 +98,10 @@
           {% endif %}
         </div>
         <div class="wc-run-header__right">
-          <details class="wc-run-header__menu">
-            <summary class="wc-run-header__menu-button pure-button pure-button-secondary">More</summary>
+          {% import "header/_more_menu.htm" as more %}
+          {{ more.loading() }}
+          <details class="wc-run-header__menu" data-project-more hidden>
+            {{ more.summary() }}
             <div class="wc-run-header__menu-content">
               <label class="wc-run-header__toggle">
                 <input id="checkbox_open_links_new_tab"
@@ -258,9 +260,7 @@
         url.includes('pup=') ||
         // Composite runids encode child context in the run slug (no `pup=` needed).
         url.includes(';;') ||
-        url.toLowerCase().includes('%3b%3b') ||
-        // `elevationquery` no longer honors `?pup=`; use composite runids for child runs.
-        url.includes('elevationquery')
+        url.toLowerCase().includes('%3b%3b')
       ) {
         return url;
       }

@@ -1,5 +1,33 @@
 Verified locally — [Private Markdown conversion](docs/work-packages/20261226_local_md_html/package.md).
 
+Closed 2026-12-26 UTC — [gridMET temperature ordering](docs/work-packages/20261225_gridmet_temperature_ordering/package.md). [PR #894](https://github.com/rogerlew/wepppy/pull/894) merged. Verified both CLIGEN routes and 6,210 days of WEPP output. No deployment.
+
+Closed 2026-12-26 UTC — [PRISM hillslope 25](docs/work-packages/20261225_prism_p25/package.md). [PR #892](https://github.com/rogerlew/wepppy/pull/892) merged. Verified 61 prepared climates and a fresh WEPP run. No deployment or archive rewrite.
+
+Closed 2026-12-24 UTC — [Delineation and Hillslope Statistics](docs/work-packages/20261224_delineation_and_hillslope_statistics/package.md). Forest checks passed. [PR #890](https://github.com/rogerlew/wepppy/pull/890) open. Rollout pending.
+
+Closed 2026-12-24 UTC — [gridMET dew point and Jimf clipping](docs/work-packages/20261224_gridmet_dewpoint/package.md). Verified acquisition, mapped v2 and default-on Jimf option. [PR #889](https://github.com/rogerlew/wepppy/pull/889). No deployment.
+
+Closed 2026-12-23 UTC — [More menu readiness](docs/work-packages/20261223_more_menu_readiness/package.md). Forest behavior verified. All 14 themes reviewed. Rollout pending.
+
+Closed 2026-12-23 UTC — [Local terrain](docs/work-packages/20261222_local_terrain/package.md). Both elevation request paths removed locally. Rollout pending.
+
+Closed 2026-12-23 UTC — [Station search performance](docs/work-packages/20261222_station_search_performance/package.md). Forest repeat target met. First requests below target. Rollout pending.
+
+Closed 2026-12-23 UTC — [Climate station list caching](docs/work-packages/20261222_climate_station_cache/package.md). Verified on Forest. Rollout pending.
+
+Closed 2026-12-23 UTC — [Opt-in recording on wepp1](docs/work-packages/20261222_wepp1_recorder/package.md). Verified locally. Rollout pending.
+
+Closed 2026-12-22 UTC — [Hillslope sediment tracing](docs/work-packages/20261222_sediment_tracing_card/package.md). Implemented and verified the optional Advanced Options card locally.
+
+Closed 2026-12-21 PST — [Snow albedo](docs/work-packages/20261221_snow_albedo_control/package.md). Added fixed albedo to Snow options and Forest controls. Custom values require a compatible release.
+
+Closed 2026-12-21 UTC — [Armored Bare water and sediment](docs/work-packages/20261221_outcrop_evaporation/package.md). Lower surface conductivity raised runoff at 38 of 38 sites with a sediment tradeoff.
+
+Closed 2026-12-21 UTC — [Tall Grass and outcrop albedo](docs/work-packages/20261221_outcrop_grass_albedo/package.md). Daily PMET water balances were identical across soil albedos at standard settings.
+
+Closed 2026-12-21 UTC — [Matched outcrop runoff](docs/work-packages/20261221_outcrop_neighbors/package.md). 38 pairs with 100-year nearest-station climates.
+
 Verified locally — [Broad pytest wall time](docs/work-packages/20261220_broad_validation_budget/package.md). Down 59.2% from 66m18s to 27m01s. [Full domain commands](tests/README.md#broad-and-domain-validation).
 
 Verified locally — [WEPP-Forest 1.3.3 integration](docs/work-packages/20261220_forest_133_integration/package.md). Both roles advertise sediment tracing. Completed runs retain their original citations.
@@ -1995,6 +2023,12 @@ the remaining-run controller plan has no next controller milestone.
 ---
 
 ## ✅ Done
+
+Closed 2026-12-24 UTC — [CLIGEN Rust 6.0.0 integration](docs/work-packages/20261223_cligen_rs_integration/package.md).
+Local implementation `68957e003` pins config and Builder choices at creation,
+preserves defaults and covers PRN and mapped Parquet v2 through WEPP.
+[Validation and limits](docs/work-packages/20261223_cligen_rs_integration/artifacts/gates.md).
+Deployment remains separate.
 
 - 2026-12-19. [Omni Forest full-suite recovery](docs/work-packages/20261219_suite_recovery/package.md). Default broad suite and opt-in Disturbed matrix passed.
 - 2026-12-19. [Omni scenarios and contrasts with WEPP-Forest](docs/work-packages/20261218_omni_forest/package.md). Verified treatment, selection, browser and worker workflows, including completed-project archive restore.

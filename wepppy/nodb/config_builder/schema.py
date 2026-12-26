@@ -134,6 +134,8 @@ class BuilderSelections:
     capability_profile: str = "continental-us-capabilities"
     cellsize_override: int | None = None
     single_user_defined_uploads: bool = False
+    cligen_binary: str | None = None
+    cligen_observed_input: str | None = None
 
 
 @dataclass(frozen=True, slots=True)

@@ -13,6 +13,7 @@ from threading import Lock
 import tomllib
 
 from wepppy.all_your_base.file_digest import sha256_file
+from wepppy.cligen_selection import CLIGEN_INVENTORY
 from wepppy.nodb.config_builder.schema import (
     ComponentDefinition,
     ComponentKind,
@@ -689,6 +690,7 @@ def _read_registry(profiles_root: Path) -> Registry:
     components: dict[str, ComponentDefinition] = {}
     folded_ids: dict[str, str] = {}
     digest = hashlib.sha256()
+    digest.update(json.dumps(CLIGEN_INVENTORY, sort_keys=True).encode("utf-8"))
     for source in sources:
         relative = source.relative_to(profiles_root).as_posix()
         try:

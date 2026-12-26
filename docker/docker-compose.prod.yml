@@ -340,30 +340,6 @@ services:
       weppcloud:
         condition: service_healthy
 
-  elevationquery:
-    <<: *wepppy-service
-    ulimits:
-      nofile:
-        soft: 65536
-        hard: 65536
-    command:
-      - gunicorn
-      - --workers
-      - "2"
-      - -k
-      - uvicorn.workers.UvicornWorker
-      - --bind
-      - 0.0.0.0:8002
-      - --log-level
-      - info
-      - --max-requests
-      - "1000"
-      - --max-requests-jitter
-      - "200"
-      - wepppy.microservices.elevationquery:app
-    ports:
-      - "${WEPPCLOUD_BIND_PREFIX:-}${ELEVATIONQUERY_PORT:-8002}:8002"
-
   metquery:
     <<: *wepppy-service
     ulimits:
@@ -932,7 +908,7 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
-      start_period: 5s
+      start_period: 90s
     networks:
       - backend
 

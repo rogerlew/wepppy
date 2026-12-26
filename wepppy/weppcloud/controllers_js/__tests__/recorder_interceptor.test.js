@@ -195,7 +195,10 @@ describe("recorder interceptor", () => {
         await global.WCHttp.request("tasks/disabled", { method: "post", json: { a: 1 } });
 
         expect(wrappedFetch).not.toHaveBeenCalled();
-        expect(global.WCRecorder._queueSize()).toBe(0);
+        expect(global.WCHttp.request).toBe(originalRequest);
+        expect(originalRequest).toHaveBeenCalledTimes(1);
+        expect(global.WCRecorder).toBeUndefined();
+        expect(global.addEventListener).not.toHaveBeenCalled();
     });
 
     it("summarizes form-data payloads and marks file uploads", async () => {

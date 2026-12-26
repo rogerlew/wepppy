@@ -31,7 +31,7 @@ describe("SubcatchmentDelineation GL controller", () => {
                 <button type="button" id="btn_build_subcatchments" data-subcatchment-action="build">Build</button>
             </form>
             <div id="subcatchments_stacktrace_panel"></div>
-            <small id="hint_build_subcatchments"></small>
+            <small id="hint_build_subcatchments"></small><p id="subcatchment_map_status"></p>
             <div id="sub_legend"></div>
             <input type="radio" id="sub_cmap_radio_dom_lc">
             <input type="radio" id="sub_cmap_radio_dom_soil">
@@ -498,27 +498,117 @@ describe("SubcatchmentDelineation GL controller", () => {
         expect(sub.report).toHaveBeenCalledTimes(1);
     });
 
-    test("watershed completion schedules a follow-up show when build completion is missing", async () => {
-        jest.useFakeTimers();
+    test.each([
+        ["2010-01-01T00:00:00Z", 1],
+        [new Date(Math.floor(window.performance.timeOrigin / 1000) * 1000).toISOString(), 2],
+        ["2099-01-01T00:00:00Z", 2],
+    ])
+    ("bootstrap treats a polled job ending at %s as historical only before page load", (ended_at, calls) => {
         const sub = window.SubcatchmentDelineation.getInstance();
-        sub.show = jest.fn(() => Promise.resolve());
+        sub.show = jest.fn();
+        sub.report = jest.fn();
+        sub.enableColorMap = jest.fn();
+        sub.bootstrap({
+            jobIds: { build_subcatchments_and_abstract_watershed_rq: "tracked" },
+            data: { watershed: { hasSubcatchments: true } }
+        });
+        sub.triggerEvent("WATERSHED_ABSTRACTION_TASK_COMPLETED", {
+            source: "poll", job_id: "tracked", status: { status: "finished", ended_at }
+        });
+        expect(sub.show).toHaveBeenCalledTimes(calls);
+    });
 
-        const channelShow = jest.fn();
-        global.ChannelDelineation = { getInstance: jest.fn(() => ({ show: channelShow })) };
+    test.each([true, false])("map error and report remain visible (report first %s)", async (reportFirst) => {
+        const sub = window.SubcatchmentDelineation.getInstance();
+        const info = document.querySelector("#build_subcatchments_form #info");
+        sub.pushResponseStacktrace.mockImplementation((self, response, options) => {
+            if (!options?.preserveSummary) {
+                info.textContent = "Map error";
+            }
+        });
+        function report() {
+            requestMock.mockResolvedValueOnce({ body: "<p>Watershed summary</p>" });
+            return sub.report();
+        }
+        if (reportFirst) {
+            await report();
+        }
+        requestMock.mockRejectedValueOnce({ status: 403, body: { error: { message: "Forbidden" } } });
+        await sub.show({ isCurrentBuild: () => true });
+        if (!reportFirst) {
+            await report();
+        }
+        expect(info.textContent).toContain("Watershed summary");
+        expect(document.getElementById("subcatchment_map_status").textContent).toContain("403");
+    });
 
-        sub._completion_seen = {
-            BUILD_SUBCATCHMENTS_TASK_COMPLETED: false,
-            WATERSHED_ABSTRACTION_TASK_COMPLETED: false,
-        };
+    const missingMap = { status: 404, body: { error: { code: "delineation_map_unavailable" } } };
 
-        sub.triggerEvent("WATERSHED_ABSTRACTION_TASK_COMPLETED", {});
+    test("abstraction starts one refresh and leaves the report independent while waiting", async () => {
+        jest.useFakeTimers();
+        try {
+            const sub = window.SubcatchmentDelineation.getInstance();
+            sub.report = jest.fn();
+            sub.enableColorMap = jest.fn();
+            const channelShow = jest.fn();
+            global.ChannelDelineation = { getInstance: () => ({ show: channelShow }) };
+            const data = { type: "FeatureCollection", features: [] };
+            requestMock.mockRejectedValueOnce(missingMap).mockResolvedValueOnce({ body: data });
+            sub.triggerEvent("WATERSHED_ABSTRACTION_TASK_COMPLETED", {});
+            await jest.advanceTimersByTimeAsync(999);
+            expect(sub.report).toHaveBeenCalledTimes(1);
+            expect(document.getElementById("subcatchment_map_status").textContent).toContain("Waiting");
+            sub.triggerEvent("BUILD_SUBCATCHMENTS_TASK_COMPLETED", {});
+            expect(requestMock).toHaveBeenCalledTimes(1);
+            await jest.runAllTimersAsync();
+            expect(sub.state.data).toBe(data);
+            expect(requestMock).toHaveBeenCalledTimes(2);
+            expect(channelShow).toHaveBeenCalledTimes(1);
+            expect(document.getElementById("subcatchment_map_status").textContent).toBe("");
+        } finally {
+            jest.useRealTimers();
+        }
+    });
 
-        expect(sub.show).toHaveBeenCalledTimes(1);
+    test("missing map stops after 31 seconds and asks to reload", async () => {
+        jest.useFakeTimers();
+        try {
+            const sub = window.SubcatchmentDelineation.getInstance();
+            requestMock.mockRejectedValue(missingMap);
+            const start = Date.now();
+            sub.triggerEvent("BUILD_SUBCATCHMENTS_TASK_COMPLETED", {});
+            await jest.runAllTimersAsync();
+            expect(requestMock.mock.calls.map(([, opts]) => opts.params._ - start))
+                .toEqual([0, 1000, 3000, 7000, 15000, 31000]);
+            expect(document.getElementById("subcatchment_map_status").textContent).toContain("Reload");
+            expect(sub.state.data).toBeNull();
+        } finally {
+            jest.useRealTimers();
+        }
+    });
 
-        jest.runOnlyPendingTimers();
+    test.each([[false, missingMap], [true, { status: 404 }], [true, { ...missingMap, status: 403 }]])
+    ("single read for ordinary loads or unrelated errors (completion %s)", async (completion, error) => {
+        const sub = window.SubcatchmentDelineation.getInstance();
+        requestMock.mockRejectedValueOnce(error);
+        await sub.show(completion ? { isCurrentBuild: () => true } : {});
+        expect(requestMock).toHaveBeenCalledTimes(1);
+        expect(baseInstance.pushResponseStacktrace).toHaveBeenCalled();
+    });
 
-        expect(sub.show).toHaveBeenCalledTimes(2);
-        expect(channelShow).toHaveBeenCalledTimes(2);
-        jest.useRealTimers();
+    test("a replaced job cannot resume pending map reads", async () => {
+        jest.useFakeTimers();
+        try {
+            const sub = window.SubcatchmentDelineation.getInstance();
+            requestMock.mockRejectedValueOnce(missingMap);
+            sub.triggerEvent("BUILD_SUBCATCHMENTS_TASK_COMPLETED", {});
+            await jest.advanceTimersByTimeAsync(0);
+            sub.rq_job_id = "replacement";
+            await jest.runAllTimersAsync();
+            expect(requestMock).toHaveBeenCalledTimes(1);
+            expect(document.getElementById("subcatchment_map_status").textContent).toBe("");
+        } finally {
+            jest.useRealTimers();
+        }
     });
 });

@@ -42,6 +42,7 @@ def test_static_url_appends_controllers_build_id_for_bundle_assets(
 
     app = Flask(__name__)
     app.config["ASSET_VERSION"] = "testsha"
+    app.config["PROFILE_RECORDER_ENABLED"] = False
     register_context_processors(app, get_all_runs=lambda: [], user_model=None, run_model=None)
 
     with app.test_request_context("/"):
@@ -66,6 +67,7 @@ def test_static_url_appends_controllers_build_id_for_bundle_assets(
     assert "cg" not in theme_qs
 
     assert context["controllers_gl_expected_build_id"] == build_id
+    assert context["profile_recorder_enabled"] is False
 
 
 def test_static_url_skips_controllers_build_id_when_unavailable(

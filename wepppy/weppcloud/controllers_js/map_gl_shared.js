@@ -10,9 +10,6 @@ var WCMapGlShared = (function () {
         "map:center:requested",
         "map:center:changed",
         "map:search:requested",
-        "map:elevation:requested",
-        "map:elevation:loaded",
-        "map:elevation:error",
         "map:drilldown:requested",
         "map:drilldown:loaded",
         "map:drilldown:error",
@@ -63,8 +60,7 @@ var WCMapGlShared = (function () {
     }, {});
     var LEGEND_OPACITY_CONTAINER_ID = "baer-opacity-controls";
     var LEGEND_OPACITY_INPUT_ID = "baer-opacity-slider";
-    var DEFAULT_ELEVATION_COOLDOWN_MS = 200;
-    var MOUSE_ELEVATION_HIDE_DELAY_MS = 2000;
+    var CURSOR_HIDE_DELAY_MS = 2000;
     var FIND_FLASH_LAYER_PREFIX = "wc-find-flash";
     var FIND_FLASH_DURATION_MS = 1200;
     var FIND_FLASH_PULSE_INTERVAL_MS = 200;
@@ -618,8 +614,7 @@ var WCMapGlShared = (function () {
         SBS_COLOR_MODES: SBS_COLOR_MODES,
         LEGEND_OPACITY_CONTAINER_ID: LEGEND_OPACITY_CONTAINER_ID,
         LEGEND_OPACITY_INPUT_ID: LEGEND_OPACITY_INPUT_ID,
-        DEFAULT_ELEVATION_COOLDOWN_MS: DEFAULT_ELEVATION_COOLDOWN_MS,
-        MOUSE_ELEVATION_HIDE_DELAY_MS: MOUSE_ELEVATION_HIDE_DELAY_MS,
+        CURSOR_HIDE_DELAY_MS: CURSOR_HIDE_DELAY_MS,
         FIND_FLASH_LAYER_PREFIX: FIND_FLASH_LAYER_PREFIX,
         FIND_FLASH_DURATION_MS: FIND_FLASH_DURATION_MS,
         FIND_FLASH_PULSE_INTERVAL_MS: FIND_FLASH_PULSE_INTERVAL_MS,

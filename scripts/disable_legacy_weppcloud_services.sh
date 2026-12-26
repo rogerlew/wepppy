@@ -9,7 +9,6 @@ fi
 
 UNITS=(
   caddy.service
-  gunicorn-elevationquery.service
   gunicorn-metquery.service
   gunicorn-preflight.service
   gunicorn-status.service

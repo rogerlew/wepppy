@@ -30,8 +30,11 @@ from tests.weppcloud.routes.pure_controls.shared_ui import (
     test_placeholder_only_controls_have_explicit_accessible_names,
     test_standalone_templates_include_lang_and_iframe_titles,
 )
+from tests.nodb.test_climate_catalog import climate_factory
 from tests.weppcloud.routes.pure_controls.climate import (
     climate,
+    test_climate_dewpoint_control,
+    test_climate_dewpoint_hidden_for_rust,
     test_climate_template_renders_catalog_station_and_build_contract,
     test_climate_template_keeps_spatial_options_for_dataset_switching,
     test_schema_v1_europe_preset_renders_exact_climate_radios,
@@ -84,6 +87,7 @@ from tests.weppcloud.routes.pure_controls.models import (
     test_path_ce_control_renders_thresholds_treatments_and_lifecycle,
     test_rusle_control_renders_modes_defaults_and_build,
     test_frost_advanced_template_renders_wepp_variable_labels,
+    test_snow_albedo_field,
     test_interchange_advanced_template_renders_delete_after_interchange_checkbox,
     test_rap_ts_control_renders_acquisition_and_schedule_contract,
     test_openet_ts_control_renders_acquisition_contract,
@@ -119,6 +123,7 @@ from tests.weppcloud.routes.pure_controls.reports import (
     test_single_storm_results_explain_the_available_event_outputs,
 )
 from tests.weppcloud.routes.pure_controls.run_header import (
+    test_more_menu_starts_disabled_until_project_is_ready,
     test_run_header_hides_team_public_readonly_for_anonymous,
     header_ron_view_model,
     test_run_header_project_config_update_modal_is_accessible_and_dormant,
@@ -144,6 +149,7 @@ from tests.weppcloud.routes.pure_controls.run_header import (
     test_live_gl_dashboard_entries_show_fork_availability,
 )
 from tests.weppcloud.routes.pure_controls.run_page import (
+    test_recorder_config_precedes_controllers,
     test_team_template_renders_collaboration_contract,
     test_poweruser_panel_parquet_table_links_do_not_append_trailing_slash,
     test_poweruser_panel_no_longer_renders_disturbed_lookup_actions,

@@ -11,7 +11,6 @@ explicitly to keep import costs predictable.
 """
 
 __all__ = [
-    "elevationquery",
     "ecoregion_us",
     "geeapi",
     "inmemoryzip",

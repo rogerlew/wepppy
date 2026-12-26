@@ -443,3 +443,74 @@ def test_confirm_switch_away_from_spatial_inputs(admission):
         response = client.post(url, json=dict(payload, replace_pollutant_spatial=token))
         assert response.status_code == 200, response.text
         assert token.encode() not in (a.wd / "wepp.nodb").read_bytes()
+
+
+@pytest.mark.parametrize("endpoint", ["run-wepp", "run-wepp-npprep"])
+def test_snow_albedo_validation_and_reload(admission, endpoint):
+    a = admission
+    url = f"/api/runs/{a.runid}/cfg/{endpoint}"
+    Wepp.getInstance(str(a.wd)).set_run_snow(True)
+    before = _snapshot(a)
+    with TestClient(a.app) as client:
+        for flag in ("", "  ", None, True):
+            response = client.post(url, json={"checkbox_wepp_snow": flag, "snow_opts_albedo": 0.7})
+            assert response.status_code == 400 and "0.50" in response.text
+        for bad in (None, "", False, [0.7], {}, -0.1, 1.1, "nan", "1e400"):
+            assert client.post(url, json={"snow_opts_albedo": bad}).status_code == 400
+        assert client.post(url, data={"snow_opts_albedo": ["0.4", "0.7"]}).status_code == 400
+        assert _snapshot(a) == before and not a.jobs
+        reply = client.post(url, data={"checkbox_wepp_snow": "false", "snow_opts_albedo": "0"})
+        assert reply.status_code == 200, reply.text
+    saved = Wepp.load_detached(str(a.wd))
+    assert saved.snow_opts.albedo == 0 and not saved.run_snow
+    assert len(saved.snow_opts.contents.splitlines()) == 3
+
+
+@pytest.mark.parametrize("admission", ["batch"], indirect=True)
+def test_sediment_trace_save_and_reload(admission):
+    from wepp_runner.forest_release import RELEASE
+
+    a = admission
+    url = f"/api/runs/{a.runid}/cfg/run-wepp"
+
+    def saved():
+        wepp = Wepp.load_detached(str(a.wd))
+        return wepp.trace_hillslope_sediment, wepp.hillslope_event_threshold_kg
+
+    assert saved() == (False, 0)
+    with TestClient(a.app) as client:
+        response = client.post(url, data=dict(wepp_bin=RELEASE, trace_hillslope_sediment="true",
+                                              hillslope_event_threshold_kg="2.5"))
+        assert response.status_code == 200, response.text
+        assert saved() == (True, 2.5)
+        before = _snapshot(a)
+        for field, invalid in [
+            ("trace_hillslope_sediment", [None, "", "true", 1, [True], {}]),
+            ("hillslope_event_threshold_kg", [None, "", False, [0], {}, -1, "nan", "1e400"]),
+        ]:
+            for value in invalid:
+                response = client.post(url, json={field: value, "kslast": 0.8})
+                assert response.status_code == 400, response.text
+            repeated = "true" if field == "trace_hillslope_sediment" else "0"
+            assert client.post(url, data={field: [repeated, repeated]}).status_code == 400
+        assert _snapshot(a) == before
+        assert client.post(url, json={"wepp_bin": "wepp_260803"}).status_code == 200
+        assert saved() == (True, 2.5)
+        assert client.post(url, json={"wepp_bin": RELEASE, "trace_hillslope_sediment": False}).status_code == 200
+        assert saved() == (False, 2.5)
+        assert client.post(url, json={"hillslope_event_threshold_kg": 0}).status_code == 200
+        assert saved() == (False, 0)
+
+
+@pytest.mark.parametrize("endpoint", ENDPOINTS)
+def test_sediment_trace_rejection_before_mutation(admission, endpoint):
+    a = admission
+    before = _snapshot(a)
+    url = f"/api/runs/{a.runid}/cfg/{endpoint}"
+    with TestClient(a.app) as client:
+        for option in ({"trace_hillslope_sediment": True}, {"hillslope_event_threshold_kg": 0}):
+            response = client.post(url, json=dict(option, kslast=0.8, wepp_bin="wepp_260803"))
+            assert response.status_code == 400, response.text
+        if endpoint in ENDPOINTS[3:]:
+            assert client.post(url, json={"trace_hillslope_sediment": False}).status_code == 400
+    assert before == _snapshot(a) and not a.jobs

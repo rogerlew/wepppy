@@ -229,7 +229,9 @@ def test_gridmet_multiple_build_delegates_to_service(
 
     climate.locked = types.MethodType(_detached_locked, climate)
     climate.set_attrs = _set_attrs
-    monkeypatch.setattr(climate_module._CLIMATE_GRIDMET_MULTIPLE_BUILD_SERVICE, "build", _fake_build)
+    monkeypatch.setattr(
+        climate_module, "_CLIMATE_GRIDMET_MULTIPLE_BUILD_SERVICE", types.SimpleNamespace(build=_fake_build)
+    )
 
     climate._build_climate_observed_gridmet_multiple(attrs={"mode": "gridmet"})
 
@@ -607,7 +609,9 @@ def test_gridmet_multiple_build_publishes_warning_state_from_service(
     climate._publish_quality_guard_bypass_warning_if_needed = lambda *_args, **kwargs: published.append(  # type: ignore[method-assign]
         bool(kwargs.get("quality_guard_bypassed"))
     )
-    monkeypatch.setattr(climate_module._CLIMATE_GRIDMET_MULTIPLE_BUILD_SERVICE, "build", _fake_build)
+    monkeypatch.setattr(
+        climate_module, "_CLIMATE_GRIDMET_MULTIPLE_BUILD_SERVICE", types.SimpleNamespace(build=_fake_build)
+    )
 
     climate._build_climate_observed_gridmet_multiple(attrs={"mode": "gridmet"})
     assert captured["attrs"] == {"mode": "gridmet"}

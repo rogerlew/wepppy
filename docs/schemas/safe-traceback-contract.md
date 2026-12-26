@@ -72,7 +72,7 @@ itself include CAP, authorization key rings or model-service API keys.
 | Download | Flask-init, authorization |
 | Query | Flask-init, authorization, MCP |
 | D-Tale | Flask-init, D-Tale (private-scope authorization imports web app but does not decode JWTs) |
-| Elevation/metquery/wmesque/wmesque2 | Redis; no model service keys without a verified local consumer |
+| metquery/wmesque/wmesque2 | Redis; no model service keys without a verified local consumer |
 | Default/declarative RQ | Flask-init, model service clients |
 | Batch RQ | Default RQ plus batch render client |
 | Fork/archive RQ | Redis, Discord; database when project-commit mode is postgres (explicit mode-based metadata, not mount presence) |

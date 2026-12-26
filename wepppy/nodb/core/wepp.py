@@ -325,11 +325,11 @@ class SnowOpts(object):
     rst: float
     newsnw: float
     ssd: float
+    albedo: float = 0.5  # Also covers older wepp.nodb records.
     
-    def __init__(self, rst: Optional[float] = None, newsnw: Optional[float] = None, ssd: Optional[float] = None) -> None:
-        """
-        Stores the coeffs that go into snow.txt
-        """
+    def __init__(self, rst: Optional[float] = None, newsnw: Optional[float] = None, ssd: Optional[float] = None, albedo: float = 0.5) -> None:
+        """Snow inputs shared by both engines, plus Forest TOML albedo."""
+        self.albedo = albedo
         # rain-snow threshold
         if rst is None:
             self.rst = 0.0
@@ -350,12 +350,26 @@ class SnowOpts(object):
             self.ssd = ssd
 
     def parse_inputs(self, kwds: Dict[str, Any]) -> None:
+        if "snow_opts_albedo" in kwds:
+            self.albedo = self.parse_albedo(kwds["snow_opts_albedo"])
         for var in ('rst', 'newsnw', 'ssd'):
             _var = f'snow_opts_{var}'
             if var in kwds:
                 setattr(self, var, try_parse_float(kwds[var], None))
             elif _var in kwds:
                 setattr(self, var, try_parse_float(kwds[_var], None))
+
+    @staticmethod
+    def parse_albedo(value: Any) -> float:
+        if type(value) not in (int, float, str):
+            raise ValueError("Snow albedo must be a fraction from 0 to 1.")
+        try:
+            fraction = float(value)
+        except (ValueError, OverflowError) as exc:
+            raise ValueError("Snow albedo must be a fraction from 0 to 1.") from exc
+        if not 0 <= fraction <= 1:
+            raise ValueError("Snow albedo must be a fraction from 0 to 1.")
+        return fraction
 
     @property
     def contents(self) -> str:
@@ -812,6 +826,10 @@ class Wepp(NoDbBase):
     __name__ = 'Wepp'
 
     filename = 'wepp.nodb'
+
+    # Class defaults also cover older wepp.nodb records.
+    trace_hillslope_sediment: bool = False
+    hillslope_event_threshold_kg: float = 0.0
 
     _BASEFLOW_BFCOEFF_BOUNDS = (0.01, 0.1)
     _SNOW_NEWSNW_BOUNDS = (25.0, 500.0)

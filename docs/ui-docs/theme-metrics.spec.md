@@ -23,6 +23,19 @@
   - Geneva Storm Measure vs Intensity SVG marker specimens covering every series marker class and every duration label used by the report chart.
 - Each specimen uses Pure macros so markup stays in sync with `control-components.md`.
 
+### More menu readiness
+
+Render the [More disclosure and its disabled loading button](controller-contract.md#more-menu-readiness)
+from the header macros side by side. A subtle change in fill and an ellipsis
+were easy to miss. Keep the loading message and hourglass visible without
+relying on color. In every catalog theme, including hidden themes, require
+the `wc_more_menu` target to meet 4.5:1 for both labels and the loading
+message, and 3:1 for the hourglass and dashed border against the button fill.
+These are project readability targets for the disabled state.
+The target sets `composite_foreground` to measure translucent sRGB text and
+strokes over the opaque button fill. Raw RGB hid a failure in both light Ayu
+themes. Existing targets retain their original color calculation.
+
 ### Disabled and read-only field regression
 
 The `wc_input_disabled` target must render inside `.pure-form`, using the
@@ -71,7 +84,7 @@ before/after measurements.
 1. Read theme IDs from the selector and the loaded canonical `all-themes.css` bundle, plus `default`, so hidden bundled themes are measured too.
 2. For each theme:
    - Inject `localStorage.wc-theme` + `documentElement.dataset.theme` before navigation.
-   - Visit `/weppcloud/ui/components/theme-lab` (or the enhanced gallery) and wait for network idle.
+   - Visit `/weppcloud/ui/components/#theme-lab`. Reapply the theme at load because the picker resets hidden themes. After network idle, verify the active theme before sampling.
    - Evaluate the JSON payload (`themeContrastTargets`) to know which selectors/pairs to measure.
 3. For each target:
    - Locate the element(s); skip gracefully if missing (feature flagged off).
@@ -80,7 +93,7 @@ before/after measurements.
    - For radio/checkbox `accent-color`, read via `getComputedStyle(input).accentColor` with a fallback to CSS variables when browsers do not expose it.
    - Compute WCAG contrast ratio `ratio = (Lmax + 0.05) / (Lmin + 0.05)` using sRGB → linear conversions.
    - Store `{ theme, targetId, pairName, ratio, threshold }`.
-4. After all themes, write `playwright-report/theme-contrast.json` plus a Markdown table summary.
+4. After all themes, write `test-results/theme-metrics/theme-contrast.json` plus a Markdown table summary.
 
 ### 3.2 Helper Modules
 - `theme-contrast.utils.js`

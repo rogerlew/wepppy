@@ -25,6 +25,12 @@ The NoDb API blueprints expose server-side endpoints for interacting with NoDb s
 
 ## Route Organization
 
+### Delineation maps and subcatchments report
+
+The authorized netful, channel and subcatchment readers return a non-cacheable 404 with `delineation_map_unavailable` for an absent vector. After a build the browser waits up to 31 seconds per missing file. If a reload still fails, check the selected project's GeoJSON from the web container and compare worker and web visibility. Record the job ID, event time and failing resource. A finished job and the raster pass alone cannot confirm that the web host can open the vector.
+
+The subcatchments report reads length and scalar slope from the hillslope summary. In multi-OFE projects it uses the saved segment count for each hillslope. Missing optional data leave the original summary available. For incomplete OFE counts compare the active hillslope IDs with `Watershed.mofe_nsegments`. See [Delineation results](../../../../docs/ui-docs/contracts/delineation-results.md).
+
 ### Saved post-fire likelihood report
 
 `postfire_report_bp.py` serves GET-only report, bounded event-query/detail and
@@ -99,8 +105,8 @@ Each blueprint section below documents:
 | `/runs/<string:runid>/<config>/report/climate[/]` | `GET` | Climate.climatestation_meta | — |
 | `/runs/<string:runid>/<config>/tasks/set_climate_mode[/]` | `POST` | Climate._resolve_catalog_dataset, Climate.catalog_id (set), Climate.climate_mode (set) | — |
 | `/runs/<string:runid>/<config>/tasks/set_climate_spatialmode[/]` | `POST` | Climate.climate_spatialmode (set) | — |
-| `/runs/<string:runid>/<config>/view/closest_stations[/]` | `GET` | Climate.climatestation, Climate.closest_stations, Climate.find_closest_stations, Climate.readonly | Calls `Climate.getInstance(..., ignore_lock=True)` so read-only runs can preview options |
-| `/runs/<string:runid>/<config>/view/heuristic_stations[/]` | `GET` | Climate.climatestation, Climate.find_heuristic_stations, Climate.heuristic_stations, Climate.readonly | Uses `ignore_lock=True` and falls back to cached heuristics when readonly |
+| `/runs/<string:runid>/<config>/view/closest_stations[/]` | `GET` | Climate.climatestation, Climate.closest_stations, Climate.find_closest_stations, Climate.readonly | Calls `Climate.getInstance(..., ignore_lock=True)` so read-only runs can preview options. Unchanged populated lists skip persistence. |
+| `/runs/<string:runid>/<config>/view/heuristic_stations[/]` | `GET` | Climate.climatestation, Climate.find_heuristic_stations, Climate.heuristic_stations, Climate.readonly | Uses `ignore_lock=True` and falls back to saved lists when read-only. Writable US searches prefer project terrain and [reuse successful observations](../../../../docs/ui-docs/contracts/climate-station-ranking-contract.md#server-side-search). |
 | `/runs/<string:runid>/<config>/view/par[/]` | `GET` | Climate.climatestation_par_contents | — |
 | `/runs/<string:runid>/<config>/view/eu_heuristic_stations[/]` | `GET` | Climate.climatestation, Climate.find_eu_heuristic_stations | `ignore_lock=True` EU heuristic lookup |
 | `/runs/<string:runid>/<config>/view/au_heuristic_stations[/]` | `GET` | Climate.climatestation, Climate.find_au_heuristic_stations | `ignore_lock=True` AU heuristic lookup |

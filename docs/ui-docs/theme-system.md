@@ -199,6 +199,7 @@ wepppy/weppcloud/
 - Disabled/read-only input metrics use `ui.text_field` inside `.pure-form`, including the combined Scale factor map state. All three input-state pairs must meet 4.5 contrast in every bundled theme.
 - Run the contrast suite locally with `npm run smoke:theme-metrics` from `wepppy/weppcloud/static-src/` or through the CLI via `wctl2 run-playwright --suite theme-metrics --env local`. The harness simply hits the Theme Lab and does **not** require run provisioning, but the backend must be running so the page renders.
 - Results are written to `wepppy/weppcloud/static-src/test-results/theme-metrics/theme-contrast.{json,md}`. Attach the Markdown table to PRs when tweaking `theme-mapping.json` to prove contrast moved in the right direction.
+- The [More menu check](theme-metrics.spec.md#more-menu-readiness) compares the ready disclosure with the disabled loading button in every bundled theme. Review both states in the Theme Lab at `/ui/components/#theme-lab`. See the [Chromium comparison](../work-packages/20261223_more_menu_readiness/artifacts/more-by-theme.png).
 - Implementation details and expansion plan live in `docs/ui-docs/theme-metrics.spec.md`.
 
 ### Catalog Health

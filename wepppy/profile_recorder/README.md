@@ -34,20 +34,22 @@ The system consists of five coordinated components spanning frontend JavaScript,
 A lightweight JavaScript module wrapping the `WCHttp.request` interface used by all WEPPcloud controllers. It operates as a transparent proxy:
 
 - **Event emission** – Captures method, endpoint, request body metadata, execution timing, HTTP status codes, and error details for every backend call
-- **Batching and delivery** – Queues events and flushes them in batches (default: 10 events or 200ms intervals) via `navigator.sendBeacon` or `fetch` to the `/runs/<runid>/<config>/recorder/events` endpoint
+- **Batching and delivery** – Queues events and flushes them in batches (default: 10 events or 200ms intervals) via credentialed same-origin `fetch` to the `/runs/<runid>/<config>/recorder/events` endpoint
 - **Session tracking** – Enriches events with client-side context (run ID, config slug, session ID, root URL) extracted from global JavaScript state
 - **Selective recording** – Honors `__WEPP_RECORDER_CONFIG` toggles so playback requests never recursively record themselves
 
 The interceptor requires no controller modifications; it wraps `http.request` once during page initialization and automatically instruments all subsequent traffic including file uploads, JSON payloads, and GET requests.
 
+On wepp1, ordinary projects skip recording. Use a project configured for explicit profile assembly to capture new events. See the [recording policy](PROFILE_TEST_ENGINE_SPEC.md#recording-policy) and [operator checks](../../docs/infrastructure/weppcloud-tuning/recorder.md). Historical profiles remain playable.
+
 ### 2. Flask Recorder Extension (`profile_recorder.py` + `recorder_bp.py`)
 
 Backend Flask middleware that persists events and forwards them to the assembler:
 
-- **Audit logging** – Appends timestamped JSON events to `<run_dir>/_logs/profile.events.jsonl` ensuring all backend activity is permanently captured
+- **Audit logging** – Appends timestamped JSON events to `<run_dir>/_logs/profile.events.jsonl` when capture is enabled
 - **User enrichment** – Attaches authenticated user metadata (ID only; no email) when available
 - **Assembler forwarding** – Passes successful response events plus file path hints (extracted from known payload keys like `output_files`, `upload_files`) to the streaming assembler
-- **Per-run toggle** – Respects `Ron.profile_recorder_assembler_enabled` flag so specific runs can disable draft generation while preserving audit trails
+- **Per-run toggle** – When automatic recording is enabled, `Ron.profile_recorder_assembler_enabled` controls whether events also create draft profiles.
 - **Promotion endpoint** – Exposes `/runs/<runid>/<config>/recorder/promote` (PowerUser-only) for finalizing profile captures
 
 Configuration lives in `RecorderConfig` (default data root: `/workdir/wepppy-test-engine-data`) and Flask app initialization installs the recorder as `app.extensions['profile_recorder']`.
@@ -78,7 +80,7 @@ A FastAPI microservice that rehydrates sandboxed runs and replays captured traff
 **Playback semantics:**
 - Hydrates `profiles/<slug>/run/` snapshot into clean sandbox workspace (`/workdir/wepppy-test-engine-data/playback/runs/<sandbox_uuid>`)
 - Rewrites URLs from `/runs/<original>/` to `/runs/{playback_run_id}/`; the FastAPI service issues playback run IDs in the form `profile;;tmp;;<sandbox_uuid>` so sandbox runs stay isolated while the original ID remains available for reporting
-- Skips recorded elevation queries and jobstatus polls (replays generate fresh job IDs)
+- Skips recorded jobstatus polls (replays generate fresh job IDs)
 - Automatically rebuilds multipart form-data payloads using seed assets (landuse, SBS, CLI, ash, omni uploads)
 - Polls new job IDs until completion via `/rq-engine/api/jobinfo/<id>`, parses hierarchical job trees on failures
 - Applies 1-second delays between requests to prevent race conditions in async workflows
@@ -211,6 +213,7 @@ Playback expects `capture/events.jsonl` and optionally `run/` for complete works
 | Setting | Default | Description |
 |---------|---------|-------------|
 | `PROFILE_DATA_ROOT` | `/workdir/wepppy-test-engine-data` | Root directory for profiles, drafts, and audit logs |
+| `PROFILE_RECORDER_ENABLED` | `True` | Automatic capture. The wepp1 Compose override disables it. An explicit run opt-in still records. |
 | `PROFILE_RECORDER_ASSEMBLER_ENABLED` | `True` | Global toggle for assembler; per-run overrides via `Ron.profile_recorder_assembler_enabled` |
 
 ### Playback Service Environment

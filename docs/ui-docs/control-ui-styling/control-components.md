@@ -158,7 +158,7 @@ _Fixed console shell_
 - Use `.wc-map-layout` for the map control split view. It collapses to a single column on narrow screens and expands to a map/inspector grid beyond ~960px.
 - `.wc-map` wraps the Leaflet canvas with shared borders, radius, and `clamp()` height; the inner element should carry `.wc-map__canvas` (typically `<div id="mapid">`) so it stretches to fill the frame.
 - `.wc-map-layout__inspector` stacks tab navigation, legends, and configuration cards with consistent spacing.
-- `.wc-map-status` replaces ad-hoc rows for center/zoom/elevation copy. Keep existing IDs (`mapstatus`, `mouseelev`) inside the flex row so `MapController` continues to patch text.
+- `.wc-map-status` replaces ad-hoc rows for center/zoom/cursor copy. Keep existing IDs (`mapstatus`, `mapstatus-cursor`) inside the flex row so `MapController` continues to patch text.
 - These helpers live in `ui-foundation.css`; avoid inline sizes so Leaflet can run `invalidateSize()` against predictable containers.
 
 ### 2.4 Modal Scaffolding and Resource Panels

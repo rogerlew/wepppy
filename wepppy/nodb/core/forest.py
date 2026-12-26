@@ -34,10 +34,73 @@ def selected_for_execution(wepp):
     return binary == RELEASE
 
 
-def check_before_preparation(wepp):
+def tracing_supported(binary):
+    """Read the advertised feature only for the Forest pair already admitted by inventory."""
+    if binary != RELEASE:
+        return False
+    from wepp_runner.forest_release import SIDECARS
+
+    try:
+        raw = (Path(wepp_runner.wepp_bin_dir) / (RELEASE + ".json")).read_bytes()
+    except OSError:
+        return False
+    if sha256(raw).hexdigest() != SIDECARS[RELEASE]:
+        return False
+    features = json.loads(raw)["features"]
+    version = features.get("hillslope_sediment_tracing_version")
+    return (features.get("hillslope_sediment_tracing_supported") is True
+            and type(version) is int and version == 1
+            and features.get("hillslope_sediment_event_threshold_supported") is True)
+
+
+def sediment_routing(wepp, binary, payload=None):
+    """Resolve proposed or saved attribution without changing physical routing."""
+    payload = payload or {}
+    # A switch to another executable leaves saved Forest preferences dormant.
+    saved = getattr(wepp, "trace_hillslope_sediment", False) if binary == RELEASE else False
+    enabled = payload.get("trace_hillslope_sediment", saved)
+    if enabled is False and "hillslope_event_threshold_kg" not in payload:
+        return None
+    if not tracing_supported(binary):
+        raise ValueError("Choose a WEPP Exec version with hillslope sediment tracing support.")
+    routing = {
+        "trace_hillslope_sediment": enabled,
+        "hillslope_event_threshold_kg": payload.get(
+            "hillslope_event_threshold_kg", getattr(wepp, "hillslope_event_threshold_kg", 0.0)),
+    }
+    try:
+        trace_threshold({"routing": routing})
+    except (ValueError, OverflowError) as exc:
+        raise ValueError("Correct the minimum daily export or turn off hillslope sediment tracing.") from exc
+    return routing if enabled else None
+
+
+def snow_albedo(wepp, *, binary=None, payload=None, snow=None):
+    """Resolve the proposed or saved fraction before applying or preparing inputs."""
+    from .wepp import SnowOpts
+
+    payload = payload or {}
+    if snow is None:
+        snow = payload.get("checkbox_wepp_snow")
+    if not isinstance(snow, bool):  # Blank and null routine fields preserve saved state.
+        snow = getattr(wepp, "run_snow", False)
+    if not snow:
+        return 0.5
+    saved = getattr(getattr(wepp, "snow_opts", None), "albedo", 0.5)
+    value = SnowOpts.parse_albedo(payload.get("snow_opts_albedo", saved))
+    if value != 0.5:
+        from wepp_runner.forest_release import verify_files
+        if ((binary or getattr(wepp, "wepp_bin", None)) != RELEASE or
+                verify_files(Path(wepp_runner.wepp_bin_dir)).get("snow_albedo_supported") is not True):
+            raise ValueError("Choose a WEPP-Forest build with snow albedo support or reset snow albedo to 0.50.")
+    return value
+
+
+def check_before_preparation(wepp, *, snow=None):
     """Check the installed pair before removing any earlier run products."""
     if selected_for_execution(wepp):
         require_installed(wepp)
+    snow_albedo(wepp, snow=snow)
 
 
 def require_installed(wepp):
@@ -196,10 +259,17 @@ def prepare(wepp, *, watershed=False, frost=None, baseflow=None, pmet=None, snow
     opts = {key: OPTIONAL[key] for key, enabled in flags.items() if enabled}
     if (wepp.run_snow if snow is None else snow):
         opts["snow"] = {key: getattr(wepp.snow_opts, key) for key in ("rst", "newsnw", "ssd")}
+        albedo = snow_albedo(wepp, snow=True)
+        if albedo != 0.5:
+            opts["snow"]["albedo"] = albedo
     years = int(climate.input_years)
     ids = hill_ids(wepp)
     if watershed:
-        write_control(runs, *make_control(years=years, options=opts, ids=ids))
+        stem, control = make_control(years=years, options=opts, ids=ids)
+        routing = sediment_routing(wepp, wepp.wepp_bin)
+        if routing:
+            control["routing"] = routing
+        write_control(runs, stem, control)
         return
     from . import pollutant_deck
     hourly = wepp.run_wepp_ui if wepp_ui is None else wepp_ui

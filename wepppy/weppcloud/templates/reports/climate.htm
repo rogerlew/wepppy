@@ -1,3 +1,11 @@
+{% if generation | default(none) %}
+<p>Generated with <a href="https://doi.org/10.5281/zenodo.25587163">CLIGEN Rust 6.0.0</a>.
+  {% if generation.route == 'parquet' %}The original Parquet v2 series preserves native humidity and precision. WEPP uses the prepared text climate.
+  {% elif generation.route == 'prn' %}Observed input used PRN.
+  {% else %}Continuous weather generation.{% endif %}
+  <a href="{{ url_for_run('browse.browse_tree', runid=runid, config=config, subpath='climate/' ~ generation.attempt) }}">Generation files and provenance</a>
+</p>
+{% endif %}
 {% if climate.multiple_scaling_summary | default(none) %}
 <p><strong>Multiple Scaling Reference Location:</strong>
   {{ 'Climate File Location' if climate.multiple_scaling_reference_location == 'climate_file_location' else 'Watershed Centroid' }}.

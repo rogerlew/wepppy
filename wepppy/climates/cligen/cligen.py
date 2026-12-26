@@ -17,6 +17,8 @@ import json
 import warnings
 import logging
 from pathlib import Path
+
+from . import rust_adapter
 from os.path import join as _join
 from os.path import exists as _exists
 from os.path import split as _split
@@ -40,10 +42,11 @@ import sqlite3
 import pandas as pd
 
 from collections import namedtuple
+from functools import lru_cache
+from heapq import nsmallest
 
 from wepppy.all_your_base import isfloat, clamp
 
-from wepppy.all_your_base.geo.webclients import elevationquery
 from wepppy.all_your_base.geo import haversine
 from wepppy.climates.cligen.binary_provenance import write_cligen_binary_identity
 
@@ -1792,10 +1795,21 @@ class StationMeta:
 
 
 
+@lru_cache(maxsize=128)
+def _nearest_station_rows(db_path, signature, location, count):
+    """Keep only immutable SQLite rows, keyed by catalog revision and exact point."""
+    rows, states = _query_station_db(db_path, None)
+    # Match StationMeta.calculate_distance and SQLite order on ties. Avoid
+    # constructing and statting every PAR file for a ten-station request.
+    nearest = nsmallest(count, rows, key=lambda row: haversine(location, (row[4], row[3])))
+    return tuple(nearest), tuple(states)
+
+
 class CligenStationsManager:
     """Loads station catalogs and exposes distance/heuristic search utilities."""
     def __init__(
-        self, version: Union[str, int, None] = None, bbox: Sequence[float] | None = None
+        self, version: Union[str, int, None] = None, bbox: Sequence[float] | None = None,
+        *, nearest: tuple[tuple[float, float], int] | None = None,
     ):
         """Load station metadata from the requested catalog.
 
@@ -1804,12 +1818,28 @@ class CligenStationsManager:
                 ``chile``, ``tenerife``). Defaults to the 2015 catalog when omitted.
             bbox: Optional bounding box ``[ul_x, ul_y, lr_x, lr_y]`` that limits
                 stations during the initial query.
+            nearest: Restrict this manager to the closest rows for a point and count.
+                Use only for searches whose candidate pool is defined by distance.
         """
 
         self.db_path, self.stations_dir = _resolve_station_catalog(version)
 
+        if nearest is not None and bbox is not None:
+            raise ValueError("Choose either a station bounding box or a nearest search")
         try:
-            station_rows, state_rows = _query_station_db(self.db_path, bbox)
+            if nearest is None:
+                station_rows, state_rows = _query_station_db(self.db_path, bbox)
+            else:
+                location, count = nearest
+                try:
+                    info = os.stat(self.db_path)
+                except OSError as exc:
+                    # Follow the same recovery path as a failed SQLite open.
+                    raise sqlite3.OperationalError("Cannot stat station catalog") from exc
+                signature = (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns)
+                station_rows, state_rows = _nearest_station_rows(
+                    self.db_path, signature, tuple(location), count
+                )
             self.stations = [
                 StationMeta(*row, station_root=self.stations_dir) for row in station_rows
             ]
@@ -1880,25 +1910,21 @@ class CligenStationsManager:
     @staticmethod
     def _resolve_station_elevation(station: StationMeta) -> float:
         """Return meters for ranking. Catalog rows retain PAR feet (ADR-0182)."""
-        if station.elevation is not None and not math.isnan(station.elevation):
-            return station.elevation * 0.3048
-
-        # The elevation service already returns meters.
-        try:
-            resolved = elevationquery(station.longitude, station.latitude)
-        except Exception:
+        if station.elevation is None or not math.isfinite(station.elevation):
             return np.nan
-
-        try:
-            return float(resolved)
-        except (TypeError, ValueError):
-            return np.nan
+        return station.elevation * 0.3048
 
     def get_station_heuristic_search(self, location, pool=10):
         """Return the best heuristic match near ``location``."""
         return self.get_stations_heuristic_search(location, pool=pool)[0]
 
-    def get_stations_heuristic_search(self, location, pool=10):
+    @staticmethod
+    def query_station_climate(location, *, elevation_m=None):
+        """Pair local terrain with PRISM inches. Missing heights tie in distance order."""
+        elev = np.nan if elevation_m is None else elevation_m
+        return elev, get_prism_monthly_ppt(*location, units='inch')
+
+    def get_stations_heuristic_search(self, location, pool=10, *, observation=None):
         """Rank nearby stations using distance, elevation, and PRISM similarity."""
 
         stations = self.get_closest_stations(location, pool)
@@ -1907,18 +1933,7 @@ class CligenStationsManager:
                      for i, s in enumerate(stations)]
         lat_ranks = sorted(lat_ranks, key=lambda x: x[1])
 
-        try:
-            elev = elevationquery(*location)
-        except RuntimeError as exc:
-            _LOGGER.warning(
-                "Heuristic station search continuing without query elevation "
-                "because elevation lookup failed for (%s, %s): %s",
-                location[0],
-                location[1],
-                exc,
-            )
-            elev = np.nan
-
+        elev, ppts = self.query_station_climate(location) if observation is None else observation
         stations_elevs = np.array(
             [self._resolve_station_elevation(s) for s in stations],
             dtype=float
@@ -1927,8 +1942,6 @@ class CligenStationsManager:
         elev_diffs = np.where(np.isnan(elev_diffs), np.inf, elev_diffs)
         elev_ranks = [(i, err) for i, err in enumerate(elev_diffs)]
         elev_ranks = sorted(elev_ranks, key=lambda x: x[1])
-
-        ppts = get_prism_monthly_ppt(*location, units='inch')
 
         ppt_ranks = np.array([math.sqrt(np.sum((s.get_station().monthly_ppts - ppts)**2.0))
                               for s in stations])
@@ -2249,6 +2262,11 @@ class Cligen:
         assert _exists(par_fn)
         _, par = os.path.split(par_fn)
 
+        if rust_adapter.current_build() is not None:
+            rust_adapter.generate(self.wd, par_fn, cli_fname, burn=randseed,
+                                  years=years, timeout=5, retries=0)
+            return cli_fname
+
         _clinp_path = _make_clinp(self.wd, self.cliver, years, cli_fname, par, clinp_fn=cli_fname[:-4] + '.inp')
 
         if self.cliver == "5.2":
@@ -2287,6 +2305,98 @@ class Cligen:
         assert _exists(cli_path), cli_path
 
         return cli_fname
+
+    def _adjust_observed_mx(self, prcp_inches, par_fn, cli_fn, *, basis):
+        """Return the prepared station and its January–December adjustment evidence.
+
+        Count monthly totals actually used in the mean. PRN totals may contain
+        partial months. Mapped callers have excluded each masked month in full.
+        A null factor means that no adjustment was applied for that month.
+        """
+        monthly_totals = prcp_inches.groupby(
+            [prcp_inches.index.year, prcp_inches.index.month],
+        ).sum(min_count=1)
+        monthly_means = monthly_totals.groupby(level=1).mean()
+        observed_monthlies = np.array(
+            [monthly_means.get(month, np.nan) for month in range(1, 13)],
+            dtype=float,
+        )
+
+        station = Station(par_fn)
+        station_monthlies = station.ppts * station.nwds
+        delta = np.divide(
+            observed_monthlies,
+            station_monthlies,
+            out=np.ones_like(observed_monthlies, dtype=float),
+            where=np.isfinite(observed_monthlies) & (station_monthlies > 0.0),
+        )
+
+        factors: list[float | None] = [None] * 12
+        adjustment = None
+        if rust_adapter.current_build() is not None:
+            counts = monthly_totals.groupby(level=1).count().reindex(range(1, 13), fill_value=0)
+            adjustment = {
+                "source_station_sha256": rust_adapter.digest(Path(par_fn)),
+                "basis": basis,
+                "eligible_month_counts": counts.tolist(),
+                "factors": factors,
+            }
+        if len(station.lines) > 14 and 'MX .5 P' in station.lines[14]:
+            mx_line = station.lines[14]
+            mx_pt5 = np.array(
+                [float(mx_line[-73:][i * 6:i * 6 + 6]) for i in range(12)],
+                dtype=float,
+            )
+            mx_pt5_adjusted = mx_pt5.copy()
+            for i, (scale, obs_p, station_p) in enumerate(zip(delta, observed_monthlies, station_monthlies)):
+                if not np.isfinite(scale) or not np.isfinite(obs_p) or obs_p < 0.05 or station_p < 0.05:
+                    continue
+                factor = min(2.0, max(0.5, float(scale)))
+                factors[i] = factor
+                mx_pt5_adjusted[i] = mx_pt5[i] * factor
+            prefix = mx_line[:8]
+            station.lines[14] = f'{prefix}{_row_formatter(mx_pt5_adjusted)}\r\n'
+            cli_stub = os.path.splitext(_split(cli_fn)[-1])[0]
+            par_stub = os.path.splitext(_split(par_fn)[-1])[0]
+            adjusted_par_fn = _join(
+                self.wd,
+                f"{par_stub}_mxpt5_{cli_stub}.par",
+            )
+            station.write(adjusted_par_fn)
+            return adjusted_par_fn, adjustment
+        return par_fn, adjustment
+
+    def run_mapped(self, frame, cli_fn, *, source, columns, humidity,
+                   adjust_mx_pt5=False, silently_pass_quality_guard=False, randseed=None):
+        """Stage the aligned producer frame without passing it through PRN."""
+        import pandas as pd
+
+        if not isinstance(frame.index, pd.DatetimeIndex) or not len(frame):
+            raise ValueError("Mapped CLIGEN needs a daily time index.")
+        expected = pd.date_range(f"{frame.index[0].year}-01-01", f"{frame.index[-1].year}-12-31")
+        if not frame.index.equals(expected):
+            raise ValueError("Mapped CLIGEN requires complete ordered Gregorian years.")
+        station = self.stage_station_parameter_file()
+        adjustment = None
+        if adjust_mx_pt5:
+            rain = frame[columns["precip_mm"]].astype(float) / 25.4
+            if "source_observed" in columns:
+                measured = frame[columns["source_observed"]]
+                rain = rain.where(measured.groupby(frame.index.to_period("M")).transform("all"))
+            station, adjustment = self._adjust_observed_mx(
+                rain, station, cli_fn, basis="mapped_complete_months",
+            )
+        table = frame[[v["column"] if isinstance(v, dict) else v for v in columns.values()]].copy()
+        table.insert(0, "date", frame.index)
+        mapping = {
+            "source": source, "location": "station", "parquet": "daily.prn.parquet",
+            "humidity": humidity, "columns": {"date": "date", **columns},
+            "calendar": "masked_gregorian_v1" if "source_observed" in columns else "gregorian_v1",
+        }
+        return rust_adapter.generate(
+            self.wd, station, cli_fn, burn=randseed, mapped=(table, mapping),
+            silent=silently_pass_quality_guard, mx_adjustment=adjustment,
+        )
 
     def run_observed(
         self,
@@ -2358,51 +2468,22 @@ class Cligen:
         prn_path = _join(cli_dir, prn_fn)
         assert _exists(prn_path), f'{prn_fn} does not exist, must be specified relative to wd of Cligen'
 
+        adjustment = None
         if adjust_mx_pt5:
             prn = Prn(prn_path)
             prcp_values = prn.df[prn.prcp_key].astype(float)
             prcp_values = prcp_values.where(prcp_values < 9999)
             prcp_inches = prcp_values / 100.0
-            monthly_totals = prcp_inches.groupby(
-                [prn.df.index.year, prn.df.index.month],
-            ).sum(min_count=1)
-            monthly_means = monthly_totals.groupby(level=1).mean()
-            observed_monthlies = np.array(
-                [monthly_means.get(month, np.nan) for month in range(1, 13)],
-                dtype=float,
+            par_fn, adjustment = self._adjust_observed_mx(
+                prcp_inches, par_fn, cli_fn, basis="prn_quantized",
             )
 
-            station = Station(par_fn)
-            station_monthlies = station.ppts * station.nwds
-            delta = np.divide(
-                observed_monthlies,
-                station_monthlies,
-                out=np.ones_like(observed_monthlies, dtype=float),
-                where=np.isfinite(observed_monthlies) & (station_monthlies > 0.0),
+        if rust_adapter.current_build() is not None:
+            return rust_adapter.generate(
+                self.wd, par_fn, cli_fn, burn=randseed, prn=prn_path,
+                timeout=timeout, retries=timeout_retries, silent=silently_pass_quality_guard,
+                mx_adjustment=adjustment,
             )
-
-            if len(station.lines) > 14 and 'MX .5 P' in station.lines[14]:
-                mx_line = station.lines[14]
-                mx_pt5 = np.array(
-                    [float(mx_line[-73:][i * 6:i * 6 + 6]) for i in range(12)],
-                    dtype=float,
-                )
-                mx_pt5_adjusted = mx_pt5.copy()
-                for i, (scale, obs_p, station_p) in enumerate(zip(delta, observed_monthlies, station_monthlies)):
-                    if not np.isfinite(scale) or obs_p < 0.05 or station_p < 0.05:
-                        continue
-                    factor = min(2.0, max(0.5, float(scale)))
-                    mx_pt5_adjusted[i] = mx_pt5[i] * factor
-                prefix = mx_line[:8]
-                station.lines[14] = f'{prefix}{_row_formatter(mx_pt5_adjusted)}\r\n'
-                cli_stub = os.path.splitext(_split(cli_fn)[-1])[0]
-                par_stub = os.path.splitext(_split(par_fn)[-1])[0]
-                adjusted_par_fn = _join(
-                    self.wd,
-                    f"{par_stub}_mxpt5_{cli_stub}.par",
-                )
-                station.write(adjusted_par_fn)
-                par_fn = adjusted_par_fn
 
         _, par = os.path.split(par_fn)
 
@@ -2877,14 +2958,19 @@ def par_mod(
             cmd.append(seed_argument)
 
 
-        stdout_str, stderr_str = _run_cligen_posix(
-            cmd=cmd,
-            clinp_path=_clinp_path,
-            timeout_sec=50,
-            log_fp=fp_log,
-            cwd=wd,
-        )
-        output = stdout_str + stderr_str
+        if rust_adapter.current_build() is not None:
+            rust_adapter.generate(wd, _join(wd, par_fn), cli_fn, burn=randseed,
+                                  years=years, timeout=50, retries=0, log=fp_log)
+            output = ""
+        else:
+            stdout_str, stderr_str = _run_cligen_posix(
+                cmd=cmd,
+                clinp_path=_clinp_path,
+                timeout_sec=50,
+                log_fp=fp_log,
+                cwd=wd,
+            )
+            output = stdout_str + stderr_str
 
         assert _exists(cli_path), (cli_fn, cmd)
 

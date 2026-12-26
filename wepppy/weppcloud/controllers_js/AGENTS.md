@@ -32,6 +32,8 @@ See `docs/dev-notes/controller_foundations.md` for the canonical vision. Key pil
 
 > Controllers should focus on domain logic while helpers + documented contracts handle the boilerplate. If you find yourself re-implementing plumbing, improve the shared primitives instead.
 
+Recording is optional. Controllers must work with the original WCHttp and no WCRecorder. Follow the [recording policy](../../profile_recorder/PROFILE_TEST_ENGINE_SPEC.md#recording-policy).
+
 ## Presentation conventions (Required)
 
 Before writing markup or rendering UI, inspect a comparable existing controller,
@@ -108,7 +110,7 @@ not imply that broader scope. For ordinary controller work:
 - Network flows run through `WCHttp.postJsonWithSessionToken`/`request`; rq-engine now handles `/rq-engine/api/.../build-climate` via `parse_request_payload` so JSON and form submissions behave the same. Update `wepppy/weppcloud/routes/nodb_api/climate_bp.py` alongside controller changes.
 - Jest coverage lives in `controllers_js/__tests__/climate.test.js`; pytest coverage for the routes sits in `tests/weppcloud/routes/test_climate_bp.py`. Run both suites when editing climate code: `wctl run-npm test -- climate` (or the full suite) and `wctl run-pytest tests/weppcloud/routes/test_climate_bp.py`.
 - After touching the controller, rebuild the bundle with `python wepppy/weppcloud/controllers_js/build_controllers_js.py` so the dev container picks up changes before you reload the UI.
-- **Map controller**: `map_pure_gl.htm` uses `data-map-action="go|find-topaz|find-wepp"` on toolbar buttons while keeping `#mapstatus`, `#mouseelev`, `#drilldown`, `#sub_legend`, and `#sbs_legend` for helper-based updates. `MapController.getInstance().events = WCEvents.useEventMap([...])` emits `map:ready`, `map:center:requested`, `map:center:changed`, `map:search:requested`, `map:elevation:requested`, `map:elevation:loaded`, `map:elevation:error`, `map:drilldown:requested`, `map:drilldown:loaded`, `map:drilldown:error`, `map:layer:toggled`, `map:layer:refreshed`, and `map:layer:error`. Subscribe to those signals (instead of scraping DOM) whenever neighboring controls react to viewport, drilldown, or overlay state.
+- **Map controller**: `map_pure_gl.htm` uses `data-map-action="go|find-topaz|find-wepp"` on toolbar buttons while keeping `#mapstatus`, `#mapstatus-cursor`, `#drilldown`, `#sub_legend`, and `#sbs_legend` for helper-based updates. `MapController.getInstance().events = WCEvents.useEventMap([...])` emits `map:ready`, `map:center:requested`, `map:center:changed`, `map:search:requested`, `map:drilldown:requested`, `map:drilldown:loaded`, `map:drilldown:error`, `map:layer:toggled`, `map:layer:refreshed`, and `map:layer:error`. Subscribe to those signals (instead of scraping DOM) whenever neighboring controls react to viewport, drilldown, or overlay state.
 - **Map helper split**: keep shared constants/pure utilities in `map_gl_shared.js`, layer-control rendering/ordering in `map_gl_layer_control.js`, scale overlay logic in `map_gl_scale_control.js`, and hover/modal presentation in `map_gl_feature_ui.js`; reserve `map_gl.js` for controller orchestration and public API wiring.
 
 ### Subcatchment controller reference

@@ -41,7 +41,6 @@ def config_app(app, logger=None):
     else:
         app.config['BATCH_RUNNER_SKIP_AUTH'] = skip_batch_auth.strip().lower() in {'1', 'true', 'yes', 'on'}
 
-    app.config.setdefault('PROFILE_RECORDER_ENABLED', True)
     if 'PROFILE_DATA_ROOT' not in app.config:
         app.config['PROFILE_DATA_ROOT'] = os.getenv('PROFILE_DATA_ROOT', '/workdir/wepppy-test-engine-data')
     if 'PROFILE_RECORDER_GLOBAL_ROOT' not in app.config:

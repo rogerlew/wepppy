@@ -16,7 +16,10 @@ class SnowOpts:
     rst: float
     newsnw: float
     ssd: float
-    def __init__(self, rst: float | None = None, newsnw: float | None = None, ssd: float | None = None) -> None: ...
+    albedo: float
+    @staticmethod
+    def parse_albedo(value: Any) -> float: ...
+    def __init__(self, rst: float | None = None, newsnw: float | None = None, ssd: float | None = None, albedo: float = 0.5) -> None: ...
     def parse_inputs(self, kwds: Dict[str, Any]) -> None: ...
     @property
     def contents(self) -> str: ...
@@ -104,6 +107,8 @@ class Wepp(NoDbBase):
     p_lateral_flow_map: Incomplete
     p_baseflow_map: Incomplete
     p_sediment_map: Incomplete
+    trace_hillslope_sediment: bool
+    hillslope_event_threshold_kg: float
     snow_opts: Incomplete
     frost_opts: Incomplete
     tcr_opts: Incomplete

@@ -28,6 +28,9 @@ __all__ = ['run_edde_build']
 
 
 def _inputs(climate):
+    from .climate_generator import check_selection
+
+    check_selection(climate)
     names = ('edde_projection', 'future_start_year', 'future_end_year', 'climatestation',
              'cligen_db', 'cligen_seed', 'climate_mode', 'climate_spatialmode', 'catalog_id',
              'locales', 'precip_scaling_mode', 'precip_scale_factor', 'precip_monthly_scale_factors',

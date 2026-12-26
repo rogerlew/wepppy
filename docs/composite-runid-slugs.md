@@ -114,7 +114,6 @@ This is the current map of how services resolve a runid into a working directory
 | RQ worker (single runs) | `wepppy/rq/*.py`, `wepppy/rq/rq_worker.py` | `get_wd()` | Worker tasks resolve the same composite slug used by the API. |
 | RQ worker (batch) | `wepppy/nodb/batch_runner.py` | `get_wd()` | Batch runner constructs `batch;;<batch_name>;;<runid>` and relies on `get_wd` to target `${BATCH_RUNNER_ROOT}` (default `/wc1/batch`). |
 | Query engine | `wepppy/query_engine/app/server.py`, `wepppy/query_engine/app/helpers.py` | `get_wd()` | Accepts `runid`, `runid/config`, or filesystem paths. Omni scenarios are primarily addressed via POST body `{"scenario": "<scenario_name>"}`; omni contrasts are typically addressed via composite runids (`...;;omni-contrast;;...`). |
-| Elevation query (Starlette) | `wepppy/microservices/elevationquery.py` | `get_wd()` | Resolves the run root via `get_wd()`. Does **not** honor `?pup=`; use composite runids for child runs. |
 | weppcloudR (R renderer) | `weppcloudR/plumber.R`, `weppcloudR/templates/scripts/users/*/weppcloudr_report_functions.R` | `resolve_run_root()` | Used by DEVAL and report helper scripts; now supports omni scenarios/contrasts (including composite parents) plus batch/culvert/profile slugs. |
 
 QE-AUTH-F1-20261110 accepted 2026-11-11 (implementation pending):

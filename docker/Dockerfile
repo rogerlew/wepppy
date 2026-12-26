@@ -149,6 +149,12 @@ RUN mkdir -p /workdir /opt/vendor /var/log/wepppy /var/lib/wepppy && \
 # Bring the application source into the image.
 COPY --chown=${APP_UID}:${APP_GID} . /workdir/wepppy
 
+# Workers must not be able to replace a verified CLIGEN executable or sidecar.
+COPY --chown=0:0 wepppy/climates/cligen/bin/cligen-rs-6.0.0/ /opt/cligen-rs-6.0.0/
+RUN chmod 0755 /opt/cligen-rs-6.0.0 && \
+    chmod 0644 /opt/cligen-rs-6.0.0/* && \
+    chmod 0755 /opt/cligen-rs-6.0.0/cligen
+
 # The release checkout must contain real LFS objects, never pointer stubs. This
 # repeats the workflow gate inside the image build so local and alternate
 # builders fail closed as well.

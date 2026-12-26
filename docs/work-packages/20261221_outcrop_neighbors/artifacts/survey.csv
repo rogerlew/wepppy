@@ -1,0 +1,77 @@
+pair,role,mukey,cokey,muname,compname,comppct_r,runoff,hydgrp,slope_r,elev_r,surface_hz,texture,survey_contact_cm,restriction,restriction_cm,surface_ksat_um_s,surface_awc,surface_sand,surface_clay,last_record_cm
+1652136,outcrop,1652136,28362193,"Rock outcrop, volcanic",Rock outcrop,90,Very high,D,43.0,2485.0,R,BR,0.0,Lithic bedrock,0.0,,,,,25
+1652136,neighbor,1652042,28361648,"Dagget very gravelly loamy coarse sand, moist, 30 to 70 percent slopes, rubbly",Dagget,80,Low,A,50.0,2415.0,Oi,SPM,125.0,Paralithic bedrock,125.0,400.0,0.6,,,152
+79943,outcrop,79943,27956358,Limestone rock land,Rock outcrop,100,,D,70.0,,R,BR,0.0,Lithic bedrock,0.0,,,,,152
+79943,neighbor,80002,27956181,"Ricrest loam, steep, stony",Ricrest,85,,B,45.0,1692.0,A,L,,,,9.0,0.16,42.1,20.0,152
+506270,outcrop,506270,28545668,Rock outcrop,Rock outcrop,85,Very high,D,50.0,1966.0,R,UWB,0.0,Lithic bedrock,0.0,0.21,,,,152
+506270,neighbor,506287,28545677,"Bankard family-Cameo complex, 0 to 5 percent slopes",Bankard family,55,Very low,A,3.0,1676.0,A,S,,,,141.14,0.07,96.0,2.5,152
+562972,outcrop,562972,28238317,Rock outcrop,Rock outcrop,100,Very high,D,,661.4,R,BR,0.0,Lithic bedrock,0.0,0.0,,,,152
+562972,neighbor,562964,28238311,"Cataska channery silt loam, 45 to 70 percent slopes",Cataska,100,Medium,D,58.0,661.4,A,CN-SIL,41.0,Paralithic bedrock,41.0,77.63,0.12,29.3,17.0,152
+74693,outcrop,74693,28946228,Rock outcrop,Rock outcrop,100,,,58.0,,R,UWB,0.0,Lithic bedrock,0.0,,,,,152
+74693,neighbor,74663,28946150,"Indianola loamy sand, 5 to 15 percent slopes",Indianola,85,,A,8.0,100.0,Oi,SPM,,,,373.0,0.45,85.0,4.0,152
+1444045,outcrop,1444045,27848685,Rock outcrop,Rock outcrop,100,Very high,,,70.0,R,BR,0.0,Lithic bedrock,0.0,0.0,,,,203
+1444045,neighbor,298548,27848559,"Rockaway sandy loam, 8 to 15 percent slopes, very stony",Rockaway,85,High,C,9.0,250.0,A,SL,,,,9.17,0.12,67.4,13.0,152
+55683,outcrop,55683,28897996,Rock outcrop,Rock outcrop,90,,D,53.0,1653.0,R,BR,0.0,Lithic bedrock,0.0,0.0008,,,,152
+55683,neighbor,55655,28897887,Kolob stony loam,Kolob,85,Very high,C,28.0,2652.0,H1,ST-L,140.0,Lithic bedrock,140.0,9.17,0.12,41.6,21.0,150
+353333,outcrop,353333,28219323,"Rock outcrop, shale, 0 to 25 percent slopes",Rock outcrop,75,High,,15.0,525.0,Cr,BR,0.0,Paralithic bedrock,0.0,0.91,0.01,,30.0,200
+353333,neighbor,353330,28219205,"Sansarc-Lakoma clays, 9 to 40 percent slopes",Sansarc,45,,D,28.0,450.0,H1,C,31.0,Paralithic bedrock,31.0,1.0,0.1,5.0,57.0,127
+3490474,outcrop,3490474,28073375,Rock outcrop,Rock outcrop,100,,D,,,R,BR,0.0,Lithic bedrock,0.0,0.005,,,,150
+3490474,neighbor,3490469,28073356,"Vitrandic Cryorthents-Rubble land complex, 30 to 60 percent slopes",Vitrandic Cryorthents,70,,D,45.0,2100.0,A,CB-LS,55.0,Lithic bedrock,55.0,150.0,0.06,80.0,2.0,80
+2677786,outcrop,2677786,28343984,"Rock outcrop, 45 to 70 percent slopes",Rock outcrop,100,,,58.0,,H1,UWB,0.0,Lithic bedrock,0.0,,,,,152
+2677786,neighbor,2677803,28342337,"Darien silt loam, 3 to 8 percent slopes",Darien,75,,C/D,6.0,470.0,H1,SIL,,,,9.0,0.18,26.0,22.0,152
+422264,outcrop,422264,27999204,Rock outcrop,Rock outcrop,100,,,25.0,222.0,R,BR,0.0,Lithic bedrock,0.0,14.11,,,,200
+422264,neighbor,2861506,27999282,"Onaway-Ossineke fine sandy loams, moraine, 1 to 6 percent slopes",Onaway,55,High,C,4.0,290.0,Ap,FSL,,,,28.0,0.16,58.0,8.0,200
+526980,outcrop,526980,27883410,"Stony rolling and hilly land, limestone (Rock outcrop)",Rock outcrop,100,,,15.0,709.0,R,BR,0.0,Lithic bedrock,0.0,7.085,,,,152
+526980,neighbor,526981,27883411,"Talbott silty clay loam, eroded rolling phase",Talbott,100,,C,9.0,284.0,H1,SICL,76.0,Lithic bedrock,76.0,9.17,0.13,17.6,33.0,86
+366187,outcrop,366187,28120520,"Rock outcrop, granite",Rock outcrop,100,Low,D,27.0,1372.0,H1,BR,0.0,Lithic bedrock,0.0,71.0,,,,203
+366187,neighbor,366212,28120680,"Oben fine sandy loam, 2 to 5 percent slopes, stony",Oben,90,Medium,D,4.0,541.0,A,FSL,28.0,Paralithic bedrock,28.0,28.0,0.1,67.0,13.0,152
+112655,outcrop,112655,28123279,Rock outcrop,Rock outcrop,100,Very high,D,60.0,,R,BR,0.0,Lithic bedrock,0.0,0.035,0.0,,,203
+112655,neighbor,112661,28123242,"Uwharrie stony loam, 25 to 45 percent slopes, very bouldery",Uwharrie,100,High,B,30.0,244.0,A,ST-SIL,,,,9.0,0.1,27.1,18.5,203
+130329,outcrop,130329,28941144,Rock land,Rock outcrop,100,,D,13.0,,R,BR,0.0,Lithic bedrock,0.0,,,,,200
+130329,neighbor,130272,28941089,"Durham loamy sand, 2 to 6 percent slopes, eroded",Durham,100,Low,B,4.0,190.0,A,LS,,,,28.0,0.1,88.0,6.0,152
+281748,outcrop,281748,28929789,Rock land,Rock outcrop,70,Very high,,,684.0,R,UWB,0.0,Lithic bedrock,0.0,0.215,0.0,,,25
+281748,neighbor,281746,28929797,"Peru fine sandy loam, 20 to 60 percent slopes, very stony",Peru,85,,C/D,40.0,510.0,Oe,MPM,,,,55.0,0.4,,,165
+59771,outcrop,59771,29141766,"Rock outcrop, Entrada and Carmel Formation",rock outcrop,95,Very high,D,45.0,1768.0,R,BR,0.0,Lithic bedrock,0.0,0.215,,,,152
+59771,neighbor,818127,29142286,"Yarts, moist-Sazi, moist complex, 2 to 8 percent slopes",Yarts,60,Low,A,5.0,1864.0,A,FSL,,,,28.0,0.12,70.5,13.0,152
+124989,outcrop,124989,28960107,Rock outcrop,Rock outcrop,100,,,,,R,BR,0.0,Lithic bedrock,0.0,0.0,,,,152
+124989,neighbor,124944,28960074,"Alluvial land, wet (Wehadkee)",Wehadkee,100,,B/D,1.0,,H1,SICL,,,,9.0,0.2,17.8,28.0,127
+300229,outcrop,300229,27842027,Rock outcrop,Rock outcrop,100,Very high,,,70.0,R,BR,0.0,Lithic bedrock,0.0,0.0,,,,203
+300229,neighbor,298941,27841991,"Boonton loam, 0 to 8 percent slopes, extremely stony",Boonton,85,Low,C,6.0,84.0,Oi,SPM,,,,28.0,0.6,46.1,10.1,183
+2745796,outcrop,2745796,29140781,"Rock outcrop, limestone",Rock outcrop,90,Very high,D,30.0,1260.0,R,BR,0.0,Lithic bedrock,0.0,0.1,0.0,,,152
+2745796,neighbor,2745934,29140878,"Tilford silt loam, 2 to 6 percent slopes",Tilford,85,Medium,B,4.0,1130.0,A,SIL,,,,10.0,0.22,15.0,25.0,200
+2686342,outcrop,2686342,28161825,Rock outcrop,Rock outcrop,100,,D,,,R,BR,0.0,Lithic bedrock,0.0,,,,,152
+2686342,neighbor,1014559,28161875,"Ultic Argixerolls, dissected stream breaklands, moist",Ultic Argixerolls,80,,C,60.0,1281.0,Oi,SPM,132.0,Lithic bedrock,132.0,350.0,0.3,,,157
+69576,outcrop,69576,28721353,Rock outcrop,Rock outcrop,100,,,50.0,,R,UWB,0.0,Lithic bedrock,0.0,,,,,152
+69576,neighbor,69555,28721330,"Kiona very stony silt loam, 0 to 30 percent slopes",Kiona,100,,B,15.0,442.0,H1,STV-SIL,,,,9.0,0.16,32.6,11.0,152
+124277,outcrop,124277,28283045,Rock outcrop,Rock outcrop,100,,,,,R,BR,0.0,Lithic bedrock,0.0,0.0,,,,152
+124277,neighbor,124237,28283011,"Ashlar sandy loam, very rocky, 6 to 15 percent slopes",Ashlar,100,,B,11.0,229.0,H1,SL,77.0,Lithic bedrock,77.0,28.0,0.12,66.6,10.0,89
+56617,outcrop,56617,28897565,Rock outcrop,Rock outcrop,100,Very high,D,5.0,1829.0,R,BR,0.0,Lithic bedrock,0.0,0.7,,,,152
+56617,neighbor,56587,28897701,"Doak-Avalon association, gently sloping",Doak,50,Medium,C,2.0,1829.0,A,L,,,,9.17,0.16,41.6,21.0,152
+127382,outcrop,127382,29074813,Rock outcrop,Rock outcrop,100,,,,,R,BR,0.0,Lithic bedrock,0.0,0.0,,,,152
+127382,neighbor,127340,29074776,"Ashlar-Pacolet-Wedowee complex, 4 to 15 percent slopes",Ashlar,40,,B,10.0,229.0,H1,SL,79.0,Lithic bedrock,79.0,28.0,0.12,65.7,11.0,152
+816880,outcrop,816880,29275850,Rock outcrop,Rock outcrop,100,Very high,D,45.0,,H1,BR,0.0,Lithic bedrock,0.0,0.0,,,,25
+816880,neighbor,456145,29275837,"Sobrante loam, 30 to 50 percent slopes",Sobrante,85,High,C,40.0,553.0,H1,L,76.0,Lithic bedrock,76.0,9.0,0.16,43.0,17.5,101
+125630,outcrop,125630,29074479,"Rock outcrop, granite",Rock outcrop,100,,,,,R,BR,0.0,Lithic bedrock,0.0,0.0,,,,152
+125630,neighbor,125622,29074471,"Pacolet soils, 15 to 40 percent slopes",Pacolet,100,,B,28.0,244.0,H1,SL,,,,28.0,0.1,66.8,14.0,152
+68582,outcrop,68582,28716887,Rock outcrop,Rock outcrop,100,,,45.0,,R,UWB,0.0,Lithic bedrock,0.0,,,,,152
+68582,neighbor,68586,28716893,"Roloff-Starbuck complex, 0 to 30 percent slopes",Roloff,40,,C,15.0,366.0,H1,SIL,71.0,Lithic bedrock,71.0,9.0,0.2,32.9,10.0,81
+365146,outcrop,365146,28110439,Rock outcrop,Rock outcrop,100,Very low,D,5.0,1372.0,H1,BR,0.0,Lithic bedrock,0.0,71.0,,,,203
+365146,neighbor,365154,28110561,"Veal fine sandy loam, 3 to 5 percent slopes",Veal,85,Low,B,4.0,936.0,A,FSL,,,,28.0,0.12,68.0,16.1,203
+74737,outcrop,74737,28861610,Rock outcrop,Rock outcrop,100,,,75.0,,R,UWB,0.0,Lithic bedrock,0.0,,,,,152
+74737,neighbor,74860,28861875,"Humskel gravelly sandy loam, 30 to 65 percent slopes",Humskel,100,,C,48.0,1173.0,H1,GR-MEDL-SL,58.0,Lithic bedrock,58.0,9.0,0.18,66.6,10.0,68
+73390,outcrop,73390,28723514,Rock outcrop,Rock outcrop,100,,,45.0,,R,UWB,0.0,Lithic bedrock,0.0,,,,,152
+73390,neighbor,73320,28723439,"Chelan bouldery sandy loam, 0 to 25 percent slopes",Chelan,100,,C,13.0,564.0,H1,BY-SL,,,,9.0,0.13,63.5,6.0,152
+502140,outcrop,502140,28447231,Rock outcrop,Rock outcrop,90,Very high,D,70.0,,H1,UWB,0.0,Lithic bedrock,0.0,0.014,,,,152
+502140,neighbor,502009,28447377,"Begay fine sandy loam, 1 to 6 percent slopes",Begay,85,Very low,A,4.0,1700.0,H1,FSL,,,,28.23,0.12,62.5,11.5,152
+154129,outcrop,154129,28218767,Rock outcrop,Rock outcrop,100,,D,82.5,,R,BR,0.0,Lithic bedrock,0.0,,,,,152
+154129,neighbor,154115,28218749,"Lochsa sandy loam, 25 to 65 percent slopes",Lochsa,100,,A,45.0,945.0,Oi,SPM,145.0,Lithic bedrock,145.0,373.0,0.45,35.0,15.0,170
+56555,outcrop,56555,28701060,"Rock outcrop, extremely steep",Rock outcrop,80,,D,113.0,,H1,BR,0.0,Lithic bedrock,0.0,0.0008,,,,152
+56555,neighbor,56546,28701025,"Nickel very gravelly fine sandy loam, very steep",Nickel,80,Very high,A,38.0,1600.0,H1,GRV-FSL,,,,28.23,0.08,67.7,10.0,152
+1585946,outcrop,1585946,28257333,Rock outcrop,Rock outcrop,100,,D,50.0,709.0,H1,UWB,0.0,Lithic bedrock,0.0,,,,,25
+1585946,neighbor,464713,28257459,"Jocal-Sites-Mariposa complex, 30 to 50 percent slopes",Jocal,50,,B,40.0,1067.0,H1,L,178.0,Paralithic bedrock,178.0,9.0,0.15,41.6,21.0,200
+68220,outcrop,68220,28466684,Rock outcrop,ROCK OUTCROP,100,,,8.0,,R,UWB,0.0,Lithic bedrock,0.0,,,,,152
+68220,neighbor,68270,28466734,"Shano silt loam, moderately shallow, 15 to 30 percent slopes",Shano,100,,B,23.0,427.0,H1,SIL,112.0,Lithic bedrock,112.0,9.0,0.19,21.7,7.5,122
+125576,outcrop,125576,29177345,Rock outcrop,Rock outcrop,100,,,,,R,BR,0.0,Lithic bedrock,0.0,0.0,,,,152
+125576,neighbor,125549,29177371,"Cecil sandy clay loam, 10 to 25 percent slopes, moderately eroded",Cecil,100,,B,18.0,244.0,Ap,SCL,,,,28.0,0.13,57.4,23.0,175
+71296,outcrop,71296,28862923,Basalt rock outcrop,Rock outcrop,100,,,45.0,,R,UWB,0.0,Lithic bedrock,0.0,,,,,152
+71296,neighbor,71402,28863054,"Ritzville silt loam, 45 to 60 percent slopes",Ritzville,100,,B,53.0,579.0,H1,SIL,,,,9.0,0.2,21.7,7.5,152

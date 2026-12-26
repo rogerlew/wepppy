@@ -381,7 +381,6 @@ weppcloud/
 │   ├── helpers.py            # Common route helpers
 │   └── ...
 ├── webservices/              # Internal microservices
-│   ├── elevationquery/
 │   ├── wmesque2/
 │   └── dtale.py
 └── README.md                 # This file

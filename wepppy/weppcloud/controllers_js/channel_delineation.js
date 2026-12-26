@@ -322,6 +322,9 @@ var ChannelDelineation = (function () {
         var stacktraceElement = dom.qs("#build_channels_form #stacktrace");
         var rqJobElement = dom.qs("#build_channels_form #rq_job");
         var hintElement = dom.qs("#hint_build_channels_en");
+        var beginMapRead = window.createDelineationMapReader(channel, dom.qs("#channel_map_status"), "channel", function () {
+            showErrorStatus("Channel map unavailable.");
+        });
         var spinnerElement = dom.qs("#build_channels_form #braille");
         var manualExtentGroup = dom.qs("#map_bounds_text_group");
         var manualExtentInput = dom.qs("#map_bounds_text");
@@ -974,7 +977,9 @@ var ChannelDelineation = (function () {
                     }
                     channel._completion_seen = true;
                     channel.disconnect_status_stream(channel);
-                    channel.show({ afterBuild: true });
+                    if (!window.isHistoricalDelineation(bootstrapState.jobId, payload)) {
+                        channel.show({ afterBuild: true });
+                    }
                     channel.report();
                     if (getExtentMode() === 3) {
                         flyToUploadedDemExtent();
@@ -1058,6 +1063,7 @@ var ChannelDelineation = (function () {
 
             channel.remove();
             channel._completion_seen = false;
+            beginMapRead();
             channel._conditioning_diagnostics_token_seen = false;
             try {
                 Outlet.getInstance().remove();
@@ -1236,19 +1242,24 @@ var ChannelDelineation = (function () {
             var isCurrentBuild = afterBuild ? function () {
                 return channel._completion_seen && channel.rq_job_id === jobId;
             } : null;
+            var subcatchmentBuild = options && options.subcatchmentBuild;
+            var layerRead = beginMapRead(subcatchmentBuild || isCurrentBuild);
+            if (subcatchmentBuild) {
+                return channel.show_2(layerRead);
+            }
             return window.readChannelDelineationPass(function () {
                 return http.request(url_for_run("query/delineation_pass/"), { params: { _: Date.now() } });
-            }, isCurrentBuild, function () {
+            }, afterBuild ? layerRead.isCurrent : null, function () {
                 if (statusAdapter) {
                     statusAdapter.text("Channel build finished. Waiting for the map files…");
                 }
             })
                 .then(function (pass) {
-                    if (pass === null) {
+                    if (pass === null || !layerRead.isCurrent()) {
                         return;
                     }
                     if ([0, 1, 2].indexOf(pass) === -1) {
-                        channel.pushResponseStacktrace(channel, { error: { message: "Error Determining Delineation Pass" } });
+                        layerRead.fail(new Error("Error determining delineation pass."));
                         showErrorStatus("Error determining delineation pass.");
                         return;
                     }
@@ -1256,27 +1267,17 @@ var ChannelDelineation = (function () {
                         var message = afterBuild
                             ? "Channel build finished, but the map files are still unavailable. Reload the page to check again."
                             : "Channels have not been delineated yet.";
-                        channel.pushResponseStacktrace(channel, { error: { message: message } });
+                        layerRead.fail(new Error(message));
                         showErrorStatus(message);
                         return;
                     }
 
-                    if (pass === 1) {
-                        channel.show_1();
-                    } else {
-                        channel.show_2();
-                    }
-
-                    if (statusAdapter && typeof statusAdapter.html === "function") {
-                        statusAdapter.html(taskMsg + "... Success");
-                    }
+                    return pass === 1 ? channel.show_1(layerRead) : channel.show_2(layerRead);
                 })
-                .catch(function (error) {
-                    channel.pushErrorStacktrace(channel, error);
-                });
+                .catch(layerRead.fail);
         };
 
-        channel.show_1 = function () {
+        channel.show_1 = function (layerRead = beginMapRead()) {
             channel.remove();
 
             var taskMsg = "Displaying Channel Map (WebGL)";
@@ -1284,8 +1285,13 @@ var ChannelDelineation = (function () {
                 statusAdapter.text(taskMsg + "…");
             }
 
-            http.getJson(url_for_run("resources/netful.json"), { params: { _: Date.now() } })
+            return layerRead.read(function () {
+                return http.getJson(url_for_run("resources/netful.json"), { params: { _: Date.now() } });
+            })
                 .then(function (fc) {
+                    if (fc === null || !layerRead.isCurrent()) {
+                        return null;
+                    }
                     var map = MapController.getInstance();
                     channel.glLayer = L.glify.layer({
                         geojson: fc,
@@ -1313,19 +1319,22 @@ var ChannelDelineation = (function () {
 
                     emit("channel:layers:loaded", { mode: 1 });
                 })
-                .catch(function (error) {
-                    channel.pushErrorStacktrace(channel, error);
-                });
+                .catch(layerRead.fail);
         };
 
-        channel.show_2 = function () {
+        channel.show_2 = function (layerRead = beginMapRead()) {
             channel.remove();
             if (statusAdapter && typeof statusAdapter.text === "function") {
                 statusAdapter.text("Displaying SUBWTA channels…");
             }
 
-            http.getJson(url_for_run("resources/channels.json"), { params: { _: Date.now() } })
+            return layerRead.read(function () {
+                return http.getJson(url_for_run("resources/channels.json"), { params: { _: Date.now() } });
+            })
                 .then(function (fc) {
+                    if (fc === null || !layerRead.isCurrent()) {
+                        return null;
+                    }
                     var map = MapController.getInstance();
 
                     channel.glLayer = L.glify.layer({
@@ -1387,9 +1396,7 @@ var ChannelDelineation = (function () {
 
                     emit("channel:layers:loaded", { mode: 2 });
                 })
-                .catch(function (error) {
-                    channel.pushErrorStacktrace(channel, error);
-                });
+                .catch(layerRead.fail);
         };
 
         channel.report = function () {
@@ -1400,6 +1407,7 @@ var ChannelDelineation = (function () {
                     if (infoAdapter && typeof infoAdapter.html === "function") {
                         infoAdapter.html(result.body || "");
                     }
+                    bootstrapState.reported = true;
                     emit("channel:report:loaded", {});
                 })
                 .catch(function (error) {
@@ -1435,6 +1443,7 @@ var ChannelDelineation = (function () {
                 }
             }
 
+            bootstrapState.jobId = jobId;
             if (typeof channel.set_rq_job_id === "function") {
                 channel.set_rq_job_id(channel, jobId);
             }

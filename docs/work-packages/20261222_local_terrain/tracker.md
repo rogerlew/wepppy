@@ -1,0 +1,14 @@
+# Local terrain tracker
+
+2026-12-23 05:06 UTC. Started at c997fc9c2e195b44f7310b4aa4b2a076630adfcb. [Plan](prompts/completed/implementation.md). [Decision](artifacts/20261222_contract_decision.md).
+2026-12-23 05:08 UTC. Independent reviews approved. Contract checkpoint 39080af5f9329ef8759194d732f6365b4dedc7c6.
+
+2026-12-23 05:17 UTC. [Correctness](artifacts/20261222_correctness_review.md) and [security](artifacts/20261222_security_review.md) review passed. The cursor regression first failed on a POST. After implementation, npm lint, 1,187 Jest tests in 133 suites and 11 Node tests passed. Chromium loaded the built controller and rendered form. After 200 simulated Deck moves, the coordinates read −116.801, 46.25. Returning before timeout kept −117.5, 46.25. Leaving again cleared the display. Zero project requests or page errors.
+
+Forest affected tests passed 1,100 with 26 skipped in 347 s. Receipt d4806a83bd234810a1bf76bde81db1ff covers climate, NoDb, Climate routes, rendered controls, declarative DEM and playback. Both Caddy configurations validated. Rendered dev, dev.hpc, prod and prod with wepp1 retain 27, 24, 23 and 23 services respectively, with no other configuration difference.
+
+2026-12-23 05:20 UTC. Removed a dormant Flask module and both type stubs before the broad run. Verified retired imports fail, remaining raster export works and stub copies match. Active sources and built controller are clear. Historical records remain intact. Test stub completeness, Vulture, ADR dates and changed-file exception enforcement pass. Updated exact line references for unchanged playback handlers. Geo stubtest still reports pre-existing GDAL typing, raster, export and nested HTTP class issues. Comparison to identical base geo files found no new diagnostic. Quality report is observe-only.
+
+2026-12-23 06:08 UTC. Broad Forest receipt 004efe17733148b09bd104a2e2ce1a1c stopped after 8,153 passes and 325 skips when the Redis crash_then_cancel probe timed out waiting for the failed job status. Repeating RQ through the rest of the sample passed 7,102 with 310 skips including a pass for crash_then_cancel. The cancel and cancel_redis probes timed out waiting for child PID files (5609d6bd112f499a9bba941a0580cfba). These runs overlap. No queue code, test deadlines or probe changes. Made the remaining web client export explicit in both stub copies after these runs.
+
+2026-12-23 06:10 UTC. All three Redis cancellation scenarios passed together with original timeouts in 93.59 s (84035d21d82047429c5c2bbd2ab2ea72). No uninterrupted broad pass. Final stubtest comparison clears all three export diagnostics. Existing GDAL, VRT and nested HTTP class diagnostics remain outside the change. All 39 changed Markdown files passed lint. Local work complete. No deployment, project repair or incident resolution claimed.

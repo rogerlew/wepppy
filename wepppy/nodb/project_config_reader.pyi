@@ -12,6 +12,7 @@ __all__ = [
     "ProjectConfigStatus",
     "ProjectConfigWarning",
     "load_project_config",
+    "read_legacy_config_files",
     "project_config_manifest_payload",
     "project_config_manifest_source_kind",
     "project_config_reader_enabled",
@@ -48,6 +49,9 @@ class ProjectConfigLoadResult:
 def project_config_reader_enabled(environ: dict[str, str] | None = ...) -> bool: ...
 def project_config_manifest_payload(authority_root: str | Path, config_filename: str, *, require_exact_digest: bool = ..., run_id: str = ...) -> dict[str, object] | None: ...
 def project_config_manifest_source_kind(authority_root: str | Path, config_filename: str, *, run_id: str = ...) -> str | None: ...
+def read_legacy_config_files(
+    parser: RawConfigParser, defaults_path: str | Path, config_path: str | Path, *, wd: str | Path
+) -> None: ...
 def load_project_config(
     *,
     wd: str | Path,

@@ -1614,3 +1614,51 @@ def test_single_input_policy_and_sources_survive_config_refresh(tmp_path, monkey
     assert 'single-user-defined' in updated['capabilities']['soil_builders']
     assert 'observed_prism_800m' in updated['capabilities']['climate_datasets']
     assert source.read_bytes() == b'immutable source sentinel'
+
+
+def test_preset_refresh_does_not_offer_new_cligen_settings(tmp_path, monkeypatch):
+    _config_path, target = _old_preset_project(tmp_path)
+    original = project_update._preset_target
+
+    def target_with_generator(*args):
+        config, writers = original(*args)
+        for key, value in (("cligen_binary", "cligen-rs-6.0.0"), ("cligen_observed_input", "parquet")):
+            config["climate"][key] = value
+            writers["climate", key] = ("preset", "later")
+        return config, writers
+
+    monkeypatch.setattr(project_update, "_preset_target", target_with_generator)
+    preview = preview_project_config_update(tmp_path)
+    assert [(item.section, item.option) for item in preview.additions] == [target]
+
+
+def test_builder_cligen_manifest_drift_blocks_refresh(tmp_path):
+    selections = BuilderSelections(
+        locale="continental-us", dem="usgs-ned13-2022", delineation_backend="wbt",
+        watershed_representation="single-ofe", wepp_binary="wepp_260803",
+        soil="ssurgo-gnatsgso-2025", landuse="nlcd-2019", climate="vanilla_cligen",
+        cligen_binary="cligen-rs-6.0.0", cligen_observed_input="parquet",
+    )
+    materialize_preset_snapshot(tmp_path, resolve_builder_candidate(selections).artifact)
+    assert not preview_project_config_update(tmp_path).available
+    path = tmp_path / "config-manifest.json"
+    manifest = json.loads(path.read_bytes())
+    manifest["selections"]["cligen_observed_input"] = "prn"
+    path.write_text(json.dumps(manifest))
+    with pytest.raises(ConfigUpdateUnavailableError, match="cligen_observed_input"):
+        preview_project_config_update(tmp_path)
+
+
+def test_project_update_rejects_cligen_inheritance(tmp_path, monkeypatch):
+    _old_preset_project(tmp_path)
+    original = project_update._preset_target
+
+    def target_with_generator(*args):
+        config, writers = original(*args)
+        config["DEFAULT"] = {"cligen_binary": "cligen-rs-6.0.0"}
+        writers["DEFAULT", "cligen_binary"] = ("preset", "later")
+        return config, writers
+
+    monkeypatch.setattr(project_update, "_preset_target", target_with_generator)
+    with pytest.raises(ConfigUpdateUnavailableError, match="climate"):
+        preview_project_config_update(tmp_path)

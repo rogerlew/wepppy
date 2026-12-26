@@ -28,6 +28,9 @@
       {{ advanced_options_doc_hint("WEPP Exec", "14) WEPP Exec") }}
       {% include "controls/wepp_pure_advanced_options/wepp_bin.htm" %}
       {% endcall %}
+      {% if tracing_binary | default(None) %}
+        {% include "controls/wepp_pure_advanced_options/sediment_tracing.htm" %}
+      {% endif %}
       {% call ui.collapsible_card("WEPP UI - Hourly Seepage", expanded=False, card_id="wepp_hourly_seepage") %}
       {{ advanced_options_doc_hint("WEPP UI - Hourly Seepage", "1) WEPP UI - Hourly Seepage") }}
       {% include "controls/wepp_pure_advanced_options/wepp_ui.htm" %}

@@ -202,11 +202,12 @@ def _verify_science_boundary(wd, admission):
     records.verify_checkpoint(wd, state.get("checkpoint"), admission["attempt_id"])
     # Verification must observe disk state after the separate science work horse.
     ron = Ron.load_detached(str(wd))
-    from wepppy.microservices.elevationquery import _locate_dem
+    dem = records.safe_path(wd, "dem/dem.tif")
     inputs = record["inputs"]
     if (record["outcome"] != "succeeded" or record["attempt_id"] != admission["attempt_id"]
-            or _locate_dem(Path(wd)) != Path(ron.dem_fn)
-            or records.digest(ron.dem_fn) != record["output"]["sha256"]
+            or Path(ron.dem_fn) != dem or not dem.is_file()
+            or records.safe_path(wd, "dem/dem.vrt").exists()
+            or records.digest(dem) != record["output"]["sha256"]
             or ron.dem_db != inputs["source"] or list(ron.map.extent) != inputs["extent"]
             or ron.map.cellsize != inputs["cellsize"]):
         raise AdmissionError("Science boundary changed before finalization")

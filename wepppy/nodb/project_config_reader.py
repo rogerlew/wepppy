@@ -13,6 +13,7 @@ from pathlib import Path
 import re
 from typing import Callable
 
+from wepppy.cligen_selection import KEYS as CLIGEN_KEYS, reserved_selection_key
 from wepppy.project_config_sanitization import scan_manifest_text
 
 __all__ = [
@@ -24,6 +25,7 @@ __all__ = [
     "ProjectConfigStatus",
     "ProjectConfigWarning",
     "load_project_config",
+    "read_legacy_config_files",
     "project_config_manifest_payload",
     "project_config_manifest_source_kind",
     "project_config_reader_enabled",
@@ -343,6 +345,32 @@ def _manifest_status(
     return True, True, ()
 
 
+def read_legacy_config_files(
+    parser: RawConfigParser, defaults_path: str | Path, config_path: str | Path, *, wd: str | Path
+) -> None:
+    """Inherit legacy settings without picking up new CLIGEN pins from shared files."""
+    root = Path(wd)
+    for path in (Path(defaults_path), Path(config_path)):
+        shared = path.parent != root
+        local = {}
+        inherited = {key: value for key, value in parser.defaults().items() if reserved_selection_key(key)}
+        if shared and parser.has_section("climate"):
+            local = {key: parser.get("climate", key) for key in CLIGEN_KEYS if parser.has_option("climate", key)}
+        with path.open(encoding="utf-8") as stream:
+            parser.read_file(stream)
+        if not shared:
+            continue
+        for key in tuple(parser.defaults()):
+            if reserved_selection_key(key):
+                parser.remove_option(parser.default_section, key)
+        parser.defaults().update(inherited)
+        if parser.has_section("climate"):
+            for key in CLIGEN_KEYS:
+                parser.remove_option("climate", key)
+            if local:
+                parser.read_dict({"climate": local})
+
+
 def _legacy_result(
     *,
     token: str,
@@ -352,10 +380,7 @@ def _legacy_result(
     parser_factory: Callable[..., RawConfigParser],
 ) -> ProjectConfigLoadResult:
     parser = parser_factory(allow_no_value=True)
-    with Path(defaults_resolver(wd)).open(encoding="utf-8") as stream:
-        parser.read_file(stream)
-    with config_path.open(encoding="utf-8") as stream:
-        parser.read_file(stream)
+    read_legacy_config_files(parser, defaults_resolver(wd), config_path, wd=wd)
 
     parts = token.split("?")
     if len(parts) == 2:
@@ -392,7 +417,10 @@ def load_project_config(
         from wepppy.nodb.project_config_update import recover_project_config_update
 
         recover_project_config_update(working_root)
-    raw_token_path = Path(config_token.split("?", 1)[0])
+    path_token, _, query = config_token.partition("?")
+    if query and any(reserved_selection_key(pair.partition("=")[0]) for pair in query.split("&")):
+        raise ProjectConfigAuthorityError("Config overrides may not set CLIGEN selections")
+    raw_token_path = Path(path_token)
     if not raw_token_path.suffix:
         raw_token_path = raw_token_path.with_suffix(".cfg")
     filename = raw_token_path.name

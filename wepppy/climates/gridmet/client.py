@@ -38,6 +38,7 @@ from metpy.units import units
 from wepppyo3.climate import interpolate_geospatial
 
 from wepppy.climates.cligen import df_to_prn
+from wepppy.climates.gridmet.temperature import ordered_forcing
 
 from wepppy.nodb.status_messenger import StatusMessenger
 from wepppy.climates.gridmet.acquisition import (
@@ -362,9 +363,19 @@ def read_nc_longlat(fn):
     return longitudes, latitudes
 
 
-def read_nc(fn, gridvariable):
+def read_nc(fn, gridvariable, *, expected_year=None):
     abbrv, variable_name = _var_meta[gridvariable]
     ds = netCDF4.Dataset(fn)
+    if expected_year is not None:
+        # The cube loses its time coordinate during interpolation. Validate
+        # every variable against project dates before taking positional slices.
+        day = ds.variables['day']
+        if not getattr(day, 'units', None):
+            raise ValueError('Mapped GridMET requires dated NetCDF coordinates')
+        decoded = netCDF4.num2date(day[:], day.units, calendar=getattr(day, 'calendar', 'standard'))
+        expected = pd.date_range(f'{expected_year}-01-01', f'{expected_year}-12-31')
+        if [v.isoformat()[:10] for v in decoded] != expected.strftime('%Y-%m-%d').tolist():
+            raise ValueError(f'Mapped GridMET requires complete ordered daily dates for {expected_year}')
     variable = ds.variables[variable_name]
     desc = variable.description
     units = variable.units
@@ -486,17 +497,16 @@ def interpolate_daily_timeseries_for_location(topaz_id, loc, dates,
     df['ravg(%)'] = (df['rmax(%)'] + df['rmin(%)']) / 2
     df['tdew(degc)'] = dewpoint_from_relative_humidity(df['tavg(degc)'].values * units.degC,
                                                        df['ravg(%)'].values * units.percent).magnitude
-    df['tdew(degc)'] = np.clip(df['tdew(degc)'], df['tmmn(degc)'], None)
-
 
     if 'parquet' in output_type:
         df.to_parquet(_join(output_dir, f'gridmet_observed_{topaz_id}_{start_year}-{end_year}.parquet'))
 
     if 'prn' in output_type:
-        df_to_prn(df, _join(output_dir, f'gridmet_observed_{topaz_id}_{start_year}-{end_year}.prn'), 
-                    'pr(mm)', 'tmmx(degc)', 'tmmn(degc)',
-                    reject_internal_missing=True)
-    
+        columns = ['pr(mm)', 'tmmx(degc)', 'tmmn(degc)']
+        prn = _join(output_dir, f'gridmet_observed_{topaz_id}_{start_year}-{end_year}.prn')
+        forcing = ordered_forcing(df[columns].copy(), prn)
+        df_to_prn(forcing, prn, *columns, reject_internal_missing=True)
+
     return topaz_id
 
 

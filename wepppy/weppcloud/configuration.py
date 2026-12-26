@@ -299,6 +299,7 @@ def config_app(app: Any):
         debug_enabled = _get_env_bool("DEBUG", False)
     app.config["DEBUG"] = debug_enabled
     app.config["SITE_PREFIX"] = site_prefix
+    app.config.setdefault("PROFILE_RECORDER_ENABLED", _get_env_bool("PROFILE_RECORDER_ENABLED", True))
     app.config["ENABLE_LOCAL_LOGIN"] = _get_env_bool("ENABLE_LOCAL_LOGIN", True)
     app.config["GL_DASHBOARD_BATCH_ENABLED"] = _get_env_bool(
         "GL_DASHBOARD_BATCH_ENABLED", False

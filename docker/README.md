@@ -367,6 +367,8 @@ WEPPcloud uses a single Redis instance with multiple logical databases (DBs). St
 | Prod (`docker-compose.prod.yml` + host overrides) | Yes | Enabled by default (entrypoint env knobs) | Off by default (opt-in) | DB9 flush is always scoped to RQ only; never a full Redis wipe. |
 | Worker host (`docker-compose.prod.worker.yml`) | No | N/A (external Redis) | Off by default (opt-in) | Worker-only stacks must set `RQ_REDIS_URL` and do not manage Redis durability. |
 
+Production Redis has a 90-second health check grace period. On 2026-12-24, wepp1 took 65 and 71 seconds to reload its persisted data during deployment and recovery. Services that require healthy Redis can start as soon as the authenticated probe returns `PONG`.
+
 ### Redis persistence knobs (Redis server container only)
 
 Stacks that define a `redis` service configure durability via `docker/redis-entrypoint.sh` using env vars (defaults shown):
@@ -537,7 +539,7 @@ wctl docker compose config
 | `redis`        | Redis 7.4 | 6379 | Dev: `.docker-data/redis`, Prod: `redis-data` volume |
 | `postgres`     | PostgreSQL 16 | 5432 | Dev: `.docker-data/postgres`, Prod: `postgres-data` volume |
 | `caddy`        | Reverse proxy + TLS terminator (dev: HTTP only) | 8080 | Serves static assets and forwards to upstream services. |
-| Legacy profiles (`elevationquery`, `metquery`, `wmesque`, `wmesque2`) | Optional legacy web services | 8002, 8004, 8003, 8030 | Activated via `--profile legacy`. |
+| Legacy profiles (`metquery`, `wmesque`, `wmesque2`) | Optional legacy web services | 8004, 8003, 8030 | Activated via `--profile legacy`. |
 | `webpush`      | Placeholder container for future WebPush service | — | No-op until implemented. |
 
 ### Scaling rq-worker-batch

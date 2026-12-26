@@ -368,6 +368,7 @@ def test_wepp_control_renders_core_run_and_lifecycle_contract(mutable_jinja_env:
     )
 
     assert 'id="wepp_form"' in rendered
+    assert "wepp_sediment_tracing" not in rendered
     assert 'id="btn_run_wepp"' in rendered
     assert 'data-wepp-action="run"' in rendered
     assert 'id="wepp_bin"' in rendered
@@ -383,16 +384,24 @@ def test_wepp_control_renders_core_run_and_lifecycle_contract(mutable_jinja_env:
     from wepppy.nodb.core.pollutants import editor_context
     from wepp_runner.forest_release import RELEASE
     wepp = TemplateValue()
+    from wepppy.nodb.core.forest import tracing_supported
+    assert tracing_supported(RELEASE)
+    assert not tracing_supported("wepp_261210")
     wepp.wepp_bin = RELEASE
+    wepp.trace_hillslope_sediment = True
+    wepp.hillslope_event_threshold_kg = 2.5
     wepp.pollutants = {"enabled": False, "constituents": [{"id": "x", "name": "<example>"}]}
     editor = editor_context(wepp, [RELEASE, "wepp_261210", "missing"])
     assert editor["modes"] == {RELEASE: "v1", "wepp_261210": "legacy", "missing": "unavailable"}
     rendered = template.render(
-        wepp=wepp, soils=TemplateValue(), ron=SimpleNamespace(mods=set()), pollutant_editor=editor,
+        wepp=wepp, soils=TemplateValue(), ron=SimpleNamespace(mods=set()), pollutant_editor=editor, tracing_binary=RELEASE,
         watershed=SimpleNamespace(clip_hillslopes=False, clip_hillslopes_configured=False, clip_hillslope_length=0),
         wepp_bin_options=[(RELEASE, RELEASE), ("wepp_261210", "WEPP 261210")],
         swat=False, reveg=False,
     )
+    assert f'data-tracing-binary="{RELEASE}"' in rendered
+    assert re.search(r'id="trace_hillslope_sediment"[^>]*checked[^>]*disable-readonly', rendered)
+    assert re.search(r'disable-readonly[^>]*id="hillslope_event_threshold_kg"[^>]*value="2.5"', rendered)
     assert re.search(r'id="wepp_phosphorus_options"[^>]*hidden', rendered)
     assert not re.search(r'id="wepp_pollutants_options"[^>]*hidden', rendered)
     assert re.search(r'id="checkbox_run_pollutants"[^>]*class="disable-readonly"', rendered)
@@ -400,6 +409,18 @@ def test_wepp_control_renders_core_run_and_lifecycle_contract(mutable_jinja_env:
     assert "Select constituent for deletion" not in rendered
     assert "Select constituent" in rendered and "Custom" in rendered and "pollutants.toml" not in rendered
     assert "<example>" not in rendered
+    wepp.wepp_bin = "wepp_261210"
+    for cutoff in ({"invalid": "<bad>"}, float("nan"), float("inf"), -1, True):
+        wepp.hillslope_event_threshold_kg = cutoff
+        malformed = template.render(
+            wepp=wepp, soils=TemplateValue(), ron=SimpleNamespace(mods=set()), tracing_binary=RELEASE,
+            watershed=SimpleNamespace(clip_hillslopes=False, clip_hillslopes_configured=False, clip_hillslope_length=0),
+            wepp_bin_options=[(RELEASE, RELEASE), ("wepp_261210", "WEPP 261210")], swat=False, reveg=False,
+        )
+        assert re.search(r'id="wepp_sediment_tracing"[^>]*hidden', malformed)
+        assert "Check the saved tracing settings" in malformed and "<bad>" not in malformed
+        assert 'id="btn_run_wepp"' in malformed
+    wepp.wepp_bin = RELEASE
     wepp.pollutants = {"enabled": True, "constituents": "hostile"}
     invalid = editor_context(wepp, [RELEASE])
     assert invalid["invalid"] and invalid["panel"] == {"enabled": False, "constituents": []}
@@ -528,3 +549,21 @@ def test_forest_available_source_preserves_retired_choice(jinja_env: Environment
     assert "Available model" in body and "Recorded model" not in body
     assert MODEL["source_url"] in body and MODEL["source_doi"] in body
     assert "Available model" not in template.render(**args, available_forest_model=None)
+
+
+def test_snow_albedo_field(jinja_env: Environment) -> None:
+    from wepppy.nodb.core.wepp import SnowOpts
+
+    template = jinja_env.get_template("controls/wepp_pure_advanced_options/snow.htm")
+    snow = SnowOpts()
+    def field():
+        html = template.render(wepp=SimpleNamespace(run_snow=True, snow_opts=snow))
+        assert 'name="snow_opts_rst"' in html
+        assert re.search(r'<input[^>]*disable-readonly[^>]*name="snow_opts_albedo"', html)
+        return html.split('name="snow_opts_albedo"', 1)[1].split(">", 1)[0]
+
+    assert 'value="0.5"' in field()
+    snow.albedo = 0.0
+    assert 'value="0.0"' in field() and 'min="0"' in field() and 'max="1"' in field()
+    snow.albedo = "<bad>"
+    assert 'aria-invalid="true"' in field() and 'value=""' in field()

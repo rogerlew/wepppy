@@ -8,7 +8,11 @@ In a Continental United States project that offers this pilot, build land use fi
 
 Only selected natural Bare land can change automatically. Disturbed keeps forest, shrub, treatments and custom managements. The verified outcrop soil must cover more than half the hillslope or individual flow element. The selected management applies to the whole unit, even where fewer than half its cells map to Bare. Check mixed areas closely because the model can give them too much protection.
 
-The management starts with 90% ground cover and limits plant growth. It can still produce sediment and affect runoff. Use it for sensitivity tests. To undo automatic changes, uncheck the option and rebuild soils and WEPP inputs. To undo a manual choice of Armored Bare, change that selection directly.
+Armored Bare starts with 90% ground cover and limits plant growth. The default surface conductivity is **1 mm/h**. This estimate lets more water run off exposed rock while the cover protects against erosion. Fractures can admit more water, and the surface can still deliver sediment. Check both runoff and sediment delivery.
+
+Existing projects may retain earlier values. To review or adjust the `avke` value for each texture, see [Armored Bare in the Disturbed Land Soil Lookup](../../../weppcloud/routes/usersum/weppcloud/disturbed-land-soil-lookup.md#armored-bare).
+
+To undo automatic changes, uncheck the option and rebuild soils and WEPP inputs. To undo a manual choice of Armored Bare, change that selection directly.
 
 ## What This Is For
 

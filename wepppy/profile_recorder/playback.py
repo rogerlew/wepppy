@@ -193,9 +193,6 @@ class PlaybackSession:
             if method == "GET" and "/rq-engine/api/jobstatus/" in effective_path:
                 self.results.append((request_id, f"{effective_path}: skipped recorded jobstatus poll"))
                 continue
-            if "/elevationquery/" in effective_path:
-                self.results.append((request_id, f"{effective_path}: skipped recorded elevation query"))
-                continue
             if "/recorder/promote" in effective_path:
                 self.results.append((request_id, f"{effective_path}: skipped recorder promote event"))
                 if self.verbose:

@@ -24,3 +24,9 @@ make reruns harder to reproduce and trace.
 ## Hillslope pollutants
 
 [POL-01](../../schemas/wepp-pollutants-contract.md), approved 2026-12-19 UTC. Implemented and locally validated. Observe existing selection and hourly controls. Switch between legacy phosphorus and opt-in pollutant fields using verified capabilities.
+
+## Hillslope sediment tracing
+
+TRACE-01, approved 2026-12-22 UTC. Implemented and verified locally. Show a collapsible Hillslope Sediment Tracing card in WEPP Advanced Options only for the currently selected, project-allowed Forest executable advertising tracing v1 and event thresholds under the [native contract](../../schemas/forest-native-contract.md#routed-sediment-files). Reevaluate on selection changes without a request. Missing, invalid or retired metadata leaves the card unavailable and unrelated controls usable. Avoid new binary probes during rendering.
+
+Offer a checkbox and a minimum daily hillslope export in kg. Show the saved settings, with off and zero for older runs. Explain annual delivery at the outlet, possible increases in routing time and memory, and why a positive cutoff gives lower bounds. Keep the cutoff editable when tracing is on. Submit explicit false when unchecked. Omit the disabled cutoff, both hidden fields and both fields on no-prep and SWAT actions. Switching back restores the current form preferences. Preserve read-only protections. Malformed saved state must leave the form usable with a visible correction path. Changing a field alone never starts a run.

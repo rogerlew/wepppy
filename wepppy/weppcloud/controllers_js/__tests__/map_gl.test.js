@@ -53,10 +53,6 @@ describe("Map GL controller", () => {
                             <dd class="wc-summary-pane__definition" id="mapstatus-width">-</dd>
                         </div>
                         <div class="wc-summary-pane__item">
-                            <dt class="wc-summary-pane__term">Elevation</dt>
-                            <dd class="wc-summary-pane__definition" id="mouseelev">-</dd>
-                        </div>
-                        <div class="wc-summary-pane__item">
                             <dt class="wc-summary-pane__term">Cursor (lon, lat)</dt>
                             <dd class="wc-summary-pane__definition" id="mapstatus-cursor">-</dd>
                         </div>
@@ -1090,50 +1086,24 @@ describe("Map GL controller", () => {
         jest.useRealTimers();
     });
 
-    test("mousemove triggers elevation request once per cooldown", async () => {
-        global.MapController.getInstance();
-
-        global.WCHttp.postJson.mockResolvedValueOnce({ body: { elevation: 123.4 } });
-
-        deckInstance.props.onHover({ coordinate: [-120.5, 45.25] });
-        deckInstance.props.onHover({ coordinate: [-120.6, 45.35] });
-
-        expect(global.WCHttp.postJson).toHaveBeenCalledTimes(1);
-        expect(global.WCHttp.postJson).toHaveBeenCalledWith(
-            "/runs/test-run/cfg/elevationquery/",
-            { lat: 45.25, lng: -120.5 },
-            expect.objectContaining({ signal: expect.anything() }),
-        );
-        expect(emittedEvents.some((evt) => evt.name === "map:elevation:requested")).toBe(true);
-
-        await Promise.resolve();
-        await new Promise((resolve) => setTimeout(resolve, 250));
-
-        global.WCHttp.postJson.mockResolvedValueOnce({ body: { elevation: 130.0 } });
-        deckInstance.props.onHover({ coordinate: [-120.7, 45.45] });
-
-        expect(global.WCHttp.postJson).toHaveBeenCalledTimes(2);
-    });
-
-    test("mouseleave hides elevation and aborts pending request", () => {
+    test("hover updates coordinates locally and reentry cancels the pending clear", () => {
         jest.useFakeTimers();
-        const abortSpy = jest.fn();
-        const originalAbortController = global.AbortController;
-        global.AbortController = jest.fn(() => ({ signal: {}, abort: abortSpy }));
-
-        global.WCHttp.postJson.mockReturnValue(new Promise(() => {}));
-
         global.MapController.getInstance();
-        deckInstance.props.onHover({ coordinate: [-120.5, 45.25] });
-        mapElement.dispatchEvent(new MouseEvent("mouseleave", { bubbles: true }));
-
-        expect(abortSpy).toHaveBeenCalledTimes(1);
-
+        const cursor = document.getElementById("mapstatus-cursor");
+        const hover = deckInstance.props.onHover;
+        hover({ coordinate: [-120.5, 45.25] });
+        expect(cursor.textContent).toBe("-120.5, 45.25");
+        mapElement.dispatchEvent(new MouseEvent("mouseleave"));
+        jest.advanceTimersByTime(1500);
+        hover({ coordinate: [-120.6, 45.35] });
+        jest.advanceTimersByTime(1000);
+        expect(cursor.textContent).toBe("-120.6, 45.35");
+        mapElement.dispatchEvent(new MouseEvent("mouseleave"));
         jest.advanceTimersByTime(2000);
-        const mouseElev = document.getElementById("mouseelev");
-        expect(mouseElev.textContent).toBe("-");
-
-        global.AbortController = originalAbortController;
+        expect(cursor.textContent).toBe("-");
+        expect(global.WCHttp.postJson).not.toHaveBeenCalled();
+        expect(global.WCHttp.getJson).not.toHaveBeenCalled();
+        expect(global.WCHttp.request).not.toHaveBeenCalled();
         jest.useRealTimers();
     });
 

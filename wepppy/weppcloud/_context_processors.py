@@ -129,8 +129,11 @@ def register_context_processors(app, get_all_runs, user_model, run_model):
     UserModel = user_model
 
     @app.context_processor
-    def inject_site_prefix():
-        return dict(site_prefix=app.config.get('SITE_PREFIX', ''))
+    def inject_site_settings():
+        return dict(
+            site_prefix=app.config.get('SITE_PREFIX', ''),
+            profile_recorder_enabled=app.config.get('PROFILE_RECORDER_ENABLED', True),
+        )
 
     @app.context_processor
     def versioned_static_processor():

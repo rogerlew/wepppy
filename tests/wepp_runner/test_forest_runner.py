@@ -796,14 +796,22 @@ def test_source_attribution_reroute_and_retirement(tmp_path):
     daily, annual = tables / forest.DAILY, tables / forest.ANNUAL
     forest.run_hills(wepp, 2)
     forest.aggregate(wepp)
-    control = read_watershed(runs)
+    wepp.run_frost = wepp.run_snow = wepp.run_baseflow = False
+    wepp.run_pmet = True
+    wepp.climate_instance = SimpleNamespace(is_single_storm=False, input_years=1)
+    hill = (runs / "p1.run.toml").read_bytes()
     other = tables / "other.txt"
     other.write_text("keep")
     physical = None
     for cutoff in (None, 0, 20000, None):
-        control["routing"] = {"trace_hillslope_sediment": cutoff is not None,
-                              "hillslope_event_threshold_kg": 100 if cutoff is None else cutoff}
-        write_control(runs, "pw0", control)
+        wepp.trace_hillslope_sediment = cutoff is not None
+        wepp.hillslope_event_threshold_kg = 100 if cutoff is None else cutoff
+        forest.prepare(wepp, watershed=True)
+        control = read_watershed(runs)
+        assert control.get("routing") == (None if cutoff is None else {
+            "trace_hillslope_sediment": True, "hillslope_event_threshold_kg": cutoff,
+        })
+        assert (runs / "p1.run.toml").read_bytes() == hill
         forest.run_watershed(wepp)
         assert recorded_model(tables) is None
         doc = generate_interchange_documentation(tables)
@@ -880,3 +888,67 @@ def test_source_attribution_reroute_and_retirement(tmp_path):
     forest.run_hills(wepp, 1)
     assert forest._read(state)["model"] == MODEL
     assert not (tables / "loss_pw0.out.parquet").exists()
+
+
+def test_snow_albedo_controls_and_independent_reroute(tmp_path, monkeypatch):
+    import tomllib
+    from types import SimpleNamespace
+    from wepp_runner import forest_release
+    from wepppy.nodb.core import forest
+    from wepppy.nodb.core.wepp import SnowOpts
+
+    runs = project(tmp_path)
+    wepp = SimpleNamespace(
+        wd=str(tmp_path), wepp_bin=RELEASE, runs_dir=str(runs), run_frost=False,
+        run_baseflow=False, run_pmet=True, run_snow=True, run_wepp_ui=True,
+        snow_opts=SnowOpts(), climate_instance=SimpleNamespace(is_single_storm=False, input_years=1),
+        watershed_instance=SimpleNamespace(translator_factory=lambda: SimpleNamespace(iter_wepp_sub_ids=lambda: [1])),
+    )
+    hill, channel = runs / "p1.run.toml", runs / "pw0.run.toml"
+    def inputs(path):
+        return tomllib.loads(path.read_text())["inputs"]
+
+    del wepp.snow_opts.albedo  # A legacy NoDb record.
+    forest.prepare(wepp)
+    assert inputs(hill)["snow"] == {"rst": 0., "newsnw": 100., "ssd": 250.}
+    wepp.snow_opts.albedo = 0.7
+    with pytest.raises(ValueError, match="snow albedo support"):
+        forest.prepare(wepp)
+    forest.prepare(wepp, snow=False)
+    assert "snow" not in inputs(hill)
+
+    # Simulate only the capability of a later release. Keep real TOML writers.
+    monkeypatch.setattr(forest_release, "verify_files", lambda directory: {"snow_albedo_supported": True})
+    forest.prepare(wepp)
+    assert inputs(hill)["snow"]["albedo"] == 0.7
+    before = hill.read_bytes()
+    wepp.snow_opts.albedo = 0.
+    forest.prepare(wepp, watershed=True)
+    assert inputs(channel)["snow"]["albedo"] == 0.
+    assert hill.read_bytes() == before
+
+
+def test_sediment_tracing_requires_advertised_sidecar(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    from wepp_runner import forest_release
+    from wepppy.nodb.core import forest
+
+    wepp = SimpleNamespace(trace_hillslope_sediment=True, hillslope_event_threshold_kg=float("nan"))
+    with pytest.raises(ValueError, match="minimum daily export"):
+        forest.sediment_routing(wepp, RELEASE)
+    assert forest.sediment_routing(wepp, RELEASE, {"trace_hillslope_sediment": False}) is None
+    assert forest.sediment_routing(wepp, RELEASE, {"hillslope_event_threshold_kg": 0})["hillslope_event_threshold_kg"] == 0
+    monkeypatch.setattr(forest.wepp_runner, "wepp_bin_dir", str(tmp_path))
+    assert not forest.tracing_supported(RELEASE)
+    path = tmp_path / (RELEASE + ".json")
+    path.write_text("malformed")
+    assert not forest.tracing_supported(RELEASE)
+    metadata = json.loads((PAIR / path.name).read_text())
+    for name, value in (("hillslope_sediment_tracing_supported", False),
+                        ("hillslope_sediment_event_threshold_supported", False),
+                        ("hillslope_sediment_tracing_version", True)):
+        path.write_text(json.dumps(dict(metadata, features=dict(metadata["features"], **{name: value}))))
+        monkeypatch.setitem(forest_release.SIDECARS, RELEASE, forest_release.digest(path))
+        assert not forest.tracing_supported(RELEASE)
+        with pytest.raises(ValueError, match="tracing support"):
+            forest.sediment_routing(wepp, RELEASE, {"hillslope_event_threshold_kg": 0})

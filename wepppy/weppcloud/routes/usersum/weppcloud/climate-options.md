@@ -80,7 +80,8 @@ If you want the shortest defensible answer instead of a full option review:
 
 **Notes**
 - Marked RAP-compatible in the current catalog.
-- In **Multiple** mode, PRISM revision generates per-hillslope climate files.
+- In **Multiple** mode, WEPP uses a separate climate file for each hillslope. If the PRISM adjustment would put a daily low above the high, WEPPcloud sets both to their average before rounding.
+- If an older climate file has a daily low above the high, save a copy of the project before rebuilding the climate and rerunning WEPP. Rebuilding a stochastic climate can change the weather sequence.
 
 ## Observed DAYMET (GRIDMET wind)
 
@@ -139,6 +140,7 @@ During a build, the climate status panel shows each Daymet download attempt and 
 - Single (`0`), Multiple (`1`), Multiple Interpolated (`2`).
 
 **Notes**
+- If the daily high falls below the low, WEPPcloud uses their average for both temperatures before rounding. The original values stay in the downloaded or interpolated data. Rebuild the climate to apply this correction to an existing project.
 - In **Multiple** mode (`1`), PRISM revision is applied after base build.
 - In **Multiple Interpolated** mode (`2`), build uses the GRIDMET interpolated hillslope workflow.
 - Marked RAP-compatible in the current catalog.
@@ -184,7 +186,7 @@ for source inspection and recovery details.
 - DEP Mesonet breakpoint climate retrieval by centroid/hillslope coordinates.
 - Optional daily-variable overrides:
   - PRISM (`tmax`, `tmin`, `tdew`)
-  - GRIDMET (`tmax`, `tmin`, `rad`, `tdew`, `w-vl`, `w-dir`)
+  - GRIDMET (`tmax`, `tmin`, `rad`, `tdew`, `w-vl`, `w-dir`) uses the same temperature correction as Observed GRIDMET.
   - DAYMET (`tmax`, `tmin`, `rad`, `tdew`)
 
 **Where available**
@@ -283,7 +285,9 @@ These are `ui_exposed=False` in the current catalog and are primarily system/con
 
 ## Station Selection Mode
 
-Choose a ranking method to see recommended stations. The first recommendation becomes the initial selection if no station is saved. Changing the ranking or reopening the project keeps your saved choice. To use a different station, select it in the **Station** list. If the saved station is unavailable, choose a replacement before building climate.
+For US multi-factor searches, WEPPcloud uses the elevation at the watershed center from your project’s digital elevation model (DEM). If that elevation is unavailable, WEPPcloud ranks stations using the remaining information. A new DEM can change the recommendations. WEPPcloud can reuse precipitation data for up to an hour at the same location and elevation.
+
+Choose a ranking method to see recommended stations. Switching back to a ranking method in the same tab can reuse its list. Changing the station or dataset clears those lists. Reload the page to see changes made in another tab. The first recommendation becomes the initial selection if no station is saved. Changing the ranking or reopening the project keeps your saved choice. To use a different station, select it in the **Station** list. If the saved station is unavailable, choose a replacement before building climate.
 
 For an earlier run, check the station name and parameter filename in the header of `climate/wepp.cli` or a hillslope file such as `wepp/runs/p1.cli`. An older project may show a different station today. Changing the selection leaves existing files intact until you rebuild.
 
@@ -496,6 +500,15 @@ The climate report shows the range of precipitation factors and links to monthly
 
 **Recommended use cases**
 - Enable when observed mode requires wind forcing and GRIDMET wind is appropriate.
+
+## Clip dew point to Tmin
+
+For **Observed GRIDMET** with Jimf CLIGEN 5.3.2, open **Advanced options**.
+The box starts checked. It raises dew points below the daily minimum
+temperature (Tmin) to that minimum. Clipping generally improves seasonal
+evapotranspiration (ET). Clear the box to keep lower gridMET dew points.
+Wait for the setting to save, then rebuild to apply it to the watershed
+and hillslopes. Your existing climate files stay unchanged until you rebuild.
 
 ## Adjust MX .5 P Values
 

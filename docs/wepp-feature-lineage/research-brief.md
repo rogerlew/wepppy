@@ -175,3 +175,9 @@ Approved: separate KINEROS 1990, KINEROS2 FY 2000 web release and DWEPP 2006/200
 Final accepted layout (December 7): WEPS-based WWEM, WEPP-HE / VIC, OMS-WWEM, WEPP-WTM, Daily Erosion, NSERL WEPP, FSWEPP/WEPP-UI, WEPP-Forest, WEPP-WQ, WEPP Rangeland, RHEM, KINEROS / DWEPP, Flow resistance, WEPP–3ST1D, WEPP–CENTURY. This supersedes earlier row-order notes. All text uses 1.75 times the original font sizes; the wrapped provenance note sits beneath the Papanicolaou lab label.
 
 December 7 lineage correction: E05/E06 belong on FSWEPP/WEPP-UI. WEPP-Forest begins at the integration of NSERL 2014.2 changes into Anurag’s existing baseflow / WEPP-UI implementation, then continues to the May 2020 repository import supporting WEPPcloud. Integrator and repository-purpose attribution are user-supplied; specific inherited source changes are directly verified. The junction has no date or “date unknown” label. This supersedes the earlier 2014.2-to-E05 branch and the proposed 2012.8-to-E05 branch.
+
+## RILL1D addition — December 22, 2026 Pacific
+
+Append the RILL1D publication to the Papanicolaou lab group. E37 links its hydraulic design to 3ST1D and its rill erosion equations to WEPP. Keep both links at the specification level pending source evidence.
+
+Did the lab send any of these implementations to NSERL? Look for dated transfer records identifying the model, files and recipients. Compare any recovered files with the release sources to establish whether NSERL incorporated them.

@@ -47,7 +47,7 @@ def test_adapter_full_lifecycle_with_fixture_runtime_identity(tmp_path, definiti
     from wepppy.rq import rq_worker, project_rq, exception_logging
     from wepppy.weppcloud.utils import helpers
     from wepppy.weppcloud import user_preferences
-    from wepppy.microservices.elevationquery import _sample_dem
+    from rasterio.warp import transform
 
     if module_main:
         # python -m defines these functions in __main__; RQ rejects function
@@ -159,7 +159,9 @@ def test_adapter_full_lifecycle_with_fixture_runtime_identity(tmp_path, definiti
         assert result['verified'] is True  # fixture verifier only; never cluster evidence
         before = records.protected_manifest(wd)
         state_before = (wd / 'provenance/build.json').read_bytes()
-        assert _sample_dem(wd / 'dem/dem.tif', -116.095, 46.705) == 123.0
+        with rasterio.open(wd / 'dem/dem.tif') as source:
+            xs, ys = transform("EPSG:4326", source.crs, [-116.095], [46.705])
+            assert next(source.sample([(xs[0], ys[0])], indexes=1, masked=True))[0] == 123.0
         assert records.protected_manifest(wd) == before
         adapter.complete(definition['submission_id'], evidence)
         assert (wd / 'provenance/build.json').read_bytes() == state_before

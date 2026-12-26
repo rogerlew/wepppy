@@ -1460,56 +1460,113 @@ var Project = (function () {
             applyReadonlyState(dom, Boolean(readonly));
         };
 
-        project.set_readonly = function (stateValue, options) {
-            options = options || {};
-            var desiredState = Boolean(stateValue);
-            var previous = readToggleState(dom, READONLY_SELECTOR, state.readonly);
-
-            return http.postJson(url_for_run("tasks/set_readonly"), { readonly: desiredState }).then(function (result) {
-                var response = unpackResponse(result);
-                if (isSuccess(response)) {
-                    syncToggleState(dom, READONLY_SELECTOR, desiredState);
-                    state.readonly = desiredState;
-                    project.set_readonly_controls(desiredState);
-                    if (options.notify !== false) {
-                        var message = desiredState
-                            ? "READONLY set to True. Project controls disabled."
-                            : "READONLY set to False. Project controls enabled.";
-                        project.notifyCommandBar(message);
-                    }
-                    emitEvent(emitter, "project:readonly:changed", {
-                        readonly: desiredState,
-                        previous: previous,
-                        response: response
-                    });
+        // Only resume a request made in this tab that still matches the run's latest job.
+        function readonlyIntent(jobId, value) {
+            var key = "weppcloud:readonly:" + jobId;
+            try {
+                if (value === undefined) {
+                    return window.sessionStorage.getItem(key);
+                }
+                if (value === null) {
+                    window.sessionStorage.removeItem(key);
                 } else {
-                    syncToggleState(dom, READONLY_SELECTOR, previous);
-                    if (response) {
-                        project.pushResponseStacktrace(project, response);
-                    }
-                    if (options.notify !== false) {
-                        project.notifyCommandBar("Error updating READONLY state.", { duration: null });
-                    }
-                    emitEvent(emitter, "project:readonly:update:failed", {
-                        attempted: desiredState,
-                        previous: previous,
-                        response: response
-                    });
+                    window.sessionStorage.setItem(key, String(value));
                 }
+            } catch (error) {
+                console.warn("Cannot remember the read-only change across reloads.", error);
+            }
+        }
+
+        async function waitForReadonlyJob(jobId) {
+            var triggerEvent = project.triggerEvent;
+            try {
+                return await new Promise(function (resolve, reject) {
+                    project.triggerEvent = function (name, payload) {
+                        if (name === "job:completed") {
+                            resolve();
+                        } else if (name === "job:error" || name === "job:retryable") {
+                            reject(new Error("Read-only job " + payload.status));
+                        }
+                        triggerEvent.call(project, name, payload);
+                    };
+                    project.set_rq_job_id(project, jobId);
+                });
+            } finally {
+                project.triggerEvent = triggerEvent;
+                project.set_rq_job_id(project, null);
+            }
+        }
+
+        var readonlyPending = false;
+
+        async function updateReadonly(desiredState, notify, resumeJobId) {
+            if (readonlyPending) {
+                if (project.rq_job_id) {
+                    project.fetch_job_status(project);
+                }
+                return null;
+            }
+            readonlyPending = true;
+            var previous = state.readonly;
+            var toggles = dom.qsa(READONLY_SELECTOR).filter(function (input) { return !input.disabled; });
+            toggles.forEach(function (input) { input.disabled = true; });
+            var response;
+            var jobId = resumeJobId;
+            try {
+                if (notify) {
+                    project.notifyCommandBar(desiredState ? "Making the project read-only…" : "Enabling editing…", { duration: null });
+                }
+                if (!jobId) {
+                    response = unpackResponse(await http.postJson(url_for_run("tasks/set_readonly"), { readonly: desiredState }));
+                    jobId = isSuccess(response) && getContent(response).job_id;
+                    if (!jobId) {
+                        if (response) {
+                            project.pushResponseStacktrace(project, response);
+                        }
+                        throw new Error("Read-only change was not confirmed.");
+                    }
+                    readonlyIntent(jobId, desiredState);
+                }
+
+                await waitForReadonlyJob(jobId);
+                state.readonly = desiredState;
+                window.readonly = desiredState;
+                if (runContext.user) {
+                    runContext.user.readonly = desiredState;
+                }
+                if (runContext.controllers && runContext.controllers.project) {
+                    runContext.controllers.project.readonly = desiredState;
+                }
+                syncToggleState(dom, READONLY_SELECTOR, desiredState);
+                project.set_readonly_controls(desiredState);
+                if (notify) {
+                    project.notifyCommandBar(desiredState ? "Project is read-only." : "You can now edit the project.");
+                }
+                emitEvent(emitter, "project:readonly:changed", {
+                    readonly: desiredState, previous: previous, response: response
+                });
                 return response;
-            }).catch(function (error) {
+            } catch (error) {
                 syncToggleState(dom, READONLY_SELECTOR, previous);
-                if (options.notify !== false) {
-                    project.notifyCommandBar("Error updating READONLY state.", { duration: null });
+                if (notify) {
+                    project.notifyCommandBar("Couldn’t confirm the change. Reload the page to check whether the project is read-only.", { duration: null });
                 }
-                notifyError("Error updating READONLY state", error);
+                notifyError("Error updating read-only state", error);
                 emitEvent(emitter, "project:readonly:update:failed", {
-                    attempted: desiredState,
-                    previous: previous,
-                    error: error
+                    attempted: desiredState, previous: previous, response: response, error: error
                 });
                 return null;
-            });
+            } finally {
+                if (jobId) {
+                    readonlyIntent(jobId, null);
+                }
+                toggles.forEach(function (input) { input.disabled = false; });
+                readonlyPending = false;
+            }
+        }
+
+        project.set_readonly = function (stateValue, options) {
+            return updateReadonly(Boolean(stateValue), !options || options.notify !== false);
         };
         project.setReadonly = project.set_readonly;
 
@@ -2223,6 +2280,10 @@ var Project = (function () {
 
         project.set_readonly_controls(state.readonly);
 
+        // Reports also initialize Project here, without calling bootstrap.
+        dom.qsa("[data-project-more-loading]").forEach(function (button) { button.remove(); });
+        dom.qsa("[data-project-more]").forEach(function (menu) { menu.hidden = false; });
+
         project.bootstrap = function bootstrap(context) {
             var ctx = context || {};
             var controllerContext = ctx.controllers && ctx.controllers.project ? ctx.controllers.project : {};
@@ -2231,7 +2292,15 @@ var Project = (function () {
                 readonly = ctx.user.readonly;
             }
             if (readonly !== undefined && typeof project.set_readonly_controls === "function") {
-                project.set_readonly_controls(Boolean(readonly));
+                state.readonly = Boolean(readonly);
+                project.set_readonly_controls(state.readonly);
+            }
+            var jobId = ctx.jobIds && ctx.jobIds.set_readonly;
+            if (jobId && dom.qsa(READONLY_SELECTOR).some(function (input) { return !input.disabled; })) {
+                var intent = readonlyIntent(jobId);
+                if (intent === "true" || intent === "false") {
+                    updateReadonly(intent === "true", true, jobId);
+                }
             }
             return project;
         };

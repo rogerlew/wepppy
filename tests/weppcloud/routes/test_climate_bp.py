@@ -12,6 +12,7 @@ import pytest
 pytest.importorskip("flask")
 from flask import Flask
 
+from tests.nodb.test_climate_catalog import climate_factory
 from wepppy.nodb.project_config_capabilities import resolve_run_capability_authority
 from wepppy.nodb.project_config_reader import ProjectConfigStatus
 from wepppy.nodb.project_config_snapshot import (
@@ -1119,3 +1120,163 @@ def test_readonly_tenerife_rejects_unsupported_rankings(climate_client, method, 
     response = client.get(f"/runs/{RUN_ID}/{CONFIG}/view/{method}_stations/")
     assert response.status_code == 400
     assert "Station One" not in response.get_data(as_text=True)
+
+
+def test_station_search_reuses_only_successful_same_point_observations(tmp_path, monkeypatch):
+    import json
+    import numpy as np
+    from tests.nodb.lock_contention_utils import ensure_climate_stub
+    from wepppy.climates.cligen import cligen
+    from wepppy.nodb.core.climate import Climate, ClimateStationMode
+
+    ensure_climate_stub(str(tmp_path))
+    climate = Climate.getInstance(str(tmp_path))
+    with climate.locked():
+        climate._cligen_db = "2015_stations.db"
+        climate._climatestation_mode = ClimateStationMode.Heuristic
+        climate._climatestation = None
+        climate._closest_stations = None
+        climate._heuristic_stations = None
+
+    point = [-118.01588463980694, 45.99546393872519]
+    calls = []
+    def precipitation(*coords, **kwargs):
+        calls.append(coords)
+        return np.ones(12)
+
+    monkeypatch.setattr(cligen, "get_prism_monthly_ppt", precipitation)
+    monkeypatch.setattr(Climate, "watershed_instance", property(lambda _: SimpleNamespace(require_centroid=lambda: tuple(point))))
+    monkeypatch.setattr(Climate, "ron_instance", property(lambda _: SimpleNamespace(_locales=("us",), mods=[], dem_fn=str(tmp_path / "dem.tif"))))
+    monkeypatch.setattr(climate_module, "get_wd", lambda _: str(tmp_path))
+    app = Flask(__name__)
+    app.config["TESTING"] = True
+    app.register_blueprint(climate_module.climate_bp)
+    path = tmp_path / "climate.nodb"
+    def state():
+        return json.loads(path.read_text())["py/state"]
+
+    with app.test_client() as client:
+        def read(method):
+            response = client.get(f"/runs/{RUN_ID}/{CONFIG}/view/{method}_stations/")
+            assert response.status_code == 200
+            assert response.data.count(b"<option") == 10
+            return response.data
+
+        import rasterio
+        from rasterio.transform import from_origin
+
+        dem = tmp_path / "dem.tif"
+
+        def terrain(height):
+            with rasterio.open(dem, "w", driver="GTiff", width=1, height=1, count=1,
+                               dtype="float32", crs="EPSG:4326", transform=from_origin(-119, 46, 1, 1)) as ds:
+                ds.write(np.array([[height]], dtype="float32"), 1)
+
+        # Missing terrain permits initial selection but cannot seed a cache hit.
+        read("heuristic")
+        assert not state().get("_station_search_observation")
+        saved = state()["_climatestation"]
+        terrain(977.5)
+        for method in ("heuristic", "closest"):
+            html = read(method)
+            before = path.stat()
+            Climate._instances.pop(str(tmp_path), None)
+            assert read(method) == html
+            assert path.stat().st_mtime_ns == before.st_mtime_ns
+            assert state()["_climatestation"] == saved
+        assert len(calls) == 2
+        assert state()["_station_search_observation"]["elevation_m"] == 977.5
+        point[0] += 0.001
+        read("heuristic")
+        assert calls[-1] == tuple(point)
+        assert len(calls) == 3
+        climate = Climate.getInstance(str(tmp_path))
+        with climate.locked():
+            climate._station_search_observation["acquired_at"] = 0
+        read("heuristic")
+        read("heuristic")
+        assert len(calls) == 4
+        assert state()["_station_search_observation"]["acquired_at"] > 0
+
+        climate = Climate.getInstance(str(tmp_path))
+        with climate.locked():
+            climate._station_search_observation["source"] = "legacy"
+        read("heuristic")
+        assert len(calls) == 5
+        assert state()["_station_search_observation"]["source"] == "dem"
+
+        lists = []
+        for height in (0.0, 1900.0):
+            terrain(height)
+            lists.append(read("heuristic"))
+            obs = state()["_station_search_observation"]
+            assert obs["source"] == "dem" and obs["elevation_m"] == height
+            assert read("heuristic") == lists[-1]
+            assert state()["_climatestation"] == saved
+        assert lists[0] != lists[1]
+        assert len(calls) == 7
+        dem.unlink()
+        read("heuristic")
+        assert state()["_climatestation"] == saved
+        assert len(calls) == 8
+
+
+def test_dewpoint_save_only_accepts_json_boolean(climate_client):
+    client, cls, directory = climate_client
+    climate = cls.getInstance(str(directory))
+    url = f"/runs/{RUN_ID}/{CONFIG}/tasks/set_clip_dewpoint_to_tmin/"
+    climate.uses_jimf_cligen = True
+    climate.clip_dewpoint_to_tmin = True
+    for bad in [{}, {"state": None}, {"state": "false"}, {"state": 0}, {"state": [False]}]:
+        assert client.post(url, json=bad).status_code == 400
+        assert climate.clip_dewpoint_to_tmin is True
+    assert client.post(url, data={"state": "false"}).status_code == 400
+    assert client.post(url, json={"state": False}).get_json() == {}
+    assert climate.clip_dewpoint_to_tmin is False
+    climate.uses_jimf_cligen = False
+    assert client.post(url, json={"state": True}).status_code == 400
+    assert climate.clip_dewpoint_to_tmin is False
+    climate.uses_jimf_cligen = True
+    climate.readonly = True
+    assert client.post(url, json={"state": True}).status_code == 403
+    assert climate.clip_dewpoint_to_tmin is False
+
+
+def test_dewpoint_authorization_csrf_and_persistence(climate_factory, monkeypatch):
+    import importlib
+    from flask_login import LoginManager
+    from flask_wtf.csrf import CSRFProtect, CSRFError, generate_csrf
+    from werkzeug.exceptions import Forbidden
+    from wepppy.weppcloud.utils import helpers
+
+    climate = climate_factory()
+    app = Flask(__name__)
+    app.config.update(TESTING=True, SECRET_KEY="test-only")
+    app.register_blueprint(climate_module.climate_bp)
+    CSRFProtect(app)
+    app.register_error_handler(Forbidden, lambda exc: ({"error": str(exc)}, 403))
+    app.register_error_handler(CSRFError, lambda exc: ({"error": str(exc)}, 400))
+    user = SimpleNamespace(is_authenticated=True, id=12, has_role=lambda _: False)
+    LoginManager(app).request_loader(lambda request: user)
+    owners = [object()]
+    monkeypatch.setattr(importlib.import_module("wepppy.weppcloud.app"), "get_run_owners", lambda _: owners)
+    for module in (helpers, climate_module):
+        monkeypatch.setattr(module, "get_wd", lambda *a, **kw: climate.wd)
+
+    @app.get("/token")
+    def token():
+        return {"token": generate_csrf()}
+
+    client = app.test_client()
+    headers = {"X-CSRFToken": client.get("/token").json["token"]}
+    url = "/runs/private-gridmet/cfg/tasks/set_clip_dewpoint_to_tmin/"
+    saved = Path(climate._nodb).read_bytes()
+    assert client.post(url, json={"state": False}, headers=headers).status_code == 403
+    owners[:] = [user]
+    assert client.post(url, json={"state": False}).status_code == 400
+    climate.readonly = True
+    assert client.post(url, json={"state": False}, headers=headers).status_code == 403
+    climate.readonly = False
+    assert Path(climate._nodb).read_bytes() == saved
+    assert client.post(url, json={"state": False}, headers=headers).status_code == 200
+    assert climate_module.Climate.load_detached(climate.wd).clip_dewpoint_to_tmin is False

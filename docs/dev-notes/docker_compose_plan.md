@@ -14,7 +14,6 @@
 | `preflight` | Go preflight microservice (`services/preflight2`) | 9001 |
 | `browse` | Starlette File browser service | 9009 |
 | `webpush` | Push notifications/webpush worker | 9003 |
-| `elevationquery` | Elevation lookup microservice | 8002 |
 | `wmesque` | Legacy WMESque interface (deprecated but kept for parity) | 8003 |
 | `wmesque2` | WMESque v2 service | 8030 |
 | `metquery` | Meteorological (MET) query service | 8004 |

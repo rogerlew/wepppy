@@ -455,3 +455,48 @@ def test_idempotency_completion_failure_compensates_registered_run(
     assert deleted == [builder_routes.RunRegistrationReceipt(7, "builder-run", "config", 42)]
     assert list(path.iterdir()) == []
     assert idempotency.values == {}
+
+
+def test_cligen_is_available_to_every_creator_and_binds_replay(client, monkeypatch):
+    http, claims, root, redis = client
+    claims["roles"] = []
+    monkeypatch.setenv("WEPPPY_PROJECT_CONFIG_BUILDER_WRITER_ENABLED", "1")
+    url = "/api/project-config/builder"
+    description = http.get(url).json()
+    assert description["cligen_inventory"] == {
+        "binaries": ["cligen532", "cligen-rs-6.0.0"], "observed_inputs": ["prn", "parquet"],
+    }
+    body = request_body(registry_revision=description["registry_revision"],
+                        selections=selections(cligen_binary="cligen532", cligen_observed_input="parquet"))
+    assert http.post(url + "/validate", json=body).status_code == 400
+    key = "12345678-1234-4234-9234-123456789abc"
+    assert http.post(url + "/create", json=dict(body, creation_idempotency_key=key)).status_code == 400
+    assert not redis.values and not (root / "config.cfg").exists()
+    body["selections"]["cligen_binary"] = "cligen-rs-6.0.0"
+    review = http.post(url + "/validate", json=body).json()["review"]
+    assert review["cligen_observed_input"] == "parquet"
+    body["creation_idempotency_key"] = key
+    monkeypatch.setenv("WEPPPY_PROJECT_CONFIG_READER_ENABLED", "0")
+    assert http.post(url + "/create", json=body).status_code == 503
+    assert not redis.values and not (root / "config.cfg").exists()
+    monkeypatch.setenv("WEPPPY_PROJECT_CONFIG_READER_ENABLED", "1")
+    assert http.post(url + "/create", json=body).status_code == 201
+    assert http.post(url + "/create", json=body).status_code == 200
+    body["selections"]["cligen_observed_input"] = "prn"
+    assert http.post(url + "/create", json=body).status_code == 409
+    config = parse_config_text((root / "config.cfg").read_text())
+    assert config["climate"]["cligen_binary"] == review["cligen_binary"]
+    assert config["climate"]["cligen_observed_input"] == "parquet"
+
+
+def test_cligen_query_does_not_override_builder(client, monkeypatch):
+    http, claims, root, redis = client
+    monkeypatch.setenv("WEPPPY_PROJECT_CONFIG_BUILDER_WRITER_ENABLED", "1")
+    url = "/api/project-config/builder"
+    body = request_body(registry_revision=http.get(url).json()["registry_revision"],
+                        selections=selections())
+    query = {"climate:cligen_binary": "cligen532"}
+    assert http.post(url + "/validate", params=query, json=body).status_code == 400
+    body["creation_idempotency_key"] = "12345678-1234-4234-9234-123456789abc"
+    assert http.post(url + "/create", params=query, json=body).status_code == 400
+    assert not redis.values and not (root / "config.cfg").exists()

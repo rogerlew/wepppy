@@ -2,6 +2,7 @@
 <html lang="en" class="wc-page">
   <head>
     <meta charset="utf-8" />
+    {% include "shared/recorder_config.htm" %}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="csrf-token" content="{{ csrf_token() if csrf_token is defined else '' }}" />
     <script src="{{ static_url('js/csrf_bootstrap.js') }}"></script>

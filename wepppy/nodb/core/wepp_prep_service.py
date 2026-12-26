@@ -47,7 +47,7 @@ class WeppPrepService:
 
         from wepppy.nodb.core import forest
 
-        forest.check_before_preparation(wepp)
+        forest.check_before_preparation(wepp, snow=snow)
         func_name = inspect.currentframe().f_code.co_name  # type: ignore[union-attr]
         wepp.logger.info(
             f"{wepp.class_name}.{func_name}(frost={frost}, baseflow={baseflow}, "

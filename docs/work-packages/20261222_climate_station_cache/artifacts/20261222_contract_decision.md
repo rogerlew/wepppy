@@ -1,0 +1,9 @@
+# Climate station list cache decision
+
+Base 2a5efaac5c346391bd236be5a256616f6ab06468. The operator asked about controller caching for heuristic searches and requested including closest as well on the same local tuning branch. This is a single-controller caching enhancement. Amend [Climate station ranking and selection](../../../ui-docs/contracts/climate-station-ranking-contract.md#page-local-reuse). Preserve [controller lifecycle](../../../ui-docs/controller-contract.md), ADR-0182, the request payload, CSRF, RQ controller state and NoDb persistence and concurrency contracts. No new request, response, schema, model, permission or persistent cache. Security impact is low. Keep authorized server markup confined to the page. No browser storage.
+
+Use the run URL and ranking method for pending and successful lists. Keep station-mode POSTs and fresh startup. Only reuse a nonempty ranking with the same valid selected ID. Invalidate on station edits, dataset changes and local watershed or climate rebuilds. Ignore superseded responses and retry after failure. Test absent, empty, unavailable, legacy off-list and valid selections, errors, repeated and concurrent reads, a late response, switching methods and reload. Existing action validation and access remain authoritative. No change to out-of-tab synchronization. Forest browser evidence uses simulated responses.
+
+## Independent reviews
+
+2026-12-23 01:42 UTC. Read-only reviewers ranking_contract and ranking_compat approved at the stated base with no blocking findings. Accepted both refinements. Reuse only when the server explicitly selected an enabled nonempty ID and there is more than one option. A lone option could be a saved choice with no ranked candidates. Exercise delayed station saves, replacement reads overtaking an invalidated request, rejection, explicit fresh reads and browser implicit first-option selection.

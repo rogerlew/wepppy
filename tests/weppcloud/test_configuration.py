@@ -377,3 +377,10 @@ def test_cilogon_optional_config_and_file_secret(monkeypatch,tmp_path):
     assert config['scope']==['openid','email','profile']
     secret.unlink()
     with pytest.raises(SecretConfigurationError): configuration._load_oauth_providers('https','wepp.cloud','/weppcloud')
+
+
+def test_profile_recorder_default_and_wepp1_override(monkeypatch):
+    monkeypatch.delenv("PROFILE_RECORDER_ENABLED", raising=False)
+    assert _build_configured_app(monkeypatch).config["PROFILE_RECORDER_ENABLED"] is True
+    monkeypatch.setenv("PROFILE_RECORDER_ENABLED", "false")
+    assert _build_configured_app(monkeypatch).config["PROFILE_RECORDER_ENABLED"] is False

@@ -19,7 +19,6 @@ _Scanned root_: `wepppy`
 - [x] `wepppy/all_your_base/geo/shapefile.py`
 - [ ] `wepppy/all_your_base/geo/vrt.py`
 - [x] `wepppy/all_your_base/geo/webclients/__init__.py`
-- [x] `wepppy/all_your_base/geo/webclients/elevation.py`
 - [x] `wepppy/all_your_base/geo/webclients/wmesque.py`
 - [x] `wepppy/all_your_base/hydro/__init__.py`
 - [x] `wepppy/all_your_base/hydro/hydro.py`
@@ -145,7 +144,6 @@ _Scanned root_: `wepppy`
 - [ ] `wepppy/microservices/download/__init__.py`
 - [ ] `wepppy/microservices/download/app.py`
 - [ ] `wepppy/microservices/dss_preview.py`
-- [ ] `wepppy/microservices/elevationquery.py`
 - [ ] `wepppy/microservices/parquet_filters.py`
 - [ ] `wepppy/microservices/rq_engine/__init__.py`
 - [ ] `wepppy/microservices/rq_engine/admin_job_routes.py`
@@ -590,7 +588,6 @@ _Scanned root_: `wepppy`
 - [x] `wepppy/webservices/dtale/__init__.py`
 - [x] `wepppy/webservices/dtale/dtale.py`
 - [x] `wepppy/webservices/ecoregion_us.py`
-- [x] `wepppy/webservices/elevationquery.py`
 - [x] `wepppy/webservices/geeapi/__init__.py`
 - [x] `wepppy/webservices/inmemoryzip.py`
 - [x] `wepppy/webservices/metquery.py`

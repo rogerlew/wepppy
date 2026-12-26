@@ -820,10 +820,11 @@ def test_bootstrap_run_wepp_npprep_sparse_payload_preserves_existing_booleans(
     )
     ron_cls = type("DummyRonClass", (), {"getInstance": staticmethod(lambda wd: type("R", (), {"mods": []})())})
 
-    def _apply_payload(wd: str, payload: dict):
+    def _apply_payload(wd: str, payload: dict, *, prepared: bool):
         return wepp_run_payload.apply_wepp_run_payload(
             wd,
             payload,
+            prepared=prepared,
             wepp_cls=wepp_cls,
             soils_cls=soils_cls,
             watershed_cls=watershed_cls,
@@ -1113,10 +1114,11 @@ def test_bootstrap_wepp_noprep_validation_failure_skips_grouped_dumps(
     watershed_cls = type("WS", (), {"getInstance": staticmethod(lambda _wd: dummy_watershed)})
     ron_cls = type("R", (), {"getInstance": staticmethod(lambda _wd: type("Ron", (), {"mods": []})())})
 
-    def _apply_payload(wd: str, payload: dict):
+    def _apply_payload(wd: str, payload: dict, *, prepared: bool):
         return wepp_run_payload.apply_wepp_run_payload(
             wd,
             payload,
+            prepared=prepared,
             wepp_cls=wepp_cls,
             soils_cls=soils_cls,
             watershed_cls=watershed_cls,

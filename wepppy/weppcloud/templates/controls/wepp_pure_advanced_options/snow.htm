@@ -1,9 +1,9 @@
 {% import "controls/_pure_macros.html" as ui %}
 
-  <p class="wc-text-muted">Adjustments for snow routines. Internal defaults apply if <code>snow.txt</code> is not written.</p>
+  <p class="wc-text-muted">Enable snow inputs to apply these settings. Otherwise the model uses its defaults.</p>
   {{ ui.checkbox_field(
        "checkbox_wepp_snow",
-       "Write snow inputs (snow.txt)",
+       "Write snow inputs",
        checked=wepp.run_snow,
        attrs={"class": "disable-readonly", "data-wepp-routine": "snow"}
      ) }}
@@ -36,4 +36,17 @@
        unit_name="g/cm^3",
        precision=1,
        attrs={"class": "disable-readonly"}
+     ) }}
+
+  {% set albedo = wepp.snow_opts.albedo | default(0.5) %}
+  {% set valid = albedo is number and albedo is not boolean and 0 <= albedo <= 1 %}
+  {{ ui.numeric_field(
+       "snow_opts_albedo",
+       "Snow albedo",
+       value=albedo if valid else "",
+       min=0, max=1,
+       help="Fraction of sunlight reflected by snow. Higher values can delay melt. Keep 0.50 for Fortran and WEPP-Forest 261222. Other values require a build with snow albedo support.",
+       error=none if valid else "Enter a fraction from 0 to 1, or use 0.50 to restore the default.",
+       extra_control_class="disable-readonly",
+       attrs={"step": "any"}
      ) }}
