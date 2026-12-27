@@ -16,7 +16,7 @@ d=docs/work-packages/20261226_forest_rs_soils/artifacts
 (cd "$o" && cargo test --offline -p forest_soils && cargo clippy --offline -p forest_soils --all-targets -- -D warnings && cargo build --offline --release -p forest_soils --features extension-module)
 (cd "$f" && cargo test --workspace --locked && cargo build --locked --release --bin wepp-forest-rs)
 cp -a "$o/release/linux/py312/wepppyo3" "$scratch/"
-ln -s "$o/target/release/libforest_soils.so" "$scratch/wepppyo3/forest_soils.so"
+install -m 755 "$o/target/release/libforest_soils.so" "$scratch/wepppyo3/forest_soils.so"
 export PYTHONPATH="$PWD:$scratch"
 export TEST_FOREST_SOIL_EXPORTER="$f/target/release/wepp-forest-rs"
 "$py" -m pytest -q tests/soils/test_forest_rs.py tests/nodb/mods/disturbed/test_modify_soils_mofe.py

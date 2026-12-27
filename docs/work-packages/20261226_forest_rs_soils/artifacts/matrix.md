@@ -31,3 +31,11 @@ cmp "$root/review.md" tests/disturbed/analysis_results_current.md
 ```
 
 The post-review publication, matrix contract and route checks passed all 16 tests. The original report and provenance remain unchanged. The source review records the new hash alongside the previous reviewed changes.
+
+## Roads publication review, 27 December 2026 UTC
+
+The [second CI baseline](https://github.com/rogerlew/wepppy/actions/runs/52038105966) flagged the same managements.py change in the [Roads source inventory](../../../../tests/roads/analysis_staleness_current.json). The only new branch selects the exact disturbed-rs name. Roads selects the legacy management template by traffic in tests/roads/roads_matrix.py. It never requests that map. The existing warning about stale full-project routing remains in force.
+
+At WEPPpy 18dddb8c6 with wepppyo3 8e83eea, run the [516-profile matrix and analyzer](../../../../tests/roads/README.md) with the original wepp_260409_hill binary. The retained host run is in /workdir/scratch/forest-soils-roads.O9EHWa/run/roads_matrix0. For the matched run in the sibling matched directory, keep each prepared input and the shared files, run the same hill binary with the reference loader and libraries described above and recompute output hashes from the new files before analysis. Compare the case names, generated management readbacks and summaries with matrix_results_current.json and the hashes with analysis_provenance_current.json.
+
+All 516 cases passed. The 516 management files, their readbacks and all 1,032 template hashes matched. Of 2,580 inputs, only 372 soil hashes differed, the same count reported by the previous review. The host produced 1,374 differing output files. With the reference runtime all 3,612 outputs matched byte for byte. The original report, inputs recorded in its provenance and stale notice are unchanged.

@@ -1,6 +1,6 @@
 # Editable soils for Forest-RS
 
-26 December 2026 · Local candidate on feat/forest-rs-soils · [Tracker](tracker.md) · [Contract](../../schemas/forest-rs-soil-producer-contract.md) · [Evidence](artifacts/evidence.md)
+26 December 2026 · Opt-in candidate in [PR 897](https://github.com/rogerlew/wepppy/pull/897) · [Tracker](tracker.md) · [Contract](../../schemas/forest-rs-soil-producer-contract.md) · [Evidence](artifacts/evidence.md)
 
 ## What to review
 
@@ -28,10 +28,10 @@ specialization:
 
 ## Limits and next decision
 
-No deployed binaries changed. The opt-in preset requires both development artifacts. It fails preflight without them. The current release cannot consume YAML directly. The Forest reader needs a common resolved bottom boundary across a stack, so a developed exemption that conflicts with its neighbors is an error. An exact depth clip preserves one terminal layer. Legacy producers, arbitrary uploads, 900x specializations, other regional soils and production hydrology are outside this opt-in.
+The [native extension](artifacts/native-receipt.json) is installed for WEPPpy development. The opt-in preset still requires the Forest-RS companion and fails preflight without it. The current release cannot consume YAML directly. The Forest reader needs a common resolved bottom boundary across a stack, so a developed exemption that conflicts with its neighbors is an error. An exact depth clip preserves one terminal layer. Legacy producers, arbitrary uploads, 900x specializations, other regional soils and production hydrology are outside this opt-in.
 
-Review the input contract and replay before packaging any binary. A separate release decision covers packaging, trusted executable admission and a live project run. For rollback, retain or restore the original project and its configuration, including its original data. Never treat an exported .sol as a fresh survey.
+Review the input contract and replay before packaging the companion. A separate release decision covers packaging, trusted executable admission and a live project run. For rollback, retain or restore the original project and its configuration, including its original data. Never treat an exported .sol as a fresh survey.
 
 ## Reviews and release boundary
 
-Security impact is high because this adapter handles run files and invokes a local executable. See the [security review](artifacts/security.md) and [correctness review](artifacts/correctness.md). The local checks include rollback, missing and stale siblings, the selected control path, restrictive permissions, archived projects and cloned projects. Require deployed service-account and job evidence before release. No external service, production installation or existing project was changed.
+Security impact is high because this adapter handles run files and invokes a local executable. See the [security review](artifacts/security.md) and [correctness review](artifacts/correctness.md). The local checks include rollback, missing and stale siblings, the selected control path, restrictive permissions, archived projects and cloned projects. Require deployed service-account and job evidence before release. Production images and existing projects are unchanged.

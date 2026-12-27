@@ -198,7 +198,7 @@
     },
     "wepppy/wepp/management/managements.py": {
       "recorded": null,
-      "current": "663e91f3f6ffe647fb0003747e90c03a9bde866b19e935f3f68fd083eb520874"
+      "current": "881736bcc05cab27d64ce60f3b8a88a7495c6800a1ce2c5dbad5e7a1534f3e65"
     },
     "wepppy/wepp/soils/horizon_boundary.py": {
       "recorded": null,
@@ -1048,6 +1048,24 @@
         }
       },
       "evidence": "Replayed all 516 profiles with the updated Forest module. Validated 516 matching summaries, 3,612 matching native output hashes and 1,032 matching template hashes. Of 2,580 input hashes, 372 soil files differed, as in the 1.3.2 review. Retained the original publication and provenance."
+    },
+    {
+      "date": "2026-12-27",
+      "commit": "18dddb8c6dd8e09156f8736a970efd3076226a83",
+      "scope": "The exact disturbed-rs map selection is outside Roads. The profile builder uses legacy templates chosen by traffic. Historical full-project routing remains stale.",
+      "changes": {
+        "wepppy/wepp/management/managements.py": {
+          "previous_reviewed": {
+            "recorded": null,
+            "current": "663e91f3f6ffe647fb0003747e90c03a9bde866b19e935f3f68fd083eb520874"
+          },
+          "current_review": {
+            "recorded": null,
+            "current": "881736bcc05cab27d64ce60f3b8a88a7495c6800a1ce2c5dbad5e7a1534f3e65"
+          }
+        }
+      },
+      "evidence": "All 516 profiles passed. Every management file and all 1,032 template hashes matched. The reference runtime reproduced all 3,612 output hashes. Of 2,580 prepared inputs, 372 soil hashes differed as in the prior review. See docs/work-packages/20261226_forest_rs_soils/artifacts/matrix.md."
     }
   ]
 }

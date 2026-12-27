@@ -1,12 +1,12 @@
 # Forest-RS soils tracker
 
-27 December 2026 UTC · Local implementation for operator review · [Package](package.md)
+27 December 2026 UTC · [WEPPpy PR 897](https://github.com/rogerlew/wepppy/pull/897) · [Package](package.md)
 
 | Decision | Outcome |
 | --- | --- |
 | Initial [contract](../../schemas/forest-rs-soil-producer-contract.md) | 755b596ad following two independent reviews |
 | Editable specialization amendment | 8393c9b88 following operator direction and two [rechecks](artifacts/20261226_contract_decision.md) |
-| wepppyo3 | 3ca7c77 on feat/forest-rs-soils. Four tests and strict Clippy passed. No release artifacts changed. |
+| wepppyo3 | [PR 10](https://github.com/wepp-in-the-woods/wepppyo3/pull/10) merged as 8e83eea. [Remote receipt](artifacts/native-receipt.json). Four Rust tests, strict Clippy and two Python release tests passed. |
 | Forest-RS | 962f6446 on feat/forest-rs-soils. The same resolver reads YAML directly and exports V7778. 722 passed and five ignored. |
 | Verification | [Source, stack, timing and full-history results](artifacts/evidence.md). All 121 profiles and 1,465 stacks matched. Two complete hill histories matched in both modes. |
 | High-impact security review | [All three local findings resolved](artifacts/security.md). Check the actual deployment identity before release. |
@@ -31,6 +31,12 @@ The [first CI baseline](https://github.com/rogerlew/wepppy/actions/runs/52036974
 
 The isolated development environment passed 140 tests across test_project_config_preset_snapshot.py, test_project_config_serialization.py, test_locale_capability_authority.py and test_forest_rs.py. All 29 tests in tests/microservices/test_rq_engine_climate_routes.py passed with the pinned python-multipart and comrak-ext packages in a private import directory.
 
+## Development installation
+
+The Linux py312 package in wepppyo3 main adds only forest_soils.so to the previously pinned release. The [native build record](https://github.com/wepp-in-the-woods/wepppyo3/blob/8e83eea091051caedfb6b0086d48fc987e27c0ff/docs/release-provenance.md) records the source, compiler and commands. Its SHA-256 is 1ddb374e5a5bb3aa960c9a3d8087e8e8f8d73bb7930ce88f18f51a9b60481c74.
+
+The host Python 3.12.3 environment imports from the local wepppyo3 release. Forest development has a separate py312 mount. Only the new module was added in each location. Fresh Python 3.12.16 processes in weppcloud, rq-engine and rq-worker loaded identical bytes and executed both API 1 functions. A survey example yielded 70% rock by mass and a base-profile example retained its first 330 mm horizon in weppcloud. The installed host module passed 31 tests across the native release, soil adapter and Disturbed MOFE suites with the private Forest-RS companion.
+
 ## Next decision
 
-Review the candidate without changing production presets or installing artifacts. The implementation requires an approved build of the companion and the API 1 extension before the preset can run outside the isolated development environment. Keep deployment identity, live job and broader test gates open. Leave scientific adoption and additional calibration for a separate decision.
+The development extension is available. Production and CI images keep their prior dependency pins. Forest-RS 962f6446 remains a local companion build. Qualify that executable, the paired image dependencies and live jobs before enabling the preset in a release. Leave scientific adoption and additional calibration for a separate decision.
