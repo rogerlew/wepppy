@@ -1,0 +1,29 @@
+# Native soil preparation for Forest-RS
+
+26 December 2026. Local opt-in design approved for implementation. Conformance pending.
+
+## Selection and scope
+
+Use the explicit project-owned [soils] producer setting forest_rs for generated SSURGO soils with the disturbed specialization, the released Forest-RS reader and V7778 soils. Missing setting retains the Python path. Preserve other producers, legacy configurations, user uploads and original database files. Fail explicitly on missing native code, unrecognized producer or unsupported combinations in the selected path. No automatic project upgrade, UI, release publication or change to water physics. Keep frost and KSFlag enabled in the dedicated preset. Resolve disturbed-rs explicitly before the generic disturbed map. Keep soil generation separate from management, slope and channel preparation.
+
+## Boundaries
+
+WEPPpy owns data acquisition, source identity, cache selection, policy and fallback orchestration, management matching, process lifecycle, task identities, paths, locks, publication and reports. Give wepppyo3.forest_soils bounded batches of values, ordered profiles and mutation instructions. Release the GIL for native work. Do not spawn Python mutation workers around the native call. Never persist a native object or consult ambient settings. Return keyed values or an actionable error before publishing a failed batch. Validate identity, scope, capacity, finite values and resulting layer order at their owning boundaries.
+
+Use the same selected SSURGO component and retained horizons, fallback decisions and hydraulic and erosion parameters as the generated V7778 path. Preserve the source's whole-soil retention evidence separately from prepared compatibility inputs. Rosetta and existing scientific fallback estimators may supply missing properties. Preserve the 200 mm internal boundary and existing bottom rounding. Do not adjust model depth or porosity. Keep the current Forest executable on .sol. Produce a self-contained, explicitly versioned YAML representation of prepared values for inspection with named units and ordered OFEs. Never claim prepared retention is survey whole-soil water. Do not route this file to a solver until it advertises support.
+
+Use existing disturbed lookup and task identity for single and multiple OFEs. Apply literal and relative changes, surface conductivity, organic matter and density rules, erodibility, restrictive boundary and configured retention recomputation in existing order. Preserve source immutability, ordered stack, actual KSFlag and one summary per existing key. Respect current saturation, kslast, minimum depth, clipping and anisotropy order in final preparation. Keep the non-soil work of mixed workers.
+
+## Compatibility
+
+Keep Soils, SoilSummary and their Python import paths, string map keys, TOPAZ and WEPP identity translation, original and substituted maps, fallback evidence, SSURGO databases and bundled soilsdb lookup intact. Publish soils/soils.parquet through the existing NoDb writer, preserving row support, schema, nullable values, atomic replacement and catalog refresh. Rehydrate and verify the materialized outputs including prepared hillslopes. Keep legacy paths when the producer is absent. Do not silently drop a requested control.
+
+The [Forest execution](forest-native-contract.md), [soil source](soil-data-source-provenance-contract.md), [retention](whole-soil-water-capacity-contract.md), [rock](rock-fragment-representation-contract.md), [boundary](soil-horizon-boundary-contract.md), [anisotropy](soil-anisotropy-contract.md), [mapping](disturbed-mofe-mapping-contract.md), [treatment](disturbed-treatment-soil-lookup-contract.md), [uploaded inputs](single-user-defined-inputs-contract.md) and [NoDb](nodb-persistence-concurrency-contract.md) contracts remain in force.
+
+## Publication and compatibility details
+
+Python retains final V7778 serialization and the shared generated boundary normalizer. Preserve ordered source rows including masked and restrictive evidence, original source keys, source/data cache receipts, logs and existing provenance sidecars bound to the bytes actually published. Keep the current source, candidate, donor and all-invalid selection policies. A missing source record is distinct from a kernel failure. Propagate the latter. Reject marked experimental retention inputs before mutation. Preserve the mapped kslast evidence and per-OFE developed exemption, historical repeated terminal depth on exact generated clipping and anisotropy classification after clipping. Follow [project configuration](project-owned-config-contract.md), [input identities](mofe-input-identity-contract.md), [saved controls](wepp-run-input-contract.md) and [mapped conductivity](kslast-map-contract.md).
+
+Preflight explicit selection, availability, scope and binary capacity before clearing generated artifacts or resetting persistent maps. Validate all results in a mutation batch and their exact identities before publishing that batch. Reject traversal, duplicate, missing and unexpected keys. Native code receives no destination names. Keep the NoDb publication boundary, provenance and post-unlock summary refresh. Do not promise atomicity across unrelated filesystem and NoDb operations.
+
+Store each prepared hillslope inspection file beside its actual run input as p<wepp_id>.soil.yaml. It follows the same project permissions, browse/download, retention, archive, restore and regeneration lifecycle as its sibling. Include the prepared soil digest for stale-file detection. Never use it as a second source of settings. Job errors identify stage and affected key without secrets. Publication success requires the entire requested set and a readable corresponding summary. Failed or running work cannot impersonate a newly completed generation. Keep existing job status, run archive and restoration semantics.
