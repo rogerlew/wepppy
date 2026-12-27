@@ -459,14 +459,17 @@ class WeppPrepService:
         from wepppy.nodb.mods.palouse_ag.conductivity import hillslope_tillage
         tillage = hillslope_tillage(wepp, soils)
 
+        from wepppy.soils import forest_rs
+        native = forest_rs.selected(soils)
         task_args_list = []
         for topaz_id, soil in soil_items:
             wepp_id = translator.wepp(top=int(topaz_id))
-            src_fn = wepp_module.materialize_input_file(
-                wepp.wd,
-                f"soils/{soil.fname}",
-                purpose="wepp-prep-soils",
-            )
+            source = f"soils/{soil.fname}"
+            if native:
+                sibling = source.removesuffix(".sol") + ".soil.yaml"
+                if wepp_module.input_exists(wepp.wd, sibling):
+                    source = sibling
+            src_fn = wepp_module.materialize_input_file(wepp.wd, source, purpose="wepp-prep-soils")
             dst_fn = os.path.join(runs_dir, f"p{wepp_id}.sol")
 
             record = None if kslast_records is None else kslast_records[str(int(topaz_id))]
@@ -493,6 +496,13 @@ class WeppPrepService:
 
         if not task_args_list:
             wepp.logger.info("  No soils require preparation.")
+            return
+
+        if native:
+            from wepppy.soils.forest_rs.profiles import prepare
+            from wepppy.nodb.core.soils import SoilsMode
+            forest_rs.preflight(soils, soils.mode == SoilsMode.Gridded)
+            prepare(task_args_list)
             return
 
         run_concurrent = 1

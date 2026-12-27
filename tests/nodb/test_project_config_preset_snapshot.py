@@ -70,6 +70,20 @@ def test_every_named_preset_resolves_complete_canonical_safe_bytes() -> None:
         assert manifest["config"]["sha256"] == hashlib.sha256(candidate.config_bytes).hexdigest()
 
 
+def test_disturbed_rs_snapshot_retains_native_soil_settings() -> None:
+    policies = snapshot.load_preset_policies()
+    assert policies["disturbed-rs"].overrides == policies["disturbed-mofe"].overrides
+    candidate = snapshot.resolve_preset_snapshot(
+        "disturbed-rs", {}, source_revision="test", resolved_at=FIXED_TIME, policies=policies
+    )
+    config = parse_config_text(candidate.config_bytes.decode())
+    assert config["soils"]["producer"] == "forest_rs"
+    assert config["soils"]["ksflag"] is True
+    assert config["landuse"]["mapping"] == "disturbed-rs"
+    assert config["wepp"]["frost"] is True
+    assert config["wepp"]["bin"] == "wepp_forest_rs_261222"
+
+
 def test_override_is_typed_materialized_and_recorded_after_parent_chain() -> None:
     candidate = snapshot.resolve_preset_snapshot(
         "disturbed9002",

@@ -786,6 +786,8 @@ class Treatments(NoDbBase):
             )
 
         _soil = soils_instance.soils[lookup_mukey]
+        from wepppy.soils import forest_rs
+        native = forest_rs.selected(soils_instance)
         soil_u = None
         source_soil_path = None
 
@@ -865,15 +867,27 @@ class Treatments(NoDbBase):
                     mukey=str(mukey),
                     soil_summary_dir=getattr(_soil, "soils_dir", None),
                 )
-                soil_u = WeppSoilUtil(source_soil_path, max_horizons=soils_instance.soil_input_capacity)
+                if not native:
+                    soil_u = WeppSoilUtil(source_soil_path, max_horizons=soils_instance.soil_input_capacity)
 
-            if sol_ver == 7778.0:
-                new = soil_u.to_7778disturbed(replacements, h0_max_om=_h0_max_om)
+            if native:
+                from wepppy.soils.forest_rs.profiles import disturb
+                task = dict(
+                    disturbed_mukey=disturbed_mukey, source_soil_path=source_soil_path,
+                    output_path=_join(soils_instance.soils_dir, disturbed_fn),
+                    sol_ver=sol_ver, replacements=replacements, h0_max_om=_h0_max_om,
+                    land_use=disturbed_class, texture=texid,
+                )
+                disturb([task], [], soils_instance.soils_dir,
+                        soils_instance.soil_input_capacity, soils_instance.ksflag)
             else:
-                new = soil_u.to_over9000(replacements, h0_max_om=_h0_max_om,
-                                        version=sol_ver)
+                if sol_ver == 7778.0:
+                    new = soil_u.to_7778disturbed(replacements, h0_max_om=_h0_max_om)
+                else:
+                    new = soil_u.to_over9000(replacements, h0_max_om=_h0_max_om,
+                                            version=sol_ver)
 
-            new.write(_join(soils_instance.soils_dir, disturbed_fn))
+                new.write(_join(soils_instance.soils_dir, disturbed_fn))
 
             desc = f'{_soil.desc} - {disturbed_class}'
             soils_instance.soils[disturbed_mukey] = SoilSummary(mukey=disturbed_mukey,

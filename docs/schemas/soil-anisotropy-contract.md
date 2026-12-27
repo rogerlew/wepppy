@@ -37,3 +37,7 @@ For advanced-option preparation, read each selected source once and write its pr
 ## Validation
 
 Cover absent, cleared, populated, legacy, inactive and malformed saved/request states. Verify boundary depths below/at/above 500 mm and a crossing horizon, ranges/finite values, multiple OFEs, clipping order, unsupported native formats, disabled/read-only UI and failed routine toggles. Exercise real parser persistence/reload and current rebuilt Rust output. Count actual source reads/destination writes in ordinary, symbolic and uploaded-native preparation, compare all unrelated fields and original hashes, and retain actual generated files readable through normal project tools. Scientific stability beyond the stated warning is not claimed.
+
+## Forest-RS generated V7778 exception
+
+Only the opt-in [Forest-RS producer](forest-rs-soil-producer-contract.md) delegates resolution and final serialization to Forest-RS. Python retains the source writer, mapped controls and eligibility checks. Forest-RS replicates the 200 mm material split, applies anisotropy by final bottom depth after depth changes and stops at the existing layer on an exact clip. A repeated depth would violate the Forest reader. Enforce the paired input capacity after splitting. All other producers retain their existing clipping, ownership and serialization rules.

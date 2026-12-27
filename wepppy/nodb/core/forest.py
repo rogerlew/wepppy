@@ -96,10 +96,26 @@ def snow_albedo(wepp, *, binary=None, payload=None, snow=None):
     return value
 
 
+def _verify_soils(wepp, runs, ids, controls=None):
+    from wepppy.soils import forest_rs
+    if forest_rs.configured(wepp):
+        from wepppy.soils.forest_rs.profiles import verify_pairs
+        if controls is not None:
+            for i in ids:
+                if controls[f"p{i}"]["inputs"]["soil"] != f"p{i}.sol":
+                    raise ValueError(f"Expected generated Forest soil p{i}.sol")
+        verify_pairs(runs, ids)
+
+
 def check_before_preparation(wepp, *, snow=None):
     """Check the installed pair before removing any earlier run products."""
     if selected_for_execution(wepp):
         require_installed(wepp)
+        from wepppy.soils import forest_rs
+        if forest_rs.configured(wepp):
+            soils = wepp.soils_instance
+            from .soils import SoilsMode
+            forest_rs.preflight(soils, soils.mode == SoilsMode.Gridded)
     snow_albedo(wepp, snow=snow)
 
 
@@ -336,7 +352,9 @@ def admission(wepp, *, prepared, watershed_only, requested=None, payload=None):
                 raise ValueError("Regenerate hillslopes before changing pollutants.")
     if prepared:
         runs = Path(wepp.runs_dir)
-        if not watershed_only:
+        if watershed_only:
+            _verify_soils(wepp, runs, ids)
+        else:
             result["hills"] = _fingerprint(_hill_controls(wepp, runs, ids)["files"])
         result["watershed"] = _fingerprint(inspect_controls(runs, ids, watershed=True)["files"])
     return result
@@ -525,6 +543,7 @@ def _hill_controls(wepp, runs, ids):
     if (state.parent / "output/interchange/H.reporting.json").is_file():
         prior = _read(state, allow_previous=True)
     controls = inspect_controls(runs, ids, owned_csv=prior and prior.get("diagnostics"))
+    _verify_soils(wepp, runs, ids, controls["controls"])
     return controls
 
 
@@ -631,6 +650,7 @@ def run_watershed(wepp):
         workers = hillslope_worker_count()
     runner = _runner(wepp, workers)
     generation = load_generation(wepp.wd, wepp=wepp)
+    _verify_soils(wepp, runner.runs, generation.ids)
     admitted = inspect_controls(runner.runs, generation.ids, watershed=True)
     _check_job(wepp, generation.ids, inputs=admitted["files"], role="watershed")
     if data.get("routed"):
