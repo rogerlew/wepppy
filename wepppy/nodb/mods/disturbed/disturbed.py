@@ -806,7 +806,21 @@ def _run_disturbed_soil_transaction(
     """Run a soil publication operation with artifact and NoDb rollback."""
     soils_dir = Path(soils_instance.soils_dir)
     soils_dir.mkdir(parents=True, exist_ok=True)
-    existing_sol_paths = set(soils_dir.glob('*.sol'))
+    from wepppy.soils import forest_rs
+    native = forest_rs.selected(soils_instance)
+    if native:
+        from wepppy.soils.forest_rs.profiles import check_directory
+        check_directory(soils_dir)
+
+    def soil_artifacts():
+        paths = set(soils_dir.glob('*.sol'))
+        if native:
+            paths.update(soils_dir.glob('*.soil.yaml'))
+        return paths
+
+    existing_sol_paths = soil_artifacts()
+    if native and any(path.is_symlink() or not path.is_file() for path in existing_sol_paths):
+        raise ValueError("Expected regular generated soil files for rollback")
     original_domsoil_d = dict(soils_instance.domsoil_d)
     original_soils = dict(soils_instance.soils)
     original_soil_metrics = {
@@ -818,7 +832,7 @@ def _run_disturbed_soil_transaction(
     }
     backup_dir = Path(tempfile.mkdtemp(prefix=backup_prefix, dir=soils_dir))
     backups: Dict[Path, Path] = {}
-    for path in soils_dir.glob('*.sol'):
+    for path in existing_sol_paths:
         backup_path = backup_dir / path.name
         shutil.copy2(path, backup_path)
         backups[path] = backup_path
@@ -829,7 +843,7 @@ def _run_disturbed_soil_transaction(
         original_error = sys.exc_info()[1]
         rollback_errors: list[BaseException] = []
         if original_error is not None:
-            for path in set(soils_dir.glob('*.sol')) - existing_sol_paths:
+            for path in soil_artifacts() - existing_sol_paths:
                 try:
                     path.unlink(missing_ok=True)
                 except OSError as exc:
@@ -2330,6 +2344,7 @@ class Disturbed(NoDbBase):
         func_name = inspect.currentframe().f_code.co_name
         self.logger.info(f'{self.class_name}.{func_name}()')
 
+        from wepppy.soils import forest_rs
         wd = self.wd
         sol_ver = self.sol_ver
 
@@ -2460,6 +2475,9 @@ class Disturbed(NoDbBase):
                         generation_tasks.append(
                             dict(
                                 disturbed_mukey=disturbed_mukey,
+                                texture=texid,
+                                lookup_class=lookup_class,
+                                land_use=man.disturbed_class,
                                 disturbed_fn=disturbed_fn,
                                 source_soil_path=source_soil_path,
                                 max_horizons=self.wepp_instance.soil_input_capacity,
@@ -2506,6 +2524,7 @@ class Disturbed(NoDbBase):
                         key=key,
                         sol_fn=f'{key}.sol',
                         stack=stack,
+                        land_uses=list(desc),
                         desc='|'.join(desc),
                     )
                 )
@@ -2605,62 +2624,67 @@ class Disturbed(NoDbBase):
                     elapsed_time,
                 )
 
-        if generation_tasks:
-            run_concurrent = max_workers > 1 and len(generation_tasks) > 1
-            self.logger.info(
-                '  Prepared %s MOFE disturbed soil generation task(s) with max_workers=%s',
-                len(generation_tasks),
-                max_workers,
-            )
-            if run_concurrent:
-                self.logger.info('  Submitting MOFE disturbed soil tasks to ProcessPoolExecutor')
-                try:
-                    _run_mofe_soil_pool(prefer_spawn=True)
-                except BrokenProcessPool as exc:
-                    self.logger.warning(
-                        '  Retrying MOFE disturbed soil pool with fork-based executor after spawn failure (%s)',
-                        exc,
-                    )
-                    try:
-                        _run_mofe_soil_pool(prefer_spawn=False)
-                    except BrokenProcessPool as retry_exc:
-                        self.logger.warning(
-                            '  Falling back to sequential MOFE disturbed soil generation after process pool failures (%s)',
-                            retry_exc,
-                        )
-                        _run_mofe_soil_sequential()
-            else:
-                _run_mofe_soil_sequential()
+        if forest_rs.selected(soils):
+            from wepppy.soils.forest_rs.profiles import disturb
+            disturb(generation_tasks, hillslope_plans, soils.soils_dir,
+                    self.wepp_instance.soil_input_capacity, soils.ksflag)
         else:
-            self.logger.info('  No MOFE disturbed soils required regeneration.')
+            if generation_tasks:
+                run_concurrent = max_workers > 1 and len(generation_tasks) > 1
+                self.logger.info(
+                    '  Prepared %s MOFE disturbed soil generation task(s) with max_workers=%s',
+                    len(generation_tasks),
+                    max_workers,
+                )
+                if run_concurrent:
+                    self.logger.info('  Submitting MOFE disturbed soil tasks to ProcessPoolExecutor')
+                    try:
+                        _run_mofe_soil_pool(prefer_spawn=True)
+                    except BrokenProcessPool as exc:
+                        self.logger.warning(
+                            '  Retrying MOFE disturbed soil pool with fork-based executor after spawn failure (%s)',
+                            exc,
+                        )
+                        try:
+                            _run_mofe_soil_pool(prefer_spawn=False)
+                        except BrokenProcessPool as retry_exc:
+                            self.logger.warning(
+                                '  Falling back to sequential MOFE disturbed soil generation after process pool failures (%s)',
+                                retry_exc,
+                            )
+                            _run_mofe_soil_sequential()
+                else:
+                    _run_mofe_soil_sequential()
+            else:
+                self.logger.info('  No MOFE disturbed soils required regeneration.')
 
-        for idx, hillslope_plan in enumerate(hillslope_plans, start=1):
-            with self.timed('  Generating MOFE soil file with SoilMultipleOfeSynth'):
-                mofe_synth = SoilMultipleOfeSynth(stack=hillslope_plan['stack'], max_horizons=self.wepp_instance.soil_input_capacity)
-                output_path = _join(soils.soils_dir, hillslope_plan['sol_fn'])
-                base_quality = (
-                    _quality_for_topaz(
-                        eu_quality_report,
-                        hillslope_plan['topaz_id'],
-                        expected_soil_key=str(hillslope_plan['base_soil_key']),
+            for idx, hillslope_plan in enumerate(hillslope_plans, start=1):
+                with self.timed('  Generating MOFE soil file with SoilMultipleOfeSynth'):
+                    mofe_synth = SoilMultipleOfeSynth(stack=hillslope_plan['stack'], max_horizons=self.wepp_instance.soil_input_capacity)
+                    output_path = _join(soils.soils_dir, hillslope_plan['sol_fn'])
+                    base_quality = (
+                        _quality_for_topaz(
+                            eu_quality_report,
+                            hillslope_plan['topaz_id'],
+                            expected_soil_key=str(hillslope_plan['base_soil_key']),
+                        )
+                        if eu_quality_report is not None
+                        else None
                     )
-                    if eu_quality_report is not None
-                    else None
-                )
-                _publish_disturbed_soil_artifact(
-                    mofe_synth.write,
-                    output_path,
-                    base_quality=base_quality,
-                    quality_report_path=eu_quality_report_path,
-                    expected_datver=sol_ver,
-                )
+                    _publish_disturbed_soil_artifact(
+                        mofe_synth.write,
+                        output_path,
+                        base_quality=base_quality,
+                        quality_report_path=eu_quality_report_path,
+                        expected_datver=sol_ver,
+                    )
 
-            self.logger.debug(
-                '  (%s/%s) Generated MOFE soil file for topaz_id=%s',
-                idx,
-                len(hillslope_plans),
-                hillslope_plan['topaz_id'],
-            )
+                self.logger.debug(
+                    '  (%s/%s) Generated MOFE soil file for topaz_id=%s',
+                    idx,
+                    len(hillslope_plans),
+                    hillslope_plan['topaz_id'],
+                )
 
         self.logger.info(
             '  Completed MOFE soil generation: regenerated_soils=%s hillslope_files=%s',
@@ -2755,6 +2779,7 @@ class Disturbed(NoDbBase):
 
         soils_instance.logger.info(f'  Disturbed:: Disturbed.modify_soil(topaz_id={topaz_id}, mukey={mukey}, dom={dom})')
 
+        from wepppy.soils import forest_rs
         disturbed_mukey = None
         if man.sol_path:
             self.logger.info(f'  Using soil file from man.sol_path {man.sol_path}')
@@ -2763,12 +2788,22 @@ class Disturbed(NoDbBase):
             new_sol_path = _join(soils_instance.soils_dir, sol_fn)
 
             if not _exists(new_sol_path):
-                _publish_disturbed_soil_copy(
-                    man.sol_path,
-                    new_sol_path,
-                    base_quality=base_quality,
-                    quality_report_path=quality_report_path,
-                )
+                if forest_rs.selected(soils_instance):
+                    from wepppy.soils.forest_rs.profiles import disturb
+                    task = dict(
+                        disturbed_mukey=disturbed_mukey, source_soil_path=man.sol_path,
+                        output_path=new_sol_path, sol_ver=sol_ver, replacements=None,
+                        land_use=man.disturbed_class, base_quality=base_quality,
+                    )
+                    disturb([task], [], soils_instance.soils_dir,
+                            self.wepp_instance.soil_input_capacity, soils_instance.ksflag)
+                else:
+                    _publish_disturbed_soil_copy(
+                        man.sol_path,
+                        new_sol_path,
+                        base_quality=base_quality,
+                        quality_report_path=quality_report_path,
+                    )
             elif base_quality is not None:
                 _validate_existing_eu_soil_artifact(
                     new_sol_path,
@@ -2821,44 +2856,52 @@ class Disturbed(NoDbBase):
                 else:
                     _h0_max_om = None
 
-                soil_u = WeppSoilUtil(
-                    self._resolve_source_soil_path(
-                        soils_instance,
-                        getattr(_soil, 'fname', None),
-                        topaz_id=str(topaz_id),
-                        mukey=str(mukey),
-                        soil_summary_dir=getattr(_soil, 'soils_dir', None),
-                    ),
-                    max_horizons=self.wepp_instance.soil_input_capacity,
+                source = self._resolve_source_soil_path(
+                    soils_instance, getattr(_soil, 'fname', None), topaz_id=str(topaz_id),
+                    mukey=str(mukey), soil_summary_dir=getattr(_soil, 'soils_dir', None),
                 )
-                if sol_ver == 7778.0:
-                    new = soil_u.to_7778disturbed(
-                        replacements,
-                        h0_max_om=_h0_max_om,
-                        recompute_wp_fc_using_rosetta_on_bd_override=(
-                            recompute_wp_fc_using_rosetta_on_bd_override
-                        ),
+                if forest_rs.selected(soils_instance):
+                    from wepppy.soils.forest_rs.profiles import disturb
+                    task = dict(
+                        disturbed_mukey=disturbed_mukey, source_soil_path=source,
+                        output_path=_join(soils_instance.soils_dir, disturbed_fn),
+                        sol_ver=sol_ver, replacements=replacements, h0_max_om=_h0_max_om,
+                        land_use=man.disturbed_class, texture=texid, lookup_class=lookup_class,
+                        base_quality=base_quality,
+                        recompute_wp_fc_using_rosetta_on_bd_override=recompute_wp_fc_using_rosetta_on_bd_override,
                     )
+                    disturb([task], [], soils_instance.soils_dir,
+                            self.wepp_instance.soil_input_capacity, soils_instance.ksflag)
                 else:
-                    new = soil_u.to_over9000(
-                        replacements,
-                        h0_max_om=_h0_max_om,
-                        recompute_wp_fc_using_rosetta_on_bd_override=(
-                            recompute_wp_fc_using_rosetta_on_bd_override
-                        ),
-                        version=sol_ver,
-                    )
+                    soil_u = WeppSoilUtil(source, max_horizons=self.wepp_instance.soil_input_capacity)
+                    if sol_ver == 7778.0:
+                        new = soil_u.to_7778disturbed(
+                            replacements,
+                            h0_max_om=_h0_max_om,
+                            recompute_wp_fc_using_rosetta_on_bd_override=(
+                                recompute_wp_fc_using_rosetta_on_bd_override
+                            ),
+                        )
+                    else:
+                        new = soil_u.to_over9000(
+                            replacements,
+                            h0_max_om=_h0_max_om,
+                            recompute_wp_fc_using_rosetta_on_bd_override=(
+                                recompute_wp_fc_using_rosetta_on_bd_override
+                            ),
+                            version=sol_ver,
+                        )
 
-                output_path = _join(soils_instance.soils_dir, disturbed_fn)
-                _publish_disturbed_soil_artifact(
-                    new.write,
-                    output_path,
-                    base_quality=base_quality,
-                    quality_report_path=quality_report_path,
-                    expected_datver=sol_ver,
-                    expected_luse=replacements.get('luse'),
-                    expected_stext=replacements.get('stext'),
-                )
+                    output_path = _join(soils_instance.soils_dir, disturbed_fn)
+                    _publish_disturbed_soil_artifact(
+                        new.write,
+                        output_path,
+                        base_quality=base_quality,
+                        quality_report_path=quality_report_path,
+                        expected_datver=sol_ver,
+                        expected_luse=replacements.get('luse'),
+                        expected_stext=replacements.get('stext'),
+                    )
 
                 desc = f'{_soil.desc} - {man.disturbed_class}'
                 soils_instance.soils[disturbed_mukey] = SoilSummary(mukey=disturbed_mukey,

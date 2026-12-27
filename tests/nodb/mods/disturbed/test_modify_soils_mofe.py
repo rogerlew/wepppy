@@ -1302,3 +1302,95 @@ def test_modify_mofe_soils_compacts_info_logging_and_keeps_debug_detail(
     )
     assert not any("topaz_id=" in message for message in recording_logger.info_messages)
     assert any("topaz_id=" in message for message in recording_logger.debug_messages)
+
+
+def test_forest_soil_native_mofe_retains_distinct_classes_and_rolls_back(
+    disturbed_factory, monkeypatch,
+):
+    import os
+    from pathlib import Path
+    import yaml
+    from wepppy.soils.forest_rs import profiles
+
+    executable = os.getenv("TEST_FOREST_SOIL_EXPORTER")
+    if not executable:
+        pytest.skip("Local Forest soil integration requires TEST_FOREST_SOIL_EXPORTER")
+    monkeypatch.setattr(profiles, "_EXPORTER", Path(executable).resolve(strict=True))
+    disturbed, run_dir = disturbed_factory("forest-native")
+    disturbed._sol_ver = 7778.0
+    root = run_dir / "soils"
+    (root / "src.sol").write_text(
+        "7778\nAny comments:\n1 1\n'Loam' 'L' 1 .2 .7 1e6 .01 3\n"
+        "330 1.2 10 1 .3 .1 40 20 2 10 18\n1 10000 0.1\n"
+    )
+    soils = _FakeSoils(
+        domsoil_d={"101": "m1"}, soils_dir=str(root),
+        soils={"m1": _SoilStub(clay=20.0, sand=40.0, fname="src.sol")},
+        ssurgo_domsoil_d={"101": "m1"},
+    )
+    soils.forest_rs_soils = True
+    soils.ksflag = True
+    landuse = _FakeLanduse(
+        domlc_mofe_d={"101": {"1": "x", "2": "y"}},
+        managements={"x": _ManagementSummary("forest"), "y": _ManagementSummary("shrub")},
+    )
+    monkeypatch.setattr(disturbed_module, "Ron", SimpleNamespace(getInstance=lambda wd: object()))
+    monkeypatch.setattr(Disturbed, "soils_instance", property(lambda self: soils))
+    monkeypatch.setattr(Disturbed, "landuse_instance", property(lambda self: landuse))
+    monkeypatch.setattr(Disturbed, "watershed_instance", property(lambda self: _FakeWatershed({"101": 5})))
+    monkeypatch.setattr(disturbed_module, "simple_texture", lambda clay, sand: "loam")
+    monkeypatch.setattr(Disturbed, "land_soil_replacements_d", property(lambda self: {
+        ("loam", "forest"): {"avke": 20}, ("loam", "shrub"): {"avke": 50},
+    }))
+    monkeypatch.setattr(disturbed_module, "_build_disturbed_mofe_soil", lambda _: pytest.fail("legacy worker"))
+    disturbed.modify_mofe_soils()
+    key = soils.domsoil_d["101"]
+    assert key == "hill_101.mofe" and soils.soils[key].area == 5
+    path = root / "hill_101.mofe.soil.yaml"
+    stack = yaml.safe_load(path.read_text())
+    assert stack["frost_and_conductivity_adjustment"]
+    assert [o["specialization"]["surface_ksat_mm_h"] for o in stack["ofes"]] == [20, 50]
+    assert [o["layers"][0]["vertical_ksat_mm_h"] for o in stack["ofes"]] == [10, 10]
+    before = path.read_bytes()
+
+    def fail_after_write():
+        path.write_text("partial")
+        (root / "new.soil.yaml").touch()
+        raise ValueError("test rollback")
+
+    with pytest.raises(ValueError, match="test rollback"):
+        disturbed_module._run_disturbed_soil_transaction(
+            soils, fail_after_write, backup_prefix=".rollback-", logger=soils.logger,
+        )
+    assert path.read_bytes() == before and not (root / "new.soil.yaml").exists()
+
+
+def test_forest_soil_developed_template_keeps_bottom(disturbed_factory, monkeypatch):
+    import os
+    from pathlib import Path
+    import yaml
+    from wepppy.soils.forest_rs import profiles
+
+    executable = os.getenv("TEST_FOREST_SOIL_EXPORTER")
+    if not executable:
+        pytest.skip("Local Forest soil integration requires TEST_FOREST_SOIL_EXPORTER")
+    monkeypatch.setattr(profiles, "_EXPORTER", Path(executable).resolve(strict=True))
+    disturbed, run_dir = disturbed_factory("forest-template")
+    disturbed._sol_ver = 7778.0
+    root = run_dir / "soils"
+    soils = _FakeSoils(domsoil_d={"101": "m1"}, soils_dir=str(root), soils={})
+    soils.forest_rs_soils = True
+    soils.ksflag = True
+    template = (Path(profiles.__file__).resolve().parents[2] / "wepp/management/data"
+                / "UnDisturbed/Developed_Low_Intensity.sol")
+    man = SimpleNamespace(sol_path=str(template), sol_fn=template.name,
+                          disturbed_class="developed low intensity")
+    landuse = SimpleNamespace(domlc_d={"101": "21"}, managements={"21": man})
+    key = disturbed.modify_soil("101", landuse, soils, {})
+    doc = root / f"{key}.soil.yaml"
+    initial = yaml.safe_load(doc.read_text())["ofes"][0]
+    assert initial["specialization"]["land_use"] == man.disturbed_class
+    out = run_dir / "wepp/runs/p1.sol"
+    profiles.prepare([("101",doc,out,50,None,.75,False,None,False,None,False,10,None)])
+    prepared = profiles.batch("inspect", [("101",dict(source=out.read_text(),capacity=10))])
+    assert prepared["101"]["ofes"][0]["bottom_boundary"] == initial["bottom_boundary"]

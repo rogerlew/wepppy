@@ -743,35 +743,37 @@ def prep_multi_ofe_hillslope(
     else:
         copy_input_file(wd, slope_relpath, slope_dst_fn)
 
-    soil_dst_fn = _join(runs_dir, f'p{wepp_id}.sol')
-    with with_input_file_path(
-        wd,
-        f'soils/hill_{topaz_id}.mofe.sol',
-        purpose='wepp-prep-multi-ofe-soils',
-        tolerate_mixed=True,
-        mixed_prefer='archive',
-        allow_materialize_fallback=True,
-    ) as soil_src_fn:
-        preserve_input_format = bool(args[15]) if len(args) > 15 else False
-        soilu = WeppSoilUtil(soil_src_fn, max_horizons=args[18] if len(args) > 18 else 10, **({"preserve_input_format": True} if preserve_input_format else {}))
-        if not preserve_input_format and _soil_has_symbolic_wepp_parameters(soilu):
-            soilu.recompute_wepp_parameters()
-            soilu = soilu.to7778()
-        soilu.modify_initial_sat(initial_sat)
+    # The native producer prepares all soils before the slope/management pool.
+    if len(args) <= 19 or not args[19]:
+        soil_dst_fn = _join(runs_dir, f'p{wepp_id}.sol')
+        with with_input_file_path(
+            wd,
+            f'soils/hill_{topaz_id}.mofe.sol',
+            purpose='wepp-prep-multi-ofe-soils',
+            tolerate_mixed=True,
+            mixed_prefer='archive',
+            allow_materialize_fallback=True,
+        ) as soil_src_fn:
+            preserve_input_format = bool(args[15]) if len(args) > 15 else False
+            soilu = WeppSoilUtil(soil_src_fn, max_horizons=args[18] if len(args) > 18 else 10, **({"preserve_input_format": True} if preserve_input_format else {}))
+            if not preserve_input_format and _soil_has_symbolic_wepp_parameters(soilu):
+                soilu.recompute_wepp_parameters()
+                soilu = soilu.to7778()
+            soilu.modify_initial_sat(initial_sat)
 
-        if kslast is not None:
-            soilu.modify_kslast(kslast, pars=modify_kslast_pars)
+            if kslast is not None:
+                soilu.modify_kslast(kslast, pars=modify_kslast_pars)
 
-        if clip_soils_minimum:
-            soilu.ensure_minimum_soil_depth(clip_soils_minimum_depth)
+            if clip_soils_minimum:
+                soilu.ensure_minimum_soil_depth(clip_soils_minimum_depth)
 
-        if clip_soils:
-            soilu.clip_soil_depth(clip_soils_depth)
+            if clip_soils:
+                soilu.clip_soil_depth(clip_soils_depth)
 
-        anisotropy = args[16] if len(args) > 16 else (None, None)
-        if any(value is not None for value in anisotropy):
-            soilu.modify_anisotropy(*anisotropy, developer_mode=args[17] if len(args) > 17 else False)
-        soilu.write(soil_dst_fn)
+            anisotropy = args[16] if len(args) > 16 else (None, None)
+            if any(value is not None for value in anisotropy):
+                soilu.modify_anisotropy(*anisotropy, developer_mode=args[17] if len(args) > 17 else False)
+            soilu.write(soil_dst_fn)
 
     man_fn = f'hill_{topaz_id}.mofe.man'
     with with_input_file_path(
@@ -2259,6 +2261,14 @@ class Wepp(NoDbBase):
         if not task_args_list:
             self.logger.info('  No multi OFE hillslopes require preparation.')
             return
+
+        from wepppy.soils import forest_rs
+        if forest_rs.selected(soils):
+            from wepppy.nodb.core.soils import SoilsMode
+            from wepppy.soils.forest_rs.profiles import prepare
+            forest_rs.preflight(soils, soils.mode == SoilsMode.Gridded)
+            prepare(task_args_list, multi=True)
+            task_args_list = [(*args, True) for args in task_args_list]
 
         def _run_multi_ofe_pool(prefer_spawn: bool):
             try:

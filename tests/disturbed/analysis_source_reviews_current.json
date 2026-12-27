@@ -1,12 +1,12 @@
 {
   "status": "unchanged_outputs_after_source_review",
-  "date": "2026-12-22",
+  "date": "2026-12-26",
   "provenance_sha256": "8928a034a2dce03ad0efd5b4285407830f92664879019c5ad577b36ceb951220",
   "report_sha256": "31cbd80b8996db905a9bdb4b20666132af8a124c93abbbeebb75a98ba770b947",
   "reviewed_source_deltas": {
     "wepppy/wepp/management/managements.py": {
       "recorded": "c83275c7b2dd5331f991086158b3a2605a056c9431551d388128391872842664",
-      "current": "663e91f3f6ffe647fb0003747e90c03a9bde866b19e935f3f68fd083eb520874"
+      "current": "881736bcc05cab27d64ce60f3b8a88a7495c6800a1ce2c5dbad5e7a1534f3e65"
     },
     "wepppy/wepp/soils/utils/wepp_soil_util.py": {
       "recorded": "367e94103f75d8746f99fb5c440fe84059534d1efb50ec2d3431fcbfb76243ba",
@@ -29,18 +29,20 @@
       "current": "56a22d94be35b1b6e4d798b59972bc69488eadcfcc57818a1c7fde1082ad4d5f"
     }
   },
-  "rationale": "The Armored Bare texture rows and their revised 1 mm/h conductivity do not enter the 96 published cases. The isolated native replay matched all 768 output hashes and reproduced the report. Only the build date comments differed in the 96 generated soils.",
-  "evidence": "tests/disturbed/analysis_source_review_armored_ks.json",
+  "rationale": "Only an exact disturbed-rs selector uses the new map. The existing matrix retained all effective inputs. Build timestamps and checkout roots differ in soil comments. The reference runtime reproduced all 768 output hashes and the published report.",
+  "evidence": "docs/work-packages/20261226_forest_rs_soils/artifacts/matrix.md",
   "raw_evidence": [
     "/workdir/soil-input-capacity-23-evidence/disturbed-matrix-artifacts.jsonl",
     "/home/workdir/wepppy-eu-run-recovery/.wctl-test-runs/retained-esdac-reconciled-final/disturbed_matrix0",
     "/home/workdir/wepppy-wq-timing/.wctl-test-runs/palouse-disturbed-parity/disturbed_matrix0",
     "/home/workdir/wepppy-omni-forest/.wctl-test-runs/disturbed-armored-review/disturbed_matrix0",
-    "/home/workdir/wepppy-snow-toml/.wctl-test-runs/pr872-scratch/tmp/wt-4ry_61u0/disturbed_matrix0"
+    "/home/workdir/wepppy-snow-toml/.wctl-test-runs/pr872-scratch/tmp/wt-4ry_61u0/disturbed_matrix0",
+    "/workdir/scratch/soil-matrix.sjuJZv/matched"
   ],
   "prior_evidence": "docs/work-packages/20261118_soil_input_capacity_23/artifacts/disturbed-parity.json",
   "earlier_source_review_evidence": "docs/work-packages/20261120_eu_run_recovery/artifacts/20261120_disturbed_matrix_parity.json",
   "prior_source_review": "docs/work-packages/20261120_eu_run_recovery/artifacts/20261120_esdac_reconciliation_matrix_parity.json",
   "previous_review_evidence": "docs/work-packages/20261202_palouse_agriculture/artifacts/20261202_disturbed_publication_parity.json",
-  "prior_armored_evidence": "docs/work-packages/20261219_suite_recovery/artifacts/disturbed-parity.json"
+  "prior_armored_evidence": "docs/work-packages/20261219_suite_recovery/artifacts/disturbed-parity.json",
+  "prior_armored_ks_evidence": "tests/disturbed/analysis_source_review_armored_ks.json"
 }

@@ -85,6 +85,7 @@ from deprecated import deprecated
 import duckdb
 
 # wepppy
+from wepppy.soils import forest_rs
 from wepppy.soils.ssurgo.source import SoilDataSource, SoilDataSourceError
 from wepppy.soils.ssurgo.selection import deployment_default, soil_collection as SurgoSoilCollection
 from wepppy.soils.ssurgo import (
@@ -799,6 +800,8 @@ class Soils(NoDbBase):
     # build
     #
     def clean(self) -> None:
+        if forest_rs.selected(self):
+            forest_rs.preflight(self, self.mode == SoilsMode.Gridded)
 
         soils_dir = self.soils_dir
         _clear_directory_preserving_symlink_mount(soils_dir)
@@ -1132,7 +1135,7 @@ class Soils(NoDbBase):
                 cache_db_path=self._prepare_project_surgo_cache(use_statsgo=True),
                 **self._soil_data_source_kwargs(use_statsgo=True),
             )
-            surgo_c.makeWeppSoils(initial_sat=self.initial_sat, ksflag=self.ksflag)
+            forest_rs.build_collection(self, surgo_c, initial_sat=self.initial_sat, ksflag=self.ksflag)
             soils = surgo_c.writeWeppSoils(wd=soils_dir, write_logs=True, max_horizons=self.soil_input_capacity)
             soils = {str(k): v for k, v in soils.items()}
             surgo_c.logInvalidSoils(wd=soils_dir)
@@ -1303,7 +1306,7 @@ class Soils(NoDbBase):
             self._soils_is_vrt = False
             ssurgo_cache_db_path = self._prepare_project_surgo_cache(use_statsgo=False)
             surgo_c = SurgoSoilCollection(mukeys, cache_db_path=ssurgo_cache_db_path, **self._soil_data_source_kwargs())
-            surgo_c.makeWeppSoils(initial_sat=self.initial_sat, ksflag=self.ksflag)
+            forest_rs.build_collection(self, surgo_c, initial_sat=self.initial_sat, ksflag=self.ksflag)
 
             soils = surgo_c.writeWeppSoils(wd=soils_dir, write_logs=True, max_horizons=self.soil_input_capacity)
             soils = {str(k): v for k, v in soils.items()}
@@ -1328,7 +1331,7 @@ class Soils(NoDbBase):
                     cache_db_path=statsgo_cache_db_path,
                     **self._soil_data_source_kwargs(use_statsgo=True),
                 )
-                surgo_c.makeWeppSoils(initial_sat=self.initial_sat, ksflag=self.ksflag)
+                forest_rs.build_collection(self, surgo_c, initial_sat=self.initial_sat, ksflag=self.ksflag)
                 soils = surgo_c.writeWeppSoils(wd=soils_dir, write_logs=True, max_horizons=self.soil_input_capacity)
                 soils = {str(k): v for k, v in soils.items()}
                 surgo_c.logInvalidSoils(wd=soils_dir)
@@ -1349,6 +1352,8 @@ class Soils(NoDbBase):
         esdac_subsoil_defaults: Mapping[str, object] | None = None,
     ) -> None:
         mode = self.mode if admitted_soil_mode is None else SoilsMode(admitted_soil_mode)
+        if forest_rs.selected(self):
+            forest_rs.preflight(self, mode == SoilsMode.Gridded)
         if esdac_subsoil_defaults is not None and not self.uses_esdac(mode):
             raise ValueError("The admitted ESDAC profile requires a gridded ESDAC build.")
         upload_policy = single_input_uploads_enabled(self)
@@ -1691,6 +1696,10 @@ class Soils(NoDbBase):
         self.trigger(TriggerEvents.SOILS_BUILD_COMPLETE)
 
     @property
+    def forest_rs_soils(self) -> bool:
+        return forest_rs.configured(self)
+
+    @property
     def soil_input_capacity(self) -> int:
         """Current selected executable's validated input-horizon capacity."""
         from wepp_runner.wepp_binary_capabilities import get_soil_input_capacity
@@ -1769,7 +1778,7 @@ class Soils(NoDbBase):
                 cache_db_path=self._prepare_project_surgo_cache(use_statsgo=False),
                 **self._soil_data_source_kwargs(),
             )
-            surgo_c.makeWeppSoils(initial_sat=self.initial_sat, ksflag=self.ksflag)
+            forest_rs.build_collection(self, surgo_c, initial_sat=self.initial_sat, ksflag=self.ksflag)
             surgo_c.logInvalidSoils(wd=soils_dir)
 
             assert surgo_c.weppSoils[mukey].valid()
@@ -2037,7 +2046,8 @@ class Soils(NoDbBase):
                 cache_db_path=self._prepare_project_surgo_cache(use_statsgo=False),
                 **self._soil_data_source_kwargs(),
             )
-            candidate_collection.makeWeppSoils(
+            forest_rs.build_collection(
+                self, candidate_collection,
                 initial_sat=self.initial_sat,
                 ksflag=self.ksflag,
                 logger=self.logger,
@@ -2268,7 +2278,7 @@ class Soils(NoDbBase):
                     cache_db_path=self._prepare_project_surgo_cache(use_statsgo=False),
                     **self._soil_data_source_kwargs(),
                 )
-                surgo_c.makeWeppSoils(initial_sat=self.initial_sat, ksflag=self.ksflag, logger=self.logger,
+                forest_rs.build_collection(self, surgo_c, initial_sat=self.initial_sat, ksflag=self.ksflag, logger=self.logger,
                                       max_workers=max_workers)
 
                 soils = surgo_c.writeWeppSoils(wd=soils_dir, write_logs=True, max_horizons=self.soil_input_capacity)
