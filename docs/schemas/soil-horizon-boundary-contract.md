@@ -82,3 +82,7 @@ Compatibility plan: keep old keyword defaults and historical binaries; add only
 an optional integer sidecar field and keyword capacity arguments. No NoDb data
 migration. Verify raw/prepared/consumed counts and depth/property tokens with
 Puaulu and Zepol, matching role binaries and fresh output. See ADR-0150.
+
+## Forest-RS generated V7778 exception
+
+Only the opt-in [Forest-RS producer](forest-rs-soil-producer-contract.md) delegates resolution and final serialization to Forest-RS. Python retains the source writer, mapped controls and eligibility checks. Forest-RS replicates the 200 mm material split, applies anisotropy by final bottom depth after depth changes and stops at the existing layer on an exact clip. A repeated depth would violate the Forest reader. Enforce the paired input capacity after splitting. All other producers retain their existing clipping, ownership and serialization rules.
