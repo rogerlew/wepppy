@@ -25,6 +25,12 @@ Use the [private build instructions](artifacts/evidence.md) first. The [96-case 
 
 During development, an initial local suite needed its LFS database fixtures and Redis. An overlapping run imported an earlier version of the adapter before its caller changed. The subsequent clean runs use the complete code. The exception inventory retains the same three soil pool handlers with corrected line numbers. The worktree stubtest passed from a neutral directory with the candidate on PYTHONPATH.
 
+## PR 897 preset registration
+
+The [first CI baseline](https://github.com/rogerlew/wepppy/actions/runs/52036974039) stopped in a climate route because every named preset requires an explicit snapshot policy. Missing disturbed-rs blocked resolution for all presets. Register it with the same durable overrides as disturbed-mofe. A regression checks that snapshots preserve the producer, management mapping, KSFlag, frost and binary selection.
+
+The isolated development environment passed 140 tests across test_project_config_preset_snapshot.py, test_project_config_serialization.py, test_locale_capability_authority.py and test_forest_rs.py. All 29 tests in tests/microservices/test_rq_engine_climate_routes.py passed with the pinned python-multipart and comrak-ext packages in a private import directory.
+
 ## Next decision
 
 Review the candidate without changing production presets or installing artifacts. The implementation requires an approved build of the companion and the API 1 extension before the preset can run outside the isolated development environment. Keep deployment identity, live job and broader test gates open. Leave scientific adoption and additional calibration for a separate decision.

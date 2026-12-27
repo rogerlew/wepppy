@@ -173,6 +173,10 @@ id = "disturbed-mofe"
 overrides = ["general.dem_db", "unitizer.is_english", "watershed.delineation_backend", "nodb.apply_nodir"]
 
 [[presets]]
+id = "disturbed-rs"
+overrides = ["general.dem_db", "unitizer.is_english", "watershed.delineation_backend", "nodb.apply_nodir"]
+
+[[presets]]
 id = "disturbed-tree-observed"
 overrides = ["general.dem_db", "unitizer.is_english", "watershed.delineation_backend", "nodb.apply_nodir"]
 
