@@ -1,6 +1,6 @@
 # Native soil preparation for Forest-RS
 
-26 December 2026. Local opt-in design approved for implementation. Conformance pending.
+28 December 2026. Opt-in producer. See the [bottom conductivity decision](../adrs/ADR-0194-forest-survey-bottom-conductivity.md).
 
 ## Selection and scope
 
@@ -10,9 +10,25 @@ Use the explicit project-owned [soils] producer setting forest_rs for generated 
 
 WEPPpy owns data acquisition, source identity, cache selection, policy and fallback orchestration, management matching, process lifecycle, task identities, paths, locks, publication and reports. Give wepppyo3.forest_soils bounded batches of values, generated base profiles and inspection requests. Release the GIL for native work. Do not spawn Python mutation workers around the native call. Never persist a native object or consult ambient settings. Return keyed values or an actionable error before publishing a failed batch. Validate identity, scope, capacity, finite values and resulting layer order at their owning boundaries.
 
-Use the same selected SSURGO component and retained horizons, fallback decisions and hydraulic and erosion parameters as the generated V7778 path. Preserve the source's whole-soil retention evidence separately from prepared compatibility inputs. Rosetta and existing scientific fallback estimators may supply missing properties. Preserve the 200 mm internal boundary and existing bottom rounding. Do not adjust model depth or porosity. Keep the current Forest executable on .sol. Produce self-contained, versioned YAML with named units and ordered OFEs. The operator selected Forest-RS resolution and compatibility export. Never claim prepared retention is survey whole-soil water. The installed runner continues to use the export until a paired release supports direct YAML.
+Use the same selected SSURGO component and retained horizons, fallback decisions and hydraulic and erosion parameters as the generated V7778 path except for the survey bottom conductivity below. Preserve the source's whole-soil retention evidence separately from prepared compatibility inputs. Rosetta and existing scientific fallback estimators may supply missing properties. Preserve the 200 mm internal boundary and existing bottom rounding. Do not adjust model depth or porosity. Keep the current Forest executable on .sol. Produce self-contained, versioned YAML with named units and ordered OFEs. The operator selected Forest-RS resolution and compatibility export. Never claim prepared retention is survey whole-soil water. The installed runner continues to use the export until a paired release supports direct YAML.
 
 Use existing disturbed lookup and task identity for single and multiple OFEs. Apply literal and relative changes, surface conductivity, organic matter and density rules, erodibility, restrictive boundary and configured retention recomputation in existing order. Preserve source immutability, ordered stack, actual KSFlag and one summary per existing key. Respect current saturation, kslast, minimum depth, clipping and anisotropy order in final preparation. Keep the non-soil work of mixed workers.
+
+## Forest-RS survey bottom conductivity
+
+When generating the V7778 base, use the native selector's restriction index
+to distinguish a mapped contact from a missing one. If the index is present,
+convert its selected bed K from micrometers per second to mm/h by multiplying
+by 3.6, including when K is zero. Otherwise write 0.10 mm/h. Keep the enabled
+10,000 mm boundary and five-decimal serialization. This value seeds
+`ofes[].bottom_boundary.conductivity_mm_h`. Specialization and explicit
+preparation settings still take precedence. Do not infer or rescale the
+conductivity on import, export or reload.
+
+This policy applies only to new Forest-RS survey bases. Regenerate the
+base, Disturbed profiles, stacks and run inputs to apply it to an existing
+project. Existing YAML, uploaded soils, urban and water templates, legacy
+SSURGO and agricultural generation keep their previous behavior.
 
 ## Compatibility
 

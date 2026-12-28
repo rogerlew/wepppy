@@ -40,3 +40,45 @@ The host Python 3.12.3 environment imports from the local wepppyo3 release. Fore
 ## Next decision
 
 The development extension is available. Production and CI images keep their prior dependency pins. Forest-RS 962f6446 remains a local companion build. Qualify that executable, the paired image dependencies and live jobs before enabling the preset in a release. Leave scientific adoption and additional calibration for a separate decision.
+
+## December 28 survey bottom check
+
+[ADR-0194](../../adrs/ADR-0194-forest-survey-bottom-conductivity.md)
+applies one rule to generated Forest-RS survey bases. Use the selected
+conductivity converted to mm/h when a restriction exists, including zero.
+Use 0.10 mm/h only when the index is absent. There is no new run setting.
+This supersedes footer parity with the legacy writer for new survey bases.
+Use the pinned revisions for the December 26 comparisons.
+
+Run the [boundary check](artifacts/check_bottom.py) from the WEPPpy
+worktree with the native API 1 installed and a local Forest-RS exporter.
+
+```bash
+export PYTHONPATH="$PWD"
+export TEST_FOREST_SOIL_EXPORTER=/workdir/wepp-forest-rs/target/release/wepp-forest-rs
+py=/workdir/wepppy/.venv/bin/python
+"$py" -B docs/work-packages/20261226_forest_rs_soils/artifacts/check_bottom.py \
+    "$TEST_FOREST_SOIL_EXPORTER" /wc1/runs/gr/graceful-ratification \
+    /wc1/runs/wa/warming-championship
+"$py" -m pytest -q tests/soils tests/nodb/mods/disturbed/test_modify_soils_mofe.py
+```
+
+In scratch copies of both survey caches, 94 Blackwood and 27 Cedar
+sources retained the same profile bodies. Three canned profiles stayed
+unchanged. The 92 Blackwood and 26 Cedar survey bases each passed a
+two-OFE Disturbed preparation with surface conductivity 60 mm/h.
+Read back all 118 prepared YAML and V7778 pairs and verify their digest
+bindings. The fallback applied to 41 Blackwood and 26 Cedar source keys.
+These counts include unused source keys. They are not basin area weights.
+
+Five of the six new cases failed with the previous writer. All 14
+serialization tests passed under the isolated Python profile. The source
+and export tests verify input propagation only. No watershed performance
+claim follows from the D7a1 survey run, whose fallback was 0.01 mm/h.
+
+The host soil and Disturbed MOFE tests gave 307 passes and five skips
+with one unrelated raster failure. After restoring and checksum-checking
+the two Tenerife Git LFS rasters, all 29 Tenerife, serialization and
+Forest-RS tests passed on rerun. The broad wctl container could not
+start tests without browser dependencies, both parser binaries and
+provenance, and comrak. No installation, deployment or model rerun.

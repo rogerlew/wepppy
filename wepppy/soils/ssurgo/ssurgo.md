@@ -420,7 +420,7 @@ slflag  ui_bdrkth  kslast
 
 slflag: native lower-boundary flag; current non-AG writer emits 1 even when no restrictive horizon is detected
 ui_bdrkth: 10000 mm (imposed lower-layer thickness, not observed depth to bedrock)
-kslast: current non-AG rule writes 0.01 if no restrictive layer; otherwise writes (res_lyr_ksat_um_s * 3.6) / 1000 in mm/h
+kslast: legacy non-AG rule writes 0.01 if no restrictive layer; otherwise writes (res_lyr_ksat_um_s * 3.6) / 1000 in mm/h
 ```
 
 **Current implementation note (code at commit `569a1a291`, 2026-05-22):**
@@ -444,6 +444,8 @@ The historical behavior in `ssurgo.py` has changed multiple times; key milestone
 | 2023-04-24 | `cdf7339069d7` (mirror: `591a2e2b78d4`) | Major rewrite of line-6 defaults: `ag=True` now also short-circuits 7778 output; no restrictive layer now writes constant `0.01`; restrictive layer writes `(self.res_lyr_ksat * 3.6) / 1000.0`. |
 | 2023-05-26 | `e6a3e27c06f2` (mirror: `434095e33c47`) | Parentheses fix only: `((self.res_lyr_ksat * 3.6) / 1000.0)` for explicit evaluation order. |
 | 2026-05-22 | `569a1a29124c` | Unit-audit comments added (`ksat_r` tracked as `um/s`, WEPP output in `mm/h`), with behavior retained (`0.01` default and `/1000` restrictive-layer rule). |
+| 2026-12-28 | `0ec9a204cd1a` | Only the opt-in Forest-RS V7778 producer uses `res_lyr_ksat * 3.6` when mapped, including zero, or 0.10 mm/h when no restriction is mapped. Legacy generation is unchanged. See [ADR-0194](../../../docs/adrs/ADR-0194-forest-survey-bottom-conductivity.md). |
+
 
 **Purpose:** Restrictive layers limit drainage depth and promote lateral subsurface flow, affecting hydrograph shape and baseflow.
 
