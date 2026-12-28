@@ -338,6 +338,15 @@ Pin the production Compose build in `docker/Dockerfile` to the same native commi
 
 The isolated CI image also pins `WEPPPYO3_REF` in `docker/Dockerfile.test` so the baseline exercises the same interchange release as publication. Update both pins together.
 
+The current [WEPPpyo3 release](https://github.com/wepp-in-the-woods/wepppyo3/commit/190f86abd66cc798b5f8272f41c6321be372f23e)
+pins Linux CPython 3.12 interchange SHA-256
+`1b29710a35a14aee9fd415b2d12c9199f9b6815ac0ad82b48832b04d4be7ae63`.
+It adds separate HBP 3.0 recharge readers for files and bytes. The daily PASS reader
+continues to reject 3.0. Installing this reader leaves the solver and routing profile unchanged.
+Keep the production, test and common image revisions paired with the startup digest.
+
+Previous release history follows.
+
 [WEPPpyo3 PR #8](https://github.com/wepp-in-the-woods/wepppyo3/pull/8) merged as
 `66df10ff2c2b59e293d6425c740d87fc44e34a2a` with Linux CPython 3.12 interchange SHA-256
 `e0f31c94583ab0cbae81f3c3f13e004b8834843716c92310f8fd4a93afc18cc0`.
