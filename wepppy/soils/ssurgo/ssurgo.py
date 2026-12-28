@@ -1535,6 +1535,18 @@ Any comments:
         with open(fname, "w") as fp:
             fp.write(txt)
 
+    def _v7778_bottom_conductivity_mm_h(self) -> float:
+        """Legacy SSURGO bedrock proxy. Forest-RS supplies its own policy."""
+        # Maintainer contract:
+        # If this kslast parameterization changes, update
+        # `wepppy/soils/ssurgo/ssurgo.md` under
+        # "Historical `kslast` Parameterization (Git Record)" and include
+        # the ssurgo.py commit SHA that introduced the change.
+        # Commit ssurgo.py first, then edit ssurgo.md to record that SHA.
+        if self.res_lyr_i is None:
+            return 0.01
+        return (self.res_lyr_ksat * 3.6) / 1000.0
+
     def build_file_contents(self, ag=False, *, max_horizons=10):
         assert self.valid()
 
@@ -1626,21 +1638,10 @@ Any comments:
             s.append("\t" + s2)
             depth = 0.0
 
-        # Maintainer contract:
-        # If this kslast parameterization changes, update
-        # `wepppy/soils/ssurgo/ssurgo.md` under
-        # "Historical `kslast` Parameterization (Git Record)" and include
-        # the ssurgo.py commit SHA that introduced the change.
-        # Commit ssurgo.py first, then edit ssurgo.md to record that SHA.
         if ag:
             s.append("0 0 0.000000 0.000000")
-        elif self.res_lyr_i is None:
-            # WEPP soil-file kslast units are mm/h.
-            s.append("1 10000.0 %0.5f" % 0.01)
         else:
-            res_lyr_ksat_mm_h = self.res_lyr_ksat * 3.6  # um/s -> mm/h
-            # Legacy heuristic: downscale restrictive-layer ksat by 1000 for bedrock proxy.
-            s.append("1 10000.0 %0.5f" % (res_lyr_ksat_mm_h / 1000.0))
+            s.append("1 10000.0 %0.5f" % self._v7778_bottom_conductivity_mm_h())
 
         if getattr(self, "retention_policy", None) is not None:
             s[0] = s[0].replace("7778\n", "7778\n# WEPPPY_RETENTION_POLICY=" + self.retention_policy + "\n", 1)

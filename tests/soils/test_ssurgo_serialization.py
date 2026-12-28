@@ -4,6 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 
+from wepppy.soils.forest_rs.survey import _Generated
 from wepppy.soils.ssurgo.ssurgo import WeppSoil
 from wepppy.wepp.soils.utils import WeppSoilUtil
 
@@ -31,8 +32,8 @@ def _fake_horizon(texture: str = "GRX-COS") -> SimpleNamespace:
     )
 
 
-def _fake_wepp_soil(muname: str) -> WeppSoil:
-    soil = WeppSoil.__new__(WeppSoil)
+def _fake_wepp_soil(muname: str, cls=WeppSoil) -> WeppSoil:
+    soil = cls.__new__(cls)
     soil.mukey = 0
     soil.log = []
     soil.description = "# test soil"
@@ -109,3 +110,29 @@ def test_canned_ssurgo_profiles_keep_their_material_and_total_depth(method, expe
     if horizons:
         assert horizons[0][1:] == horizons[1][1:]
     assert ensure_200mm_boundary(text) == text
+
+
+@pytest.mark.parametrize(
+    "survey_um_s,forest_mm_h,legacy_mm_h",
+    [
+        (None, "0.10000", "0.01000"),
+        (0.0, "0.00000", "0.00000"),
+        (0.0005, "0.00180", "0.00000"),
+        (0.05, "0.18000", "0.00018"),
+        (0.21, "0.75600", "0.00076"),
+        (0.5, "1.80000", "0.00180"),
+    ],
+)
+def test_survey_bottom_conductivity(survey_um_s, forest_mm_h, legacy_mm_h):
+    bodies = []
+    for cls, expected in ((_Generated, forest_mm_h), (WeppSoil, legacy_mm_h)):
+        soil = _fake_wepp_soil("Forest", cls)
+        if survey_um_s is not None:
+            soil.horizons.append(_fake_horizon())
+            soil.horizons_mask.append(0)
+            soil.res_lyr_i = 1
+            soil.res_lyr_ksat = survey_um_s
+        *body, footer = soil.build_file_contents().splitlines()
+        assert footer.split() == ["1", "10000.0", expected]
+        bodies.append(body)
+    assert bodies[0] == bodies[1]

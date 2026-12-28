@@ -98,6 +98,12 @@ class _Generated(ssurgo.WeppSoil):
             },
         )
 
+    def _v7778_bottom_conductivity_mm_h(self) -> float:
+        """ADR-0194. Convert mapped survey K from µm/s, including measured zero."""
+        if self.res_lyr_i is None:
+            return 0.10
+        return self.res_lyr_ksat * 3.6
+
     def build(self):
         view = self.ssurgo_c
         components = view.get_components(self.mukey)
