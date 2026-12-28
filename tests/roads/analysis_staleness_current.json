@@ -36,6 +36,10 @@
       "recorded": null,
       "current": "2d46ff5d92d95829b30bc1af0a903b3e4843a8c0853054136ec35088cdc77a85"
     },
+    "wepp_runner/forest_recharge.py": {
+      "recorded": null,
+      "current": "2b084da4b89b79a6ed28621b7835c25c294aa174a94aa9bbbcd15216b12f2519"
+    },
     "wepp_runner/forest_release.py": {
       "recorded": null,
       "current": "0b5e056cb4ed40cf7f6f8d911b22b0d8179562b36f0610249647554e4ee7e69c"
@@ -1066,6 +1070,21 @@
         }
       },
       "evidence": "All 516 profiles passed. Every management file and all 1,032 template hashes matched. The reference runtime reproduced all 3,612 output hashes. Of 2,580 prepared inputs, 372 soil hashes differed as in the prior review. See docs/work-packages/20261226_forest_rs_soils/artifacts/matrix.md."
+    },
+    {
+      "date": "2026-12-28",
+      "commit": "5ce71d8f83fec338d4607bb51cf0827c6f3c3c24",
+      "scope": "The GW3 recharge reader has no production caller. Roads still uses wepp_260409 and the legacy PASS reader. Historical full-project routing remains stale.",
+      "changes": {
+        "wepp_runner/forest_recharge.py": {
+          "previous_reviewed": null,
+          "current_review": {
+            "recorded": null,
+            "current": "2b084da4b89b79a6ed28621b7835c25c294aa174a94aa9bbbcd15216b12f2519"
+          }
+        }
+      },
+      "evidence": "Replayed all 516 fixed profiles with wepppyo3 190f86a. All 3,612 native output hashes and 1,032 template hashes matched the publication. Only 372 of 2,580 input hashes differed, all soils. All 516 generated soils matched the retained Forest soils replay documented in docs/work-packages/20261226_forest_rs_soils/artifacts/matrix.md."
     }
   ]
 }
