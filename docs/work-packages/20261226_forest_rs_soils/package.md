@@ -2,6 +2,18 @@
 
 26 December 2026 · Opt-in candidate in [PR 897](https://github.com/rogerlew/wepppy/pull/897) · [Tracker](tracker.md) · [Contract](../../schemas/forest-rs-soil-producer-contract.md) · [Evidence](artifacts/evidence.md)
 
+## December 28 conductivity amendment
+
+[ADR-0194](../../adrs/ADR-0194-forest-survey-bottom-conductivity.md)
+changes the base conductivity for newly generated Forest-RS survey soils.
+A mapped contact uses the survey value converted to mm/h. An unmapped
+contact uses 0.10 mm/h. Existing bases retain their saved conductivity
+until regenerated. Explicit overrides still take precedence. See the
+[updated contract](../../schemas/forest-rs-soil-producer-contract.md#forest-rs-survey-bottom-conductivity)
+and [cached profile checks](tracker.md#december-28-survey-bottom-check).
+The original source parity and full-history results below apply to their
+recorded revisions.
+
 ## What to review
 
 Keep each OFE's base properties intact. Change its `specialization` object to change treatment. Remove the object to recover untreated conditions. Forest-RS applies the changes once, whether reading the document directly or exporting V7778 for the installed WEPPpy runner. A hillslope can use the same base under multiple treatments.
