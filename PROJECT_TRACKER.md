@@ -1,3 +1,5 @@
+Verified locally 2026-12-28 UTC — [GW3 recharge reader and generation checks](docs/work-packages/20261228_gw3/package.md). Production integration deferred.
+
 Verified locally — [Private Markdown conversion](docs/work-packages/20261226_local_md_html/package.md).
 
 Closed 2026-12-26 UTC — [gridMET temperature ordering](docs/work-packages/20261225_gridmet_temperature_ordering/package.md). [PR #894](https://github.com/rogerlew/wepppy/pull/894) merged. Verified both CLIGEN routes and 6,210 days of WEPP output. No deployment.
