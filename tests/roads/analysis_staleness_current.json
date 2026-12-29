@@ -32,17 +32,29 @@
       "recorded": null,
       "current": "6a8e9ed608c2d172cb8cd53ce18b3a3b927c153b4eb75a0a90ed12d57827c72d"
     },
+    "wepp_runner/channel_soil.py": {
+      "recorded": null,
+      "current": "60e2efddc0e54d623a1deccbfc405bb6380ecb1c2754ee9862c831c2e937b024"
+    },
     "wepp_runner/forest_controls.py": {
       "recorded": null,
       "current": "2d46ff5d92d95829b30bc1af0a903b3e4843a8c0853054136ec35088cdc77a85"
     },
+    "wepp_runner/forest_groundwater.py": {
+      "recorded": null,
+      "current": "ef34facbe78395914b20519958f68738e378ca81c66bd356c39ab87e259cc120"
+    },
     "wepp_runner/forest_recharge.py": {
       "recorded": null,
-      "current": "2b084da4b89b79a6ed28621b7835c25c294aa174a94aa9bbbcd15216b12f2519"
+      "current": "ef16fafd3422b3697f4891b61cf578ecbeb02da73266d5f74ebbf022338b4eb4"
     },
     "wepp_runner/forest_release.py": {
       "recorded": null,
       "current": "0b5e056cb4ed40cf7f6f8d911b22b0d8179562b36f0610249647554e4ee7e69c"
+    },
+    "wepp_runner/groundwater_reports.py": {
+      "recorded": null,
+      "current": "68421245746ab530d74b8973bd83852c9d774056ffc0b7108a6058f41a5f21d4"
     },
     "wepp_runner/pollutant_tables.py": {
       "recorded": null,
@@ -1085,6 +1097,45 @@
         }
       },
       "evidence": "Replayed all 516 fixed profiles with wepppyo3 190f86a. All 3,612 native output hashes and 1,032 template hashes matched the publication. Only 372 of 2,580 input hashes differed, all soils. All 516 generated soils matched the retained Forest soils replay documented in docs/work-packages/20261226_forest_rs_soils/artifacts/matrix.md."
+    },
+    {
+      "date": "2026-12-28",
+      "commit": "a38cd7feeaed24632908eaee8368eafd7bfae35f",
+      "scope": "GW7 stages recharge passes and groundwater reports in private prepared Forest projects. The shared 7778 renderer retains the generated legacy bed. Fixed Roads profiles still run wepp_260409 and legacy PASS. Historical full-project routing remains stale.",
+      "changes": {
+        "wepp_runner/channel_soil.py": {
+          "previous_reviewed": null,
+          "current_review": {
+            "recorded": null,
+            "current": "60e2efddc0e54d623a1deccbfc405bb6380ecb1c2754ee9862c831c2e937b024"
+          }
+        },
+        "wepp_runner/forest_groundwater.py": {
+          "previous_reviewed": null,
+          "current_review": {
+            "recorded": null,
+            "current": "ef34facbe78395914b20519958f68738e378ca81c66bd356c39ab87e259cc120"
+          }
+        },
+        "wepp_runner/forest_recharge.py": {
+          "previous_reviewed": {
+            "recorded": null,
+            "current": "2b084da4b89b79a6ed28621b7835c25c294aa174a94aa9bbbcd15216b12f2519"
+          },
+          "current_review": {
+            "recorded": null,
+            "current": "ef16fafd3422b3697f4891b61cf578ecbeb02da73266d5f74ebbf022338b4eb4"
+          }
+        },
+        "wepp_runner/groundwater_reports.py": {
+          "previous_reviewed": null,
+          "current_review": {
+            "recorded": null,
+            "current": "68421245746ab530d74b8973bd83852c9d774056ffc0b7108a6058f41a5f21d4"
+          }
+        }
+      },
+      "evidence": "All 516 fixed profiles ran with wepppyo3 190f86a. The analyzer reproduced 516 summaries and management readbacks, 3,612 output hashes and 1,032 template hashes. The only changes among 2,580 prepared inputs were 372 soils. All 516 soil hashes matched the retained reference replay in docs/work-packages/20261226_forest_rs_soils/artifacts/matrix.md."
     }
   ]
 }
