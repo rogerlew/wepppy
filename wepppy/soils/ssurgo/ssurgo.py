@@ -44,7 +44,7 @@ from collections import OrderedDict
 import jsonpickle
 import sqlite3
 
-from rosetta import Rosetta2, Rosetta3
+from rosetta_ptf import Rosetta2, Rosetta3
 
 from concurrent.futures import ProcessPoolExecutor, wait, FIRST_COMPLETED
 

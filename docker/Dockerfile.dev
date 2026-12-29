@@ -98,7 +98,7 @@ ARG DOCKER_CLI_SHA256=94e8261e6e566c719973a81b22906d7b0a2655440b83fca0ea9c262154
 ARG WBT_REPO=https://github.com/rogerlew/weppcloud-wbt.git
 ARG WBT_REF=master
 ARG WEPPPYO3_REPO=https://github.com/wepp-in-the-woods/wepppyo3.git
-ARG WEPPPYO3_REF=main
+ARG WEPPPYO3_REF=9a3b669cb6fda8afb36c900f1d3eba4262f4236c
 RUN curl -fsSL "https://download.docker.com/linux/static/stable/x86_64/docker-cli_${DOCKER_CLI_VERSION}.tgz" -o /tmp/docker-cli.tgz && \
     echo "${DOCKER_CLI_SHA256}  /tmp/docker-cli.tgz" | sha256sum -c - && \
     tar -xzf /tmp/docker-cli.tgz -C /usr/local/bin --strip-components=1 bin/docker && \
@@ -168,14 +168,6 @@ RUN SITE_PACKAGES="$(/opt/venv/bin/python -c 'import site, sys; sys.stdout.write
     printf '/workdir/weppcloud2/\n' > "${SITE_PACKAGES}/weppcloud2.pth" && \
     printf '/workdir/weppcloud-wbt/WBT/\n/opt/vendor/weppcloud-wbt/WBT/\n' > "${SITE_PACKAGES}/wbt.pth" && \
     printf '/workdir/wepppyo3/release/linux/py312/\n/opt/vendor/wepppyo3/release/linux/py312/\n' > "${SITE_PACKAGES}/wepppyo3.pth"
-    
-# Vendor Rosetta directly from GitHub into site-packages, including LFS assets.
-RUN SITE_PACKAGES="$(/opt/venv/bin/python -c 'import site, sys; sys.stdout.write(site.getsitepackages()[0])')" && \
-    git clone --depth=1 https://github.com/rogerlew/rosetta /tmp/rosetta && \
-    cd /tmp/rosetta && \
-    git lfs pull && \
-    rm -rf .git && \
-    mv /tmp/rosetta "${SITE_PACKAGES}/rosetta"
 
 # Quarto CLI for PATH-CE HTML report rendering (in-worker; ADR-0023 / D1).
 # Kernelspec registration lets Quarto's jupyter engine resolve `python3`.

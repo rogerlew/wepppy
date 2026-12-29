@@ -743,11 +743,11 @@ def _upper_bound(alpha: float, trials: int) -> float | None:
 
 def _ensure_rosetta3_available() -> None:
     try:
-        from rosetta import Rosetta3
+        from rosetta_ptf import Rosetta3
     except (ModuleNotFoundError, ImportError) as exc:
         raise RuntimeError(
             "Rosetta3 dependency unavailable. "
-            "Install vendored rosetta in host .venv before running campaign generation."
+            "Install rosetta-ptf in host .venv before running campaign generation."
         ) from exc
     _ = Rosetta3
 

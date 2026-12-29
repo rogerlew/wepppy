@@ -198,7 +198,7 @@ manifest digest. Consumers must pin `ghcr.io/<owner>/wepppy@sha256:<digest>`;
 the commit tag is provenance metadata, not a deployment pin.
 
 The Dockerfile keeps its existing branch/tag defaults for normal Compose
-builds, but exposes base-image, uv-installer, Rosetta, and sibling-repository
+builds, but exposes base-image, uv-installer and sibling-repository
 build arguments. The publication workflow supplies immutable base digests,
 versioned installer URL, and full Git SHAs through those arguments. This does
 not change any production Compose default. Review the exact current pins and
@@ -338,12 +338,24 @@ Pin the production Compose build in `docker/Dockerfile` to the same native commi
 
 The isolated CI image also pins `WEPPPYO3_REF` in `docker/Dockerfile.test` so the baseline exercises the same interchange release as publication. Update both pins together.
 
-The current [WEPPpyo3 release](https://github.com/wepp-in-the-woods/wepppyo3/commit/190f86abd66cc798b5f8272f41c6321be372f23e)
+The current [WEPPpyo3 release](https://github.com/wepp-in-the-woods/wepppyo3/commit/9a3b669cb6fda8afb36c900f1d3eba4262f4236c)
 pins Linux CPython 3.12 interchange SHA-256
 `1b29710a35a14aee9fd415b2d12c9199f9b6815ac0ad82b48832b04d4be7ae63`.
 It adds separate HBP 3.0 recharge readers for files and bytes. The daily PASS reader
 continues to reject 3.0. Installing this reader leaves the solver and routing profile unchanged.
 Keep the production, test and common image revisions paired with the startup digest.
+
+### Rosetta installation
+
+Production, development, host setup and the CI extension use the
+`rosetta-ptf==0.1.0` requirement. Rebuild existing images or rerun
+`scripts/setup_host_venv.sh` for a host environment. The Python import
+is `rosetta_ptf`. No Rosetta checkout or LFS database is required.
+Development mounts and host paths take priority over the image copy of
+wepppyo3. Update the mounted py312 package to the paired revision above.
+From the active environment run
+`python -c "from wepppy.soils.forest_rs import kernel; print(kernel().ROSETTA_PTF_VERSION)"`.
+Expect `0.1.0`. See the [survey contract](../docs/schemas/forest-rs-soil-producer-contract.md#native-rosetta-estimates).
 
 Previous release history follows.
 
@@ -504,7 +516,7 @@ for the API, source provenance, freshness failures and recovery.
 
 `wctl` is the supported wrapper for `docker compose` (see `wctl/install.sh`). It merges `docker/defaults.env` plus optional `docker/.env` + host overrides, escapes `$` for Compose interpolation, and sets `WEPPPY_ENV_FILE` for `env_file:` wiring.
 
-The production and development images build the Git LFS Debian package and Quarto’s esbuild client in isolated Go stages. When updating the tooling, verify the real Rosetta LFS objects, Git LFS built-in help, and the PATH report. The Git LFS builder checks the reviewed go.mod and go.sum. [Component qualification](../docs/work-packages/20261123_production_grype_remediation/artifacts/20261123_git_lfs_build.md)
+The production and development images build the Git LFS Debian package and Quarto’s esbuild client in isolated Go stages. When updating the tooling, verify Git LFS built-in help and the PATH report. The Git LFS builder checks the reviewed go.mod and go.sum. [Component qualification](../docs/work-packages/20261123_production_grype_remediation/artifacts/20261123_git_lfs_build.md)
 
 The common image installs a SHA-256-verified Docker CLI for the WEPPcloudR renderer. When updating its version, update the upstream CLI-only archive checksum in both Dockerfiles and verify a DEVAL render through the new client.
 

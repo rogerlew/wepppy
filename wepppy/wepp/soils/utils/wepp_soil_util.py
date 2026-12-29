@@ -136,7 +136,7 @@ def _parse_disturbed_bd_override(raw_bd: Any) -> Optional[float]:
 
 def _compute_rosetta_wp_fc(horizon: Dict[str, Any]) -> tuple[float, float]:
     """Compute wp/fc from Rosetta3 using top-horizon texture and bulk density."""
-    from rosetta import Rosetta3
+    from rosetta_ptf import Rosetta3
 
     clay = horizon.get("clay")
     sand = horizon.get("sand")
@@ -193,11 +193,11 @@ def _require_rosetta3_for_serialization(datver: float):
     if datver < 9002.0:
         return None
     try:
-        from rosetta import Rosetta3
+        from rosetta_ptf import Rosetta3
     except (ModuleNotFoundError, ImportError) as exc:
         raise RuntimeError(
             "Rosetta3 is required for datver>=9002 soil serialization; "
-            "install the vendored rosetta dependency."
+            "install rosetta-ptf."
         ) from exc
     return Rosetta3()
 
@@ -558,7 +558,7 @@ class WeppSoilUtil(object):
 
     def to7778(self, hostname: str = '') -> 'WeppSoilUtil':
         """Return a migrated copy in WEPP 7778 soil format."""
-        from rosetta import Rosetta2, Rosetta3
+        from rosetta_ptf import Rosetta2, Rosetta3
 
         r2 = Rosetta2()
         r3 = Rosetta3()

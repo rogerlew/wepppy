@@ -31,6 +31,8 @@ def kernel():
         ) from exc
     if getattr(forest_soils, "API_VERSION", None) != 1:
         raise RuntimeError("Expected wepppyo3.forest_soils API 1")
+    if getattr(forest_soils, "ROSETTA_PTF_VERSION", None) != "0.1.0":
+        raise RuntimeError("Install wepppyo3.forest_soils with native rosetta-ptf 0.1.0")
     return forest_soils
 
 

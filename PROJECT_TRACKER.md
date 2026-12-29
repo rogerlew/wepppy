@@ -1,3 +1,5 @@
+Verified locally 2026-12-29 UTC — [Native Rosetta soil estimates](docs/work-packages/20261229_rosetta_ptf/package.md). Published wepppyo3 9a3b669. WEPPpy held for review.
+
 Verified locally 2026-12-28 UTC — [GW3 recharge reader and generation checks](docs/work-packages/20261228_gw3/package.md). Production integration deferred.
 
 Verified locally — [Private Markdown conversion](docs/work-packages/20261226_local_md_html/package.md).

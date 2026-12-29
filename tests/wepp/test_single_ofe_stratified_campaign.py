@@ -378,9 +378,9 @@ def test_upper_bound_matches_formula() -> None:
 
 
 def test_rosetta3_preflight_guard_fails_when_missing(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delitem(sys.modules, "rosetta", raising=False)
-    rosetta_stub = types.ModuleType("rosetta")
-    monkeypatch.setitem(sys.modules, "rosetta", rosetta_stub)
+    monkeypatch.delitem(sys.modules, "rosetta_ptf", raising=False)
+    rosetta_stub = types.ModuleType("rosetta_ptf")
+    monkeypatch.setitem(sys.modules, "rosetta_ptf", rosetta_stub)
 
     with pytest.raises(RuntimeError, match="Rosetta3 dependency unavailable"):
         _ensure_rosetta3_available()

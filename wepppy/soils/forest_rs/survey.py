@@ -1,20 +1,8 @@
 """Materialize native derivations for the existing SSURGO writers and receipts."""
 
-from functools import lru_cache
-
 from wepppy.soils.ssurgo import ssurgo
 
 from . import batch
-
-
-@lru_cache(maxsize=4096)
-def _estimate(sand, clay, bd):
-    kw = {"sand": sand, "clay": clay, "silt": 100.0 - sand - clay}
-    if bd is None:
-        prediction = ssurgo.Rosetta2().predict_kwargs(**kw)
-    else:
-        prediction = ssurgo.Rosetta3().predict_kwargs(**kw, bd=bd)
-    return {k: float(prediction[k]) for k in ("wp", "fc", "ks")}
 
 
 def _derive(view, keys):
@@ -28,22 +16,7 @@ def _derive(view, keys):
         )
         for key in keys
     ]
-    results = batch("derive", jobs)
-    retry = []
-    for key, components in jobs:
-        selected = results[key]
-        if selected is None:
-            continue
-        layers = components[selected["index"]]
-        for raw, h in zip(layers, selected["rows"], strict=True):
-            if h["needs_estimate"]:
-                raw["estimate"] = _estimate(
-                    h["sandtotal_r"], h["claytotal_r"], raw["dbthirdbar_r"]
-                )
-        if any("estimate" in row for row in layers):
-            retry.append((key, components))
-    results.update(batch("derive", retry))
-    return results
+    return batch("derive", jobs)
 
 
 class _Horizon(ssurgo.Horizon):

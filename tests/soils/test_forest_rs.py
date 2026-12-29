@@ -372,3 +372,40 @@ def test_publication_rejects_links_and_rolls_back(tmp_path, monkeypatch):
     assert src.read_text() == "base"
     profiles._publish([(src, "updated")])
     assert src.stat().st_mode & 0o777 == 0o600
+
+
+def test_old_two_pass_extension_rejected(monkeypatch):
+    from wepppyo3 import forest_soils
+
+    monkeypatch.delattr(forest_soils, "ROSETTA_PTF_VERSION", raising=False)
+    with pytest.raises(RuntimeError, match="native rosetta-ptf"):
+        forest_rs.kernel()
+
+
+def test_survey_one_batch_matches_wheel(monkeypatch):
+    from rosetta_ptf import Rosetta2, Rosetta3
+    from wepppy.soils.forest_rs import survey
+
+    calls = []
+    layer = dict(desgnmaster="A", hzdepb_r=30, sandtotal_r=45, claytotal_r=20)
+    view = SimpleNamespace(
+        get_components=lambda key: [{"cokey": key}],
+        get_layers=lambda key: [dict(layer, dbthirdbar_r=None if key == 1 else 1.45)],
+    )
+
+    def record(operation, jobs):
+        calls.append(operation)
+        return forest_rs.batch(operation, jobs)
+
+    monkeypatch.setattr(survey, "batch", record)
+    results = survey._derive(view, [1, 2])
+    assert calls == ["derive"]
+    texture = dict(sand=45, silt=35, clay=20)
+    for key, predicted in (
+        ("1", Rosetta2().predict_kwargs(**texture)),
+        ("2", Rosetta3().predict_kwargs(**texture, bd=1.45)),
+    ):
+        row = results[key]["rows"][0]
+        assert row["field_cap"] == pytest.approx(predicted["fc"], abs=1e-12)
+        assert row["wilt_pt"] == pytest.approx(predicted["wp"], abs=1e-12)
+        assert row["ksat_r"] == pytest.approx(predicted["ks"] / 8.64, abs=1e-12)

@@ -1,6 +1,6 @@
 # Native soil preparation for Forest-RS
 
-28 December 2026. Opt-in producer. See the [bottom conductivity decision](../adrs/ADR-0194-forest-survey-bottom-conductivity.md).
+29 December 2026. Opt-in producer. See the [bottom conductivity decision](../adrs/ADR-0194-forest-survey-bottom-conductivity.md).
 
 ## Selection and scope
 
@@ -11,6 +11,26 @@ Use the explicit project-owned [soils] producer setting forest_rs for generated 
 WEPPpy owns data acquisition, source identity, cache selection, policy and fallback orchestration, management matching, process lifecycle, task identities, paths, locks, publication and reports. Give wepppyo3.forest_soils bounded batches of values, generated base profiles and inspection requests. Release the GIL for native work. Do not spawn Python mutation workers around the native call. Never persist a native object or consult ambient settings. Return keyed values or an actionable error before publishing a failed batch. Validate identity, scope, capacity, finite values and resulting layer order at their owning boundaries.
 
 Use the same selected SSURGO component and retained horizons, fallback decisions and hydraulic and erosion parameters as the generated V7778 path except for the survey bottom conductivity below. Preserve the source's whole-soil retention evidence separately from prepared compatibility inputs. Rosetta and existing scientific fallback estimators may supply missing properties. Preserve the 200 mm internal boundary and existing bottom rounding. Do not adjust model depth or porosity. Keep the current Forest executable on .sol. Produce self-contained, versioned YAML with named units and ordered OFEs. The operator selected Forest-RS resolution and compatibility export. Never claim prepared retention is survey whole-soil water. The installed runner continues to use the export until a paired release supports direct YAML.
+
+### Native Rosetta estimates
+
+Require `wepppyo3.forest_soils` API 1 with `ROSETTA_PTF_VERSION = "0.1.0"`.
+The previous API 1 binary needs a Python retry. Reject it before building a project.
+Send the ranked survey values once. Rust completes each eligible horizon before
+testing its conductivity for a restrictive layer. This avoids a second batch
+and Python calls for individual horizons. The wheel used by other WEPPpy
+callers and the Rust kernel use the same published model version.
+
+Use H2 for sand, silt and clay in mass percent when survey bulk density is
+absent. H3 adds the survey bulk density in g/cm³. Never substitute the
+profile's derived density when choosing the model. Keep measured conductivity
+including zero. Convert predicted Ks from cm/day to µm/s by dividing by 8.64.
+Keep the existing capped rock adjustment for surveyed water contents. Fill
+missing field capacity and wilting point individually as fractions. If the
+combined pair fails `0 ≤ WP ≤ FC ≤ 1`, replace both using the same prediction.
+Retain the existing rosetta2 and rosetta3 receipt labels. A model input error
+fails the batch. Horizon eligibility and geological classification are unchanged.
+
 
 Use existing disturbed lookup and task identity for single and multiple OFEs. Apply literal and relative changes, surface conductivity, organic matter and density rules, erodibility, restrictive boundary and configured retention recomputation in existing order. Preserve source immutability, ordered stack, actual KSFlag and one summary per existing key. Respect current saturation, kslast, minimum depth, clipping and anisotropy order in final preparation. Keep the non-soil work of mixed workers.
 
