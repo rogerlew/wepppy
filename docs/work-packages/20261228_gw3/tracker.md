@@ -15,3 +15,28 @@
   and the image lacked comrak. Recheck on a matching image before release.
 - GW7 owns the eventual runner integration, production capabilities and
   rollback rehearsal. Keep the shipped runner disabled for HBP 3.0.
+
+## GW7 prepared projects
+
+**29 December 2026 UTC · Isolated integration on merged GW3 `f9c205229`**
+
+The [staging guide](gw7.md) uses Forest-RS `a800d3e4` with the three
+experimental patches and the Linux Python 3.12 interchange library from
+wepppyo3 `190f86a`. The sibling Forest-RS package
+`docs/work-packages/20261228_groundwater/gw7` records artifact hashes,
+instructions and the complete replay. Only trusted prepared projects
+and a single writer were tested. Deployment, normal project selection
+and scheduling remain unchanged.
+
+- Both reader APIs passed 48 files and six network scenarios. The staged
+  pair regenerated eight hill histories over 1,095 days. Clean and
+  migrated projects produced identical passes and reports. Replacing
+  the final pass with a genuine legacy pass blocked publication.
+- Resetting regional storage from 6 to 0 mm ran only the watershed. The
+  same eight pass files supplied both runs. Gauge delivery fell from
+  146,615.471 to 142,166.363 m³ at unchanged sediment export. All four
+  routed tables reproduced each corresponding GW6 control.
+- The original project stayed intact. Rollback rejected a damaged backup.
+  The approved 261222 pair reproduced all 82 original files after rollback.
+- Run `wctl run-pytest --profile python -- tests/wepp_runner tests/soils/test_direct_writer_boundaries.py -q`
+  for the runner and channel writer checks. All 148 passed.

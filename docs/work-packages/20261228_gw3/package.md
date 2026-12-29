@@ -1,5 +1,7 @@
 # GW3 recharge consumer
 
+[GW7 prepared-project migration, reporting and rollback](gw7.md) now exercise this reader with the staged pair. The original GW3 findings below describe the consumer-only milestone.
+
 **2026-12-28 22:30 UTC · Local reader qualification complete**
 
 [Verification](tracker.md) · [Plan](prompts/completed/implementation.md) · [Implementation](../../../wepp_runner/forest_recharge.py)

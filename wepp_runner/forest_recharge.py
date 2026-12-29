@@ -180,6 +180,21 @@ class HillInputs:
 
 def publish(root: Path, launch: HillInputs, sources, reader) -> Path:
     """Stage a whole set beside its predecessor, then replace one small pointer."""
+    root.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=root) as scratch:
+        work = Path(scratch)
+        generation = work / uuid4().hex
+        stage(generation, launch, sources, reader)
+        dest = root / generation.name
+        pointer = work / "current"
+        pointer.write_text(dest.name, encoding="ascii")
+        generation.rename(dest)
+        os.replace(pointer, root / "current")
+        return dest
+
+
+def stage(generation: Path, launch: HillInputs, sources, reader) -> None:
+    """Write one verified set inside the caller's private transaction."""
     paths = {}
     for hill, source in sources:
         if type(hill) is not int or hill in paths or source.name != f"H{hill}.hbp":
@@ -189,46 +204,36 @@ def publish(root: Path, launch: HillInputs, sources, reader) -> Path:
         paths[hill] = source
     if tuple(sorted(paths)) != launch.hills:
         raise ValueError("Incomplete or unexpected HBP set. Regenerate every hill.")
-    root.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(dir=root) as scratch:
-        work = Path(scratch)
-        generation = work / uuid4().hex
-        tables = generation / "interchange"
-        tables.mkdir(parents=True)
-        passes, projections = [], []
-        for hill in launch.hills:
-            source = paths[hill]
-            data = source.read_bytes()
-            try:
-                values = reader.read_recharge_hbp_bytes(data, hill)
-            except ValueError as exc:
-                raise ValueError(
-                    f"{source} hill {hill} requires HBP 3.0. Regenerate passes. {exc}"
-                ) from exc
-            dates = values["date"]
-            # Native validation guarantees ordered, gapless physical dates.
-            if (
-                dates[0] != launch.first.isoformat()
-                or dates[-1] != launch.last.isoformat()
-            ):
-                raise ValueError(
-                    f"{source} wrong calendar for hill {hill}. Regenerate passes."
-                )
-            values["date"] = [dt.date.fromisoformat(s) for s in dates]
-            table = pa.Table.from_pydict(values, schema=PROJECTION)
-            (generation / source.name).write_bytes(data)
-            passes.append([hill, hashlib.sha256(data).hexdigest()])
-            projection = tables / f"H{hill}.recharge.parquet"
-            pq.write_table(table, projection, compression="snappy")
-            projections.append([hill, digest(projection)])
-        receipt = launch.receipt(passes, projections)
-        (generation / "H.recharge.json").write_bytes(_compact(receipt))
-        dest = root / generation.name
-        pointer = work / "current"
-        pointer.write_text(dest.name, encoding="ascii")
-        generation.rename(dest)
-        os.replace(pointer, root / "current")
-        return dest
+    tables = generation / "interchange"
+    tables.mkdir(parents=True)
+    passes, projections = [], []
+    for hill in launch.hills:
+        source = paths[hill]
+        data = source.read_bytes()
+        try:
+            values = reader.read_recharge_hbp_bytes(data, hill)
+        except ValueError as exc:
+            raise ValueError(
+                f"{source} hill {hill} requires HBP 3.0. Regenerate passes. {exc}"
+            ) from exc
+        dates = values["date"]
+        # Native validation guarantees ordered, gapless physical dates.
+        if (
+            dates[0] != launch.first.isoformat()
+            or dates[-1] != launch.last.isoformat()
+        ):
+            raise ValueError(
+                f"{source} wrong calendar for hill {hill}. Regenerate passes."
+            )
+        values["date"] = [dt.date.fromisoformat(s) for s in dates]
+        table = pa.Table.from_pydict(values, schema=PROJECTION)
+        (generation / source.name).write_bytes(data)
+        passes.append([hill, hashlib.sha256(data).hexdigest()])
+        projection = tables / f"H{hill}.recharge.parquet"
+        pq.write_table(table, projection, compression="snappy")
+        projections.append([hill, digest(projection)])
+    receipt = launch.receipt(passes, projections)
+    (generation / "H.recharge.json").write_bytes(_compact(receipt))
 
 
 def current(root: Path, expected: HillInputs) -> Path:
@@ -236,7 +241,13 @@ def current(root: Path, expected: HillInputs) -> Path:
     name = (root / "current").read_text(encoding="ascii")
     if len(name) != 32 or any(ch not in "0123456789abcdef" for ch in name):
         raise ValueError("Invalid recharge generation identifier")
-    generation = root / name
+    return verify_generation(root / name, expected)
+
+
+def verify_generation(generation: Path, expected: HillInputs) -> Path:
+    """Check a specific set before a watershed-only run."""
+    if generation.is_symlink() or (generation / "interchange").is_symlink():
+        raise ValueError("Linked recharge generation")
     passes = [[i, digest(generation / f"H{i}.hbp")] for i in expected.hills]
     projections = [
         [i, digest(generation / "interchange" / f"H{i}.recharge.parquet")]

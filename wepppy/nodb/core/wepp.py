@@ -2692,18 +2692,12 @@ class Wepp(NoDbBase):
         assert isfloat(erodibility)
         assert isfloat(critical_shear)
 
-        # iterate over soils and append them together
-        lines = []
-        lines.append('7778.0\ncomments: soil file\n{chn_n} 1\n'
-                 .format(chn_n=chn_n))
+        from wepp_runner.channel_soil import generated_7778
 
-        for i in range(chn_n):
-            lines.append('Bidart_1 MPM 1 0.02 0.75 4649000 {erodibility} {critical_shear}\n'
-                     .format(erodibility=erodibility, critical_shear=critical_shear))
-            lines.append('    400	1.5	0.5	1	0.242	0.1145	66.8	7	3	11.3	20\n')
-            lines.append('1 10000 0.0001\n')
-
-        soil_text = ensure_200mm_boundary(''.join(lines), max_horizons=self.soil_input_capacity)
+        soil_text = ensure_200mm_boundary(
+            generated_7778(chn_n, erodibility, critical_shear),
+            max_horizons=self.soil_input_capacity,
+        )
         with open(_join(runs_dir, 'pw0.sol'), 'w') as fp:
             fp.write(soil_text)
 

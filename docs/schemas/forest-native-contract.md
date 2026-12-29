@@ -1,5 +1,7 @@
 # WEPP-Forest 1.3.3 application contract
 
+The [GW7 recharge study](../work-packages/20261228_gw3/gw7.md) uses a private pair outside this release. Its staged controls do not change project availability or the approved runner.
+
 Operator decisions R1–R12, December 18 UTC, retained for the December 20 release. These rules govern native runs and the explicitly shared read and recovery paths. Retain other Fortran contracts.
 
 ## Installation and choices
