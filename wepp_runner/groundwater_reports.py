@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import struct
 
 import pyarrow as pa
 import pyarrow.compute as pc
@@ -12,7 +13,7 @@ import pyarrow.parquet as pq
 from . import forest_recharge as gw
 from .forest_release import digest
 
-# Frozen GW2 field order. The replay checks these against interfaces.json.
+# GW7a field order. The replay checks these against interfaces.json.
 FILES = {
     "ledger": "reach_groundwater",
     "gauge": "gauge_groundwater",
@@ -20,8 +21,8 @@ FILES = {
 }
 COLUMNS = {
     "ledger": "reach_id capacity_m3 opening_shallow_m3 opening_spill_m3 hill_recharge_m3 channel_recharge_m3 spring_m3 spill_admitted_m3 deep_seepage_m3 channel_intake_m3 channel_soil_return_m3 closing_shallow_m3 closing_spill_m3 shallow_residual_m3",
-    "gauge": "basin_area_m2 opening_aquifer_m3 deep_seepage_m3 closing_aquifer_m3 aquifer_residual_m3 routed_m3 regional_gain_m3 gauge_m3 routed_peak_m3_s gauge_peak_m3_s sediment_kg class_kg concentration_mg_l mass_without_water gauge_residual_m3 basin_residual_m3",
-    "interval": "start_s routed_m3 regional_gain_m3 gauge_m3 sediment_kg class_kg concentration_mg_l mass_without_water",
+    "gauge": "basin_area_m2 opening_deep_aquifer_m3 deep_seepage_m3 closing_deep_aquifer_m3 deep_aquifer_residual_m3 routed_m3 gauge_m3 routed_peak_m3_s gauge_peak_m3_s sediment_kg class_kg concentration_mg_l mass_without_water basin_residual_m3",
+    "interval": "start_s routed_m3 gauge_m3 sediment_kg class_kg concentration_mg_l mass_without_water",
 }
 TYPES = {
     "reach_id": pa.uint32(),
@@ -48,7 +49,7 @@ def verify(output, accepted, launch, count, inputs, router):
     state = json.loads((output / "groundwater.restart.json").read_bytes())
     key = gw._record(
         [
-            "wepp-forest-recharge-cache-v1",
+            "wepp-forest-recharge-cache-v2",
             receipt["receipt"]["sha256"],
             *(
                 gw.SCHEMAS[k]
@@ -60,7 +61,8 @@ def verify(output, accepted, launch, count, inputs, router):
     )
     saved = state["restart"]["values"]
     if (
-        state["watershed"] != key
+        len(saved) != 7
+        or state["watershed"] != key
         or state["restart"] != gw._record(saved)
         or saved[:3]
         != [
@@ -82,10 +84,18 @@ def verify(output, accepted, launch, count, inputs, router):
         ):
             raise ValueError(f"Incomplete or incompatible groundwater {role} report")
     data = pq.read_table(tables / "gauge_groundwater.parquet")
+    closing = data["closing_deep_aquifer_m3"][-1].as_py()
+    if (
+        not data["gauge_m3"].equals(data["routed_m3"])
+        or not data["gauge_peak_m3_s"].equals(data["routed_peak_m3_s"])
+        or struct.pack(">d", closing).hex() != saved[5]
+    ):
+        raise ValueError("Gauge or deep aquifer history disagrees with routing")
     result = {
         name: pc.sum(data[name]).as_py()
-        for name in ("routed_m3", "regional_gain_m3", "gauge_m3", "sediment_kg")
+        for name in ("routed_m3", "deep_seepage_m3", "gauge_m3", "sediment_kg")
     }
+    result["closing_deep_aquifer_m3"] = closing
     for name in ("routed_peak_m3_s", "gauge_peak_m3_s"):
         result[name] = pc.max(data[name]).as_py()
     result["concentration_mg_l"] = (
@@ -97,7 +107,7 @@ def verify(output, accepted, launch, count, inputs, router):
     (output / "groundwater-summary.json").write_bytes(
         gw._compact(
             dict(
-                schema="wepppy-groundwater-summary-v1",
+                schema="wepppy-groundwater-summary-v2",
                 watershed=key["sha256"],
                 first=launch.first.isoformat(),
                 last=launch.last.isoformat(),

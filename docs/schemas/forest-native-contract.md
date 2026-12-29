@@ -1,6 +1,6 @@
 # WEPP-Forest 1.3.3 application contract
 
-The [GW7 recharge study](../work-packages/20261228_gw3/gw7.md) uses a private pair outside this release. Its staged controls do not change project availability or the approved runner.
+The [GW7a prepared-project runner](../work-packages/20261228_forest_gw7a/package.md) uses HBP 3.0 for every new generation with a pinned GW7a candidate pair. The [GW7 recharge study](../work-packages/20261228_gw3/gw7.md) describes the previous returning aquifer and is historical. Both sit outside the public 261222 contract below.
 
 Operator decisions R1–R12, December 18 UTC, retained for the December 20 release. These rules govern native runs and the explicitly shared read and recovery paths. Retain other Fortran contracts.
 

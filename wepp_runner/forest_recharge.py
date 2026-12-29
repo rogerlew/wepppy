@@ -1,4 +1,4 @@
-"""HBP 3.0 consumer qualification. No production runner selects this profile.
+"""HBP 3.0 consumer for the one-way deep aquifer contract.
 
 Forest-RS GW2 (6dcb3050) fixes the profile, key order and interchange schema.
 Only the native extension interprets pass bytes. Upstream resolves the deck
@@ -29,13 +29,13 @@ PROFILE = {
 }
 SCHEMAS = {
     "hill": "wepp-forest-hillslope-runfile-v2",
-    "watershed": "wepp-forest-watershed-runfile-v2",
-    "channel": "wepp-forest-channel-groundwater-v1",
+    "watershed": "wepp-forest-watershed-runfile-v3",
+    "channel": "wepp-forest-channel-groundwater-v2",
     "projection": "wepp-forest-hill-recharge-v1",
     "ledger": "wepp-forest-reach-groundwater-v1",
-    "gauge": "wepp-forest-gauge-groundwater-v1",
-    "interval": "wepp-forest-gauge-interval-v1",
-    "restart": "wepp-forest-recharge-restart-v1",
+    "gauge": "wepp-forest-gauge-groundwater-v2",
+    "interval": "wepp-forest-gauge-interval-v2",
+    "restart": "wepp-forest-recharge-restart-v2",
 }
 WIRE = "2603c3f6d2e39ca5ecdf4c26964def05b129ac57df706c16db07860d099c5f46"
 REGISTRY = "f8f756cc25a5f7ee9184e0225402b330f3b729642a05c303038a3d2c0536e9e0"
