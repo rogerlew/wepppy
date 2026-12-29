@@ -40,3 +40,26 @@ and scheduling remain unchanged.
   The approved 261222 pair reproduced all 82 original files after rollback.
 - Run `wctl run-pytest --profile python -- tests/wepp_runner tests/soils/test_direct_writer_boundaries.py -q`
   for the runner and channel writer checks. All 148 passed.
+- The additional native capacity, SSURGO retention and Roads matrix
+  checks passed 610 tests. To repeat the matrix review, retain the
+  `roads_matrix0` directory from the [516-case Roads suite](../../../tests/roads/README.md)
+  and run `python -m tests.roads.roads_analysis PATH_TO_ROADS_MATRIX0`
+  in the same runtime. Compare the resulting `analysis.json` by profile
+  name with the published cases and artifact hashes.
+- The first broad run to reach Roads flagged four GW7 runner files in
+  the source inventory. All 516 summaries and management readbacks,
+  3,612 native outputs and 1,032 template hashes matched. The 372
+  differing input hashes were all soils. Every soil file matched the
+  [retained soil study](../20261226_forest_rs_soils/artifacts/matrix.md).
+  The [review record](../../../tests/roads/analysis_staleness_current.json)
+  retains the stale full-project routing warning. All three publication
+  tests passed after review.
+- The final broad check used `wctl run-pytest --runtime-root RUNTIME -- tests --maxfail=1`
+  with the matching browser and parser assets, the published 190f86a
+  package and a private Redis instance using the usual test secret path.
+  Earlier attempts encountered insufficient temporary space, a lock from
+  a different test process and a mismatched Redis credential path.
+  The final worktree receipt `a12fe5f2f7514977b0726d05d69e932a` passed
+  with 14,910 tests passed, 585 skipped and 1,154 deselected. This was
+  the ordinary sampled broad check. The full affected Roads matrix and
+  soil checks above ran separately.
