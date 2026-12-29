@@ -36,3 +36,11 @@ The watershed calculation uses daily local springs and queued spill. Deep seepag
 ## Acceptance
 
 The Forest-RS GW8 private replay at `831319f3` matched a clean generation with a migration at identical settings, rejected mixed profiles, stale reports, edited hills, wrong binaries and an altered backup. A watershed-only return-fraction change reused eight passes. Full rollback and a fresh historical replay reproduced all 82 files. The separate new project used the default reach allocation. All 146 runner tests passed. No public release, deployment or NoDb selection change.
+
+### Source review and broad regression · 29 December 2026
+
+The first broad run stopped at the Roads source inventory after 7,744 passes. A redundant retry was stopped before the separate matrix check. The review covers exactly three files at `cb121cf63` in `wepp_runner` — `forest_groundwater.py`, `forest_recharge.py` and `groundwater_reports.py`. These handle prepared Forest recharge inputs and reports. They do not run the legacy Roads hill profiles. The [review record](../../../tests/roads/analysis_staleness_current.json) retains the stale full-project routing status.
+
+Use the [GW3 runtime](../20261228_gw3/tracker.md) with wepppyo3 `190f86a`, a private Redis and a retained temporary directory. Run `wctl run-pytest --runtime-root RUNTIME -- tests/roads/test_roads_matrix.py -q`, then `python -m tests.roads.roads_analysis PATH_TO_ROADS_MATRIX0` with the same checkout and native libraries. The independent analysis ran offline. Its cache and notification services were unavailable. All 516 native profiles passed and the analyzer verified all 516 summaries. Comparing by profile with the published records reproduced every management readback, 3,612 output hashes and 1,032 template hashes. The 372 differing inputs among 2,580 were all soils. All 516 soil files agreed with the [retained replay](../20261226_forest_rs_soils/artifacts/matrix.md).
+
+All three publication tests passed after review. The ordinary sampled broad command `wctl run-pytest --runtime-root RUNTIME -- tests --maxfail=1` passed 14,915 tests in 2,643 seconds with 585 skipped and 1,154 deselected. Receipts were `694e690ee69645f9a69c5393b1f764b5` (matrix), `2e89d50c8cff4546bb4f760c6a7d8285` (publication) and `b7fecb2163994f6195d79b1c6a16c367` (broad). Hold for the Forest-RS GW8 science and runtime review.
