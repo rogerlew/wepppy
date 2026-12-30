@@ -20,3 +20,14 @@ results at their original revisions. No schema or saved data migration.
 The [verification record](../../tracker.md#december-28-survey-bottom-check)
 covers both source caches and the paired exports. The 0.10 fallback
 is specific to newly generated bases. Basin results remain untested.
+
+## R7 - survey evidence and weather preparation
+
+Use Forest-RS 4af937c4, docs/work-packages/20261229_rock_outcrop/r6, on the
+Rosetta base 74df7e3d8. Add isolated v2 acquisition, complete-key reconciliation,
+a release-bound cache, native catalog and per-OFE generation. Reject review
+cases before writing. Preserve the API 1 NoDb and SOL path. Prepare hourly air
+and humidity from supplied source files separately, without selecting a new
+generator or changing existing projects. Verify service parity, cache damage,
+representative weighting, leap dates and the existing soil domain. Hold
+NoDb integration, binary refresh and deployment for RS4 review and R8-R10.

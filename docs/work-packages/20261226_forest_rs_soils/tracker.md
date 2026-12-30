@@ -82,3 +82,20 @@ the two Tenerife Git LFS rasters, all 29 Tenerife, serialization and
 Forest-RS tests passed on rerun. The broad wctl container could not
 start tests without browser dependencies, both parser binaries and
 provenance, and comrak. No installation, deployment or model rerun.
+
+## R7 survey and climate preparation
+
+The offline producer in `wepppy/soils/forest_rs/evidence.py` consumes the
+R6 survey contract from Forest-RS 4af937c4. Load the digest-checked national
+catalog once per build using the qualified API 2 module, acquire complete
+MUKEY batches from the trusted v2 service, resolve them and stage a v2 base
+with its evidence receipt. Use a fresh generation directory. Verify both
+digests before publication. Never stage review results. Existing API 1,
+treatment mutation, NoDb and the V7778 path stay in place.
+
+`wepppy/climates/observed_reconstruction.py` prepares daily humidity
+and slices a selected ERA5-Land donor into local standard days. Inputs
+are prepared Arrow tables. PRISM VPD requires explicit Pa or hPa.
+Acquisition, terrain sampling, NoDb, publication, preset selection and
+installed capabilities remain subsequent work. Neither helper selects
+a project default. Roll back by discarding the isolated generation.
