@@ -169,3 +169,11 @@ without invalidating historical identities solely through serialization changes.
 ## Hillslope pollutants
 
 [POL-01](wepp-pollutants-contract.md), approved 2026-12-19 UTC. Implemented and locally validated. Expose the verified matched pair mode independently of WQ. Preserve legacy selection and ordinary runs without v1.
+
+## Disturbed OSS qualification exception
+
+For the isolated [Disturbed OSS recipe](disturbed-oss.md#fixed-recipe-exception-and-errors)
+only, use the four-field alternative inside the Builder v2 envelope and the
+server-resolved 2015 station database. Only the paired application admits
+the candidate executables. No change to ordinary clients or deployment.
+Implementation pending.

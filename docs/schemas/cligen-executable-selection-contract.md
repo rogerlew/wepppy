@@ -187,3 +187,9 @@ air. Require the same humidity pair and observation mask for both. Pass
 the standalone product directly to each hill and the channel. Reject this
 selection on a legacy job or a worker missing either reader. No Builder
 setting or new installed version is approved here.
+
+## Disturbed OSS qualification exception
+
+The isolated [Disturbed OSS recipe](../schemas/disturbed-oss.md) governs
+the optional creation-only selection and paired project artifacts. Keep
+ordinary choices, jobs and stored projects unchanged. Implementation pending.

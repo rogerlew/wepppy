@@ -87,3 +87,9 @@ soil into V7778 for this route. Hold unresolved survey components. The
 representative remains the largest eligible mineral soil even when a larger
 ineligible component is recorded. Preserve those alternatives in the build
 artifacts. Existing API 1 project behavior continues unchanged.
+
+## Disturbed OSS qualification exception
+
+The isolated [Disturbed OSS recipe](../schemas/disturbed-oss.md) governs
+the optional creation-only selection and paired project artifacts. Keep
+ordinary choices, jobs and stored projects unchanged. Implementation pending.

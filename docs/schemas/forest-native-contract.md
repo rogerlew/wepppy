@@ -81,3 +81,12 @@ Implemented locally. Release integration pending. Under [ADR-0186](../adrs/ADR-0
 Watershed-only preparation uses the current setting for channel snow and reuses the existing hillslope passes as supplied. The operator accepts differing albedos across stages. Do not track albedo in generation metadata, compare it with pass history or require regeneration. Full preparation applies the setting to both roles. Checked-out no-prep controls remain authoritative.
 
 The opt-in [Forest-RS soil producer](forest-rs-soil-producer-contract.md) additionally checks the prepared YAML and its derived .sol binding at admission. Missing or stale run siblings require full preparation. Neither no-prep path repairs a checkout. Existing projects require no sibling.
+
+## Disturbed OSS qualification exception
+
+For the isolated [Disturbed OSS recipe](disturbed-oss.md#fixed-recipe-exception-and-errors)
+only, use the four-field alternative inside the Builder v2 envelope and the
+server-resolved 2015 station database. Only the paired application admits
+the candidate executables. No change to ordinary clients or deployment.
+Implementation pending.
+In the isolated route hills use direct v2 soil YAML without a .sol sibling.

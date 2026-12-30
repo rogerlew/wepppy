@@ -728,3 +728,11 @@ The current US and Canada climate envelopes additionally offer `future_edde_v2`,
 ## CLIGEN-01
 
 [CLIGEN project selection](cligen-executable-selection-contract.md) governs this extension. Builder description v2 can include CLIGEN inventory. Only Builder validation and creation accept optional cligen_binary and cligen_observed_input selections. Preserve standard authorization, replay identity and validation errors. Reject run-time overrides.
+
+## Disturbed OSS qualification exception
+
+For the isolated [Disturbed OSS recipe](disturbed-oss.md#fixed-recipe-exception-and-errors)
+only, use the four-field alternative inside the Builder v2 envelope and the
+server-resolved 2015 station database. Only the paired application admits
+the candidate executables. No change to ordinary clients or deployment.
+Implementation pending.

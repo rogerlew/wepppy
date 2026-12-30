@@ -72,3 +72,18 @@ and native catalog to a single project generation. The [operator guide](../../ar
 covers input ownership, replay, audit and recovery. The [tracker](../../tracker.md)
 records the manual and regression gates. Keep the new setting reserved until
 R10. Do not migrate existing projects or publish the candidate binaries.
+
+## R10 · 30 December 2026
+
+Use the isolated feat/r10-disturbed-oss worktree starting at afc8d5867.
+Deliver local project creation and verification. The decision and acceptance
+matrix are in [the contract checkpoint](../../artifacts/20261230_contract_decision.md).
+First review the amended contracts. Then test Builder selection and creation,
+wire the qualified recipe, verify fresh and copied projects with both weather
+choices through the R9 worker, check soil database, management and report
+readback, and prepare a rollback rehearsal. Preserve existing artifacts.
+Run focused and broad gates separately, recording receipts in the tracker.
+
+Progress and decision log. R9 uses fixture and candidate binaries. Keep these
+in an isolated qualification application. No service installation, release
+authorization, change in scientific settings or new queue is part of R10.

@@ -363,3 +363,9 @@ production deployment is not claimed.
 ## Delineation results
 
 The [delineation results contract](contracts/delineation-results.md) governs current-build retries for missing map files and the supplementary subcatchments report. The existing outlet behavior stays in force.
+
+## Disturbed OSS qualification exception
+
+The isolated [Disturbed OSS recipe](../schemas/disturbed-oss.md) governs
+the optional creation-only selection and paired project artifacts. Keep
+ordinary choices, jobs and stored projects unchanged. Implementation pending.
