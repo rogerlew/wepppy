@@ -27,7 +27,6 @@ def test_generated_channel_only_changes_footer():
     ],
 )
 def test_explicit_reaches(field, bad):
-    a = {"initial_storage_mm": 0.0, "recession_per_mm_day": 1 / 6}
     r = {
         "reach_id": 1,
         "shallow_turnover_days": 10.0,
@@ -35,9 +34,9 @@ def test_explicit_reaches(field, bad):
         "local_return_fraction": 1.0,
         "initial_shallow_fraction": 0.0,
     }
-    gw._parameters(a, [r])
+    gw._parameters([r])
     with pytest.raises(ValueError):
-        gw._parameters(a, [r | {field: bad}])
+        gw._parameters([r | {field: bad}])
 
 
 def test_legacy_pack_migration():
@@ -73,7 +72,6 @@ def test_shared_input_keeps_hill_restriction(tmp_path):
     files, net, _ = gw._stage(
         root,
         staged,
-        aquifer={"initial_storage_mm": 6.0, "recession_per_mm_day": 1 / 6},
         reaches=[
             {
                 "reach_id": 1,
@@ -87,3 +85,12 @@ def test_shared_input_keeps_hill_restriction(tmp_path):
     )
     assert files[1]["soil"].read_bytes() == (root / "both.sol").read_bytes()
     assert (staged / net["inputs"]["soil"]).read_text().endswith("0 0 0\n")
+    (root / "pw0.chn").write_text("99.1\n1\n")
+    _, net, channel = gw._stage(root, tmp_path / "default", generated_bed=(1e-6, 19.0))
+    assert "reaches" not in channel
+    assert channel["schema"] == "wepp-forest-channel-groundwater-v2"
+    assert "aquifer" not in net["inputs"]
+    assert net["schema"] == "wepp-forest-watershed-runfile-v3"
+    assert "precipitation_phase" not in net["inputs"].get("snow", {})
+    with pytest.raises(ValueError, match="Missing"):
+        gw._parameters([])

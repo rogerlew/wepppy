@@ -1,4 +1,4 @@
-"""GW7 prepared-project integration. No release discovery or default selection."""
+"""Prepare HBP 3.0 generations with a pinned GW7a executable pair."""
 
 from __future__ import annotations
 
@@ -89,11 +89,9 @@ def _real(value, *, positive=False, fraction=False):
         raise ValueError(f"Invalid groundwater value {value!r}")
 
 
-def _parameters(aquifer, reaches):
-    if set(aquifer) != {"initial_storage_mm", "recession_per_mm_day"}:
-        raise ValueError("Supply both explicit regional aquifer settings")
-    _real(aquifer["initial_storage_mm"])
-    _real(aquifer["recession_per_mm_day"], positive=True)
+def _parameters(reaches):
+    if reaches is None:
+        return  # Forest computes capacities from verified hill and channel areas.
     if not reaches:
         raise ValueError("Missing channel groundwater definitions")
     names = {
@@ -123,9 +121,19 @@ def _preserve_legacy_snow(inputs):
         snow.update(precipitation_phase="legacy_rst", snowpack_model="legacy_forest")
 
 
-def _stage(source, runs, *, aquifer, reaches, generated_bed):
+def _count(path):
+    with path.open() as channel:
+        if channel.readline().strip() != "99.1":
+            raise ValueError("Expected 99.1 channel hydraulics")
+        count = int(channel.readline())
+        if count <= 0:
+            raise ValueError("Expected positive channel count")
+        return count
+
+
+def _stage(source, runs, *, reaches=None, generated_bed, migrate_261222=False):
     """Copy the admitted v1 inputs. Never modify an old project, even on success."""
-    _parameters(aquifer, reaches)
+    _parameters(reaches)
     watershed = read_watershed(source)
     ids = tuple(range(1, len(watershed["inputs"]["hillslopes_block"]) + 1))
     hills = inspect_controls(source, ids)
@@ -158,7 +166,8 @@ def _stage(source, runs, *, aquifer, reaches, generated_bed):
                 "Recharge requires matching hourly histories without water quality"
             )
         inp.pop("gwcoeff", None)
-        _preserve_legacy_snow(inp)
+        if migrate_261222:
+            _preserve_legacy_snow(inp)
         control.update(schema=gw.SCHEMAS["hill"], distributed_hydrology=True)
         control["outputs"].pop("totalwatsed3")
         control["outputs"]["pass_layout"] = "interval_recharge"
@@ -166,16 +175,18 @@ def _stage(source, runs, *, aquifer, reaches, generated_bed):
         files[i] = _dependencies(runs, stem, inp)
     incoming = watershed["inputs"]
     incoming.pop("gwcoeff", None)
-    _preserve_legacy_snow(incoming)
+    if migrate_261222:
+        _preserve_legacy_snow(incoming)
     if generated_bed is not None:
         # Only a declared WEPPpy producer can replace its own synthetic footer.
+        count = len(reaches) if reaches else _count(runs / incoming["channel"])
         erodibility, shear = generated_bed
         _real(erodibility)
         _real(shear)
         soil = runs / incoming["soil"]
         if (
             soil.read_bytes()
-            != generated_7778(len(reaches), erodibility, shear).encode()
+            != generated_7778(count, erodibility, shear).encode()
         ):
             raise ValueError("Channel soil differs from the declared generated profile")
         # The original file might also be a hillslope input. Give the
@@ -183,16 +194,17 @@ def _stage(source, runs, *, aquifer, reaches, generated_bed):
         incoming["soil"] = "pw0.channel.sol"
         with (runs / incoming["soil"]).open("x") as stream:
             stream.write(
-                generated_7778(len(reaches), erodibility, shear, recharge=True)
+                generated_7778(count, erodibility, shear, recharge=True)
             )
     definition = {
         "schema": gw.SCHEMAS["channel"],
         "hydraulics": incoming["channel"],
-        "reaches": reaches,
     }
+    if reaches is not None:
+        definition["reaches"] = reaches
     with (runs / "pw0.channel.toml").open("x") as stream:
         toml.dump(definition, stream)
-    incoming.update(channel="pw0.channel.toml", aquifer=aquifer)
+    incoming["channel"] = "pw0.channel.toml"
     watershed["schema"] = gw.SCHEMAS["watershed"]
     return files, watershed, definition
 
@@ -237,8 +249,8 @@ def run(
     candidate: Candidate,
     *,
     first_year: int,
-    aquifer: dict,
-    reaches: list[dict],
+    reaches: list[dict] | None = None,
+    migrate_261222: bool = False,
     generated_bed: tuple | None,
     threads: int,
     deadline: float,
@@ -268,7 +280,7 @@ def run(
         files, network, definition = _stage(
             source.resolve(),
             runs,
-            aquifer=aquifer,
+            migrate_261222=migrate_261222,
             reaches=reaches,
             generated_bed=generated_bed,
         )
@@ -312,7 +324,8 @@ def run(
         execute([candidate.router, "watershed", "pw0.run.toml", "../output"])
         deps = _dependencies(runs, "pw0", incoming)
         deps["channel.hydraulics"] = runs / definition["hydraulics"]
-        verify(work / "output", accepted, launch, len(reaches), deps, candidate.router)
+        count = len(reaches) if reaches else _count(deps["channel.hydraulics"])
+        verify(work / "output", accepted, launch, count, deps, candidate.router)
         dest = root / name
         work.rename(dest)
         _select(root, name)
