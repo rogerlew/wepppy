@@ -230,3 +230,20 @@ The first broad run stopped at the publication source guard. The exact
 Disturbed OSS name lookup in managements.py required a new review. The
 [full legacy matrix](artifacts/r10-matrix.md) reproduced all 768 output
 digests and the report. Only the review record changed.
+
+### R10 final regression · 30 December 2026
+
+The Roads publication guard also tracked the mapping source. The
+[516-profile review](artifacts/r10-matrix.md#roads-source-review)
+confirmed unchanged outputs and kept the full-project warning. The
+implementation is 8e98321b9, the legacy review is 6069f7395 and the Roads
+review is 35a4d9c2c. The final isolated broad suite at 35a4d9c2c passed
+14,936 tests with 578 skipped, 1,154 deselected and 31,415 warnings
+in 2,311.84 seconds. Receipt 341b65ff431b4a0eb048064492fdff10 passed
+checkout and runtime validation. Use `wctl run-pytest tests --maxfail=1`
+with the R9 isolated runtime, separate from the manual fixture mounts.
+Run the preflights serially in this checkout.
+
+Forest-RS cc7d54e8 records the R10 audit and release handoff. Keep the
+recipe private until the operator resolves the open release and regional
+qualification questions. No production services or binaries changed.
