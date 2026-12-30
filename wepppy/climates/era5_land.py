@@ -7,7 +7,7 @@ checksum on resume. Sampling weights are fixed across the entire series.
 import json
 import math
 import time
-from datetime import UTC, datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from hashlib import sha256
 from pathlib import Path
 from urllib.parse import urlencode
