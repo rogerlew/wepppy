@@ -214,7 +214,7 @@
     },
     "wepppy/wepp/management/managements.py": {
       "recorded": null,
-      "current": "881736bcc05cab27d64ce60f3b8a88a7495c6800a1ce2c5dbad5e7a1534f3e65"
+      "current": "01d86d849c08f37a09ae9a12be1e78767e4e1507a024549f35c76c1bfbde2185"
     },
     "wepppy/wepp/soils/horizon_boundary.py": {
       "recorded": null,
@@ -1174,6 +1174,24 @@
         }
       },
       "evidence": "Replayed all 516 profiles with wepppyo3 190f86a. Verified all summaries and management readbacks, 3,612 native output hashes and 1,032 template hashes. The same 372 of 2,580 prepared inputs differed from publication, all soils. Every soil matched the retained 20261226_forest_rs_soils replay. See docs/work-packages/20261228_forest_gw7a/package.md."
+    },
+    {
+      "date": "2026-12-30",
+      "commit": "6069f7395d22c01582656656fb8194c66c25e07e",
+      "scope": "R10 adds only an exact match for the disturbed-oss-v1 map. Legacy Roads templates do not select it. Full-project routing remains stale.",
+      "changes": {
+        "wepppy/wepp/management/managements.py": {
+          "previous_reviewed": {
+            "recorded": null,
+            "current": "881736bcc05cab27d64ce60f3b8a88a7495c6800a1ce2c5dbad5e7a1534f3e65"
+          },
+          "current_review": {
+            "recorded": null,
+            "current": "01d86d849c08f37a09ae9a12be1e78767e4e1507a024549f35c76c1bfbde2185"
+          }
+        }
+      },
+      "evidence": "All 516 profile summaries and management readbacks, 3,612 native output hashes and 1,032 template hashes matched publication. All 516 prepared soils matched the retained review. See docs/work-packages/20261226_forest_rs_soils/artifacts/r10-matrix.md."
     }
   ]
 }

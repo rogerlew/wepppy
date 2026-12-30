@@ -22,3 +22,18 @@ All other bytes, including the source paths, matched. Each of the
 inside the same runtime with the native interchange extension. The
 [report](../../../../tests/disturbed/analysis_results_current.md) matched byte
 for byte, SHA-256 31cbd80b8996db905a9bdb4b20666132af8a124c93abbbeebb75a98ba770b947.
+
+## Roads source review
+
+The second broad run stopped at the matching Roads source guard.
+Roads uses the traffic-specific management templates. It never selects
+the new mapping name. At 6069f7395, the [complete matrix and analyzer](../../../../tests/roads/README.md)
+reproduced all 516 profile summaries and management readbacks. The isolated
+test receipt 87af56fefefc45218dfca26c7e6fb514 passed in 362.99 seconds
+with two warnings. The offline analysis had no cache or notification
+service. It verified all 3,612 native output and 1,032 template digests.
+Of 2,580 prepared inputs, only 372 soil digests differed from publication.
+All 516 soils matched the [retained review](matrix.md#roads-publication-review-27-december-2026-utc).
+The replay is under /workdir/scratch/r10.72736/broad/tmp/wt-pfb8pco4/roads_matrix0.
+Preserve the [full-project routing warning](../../../../tests/roads/analysis_staleness_current.json).
+The profile comparison cannot resolve that question.
