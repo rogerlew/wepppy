@@ -99,3 +99,28 @@ are prepared Arrow tables. PRISM VPD requires explicit Pa or hPa.
 Acquisition, terrain sampling, NoDb, publication, preset selection and
 installed capabilities remain subsequent work. Neither helper selects
 a project default. Roll back by discarding the isolated generation.
+
+### R7 results · 29 December 2026
+
+Retain the largest eligible mineral component even when another excluded
+component has an equal or larger share. Preserve the adjacent
+`*.soil.evidence.json` with the staged base. Its `base_sha256` binds the
+soil file. For each OFE follow `footprints[].leader` to the selected MUKEY,
+then `units[MUKEY].leader` to its COKEY. Each component retains its
+representative share, material, exclusions and donor decisions. Relative
+size alone never blocks staging. Forest-RS R7 includes a receipt reader
+and an Alaska 49524 example with a 5% leader and three larger or equal
+excluded alternatives. The example reproduces from the saved survey
+decisions and rejects a mismatched base.
+
+The 182-key comparison agreed with direct survey evidence, including both
+basin inventories. The national build used wepppyo3 5cc9973. Its decisions
+reproduced byte for byte with reversed donor partition order. Keep actual
+unresolved mixtures in review.
+
+Isolated wctl checks at de5221cff used a private Redis and scratch runtime.
+The focused selection passed 451 with 6 skipped (receipt
+`7cb9461475784554ac14b75e295ca181`). The broad check with the qualified
+extension mounted read-only passed 14,916 with 585 skipped and 1,154
+deselected (receipt `ff77069989ab4f8499b798d3561a9987`). Both source
+fingerprint checks passed. The native module is uninstalled.

@@ -31,3 +31,9 @@ and humidity from supplied source files separately, without selecting a new
 generator or changing existing projects. Verify service parity, cache damage,
 representative weighting, leap dates and the existing soil domain. Hold
 NoDb integration, binary refresh and deployment for RS4 review and R8-R10.
+
+R7 local checks passed on 29 December 2026. See the
+[selection and test record](../../tracker.md#r7-results--29-december-2026).
+Keep the largest eligible soil and preserve the evidence for excluded
+alternatives with each project generation. The operator chose auditability
+without a new gate on representative share. Hold project integration.
