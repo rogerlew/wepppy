@@ -160,3 +160,20 @@ The full selected domains passed 1,691 tests with 52 skipped
 (cd7b640ff0bd498cb790ce391df7417c). Both source fingerprint checks passed.
 A previous run overlapped source edits and was discarded. The two NoDb API
 stubs and the test-stub completeness check passed in the isolated runtime.
+
+### R9 final regression · 30 December 2026
+
+The isolated broad run at `17ba3f4c3` passed with 14,935 passed, 577 skipped,
+1,154 deselected and 31,415 warnings in 2,324.08 seconds. Receipt
+`b0344c3ecd394c908e85167d4838e58e` reports no source or runtime changes.
+Use `wctl run-pytest tests --maxfail=1` in the prepared runtime. Run broad
+preflights serially in one checkout. A concurrent preflight invalidated
+the preceding run by rebuilding the generated controller bundle. Changing
+only the build timestamps reproduced both file hashes. The broad profile
+omits the manual fixture mounts. Retain the separate six-test receipt above.
+
+The separate Forest-RS R9 replay at `5a6f0a00` used retrieved ERA5-Land
+air with synthetic daily inputs. All three humidity sources preserved the
+daily extrema over 17,544 hours. Cached replay made zero requests and
+matched each standalone hourly file byte for byte. These data qualify
+generation only. The outlet checks used the synthetic donors.
