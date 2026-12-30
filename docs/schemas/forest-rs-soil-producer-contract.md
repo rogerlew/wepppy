@@ -94,9 +94,9 @@ The isolated [Disturbed OSS recipe](../schemas/disturbed-oss.md) governs
 the optional creation-only selection and paired project artifacts. Keep
 ordinary choices, jobs and stored projects unchanged. Implemented for local qualification.
 
-### Offline continental inventory (R10a–R10b)
+### Continental inventory
 
-The separate offline producer uses `rock-mineral-v2`, a frozen October
+Offline builds and isolated R11 paired projects use `rock-mineral-v2`, a frozen October
 2026 catalog and `forest-evidence-v2`. The R10 paired Builder still uses
 the earlier catalog, policy and review holds. No runtime setting selects
 the new policy. Retain the original survey rows, donor identities,
@@ -110,4 +110,4 @@ the effective YAML v2 field. The largest contributing mineral area wins
 with numeric MUKEY ties. Unmapped area uses the national center.
 Fully exposed OFEs keep management with a null mineral and no soil
 specialization. Preserve links from Parquet to evidence, base and effective
-YAML. This is a build qualification only, pending project verification.
+YAML. Project verification stays isolated from ordinary deployments.

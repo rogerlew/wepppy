@@ -7,7 +7,7 @@ uses the existing authenticated Builder description, validation and creation
 routes. Normal applications have no qualification inventory. Omit the recipe
 there. Do not register a loose legacy preset, allow arbitrary overrides or
 accept candidate binaries through the ordinary registry. The operator
-supplies the pinned R9 inventory and supported daily providers to the
+supplies the pinned R11 inventory and supported daily providers to the
 qualification application outside project storage. Verify the actual
 generator, both model roles, native survey builder, mapping and catalog.
 Expose only supported pairs. Isolate missing or invalid dependencies, show
@@ -57,7 +57,7 @@ fixed configuration from shared defaults and the versioned recipe. Store
 the resulting provider and paired identity in the flattened file and
 manifest. Do not construct a fictitious combination of deployed binaries
 or advertise a normal registry capability graph for it. Only the paired
-adapter can consume the R9 candidates with interval-recharge HBP 3.0.
+adapter can consume the R11 candidates with interval-recharge HBP 3.0.
 
 The optional descriptor contains revision and choices keyed by provider
 with arrays of allowed reconstructions, or an unavailable reason. Unknown,
@@ -93,3 +93,20 @@ terminal state on failure or cancellation even when partial scratch files
 are removed. Never treat an attempt as a completed simulation. Test an
 actual rejected soil, a malformed or withdrawn project with the actual
 reader and rendered include, and restored file digests.
+
+## Forest R11 validation
+
+Keep the same closed recipe, routes, ownership and publication contract
+on an isolated instance of the full application on Forest. The approved
+operator stages prepared inputs and dispatches an admitted job on the
+existing private default RQ queue. Check the live project owner before
+submission and at worker entry. The worker independently loads the pinned
+inventory. No client sets a path, inventory, catalog, queue or worker option.
+Ordinary deployments remain unregistered. Withdrawal removes the descriptor
+and prevents new work while preserving existing project files.
+
+Use the [continental producer](forest-rs-soil-producer-contract.md#continental-inventory)
+and retain the source tables for each contributing map unit. Missing or
+malformed survey responses fail. A completed survey with missing property
+values uses the documented, auditable substitutes. The R10 image remains
+paired with the old recipe. Treat changed inventory as a new review identity.
