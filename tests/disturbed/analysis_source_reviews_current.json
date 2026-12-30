@@ -1,12 +1,12 @@
 {
   "status": "unchanged_outputs_after_source_review",
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "provenance_sha256": "8928a034a2dce03ad0efd5b4285407830f92664879019c5ad577b36ceb951220",
   "report_sha256": "31cbd80b8996db905a9bdb4b20666132af8a124c93abbbeebb75a98ba770b947",
   "reviewed_source_deltas": {
     "wepppy/wepp/management/managements.py": {
       "recorded": "c83275c7b2dd5331f991086158b3a2605a056c9431551d388128391872842664",
-      "current": "881736bcc05cab27d64ce60f3b8a88a7495c6800a1ce2c5dbad5e7a1534f3e65"
+      "current": "01d86d849c08f37a09ae9a12be1e78767e4e1507a024549f35c76c1bfbde2185"
     },
     "wepppy/wepp/soils/utils/wepp_soil_util.py": {
       "recorded": "367e94103f75d8746f99fb5c440fe84059534d1efb50ec2d3431fcbfb76243ba",
@@ -29,8 +29,8 @@
       "current": "56a22d94be35b1b6e4d798b59972bc69488eadcfcc57818a1c7fde1082ad4d5f"
     }
   },
-  "rationale": "The soil utility now imports the rosetta-ptf wheel. The 96 generated soils matched the previous review apart from build dates and checkout paths. All 768 published output hashes and the report reproduced exactly.",
-  "evidence": "docs/work-packages/20261229_rosetta_ptf/disturbed.md",
+  "rationale": "The new disturbed-oss-v1 name selects its own mapping. Existing calls retain their prior mapping. All 768 published output hashes and the original report reproduced exactly.",
+  "evidence": "docs/work-packages/20261226_forest_rs_soils/artifacts/r10-matrix.md",
   "raw_evidence": [
     "/workdir/soil-input-capacity-23-evidence/disturbed-matrix-artifacts.jsonl",
     "/home/workdir/wepppy-eu-run-recovery/.wctl-test-runs/retained-esdac-reconciled-final/disturbed_matrix0",
@@ -38,7 +38,8 @@
     "/home/workdir/wepppy-omni-forest/.wctl-test-runs/disturbed-armored-review/disturbed_matrix0",
     "/home/workdir/wepppy-snow-toml/.wctl-test-runs/pr872-scratch/tmp/wt-4ry_61u0/disturbed_matrix0",
     "/workdir/scratch/soil-matrix.sjuJZv/matched",
-    "/workdir/scratch/forest-rosetta.Mju4Od/broad-temp/wt-xt2phyv8/disturbed_matrix0"
+    "/workdir/scratch/forest-rosetta.Mju4Od/broad-temp/wt-xt2phyv8/disturbed_matrix0",
+    "/workdir/scratch/r10.72736/broad/tmp/wt-t5gti634/disturbed_matrix0"
   ],
   "prior_evidence": "docs/work-packages/20261118_soil_input_capacity_23/artifacts/disturbed-parity.json",
   "earlier_source_review_evidence": "docs/work-packages/20261120_eu_run_recovery/artifacts/20261120_disturbed_matrix_parity.json",
@@ -46,5 +47,6 @@
   "previous_review_evidence": "docs/work-packages/20261202_palouse_agriculture/artifacts/20261202_disturbed_publication_parity.json",
   "prior_armored_evidence": "docs/work-packages/20261219_suite_recovery/artifacts/disturbed-parity.json",
   "prior_armored_ks_evidence": "tests/disturbed/analysis_source_review_armored_ks.json",
-  "prior_forest_soils_evidence": "docs/work-packages/20261226_forest_rs_soils/artifacts/matrix.md"
+  "prior_forest_soils_evidence": "docs/work-packages/20261226_forest_rs_soils/artifacts/matrix.md",
+  "prior_rosetta_evidence": "docs/work-packages/20261229_rosetta_ptf/disturbed.md"
 }

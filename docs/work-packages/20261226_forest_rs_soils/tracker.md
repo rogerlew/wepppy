@@ -225,3 +225,8 @@ configuration and input policy, WEPP runner, Builder routes, UI and
 archive. Receipt 1b4bb45f43c143d4b961c886eeeb36c6 passed checkout and
 runtime validation, with 2,189 passed, 53 skipped and 30,548 warnings
 in 439.58 s. The manual fixtures run separately.
+
+The first broad run stopped at the publication source guard. The exact
+Disturbed OSS name lookup in managements.py required a new review. The
+[full legacy matrix](artifacts/r10-matrix.md) reproduced all 768 output
+digests and the report. Only the review record changed.
