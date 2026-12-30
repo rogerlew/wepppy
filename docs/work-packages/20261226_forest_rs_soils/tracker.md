@@ -279,3 +279,37 @@ added to the same run. The independent Forest-RS comparison matched the
 six fresh projects, both gridMET forks, all three real-air replacements,
 the 12 R9 shared and distributed rows and the five-OFE summary. No
 production builds, live provider acquisitions or deployments ran.
+
+### R10a and R10b · Offline coverage · 30 December 2026
+
+Operator approval covers the separate continental build. The pinned Builder
+and the deployed services retain their original release admission. Use
+[the offline policy](../../schemas/forest-rs-soil-producer-contract.md#offline-continental-inventory-r10ar10b)
+and [native source 1dfd349](https://github.com/wepp-in-the-woods/wepppyo3/commit/1dfd34937f70ca5393ba573c2532604b01d0bb6f).
+Build forest_soils with Cargo release, locked dependencies and
+extension-module. The isolated CPython 3.12 build used SHA-256
+34b02781be9bc9ba48e2bb98860b3ff21d548f7ef8d465e47858754d9a91f583.
+The base image stays at 105c6e0.
+
+For the pinned October projection, coverage.catalog loads the signed-off
+partitions once. Resolve the required partitions, merge their Units objects
+and call coverage.build with the regular Disturbed footprints. Include
+all source keys. Supply the entire OFE area even where part of it is
+unmapped. Never use this path to swallow missing survey responses.
+Inspect pN.base.evidence.json, pN.base.yaml, pN.soil.yaml and the
+matching soils.parquet entries before evaluating proxy soils.
+
+Forest accepted 331,762 units, including all 324,031 contiguous-state and DC
+survey keys. The 324 partition summaries, staged hashes, decoded Parquet
+records and 61 footprint cases matched on reversal. The combined checksum
+is 7ec82c5232af015d4a916484abe3627f4882baf805ed93b5efb9b8c86101dd5d.
+The original API 2 constructor reproduced all RS4 decisions. This prepares
+inputs only. Keep scientific interpretation, project persistence,
+restart checks and release promotion separate for RS5 and later stages.
+
+The 20 coverage, native adapter and R9/R10 control tests passed. The R9
+control files and R10 Builder audit matched the historical results. The
+first run detected checkout changes during testing. The validated
+repeat passed all 20 tests with six warnings in 412.67 s. Receipt
+af5fa28b3f724a2e8b68c658cbc63419 passed checkout validation. The R9
+and R10 control files matched again.

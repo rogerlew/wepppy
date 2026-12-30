@@ -34,6 +34,31 @@ def assignment(selection, mapping):
 def build(
     directory, hills, units, inventory, lookup_path, raster_sha256, *, saturation, frost
 ):
+    _build(
+        directory,
+        hills,
+        units,
+        inventory,
+        lookup_path,
+        raster_sha256,
+        saturation=saturation,
+        frost=frost,
+        stage=evidence.stage,
+    )
+
+
+def _build(
+    directory,
+    hills,
+    units,
+    inventory,
+    lookup_path,
+    raster_sha256,
+    *,
+    saturation,
+    frost,
+    stage,
+):
     from wepppy.nodb.mods.disturbed.disturbed import (
         lookup_disturbed_class,
         read_disturbed_land_soil_lookup,
@@ -48,7 +73,7 @@ def build(
     for hill, planes in hills.items():
         base = directory / f"p{hill}.base.yaml"
         footprints = [(p["area_m2"], p["weights_m2"]) for p in planes]
-        receipt = evidence.stage(
+        receipt = stage(
             base,
             footprints,
             units,
@@ -58,28 +83,31 @@ def build(
             raster_sha256=raster_sha256,
         )
         doc = json.loads(base.read_bytes())
+        receipt_sha = evidence.digest(receipt)
         pending = []
         for index, (plane, ofe) in enumerate(zip(planes, doc["ofes"], strict=True), 1):
             label = assignment(plane, mapping)
             mineral = ofe["mineral"]
             if mineral is None:
-                raise ValueError("Fully exposed OFE needs R8 sediment review")
-            top = mineral["layers"][0]
-            texture = simple_texture(clay=top["clay_pct"], sand=top["sand_pct"])
-            key = lookup_disturbed_class(label)
-            replacements = lookup.get((texture, key))
-            if replacements is None and key == "armored bare":
-                raise ValueError("Missing Armored Bare soil lookup")
-            if replacements is not None:
-                ofe["specialization"] = profiles._specialization(
-                    {
-                        "sol_ver": 7778,
-                        "land_use": label,
-                        "texture": texture,
-                        "lookup_class": key,
-                        "replacements": replacements,
-                    }
-                )
+                if receipt["schema"] != "forest-evidence-v2":
+                    raise ValueError("Fully exposed OFE needs R8 sediment review")
+            else:
+                top = mineral["layers"][0]
+                texture = simple_texture(clay=top["clay_pct"], sand=top["sand_pct"])
+                key = lookup_disturbed_class(label)
+                replacements = lookup.get((texture, key))
+                if replacements is None and key == "armored bare":
+                    raise ValueError("Missing Armored Bare soil lookup")
+                if replacements is not None:
+                    ofe["specialization"] = profiles._specialization(
+                        {
+                            "sol_ver": 7778,
+                            "land_use": label,
+                            "texture": texture,
+                            "lookup_class": key,
+                            "replacements": replacements,
+                        }
+                    )
             pending.append(
                 {
                     "hillslope_id": int(hill),
@@ -90,11 +118,12 @@ def build(
                     "selected": plane["selected"],
                     "authority": plane["authority"],
                     "base_sha256": receipt["base_sha256"],
-                    "evidence_sha256": evidence.digest(receipt),
+                    "evidence_sha256": receipt_sha,
                     "mapping_sha256": inventory.mapping_sha,
                     "lookup_sha256": lookup_sha,
                 }
             )
         evidence.publish(directory / f"p{hill}.soil.yaml", doc)
-        rows.extend(dict(row, soil_sha256=evidence.digest(doc)) for row in pending)
+        soil_sha = evidence.digest(doc)
+        rows.extend(dict(row, soil_sha256=soil_sha) for row in pending)
     pq.write_table(pa.Table.from_pylist(rows), directory / "soils.parquet")

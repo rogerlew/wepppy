@@ -103,3 +103,10 @@ gridMET copies retained the previous generation after rejecting 61829.
 ZIP restore reproduced the files. The [guide](../../artifacts/r10.md)
 records a separate overlapping-ID fork failure. Track release and review
 limits in the [results](../../tracker.md#r10-local-builder-qualification).
+
+### R10a and R10b offline coverage
+
+Use the separate [inventory policy](../../../../schemas/forest-rs-soil-producer-contract.md#offline-continental-inventory-r10ar10b).
+Exercise the same Disturbed specialization, final YAML and Parquet writer
+as R10 on all survey partitions. Keep NoDb, workers, Config Builder and
+runtime pins unchanged until real project verification in RS5.
