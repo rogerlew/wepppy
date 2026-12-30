@@ -247,3 +247,35 @@ Run the preflights serially in this checkout.
 Forest-RS cc7d54e8 records the R10 audit and release handoff. Keep the
 recipe private until the operator resolves the open release and regional
 qualification questions. No production services or binaries changed.
+
+### R10 installation · 30 December 2026
+
+The operator requested the exact R10 stack in isolated WEPPpy development,
+GitHub task branches and no changes to shared services. Forest-RS
+[175bd632](https://github.com/wepp-in-the-woods/wepp-forest-rs/blob/175bd6321b5a377937d07f535fd38f80d7de96ae/docs/work-packages/20261229_rock_soil_builder/conus.md)
+records the separate coverage requirement. Existing performance is
+accepted and independent watershed validation moves to follow-on work.
+
+The R7 source had the correct builder but its packaged binary predated
+survey API 2. The locked offline build reproduced the R10 digest. Native
+commit 105c6e0 packages it. A fresh GitHub clone supplied the CPython 3.12
+package. All four task-branch image references agree. For the separate
+[development image](artifacts/r10.md#isolated-development-installation--30-december)
+the [inventory](artifacts/r10-runtime.json) preserves the exact recipe and
+binary identities. A network-disabled check compared all 22 published native
+files at both package roots, the inventory, the soil service executable,
+and six model binaries and sidecars. All 52 hashes matched. Probing the
+unmounted native package with the task source and read-only catalog returned
+the original recipe revision and all six provider/reconstruction pairs.
+Cache and notification services were unavailable in this offline probe.
+The full replay uses an isolated Redis and the remote native clone at
+the normal development mount, without a binary overlay.
+
+The installed image passed all 15 manual, control and startup tests
+with six warnings in 456.22 s. Receipt e25fbfe201054e60a498dd6870a30c0d
+passed checkout and runtime validation. Follow the earlier R10 manual
+command with tests/docker/unit/test_wepppyo3_interchange_startup_contract.py
+added to the same run. The independent Forest-RS comparison matched the
+six fresh projects, both gridMET forks, all three real-air replacements,
+the 12 R9 shared and distributed rows and the five-OFE summary. No
+production builds, live provider acquisitions or deployments ran.

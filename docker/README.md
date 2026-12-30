@@ -338,12 +338,13 @@ Pin the production Compose build in `docker/Dockerfile` to the same native commi
 
 The isolated CI image also pins `WEPPPYO3_REF` in `docker/Dockerfile.test` so the baseline exercises the same interchange release as publication. Update both pins together.
 
-The current [WEPPpyo3 release](https://github.com/wepp-in-the-woods/wepppyo3/commit/9a3b669cb6fda8afb36c900f1d3eba4262f4236c)
+The current [WEPPpyo3 release](https://github.com/wepp-in-the-woods/wepppyo3/commit/105c6e04b35f3c07f59917f5ddc6e76a650de79d)
 pins Linux CPython 3.12 interchange SHA-256
 `1b29710a35a14aee9fd415b2d12c9199f9b6815ac0ad82b48832b04d4be7ae63`.
-It adds separate HBP 3.0 recharge readers for files and bytes. The daily PASS reader
+This version adds Forest survey API 2 and retains the HBP 3.0 readers for files and bytes. The daily PASS reader
 continues to reject 3.0. Installing this reader leaves the solver and routing profile unchanged.
 Keep the production, test and common image revisions paired with the startup digest.
+The [R10 development inventory](../docs/work-packages/20261226_forest_rs_soils/artifacts/r10-runtime.json) pins the separate Forest and CLIGEN candidates. They remain outside the deployed registry.
 
 ### Rosetta installation
 

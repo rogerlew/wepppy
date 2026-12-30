@@ -151,7 +151,7 @@ jobs:
             UV_INSTALLER_URL=https://astral.sh/uv/0.12.3/install.sh
             WEPPCLOUD2_REF=7c92e33cd6c6b8d33732edd943f9840834d88b34
             WBT_REF=92dc068e2414de20d7688b00cb2c710677b9d2a3
-            WEPPPYO3_REF=9a3b669cb6fda8afb36c900f1d3eba4262f4236c
+            WEPPPYO3_REF=105c6e04b35f3c07f59917f5ddc6e76a650de79d
             APP_USER=roger
             APP_GROUP=docker
             APP_UID=1000
