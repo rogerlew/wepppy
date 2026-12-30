@@ -177,3 +177,51 @@ air with synthetic daily inputs. All three humidity sources preserved the
 daily extrema over 17,544 hours. Cached replay made zero requests and
 matched each standalone hourly file byte for byte. These data qualify
 generation only. The outlet checks used the synthetic donors.
+
+## R10 local Builder qualification
+
+30 December 2026 · feat/r10-disturbed-oss from afc8d5867. The operator
+requested R10 after the R9 checks. The [contract decision](artifacts/20261230_contract_decision.md)
+landed at 3964fe399 before implementation. See the [local guide](artifacts/r10.md)
+and [security review](artifacts/20261230_security_review.md). Both independent
+reviewers cleared the local changes after fixes to saved pins, link
+validation, review state, route isolation and the Climate fixture.
+
+Use the R9 private mounts plus the three saved ERA5-Land blocks at /opt/air.
+Run the following in the isolated runtime with disposable Redis, mounted
+catalog, exchange library and native extension. Capture pytest basetemp
+and /opt/receipt outside the checkout.
+
+```sh
+wctl run-pytest --profile python -- tests/microservices/test_disturbed_oss.py tests/nodb/test_forest_inputs.py -xqs
+wctl run-npm lint
+wctl run-npm test
+```
+
+Manual receipt 1bad4e2d8b364d149e1957158b0e5926 passed five tests
+in 433.88 s with six warnings. The checkout and runtime passed validation.
+Six new 731-day projects matched the R9 shared-climate controls, including
+all model output hashes. The two gridMET copies had distinct identities
+and identical effective results. Rejection of 61829 left the published
+pointers unchanged. Both archive restores reproduced the expected file
+hashes. Separately, a destination containing the source run ID triggered
+a repeated replacement in the existing fork helper. See the guide for
+the reproducer. Keep operational fork verification open.
+
+Three additional jobs reused 17,544 cached temperature samples each and
+made zero requests. The offline Parquet preparation used Arrow 23.0.1.
+All decoded inputs and generated weather columns except run_id agreed
+with the R9 Arrow 16.1.0 comparison. The two writers produced different
+input file digests. All twelve R9 baseline rows and the five-OFE summary
+also reproduced. Forest-RS records the separate audit and machine-readable
+outputs in docs/work-packages/20261229_rock_outcrop/r10.
+
+ESLint, 133 Jest suites (1,218 tests), 12 Node tests, changed-code broad
+exception enforcement and focused Ruff checks passed. Regular Builder
+remains the default. Keep the isolated app out of installed services.
+
+The domain suite covered climates, soils, Disturbed, NoDb, project
+configuration and input policy, WEPP runner, Builder routes, UI and
+archive. Receipt 1b4bb45f43c143d4b961c886eeeb36c6 passed checkout and
+runtime validation, with 2,189 passed, 53 skipped and 30,548 warnings
+in 439.58 s. The manual fixtures run separately.

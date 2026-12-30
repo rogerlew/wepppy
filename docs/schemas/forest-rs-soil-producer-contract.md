@@ -92,4 +92,4 @@ artifacts. Existing API 1 project behavior continues unchanged.
 
 The isolated [Disturbed OSS recipe](../schemas/disturbed-oss.md) governs
 the optional creation-only selection and paired project artifacts. Keep
-ordinary choices, jobs and stored projects unchanged. Implementation pending.
+ordinary choices, jobs and stored projects unchanged. Implemented for local qualification.

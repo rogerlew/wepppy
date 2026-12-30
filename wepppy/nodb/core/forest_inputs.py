@@ -6,11 +6,14 @@ Project files describe data only. One pointer publishes the entire result.
 
 import fcntl
 import json
+import os
 import re
 import shutil
+from contextlib import contextmanager
 from dataclasses import asdict
 from pathlib import Path
-from tempfile import TemporaryDirectory
+from tempfile import mkdtemp
+from uuid import uuid4
 
 from wepp_runner import forest_controls as controls
 from wepp_runner import forest_groundwater as runner
@@ -22,6 +25,8 @@ from wepppy.soils.forest_rs import evidence, project
 
 
 def _files(root):
+    if root.is_symlink() or not root.is_dir():
+        raise ValueError("Invalid generation directory")
     result = {}
     for item in sorted(root.rglob("*")):
         if item.is_symlink():
@@ -32,6 +37,8 @@ def _files(root):
 
 
 def _read(path):
+    if path.is_symlink():
+        raise ValueError("Linked project file")
     return json.loads(path.read_bytes(), object_pairs_hook=evidence._unique)
 
 
@@ -42,16 +49,29 @@ def _root(controller):
     return root
 
 
-def current(controller):
+def _token(controller):
     root = _root(controller)
     pointer = root / "current"
+    if pointer.is_symlink():
+        raise ValueError("Linked generation pointer")
     if not pointer.exists():
         return None
     token = _read(pointer)
-    if not re.fullmatch("[0-9a-f]{64}", token):
+    if not isinstance(token, str) or not re.fullmatch("[0-9a-f]{64}", token):
         raise ValueError("Invalid generation identity")
-    generation = root / token
-    if generation.is_symlink() or digest(generation / "receipt.json") != token:
+    return token
+
+
+def current(controller):
+    token = _token(controller)
+    if token is None:
+        return None
+    generation = _root(controller) / token
+    if (
+        generation.is_symlink()
+        or (generation / "receipt.json").is_symlink()
+        or digest(generation / "receipt.json") != token
+    ):
         raise ValueError("Damaged Forest receipt")
     return _read(generation / "receipt.json")
 
@@ -87,6 +107,13 @@ def admit(climate, soils, inventory: Inventory):
     from .climate import ClimateMode, ClimateSpatialMode
 
     provider = providers.pop()
+    verified = inventory.probe()
+    inventory.require(verified, choice, provider)
+    config = Path(climate.wd) / "config.cfg"
+    if config.exists() or climate._configparser.has_section("forest"):
+        from wepppy.nodb.config_builder.disturbed_oss import check_project
+
+        check_project(config.parent, inventory, provider, choice, verified)
     modes = {
         "Daymet": (ClimateMode.Observed, ClimateMode.ObservedPRISM),
         "gridMET": (ClimateMode.GridMetPRISM,),
@@ -111,7 +138,6 @@ def admit(climate, soils, inventory: Inventory):
         s["burn"] != climate.cligen_seed for s in series.values()
     ):
         raise ValueError("Stale CLIGEN seed")
-    inventory.verify(choice, provider)
     if plan["catalog"] != inventory.catalog:
         raise ValueError("Stale survey catalog")
     files = _files(source)
@@ -122,7 +148,6 @@ def admit(climate, soils, inventory: Inventory):
         ):
             raise ValueError(f"Missing prepared inputs for {name}")
     pins = json.loads(json.dumps(asdict(inventory), default=str))
-    prior = _root(climate) / "current"
     state = {n: digest(Path(climate.wd) / n) for n in ("climate.nodb", "soils.nodb")}
     return {
         "selection": selection,
@@ -130,7 +155,7 @@ def admit(climate, soils, inventory: Inventory):
         "inventory": pins,
         "state": state,
         "years": [int(climate.observed_start_year), int(climate.observed_end_year)],
-        "parent": _read(prior) if prior.exists() else None,
+        "parent": _token(climate),
     }
 
 
@@ -209,6 +234,36 @@ def _prepare(work, plan, inventory, choice, catalog):
     return climates, first
 
 
+@contextmanager
+def _attempt(root, cancelled):
+    """Keep failed preparations and attempt state outside the active generation."""
+    attempts = root / "attempts"
+    if attempts.is_symlink():
+        raise ValueError("Linked attempt directory")
+    attempts.mkdir(exist_ok=True)
+    path = attempts / uuid4().hex
+    path.mkdir()
+    work = Path(mkdtemp(dir=path))
+    state = path / "state.json"
+    evidence.publish(state, {"status": "working"})
+    completed = False
+    try:
+        yield work
+        completed = True
+    finally:
+        if not completed:
+            evidence.publish(
+                state,
+                {
+                    "status": "canceled" if cancelled() else "failed",
+                    "diagnostic": "Generation unpublished. Check source and retained preparation.",
+                    "directory": work.name,
+                },
+            )
+        else:
+            evidence.publish(state, {"status": "completed"})
+
+
 def run(
     climate, soils, inventory, catalog, submission, *, threads, deadline, cancelled
 ):
@@ -218,11 +273,10 @@ def run(
         if cancelled() or admit(climate, soils, inventory) != submission:
             raise ValueError("Canceled or stale Forest job")
 
-    check()
     root = _root(climate)
     root.mkdir(exist_ok=True)
-    with TemporaryDirectory(dir=root) as private:
-        work = Path(private)
+    with _attempt(root, cancelled) as work:
+        check()
         source = shutil.copytree(
             Path(climate.wd) / "forest-source", work / "source", symlinks=True
         )
@@ -269,7 +323,10 @@ def run(
         }
         evidence.publish(work / "receipt.json", receipt)
         token = evidence.digest(receipt)
-        with (root / "publish.lock").open("a") as lock:
+        fd = os.open(
+            root / "publish.lock", os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW, 0o600
+        )
+        with os.fdopen(fd, "w") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
             check()
             work.rename(root / token)
@@ -290,6 +347,8 @@ def verify_current(climate, soils, inventory):
     ):
         raise ValueError("Stale Forest generation")
     root = _root(climate) / token
+    if (root / "model").is_symlink():
+        raise ValueError("Linked model directory")
     generation = runner._existing(root / "model", record["model"])
     for name, path in [
         ("soils", root / "soils"),
@@ -300,3 +359,32 @@ def verify_current(climate, soils, inventory):
         if _files(path) != record[name]:
             raise ValueError(f"Damaged Forest {name}")
     return generation
+
+
+def report(climate, soils, inventory):
+    """Export the verified soil index, series lineage and routed totals together."""
+    import math
+
+    import pyarrow.parquet as pq
+
+    model = verify_current(climate, soils, inventory)
+    generation = model.parent.parent
+    record = _read(generation / "receipt.json")
+    gauge = pq.read_table(
+        model / "output/interchange/gauge_groundwater.parquet",
+        columns=["gauge_m3", "sediment_kg", "basin_residual_m3"],
+    )
+    return {
+        "generation": generation.name,
+        "selection": record["admission"]["selection"],
+        "series": record["weather"],
+        "bindings": record["bindings"],
+        "ofes": pq.read_table(generation / "soils/soils.parquet").to_pylist(),
+        "days": len(gauge),
+        "gauge_m3": math.fsum(gauge["gauge_m3"].to_pylist()),
+        "sediment_kg": math.fsum(gauge["sediment_kg"].to_pylist()),
+        "max_abs_daily_basin_residual_m3": max(
+            map(abs, gauge["basin_residual_m3"].to_pylist())
+        ),
+        "hbp": record["passes"],
+    }

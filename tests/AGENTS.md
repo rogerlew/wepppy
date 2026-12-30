@@ -23,6 +23,7 @@ A test used as a gate must fail when its acceptance condition fails. Keep inform
 | Utility modules | `tests/test_all_your_base*.py` | Core helpers used across controllers, raster IO, geometry utilities |
 | Dependency evidence import | `tests/tools/test_import_dependency_evidence.py` | Private manual retention, exact hashes/image identity, hostile paths and file types, atomic completion, durability failure cleanup; never policy clearance |
 | Notification inbox | `tests/weppcloud/test_notifications.py` | Disposable PostgreSQL schemas and unique advisory keys, real TTL/CSRF boundaries, recipient scope and pagination |
+| Disturbed OSS | `tests/microservices/test_disturbed_oss.py` | Ordinary Builder isolation. Replay paired projects, forks and restore only with the [private fixtures](../docs/work-packages/20261226_forest_rs_soils/artifacts/r10.md). |
 | NoDb controllers | `tests/nodb/` | Singleton behavior, locking semantics, serialization |
 | RedisPrep snapshots | `tests/nodb/test_redis_prep_snapshots.py` | Disposable real Redis, deterministic process/file failures, archive and receipt consumer readback; optional marked `RQ212_TEST_REDIS_SOCKET` |
 | Culvert batches | `tests/culverts/test_culverts_runner.py`, `tests/culverts/test_culvert_batch_live.py` | Managed clone identity states; opt-in real HTTP admission, parallel workers, all-child success and authenticated artifact readback; live gate uses `redis.StrictRedis` to avoid the autouse recorder |

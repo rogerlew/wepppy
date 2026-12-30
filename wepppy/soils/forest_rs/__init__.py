@@ -37,6 +37,8 @@ def kernel():
 
 
 def preflight(soils, gridded):
+    if isinstance(getattr(soils, "_config", None), str) and soils._configparser.has_section("forest"):
+        raise ValueError("Use the paired Disturbed OSS soil builder.")
     from wepppy.nodb.core.forest import selected as forest_binary
     from wepppy.nodb.project_config_capabilities import resolve_run_capability_authority
 

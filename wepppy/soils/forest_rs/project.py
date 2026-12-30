@@ -62,23 +62,24 @@ def build(
         for index, (plane, ofe) in enumerate(zip(planes, doc["ofes"], strict=True), 1):
             label = assignment(plane, mapping)
             mineral = ofe["mineral"]
-            if mineral is not None:
-                top = mineral["layers"][0]
-                texture = simple_texture(clay=top["clay_pct"], sand=top["sand_pct"])
-                key = lookup_disturbed_class(label)
-                replacements = lookup.get((texture, key))
-                if replacements is None and key == "armored bare":
-                    raise ValueError("Missing Armored Bare soil lookup")
-                if replacements is not None:
-                    ofe["specialization"] = profiles._specialization(
-                        {
-                            "sol_ver": 7778,
-                            "land_use": label,
-                            "texture": texture,
-                            "lookup_class": key,
-                            "replacements": replacements,
-                        }
-                    )
+            if mineral is None:
+                raise ValueError("Fully exposed OFE needs R8 sediment review")
+            top = mineral["layers"][0]
+            texture = simple_texture(clay=top["clay_pct"], sand=top["sand_pct"])
+            key = lookup_disturbed_class(label)
+            replacements = lookup.get((texture, key))
+            if replacements is None and key == "armored bare":
+                raise ValueError("Missing Armored Bare soil lookup")
+            if replacements is not None:
+                ofe["specialization"] = profiles._specialization(
+                    {
+                        "sol_ver": 7778,
+                        "land_use": label,
+                        "texture": texture,
+                        "lookup_class": key,
+                        "replacements": replacements,
+                    }
+                )
             pending.append(
                 {
                     "hillslope_id": int(hill),

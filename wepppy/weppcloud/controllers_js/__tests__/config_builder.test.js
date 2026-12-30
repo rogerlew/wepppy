@@ -136,7 +136,7 @@ function installDom() {
       <div data-config-builder data-description-url="/describe" data-validation-url="/validate" data-creation-url="/create">
         <button data-focus-sentinel>Focus sentinel</button>
         <div data-builder-error-summary tabindex="-1" hidden><ul data-builder-error-list></ul></div>
-        <form data-builder-form>${["locale", "dem", "delineation_backend", "watershed_representation", "wepp_binary", "soil", "landuse", "climate", "climate_station_database", "cligen_binary", "cligen_observed_input"].map((field) => `
+        <form data-builder-form><div data-oss hidden><select name="preset"><option value="">Standard</option><option value="disturbed-oss">Disturbed OSS</option></select><span data-oss-reason></span><div data-oss-fields><select name="provider"></select><select name="observed_reconstruction"></select></div></div><div data-ordinary></div>${["locale", "dem", "delineation_backend", "watershed_representation", "wepp_binary", "soil", "landuse", "climate", "climate_station_database", "cligen_binary", "cligen_observed_input"].map((field) => `
           <label for="builder-${field}">${field}</label><select id="builder-${field}" name="${field}"></select>
           <p data-builder-field-error="${field}"></p>`).join("")}
           <input type="checkbox" name="single_user_defined_uploads">
@@ -196,6 +196,46 @@ describe("Config Builder controller", () => {
         installDom();
     });
 
+    test("a rejected OSS creation clears the stale review and stops retries", async () => {
+        const schema = description();
+        schema.disturbed_oss = {revision: "pinned", choices: {Daymet: ["daily"]}};
+        const http = validatingHttp(schema);
+        const root = document.querySelector("[data-config-builder]");
+        const controller = new window.ConfigBuilder(root, dependencies(http));
+        await controller.init();
+        const preset = controller.form.elements.preset;
+        preset.value = "disturbed-oss";
+        preset.dispatchEvent(new Event("change", {bubbles:true}));
+        await settle();
+        http.request.mockRejectedValueOnce({status:400, body:{errors:[{field:"preset",code:"invalid_selection",message:"Review again."}]}});
+        await controller.create();
+        expect(controller.validatedReview).toBeNull();
+        expect(controller.review.hidden).toBe(true);
+        expect(controller.createButton.disabled).toBe(true);
+        expect(root.querySelector("[data-builder-status]").textContent).toContain("Reload");
+    });
+
+    test("isolated OSS switches explicitly and refuses stale recipes", async () => {
+        const schema = description();
+        schema.disturbed_oss = {revision: "pinned", choices: {Daymet: ["daily", "hourly"], PRISM: ["daily"]}};
+        const http = validatingHttp(schema);
+        const root = document.querySelector("[data-config-builder]");
+        const controller = new window.ConfigBuilder(root, dependencies(http));
+        await controller.init();
+        const form = controller.form;
+        const preset = form.elements.preset;
+        expect(controller._selections().preset).toBeUndefined();
+        preset.value = "disturbed-oss";
+        preset.dispatchEvent(new Event("change", {bubbles:true}));
+        await settle();
+        expect(controller._selections()).toEqual({preset:"disturbed-oss", revision:"pinned", provider:"Daymet", observed_reconstruction:"daily"});
+        form.elements.observed_reconstruction.value = "hourly";
+        expect(controller._selections().observed_reconstruction).toBe("hourly");
+        http.request.mockResolvedValueOnce({body: description()});
+        await controller.loadDescription(true);
+        expect(controller.createButton.disabled).toBe(true);
+        expect(preset.disabled).toBe(true);
+    });
     test("all creators can pin Rust and Parquet and see the routing and seed differences", async () => {
         const schema = description(false);
         schema.cligen_inventory = {binaries: ["cligen532", "cligen-rs-6.0.0"], observed_inputs: ["prn", "parquet"]};

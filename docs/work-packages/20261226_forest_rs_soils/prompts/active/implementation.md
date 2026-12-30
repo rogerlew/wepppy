@@ -87,3 +87,19 @@ Run focused and broad gates separately, recording receipts in the tracker.
 Progress and decision log. R9 uses fixture and candidate binaries. Keep these
 in an isolated qualification application. No service installation, release
 authorization, change in scientific settings or new queue is part of R10.
+
+### R10 implementation record
+
+The two reviews cleared the decision at 3964fe399 before implementation.
+The isolated application now offers a fixed recipe through the Builder
+request envelope. A shared inventory probe determines the available
+choices. Climate initializes the selected catalog mode. Keep Daymet's
+existing catalog mode, which shares a path with historical PRISM.
+Recheck the executable pins, recipe and generation contents on readback.
+
+Fresh projects reproduced all six shared-series controls. The hourly
+projects also consumed cached ERA5-Land air through the outlet. Both
+gridMET copies retained the previous generation after rejecting 61829.
+ZIP restore reproduced the files. The [guide](../../artifacts/r10.md)
+records a separate overlapping-ID fork failure. Track release and review
+limits in the [results](../../tracker.md#r10-local-builder-qualification).

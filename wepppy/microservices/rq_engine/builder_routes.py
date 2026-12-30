@@ -96,11 +96,15 @@ def _parse_body(payload: object, *, creation: bool) -> tuple[str, object, str | 
     return revision, payload.get("selections"), key
 
 
-def _validated_candidate(payload: object, claims: Mapping[str, Any], *, creation: bool):
+def _validated_candidate(payload: object, claims: Mapping[str, Any], *, creation: bool, runtime=None):
     revision, raw_selections, key = _parse_body(payload, creation=creation)
     registry = load_registry()
     if revision != registry.revision:
         return None, key, error_response("Builder schema changed; reload and review selections.", status_code=409, code="stale_builder_schema")
+    if isinstance(raw_selections, dict) and "preset" in raw_selections:
+        from wepppy.nodb.config_builder.disturbed_oss import resolve
+
+        return resolve(runtime, raw_selections, registry.revision), key, None
     selections = parse_builder_selections(raw_selections)
     if selections.cellsize_override is not None and not _can_override(claims):
         return None, key, error_response("Cell-size override requires PowerUser, Admin, or Root.", status_code=403, code="forbidden")
@@ -127,7 +131,13 @@ async def builder_description(request: Request) -> JSONResponse:
             "Builder registry is unavailable.", status_code=500,
             code="builder_registry_error", details=f"{type(exc).__name__}: {exc}",
         )
+    optional = {}
+    if hasattr(request.app.state, "disturbed_oss"):
+        from wepppy.nodb.config_builder.disturbed_oss import describe
+
+        optional["disturbed_oss"] = describe(request.app.state.disturbed_oss)
     return JSONResponse({
+        **optional,
         "schema_version": description.schema_version,
         "builder_description_schema_version": description.schema_version,
         "registry_revision": description.registry_revision,
@@ -168,7 +178,7 @@ async def validate_builder(request: Request) -> JSONResponse:
             details=f"{type(exc).__name__}: {exc}",
         )
     try:
-        candidate, _key, failure = _validated_candidate(payload, claims or {}, creation=False)
+        candidate, _key, failure = _validated_candidate(payload, claims or {}, creation=False, runtime=getattr(request.app.state, "disturbed_oss", None))
         if failure is not None:
             return failure
         assert candidate is not None
@@ -227,7 +237,7 @@ async def create_builder_project(request: Request) -> JSONResponse:
             )
         if not writer_enabled:
             return error_response("Builder creation is not enabled.", status_code=503, code="builder_writer_disabled")
-        candidate, key, failure = _validated_candidate(payload, claims or {}, creation=True)
+        candidate, key, failure = _validated_candidate(payload, claims or {}, creation=True, runtime=getattr(request.app.state, "disturbed_oss", None))
         if failure is not None:
             return failure
         assert candidate is not None and key is not None
@@ -333,3 +343,13 @@ async def create_builder_project(request: Request) -> JSONResponse:
 
 
 __all__ = ["router"]
+
+
+def qualification_app(runtime):
+    """Mount only the authenticated Builder routes in an isolated test application."""
+    from fastapi import FastAPI
+
+    app = FastAPI(openapi_url=None, docs_url=None, redoc_url=None)
+    app.state.disturbed_oss = runtime
+    app.include_router(router, prefix="/api")
+    return app

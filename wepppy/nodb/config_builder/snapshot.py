@@ -97,8 +97,13 @@ def resolve_builder_candidate(
     resolved_at: datetime | None = None,
 ) -> BuilderCandidate:
     resolved_registry = load_registry() if registry is None else registry
-    deployment_revision = str(os.getenv("RQ_ENGINE_DEPLOYMENT_REVISION") or "dev").strip() or "dev"
     resolved = resolve_builder_config(selections, registry=resolved_registry)
+    return _assemble_candidate(resolved, resolved_at=resolved_at)
+
+
+def _assemble_candidate(resolved: ResolvedBuilderConfig, *, resolved_at=None, extra=None) -> BuilderCandidate:
+    selections = resolved.selections
+    deployment_revision = str(os.getenv("RQ_ENGINE_DEPLOYMENT_REVISION") or "dev").strip() or "dev"
     assert_materialization_safe(resolved.config_bytes.decode("utf-8"))
     review = {
         "locale": selections.locale, "dem": selections.dem,
@@ -115,6 +120,8 @@ def resolve_builder_candidate(
         "config_filename": "config.cfg",
         **{key: getattr(selections, key) for key in CLIGEN_KEYS if getattr(selections, key) is not None},
     }
+    if extra:
+        review.update(extra)
     timestamp = (resolved_at or datetime.now(timezone.utc)).astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
     manifest = {
         "schema_version": 1, "resolver_version": 1, "source_kind": "builder", "source_preset": None,

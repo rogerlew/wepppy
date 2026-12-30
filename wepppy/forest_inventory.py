@@ -44,39 +44,25 @@ class Inventory:
     builder_sha: str
     mapping_sha: str
 
-    def verify(self, choice, source):
+    def probe(self):
+        """Verify one live inventory for all choices in a single request."""
         from wepppy.soils.forest_rs import kernel
 
-        profile, schema = PROFILES[choice]
-        method = "daily_vp_v1" if source == "Daymet" else "melodist_h4_v1"
         native = kernel()
         if (
             getattr(native, "SURVEY_API_VERSION", None) != 2
             or digest(Path(native.__file__)) != self.builder_sha
         ):
             raise ValueError("Unqualified survey library")
+        readers = []
         for path, expected in (
             (self.forest.writer, self.hill_metadata),
             (self.forest.router, self.watershed_metadata),
         ):
             info = _sidecar(path, expected)
-            cap = info["features"]
-            if (
-                info["release_tag"] != self.forest_tag
-                or "wepp-forest-soil-v2" not in cap.get("soil_yaml_schemas", [])
-                or schema not in cap.get("climate_parquet_versions", [])
-                or "melodist_h4_v1" not in cap.get("climate_hourly_humidity", [])
-                or cap.get("default_hourly_temperature") != "smoothed"
-                or cap.get("default_snow_precipitation_phase")
-                != "harder_pomeroy_hourly"
-                or cap.get("default_snowpack_model") != "single_layer_hourly"
-                or not cap.get("default_distributed_hydrology")
-                or (
-                    choice == "hourly"
-                    and METHOD not in cap.get("climate_hourly_air", [])
-                )
-            ):
-                raise ValueError(f"Incompatible Forest reader {path.name}")
+            if info["release_tag"] != self.forest_tag:
+                raise ValueError(f"Untrusted Forest tag for {path.name}")
+            readers.append(info["features"])
         self.forest.check()  # both live roles, release identity, HBP and native interchange
         info = _sidecar(self.generator, self.generator_metadata)
         expected = {
@@ -98,9 +84,36 @@ class Inventory:
         )
         live = json.loads(raw)
         features = info["features"]
+        if sha256(raw).hexdigest() != info["capabilities_sha256"]:
+            raise ValueError("Stale generator capabilities")
+        return readers, features, live
+
+    def verify(self, choice, source):
+        self.require(self.probe(), choice, source)
+
+    @staticmethod
+    def require(verified, choice, source):
+        readers, features, live = verified
+        profile, schema = PROFILES[choice]
+        method = "daily_vp_v1" if source == "Daymet" else "melodist_h4_v1"
+        for cap in readers:
+            if (
+                "wepp-forest-soil-v2" not in cap.get("soil_yaml_schemas", [])
+                or schema not in cap.get("climate_parquet_versions", [])
+                or "melodist_h4_v1" not in cap.get("climate_hourly_humidity", [])
+                or cap.get("default_hourly_temperature") != "smoothed"
+                or cap.get("default_snow_precipitation_phase")
+                != "harder_pomeroy_hourly"
+                or cap.get("default_snowpack_model") != "single_layer_hourly"
+                or not cap.get("default_distributed_hydrology")
+                or (
+                    choice == "hourly"
+                    and METHOD not in cap.get("climate_hourly_air", [])
+                )
+            ):
+                raise ValueError("Incompatible Forest reader")
         if (
-            sha256(raw).hexdigest() != info["capabilities_sha256"]
-            or features["profiles"].get(profile) != schema
+            features["profiles"].get(profile) != schema
             or profile not in live["generation_profiles"]
             or schema not in live["cli_parquet_versions"]
             or method not in features["humidity_input_methods"]

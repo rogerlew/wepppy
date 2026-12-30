@@ -1,6 +1,6 @@
 # Disturbed OSS · local Builder qualification
 
-30 December 2026 · Implementation pending · No installed release
+30 December 2026 · Implemented for local qualification · No installed release
 
 This is a fixed project recipe for the isolated validation application. It
 uses the existing authenticated Builder description, validation and creation

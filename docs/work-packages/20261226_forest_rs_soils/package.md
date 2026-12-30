@@ -54,3 +54,12 @@ The [paired project job](artifacts/r9.md) brings API 2 survey products,
 Disturbed specialization and typed daily or hourly weather to the GW8
 runner in isolation. Keep unclassified and incomplete profiles in review.
 See the [tracker](tracker.md) for verification and the release boundary.
+
+## R10 · Disturbed OSS
+
+The [local project guide](artifacts/r10.md) covers creation, weather
+choices, the verified export and withdrawal. Read the [contract decision](artifacts/20261230_contract_decision.md),
+[security review](artifacts/20261230_security_review.md) and [test record](tracker.md#r10-local-builder-qualification)
+before preparing a release. The ordinary application has no candidate
+inventory. Retain the separate release gate for executable approval,
+unclassified materials, regional sourcing and authenticated operations.

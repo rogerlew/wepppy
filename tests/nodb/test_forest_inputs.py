@@ -91,15 +91,16 @@ def test_mapping():
             )
 
 
-def _source(climate, provider, distributed):
+def _source(climate, provider, distributed, *, configured=False):
     from wepppy.nodb.core.climate import ClimateMode, ClimateSpatialMode
 
     with climate.locked():
-        climate._climate_mode = {
-            "gridMET": ClimateMode.GridMetPRISM,
-            "PRISM": ClimateMode.Prism800m,
-            "Daymet": ClimateMode.Observed,
-        }[provider]
+        if not configured:
+            climate._climate_mode = {
+                "gridMET": ClimateMode.GridMetPRISM,
+                "PRISM": ClimateMode.Prism800m,
+                "Daymet": ClimateMode.Observed,
+            }[provider]
         climate._climate_spatialmode = (
             ClimateSpatialMode.Multiple if distributed else ClimateSpatialMode.Single
         )

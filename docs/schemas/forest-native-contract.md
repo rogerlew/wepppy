@@ -88,5 +88,5 @@ For the isolated [Disturbed OSS recipe](disturbed-oss.md#fixed-recipe-exception-
 only, use the four-field alternative inside the Builder v2 envelope and the
 server-resolved 2015 station database. Only the paired application admits
 the candidate executables. No change to ordinary clients or deployment.
-Implementation pending.
+Implemented for local qualification.
 In the isolated route hills use direct v2 soil YAML without a .sol sibling.
