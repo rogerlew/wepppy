@@ -37,3 +37,28 @@ R7 local checks passed on 29 December 2026. See the
 Keep the largest eligible soil and preserve the evidence for excluded
 alternatives with each project generation. The operator chose auditability
 without a new gate on representative share. Hold project integration.
+
+## R9 · Qualified project inputs
+
+On 29 December the operator requested R9. Execute on feat/r9-forest-inputs
+from 81a42262d and bring in the GW8 v3 runner. Keep the installed binary
+inventory and historical NoDb defaults unchanged. Use only resolved RS4
+candidates. Keep review cases unavailable and keep the R8 transport
+comparison open. No deployment or preset creation.
+
+Compatibility and verification plan
+
+1. Preserve absent reconstruction settings and the old text and SOL route.
+   Reserve explicit project-owned daily and hourly choices for paired,
+   digest-bound inventories. Reject incompatible selections before work.
+2. Stage immutable survey evidence, a versioned Disturbed mapping, editable
+   specialization and per-OFE soil index. Expose the published identity to
+   Soils and Climate through a shared project-local receipt. Avoid migration
+   or absolute paths in stored state.
+3. Prepare daily humidity and optional UTC donor series for CLIGEN. Keep
+   original forcing and inspect the typed artifacts actually admitted.
+4. Exercise real hill and channel controls through the private recharge runner.
+   Compare both choices across three providers. Test stale jobs, fork copies,
+   manual changes, failed rebuilds, pass reuse and output identity. Inspect
+   project artifacts and run isolated regression checks. Keep the installed
+   pair untouched. R10 owns Builder and promotion.
