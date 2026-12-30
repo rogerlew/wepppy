@@ -1,4 +1,4 @@
-"""Offline coverage replay only. No NoDb, worker or release selector."""
+"""Continental coverage for offline replay and the paired Forest job."""
 
 import hashlib
 import json
@@ -189,3 +189,50 @@ def build(directory, hills, units, lookup_path, raster_sha256, *, saturation, fr
         frost=frost,
         stage=_stage,
     )
+
+
+def _sources(tables):
+    """Split a verified API batch by map unit. Several units can share a legend."""
+    result = {r["mukey"]: {k: [] for k in tables} for r in tables["mapunit"]}
+    legends = {r["lkey"]: r for r in tables["legend"]}
+    for row in tables["mapunit"]:
+        target = result[row["mukey"]]
+        target["mapunit"].append(row)
+        target["legend"].append(legends[row["lkey"]])
+
+    owners = {"mukey": {key: key for key in result}}
+    for name, parent, child in (
+        ("component", "mukey", "cokey"),
+        ("corestrictions", "cokey", None),
+        ("chorizon", "cokey", "chkey"),
+        ("chfrags", "chkey", None),
+        ("chtexturegrp", "chkey", "chtgkey"),
+        ("chtexture", "chtgkey", "chtkey"),
+        ("chtexturemod", "chtkey", None),
+    ):
+        if child:
+            owners[child] = {}
+        for row in tables[name]:
+            key = owners[parent][row[parent]]
+            result[key][name].append(row)
+            if child:
+                owners[child][row[child]] = key
+    return result
+
+
+def resolve(groups, catalog, keys):
+    """Require an exact survey response for every mapped key before filling gaps."""
+    pool, identity = catalog
+    if pool.policy != POLICY:
+        raise ValueError("Expected the continental soil policy")
+    source = {}
+    for tables in groups:
+        split = _sources(tables)
+        if source.keys() & split.keys():
+            raise ValueError("Duplicate survey map unit")
+        source.update(split)
+    if source.keys() != keys:
+        raise ValueError("Survey keys differ from project footprints")
+    records = evidence.resolve(groups, pool)
+    records[GAP] = json.loads(pool.unmapped())
+    return Units(identity, records, source)

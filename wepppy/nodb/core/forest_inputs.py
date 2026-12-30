@@ -21,7 +21,7 @@ from wepp_runner.forest_release import digest
 from wepppy.cligen_selection import RECONSTRUCTION, _read_selection
 from wepppy.climates.forest_weather import generate
 from wepppy.forest_inventory import Inventory
-from wepppy.soils.forest_rs import evidence, project
+from wepppy.soils.forest_rs import coverage, evidence, project
 
 
 def _files(root):
@@ -178,14 +178,11 @@ def _prepare(work, plan, inventory, choice, catalog):
         evidence.verify(meta, [r["mukey"] for r in g["tables"]["mapunit"]], g)
         for g in groups
     ]
-    units = evidence.resolve(tables, catalog[0])
-    if set(units) != keys:
-        raise ValueError("Survey keys differ from project footprints")
-    project.build(
+    units = coverage.resolve(tables, catalog, keys)
+    coverage.build(
         work / "soils",
         hills,
         units,
-        inventory,
         source / "lookup.csv",
         plan["raster_sha256"],
         saturation=plan["saturation"],

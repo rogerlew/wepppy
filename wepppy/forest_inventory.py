@@ -72,7 +72,7 @@ class Inventory:
             "release_tag": self.generator_tag,
             "source_commit": self.generator_commit,
             "sha256": self.generator_sha,
-            "validation": {"status": "fixture"},
+            "validation": {"status": "candidate"},
         }
         if (
             any(info.get(k) != v for k, v in expected.items())
@@ -133,3 +133,14 @@ class Inventory:
             )
         ):
             raise ValueError("Incompatible CLIGEN profile or clock")
+
+
+def pinned():
+    """Only the application selects the isolated Forest inventory."""
+    raw = json.loads(Path(__file__).with_name("forest_r11.json").read_bytes())[
+        "inventory"
+    ]
+    forest = raw.pop("forest")
+    forest["router"] = Path(forest["router"])
+    raw["generator"] = Path(raw["generator"])
+    return Inventory(forest=Candidate(**forest), **raw)

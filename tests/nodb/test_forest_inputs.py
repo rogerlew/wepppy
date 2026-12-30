@@ -1,6 +1,7 @@
 """R9 admission and project artifact tests. Manual matrix requires the pinned fixtures."""
 
 import json
+import math
 import shutil
 import time
 import tomllib
@@ -12,36 +13,17 @@ import pyarrow.parquet as pq
 import pytest
 
 from tests.nodb.test_climate_catalog import climate_factory as climate_factory  # noqa: PLC0414
-from wepp_runner.forest_groundwater import Candidate
 from wepp_runner.forest_release import digest
 from wepppy.cligen_selection import project_selection
-from wepppy.forest_inventory import Inventory
+from wepppy.forest_inventory import pinned
 from wepppy.nodb.core import Soils
 from wepppy.nodb.core import forest_inputs as job
-from wepppy.soils.forest_rs import evidence, kernel, project
+from wepppy.soils.forest_rs import evidence, project
 
 pytestmark = pytest.mark.integration
 ROOT = Path("/opt/r9")
-PAIR = Candidate(
-    ROOT / "forest",
-    "571a792966e8c44084a06863d1202400db46e3d6898acdacb75d6c37e146f90d",
-    "0d130a8bc53503aad44c074288eef61a197f6418",
-    "1b29710a35a14aee9fd415b2d12c9199f9b6815ac0ad82b48832b04d4be7ae63",
-)
-PINS = Inventory(
-    PAIR,
-    "6caf0167196054f537272171e430e20bb4e6e1fe628f3364e001ead1d1c36e73",
-    "fe5bc75fa63c07b49522e1f900c16f6c8d4bcfc60cbcd2835adb7f4f3d98d2a5",
-    "r8-local",
-    ROOT / "cligen",
-    "7eee9018335c944965ea3c0f9b09a9f3283e34b5c98980480229ea03bcd74a7f",
-    "100161be2855b97626e33ccdba192226a62f912cc2a0411bd45a91b522cdeb3a",
-    "b63800b2508e8d12de19f2d2cb5185458393a43f",
-    "6.0.1",
-    "feca95c47b790922d362c362913f997aa53919ff964f50c0baa19f0968ac3f7b",
-    "5e32c6c00dde9539cb9ef2fb28e743523e05eadbf7cbfcfe5e986e8099f660d9",
-    "f7c1cd4f2f4a60c22cea07cab9761f4f18382a8394a2943202b7691c92656e99",
-)
+PINS = pinned()
+PAIR = PINS.forest
 
 
 def _controllers(factory, choice):
@@ -199,7 +181,9 @@ def _source(climate, provider, distributed, *, configured=False):
 def test_qualification(climate_factory, monkeypatch):
     monkeypatch.setenv("WEPPPY_PROJECT_CONFIG_READER_ENABLED", "true")
     PINS.verify("daily", "gridMET")
-    catalog = evidence.catalog("/opt/catalog", kernel())
+    from wepppy.nodb.config_builder.disturbed_oss import installed
+
+    catalog = installed().catalog
     assert catalog[1] == PINS.catalog
     results = []
     for provider in ["gridMET", "Daymet", "PRISM"]:
@@ -351,13 +335,21 @@ def _rebuild(factory, climate, soils, source, dest, receipt, execute):
                 "hbp_sha256": digest(multi_run / "passes/H1.hbp"),
             },
         )
-        blocked = climate.forest_input_receipt
         plan["hills"]["1"][0]["weights_m2"] = {"61829": 170.6 * 55.12}
         evidence.publish(path, plan)
         evidence.publish(
             source / "survey.json",
             [job._read(survey / k) for k in sorted(set(keys + ["61829"]))],
         )
-        with pytest.raises(ValueError, match="unresolved survey unit 61829"):
+        revised = execute(admit())
+        assert (
+            pq.read_table(revised / "soils/soils.parquet")["rock_area_fraction"][
+                0
+            ].as_py()
+            == pytest.approx(0.70, abs=math.ulp(0.70))
+        )
+        blocked = climate.forest_input_receipt
+        evidence.publish(source / "survey.json", [job._read(survey / "61829")])
+        with pytest.raises(ValueError, match="Survey keys differ"):
             execute(admit())
         assert climate.forest_input_receipt == blocked

@@ -7,12 +7,12 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from wepp_runner.forest_release import digest
-from wepppy.forest_inventory import PROFILES, Inventory
+from wepppy.forest_inventory import PROFILES, Inventory, pinned
 from wepppy.nodb.project_config_capabilities import resolve_named_preset_capabilities
 from wepppy.nodb.project_config_reader import project_config_manifest_payload
 from wepppy.nodb.project_config_snapshot import CONFIGS_ROOT, _merge_config
 from wepppy.project_config_serialization import parse_config_text, serialize_config
-from wepppy.soils.forest_rs import evidence, project
+from wepppy.soils.forest_rs import coverage, evidence, kernel, project
 
 from .resolver import BuilderConstraintError
 from .schema import BuilderSelections, ConfigProvenance, ResolvedBuilderConfig
@@ -62,6 +62,15 @@ class Qualification:
         if digest(project.MAPPING) != self.inventory.mapping_sha:
             raise ValueError("Mapping mismatch")
         return self.inventory.probe()
+
+
+def installed():
+    """Freeze the application-owned catalog once per qualification process."""
+    inventory = pinned()
+    frozen = coverage.catalog("/opt/catalog", kernel())
+    runtime = Qualification(inventory, (frozen.pool, frozen.identity))
+    runtime.probe()
+    return runtime
 
 
 def _supported(inventory, verified):

@@ -54,7 +54,7 @@ ARG WBT_REF=master
 ARG WEPPCLOUD2_REPO=https://github.com/wepp-in-the-woods/weppcloud2.git
 ARG WEPPCLOUD2_REF=main
 ARG WEPPPYO3_REPO=https://github.com/wepp-in-the-woods/wepppyo3.git
-ARG WEPPPYO3_REF=105c6e04b35f3c07f59917f5ddc6e76a650de79d
+ARG WEPPPYO3_REF=7f48029ced19c36cf7dbfeb8bf30488945fc607d
 ARG UV_INSTALLER_URL=https://astral.sh/uv/install.sh
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]

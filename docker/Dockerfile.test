@@ -51,7 +51,7 @@ COPY --from=parquet-csv-builder /src/geoparquet_parser_cli/target/release/geopar
 COPY --from=parquet-csv-builder /src/geoparquet_parser_cli/target/release/geoparquet_parser_cli.json /usr/local/bin/geoparquet_parser_cli.json
 
 # Keep the qualified interchange and climate writer together in the CI runtime.
-ARG WEPPPYO3_REF=105c6e04b35f3c07f59917f5ddc6e76a650de79d
+ARG WEPPPYO3_REF=7f48029ced19c36cf7dbfeb8bf30488945fc607d
 ADD https://github.com/wepp-in-the-woods/wepppyo3.git#${WEPPPYO3_REF}:release/linux/py312/wepppyo3/ /opt/vendor/wepppyo3/release/linux/py312/wepppyo3/
 # The pinned CI base predates the wheel. Reuse the production pin.
 COPY docker/requirements-uv.txt /tmp/ci-requirements-uv.txt

@@ -58,19 +58,18 @@ def test_ordinary_and_withdrawn(client, monkeypatch):
 )
 def test_recipe(client, monkeypatch, archive_rq_environment):
     from tests.nodb.test_forest_inputs import PINS, _source
-    from wepppy.nodb.config_builder.disturbed_oss import Qualification
+    from wepppy.nodb.config_builder.disturbed_oss import installed
     from wepppy.nodb.core import Climate, Ron, Soils
     from wepppy.nodb.core import forest_inputs as job
     from wepppy.nodb.project_config_reader import project_config_manifest_payload
     from wepppy.project_config_serialization import parse_config_text
-    from wepppy.soils.forest_rs import evidence, kernel
 
     http, _, path, redis = client
     monkeypatch.setattr(builder_routes, "Ron", Ron)
     for flag in ("BUILDER_WRITER", "READER"):
         monkeypatch.setenv("WEPPPY_PROJECT_CONFIG_" + flag + "_ENABLED", "true")
-    catalog = evidence.catalog("/opt/catalog", kernel())
-    recipe = Qualification(PINS, catalog)
+    recipe = installed()
+    catalog = recipe.catalog
     from fastapi.testclient import TestClient
 
     http = TestClient(builder_routes.qualification_app(recipe))
@@ -261,7 +260,24 @@ def _lifecycle(wd, archive, pins, catalog, result):
     plan["hills"]["1"][0]["weights_m2"] = {"61829": 100}
     evidence.publish(source / "plan.json", plan)
     evidence.publish(source / "survey.json", [job._read(Path("/opt/survey/61829"))])
-    with pytest.raises(ValueError, match="unresolved survey unit 61829"):
+    job.run(
+        climate,
+        soils,
+        pins,
+        catalog,
+        job.admit(climate, soils, pins),
+        threads=1,
+        deadline=time.monotonic() + 180,
+        cancelled=lambda: False,
+    )
+    revised = job.report(climate, soils, pins)
+    (row,) = revised["ofes"]
+    assert row["mukey"] == "61829" and row["rock_area_fraction"] == 0.70
+    old = (root / "current").read_bytes()
+    bad = job._read(source / "survey.json")
+    bad[0]["counts"]["component"] += 1
+    evidence.publish(source / "survey.json", bad)
+    with pytest.raises(ValueError, match="incomplete survey projection"):
         job.run(
             climate,
             soils,
@@ -277,6 +293,8 @@ def _lifecycle(wd, archive, pins, catalog, result):
         "completed",
         "failed",
     }
+    evidence.publish(source / "survey.json", [job._read(Path("/opt/survey/61829"))])
+    assert job.report(climate, soils, pins) == revised
     expected = job._files(root)
     cfg = fork / "config.cfg"
     original = cfg.read_bytes()
@@ -328,7 +346,7 @@ def _lifecycle(wd, archive, pins, catalog, result):
     runner.restore_archive_rq(copy_id, zipped.name)
     assert cfg.read_bytes() == original
     assert job._files(root) == expected
-    assert job.current(climate)["passes"] == result["hbp"]
+    assert job.current(climate)["passes"] == revised["hbp"]
 
 
 def _real_air(climate, soils, source, provider, pins, catalog):

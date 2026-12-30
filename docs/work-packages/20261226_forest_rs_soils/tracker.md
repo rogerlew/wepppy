@@ -313,3 +313,11 @@ first run detected checkout changes during testing. The validated
 repeat passed all 20 tests with six warnings in 412.67 s. Receipt
 af5fa28b3f724a2e8b68c658cbc63419 passed checkout validation. The R9
 and R10 control files matched again.
+
+## R11 private Forest deployment · 30 December 2026
+
+[Contract decision](artifacts/20261230_r11_contract_decision.md) at
+e5315919c. [Runtime and gates](artifacts/r11.md). The candidate is
+restored after two private withdrawals. Ordinary deployments remain
+unchanged. Keep wider availability subject to review. Next is the
+parent Forest campaign decision on R12 Cedar qualification.
