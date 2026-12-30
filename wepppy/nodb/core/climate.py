@@ -1071,6 +1071,13 @@ class Climate(NoDbBase):
             return None
 
     @property
+    def forest_input_receipt(self) -> dict | None:
+        """Read the paired qualification generation without caching paths across forks."""
+        from .forest_inputs import current
+
+        return current(self)
+
+    @property
     def has_observed(self) -> Optional[bool]:
         try:
             cli_fn = self.cli_fn

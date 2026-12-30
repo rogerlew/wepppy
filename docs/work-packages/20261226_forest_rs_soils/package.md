@@ -47,3 +47,10 @@ Review the input contract and replay before packaging the companion. A separate 
 ## Reviews and release boundary
 
 Security impact is high because this adapter handles run files and invokes a local executable. See the [security review](artifacts/security.md) and [correctness review](artifacts/correctness.md). The local checks include rollback, missing and stale siblings, the selected control path, restrictive permissions, archived projects and cloned projects. Require deployed service-account and job evidence before release. Production images and existing projects are unchanged.
+
+## R9 qualification · 29 December 2026
+
+The [paired project job](artifacts/r9.md) brings API 2 survey products,
+Disturbed specialization and typed daily or hourly weather to the GW8
+runner in isolation. Keep unclassified and incomplete profiles in review.
+See the [tracker](tracker.md) for verification and the release boundary.

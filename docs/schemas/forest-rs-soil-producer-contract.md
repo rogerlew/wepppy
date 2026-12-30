@@ -76,3 +76,14 @@ Use a separately installed, versioned Forest-RS exporter in the application pack
 Persist specialized and stacked inputs under soils/<existing-key>.soil.yaml. These are the preparation sources. A raw survey or explicit untouched template can enter once from its original V7778 file. Never reconstruct a treatment from an exported .sol. On full prep read the current source YAML even if its previous export is missing or stale. Regenerate both run siblings with saved preparation controls and reject missing required source YAML or invalid exports before replacing either run sibling. Prepared runs contain wepp/runs/p<ID>.soil.yaml and the derived p<ID>.sol. Direct YAML decks reference only YAML. Changes to project source apply on the next full prep.
 
 On the released runner, no-prep admission still uses the admitted .sol checkout unchanged. For this producer require matching run YAML and a digest-bound compatibility export at admission. Reject missing or stale run siblings with instructions to prepare again. Never regenerate or mutate the checkout during no-prep. Leave existing .sol-only projects, no-prep and authorized edits under their original contract. Keep project-level sources outside this no-prep decision. See the [Forest admission contract](forest-native-contract.md).
+
+## R9 qualification boundary
+
+The [paired input job](../work-packages/20261226_forest_rs_soils/artifacts/r9.md)
+uses a release-bound API 2 catalog and soil YAML v2 for admitted survey
+profiles only. It retains a per-OFE evidence database, independent base and
+derived specialization. Never convert fractional area or missing mineral
+soil into V7778 for this route. Hold unresolved survey components. The
+representative remains the largest eligible mineral soil even when a larger
+ineligible component is recorded. Preserve those alternatives in the build
+artifacts. Existing API 1 project behavior continues unchanged.

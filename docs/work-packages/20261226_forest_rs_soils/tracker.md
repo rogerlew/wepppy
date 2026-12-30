@@ -124,3 +124,39 @@ The focused selection passed 451 with 6 skipped (receipt
 extension mounted read-only passed 14,916 with 585 skipped and 1,154
 deselected (receipt `ff77069989ab4f8499b798d3561a9987`). Both source
 fingerprint checks passed. The native module is uninstalled.
+
+## R9 verification · 29 December 2026
+
+Executed the [paired qualification plan](prompts/active/implementation.md#r9--qualified-project-inputs)
+on feat/r9-forest-inputs. Integrated the approved GW8 development runner
+with the R7 survey work. See [input ownership and recovery](artifacts/r9.md),
+[the key ledger](artifacts/disturbed-oss-v1.json) and
+[the manual checks](../../../tests/nodb/test_forest_inputs.py).
+
+The two-year fixture compares gridMET, Daymet and PRISM bindings under daily
+and hourly reconstruction, each with one common cell and with a distinct
+hill cell. All use the same CLIGEN station and burn 17. For the distributed
+contrast both air extrema move together by 0.5 °C. A pilot changed only
+Tmax, putting a nonzero daily range on a flat donor. CLIGEN correctly
+rejected that combination. The historical channel fixture also failed
+because of its restrictive footer. Use the existing GW8 channel producer
+for new recharge decks.
+
+Read the single active project receipt before interpreting any output.
+A changed admission, damaged generation or an unresolved component requires
+correction before rebuilding. Keep the ability to inspect the earlier
+evidence. No deployed generator, preset, queued production job or release
+inventory changed. R10 still needs a qualified release, source acquisition
+through Builder and supported APIs, land-use reconciliation, regular database
+and report integration, project lifecycle and representative regional checks.
+
+The six-test manual gate passed using the full frozen catalog
+(42a3bffbc649481f899cafd1c5f42fe6). The supplementary run used
+Cedar 793 geometry with five admitted synthetic soil assignments. Changing
+one unit to 61829 failed before publication. Stale admissions, cancellation,
+a wrong sidecar digest and an altered climate were rejected. Identical
+inputs reproduced the effective files, pass and routed output hashes.
+The full selected domains passed 1,691 tests with 52 skipped
+(cd7b640ff0bd498cb790ce391df7417c). Both source fingerprint checks passed.
+A previous run overlapped source edits and was discarded. The two NoDb API
+stubs and the test-stub completeness check passed in the isolated runtime.

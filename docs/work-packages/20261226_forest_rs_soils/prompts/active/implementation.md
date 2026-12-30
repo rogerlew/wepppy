@@ -62,3 +62,13 @@ Compatibility and verification plan
    manual changes, failed rebuilds, pass reuse and output identity. Inspect
    project artifacts and run isolated regression checks. Keep the installed
    pair untouched. R10 owns Builder and promotion.
+
+### R9 progress
+
+Merged the GW8 runner at 28d34800e. Preserved role-specific executable
+checks and legacy project behavior. The prepared-project job now binds
+the selected CLIGEN profile, mapped source frames, complete survey evidence
+and native catalog to a single project generation. The [operator guide](../../artifacts/r9.md)
+covers input ownership, replay, audit and recovery. The [tracker](../../tracker.md)
+records the manual and regression gates. Keep the new setting reserved until
+R10. Do not migrate existing projects or publish the candidate binaries.
