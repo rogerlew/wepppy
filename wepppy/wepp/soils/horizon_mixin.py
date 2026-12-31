@@ -159,7 +159,7 @@ class HorizonMixin(object):
     """Mixin that equips soil horizons with Rosetta-derived properties."""
 
     def _rosettaPredict(self) -> None:
-        from rosetta import Rosetta2, Rosetta3
+        from rosetta_ptf import Rosetta2, Rosetta3
 
         clay = self.clay
         sand = self.sand

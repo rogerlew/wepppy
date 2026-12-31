@@ -689,6 +689,13 @@ class Soils(NoDbBase):
         return identity, 'explicit'
 
     @property
+    def forest_input_receipt(self) -> dict | None:
+        """Read the paired qualification generation without caching paths across forks."""
+        from .forest_inputs import current
+
+        return current(self)
+
+    @property
     def soil_data_source(self) -> dict:
         """Configured primary identity; actual supplier evidence lives with outputs."""
         values = getattr(self, '_soil_data_source', None)

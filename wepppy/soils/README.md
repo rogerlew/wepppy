@@ -241,10 +241,12 @@ SSURGO's primary spatial identifier. Each mukey represents a map unit polygon wi
 - WEPP soil files represent horizons from a single component (the major component)
 
 ### Rosetta Pedotransfer Functions
-Statistical models that predict soil hydraulic properties from texture:
-- **Rosetta2**: Uses sand, silt, clay percentages
-- **Rosetta3**: Uses sand, silt, clay, bulk density (more accurate)
-- Outputs: saturated conductivity, field capacity, wilting point, van Genuchten parameters
+WEPPpy and the native Forest-RS producer use [rosetta-ptf](https://pypi.org/project/rosetta-ptf/) 0.1.0.
+The Rust networks ship with the package and run offline. The SSURGO builder uses
+H2 (`Rosetta2`) for texture alone and H3 (`Rosetta3`) when the survey supplies
+bulk density. Outputs include retention parameters, saturated conductivity,
+field capacity and wilting point. The [Forest-RS survey contract](../../docs/schemas/forest-rs-soil-producer-contract.md#native-rosetta-estimates)
+describes the one-pass calculation, units and measured-value precedence.
 
 **Reference:** [Rosetta Model Documentation](https://www.ars.usda.gov/pacific-west-area/riverside-ca/agricultural-water-efficiency-and-salinity-research-unit/docs/model/rosetta-model/)
 

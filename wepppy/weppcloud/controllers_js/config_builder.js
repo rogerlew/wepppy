@@ -13,6 +13,10 @@
         climate_station_database: "climate_station_database"
     };
     var REVIEW_LABELS = {
+        preset: "Project setup",
+        revision: "Recipe revision",
+        provider: "Daily weather source",
+        observed_reconstruction: "Temperature reconstruction",
         locale: "Locale",
         dem: "Elevation source",
         dem_default_cellsize: "DEM default cell size",
@@ -366,7 +370,43 @@
         this.overrideSelect.value = String(defaultValue);
     };
 
+    ConfigBuilder.prototype._renderRecipe = function (prior) {
+        var section = this.form.querySelector("[data-oss]");
+        if (!section) { return; }
+        var recipe = this.description.disturbed_oss;
+        var fields = this.form.elements;
+        section.hidden = !recipe;
+        if (!recipe) { return; }
+        var choices = recipe.choices || {};
+        var providers = Object.keys(choices);
+        fields.preset.options[1].disabled = !providers.length;
+        section.querySelector("[data-oss-reason]").textContent = recipe.reason || "";
+        if (prior && prior.preset) { fields.preset.value = prior.preset; }
+        var active = fields.preset.value === "disturbed-oss";
+        this.form.querySelector("[data-ordinary]").hidden = active;
+        section.querySelector("[data-oss-fields]").hidden = !active;
+        if (!active) { return; }
+        var provider = (prior && prior.provider) || fields.provider.value || providers[0];
+        fields.provider.replaceChildren();
+        providers.forEach(function (id) { fields.provider.add(new global.Option(id, id)); });
+        fields.provider.value = provider;
+        var air = fields.observed_reconstruction;
+        var previous = (prior && prior.observed_reconstruction) || air.value || "daily";
+        air.replaceChildren();
+        (choices[provider] || []).forEach(function (key) {
+            air.add(new global.Option(key === "daily" ? "Daily" : "Hourly temperature with ERA5-Land", key));
+        });
+        air.value = previous;
+        if (!air.value) { air.add(new global.Option("Select an available temperature method", "", true, true)); }
+    };
+
     ConfigBuilder.prototype._selections = function () {
+        var fields = this.form.elements;
+        if (fields.preset && fields.preset.value === "disturbed-oss") {
+            return {preset: fields.preset.value, provider: fields.provider.value,
+                revision: this.description.disturbed_oss.revision,
+                observed_reconstruction: fields.observed_reconstruction.value};
+        }
         var locale = this._locale();
         var capabilityIds = locale && locale.constraints ? locale.constraints.allowed_capability_profiles || [] : [];
         var payload = {
@@ -445,12 +485,12 @@
             var detail = global.document.createElement("dd");
             term.textContent = REVIEW_LABELS[key];
             detail.textContent = this._displayValue(review[key]);
-            if (key === "cligen_binary") {
+            if (!review.preset && key === "cligen_binary") {
                 detail.textContent += ". Positive seeds advance the K10 storm timing stream in Fortran only. "
                     + "The same seed can produce different storms across releases. "
                     + "Modified PRISM, E-OBS and AGDC use 12345 when the seed is blank.";
             }
-            if (key === "cligen_observed_input") {
+            if (!review.preset && key === "cligen_observed_input") {
                 detail.textContent += review[key] === "parquet"
                     ? ". GridMET, Daymet (including ObservedPRISM) and historic PRISM use Parquet. MACA and EDDE use PRN."
                     : ". All generated observed and future series use PRN.";
@@ -541,6 +581,16 @@
             this.creating = false;
             this.busy = false;
             this._updateActions();
+            if (error.status === 400 && this._selections().preset) {
+                this.validatedReview = null;
+                this.review.hidden = true;
+                this.creationKey = null;
+                this._updateActions();
+                this._setSelectionControlsDisabled(false);
+                this._showErrors(error.body && error.body.errors, true);
+                this._setStatus("Reload the page and review the available Disturbed OSS choices.", true);
+                return undefined;
+            }
             if (error.status === 409 && error.body && error.body.error && error.body.error.code === "stale_builder_schema") {
                 this.validatedReview = null;
                 this.review.hidden = true;
@@ -572,6 +622,13 @@
         return this._request(this.root.dataset.descriptionUrl).then(function (result) {
             if (descriptionSequence !== this.descriptionSequence) { return undefined; }
             var prior = preserve && this.description ? this._selections() : null;
+            var next = result.body.disturbed_oss;
+            if (prior && prior.preset && (!next || next.revision !== prior.revision)) {
+                this.descriptionLoading = false;
+                this.busy = false;
+                this._setStatus("The Disturbed OSS setup changed. Reload the page to review available settings.", true);
+                return undefined;
+            }
             var inventory = result.body.cligen_inventory;
             if (prior && prior.cligen_binary && (!inventory
                 || !inventory.binaries.includes(prior.cligen_binary)
@@ -661,7 +718,8 @@
             ) {
                 this.overrideSelect.value = String(prior.cellsize_override);
             }
-            if (preserve) { this._announceReplacements(prior); }
+            this._renderRecipe(prior);
+            if (preserve && prior && !prior.preset) { this._announceReplacements(prior); }
             this.descriptionLoading = false;
             this._setSelectionControlsDisabled(false);
             this.busy = false;
@@ -691,6 +749,9 @@
                 this._renderCligen(this._selections(), true);
             } else if (event.target && event.target.name === "dem") {
                 this._renderCellsize();
+            }
+            if (event.target && ["preset", "provider"].includes(event.target.name)) {
+                this._renderRecipe(null);
             }
             this.validate(false);
         }.bind(this));

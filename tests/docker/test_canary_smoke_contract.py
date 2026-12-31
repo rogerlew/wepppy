@@ -104,8 +104,10 @@ def test_workflow_has_minimum_permissions_immutable_tags_and_pinned_actions() ->
     assert "RUNTIME_BASE_IMAGE=python:3.12-slim@sha256:" in workflow_text
     assert "STATIC_BUILDER_IMAGE=node:20-alpine@sha256:" in workflow_text
     assert "UV_INSTALLER_URL=https://astral.sh/uv/0.12.3/install.sh" in workflow_text
+    assert "ROSETTA_REF" not in workflow_text
+    requirements = (REPO_ROOT / "docker" / "requirements-uv.txt").read_text()
+    assert "rosetta-ptf==0.1.0" in requirements.splitlines()
     for build_arg in (
-        "ROSETTA_REF",
         "WEPPCLOUD2_REF",
         "WBT_REF",
         "WEPPPYO3_REF",

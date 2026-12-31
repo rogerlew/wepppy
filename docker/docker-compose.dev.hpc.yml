@@ -41,7 +41,6 @@ x-wepppy-service: &wepppy-service
     - redis_password
   volumes:
     - ../:/workdir/wepppy
-    - ../../rosetta:/workdir/rosetta
     - ../../peridot:/workdir/peridot
     - ../../weppcloud-wbt:/workdir/weppcloud-wbt
     - ../../wepppyo3:/workdir/wepppyo3

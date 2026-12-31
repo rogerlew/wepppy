@@ -56,6 +56,9 @@ Canonical behavioral contract:
 * Treatment soil class selection follows `docs/schemas/disturbed-treatment-soil-lookup-contract.md`:
   thinning prefixes use the effective thinning row in both soil writers; mulch
   retains burned base classes. Keep the shared suffix helper unchanged for RUSLE.
+* The isolated [Disturbed OSS recipe](../../docs/schemas/disturbed-oss.md)
+  binds Climate and Soils to the same verified project generation. Leave
+  ordinary projects on their existing inputs and executable registry.
 * Daymet acquisition artifact ownership follows the “Daymet acquisition source
   preservation” section of `docs/schemas/climate-parquet-lineage-contract.md`.
 * Historic PRISM downstream climate eligibility and parent-file inheritance follow

@@ -82,3 +82,242 @@ the two Tenerife Git LFS rasters, all 29 Tenerife, serialization and
 Forest-RS tests passed on rerun. The broad wctl container could not
 start tests without browser dependencies, both parser binaries and
 provenance, and comrak. No installation, deployment or model rerun.
+
+## R7 survey and climate preparation
+
+The offline producer in `wepppy/soils/forest_rs/evidence.py` consumes the
+R6 survey contract from Forest-RS 4af937c4. Load the digest-checked national
+catalog once per build using the qualified API 2 module, acquire complete
+MUKEY batches from the trusted v2 service, resolve them and stage a v2 base
+with its evidence receipt. Use a fresh generation directory. Verify both
+digests before publication. Never stage review results. Existing API 1,
+treatment mutation, NoDb and the V7778 path stay in place.
+
+`wepppy/climates/observed_reconstruction.py` prepares daily humidity
+and slices a selected ERA5-Land donor into local standard days. Inputs
+are prepared Arrow tables. PRISM VPD requires explicit Pa or hPa.
+Acquisition, terrain sampling, NoDb, publication, preset selection and
+installed capabilities remain subsequent work. Neither helper selects
+a project default. Roll back by discarding the isolated generation.
+
+### R7 results · 29 December 2026
+
+Retain the largest eligible mineral component even when another excluded
+component has an equal or larger share. Preserve the adjacent
+`*.soil.evidence.json` with the staged base. Its `base_sha256` binds the
+soil file. For each OFE follow `footprints[].leader` to the selected MUKEY,
+then `units[MUKEY].leader` to its COKEY. Each component retains its
+representative share, material, exclusions and donor decisions. Relative
+size alone never blocks staging. Forest-RS R7 includes a receipt reader
+and an Alaska 49524 example with a 5% leader and three larger or equal
+excluded alternatives. The example reproduces from the saved survey
+decisions and rejects a mismatched base.
+
+The 182-key comparison agreed with direct survey evidence, including both
+basin inventories. The national build used wepppyo3 5cc9973. Its decisions
+reproduced byte for byte with reversed donor partition order. Keep actual
+unresolved mixtures in review.
+
+Isolated wctl checks at de5221cff used a private Redis and scratch runtime.
+The focused selection passed 451 with 6 skipped (receipt
+`7cb9461475784554ac14b75e295ca181`). The broad check with the qualified
+extension mounted read-only passed 14,916 with 585 skipped and 1,154
+deselected (receipt `ff77069989ab4f8499b798d3561a9987`). Both source
+fingerprint checks passed. The native module is uninstalled.
+
+## R9 verification · 29 December 2026
+
+Executed the [paired qualification plan](prompts/active/implementation.md#r9--qualified-project-inputs)
+on feat/r9-forest-inputs. Integrated the approved GW8 development runner
+with the R7 survey work. See [input ownership and recovery](artifacts/r9.md),
+[the key ledger](artifacts/disturbed-oss-v1.json) and
+[the manual checks](../../../tests/nodb/test_forest_inputs.py).
+
+The two-year fixture compares gridMET, Daymet and PRISM bindings under daily
+and hourly reconstruction, each with one common cell and with a distinct
+hill cell. All use the same CLIGEN station and burn 17. For the distributed
+contrast both air extrema move together by 0.5 °C. A pilot changed only
+Tmax, putting a nonzero daily range on a flat donor. CLIGEN correctly
+rejected that combination. The historical channel fixture also failed
+because of its restrictive footer. Use the existing GW8 channel producer
+for new recharge decks.
+
+Read the single active project receipt before interpreting any output.
+A changed admission, damaged generation or an unresolved component requires
+correction before rebuilding. Keep the ability to inspect the earlier
+evidence. No deployed generator, preset, queued production job or release
+inventory changed. R10 still needs a qualified release, source acquisition
+through Builder and supported APIs, land-use reconciliation, regular database
+and report integration, project lifecycle and representative regional checks.
+
+The six-test manual gate passed using the full frozen catalog
+(42a3bffbc649481f899cafd1c5f42fe6). The supplementary run used
+Cedar 793 geometry with five admitted synthetic soil assignments. Changing
+one unit to 61829 failed before publication. Stale admissions, cancellation,
+a wrong sidecar digest and an altered climate were rejected. Identical
+inputs reproduced the effective files, pass and routed output hashes.
+The full selected domains passed 1,691 tests with 52 skipped
+(cd7b640ff0bd498cb790ce391df7417c). Both source fingerprint checks passed.
+A previous run overlapped source edits and was discarded. The two NoDb API
+stubs and the test-stub completeness check passed in the isolated runtime.
+
+### R9 final regression · 30 December 2026
+
+The isolated broad run at `17ba3f4c3` passed with 14,935 passed, 577 skipped,
+1,154 deselected and 31,415 warnings in 2,324.08 seconds. Receipt
+`b0344c3ecd394c908e85167d4838e58e` reports no source or runtime changes.
+Use `wctl run-pytest tests --maxfail=1` in the prepared runtime. Run broad
+preflights serially in one checkout. A concurrent preflight invalidated
+the preceding run by rebuilding the generated controller bundle. Changing
+only the build timestamps reproduced both file hashes. The broad profile
+omits the manual fixture mounts. Retain the separate six-test receipt above.
+
+The separate Forest-RS R9 replay at `5a6f0a00` used retrieved ERA5-Land
+air with synthetic daily inputs. All three humidity sources preserved the
+daily extrema over 17,544 hours. Cached replay made zero requests and
+matched each standalone hourly file byte for byte. These data qualify
+generation only. The outlet checks used the synthetic donors.
+
+## R10 local Builder qualification
+
+30 December 2026 · feat/r10-disturbed-oss from afc8d5867. The operator
+requested R10 after the R9 checks. The [contract decision](artifacts/20261230_contract_decision.md)
+landed at 3964fe399 before implementation. See the [local guide](artifacts/r10.md)
+and [security review](artifacts/20261230_security_review.md). Both independent
+reviewers cleared the local changes after fixes to saved pins, link
+validation, review state, route isolation and the Climate fixture.
+
+Use the R9 private mounts plus the three saved ERA5-Land blocks at /opt/air.
+Run the following in the isolated runtime with disposable Redis, mounted
+catalog, exchange library and native extension. Capture pytest basetemp
+and /opt/receipt outside the checkout.
+
+```sh
+wctl run-pytest --profile python -- tests/microservices/test_disturbed_oss.py tests/nodb/test_forest_inputs.py -xqs
+wctl run-npm lint
+wctl run-npm test
+```
+
+Manual receipt 1bad4e2d8b364d149e1957158b0e5926 passed five tests
+in 433.88 s with six warnings. The checkout and runtime passed validation.
+Six new 731-day projects matched the R9 shared-climate controls, including
+all model output hashes. The two gridMET copies had distinct identities
+and identical effective results. Rejection of 61829 left the published
+pointers unchanged. Both archive restores reproduced the expected file
+hashes. Separately, a destination containing the source run ID triggered
+a repeated replacement in the existing fork helper. See the guide for
+the reproducer. Keep operational fork verification open.
+
+Three additional jobs reused 17,544 cached temperature samples each and
+made zero requests. The offline Parquet preparation used Arrow 23.0.1.
+All decoded inputs and generated weather columns except run_id agreed
+with the R9 Arrow 16.1.0 comparison. The two writers produced different
+input file digests. All twelve R9 baseline rows and the five-OFE summary
+also reproduced. Forest-RS records the separate audit and machine-readable
+outputs in docs/work-packages/20261229_rock_outcrop/r10.
+
+ESLint, 133 Jest suites (1,218 tests), 12 Node tests, changed-code broad
+exception enforcement and focused Ruff checks passed. Regular Builder
+remains the default. Keep the isolated app out of installed services.
+
+The domain suite covered climates, soils, Disturbed, NoDb, project
+configuration and input policy, WEPP runner, Builder routes, UI and
+archive. Receipt 1b4bb45f43c143d4b961c886eeeb36c6 passed checkout and
+runtime validation, with 2,189 passed, 53 skipped and 30,548 warnings
+in 439.58 s. The manual fixtures run separately.
+
+The first broad run stopped at the publication source guard. The exact
+Disturbed OSS name lookup in managements.py required a new review. The
+[full legacy matrix](artifacts/r10-matrix.md) reproduced all 768 output
+digests and the report. Only the review record changed.
+
+### R10 final regression · 30 December 2026
+
+The Roads publication guard also tracked the mapping source. The
+[516-profile review](artifacts/r10-matrix.md#roads-source-review)
+confirmed unchanged outputs and kept the full-project warning. The
+implementation is 8e98321b9, the legacy review is 6069f7395 and the Roads
+review is 35a4d9c2c. The final isolated broad suite at 35a4d9c2c passed
+14,936 tests with 578 skipped, 1,154 deselected and 31,415 warnings
+in 2,311.84 seconds. Receipt 341b65ff431b4a0eb048064492fdff10 passed
+checkout and runtime validation. Use `wctl run-pytest tests --maxfail=1`
+with the R9 isolated runtime, separate from the manual fixture mounts.
+Run the preflights serially in this checkout.
+
+Forest-RS cc7d54e8 records the R10 audit and release handoff. Keep the
+recipe private until the operator resolves the open release and regional
+qualification questions. No production services or binaries changed.
+
+### R10 installation · 30 December 2026
+
+The operator requested the exact R10 stack in isolated WEPPpy development,
+GitHub task branches and no changes to shared services. Forest-RS
+[175bd632](https://github.com/wepp-in-the-woods/wepp-forest-rs/blob/175bd6321b5a377937d07f535fd38f80d7de96ae/docs/work-packages/20261229_rock_soil_builder/conus.md)
+records the separate coverage requirement. Existing performance is
+accepted and independent watershed validation moves to follow-on work.
+
+The R7 source had the correct builder but its packaged binary predated
+survey API 2. The locked offline build reproduced the R10 digest. Native
+commit 105c6e0 packages it. A fresh GitHub clone supplied the CPython 3.12
+package. All four task-branch image references agree. For the separate
+[development image](artifacts/r10.md#isolated-development-installation--30-december)
+the [inventory](artifacts/r10-runtime.json) preserves the exact recipe and
+binary identities. A network-disabled check compared all 22 published native
+files at both package roots, the inventory, the soil service executable,
+and six model binaries and sidecars. All 52 hashes matched. Probing the
+unmounted native package with the task source and read-only catalog returned
+the original recipe revision and all six provider/reconstruction pairs.
+Cache and notification services were unavailable in this offline probe.
+The full replay uses an isolated Redis and the remote native clone at
+the normal development mount, without a binary overlay.
+
+The installed image passed all 15 manual, control and startup tests
+with six warnings in 456.22 s. Receipt e25fbfe201054e60a498dd6870a30c0d
+passed checkout and runtime validation. Follow the earlier R10 manual
+command with tests/docker/unit/test_wepppyo3_interchange_startup_contract.py
+added to the same run. The independent Forest-RS comparison matched the
+six fresh projects, both gridMET forks, all three real-air replacements,
+the 12 R9 shared and distributed rows and the five-OFE summary. No
+production builds, live provider acquisitions or deployments ran.
+
+### R10a and R10b · Offline coverage · 30 December 2026
+
+Operator approval covers the separate continental build. The pinned Builder
+and the deployed services retain their original release admission. Use
+[the offline policy](../../schemas/forest-rs-soil-producer-contract.md#offline-continental-inventory-r10ar10b)
+and [native source 1dfd349](https://github.com/wepp-in-the-woods/wepppyo3/commit/1dfd34937f70ca5393ba573c2532604b01d0bb6f).
+Build forest_soils with Cargo release, locked dependencies and
+extension-module. The isolated CPython 3.12 build used SHA-256
+34b02781be9bc9ba48e2bb98860b3ff21d548f7ef8d465e47858754d9a91f583.
+The base image stays at 105c6e0.
+
+For the pinned October projection, coverage.catalog loads the signed-off
+partitions once. Resolve the required partitions, merge their Units objects
+and call coverage.build with the regular Disturbed footprints. Include
+all source keys. Supply the entire OFE area even where part of it is
+unmapped. Never use this path to swallow missing survey responses.
+Inspect pN.base.evidence.json, pN.base.yaml, pN.soil.yaml and the
+matching soils.parquet entries before evaluating proxy soils.
+
+Forest accepted 331,762 units, including all 324,031 contiguous-state and DC
+survey keys. The 324 partition summaries, staged hashes, decoded Parquet
+records and 61 footprint cases matched on reversal. The combined checksum
+is 7ec82c5232af015d4a916484abe3627f4882baf805ed93b5efb9b8c86101dd5d.
+The original API 2 constructor reproduced all RS4 decisions. This prepares
+inputs only. Keep scientific interpretation, project persistence,
+restart checks and release promotion separate for RS5 and later stages.
+
+The 20 coverage, native adapter and R9/R10 control tests passed. The R9
+control files and R10 Builder audit matched the historical results. The
+first run detected checkout changes during testing. The validated
+repeat passed all 20 tests with six warnings in 412.67 s. Receipt
+af5fa28b3f724a2e8b68c658cbc63419 passed checkout validation. The R9
+and R10 control files matched again.
+
+## R11 private Forest deployment · 30 December 2026
+
+[Contract decision](artifacts/20261230_r11_contract_decision.md) at
+e5315919c. [Runtime and gates](artifacts/r11.md). The candidate is
+restored after two private withdrawals. Ordinary deployments remain
+unchanged. Keep wider availability subject to review. Next is the
+parent Forest campaign decision on R12 Cedar qualification.

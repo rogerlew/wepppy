@@ -92,6 +92,8 @@ def single_input_capability_graph(graph, *, binary_capabilities=None, selected_b
 
 
 def require_wepp_input_policy(wepp, *, binary=None, reveg=False):
+    if isinstance(getattr(wepp, "_config", None), str) and wepp._configparser.has_section("forest"):
+        raise SingleInputPolicyError("Use the paired Disturbed OSS project runner.")
     if not single_input_uploads_enabled(wepp):
         return
     require_single_input_policy(wepp, watershed=wepp.watershed_instance)

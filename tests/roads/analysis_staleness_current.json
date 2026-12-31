@@ -42,11 +42,11 @@
     },
     "wepp_runner/forest_groundwater.py": {
       "recorded": null,
-      "current": "ef34facbe78395914b20519958f68738e378ca81c66bd356c39ab87e259cc120"
+      "current": "123262eed97b908af2e01c5175de76d9cb1b0a36af4d4e0b1a684245baef4457"
     },
     "wepp_runner/forest_recharge.py": {
       "recorded": null,
-      "current": "ef16fafd3422b3697f4891b61cf578ecbeb02da73266d5f74ebbf022338b4eb4"
+      "current": "3b277c43425b11fae4957b13d1ca22f33edcaf172784d9d75a6641b32c47a276"
     },
     "wepp_runner/forest_release.py": {
       "recorded": null,
@@ -54,7 +54,7 @@
     },
     "wepp_runner/groundwater_reports.py": {
       "recorded": null,
-      "current": "68421245746ab530d74b8973bd83852c9d774056ffc0b7108a6058f41a5f21d4"
+      "current": "eddffa4eec5689b4ad14f2a99f0086829f0693cdd62d64bf76b63ed50fba98f9"
     },
     "wepp_runner/pollutant_tables.py": {
       "recorded": null,
@@ -214,7 +214,7 @@
     },
     "wepppy/wepp/management/managements.py": {
       "recorded": null,
-      "current": "881736bcc05cab27d64ce60f3b8a88a7495c6800a1ce2c5dbad5e7a1534f3e65"
+      "current": "01d86d849c08f37a09ae9a12be1e78767e4e1507a024549f35c76c1bfbde2185"
     },
     "wepppy/wepp/soils/horizon_boundary.py": {
       "recorded": null,
@@ -1136,6 +1136,62 @@
         }
       },
       "evidence": "All 516 fixed profiles ran with wepppyo3 190f86a. The analyzer reproduced 516 summaries and management readbacks, 3,612 output hashes and 1,032 template hashes. The only changes among 2,580 prepared inputs were 372 soils. All 516 soil hashes matched the retained reference replay in docs/work-packages/20261226_forest_rs_soils/artifacts/matrix.md."
+    },
+    {
+      "date": "2026-12-28",
+      "commit": "cb121cf63ead21a11c1b6efa1027c2f3181979cc",
+      "scope": "GW7a changes the Forest recharge preparation, receipt and gauge report contracts. Roads still uses wepp_260409 and legacy PASS. The full-project routing warning remains in force.",
+      "changes": {
+        "wepp_runner/forest_groundwater.py": {
+          "previous_reviewed": {
+            "recorded": null,
+            "current": "ef34facbe78395914b20519958f68738e378ca81c66bd356c39ab87e259cc120"
+          },
+          "current_review": {
+            "recorded": null,
+            "current": "123262eed97b908af2e01c5175de76d9cb1b0a36af4d4e0b1a684245baef4457"
+          }
+        },
+        "wepp_runner/forest_recharge.py": {
+          "previous_reviewed": {
+            "recorded": null,
+            "current": "ef16fafd3422b3697f4891b61cf578ecbeb02da73266d5f74ebbf022338b4eb4"
+          },
+          "current_review": {
+            "recorded": null,
+            "current": "3b277c43425b11fae4957b13d1ca22f33edcaf172784d9d75a6641b32c47a276"
+          }
+        },
+        "wepp_runner/groundwater_reports.py": {
+          "previous_reviewed": {
+            "recorded": null,
+            "current": "68421245746ab530d74b8973bd83852c9d774056ffc0b7108a6058f41a5f21d4"
+          },
+          "current_review": {
+            "recorded": null,
+            "current": "eddffa4eec5689b4ad14f2a99f0086829f0693cdd62d64bf76b63ed50fba98f9"
+          }
+        }
+      },
+      "evidence": "Replayed all 516 profiles with wepppyo3 190f86a. Verified all summaries and management readbacks, 3,612 native output hashes and 1,032 template hashes. The same 372 of 2,580 prepared inputs differed from publication, all soils. Every soil matched the retained 20261226_forest_rs_soils replay. See docs/work-packages/20261228_forest_gw7a/package.md."
+    },
+    {
+      "date": "2026-12-30",
+      "commit": "6069f7395d22c01582656656fb8194c66c25e07e",
+      "scope": "R10 adds only an exact match for the disturbed-oss-v1 map. Legacy Roads templates do not select it. Full-project routing remains stale.",
+      "changes": {
+        "wepppy/wepp/management/managements.py": {
+          "previous_reviewed": {
+            "recorded": null,
+            "current": "881736bcc05cab27d64ce60f3b8a88a7495c6800a1ce2c5dbad5e7a1534f3e65"
+          },
+          "current_review": {
+            "recorded": null,
+            "current": "01d86d849c08f37a09ae9a12be1e78767e4e1507a024549f35c76c1bfbde2185"
+          }
+        }
+      },
+      "evidence": "All 516 profile summaries and management readbacks, 3,612 native output hashes and 1,032 template hashes matched publication. All 516 prepared soils matched the retained review. See docs/work-packages/20261226_forest_rs_soils/artifacts/r10-matrix.md."
     }
   ]
 }

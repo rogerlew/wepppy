@@ -2481,3 +2481,9 @@ The gridded ESDAC soil builder exposes one project-owned fallback profile, indep
 ## CLIGEN-01
 
 [CLIGEN project selection](cligen-executable-selection-contract.md) governs this extension. Pin both optional generator selections at creation. Keep them outside the capability graph and refresh patch. No addition to historical projects or in-place change is permitted.
+
+## Disturbed OSS qualification exception
+
+The isolated [Disturbed OSS recipe](../schemas/disturbed-oss.md) governs
+the optional creation-only selection and paired project artifacts. Keep
+ordinary choices, jobs and stored projects unchanged. Implemented for local qualification.

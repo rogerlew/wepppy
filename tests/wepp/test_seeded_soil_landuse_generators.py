@@ -197,9 +197,9 @@ def test_p5_slope_amplification_management_window_is_stabilized() -> None:
 
 
 def test_generator_rosetta_guard_fails_when_missing(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delitem(sys.modules, "rosetta", raising=False)
-    rosetta_stub = types.ModuleType("rosetta")
-    monkeypatch.setitem(sys.modules, "rosetta", rosetta_stub)
+    monkeypatch.delitem(sys.modules, "rosetta_ptf", raising=False)
+    rosetta_stub = types.ModuleType("rosetta_ptf")
+    monkeypatch.setitem(sys.modules, "rosetta_ptf", rosetta_stub)
 
     with pytest.raises(RuntimeError, match="Rosetta3 dependency unavailable"):
         _ensure_rosetta3_available()
@@ -224,9 +224,9 @@ def test_generate_batch_fails_fast_when_rosetta_missing(
         cli_path=str(FIXTURE_RUNS_DIR / "p1.cli"),
         run_path=str(FIXTURE_RUNS_DIR / "p1.run"),
     )
-    monkeypatch.delitem(sys.modules, "rosetta", raising=False)
-    rosetta_stub = types.ModuleType("rosetta")
-    monkeypatch.setitem(sys.modules, "rosetta", rosetta_stub)
+    monkeypatch.delitem(sys.modules, "rosetta_ptf", raising=False)
+    rosetta_stub = types.ModuleType("rosetta_ptf")
+    monkeypatch.setitem(sys.modules, "rosetta_ptf", rosetta_stub)
 
     generator = SeededSoilLanduseGenerator(random_seed=20260421)
     with pytest.raises(RuntimeError, match="Rosetta3 dependency unavailable"):

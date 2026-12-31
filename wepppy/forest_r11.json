@@ -1,0 +1,28 @@
+{
+  "inventory": {
+    "builder_sha": "34b02781be9bc9ba48e2bb98860b3ff21d548f7ef8d465e47858754d9a91f583",
+    "catalog": "99ee47214eb8e3ce83ed6d7132c43a532224247d4b8fe128a81f4a63c3d45c8d",
+    "forest": {
+      "commit": "39382397689108e288342207c39ab581db890d2d",
+      "reader_sha256": "1b29710a35a14aee9fd415b2d12c9199f9b6815ac0ad82b48832b04d4be7ae63",
+      "router": "/opt/r9/forest",
+      "sha256": "b82d8958ee8d5e2d410df2310fa3c3d7aeb392b5c2e581097e184dd74515f5b5"
+    },
+    "forest_tag": "r13-local",
+    "generator": "/opt/r9/cligen",
+    "generator_commit": "98ef98d69f13fe4d59a0dcbba6404a1694f596b7",
+    "generator_metadata": "52ad882ac9b7c368950f2b7c8ef7b9e4d7a38080f9d9d0248fa1b72a945d4017",
+    "generator_sha": "2a8f84865313d1835a07e184757061d7f2764efc4c66c16558ebbb0ba5b9efd0",
+    "generator_tag": "6.0.1",
+    "hill_metadata": "14e95ee29297b7e63e338ac8e84053222bab38af83f61da7a0b223b51fd6c50b",
+    "mapping_sha": "f7c1cd4f2f4a60c22cea07cab9761f4f18382a8394a2943202b7691c92656e99",
+    "watershed_metadata": "1357042e2672fd1a0ab8a1bf80313a50266f608137460667c9db5d3e5474b30b"
+  },
+  "scope": "isolated-development",
+  "wepppyo3": "7f48029ced19c36cf7dbfeb8bf30488945fc607d",
+  "soil_data_access": {
+    "commit": "4691f8883ff477b4ed2fdf37a746d4d67796e887",
+    "sha256": "655fab54aa85c0a4be74abfc4fb8d255eb095cf3060f0daf2a79af72adfec899",
+    "catalog_manifest_sha256": "06cca8cb0daaeb5e442ef71f5c4fbc4881fb3156ddf85f2d7e6ea30f824c3c2c"
+  }
+}

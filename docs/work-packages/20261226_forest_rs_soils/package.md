@@ -47,3 +47,19 @@ Review the input contract and replay before packaging the companion. A separate 
 ## Reviews and release boundary
 
 Security impact is high because this adapter handles run files and invokes a local executable. See the [security review](artifacts/security.md) and [correctness review](artifacts/correctness.md). The local checks include rollback, missing and stale siblings, the selected control path, restrictive permissions, archived projects and cloned projects. Require deployed service-account and job evidence before release. Production images and existing projects are unchanged.
+
+## R9 qualification · 29 December 2026
+
+The [paired project job](artifacts/r9.md) brings API 2 survey products,
+Disturbed specialization and typed daily or hourly weather to the GW8
+runner in isolation. Keep unclassified and incomplete profiles in review.
+See the [tracker](tracker.md) for verification and the release boundary.
+
+## R10 · Disturbed OSS
+
+The [local project guide](artifacts/r10.md) covers creation, weather
+choices, the verified export and withdrawal. Read the [contract decision](artifacts/20261230_contract_decision.md),
+[security review](artifacts/20261230_security_review.md) and [test record](tracker.md#r10-local-builder-qualification)
+before preparing a release. The ordinary application has no candidate
+inventory. Retain the separate release gate for executable approval,
+unclassified materials, regional sourcing and authenticated operations.

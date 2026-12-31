@@ -42,7 +42,7 @@ def test_horizon_mixin_passes_derived_silt_to_rosetta(
 
     monkeypatch.setitem(
         sys.modules,
-        "rosetta",
+        "rosetta_ptf",
         SimpleNamespace(Rosetta2=_FakeRosetta, Rosetta3=_FakeRosetta),
     )
 

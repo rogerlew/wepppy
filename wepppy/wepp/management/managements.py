@@ -3265,6 +3265,9 @@ def load_map(_map: Optional[str] = None) -> Dict[str, Dict[str, Any]]:
     elif 'vi-disturbed' in _map.lower():
         with open(_vi_disturbed_map_fn) as fp:
             d = json.load(fp)
+    elif _map.lower() == 'disturbed-oss-v1':
+        with open(_join(_management_dir, "disturbed-oss-v1.json")) as fp:
+            d = json.load(fp)
     elif _map.lower() == 'disturbed-rs':
         with open(_join(_management_dir, "disturbed-rs.json")) as fp:
             d = json.load(fp)

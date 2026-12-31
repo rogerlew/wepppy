@@ -54,9 +54,7 @@ ARG WBT_REF=master
 ARG WEPPCLOUD2_REPO=https://github.com/wepp-in-the-woods/weppcloud2.git
 ARG WEPPCLOUD2_REF=main
 ARG WEPPPYO3_REPO=https://github.com/wepp-in-the-woods/wepppyo3.git
-ARG WEPPPYO3_REF=190f86abd66cc798b5f8272f41c6321be372f23e
-ARG ROSETTA_REPO=https://github.com/rogerlew/rosetta.git
-ARG ROSETTA_REF=main
+ARG WEPPPYO3_REF=7f48029ced19c36cf7dbfeb8bf30488945fc607d
 ARG UV_INSTALLER_URL=https://astral.sh/uv/install.sh
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
@@ -130,17 +128,6 @@ RUN /opt/venv/bin/python -c "import duckdb; \
                con.execute('INSTALL spatial;'); \
                con.execute('LOAD spatial;'); \
                con.close()"
-
-# Vendor Rosetta directly from GitHub into site-packages, including LFS assets.
-RUN SITE_PACKAGES=$(/opt/venv/bin/python -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])') && \
-    git init /tmp/rosetta && \
-    pushd /tmp/rosetta >/dev/null && \
-    git fetch --depth=1 "${ROSETTA_REPO}" "${ROSETTA_REF}" && \
-    git checkout --detach FETCH_HEAD && \
-    git lfs pull && \
-    popd >/dev/null && \
-    rm -rf /tmp/rosetta/.git && \
-    mv /tmp/rosetta "${SITE_PACKAGES}/rosetta"
 
 # Prepare filesystem layout that historically lived at /workdir.
 RUN mkdir -p /workdir /opt/vendor /var/log/wepppy /var/lib/wepppy && \

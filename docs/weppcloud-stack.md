@@ -25,7 +25,7 @@ executables, generated files, and downloadable project bundles.
 | `weppcloud-wbt` | WEPPcloud's WhiteboxTools fork for terrain processing and delineation | Python wrapper launches the compiled terrain tools |
 | `topaz` | Fortran terrain analysis and drainage delineation | WEPPpy's TOPAZ adapter launches bundled tools; their raster/network outputs feed Peridot's TOPAZ abstraction path |
 | `peridot` | Converts delineated terrain into an explicit watershed graph and WEPP slope inputs | WEPPpy launches vendored command-line binaries and consumes their files |
-| `rosetta` | Estimates soil hydraulic properties from soil measurements | Imported by the soil-building code |
+| `rosetta-ptf` | Estimates soil hydraulic properties from soil measurements | Rust crate and Python wheel |
 | `jimf-cligen532` | CLIGEN 5.32-family Fortran climate generator, source and executables | WEPPpy's CLIGEN wrapper runs a selected bundled executable with station parameters to produce WEPP `.cli` climate inputs |
 | `wepp-forest` | Fortran implementation of WEPP-Forest | Compiled executables are vendored into WEPPpy and selected by the runner |
 | [`wepp-forest-rs`](https://github.com/wepp-in-the-woods/wepp-forest-rs) | Open-source Rust implementation of WEPP-Forest | WEPPpy runs the hillslope and watershed executables with TOML controls and reads native Parquet results |
@@ -233,23 +233,14 @@ Sources: [Peridot overview](https://github.com/wepp-in-the-woods/peridot/blob/ma
 
 ### rosetta — soil hydraulic parameter estimation
 
-Rosetta is a Python implementation of soil pedotransfer functions: it estimates
-hydraulic properties from more commonly available measurements such as sand,
-silt, clay, and bulk density. Outputs include soil-water retention parameters,
-saturated hydraulic conductivity, and optional field-capacity and wilting-point
-estimates.
+Rosetta estimates retention parameters, saturated hydraulic conductivity,
+field capacity and wilting point from texture and optional measurements.
+The Forest-RS survey kernel calls the Rust crate directly. The SSURGO builder,
+soil utilities and campaign tools import the Rust-backed Python wheel.
+Both use rosetta-ptf 0.1.0 with embedded networks. The earlier Python
+reference and its DuckDB files remain useful for comparisons.
 
-WEPPpy's SSURGO builder imports `Rosetta2` and `Rosetta3`. It uses predictions
-where the soil-building contract calls for estimation or replacement of invalid
-water-content values. WEPPpy owns the selection rules, unit conversions,
-validation, and final WEPP soil-file construction.
-
-The repository includes neural-network/model data in `db/rosetta.duckdb` and
-associated Parquet files. This is a bundled model-data store, separate from the
-WEPPcloud account database and the per-run query engine. Docker image builds
-install Rosetta as a Python package.
-
-Sources: [Rosetta README](https://github.com/rogerlew/rosetta/blob/main/README.md),
+See the [Rosetta implementation](https://github.com/rogerlew/rosetta/tree/v0.1.0/rust),
 [SSURGO implementation](../wepppy/soils/ssurgo/ssurgo.py), and
 [soil-building documentation](../wepppy/soils/README.md).
 
@@ -398,13 +389,13 @@ contracts carry the exhaustive configuration for each deployment.
 
 - **Development layout:** sibling repositories under `~/src` correspond to
   `/workdir/...` paths in the Linux development environment. Development Compose
-  mounts `rosetta`, `peridot`, `weppcloud-wbt`, and `wepppyo3` alongside WEPPpy.
+  mounts `peridot`, `weppcloud-wbt`, and `wepppyo3` alongside WEPPpy.
   A mount alone does not prove an import or executable resolves to that checkout.
 - **Native Python and WBT releases:** Dockerfiles configure Python paths for
   WBT's wrapper and the packaged wepppyo3 extensions. Image-vendored copies and
   development mounts have different resolution paths.
-- **Rosetta:** Dockerfiles install its package and bundled model data into the
-  Python environment; a sibling source mount is distinct from that installation.
+- **Rosetta:** Docker and host setup install the pinned wheel from
+  `docker/requirements-uv.txt`. The Forest-RS extension embeds the same models.
 - **Peridot and WEPP:** the inspected WEPPpy runners resolve executables from
   WEPPpy's own vendored `bin/` directories. Their source repositories are build
   inputs and provenance references, not mandatory per-job source checkouts.

@@ -45,3 +45,23 @@ def test_launch_key_tracks_material_and_writer_bytes(tmp_path: Path):
     assert modified != gw.HillInputs.resolve(2023, 2, writer, inputs)
     with pytest.raises(ValueError, match="complete hill set"):
         gw.HillInputs.resolve(2023, 2, writer, {2: inputs[1]})
+
+
+@pytest.mark.parametrize(
+    "role,old",
+    [
+        ("watershed", "wepp-forest-watershed-runfile-v2"),
+        ("channel", "wepp-forest-channel-groundwater-v1"),
+        ("gauge", "wepp-forest-gauge-groundwater-v1"),
+        ("interval", "wepp-forest-gauge-interval-v1"),
+        ("restart", "wepp-forest-recharge-restart-v1"),
+    ],
+)
+def test_retired_returning_aquifer_rejected_before_routing(role, old):
+    writer = {"hbp_write_profiles": [gw.PROFILE], "recharge_schemas": gw.SCHEMAS}
+    stale = {"hbp_read_profiles": [gw.PROFILE], "recharge_schemas": gw.SCHEMAS | {role: old}}
+    with pytest.raises(ValueError, match="watershed requires"):
+        gw.preflight(
+            writer=writer, writer_sidecar=writer, router=stale, router_sidecar=stale,
+            extension=None,
+        )

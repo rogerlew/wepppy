@@ -27,7 +27,7 @@ class TestImports(unittest.TestCase):
             raise
 
     def test_import_rosetta(self):
-        self._import_optional("rosetta")
+        importlib.import_module("rosetta_ptf")
 
     def test_import_wepp_runner(self):
         self._import_optional("wepp_runner")

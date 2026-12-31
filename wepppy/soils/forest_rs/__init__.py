@@ -31,10 +31,14 @@ def kernel():
         ) from exc
     if getattr(forest_soils, "API_VERSION", None) != 1:
         raise RuntimeError("Expected wepppyo3.forest_soils API 1")
+    if getattr(forest_soils, "ROSETTA_PTF_VERSION", None) != "0.1.0":
+        raise RuntimeError("Install wepppyo3.forest_soils with native rosetta-ptf 0.1.0")
     return forest_soils
 
 
 def preflight(soils, gridded):
+    if isinstance(getattr(soils, "_config", None), str) and soils._configparser.has_section("forest"):
+        raise ValueError("Use the paired Disturbed OSS soil builder.")
     from wepppy.nodb.core.forest import selected as forest_binary
     from wepppy.nodb.project_config_capabilities import resolve_run_capability_authority
 

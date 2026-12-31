@@ -574,8 +574,8 @@ def test_to_7778disturbed_uses_to7778_when_source_not_7778(make_soil_util, monke
 def test_str_datver9002_requires_rosetta3(make_soil_util, monkeypatch):
     util = make_soil_util()
     util.obj["datver"] = 9002.0
-    rosetta_stub = types.ModuleType("rosetta")
-    monkeypatch.setitem(sys.modules, "rosetta", rosetta_stub)
+    rosetta_stub = types.ModuleType("rosetta_ptf")
+    monkeypatch.setitem(sys.modules, "rosetta_ptf", rosetta_stub)
 
     with pytest.raises(RuntimeError, match="Rosetta3 is required for datver>=9002"):
         str(util)
@@ -597,9 +597,9 @@ def test_str_datver9002_uses_rosetta_predictions(make_soil_util, monkeypatch):
                 "fc": 0.34,
             }
 
-    rosetta_stub = types.ModuleType("rosetta")
+    rosetta_stub = types.ModuleType("rosetta_ptf")
     rosetta_stub.Rosetta3 = _FakeRosetta3
-    monkeypatch.setitem(sys.modules, "rosetta", rosetta_stub)
+    monkeypatch.setitem(sys.modules, "rosetta_ptf", rosetta_stub)
 
     serialized = str(util)
     assert "0.01\t 0.43\t 0.02\t 1.5\t 0.77\t 0.12\t 0.34" in serialized
@@ -649,9 +649,9 @@ def test_affected_mukey_9002_conversion_sanitizes_legacy_fc_wp(
                 "fc": 0.34,
             }
 
-    rosetta_stub = types.ModuleType("rosetta")
+    rosetta_stub = types.ModuleType("rosetta_ptf")
     rosetta_stub.Rosetta3 = _FakeRosetta3
-    monkeypatch.setitem(sys.modules, "rosetta", rosetta_stub)
+    monkeypatch.setitem(sys.modules, "rosetta_ptf", rosetta_stub)
 
     converted = util.to9002({}, hostname="unit.test")
     serialized = str(converted)
@@ -686,9 +686,9 @@ def test_affected_mukey_9002_conversion_rejects_invalid_rosetta_fc_wp(
                 "fc": 0.34,
             }
 
-    rosetta_stub = types.ModuleType("rosetta")
+    rosetta_stub = types.ModuleType("rosetta_ptf")
     rosetta_stub.Rosetta3 = _InvalidRosetta3
-    monkeypatch.setitem(sys.modules, "rosetta", rosetta_stub)
+    monkeypatch.setitem(sys.modules, "rosetta_ptf", rosetta_stub)
 
     with pytest.raises(ValueError, match="Invalid WEPP soil wp/fc"):
         util.to9002({}, hostname="unit.test")
@@ -713,9 +713,9 @@ def test_str_datver9002_rejects_invalid_appended_rosetta_fc_wp(
                 "fc": 0.34,
             }
 
-    rosetta_stub = types.ModuleType("rosetta")
+    rosetta_stub = types.ModuleType("rosetta_ptf")
     rosetta_stub.Rosetta3 = _InvalidRosetta3
-    monkeypatch.setitem(sys.modules, "rosetta", rosetta_stub)
+    monkeypatch.setitem(sys.modules, "rosetta_ptf", rosetta_stub)
 
     with pytest.raises(ValueError, match="appended 9002 values"):
         str(util)
@@ -847,9 +847,9 @@ def test_to_over9000_recomputes_wp_fc_with_rosetta_for_top_horizon_only(
             rosetta_calls.append(kwargs)
             return {"wp": 0.21987, "fc": 0.41234}
 
-    rosetta_stub = types.ModuleType("rosetta")
+    rosetta_stub = types.ModuleType("rosetta_ptf")
     rosetta_stub.Rosetta3 = _FakeRosetta3
-    monkeypatch.setitem(sys.modules, "rosetta", rosetta_stub)
+    monkeypatch.setitem(sys.modules, "rosetta_ptf", rosetta_stub)
 
     disturbed = util.to_over9000(
         replacements={"bd": "1.6"},

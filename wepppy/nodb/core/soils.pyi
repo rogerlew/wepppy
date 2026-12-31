@@ -45,6 +45,9 @@ class Soils(NoDbBase):
     ssurgo_substitution_d: Incomplete
     soils: Incomplete
     @property
+    def forest_input_receipt(self) -> dict | None: ...
+
+    @property
     def soil_data_source(self) -> dict: ...
     @property
     def soil_data_policy(self) -> str: ...

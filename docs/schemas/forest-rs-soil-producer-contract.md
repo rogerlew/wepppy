@@ -1,6 +1,6 @@
 # Native soil preparation for Forest-RS
 
-28 December 2026. Opt-in producer. See the [bottom conductivity decision](../adrs/ADR-0194-forest-survey-bottom-conductivity.md).
+29 December 2026. Opt-in producer. See the [bottom conductivity decision](../adrs/ADR-0194-forest-survey-bottom-conductivity.md).
 
 ## Selection and scope
 
@@ -11,6 +11,26 @@ Use the explicit project-owned [soils] producer setting forest_rs for generated 
 WEPPpy owns data acquisition, source identity, cache selection, policy and fallback orchestration, management matching, process lifecycle, task identities, paths, locks, publication and reports. Give wepppyo3.forest_soils bounded batches of values, generated base profiles and inspection requests. Release the GIL for native work. Do not spawn Python mutation workers around the native call. Never persist a native object or consult ambient settings. Return keyed values or an actionable error before publishing a failed batch. Validate identity, scope, capacity, finite values and resulting layer order at their owning boundaries.
 
 Use the same selected SSURGO component and retained horizons, fallback decisions and hydraulic and erosion parameters as the generated V7778 path except for the survey bottom conductivity below. Preserve the source's whole-soil retention evidence separately from prepared compatibility inputs. Rosetta and existing scientific fallback estimators may supply missing properties. Preserve the 200 mm internal boundary and existing bottom rounding. Do not adjust model depth or porosity. Keep the current Forest executable on .sol. Produce self-contained, versioned YAML with named units and ordered OFEs. The operator selected Forest-RS resolution and compatibility export. Never claim prepared retention is survey whole-soil water. The installed runner continues to use the export until a paired release supports direct YAML.
+
+### Native Rosetta estimates
+
+Require `wepppyo3.forest_soils` API 1 with `ROSETTA_PTF_VERSION = "0.1.0"`.
+The previous API 1 binary needs a Python retry. Reject it before building a project.
+Send the ranked survey values once. Rust completes each eligible horizon before
+testing its conductivity for a restrictive layer. This avoids a second batch
+and Python calls for individual horizons. The wheel used by other WEPPpy
+callers and the Rust kernel use the same published model version.
+
+Use H2 for sand, silt and clay in mass percent when survey bulk density is
+absent. H3 adds the survey bulk density in g/cm³. Never substitute the
+profile's derived density when choosing the model. Keep measured conductivity
+including zero. Convert predicted Ks from cm/day to µm/s by dividing by 8.64.
+Keep the existing capped rock adjustment for surveyed water contents. Fill
+missing field capacity and wilting point individually as fractions. If the
+combined pair fails `0 ≤ WP ≤ FC ≤ 1`, replace both using the same prediction.
+Retain the existing rosetta2 and rosetta3 receipt labels. A model input error
+fails the batch. Horizon eligibility and geological classification are unchanged.
+
 
 Use existing disturbed lookup and task identity for single and multiple OFEs. Apply literal and relative changes, surface conductivity, organic matter and density rules, erodibility, restrictive boundary and configured retention recomputation in existing order. Preserve source immutability, ordered stack, actual KSFlag and one summary per existing key. Respect current saturation, kslast, minimum depth, clipping and anisotropy order in final preparation. Keep the non-soil work of mixed workers.
 
@@ -56,3 +76,38 @@ Use a separately installed, versioned Forest-RS exporter in the application pack
 Persist specialized and stacked inputs under soils/<existing-key>.soil.yaml. These are the preparation sources. A raw survey or explicit untouched template can enter once from its original V7778 file. Never reconstruct a treatment from an exported .sol. On full prep read the current source YAML even if its previous export is missing or stale. Regenerate both run siblings with saved preparation controls and reject missing required source YAML or invalid exports before replacing either run sibling. Prepared runs contain wepp/runs/p<ID>.soil.yaml and the derived p<ID>.sol. Direct YAML decks reference only YAML. Changes to project source apply on the next full prep.
 
 On the released runner, no-prep admission still uses the admitted .sol checkout unchanged. For this producer require matching run YAML and a digest-bound compatibility export at admission. Reject missing or stale run siblings with instructions to prepare again. Never regenerate or mutate the checkout during no-prep. Leave existing .sol-only projects, no-prep and authorized edits under their original contract. Keep project-level sources outside this no-prep decision. See the [Forest admission contract](forest-native-contract.md).
+
+## R9 qualification boundary
+
+The [paired input job](../work-packages/20261226_forest_rs_soils/artifacts/r9.md)
+uses a release-bound API 2 catalog and soil YAML v2 for admitted survey
+profiles only. It retains a per-OFE evidence database, independent base and
+derived specialization. Never convert fractional area or missing mineral
+soil into V7778 for this route. Hold unresolved survey components. The
+representative remains the largest eligible mineral soil even when a larger
+ineligible component is recorded. Preserve those alternatives in the build
+artifacts. Existing API 1 project behavior continues unchanged.
+
+## Disturbed OSS qualification exception
+
+The isolated [Disturbed OSS recipe](../schemas/disturbed-oss.md) governs
+the optional creation-only selection and paired project artifacts. Keep
+ordinary choices, jobs and stored projects unchanged. Implemented for local qualification.
+
+### Continental inventory
+
+Offline builds and isolated R11 paired projects use `rock-mineral-v2`, a frozen October
+2026 catalog and `forest-evidence-v2`. The R10 paired Builder still uses
+the earlier catalog, policy and review holds. No runtime setting selects
+the new policy. Retain the original survey rows, donor identities,
+unidentified shares, area weights including unmapped area and all
+competing components. Require the complete pinned catalog and a native
+coverage constructor. Never treat a failed survey query as unmapped land.
+
+Surface bedrock uses the D0 endpoint. Rubble contributes a provisional
+half share of effective armor. Keep both source fractions distinct from
+the effective YAML v2 field. The largest contributing mineral area wins
+with numeric MUKEY ties. Unmapped area uses the national center.
+Fully exposed OFEs keep management with a null mineral and no soil
+specialization. Preserve links from Parquet to evidence, base and effective
+YAML. Project verification stays isolated from ordinary deployments.

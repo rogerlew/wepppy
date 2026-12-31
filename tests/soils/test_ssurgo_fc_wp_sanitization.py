@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import pytest
 
 import wepppy.soils.ssurgo.ssurgo as ssurgo_module
-from rosetta import Rosetta2, Rosetta3
+from rosetta_ptf import Rosetta2, Rosetta3
 from wepppy.soils.ssurgo.ssurgo import Horizon, WeppSoil
 
 pytestmark = pytest.mark.unit

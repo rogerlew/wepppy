@@ -175,3 +175,21 @@ failed state. A successful publication removes the redundant staging copy.
 Preserve the existing centroid publication before a separate hillslope
 revision. A failed stage must leave the last accepted files at that
 stage intact. Include attempts and accepted files in project archives.
+
+## Paired Forest qualification
+
+Reserve `[climate].observed_reconstruction` for the
+[R9 project job](../work-packages/20261226_forest_rs_soils/artifacts/r9.md).
+Omission retains the existing contract. In the isolated profile, daily
+requires observed_parquet_v1 and a typed v2 climate. Hourly requires
+observed_hourly_parquet_v1 and a typed v3 climate with bounded_smooth_v1
+air. Require the same humidity pair and observation mask for both. Pass
+the standalone product directly to each hill and the channel. Reject this
+selection on a legacy job or a worker missing either reader. No Builder
+setting or new installed version is approved here.
+
+## Disturbed OSS qualification exception
+
+The isolated [Disturbed OSS recipe](../schemas/disturbed-oss.md) governs
+the optional creation-only selection and paired project artifacts. Keep
+ordinary choices, jobs and stored projects unchanged. Implemented for local qualification.

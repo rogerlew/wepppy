@@ -61,7 +61,7 @@ FALLBACK_TYPES_MODULES = {
 IGNORE_MODULE_PREFIXES = {
     "osgeo",
     "jsonpickle",
-    "rosetta",
+    "rosetta_ptf",
     "pyarrow",
     "netCDF4",
     "utm",

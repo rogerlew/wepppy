@@ -67,6 +67,7 @@ CLIGEN_INVENTORY = {
     "observed_inputs": ["prn", "parquet"],
 }
 KEYS = ("cligen_binary", "cligen_observed_input")
+RECONSTRUCTION = "observed_reconstruction"
 
 
 def validate_selection(binary: str | None, observed: str | None) -> None:
@@ -81,7 +82,7 @@ def validate_selection(binary: str | None, observed: str | None) -> None:
 
 
 def reserved_selection_key(key: str) -> bool:
-    return str(key).lower().replace(":", ".").rsplit(".", 1)[-1].strip().lstrip("_") in KEYS
+    return str(key).lower().replace(":", ".").rsplit(".", 1)[-1].strip().lstrip("_") in (*KEYS, RECONSTRUCTION)
 
 
 def validate_config_sections(config: Mapping[str, Mapping[str, object]]) -> None:
@@ -97,7 +98,7 @@ def reject_overrides(values: Any) -> None:
         raise ValueError("CLIGEN settings are fixed at project creation.")
 
 
-def _read_selection(climate: Any) -> dict[str, str]:
+def _read_selection(climate: Any, *, paired=False) -> dict[str, str]:
     """Read effective project-owned config, preserving the absence of either key."""
     if not hasattr(type(climate), "_configparser") or not hasattr(climate, "_config"):
         return {}
@@ -105,7 +106,7 @@ def _read_selection(climate: Any) -> dict[str, str]:
     if any(reserved_selection_key(key) for key in parser.defaults()):
         raise ValueError("CLIGEN selections must be explicit in [climate].")
     values = {}
-    for name in KEYS:
+    for name in (*KEYS, RECONSTRUCTION):
         if parser.has_option("climate", name):
             raw = parser.get("climate", name, raw=True)
             if raw is None:
@@ -115,6 +116,12 @@ def _read_selection(climate: Any) -> dict[str, str]:
             values[name] = raw
     if values and climate.project_config_status.mode != "flattened":
         raise ValueError("CLIGEN selection requires project-owned flattened configuration.")
+    if RECONSTRUCTION in values:
+        if not paired or values[RECONSTRUCTION] not in ("daily", "hourly") or values.get(
+            "cligen_observed_input"
+        ) != "parquet":
+            raise ValueError("Reconstruction requires paired Forest admission")
+        return values
     validate_selection(*(values.get(key) for key in KEYS))
     return values
 

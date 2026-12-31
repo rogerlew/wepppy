@@ -51,8 +51,11 @@ COPY --from=parquet-csv-builder /src/geoparquet_parser_cli/target/release/geopar
 COPY --from=parquet-csv-builder /src/geoparquet_parser_cli/target/release/geoparquet_parser_cli.json /usr/local/bin/geoparquet_parser_cli.json
 
 # Keep the qualified interchange and climate writer together in the CI runtime.
-ARG WEPPPYO3_REF=190f86abd66cc798b5f8272f41c6321be372f23e
-ADD https://github.com/wepp-in-the-woods/wepppyo3.git#${WEPPPYO3_REF}:release/linux/py312/wepppyo3/wepp_interchange/ /opt/vendor/wepppyo3/release/linux/py312/wepppyo3/wepp_interchange/
-ADD https://github.com/wepp-in-the-woods/wepppyo3.git#${WEPPPYO3_REF}:release/linux/py312/wepppyo3/climate/ /opt/vendor/wepppyo3/release/linux/py312/wepppyo3/climate/
+ARG WEPPPYO3_REF=7f48029ced19c36cf7dbfeb8bf30488945fc607d
+ADD https://github.com/wepp-in-the-woods/wepppyo3.git#${WEPPPYO3_REF}:release/linux/py312/wepppyo3/ /opt/vendor/wepppyo3/release/linux/py312/wepppyo3/
+# The pinned CI base predates the wheel. Reuse the production pin.
+COPY docker/requirements-uv.txt /tmp/ci-requirements-uv.txt
+RUN grep '^rosetta-ptf==' /tmp/ci-requirements-uv.txt > /tmp/ci-rosetta.txt && \
+    uv pip install --python /opt/venv/bin/python --no-deps -r /tmp/ci-rosetta.txt
 
 USER roger

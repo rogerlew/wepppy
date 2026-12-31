@@ -547,6 +547,15 @@ class Climate(NoDbBase):
             )
             self._observed_quality_guard_summary_warning = None
             self._catalog_id = None
+            if self.config_get_str("forest", "recipe") == "disturbed-oss":
+                from wepppy.nodb.config_builder.disturbed_oss import SOURCES
+
+                source = self.config_get_str("forest", "provider")
+                if source in SOURCES:
+                    self._catalog_id = SOURCES[source]
+                    from wepppy.nodb.locales.climate_catalog import get_climate_dataset
+
+                    self._climate_mode = ClimateMode(get_climate_dataset(self._catalog_id).climate_mode)
             self._user_station_meta = None
 
     @property
@@ -1069,6 +1078,13 @@ class Climate(NoDbBase):
             return years[0]
         except (OSError, ValueError, IndexError, TypeError):
             return None
+
+    @property
+    def forest_input_receipt(self) -> dict | None:
+        """Read the paired qualification generation without caching paths across forks."""
+        from .forest_inputs import current
+
+        return current(self)
 
     @property
     def has_observed(self) -> Optional[bool]:

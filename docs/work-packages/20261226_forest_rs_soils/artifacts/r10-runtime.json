@@ -1,0 +1,30 @@
+{
+  "recipe_revision": "effae6ac03ea28386c1379b99992d3eb4b92ae802cadc8dd7338d0274ca96be7",
+  "inventory": {
+    "builder_sha": "5e32c6c00dde9539cb9ef2fb28e743523e05eadbf7cbfcfe5e986e8099f660d9",
+    "catalog": "feca95c47b790922d362c362913f997aa53919ff964f50c0baa19f0968ac3f7b",
+    "forest": {
+      "commit": "0d130a8bc53503aad44c074288eef61a197f6418",
+      "reader_sha256": "1b29710a35a14aee9fd415b2d12c9199f9b6815ac0ad82b48832b04d4be7ae63",
+      "router": "/opt/r9/forest",
+      "sha256": "571a792966e8c44084a06863d1202400db46e3d6898acdacb75d6c37e146f90d"
+    },
+    "forest_tag": "r8-local",
+    "generator": "/opt/r9/cligen",
+    "generator_commit": "b63800b2508e8d12de19f2d2cb5185458393a43f",
+    "generator_metadata": "100161be2855b97626e33ccdba192226a62f912cc2a0411bd45a91b522cdeb3a",
+    "generator_sha": "7eee9018335c944965ea3c0f9b09a9f3283e34b5c98980480229ea03bcd74a7f",
+    "generator_tag": "6.0.1",
+    "hill_metadata": "6caf0167196054f537272171e430e20bb4e6e1fe628f3364e001ead1d1c36e73",
+    "mapping_sha": "f7c1cd4f2f4a60c22cea07cab9761f4f18382a8394a2943202b7691c92656e99",
+    "watershed_metadata": "fe5bc75fa63c07b49522e1f900c16f6c8d4bcfc60cbcd2835adb7f4f3d98d2a5"
+  },
+  "scope": "isolated-development",
+  "wepppy_base": "c0d45d636a2e585565b015026b4a5b934e12d27e",
+  "wepppyo3": "105c6e04b35f3c07f59917f5ddc6e76a650de79d",
+  "soil_data_access": {
+    "commit": "4691f8883ff477b4ed2fdf37a746d4d67796e887",
+    "sha256": "655fab54aa85c0a4be74abfc4fb8d255eb095cf3060f0daf2a79af72adfec899",
+    "catalog_manifest_sha256": "06cca8cb0daaeb5e442ef71f5c4fbc4881fb3156ddf85f2d7e6ea30f824c3c2c"
+  }
+}
