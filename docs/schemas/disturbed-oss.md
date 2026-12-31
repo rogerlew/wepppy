@@ -1,6 +1,6 @@
 # Disturbed OSS · local Builder qualification
 
-30 December 2026 · Implemented for local qualification · No installed release
+31 December 2026 · Implemented for local qualification · No installed release
 
 This is a fixed project recipe for the isolated validation application. It
 uses the existing authenticated Builder description, validation and creation
@@ -111,12 +111,26 @@ malformed survey responses fail. A completed survey with missing property
 values uses the documented, auditable substitutes. The R10 image remains
 paired with the old recipe. Treat changed inventory as a new review identity.
 
-### Private Forest refresh after Cedar
+### Private Forest refresh after Blackwood
 
-The [qualification inventory](../../wepppy/forest_r11.json) now pairs both
+The [qualification inventory](../../wepppy/forest_r11.json) pairs both Forest
+roles at `39382397` under `r13-local` with CLIGEN-RS `98ef98d6`. CLIGEN keeps
+its 6.0.1 label. Check the commit, executable and sidecar hashes to identify
+the corrected generator. The soil catalog and mapping are unchanged.
+
+Use a fresh project with Builder revision
+`71e614bb8bedbc917a3faef19b0a24b67bec8b444c84aa88c96b670d74025baf`.
+Daily v2 and hourly v3 retain the existing humidity inputs. Both modes passed
+the private queue checks. For rollback drain the private queue and restore
+WEPPpy `d84c01172` with its R12 image across all four roles. The Forest-RS
+package `20261229_rock_outcrop/r13_refresh` records the exact image and checks.
+
+### Historical private Forest refresh after Cedar
+
+The [qualification inventory](../../wepppy/forest_r11.json) paired both
 Forest roles at `5c7f9717` under `r12-local`. It retains the R11 catalog,
-reader, soil builder, climate generator and mapping. The new Builder revision
-is `c0eb1f9c1ac2c76d1eb40d040ec575fed13aee483294906b76576a3274cf0348`.
+reader, soil builder, climate generator and mapping. The R12 Builder revision
+was `c0eb1f9c1ac2c76d1eb40d040ec575fed13aee483294906b76576a3274cf0348`.
 Use a fresh project for this recipe. Keep the R11 application at `5c60cd34e`
 and its matching image together for rollback. Drain the private queue before
 switching all four roles. A saved receipt stays accessible through authorized
