@@ -110,3 +110,16 @@ and retain the source tables for each contributing map unit. Missing or
 malformed survey responses fail. A completed survey with missing property
 values uses the documented, auditable substitutes. The R10 image remains
 paired with the old recipe. Treat changed inventory as a new review identity.
+
+### Private Forest refresh after Cedar
+
+The [qualification inventory](../../wepppy/forest_r11.json) now pairs both
+Forest roles at `5c7f9717` under `r12-local`. It retains the R11 catalog,
+reader, soil builder, climate generator and mapping. The new Builder revision
+is `c0eb1f9c1ac2c76d1eb40d040ec575fed13aee483294906b76576a3274cf0348`.
+Use a fresh project for this recipe. Keep the R11 application at `5c60cd34e`
+and its matching image together for rollback. Drain the private queue before
+switching all four roles. A saved receipt stays accessible through authorized
+Browse. Recompute or read a live model report only with its matching recipe.
+See the Forest-RS work package `20261229_rock_outcrop/r12_refresh` for the
+Cedar replay and recovery procedure.
